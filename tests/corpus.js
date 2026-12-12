@@ -38,5 +38,5 @@ module.exports=[
 ["gee angln","aktion:fish"],["flig nach pariss","fliegen:Paris"],["trainiren","aktion:gym"],["dschungl","aktion:jungle"],["minne","aktion:mine"],
 ["wie geht es dir","SAY"],["was machst du","SAY"],["wie viel geld hast du","SAY"],["welches level bist du","SAY"],["wie ist das wetter","SAY"],["wie spät ist es","SAY"],["was kannst du alles","SAY"],["erzähl einen witz","SAY"],["was ist 5 plus 8","SAY"],["was hast du dabei","SAY"],["wer bist du","SAY"],["danke","SAY"],["hallo","SAY"],["ich mag dich","SAY"],["was hast du heute gemacht","SAY"],["wo wohnst du","SAY"],["hast du freunde","SAY"],["was ist dein lieblingsessen","SAY"],["gute nacht","SAY"],["du bist lustig","SAY"],
 ["mir ist langweilig","freizeitpark|SAY"],["ich bin traurig","SAY"],["ich bin müde","SAY"],["sing ein lied","SAY"],["tanz mal","SAY"],
-["ich heiße jonas","SAY"],["wie heiße ich","SAY"],["was ist mein lieblingsessen","SAY"]
+["ich heiße max","SAY"],["wie heiße ich","SAY"],["was ist mein lieblingsessen","SAY"]
 ];
