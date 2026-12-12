@@ -384,7 +384,8 @@ const VERSIONS=[
 {n:65,d:"12.12.2026, 10:40",neu:["🎄 Weihnachtsmarkt im Froschdorf am Strand – wie in echt nur im Advent (24. Nov–23. Dez), täglich 11–21 Uhr","🍵 8 Holzbuden mit Verkäufern: Kinderpunsch, Lebkuchen, gebrannte Mandeln, Crêpes, Rote Wurst, Schokoäpfel, Kerzen und Holzspielzeug","✨ Christbaum mit Stern und Kugeln, Lichterketten, Eingangsbogen und Besucher, die von Bude zu Bude schlendern","💬 Schreib „Weihnachtsmarkt“ oder „hol mir einen Punsch“ – oder im Handy: Events → 🏛️ Kultur bzw. Navi"]},
 {n:66,d:"12.12.2026, 11:45",neu:["🚁 Heli-Rundflug mit Chauffeur buchbar – in Washington und Berlin für 90 Taler","👨‍✈️ Der Pilot begrüßt Quaxi, er steigt sichtbar ein, der Heli hebt ab, kreist über dem Wahrzeichen und landet auf dem Stadtplatz","🎥 Mitflieg-Kamera hinter dem Heli; buchen per Chat („Rundflug“, „Heli“) oder im Handy: Events → 🏛️ Kultur"]},
 {n:67,d:"12.12.2026, 13:30",neu:["🏙️ Neue Stadtgrafik: echte 3D-Gebäude und Hochhäuser aus dem Kenney-Paket (frei nutzbar, CC0) in der Heimatstadt und in allen Reisezielen","🚶 Animierte Menschen mit echtem Laufzyklus in den Städten und auf dem Weihnachtsmarkt","🛟 Wenn die neuen Modelle nicht laden, bleibt automatisch die alte Grafik"]},
-{n:68,d:"12.12.2026, 14:20",neu:["🎢 Neuer Froschland-Park: Freizeitpark mit Eingang, Kasse und Themenbereichen (Italien, Holland, Raumfahrt, Griechenland)","⚡ Achterbahn „Blitz-Frosch“ mit Lift-Hügel und Abfahrt – Quaxi steigt ein und fährt mit, die Kamera fährt mit","🎡 Riesenrad, Karussell mit Pferdchen, Wildwasserbahn, Pommes-, Eis- und Limo-Stände; im Advent Winterzauber mit Christbaum","🕘 Öffnungszeiten wie bei echten Parks: Sommer April–Anfang Nov 9–18 Uhr, Winter 28. Nov–10. Jan 11–19 Uhr · Eintritt 52 Taler · Handy ▸ Kultur oder im Chat „Freizeitpark“"]}];
+{n:68,d:"12.12.2026, 14:20",neu:["🎢 Neuer Froschland-Park: Freizeitpark mit Eingang, Kasse und Themenbereichen (Italien, Holland, Raumfahrt, Griechenland)","⚡ Achterbahn „Blitz-Frosch“ mit Lift-Hügel und Abfahrt – Quaxi steigt ein und fährt mit, die Kamera fährt mit","🎡 Riesenrad, Karussell mit Pferdchen, Wildwasserbahn, Pommes-, Eis- und Limo-Stände; im Advent Winterzauber mit Christbaum","🕘 Öffnungszeiten wie bei echten Parks: Sommer April–Anfang Nov 9–18 Uhr, Winter 28. Nov–10. Jan 11–19 Uhr · Eintritt 52 Taler · Handy ▸ Kultur oder im Chat „Freizeitpark“"]},
+{n:69,d:"12.12.2026, 15:10",neu:["🧠 Quaxi versteht dich jetzt auch ohne Claude viel besser: eingebautes Sprachverständnis mit über 40 Befehlen","✍️ Tippfehler, Schwäbisch („i gang schaffa“) und ganze Sätze („kannst du bitte in die Mine gehen?“) werden verstanden","🔗 Mehrere Befehle auf einmal: „geh an den Strand und dann fang Fliegen“","❓ Fragen wie „Wie geht's?“, „Wie viel Geld hast du?“, „Wie spät ist es?“ oder „Was kannst du?“ beantwortet er"]}];
 const V=VERSIONS[VERSIONS.length-1];
 const $=id=>document.getElementById(id);
 if(!window.THREE){$("lp").textContent="Die 3D-Grafik konnte nicht geladen werden. Bitte später nochmal öffnen.";return}
@@ -4748,6 +4749,116 @@ let pkAutoT=300;{const _s68b=step;step=function(dt){_s68b(dt);if(PK.on||G.trip||
 /* Park-Besuch nach Neuladen fortsetzen (Spielstand geht nicht verloren) */
 setTimeout(()=>{try{if(G.inPark&&!G.trip&&!PK.on){if(G.inPark===pkBerlin().toDateString()&&pkOpen()){PK.day=G.inPark;pkLoadModels(()=>{pkBuild();PK.home=frog.position.clone();PK.on=true;document.body.classList.add("inpark");frog.position.copy(PK.poi.ent).add(new T.Vector3(0,0,2));PK.plan=["coaster","wheel","eis","carousel","flume"];PK.goal=null;PK.act=null;toast("🎢 Weiter im Froschland-Park")})}else{delete G.inPark;save()}}}catch(e){console.warn(e)}},2500);
 window.QX_PK={PK,pkGo,pkLeave,pkOpen,pkSeason,pkWhen,pkBuild,pkLoadModels};
+/* ===== V69: Quaxi-Hirn – eingebautes Sprachverständnis ohne Claude (Tippfehler, Schwäbisch, mehrere Befehle) ===== */
+const QB={last:null,lastTopic:null,unk:0};
+function qbNorm(t){let s=" "+String(t).toLowerCase().replace(/[!?.;:"„“'´`]/g," ").replace(/ß/g,"ss").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue")+" ";
+ const SW=[[" i "," ich "],[" gang "," geh "],[" gehsch "," gehst "],[" isch "," ist "],[" ned "," nicht "],[" net "," nicht "],[" nix "," nichts "],[" koi "," kein "],[" hosch "," hast "],[" bisch "," bist "],[" mol "," mal "],[" amol "," einmal "],[" glei "," gleich "],[" schaffa "," arbeiten "],[" schaffe "," arbeiten "],[" esse "," essen "],[" hoim "," heim "],[" dahoim "," zuhause "],[" uff "," auf "],[" d "," die "],[" a "," ein "],[" des "," das "],[" bissle "," bisschen "],[" mach mol "," mach "],[" gugg "," schau "],[" luag "," schau "],[" mir "," wir "],[" hauen "," gehen "],[" hau ab "," geh weg "]];
+ for(const [a,b] of SW)while(s.includes(a))s=s.replace(a,b);
+ return s.replace(/\s+/g," ").trim()}
+function qbLev(a,b){if(a===b)return 0;if(Math.abs(a.length-b.length)>2)return 9;const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return m[a.length][b.length]}
+/* passt ein Schlüsselwort (Wortanfang, mit Tippfehler-Toleranz) */
+function qbHas(words,key){if(key.includes(" "))return(" "+words.join(" ")+" ").includes(" "+key);for(const w of words){if(w.startsWith(key)&&key.length>=3)return true;if(w===key)return true;const tol=key.length>=8?2:key.length>=5?1:0;if(tol&&qbLev(w.slice(0,key.length+1),key)<=tol)return true;if(tol&&qbLev(w,key)<=tol)return true}return false}
+function qbAny(words,keys){let n=0;for(const k of keys)if(qbHas(words,k))n++;return n}
+/* Absichten → Spiel-Werkzeuge */
+const QBI=[
+ {t:"aktion",a:{id:"job"},k:["arbeiten","arbeit","job","geld verdienen","schicht","pakete","liefern"],s:"Okay, i geh schaffa!"},
+ {t:"aktion",a:{id:"bike"},k:["fahrrad","radfahren","rad fahren","velo"],s:"Ab aufs Fahrrad!"},
+ {t:"aktion",a:{id:"fish"},k:["angeln","fischen","angel"],s:"I geh angeln!"},
+ {t:"aktion",a:{id:"mine"},k:["mine","graben","bergwerk","diamant","diamanten","erz","kristall","spitzhacke","farmen"],s:"Ab in die Mine, Diamanten suchen!"},
+ {t:"aktion",a:{id:"jungle"},k:["dschungel","jungle","urwald","wald"],s:"I geh in den Dschungel!"},
+ {t:"aktion",a:{id:"quests"},k:["aufgabe","aufgaben","auftrag","auftraege","quest"],s:"I schau, wer Hilfe braucht."},
+ {t:"aktion",a:{id:"harbor"},k:["hafen","harbor"],s:"Ab zum Hafen!"},
+ {t:"aktion",a:{id:"beach"},k:["strand","baden","sonnen","muscheln"],s:"Ab an den Strand!"},
+ {t:"aktion",a:{id:"island"},k:["insel","schatzinsel","schatz","segeln"],s:"Auf zur Schatzinsel!"},
+ {t:"aktion",a:{id:"bugs"},k:["fliegen fangen","insekten","fliegen jagen","jagen","zunge"],s:"Fliegen fangen, lecker!"},
+ {t:"aktion",a:{id:"village"},k:["dorf","froschdorf"],s:"I geh ins Froschdorf."},
+ {t:"aktion",a:{id:"city"},k:["stadt","palmhafen","innenstadt"],s:"Ab in die Stadt!"},
+ {t:"aktion",a:{id:"explore"},k:["erkunden","entdecken","rumlaufen","umschauen","spazieren","abenteuer"],s:"I geh auf Entdeckungstour!"},
+ {t:"aktion",a:{id:"home"},k:["nach hause","heim","zuhause","wohnung","daheim"],s:"I geh hoim."},
+ {t:"aktion",a:{id:"farm"},k:["bauernhof","acker","feld","felder","ernte"],s:"Ab auf den Acker!"},
+ {t:"aktion",a:{id:"rest"},k:["schlafen","ausruhen","pause","muede","nickerchen","penn"],s:"Gähn … i leg mi a bissle hin."},
+ {t:"aktion",a:{id:"drink"},k:["trinken","durst","wasser trinken"],s:"I hol mir was zu trinken."},
+ {t:"aktion",a:{id:"gym"},k:["fitness","trainieren","training","gym","sport","muskeln","pumpen"],s:"Ab ins Frosch-Gym!"},
+ {t:"aktion",a:{id:"cafe"},k:["cafe","kaffee trinken","kuchen essen"],s:"I geh ins Café."},
+ {t:"aktion",a:{id:"shop"},k:["einkaufen","laden","supermarkt","shoppen"],s:"I geh einkaufen."},
+ {t:"aktion",a:{id:"firma"},k:["firma","lager","logistik","stapler"],s:"I schau mir die Firma an."},
+ {t:"aktion",a:{id:"diner"},k:["diner","restaurant","essen gehen"],s:"I geh essen!"},
+ {t:"aktion",a:{id:"police"},k:["polizei","polizist"],s:"I geh zur Polizei."},
+ {t:"aktion",a:{id:"drive"},k:["auto fahren","autofahren","rumfahren","spritztour"],s:"Brumm brumm!"},
+ {t:"aktion",a:{id:"eat"},k:["hunger","hungrig","was essen","essen"],s:"I hab Hunger, i ess was!"},
+ {t:"freizeitpark",a:{was:"hinfahren"},k:["freizeitpark","froschland","europapark","europa park","achterbahn","riesenrad","karussell","wildwasser"],s:null},
+ {t:"weihnachtsmarkt",a:{kaufen:"nix"},k:["weihnachtsmarkt","christkindlmarkt","punsch","gluehwein"],s:null},
+ {t:"konzert",a:{aktion:"hingehen"},k:["konzert","band","musik live","festival"],s:null},
+ {t:"fussball",a:{aktion:"zuschauen"},k:["fussball","stadion","fussballspiel","kicken","tor schiessen"],s:null},
+ {t:"tauchen",a:{aktion:"start"},k:["tauchen","unterwasser","schnorcheln"],s:null},
+ {t:"marina",a:{aktion:"info"},k:["yacht","jacht","marina","jetski","speedboot","boot kaufen"],s:null},
+ {t:"boerse",a:{aktion:"zeigen"},k:["boerse","aktie","aktien","krypto","bitcoin","gold","silber","investieren"],s:null},
+ {t:"selbst_spielen",a:{an:true},k:["selber spielen","selbst spielen","ich steuer","steuern","ich will spielen","lass mich"],s:"Okay, du steuerst!"},
+ {t:"selbst_entscheiden",a:{},k:["mach was du willst","entscheide selbst","du entscheidest","egal","mach einfach"],s:"Okay, i mach mein Ding!"},
+ {t:"lebensweg",a:{weg:"gauner"},k:["gauner","boese werden","kriminell","schiefe bahn"],s:null},
+ {t:"lebensweg",a:{weg:"nett"},k:["sei nett","sei brav","anstaendig","ehrlich leben"],s:null},
+ {t:"ernten",a:{},k:["ernten","ernte einholen"],s:"I geh ernten!"},
+];
+const QBCRIME=[["laden",["laden","supermarkt","kiosk"]],["cafe",["cafe"]],["restaurant",["restaurant","pizzeria"]],["mode",["modehaus","klamotten","mode"]],["fitness",["gym","fitness"]],["firma",["firma","lager","logistik"]],["person",["person","leute","mann","frau","typ","passant","jemand"]]];
+const QBBUY=[["roller",["roller","vespa"]],["sport",["sportwagen","sportauto","ferrari","lambo","supersport"]],["gelaende",["gelaendewagen","suv","jeep"]],["panzer",["panzer"]],["auto",["auto","wagen","karre"]],["estA",["haus","immobilie","wohnung kaufen"]]];
+async function qbRun(name,args){try{const T5=aiTools();const t=Array.isArray(T5)&&T5.find(x=>x.name===name);if(!t)return null;const r=await t.execute(args||{});const q=r==null?"ok":String(r);return/^(ok|okay|true|done)\.?$/i.test(q.trim())?"Okay, mach i!":q}catch(e){console.warn("qb",name,e);return null}}
+function qbCity(s){try{for(const D of DEST){if(D.re&&D.re.test(s))return D.n;const n=D.n.toLowerCase();if(s.split(" ").some(w=>w.length>3&&qbLev(w,n)<=1))return D.n}}catch(e){}return null}
+function qbNpc(s){try{let best=null,bd=9;for(const n of NPCS){const parts=n.name.toLowerCase().split(" ");for(const w of s.split(" "))for(const p of parts){if(p.length<3)continue;const d=qbLev(w,p);if(d<bd&&d<=(p.length>5?1:0)){bd=d;best=n}}}return best}catch(e){return null}}
+function qbFood(words){try{let best=null;for(const id in FOODS){const nm=FOODS[id][1].toLowerCase();if(qbHas(words,id)||qbHas(words,nm.split(" ")[0]))best=id}return best}catch(e){return null}}
+/* Fragen beantworten */
+function qbAnswer(s,w){const L=level();const money=G.cur?G.money+" Taler":(G.inv.coin||0)+" Goldmünzen";
+ if(/wie geht|gehts|alles gut|wie fuehlst/.test(s)){const h=G.sat<30?"I hab Hunger! ":"";const d=(G.thirst||50)<30?"Und Durst. ":"";return h+d+(h||d?"Sonst geht's.":pick(["Mir geht's super, danke!","Bestens! I hab grad richtig Lust auf Abenteuer.","Guad! Und dir?"]))}
+ if(/was machst|was tust|was treibst|wo bist/.test(s)){const m=F.mode&&MODES[F.mode]?MODES[F.mode].n||F.mode:null;const pl=$("placeT")?$("placeT").textContent:"";return"I bin grad"+(pl?" bei "+pl.replace(/^[^ ]+ /,""):"")+(m?" und mach: "+m:"")+"."}
+ if(/wer bist|wie heisst|dein name/.test(s))return"I bin Quaxi, der Frosch vom Bodensee! Level "+L.l+".";
+ if(/wie ?viel geld|wie reich|kontostand|taler hast|geld hast/.test(s))return"I hab "+money+".";
+ if(/welches level|dein level|wie stark/.test(s))return"I bin Level "+L.l+" ("+L.x+"/"+L.n+" Erfahrung).";
+ if(/wetter|wie warm|wie kalt|temperatur|grad drau/.test(s)){try{if(WX)return"Draußen hat's "+Math.round(WX.temp)+" Grad, gefühlt "+Math.round(WX.feels)+"."}catch(e){}return"Des Wetter seh i grad net."}
+ if(/wie spaet|uhrzeit|wieviel uhr|wie viel uhr/.test(s)){const d=new Date();return"Es isch "+d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")+" Uhr."}
+ if(/was kannst|hilfe|befehle|was geht alles|was kann ich/.test(s))return"Sag mir einfach, was i mache soll: z. B. „geh angeln“, „flieg nach Paris“, „ab in die Mine“, „iss eine Pizza“, „Freizeitpark“, „trainieren“, „geh zu Opa Quak“, „kauf ein Auto“ oder „lass mich selber spielen“. Du kannst auch mehrere Sachen auf einmal sagen.";
+ if(/^(hallo|hi|hey|servus|moin|gruess|guten (morgen|tag|abend)|na)\b/.test(s))return pick(["Grüß di! Was solle mer mache?","Hallo! Schee, dass du da bisch!","Servus! I bin bereit für Abenteuer."]);
+ if(/danke|super|toll|gut gemacht|bravo|cool/.test(s))return pick(["Gern gschehe!","Hihi, danke!","Für di immer!"]);
+ if(/ich liebe dich|hab dich lieb|magst du mich/.test(s))return"I hab di au gern! 💚";
+ if(/hunger hast|hast du hunger/.test(s))return G.sat<40?"Ja, ziemlich!":"Noi, i bin satt.";
+ return null}
+/* einen Satzteil verstehen */
+async function qbClause(raw){const s=qbNorm(raw);const w=s.split(" ").filter(Boolean);if(!w.length)return false;
+ const neg=/\b(nicht|kein|keine|nie|stopp|stop|hoer auf|lass das)\b/.test(s);
+ if(/^(stopp?|halt|hoer auf|lass das)$/.test(s)||/\bhoer auf\b/.test(s)){await qbRun("selbst_entscheiden",{});say(frog,"Okay, i hör auf.");return true}
+ /* Fliegen/Reisen */
+ const city=qbCity(s);if(city&&/flieg|flug|reise|urlaub|nach |trip|besuch|ticket/.test(s)&&!/zug|bahn/.test(s)){const r=await qbRun("fliegen",{ziel:city});say(frog,r&&!/nicht|kein/i.test(r)?"Auf nach "+city+"! ✈️":r||"Des klappt grad net.");return true}
+ /* zu einer Person */
+ const npc=qbNpc(s);if(npc&&/geh|lauf|besuch|sprich|red|zu |hallo|hol|frag|treff/.test(s)){await qbRun("zu_person",{name:npc.name});say(frog,"I geh zu "+npc.name+".");return true}
+ /* Verbrechen (Cartoon) */
+ if(qbAny(w,["ueberfall","ueberfallen","ausrauben","rauben","klauen","stehlen","bank ueberfallen","raub"])){let art="laden";for(const [a,ks] of QBCRIME)if(qbAny(w,ks)){art=a;break}const r=await qbRun("verbrechen",{art});say(frog,r&&r.length<120?r:"Na guat … aber nur, weil du's sagst!");return true}
+ /* Kaufen */
+ if(qbAny(w,["kauf","kaufen","kaufe","bestell","holen"])){for(const [id,ks] of QBBUY)if(qbAny(w,ks)){const r=await qbRun("kaufen",{was:id});say(frog,r&&r.length<140?r:"I schau, ob i mir des leisten kann.");return true}const f=qbFood(w);if(f){const r=await qbRun("essen",{id:f});say(frog,r&&r.length<120?r:"Mmh!");return true}}
+ /* Essen/Trinken mit bestimmtem Essen */
+ if(qbAny(w,["iss","essen","ess","futter","trink","trinken"])){const f=qbFood(w);const r=await qbRun("essen",f?{id:f}:{});say(frog,r&&r.length<120?r:"Mampf!");return true}
+ /* Fahrzeug */
+ if(qbAny(w,["steig ein","einsteigen","fahr mit","steig aus","aussteigen"])){const out=qbAny(w,["aus","aussteigen"]);let id=out?"keins":"auto";for(const [i,ks] of QBBUY)if(i.length<9&&qbAny(w,ks))id=i;await qbRun("fahrzeug",{id});say(frog,out?"I steig aus.":"Einsteigen und los!");return true}
+ /* Navi */
+ if(qbAny(w,["navi","route","navigation","zeig mir den weg","wie komme"])){const z=s.replace(/.*(navi|route|weg|nach|zum|zur)\s*/,"");const r=await qbRun("navi",{ziel:z||"hafen"});say(frog,"Navi läuft!");return true}
+ /* Fragen */
+ const ans=qbAnswer(s,w);if(ans&&(/\?|wie|was|wer|wo|wann|welch|hallo|hi|hey|danke|super/.test(String(raw).toLowerCase())||ans)){say(frog,ans);return true}
+ /* Absichten aus der Liste (beste Übereinstimmung) */
+ let best=null,bs=0;for(const it of QBI){const n=qbAny(w,it.k);if(n>bs){bs=n;best=it}}
+ if(best&&!neg){const r=await qbRun(best.t,best.a);if(r==null)return false;say(frog,best.s||(r.length<140?r:"Okay!"));QB.lastTopic=best;return true}
+ return false}
+/* ganze Nachricht: in Teile zerlegen und nacheinander ausführen */
+async function qbChat(text){const parts=String(text).split(/\s*(?:,|;| und dann | danach | dann | und danach |\bund\b(?= (?:geh|flieg|iss|trink|kauf|mach|fahr|lauf|spiel|schlaf|such|hol|ab |zur|zum|ins|in die)))\s*/i).filter(x=>x&&x.trim().length>1);
+ let any=false;for(let i=0;i<parts.length;i++){const ok=await qbClause(parts[i]);if(ok){any=true;if(i<parts.length-1)await new Promise(r=>setTimeout(r,1200))}}
+ return any}
+{const _rc69=ruleChat;ruleChat=function(t){
+ /* zuerst die bisherigen Spezial-Befehle für Orte/Events, die genaue Treffer brauchen */
+ const low=String(t).toLowerCase();
+ if(/weihnachtsmarkt|punsch|lebkuchen|freizeitpark|froschland|achterbahn|riesenrad|karussell|heli|hubschrauber|rundflug|f(ü|ue)hrung|louvre|bundestag|wei(ß|ss)es haus|konzert|stadion|kabine|film|arcade|anzieh|zieh .* an|garderobe|skin|hut|brille|bunker|verwandel|wann.*(land|da)|sind wir bald/.test(low))return _rc69(t);
+ qbChat(t).then(ok=>{if(ok){QB.unk=0;return}
+  QB.unk++;try{_rc69(t)}catch(e){}
+  if(QB.unk>1)toast("💡 Tipp: „geh angeln“, „flieg nach Rom“, „iss Pizza“, „Freizeitpark“ oder „was kannst du?“");});
+ return true}}
+window.QX_QB={qbNorm,qbChat,qbClause,qbAnswer};
+
+window.QX_AI=()=>aiTools();
 window.QX44={HSH,hsBook,hsEnd,hsAvail,XM,xmGo,xmBuy,xmOpen,xmSeason,xmBuild,XMSPOT,XMC,TKS,LMX,tourReq,tourEnd,tourHere,tourOpen,buildTour,lm64,btLive,btNext,phKultur,get TOUR(){return TOUR},get HELA(){return HELA},navBoat,navBoatPlan,navBoatK,wPath,navIsle,BRET:()=>BRET,EV,EVV,BANDS,evAttend,evLeave,evLive,evNext,evAt,evStage,phEvents,evG,evPosters,get EVMU(){return EVMU},SD,stWatch,stTrain,stPlay,stLeave,stStartMatch,phFussball,fbG,fixtures,liveFix,STC,NV:()=>NV,navStart,navStop,navPlaces,phNavi,get MAR(){return MAR},mrStart,mrDinner,mrTour,phMarina,mrG,MRD,mrFleetShow,makeJetski,makeSpeedboat,makeSailYacht,makeMotorYacht,makeSuperYacht,makeHeli,get DV(){return DV},diveEnter,diveLeave,dvBuild,phBoerse,mkDetail,mkBuy,mkSell,get MK(){return MK},mkG,get CR(){return CR},get IPEOPLE(){return IPEOPLE},crimeGo,robStart,wpG,wpDraw,courierOrder,get COURIER(){return COURIER},phOnline,flatB,ruleChat:t=>ruleChat(t),get BUNK(){return BUNK},bunkEnter,bunkLeave,bunkTrans,hwPanel,hwG,get PH(){return PHM},buildPH,goInside,get LIMO(){return LIMO},limoGo,bookJet,limoMesh,get frog(){return frog},get plane(){return plane},get cam(){return cam},shopWindows,get TERM(){return TERM},termGo,get CAB(){return CAB},cabAct,setCabCam:v=>CABCAM=v,tripPh:()=>tripPh(),airTalk:n=>airTalk(n),npcBy,FW2:()=>FW2,lkwState,SCR,get FW(){return FW},firmaGate,shiftNow,firmaPhase,get G(){return G},get INS(){return INS},get F(){return F},Q,frog,QXB,bldgOf,goBldg,doorEnter,leaveInside,phHealth,phClose,drawMap,tw,setLife(v){lifeCD=v}};
 requestAnimationFrame(loop);
 window.QX_WORLD={objs,frogPose,quadGait,WILDARR:()=>WILD,CHAP,goalStep,drawGoals,dailyInit,goalFocus,makeHuman,birdsStep,get BIRDS(){return BIRDS},hAnim,LAMPGLOW,gfx2Apply,DOME,gfxStep,WILD,wildSpawn,wildClear,wildMesh,WK,frogAttack,shadowSetup,G,say:t=>say(frog,t),ask,JOB,NPCS,frog,DEST,airTalk,tripPh,npcBy,F,tripLook:()=>{dW=null;dWait=60},goInside,leaveInside,get INS(){return INS},setPlay,openMenu,closeMenu,applyLook,PLAY,playAct,hud,useItem,cam,R,scene,FOODS,FIELDS,eat,harvest,lifeTick,cabAct,cabOn,arcOpen,arcClose,get CAB(){return CAB},VEH,EST,CBLK,cityTalk,arrest,addWanted,npcBy,goNpc,setFocus,POLCAR,ruleChat,Q};
