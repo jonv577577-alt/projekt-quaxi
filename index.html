@@ -393,7 +393,8 @@ const VERSIONS=[
 {n:74,d:"12.12.2026, 19:40",neu:["🚚 Neue kostenlose Adresse vorbereitet – der Spielstand zieht per Knopfdruck komplett mit","🔒 Fortschritt (Level, Taler, Rucksack, Flüge) geht beim Umzug nicht verloren"]},
 {n:75,d:"12.12.2026, 15:21",neu:["🧠 Quaxi-Hirn 5: 114 neue Testsätze, Trefferquote 87 % → 100 %","🌦️ Fragen wie „regnet es?“ oder „was kann man hier machen?“ bekommen eine Antwort","🚲 „steig vom Fahrrad ab“, Bootsfahrt, Dinner auf der Yacht, Stollen, Bauernhof, Stadtbummel","🔁 „mach das nochmal“ und „mir ist kalt“ (dann zieht er den Schal an)"]},
 {n:76,d:"12.12.2026, 16:18",neu:["🚆 Hauptbahnhof mit Zügen nach echtem Fahrplan: RB 7 zum Froschland-Park (:12/:42) und S 3 Seeufer-Rundfahrt (:00/:20/:40), Güterzüge alle 10 Min.","🎫 Fahrkartenautomat, Abfahrtstafel, Bahnhofsuhr – der Zug wartet nicht! (Schwarzfahren: 50 % Kontrolle)","🅿️ Parken: Parkschein, Garage, Kontrolleur mit Knöllchen (Handy ▸ Parken)","🔫 Waffen-Kalle mit neuen Blastern, Kisten und Zielscheiben"]},
-{n:77,d:"12.12.2026",neu:["👁️ Ego-Perspektive: oben rechts auf 👁️ tippen, wischen zum Umschauen, 🎯 zum Schießen","🎯 Blaster schießen echt: Munition, Reichweite, Tippen auf ein Tier = Schuss","🔫 Blaster-Shop-App: Blaster und Munition online bestellen, Lieferung in 30 Sekunden","🚆 QuakBahn-App: Live-Abfahrten und Online-Tickets","🚨 Schwarzfahren: 50 % Kontrolle, 60 Taler Strafe – wer nicht zahlen kann, wird festgenommen","🧠 Quaxi versteht: Ego an/aus, Munition kaufen, Online-Ticket, Schießstand"]}];
+{n:77,d:"12.12.2026",neu:["👁️ Ego-Perspektive: oben rechts auf 👁️ tippen, wischen zum Umschauen, 🎯 zum Schießen","🎯 Blaster schießen echt: Munition, Reichweite, Tippen auf ein Tier = Schuss","🔫 Blaster-Shop-App: Blaster und Munition online bestellen, Lieferung in 30 Sekunden","🚆 QuakBahn-App: Live-Abfahrten und Online-Tickets","🚨 Schwarzfahren: 50 % Kontrolle, 60 Taler Strafe – wer nicht zahlen kann, wird festgenommen","🧠 Quaxi versteht: Ego an/aus, Munition kaufen, Online-Ticket, Schießstand"]},
+{n:78,d:"12.12.2026",neu:["💫 Getroffene Leute gehen K.o. (Cartoon), 🚑 ein Krankenwagen holt sie ab","🚨 Fahndungssterne bei Angriffen, Polizist umhauen = 3 Sterne","📬 Neue Handy-App Post: Vorladung vom Amtsgericht mit echtem Termin","⚖️ Gerichtssaal mit Richterin und Staatsanwalt: Geldstrafe oder Haft – Termin verpasst = doppelte Strafe, dann Haftbefehl","🔒 Knast mit Zelle, Restzeit und Kaution"]}];
 const V=VERSIONS[VERSIONS.length-1];
 const $=id=>document.getElementById(id);
 if(!window.THREE){$("lp").textContent="Die 3D-Grafik konnte nicht geladen werden. Bitte später nochmal öffnen.";return}
@@ -5414,6 +5415,133 @@ try{const C=TASKS.find(t=>/Bahn/.test(t.c));if(C){C.l.splice(1,0,["🎫 Online-T
  if((/blaster|wasserpistole/.test(t)&&/(kauf|bestell|hol)/.test(t))||(/waffe/.test(t)&&/online|bestell|liefer/.test(t))){const w=(WPN.find(x=>t.includes(x[0]))||WPN.find(x=>t.includes(qbNorm(x[2]).split(" ")[0]))||[])[0];return R("blaster",{was:"kaufen",id:w||"wasser"},"Bstellt!")}
  return await _qc77(raw)}}
 window.QX_SHOT={SHOT,POV,povSet,shotFire,shopOrder,baOnline,phQuakBahn,phBlaster};
+/* ===== V78: Leute umhauen (Cartoon-K.o.), Krankenwagen, Fahndung, Briefe, Gericht, Knast ===== */
+G.cases=G.cases||[];G.post=G.post||[];if(G.court===undefined)G.court=null;
+const KOT={ko:[],amb:[],spr:null};
+function koSprite(txt){const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d");x.font="44px serif";x.textAlign="center";x.textBaseline="middle";x.fillText(txt,32,34);const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false,transparent:true}));s.scale.set(.8,.8,.8);return s}
+function npcHitTest(pos,boom){for(const n of NPCS){if(n.ko||!n.mesh||!n.mesh.visible)continue;const c=n.mesh.position.clone();c.y+=.9;if(c.distanceTo(pos)<(boom?1.9:.85))return n}return null}
+function npcHurt(n,dmg){if(n.ko)return;n.hp=(n.hp==null?3:n.hp)-dmg;if(n.hp<=0){npcKO(n);return}try{say(n.mesh,pick(["Aua! Spinnsch du?","Hey, lass des!","Hilfe! Polizei!","Was soll des?!"]),n.name,4)}catch(e){}addWanted(n.cop?2:1,n.cop?"Polizist angegriffen":"Angriff auf "+n.name.split(" ")[0])}
+function npcKO(n){if(n.ko)return;n.ko={t:0,pos:n.mesh.position.clone(),ry:n.mesh.rotation.y,gone:false};n.hp=0;KOT.ko.push(n);
+ const sp=koSprite("💫");sp.position.copy(n.ko.pos).add(new T.Vector3(0,.9,0));scene.add(sp);n.ko.sp=sp;
+ G.cases.push({t:Date.now(),who:n.name,cop:!!n.cop});addWanted(n.cop?3:2,n.name.split(" ")[0]+" umgehauen");
+ G.stats.ko=(G.stats.ko||0)+1;try{diary("Hab "+n.name+" umgehauen. Des gibt Ärger …")}catch(e){}
+ toast("💫 "+n.name+" isch K.o. · 🚑 Krankenwagen kommt");setTimeout(()=>ambCall(n),9000);try{save()}catch(e){}}
+function ambMesh(){const g=new T.Group();const W=new T.MeshLambertMaterial({color:0xf4f4f0}),Rd=new T.MeshLambertMaterial({color:0xd62828}),Gl=new T.MeshLambertMaterial({color:0x2b3a4a}),Bk=new T.MeshLambertMaterial({color:0x1b1b1b});
+ const b=new T.Mesh(GEO.box,W);b.scale.set(2,1.9,3.2);b.position.set(0,1.35,-.4);g.add(b);
+ const cab=new T.Mesh(GEO.box,W);cab.scale.set(2,1.3,1.4);cab.position.set(0,1.05,1.85);g.add(cab);
+ const ws=new T.Mesh(GEO.box,Gl);ws.scale.set(1.8,.6,.05);ws.position.set(0,1.35,2.56);g.add(ws);
+ for(const sx of[-1,1]){const st=new T.Mesh(GEO.box,Rd);st.scale.set(.03,.3,3.2);st.position.set(sx*1.01,1.2,-.4);g.add(st);const sw=new T.Mesh(GEO.box,Gl);sw.scale.set(.04,.5,.9);sw.position.set(sx*1.01,1.35,1.85);g.add(sw)}
+ const cr1=new T.Mesh(GEO.box,Rd);cr1.scale.set(.05,.7,.22);cr1.position.set(0,1.6,-2.01);cr1.rotation.y=Math.PI/2;g.add(cr1);const cr2=new T.Mesh(GEO.box,Rd);cr2.scale.set(.7,.22,.05);cr2.position.set(0,1.6,-2.02);g.add(cr2);
+ const lb1=new T.Mesh(GEO.box,new T.MeshBasicMaterial({color:0x2f7bff}));lb1.scale.set(.35,.18,.25);lb1.position.set(-.5,2.4,1.1);g.add(lb1);const lb2=lb1.clone();lb2.material=lb1.material.clone();lb2.position.x=.5;g.add(lb2);g.userData.lb=[lb1,lb2];
+ for(const[x,z]of[[-.95,1.7],[.95,1.7],[-.95,-1.3],[.95,-1.3]]){const w=new T.Mesh(new T.CylinderGeometry(.42,.42,.3,14),Bk);w.rotation.z=Math.PI/2;w.position.set(x,.42,z);g.add(w)}
+ g.traverse(o=>{if(o.isMesh)o.castShadow=true});return g}
+function ambCall(n){if(!n.ko)return;const m=ambMesh();const p=n.ko.pos.clone();const side=new T.Vector3(Math.cos(n.ko.ry),0,-Math.sin(n.ko.ry));const stop=p.clone().addScaledVector(side,3.2);const from=stop.clone().add(new T.Vector3(0,0,-14));m.position.copy(from);m.position.y=p.y;m.lookAt(stop.x,p.y,stop.z);scene.add(m);KOT.amb.push({m,n,st:"come",to:stop,t:0});try{say(frog,pick(["Oh oh, do kommt dr Krankewage.","Tatütata …"]))}catch(e){}}
+function koStep(dt){const t=performance.now()/1000;
+ for(let i=KOT.amb.length-1;i>=0;i--){const a=KOT.amb[i];a.t+=dt;const lb=a.m.userData.lb;lb[0].material.color.setHex(Math.sin(t*12)>0?0x2f7bff:0x0a1a40);lb[1].material.color.setHex(Math.sin(t*12)>0?0x0a1a40:0x2f7bff);
+  if(a.st==="come"){const v=a.to.clone().sub(a.m.position);v.y=0;const d=v.length();if(d<.3){a.st="load";a.t=0}else{a.m.position.addScaledVector(v.normalize(),Math.min(d,9*dt))}}
+  else if(a.st==="load"){if(a.t>3&&!a.n.ko.gone){a.n.ko.gone=true;a.n.mesh.visible=false;if(a.n.ko.sp){scene.remove(a.n.ko.sp);a.n.ko.sp=null}toast("🚑 "+a.n.name+" wird ins Krankenhaus gebracht")}if(a.t>4.5){a.st="go";a.t=0;a.away=a.m.position.clone().add(new T.Vector3(0,0,30))}}
+  else{const v=a.away.clone().sub(a.m.position);v.y=0;const d=v.length();a.m.lookAt(a.away.x,a.m.position.y,a.away.z);a.m.position.addScaledVector(v.normalize(),Math.min(d,11*dt));if(d<.5){scene.remove(a.m);KOT.amb.splice(i,1)}}}
+ for(let i=KOT.ko.length-1;i>=0;i--){const n=KOT.ko[i];n.ko.t+=dt;if(n.ko.sp){n.ko.sp.position.y=n.ko.pos.y+.9+Math.sin(t*3)*.08;n.ko.sp.material.rotation=t*2}
+  if(n.ko.gone&&n.ko.t>120){n.mesh.visible=true;n.mesh.rotation.set(0,0,0);try{n.mesh.position.copy(tw(n.tx,n.tz))}catch(e){}n.hp=3;n.ko=null;KOT.ko.splice(i,1)}}}
+{const _nl78=npcLife;npcLife=function(dt){_nl78(dt);for(const n of KOT.ko){const m=n.mesh;if(n.ko.gone){m.visible=false;continue}m.position.set(n.ko.pos.x,n.ko.pos.y+.22,n.ko.pos.z);m.rotation.set(0,n.ko.ry,Math.PI/2)}}}
+{const _ss78=shotStep;shotStep=function(dt){for(let i=SHOT.list.length-1;i>=0;i--){const s=SHOT.list[i];const n=npcHitTest(s.m.position,s.boom);if(n){scene.remove(s.m);SHOT.list.splice(i,1);try{poof(s.m.position,0xffe0b2)}catch(e){}npcHurt(n,s.dmg);if(s.boom)for(const o of NPCS)if(o!==n&&!o.ko&&o.mesh.visible&&o.mesh.position.distanceTo(n.mesh.position)<3.2)npcHurt(o,s.dmg)}}_ss78(dt);try{koStep(dt)}catch(e){console.warn(e)}}}
+/* Angriff auf Befehl: Quaxi geht hin und schießt (er lässt sich überreden) */
+const ATK={n:null,t:0,warned:false};
+function attackNpc(name){const n=typeof name==="object"?name:(qbNpc(qbNorm(String(name||"")))||null);if(!n){say(frog,"Wen meinsch? Den seh i grad net.");return false}
+ if(n.ko){say(frog,n.name.split(" ")[0]+" liegt scho am Bode.");return false}if(!wpRanged()){say(frog,"I hab koin Blaster ausgrüstet. Handy ▸ Blaster-Shop!");return false}if(ammo()<=0){say(frog,"Koi Munition mehr …");return false}
+ if(G.weg!=="gauner"&&!ATK.warned){ATK.warned=true;say(frog,"Echt jetzt? Des isch gar net nett … Na gut, wenn du meinsch.")}else say(frog,"Okay … uff "+n.name.split(" ")[0]+"!");
+ ATK.n=n;ATK.t=30;const[tx,tz]=tile(n.mesh.position);goTo(tx,tz,2,null);return true}
+function atkStep(dt){if(!ATK.n)return;ATK.t-=dt;const n=ATK.n;if(n.ko||ATK.t<=0||!n.mesh.visible||ammo()<=0){ATK.n=null;return}const d=n.mesh.position.distanceTo(frog.position);const R=(WPRANGED[wpRanged()]||[0,8])[1];if(d<Math.min(R,10)){Q.path=[];shotFire({m:n.mesh})}else if(!Q.path||!Q.path.length){const[tx,tz]=tile(n.mesh.position);goTo(tx,tz,2,null)}}
+{const _ws78=wildStep;wildStep=function(dt){_ws78(dt);try{atkStep(dt)}catch(e){}}}
+/* Tippen auf eine Person in der Ego-Perspektive = Schuss */
+{const rc=new T.Raycaster();R.domElement.addEventListener("pointerdown",ev=>{try{if(!POV.on||!wpRanged()||G.trip)return;const r=R.domElement.getBoundingClientRect();rc.setFromCamera(new T.Vector2((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1),cam);const ms=NPCS.filter(n=>!n.ko&&n.mesh.visible).map(n=>n.mesh);const hs=rc.intersectObjects(ms,true);if(hs.length){let o=hs[0].object;while(o&&!ms.includes(o))o=o.parent;const n=NPCS.find(x=>x.mesh===o);if(n)shotFire({m:n.mesh})}}catch(e){}},{passive:true})}
+/* ---- Post & Gericht ---- */
+const CTX=9000,CTZ=-9000;const CT={on:false,built:false,g:null,st:"idle",t:0,line:0,judge:null,pros:null,home:null,verdict:null};
+function ctFmt(ms){const d=new Date(ms);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function postAdd(title,text){G.post.unshift({t:Date.now(),from:"Amtsgericht Palmhafen",title,text,read:false});if(G.post.length>20)G.post.length=20;toast("📬 Neuer Brief: "+title+" (Handy ▸ Post)");try{phBadge()}catch(e){}try{save()}catch(e){}}
+function ctCharges(){const n=G.cases.length,cop=G.cases.some(c=>c.cop);return{n,cop,fine:60*n+(cop?120:0)}}
+function ctTick(){const now=Date.now();
+ if(G.jailUntil&&now>=G.jailUntil&&CT.on&&CT.st==="jail"){jailEnd();return}
+ if(G.cases.length&&!G.court&&now-G.cases[G.cases.length-1].t>90000){const c=ctCharges();G.court={due:now+20*60000,n:c.n,cop:c.cop,fine:c.fine,missed:0,warn:false};
+  postAdd("Vorladung zur Verhandlung","Sehr geehrter Herr Quaxi Frosch, gegen Sie wird wegen "+c.n+" Fall/Fällen von Körperverletzung"+(c.cop?" (davon gegen Polizei)":"")+" verhandelt. Termin: heute "+ctFmt(G.court.due)+" Uhr, Amtsgericht Palmhafen, Saal 1. Erscheinen Sie pünktlich, sonst drohen höhere Strafen und ein Haftbefehl.");try{say(frog,"Oh je, a Brief vom Gericht …")}catch(e){}}
+ const C=G.court;if(!C||CT.on)return;
+ if(!C.warn&&now>C.due-5*60000&&now<C.due){C.warn=true;toast("⚖️ In 5 Minuten: Gerichtstermin! Handy ▸ Post ▸ Zum Gericht")}
+ if(now>C.due+5*60000){C.missed++;C.fine*=2;C.due=now+15*60000;C.warn=false;addWanted(2,"Gerichtstermin verpasst");
+  if(C.missed>=2){C.warrant=true;postAdd("Haftbefehl","Sie sind zweimal nicht erschienen. Es wurde Haftbefehl erlassen. Die Polizei sucht Sie. Neuer Termin: "+ctFmt(C.due)+" Uhr. Die Strafe hat sich verdoppelt.")}
+  else postAdd("Zweite Vorladung – Strafe verdoppelt","Sie sind nicht zum Termin erschienen. Die Geldstrafe wurde auf "+C.fine+" Taler verdoppelt und Sie werden zur Fahndung ausgeschrieben. Neuer Termin: heute "+ctFmt(C.due)+" Uhr.")}}
+setInterval(()=>{try{ctTick()}catch(e){console.warn(e)}},5000);
+function ctBuild(){if(CT.built)return;CT.built=true;const g=new T.Group();g.position.set(CTX,0,CTZ);scene.add(g);CT.g=g;
+ const wood=0x8a5a34,dark=0x5b3a22,wall=0xe9e1d0;
+ g.add(pkBox(26,.2,30,0x9c6b43,-.2));
+ const fl=pkBox(26,.02,30,0xb07a4c,0);g.add(fl);
+ for(const[x,z,w,d]of[[0,-15,26,.4],[0,15,26,.4],[-13,0,.4,30],[13,0,.4,30]]){const m=pkBox(w,7,d,wall,0);m.position.x=x;m.position.z=z;g.add(m)}
+ for(const z of[-9,-3,3,9]){const win=pkBox(.1,3,2.2,0x9fd3ff,2.4);win.position.set(-12.75,0,z);win.position.y=2.4+1.5;g.add(win);const w2=win.clone();w2.position.x=12.75;g.add(w2)}
+ const bench=pkBox(10,1.6,2.4,dark,0);bench.position.set(0,0,-11);g.add(bench);const top=pkBox(10.4,.15,2.8,wood,1.6);top.position.set(0,0,-11);g.add(top);
+ const step=pkBox(10,.5,1.4,wood,0);step.position.set(0,0,-12.9);g.add(step);
+ const panel=pkBox(5,3,.15,0x3d5a80,2.4);panel.position.set(0,0,-14.7);g.add(panel);const sc=koSprite("⚖️");sc.scale.set(2.2,2.2,2.2);sc.position.set(0,5.2,-14.4);sc.material.depthTest=true;g.add(sc);
+ const dock=pkBox(3,1.1,2,wood,0);dock.position.set(-3,0,-3);g.add(dock);const dockIn=pkBox(2.4,1.12,1.4,0x6b4a2e,0);dockIn.position.set(-3,0,-3);g.add(dockIn);
+ const pro=pkBox(3,1.1,1.6,wood,0);pro.position.set(3.2,0,-4);g.add(pro);
+ const wit=pkBox(1.6,1.1,1.6,wood,0);wit.position.set(5,0,-8.5);g.add(wit);
+ for(let r=0;r<4;r++){const b=pkBox(14,.5,.9,dark,.0);b.position.set(0,0,3+r*2.4);g.add(b);const bk=pkBox(14,.9,.15,dark,.5);bk.position.set(0,0,3.5+r*2.4);g.add(bk)}
+ for(const x of[-9,9]){const l=new T.PointLight(0xfff1d6,.8,30);l.position.set(x,6,0);g.add(l)}
+ /* Zelle (Knast) hinten rechts, sichtbar durch Gitter */
+ const cf=pkBox(6,.05,5,0x8d8d8d,0);cf.position.set(9.5,0,11.6);g.add(cf);const bed=pkBox(1.2,.5,2.4,0x6d7a8a,0);bed.position.set(11.6,0,11.8);g.add(bed);const pil=pkBox(1,.2,.5,0xf0f0f0,.5);pil.position.set(11.6,0,12.7);g.add(pil);
+ const barM=new T.MeshLambertMaterial({color:0x444a52});for(let i=0;i<13;i++){const b=new T.Mesh(new T.CylinderGeometry(.05,.05,3.2,8),barM);b.position.set(6.5+i*.5,1.6,9.1);g.add(b)}for(let i=0;i<9;i++){const b=new T.Mesh(new T.CylinderGeometry(.05,.05,3.2,8),barM);b.position.set(6.5,1.6,9.1+i*.6);g.add(b)}const tb=pkBox(6.3,.12,.12,0x444a52,3.15);tb.position.set(9.5,0,9.1);g.add(tb);
+ try{CT.judge=makeHuman(0x1b1b1b,0x1b1b1b,0xdedede);CT.judge.position.set(CTX,.5,CTZ-12.9);scene.add(CT.judge);CT.pros=makeHuman(0x2c3e50,0x2c3e50,0x3b2a1a);CT.pros.position.set(CTX+3.2,0,CTZ-5.2);scene.add(CT.pros);CT.guard=makeHuman(0x1f3f7a,0x1f3f7a,0x2b1d10);CT.guard.position.set(CTX-5.2,0,CTZ-3);CT.guard.rotation.y=Math.PI/2;scene.add(CT.guard)}catch(e){console.warn(e)}
+ g.traverse(o=>{if(o.isMesh)o.receiveShadow=true})}
+function ctGo(){if(CT.on)return true;if(!G.court){say(frog,"I hab grad koin Gerichtstermin.");return false}if(G.trip||INS||PK.on||BA.on){say(frog,"Erscht heimkomme, dann gang i zum Gericht.");return false}
+ const now=Date.now();if(now<G.court.due-10*60000){say(frog,"Mei Termin isch erscht um "+ctFmt(G.court.due)+". Einlass ab "+ctFmt(G.court.due-10*60000)+".");return false}
+ toast("🚕 Zum Amtsgericht Palmhafen …");fadeSwap(()=>{ctBuild();CT.home=frog.position.clone();CT.on=true;document.body.classList.add("incourt");frog.position.set(CTX,0,CTZ+13);frog.visible=true;CT.st="walk";CT.t=0;CT.line=0;banner("⚖️ AMTSGERICHT PALMHAFEN · SAAL 1");try{diary("Musste vor Gericht ⚖️")}catch(e){}});return true}
+function ctSay(o,t,who){try{say(o,t,who,7)}catch(e){}}
+function ctCam(dt){let p,l;if(CT.st==="jail"){p=new T.Vector3(CTX+5,4.6,CTZ+3.5);l=new T.Vector3(CTX+9.8,.9,CTZ+11.6)}else if(CT.st==="walk"){p=frog.position.clone().add(new T.Vector3(3,5.5,7));l=frog.position.clone().add(new T.Vector3(0,.8,-2))}else{p=new T.Vector3(CTX+1,9,CTZ+12);l=new T.Vector3(CTX-.5,.8,CTZ-6)}if(!CT.cp){CT.cp=p.clone();CT.cl=l.clone()}const k=1-Math.exp(-dt*3);CT.cp.lerp(p,k);CT.cl.lerp(l,k);window.QX_CAMFIX={p:CT.cp,l:CT.cl}}
+function ctStep(dt){CT.t+=dt;const C=G.court;Q.hop=0;try{ctCam(dt)}catch(e){}
+ if(CT.judge){CT.judge.position.y=.5}
+ if(CT.st==="walk"){const to=new T.Vector3(CTX-3,0,CTZ-3);if(pkWalk(dt,to)){frog.rotation.y=Math.PI;CT.st="trial";CT.t=0;CT.line=0}return}
+ if(CT.st==="trial"){const c=ctCharges();const L=[
+  ()=>ctSay(CT.judge,"Die Verhandlung ist eröffnet. Angeklagt: Quaxi Frosch.","Richterin Hammer"),
+  ()=>ctSay(CT.pros,"Der Angeklagte hat "+(C?C.n:c.n)+" Person"+((C?C.n:c.n)>1?"en":"")+" mit einem Blaster umgehauen"+((C&&C.cop)?", darunter Polizei":"")+".","Staatsanwalt Streng"),
+  ()=>ctSay(CT.judge,"Herr Frosch, was sagen Sie dazu?","Richterin Hammer"),
+  ()=>ctSay(frog,G.weg==="gauner"?"I sag nix ohne mein Anwalt!":"Es tut mir echt leid. Des mach i nimmer."),
+  ()=>{CT.verdict=ctVerdict();ctSay(CT.judge,CT.verdict.text,"Richterin Hammer")},
+  ()=>ctApply()];
+  if(CT.t>CT.line*5.5&&CT.line<L.length){L[CT.line]();CT.line++}return}
+ if(CT.st==="jail"){const c=new T.Vector3(CTX+9.5,0,CTZ+11.6);const v=frog.position.clone().sub(c);if(v.length()>2.2||!CT.wt||CT.wt<0){CT.wt=4+Math.random()*4;CT.wto=c.clone().add(new T.Vector3((Math.random()-.5)*3.5,0,(Math.random()-.5)*2.5))}CT.wt-=dt;pkWalk(dt,CT.wto);jailHud();return}
+ if(CT.st==="leave"&&CT.t>3)ctLeave()}
+function ctVerdict(){const C=G.court||{n:G.cases.length,cop:false,fine:60*G.cases.length,missed:0};let mins=0,fine=C.fine;
+ if(C.n>=3||C.cop||C.missed>=1)mins=Math.min(15,3*C.n+(C.cop?3:0)+3*(C.missed||0));
+ if(G.weg!=="gauner"&&!C.missed&&C.n<3&&!C.cop){fine=Math.round(fine*.8)}
+ return{mins,fine,text:"Im Namen des Volkes: "+fine+" Taler Geldstrafe"+(mins?" und "+mins+" Minuten Haft":"")+". Die Sitzung ist geschlossen."}}
+function ctApply(){const V=CT.verdict;let mins=V.mins;const pay=Math.min(G.money,V.fine);G.money-=pay;const rest=V.fine-pay;if(rest>0){mins+=Math.ceil(rest/20);toast("💸 Nicht genug Geld: "+rest+" Taler werden zu "+Math.ceil(rest/20)+" Min. Ersatzhaft")}
+ G.cases=[];G.court=null;G.wanted=0;try{hud()}catch(e){}
+ if(mins>0)jailStart(mins);else{CT.st="leave";CT.t=0;ctSay(frog,"Puh. Nie wieder!")}try{save()}catch(e){}}
+function jailStart(mins,restore){if(!restore)G.jailUntil=Date.now()+mins*60000;const go=()=>{CT.st="jail";CT.wt=0;frog.position.set(CTX+9.5,0,CTZ+11.6);document.body.classList.add("injail");banner("🔒 IN HAFT");try{diary("Sitz im Knast 🔒")}catch(e){}};
+ if(!CT.on){fadeSwap(()=>{ctBuild();if(!CT.home)CT.home=frog.position.clone();CT.on=true;document.body.classList.add("incourt");go()})}else go();if(!restore)ctSay(frog,"Ab in d Zelle … "+mins+" Minute.");try{save()}catch(e){}}
+function jailEnd(){delete G.jailUntil;document.body.classList.remove("injail");const h=$("jailHud");if(h)h.style.display="none";CT.st="leave";CT.t=2;toast("🔓 Haft vorbei – du bisch frei!");ctSay(frog,"Endlich frei! Jetzt bin i brav.");try{save()}catch(e){}}
+function jailBail(){if(!G.jailUntil)return false;const m=Math.ceil((G.jailUntil-Date.now())/60000);const cost=m*30;if(!xmPay(cost)){say(frog,"Kaution koscht "+cost+" Taler, so viel hab i net.");return false}toast("💰 Kaution bezahlt: −"+cost+" Taler");jailEnd();return true}
+function jailHud(){let h=$("jailHud");if(!h){h=document.createElement("div");h.id="jailHud";h.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 120px);z-index:31;background:rgba(20,24,32,.72);color:#fff;border-radius:14px;padding:8px 14px;font:600 14px system-ui;display:flex;gap:10px;align-items:center;backdrop-filter:blur(8px)";h.innerHTML='<span id="jailT"></span><button id="jailB" style="border:0;border-radius:10px;padding:5px 10px;background:#ffb703;font-weight:700">Kaution</button>';document.body.appendChild(h);$("jailB").onclick=()=>jailBail()}h.style.display="flex";const s=Math.max(0,Math.ceil((G.jailUntil-Date.now())/1000));$("jailT").textContent="🔒 Knast noch "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0")+" · Kaution "+Math.ceil(s/60)*30+" Taler"}
+function ctLeave(){if(!CT.on)return;fadeSwap(()=>{CT.on=false;CT.st="idle";window.QX_CAMFIX=null;CT.cp=null;document.body.classList.remove("incourt","injail");const h=$("jailHud");if(h)h.style.display="none";if(CT.home)frog.position.copy(CT.home);frog.visible=true;try{save()}catch(e){}})}
+{const _s78=step;step=function(dt){if(CT.on){try{ctStep(dt)}catch(e){console.error(e)}return}_s78(dt)}}
+{const _ar78=arrest;arrest=function(){const w=G.court&&G.court.warrant;_ar78.apply(this,arguments);if(w){G.court.missed=Math.max(G.court.missed,1);toast("🚔 Haftbefehl vollstreckt – direkt vor Gericht");setTimeout(()=>{if(!CT.on){fadeSwap(()=>{ctBuild();CT.home=frog.position.clone();CT.on=true;document.body.classList.add("incourt");frog.position.set(CTX,0,CTZ+13);CT.st="walk";CT.t=0;CT.line=0})}},2500)}}}
+setTimeout(()=>{try{if(G.jailUntil&&G.jailUntil>Date.now())jailStart(0,true);else if(G.jailUntil)delete G.jailUntil}catch(e){console.warn(e)}},1500);
+/* Handy-App Post */
+function phPost(){const C=G.court;for(const p of G.post)p.read=true;try{phBadge()}catch(e){}
+ phSet("Post",'<div class="phHint">📬 Briefe und Mitteilungen an Quaxi.'+(C?' <br><b>⚖️ Gerichtstermin: '+ctFmt(C.due)+' Uhr</b> · Strafe bisher '+C.fine+' Taler'+(C.warrant?' · <b>Haftbefehl!</b>':''):'')+(G.jailUntil?'<br><b>🔒 Du sitzt in Haft.</b>':'')+'</div>'+
+ (C?'<button class="phRow" id="phCt"><b>⚖️ Zum Gericht fahren</b><small>Einlass 10 Min. vor dem Termin</small></button>':'')+(G.jailUntil?'<button class="phRow" id="phBail"><b>💰 Kaution zahlen</b><small>30 Taler pro Minute Resthaft</small></button>':'')+
+ '<div class="phList">'+(G.post.length?G.post.map(p=>'<div class="phRow" style="text-align:left"><b>✉️ '+p.title+'</b><small>'+p.from+' · '+ctFmt(p.t)+'</small><div style="font-size:12px;margin-top:4px;opacity:.85">'+p.text+'</div></div>').join(""):'<div class="phHint">Koi Post. Alles in Ordnung!</div>')+'</div>');
+ const b=$("phCt");if(b)b.onclick=()=>{phClose();ctGo()};const k=$("phBail");if(k)k.onclick=()=>{jailBail();phPost()}}
+{const i=APPS.findIndex(a=>a[1]==="Blaster-Shop");APPS.splice(i>=0?i+1:2,0,["📬","Post",()=>phPost()])}
+{const _pb78=phBadge;phBadge=function(){_pb78();try{const u=G.post.filter(p=>!p.read).length+(phG().unread||0);$("bPhone").textContent=u?"📱"+(u>9?"9+":u):"📱"}catch(e){}}}
+{const _ai78=aiTools;aiTools=function(){const a=_ai78();if(Array.isArray(a)){a.push({name:"gericht",description:"Gericht & Post: zum Gerichtstermin fahren (hin), Termin/Briefe anzeigen (status), Kaution zahlen (kaution).",inputSchema:{type:"object",properties:{was:{type:"string",enum:["hin","status","kaution"]}}},execute:i=>{const w=i&&i.was||"status";if(w==="hin")return ctGo()?"ok":"geht nicht";if(w==="kaution")return jailBail()?"ok":"geht nicht";try{phPost()}catch(e){}return G.court?"Termin "+ctFmt(G.court.due):"kein Termin"}},
+ {name:"angreifen",description:"Quaxi schießt mit dem Schaumstoff-Blaster auf eine Person, bis sie K.o. ist (Cartoon). Folgen: Fahndung, Krankenwagen, Gericht.",inputSchema:{type:"object",properties:{person:{type:"string"}}},execute:i=>attackNpc(i&&i.person)?"ok":"geht nicht"})}return a}}
+{TASKS.push({c:"⚖️ Gericht & Post",l:[["📬 Post anschauen","gericht",{was:"status"}],["⚖️ Zum Gerichtstermin","gericht",{was:"hin"}],["💰 Kaution zahlen","gericht",{was:"kaution"}]]})}
+{const _qc78=qbClause;qbClause=async function(raw){const t=qbNorm(String(raw));const R=async(n,a,m)=>{const r=await qbRun(n,a);await qb3Say(r,m);return true};
+ if(/kaution/.test(t))return R("gericht",{was:"kaution"},"Kaution!");
+ if(/(gericht|verhandlung|gerichtstermin|richter)/.test(t)&&!/(wann|was|status|brief|post)/.test(t))return R("gericht",{was:"hin"},"Ab zum Gericht!");
+ if(/(gericht|vorladung|haftbefehl|\bpost\b|briefe?\b|briefkasten)/.test(t))return R("gericht",{was:"status"},"Do isch dei Post.");
+ if((/(schie(ß|ss)|knall|baller|abknall|umhau|hau .* um|t(ö|oe)t|kill|umbring|erschie|angreif|abschie)/.test(t)||/\bgreif\w* .*\ban\b/.test(t))&&!/(tier|fuchs|zombie|wolf|b(ä|ae)r|wildschwein|schie(ß|ss)stand|fliege|insekt)/.test(t)){const n=qbNpc(t);if(n)return R("angreifen",{person:n.name},"Okay …")}
+ return await _qc78(raw)}}
+window.QX_KO={koStep,ctStep:dt=>ctStep(dt),KOT,npcKO,npcHurt,ambCall,attackNpc,CT,ctGo,ctTick,ctBuild,jailStart,jailEnd,jailBail,phPost,ctVerdict};
+
 
 window.QX44={HSH,hsBook,hsEnd,hsAvail,XM,xmGo,xmBuy,xmOpen,xmSeason,xmBuild,XMSPOT,XMC,TKS,LMX,tourReq,tourEnd,tourHere,tourOpen,buildTour,lm64,btLive,btNext,phKultur,get TOUR(){return TOUR},get HELA(){return HELA},navBoat,navBoatPlan,navBoatK,wPath,navIsle,BRET:()=>BRET,EV,EVV,BANDS,evAttend,evLeave,evLive,evNext,evAt,evStage,phEvents,evG,evPosters,get EVMU(){return EVMU},SD,stWatch,stTrain,stPlay,stLeave,stStartMatch,phFussball,fbG,fixtures,liveFix,STC,NV:()=>NV,navStart,navStop,navPlaces,phNavi,get MAR(){return MAR},mrStart,mrDinner,mrTour,phMarina,mrG,MRD,mrFleetShow,makeJetski,makeSpeedboat,makeSailYacht,makeMotorYacht,makeSuperYacht,makeHeli,get DV(){return DV},diveEnter,diveLeave,dvBuild,phBoerse,mkDetail,mkBuy,mkSell,get MK(){return MK},mkG,get CR(){return CR},get IPEOPLE(){return IPEOPLE},crimeGo,robStart,wpG,wpDraw,courierOrder,get COURIER(){return COURIER},phOnline,flatB,ruleChat:t=>ruleChat(t),get BUNK(){return BUNK},bunkEnter,bunkLeave,bunkTrans,hwPanel,hwG,get PH(){return PHM},buildPH,goInside,get LIMO(){return LIMO},limoGo,bookJet,limoMesh,get frog(){return frog},get plane(){return plane},get cam(){return cam},shopWindows,get TERM(){return TERM},termGo,get CAB(){return CAB},cabAct,setCabCam:v=>CABCAM=v,tripPh:()=>tripPh(),airTalk:n=>airTalk(n),npcBy,FW2:()=>FW2,lkwState,SCR,get FW(){return FW},firmaGate,shiftNow,firmaPhase,get G(){return G},get INS(){return INS},get F(){return F},Q,frog,QXB,bldgOf,goBldg,doorEnter,leaveInside,phHealth,phClose,drawMap,tw,setLife(v){lifeCD=v}};
 requestAnimationFrame(loop);
