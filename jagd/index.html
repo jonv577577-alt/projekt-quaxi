@@ -24,7 +24,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d2a1c;font-family:-a
 #tongue:active{transform:scale(.93)}
 #joy{position:fixed;width:120px;height:120px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);z-index:4;display:none;pointer-events:none}
 #knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.55)}
-#hint{position:fixed;left:16px;bottom:calc(env(safe-area-inset-bottom) + 40px);font-size:13px;font-weight:700;opacity:.75;z-index:3;pointer-events:none;max-width:52%}
+#hint{position:fixed;left:16px;bottom:calc(env(safe-area-inset-bottom) + 6px);font-size:13px;font-weight:700;opacity:.75;z-index:3;pointer-events:none;max-width:52%}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:7;overflow:hidden}
 .ft{position:absolute;font-weight:900;font-size:17px;text-shadow:0 2px 4px rgba(0,0,0,.6);animation:up 1.1s ease-out forwards;white-space:nowrap}
 @keyframes up{from{transform:translate(-50%,0) scale(.7);opacity:0}15%{transform:translate(-50%,-14px) scale(1.15);opacity:1}to{transform:translate(-50%,-70px) scale(1);opacity:0}}
@@ -60,7 +60,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d2a1c;font-family:-a
 <div id="world" class="glass"></div>
 <div id="boss" class="glass"><div id="bossN">👑 Boss</div><div class="bar"><i id="bossH"></i></div></div>
 <div id="combo"></div><div id="toast" class="glass"></div><div id="coach" class="glass"></div>
-<div id="hint">Links ziehen = laufen · 👅 = Zunge · oder direkt auf eine Fliege tippen</div>
+<div id="hint">Links: Joystick zum Laufen · Rechts wischen: Kamera drehen · Fliege antippen oder 👅</div>
 <div id="joy"><div id="knob"></div></div>
 <button id="tongue" aria-label="Zunge">👅</button>
 <div id="fx"></div>
@@ -207,11 +207,14 @@ let portal=null;function makePortal(){if(portal)return;portal=new T.Group();cons
 function dropPortal(){if(portal){scene.remove(portal);portal=null}}
 /* ================= Steuerung ================= */
 const IN={x:0,z:0},KEYS={};let joyId=null,jx=0,jy=0;
+let camYaw=0;const SM={x:0,z:0};
+function joyIdle(){const j=$("joy");j.style.left="26px";j.style.top=(innerHeight-190)+"px";j.style.display="block";j.style.opacity=.35;$("knob").style.transform="translate(0,0)"}setTimeout(joyIdle,50);addEventListener("resize",()=>{if(joyId===null)joyIdle()});
 addEventListener("keydown",e=>{KEYS[e.key.toLowerCase()]=1;if(e.key===" "){shoot();e.preventDefault()}});addEventListener("keyup",e=>{KEYS[e.key.toLowerCase()]=0});
 const joy=$("joy"),knob=$("knob");
-cv.addEventListener("pointerdown",e=>{ac();if(e.clientX<innerWidth*.5&&joyId===null){joyId=e.pointerId;jx=e.clientX;jy=e.clientY;joy.style.left=(jx-60)+"px";joy.style.top=(jy-60)+"px";joy.style.display="block";knob.style.transform="translate(0,0)";cv.setPointerCapture(e.pointerId);G.tut=Math.max(G.tut,1);coach()}else{tapFly(e.clientX,e.clientY)}});
-cv.addEventListener("pointermove",e=>{if(e.pointerId!==joyId)return;let dx=e.clientX-jx,dy=e.clientY-jy;const L=Math.hypot(dx,dy),m=48;if(L>m){dx*=m/L;dy*=m/L}knob.style.transform=`translate(${dx}px,${dy}px)`;IN.x=dx/m;IN.z=dy/m});
-const jEnd=e=>{if(e.pointerId!==joyId)return;joyId=null;IN.x=IN.z=0;joy.style.display="none"};cv.addEventListener("pointerup",jEnd);cv.addEventListener("pointercancel",jEnd);
+let rotId=null,rx0=0,ry0=0,rMoved=false;
+cv.addEventListener("pointerdown",e=>{ac();if(e.clientX<innerWidth*.5&&joyId===null){joyId=e.pointerId;jx=e.clientX;jy=e.clientY;joy.style.left=(jx-60)+"px";joy.style.top=(jy-60)+"px";joy.style.display="block";joy.style.opacity=1;knob.style.transform="translate(0,0)";cv.setPointerCapture(e.pointerId)}else if(rotId===null){rotId=e.pointerId;rx0=e.clientX;ry0=e.clientY;rMoved=false;cv.setPointerCapture(e.pointerId)}});
+cv.addEventListener("pointermove",e=>{if(e.pointerId===rotId){const dx=e.clientX-rx0;if(Math.abs(dx)>10||rMoved){rMoved=true;camYaw-=dx*.0085;rx0=e.clientX;ry0=e.clientY}return}if(e.pointerId!==joyId)return;let dx=e.clientX-jx,dy=e.clientY-jy;const L=Math.hypot(dx,dy),m=48;if(L>m){dx*=m/L;dy*=m/L}knob.style.transform=`translate(${dx}px,${dy}px)`;IN.x=dx/m;IN.z=dy/m});
+const jEnd=e=>{if(e.pointerId===rotId){rotId=null;if(!rMoved)tapFly(e.clientX,e.clientY);return}if(e.pointerId!==joyId)return;joyId=null;IN.x=IN.z=0;joyIdle()};cv.addEventListener("pointerup",jEnd);cv.addEventListener("pointercancel",jEnd);
 $("tongue").addEventListener("pointerdown",e=>{e.preventDefault();ac();shoot()});
 /* ================= Zunge ================= */
 const TG={st:0,t:0,len:0,target:null,dir:new T.Vector3(),hit:false,carry:null};
@@ -265,9 +268,9 @@ $("mSnd").onclick=()=>{G.snd=G.snd?0:1;$("mSnd").textContent="🔊 Ton: "+(G.snd
 $("mHelp").onclick=()=>{$("dMenu").classList.remove("on");paused=false;G.tut=0;coach()};
 const goFree=()=>{save();location.href="../"};$("mFree").onclick=goFree;$("mFree2").onclick=goFree;
 let bossFly=null;function bossUi(){if(!bossFly)return;$("bossN").textContent="👑 "+bossFly.d[0];$("bossH").style.width=(bossFly.hp/bossFly.maxhp*100)+"%"}
-function travel(i){FL.slice().forEach(killFly);dropPortal();bossFly=null;$("boss").style.display="none";G.world=i;buildWorld(i);frog.position.set(0,0,6);frog.rotation.y=Math.PI;camPos.set(0,9,18);if(G.boss[i]&&i<WORLDS.length-1&&G.unl>i+1)makePortal();hud();save();toast(WORLDS[i].ic+" Willkommen in: "+WORLDS[i].n)}
+function travel(i){FL.slice().forEach(killFly);dropPortal();bossFly=null;$("boss").style.display="none";G.world=i;buildWorld(i);frog.position.set(0,0,6);frog.rotation.y=Math.PI;camYaw=0;camPos.set(0,8.2,16.5);if(G.boss[i]&&i<WORLDS.length-1&&G.unl>i+1)makePortal();hud();save();toast(WORLDS[i].ic+" Willkommen in: "+WORLDS[i].n)}
 /* ================= Anleitung ================= */
-const COACH=["👈 Zieh links auf dem Bildschirm, um Quaxi laufen zu lassen.","👅 Tipp auf den Zungen-Knopf oder direkt auf eine Fliege, um sie zu schnappen.","🛒 Super! Mit Münzen kaufst du oben Upgrades. Probier eins aus!"];
+const COACH=["👈 Zieh mit dem Daumen links, um Quaxi laufen zu lassen. Nach oben ziehen = von dir weg.","👅 Tipp auf den Zungen-Knopf oder direkt auf eine Fliege, um sie zu schnappen.","🛒 Super! Mit Münzen kaufst du oben Upgrades. Tipp: Rechts wischen dreht die Kamera."];
 function coach(){const c=$("coach");if(G.tut<COACH.length){c.textContent=COACH[G.tut];c.style.display="block"}else c.style.display="none";$("hint").style.display=G.tut>=3?"none":"block"}
 /* ================= Offline-Fortschritt ================= */
 function offline(){const away=Math.min(8*3600,(Date.now()-(G.last||Date.now()))/1000);G.last=Date.now();if(away<60)return;const W=WORLDS[G.world];
@@ -279,15 +282,17 @@ function groundH(x,z){const d=Math.hypot(x,z);let h=Math.sin(x*.07)*Math.cos(z*.
 function step(dt){const W=WORLDS[G.world];
  // Bewegung
  let mx=IN.x+((KEYS.d||KEYS.arrowright)?1:0)-((KEYS.a||KEYS.arrowleft)?1:0),mz=IN.z+((KEYS.s||KEYS.arrowdown)?1:0)-((KEYS.w||KEYS.arrowup)?1:0);
- // Kamera-relative Richtung
- const cy=Math.atan2(frog.position.x-camPos.x,frog.position.z-camPos.z);let moving=Math.hypot(mx,mz)>.12;
- if(!moving&&frog.userData.goal&&FL.includes(frog.userData.goal)){const v=frog.userData.goal.g.position.clone().sub(frog.position);if(canReach(frog.userData.goal)){shoot(frog.userData.goal);frog.userData.goal=null}else{const a=Math.atan2(v.x,v.z);mx=Math.sin(a-cy);mz=-Math.cos(a-cy);moving=true}}
+ if(KEYS.q)camYaw+=dt*2;if(KEYS.e)camYaw-=dt*2;
+ SM.x+=(mx-SM.x)*Math.min(1,dt*14);SM.z+=(mz-SM.z)*Math.min(1,dt*14);mx=SM.x;mz=SM.z;
+ const cs=Math.cos(camYaw),sn=Math.sin(camYaw);let wx=cs*mx+sn*mz,wz=-sn*mx+cs*mz;let moving=Math.hypot(wx,wz)>.12;
+ if(moving)frog.userData.goal=null;
+ if(!moving&&frog.userData.goal&&FL.includes(frog.userData.goal)){const v=frog.userData.goal.g.position.clone().sub(frog.position);v.y=0;if(canReach(frog.userData.goal)){shoot(frog.userData.goal);frog.userData.goal=null}else{v.normalize();wx=v.x;wz=v.z;moving=true}}
  const hungry=G.hunger<=0;const sp=ST.move()*(hungry?.55:1);
- if(moving){const L=Math.min(1,Math.hypot(mx,mz));const a=Math.atan2(mx,-mz)+cy;frog.userData.face=a;frog.userData.hop=(frog.userData.hop||0)+dt*(5+sp*.6);const nx=frog.position.x+Math.sin(a)*sp*L*dt,nz=frog.position.z+Math.cos(a)*sp*L*dt;frog.position.x=nx;frog.position.z=nz;if(G.tut===0){G.tut=1;coach()}}
+ if(moving){const L=Math.min(1,Math.hypot(wx,wz));const a=Math.atan2(wx,wz);frog.userData.face=a;frog.userData.hop=(frog.userData.hop||0)+dt*(5+sp*.6);const nx=frog.position.x+Math.sin(a)*sp*L*dt,nz=frog.position.z+Math.cos(a)*sp*L*dt;frog.position.x=nx;frog.position.z=nz;if(G.tut===0&&!frog.userData.goal){G.tut=1;coach()}}
  else frog.userData.hop=0;
  for(const [x,z,r] of COLL){const dx=frog.position.x-x,dz=frog.position.z-z,d=Math.hypot(dx,dz),rr=r+.8;if(d<rr&&d>1e-4){frog.position.x=x+dx/d*rr;frog.position.z=z+dz/d*rr}}
  const L=Math.hypot(frog.position.x,frog.position.z);if(L>RAD-1){frog.position.x*=(RAD-1)/L;frog.position.z*=(RAD-1)/L}
- let dr=frog.userData.face-frog.rotation.y;dr=Math.atan2(Math.sin(dr),Math.cos(dr));frog.rotation.y+=dr*Math.min(1,dt*10);
+ let dr=frog.userData.face-frog.rotation.y;dr=Math.atan2(Math.sin(dr),Math.cos(dr));frog.rotation.y+=dr*Math.min(1,dt*14);
  const hp=frog.userData.hop,hy=moving?Math.abs(Math.sin(hp))*.55:0;frog.position.y=groundH(frog.position.x,frog.position.z)+hy;
  const t=performance.now()/1000;F.B.scale.set(1+Math.sin(t*2.2)*.015,1-Math.sin(t*2.2)*.02+(moving?Math.cos(hp*2)*.05:0),1);
  F.legs.forEach((l,i)=>{l.rotation.x=moving?Math.sin(hp)*.7*(i?1:1):0});F.arms.forEach((a,i)=>{a.rotation.x=moving?-Math.sin(hp)*.5:Math.sin(t*1.3+i)*.05});
@@ -317,8 +322,8 @@ function step(dt){const W=WORLDS[G.world];
  // Portal
  if(portal){portal.userData.r.rotation.z+=dt;portal.userData.d.material.opacity=.45+Math.sin(t*3)*.15;portal.lookAt(cam.position.x,0,cam.position.z);portal.userData.age+=dt;if(portal.userData.age>2&&frog.position.distanceTo(portal.position)<2.2&&G.unl>G.world+1){travel(G.world+1)}}
  // Kamera: hinter/über Quaxi, ruhig nachgeführt
- const back=frog.rotation.y+Math.PI;const want2=new T.Vector3(frog.position.x+Math.sin(back)*9.5,frog.position.y+6.2,frog.position.z+Math.cos(back)*9.5);
- camPos.lerp(want2,Math.min(1,dt*(moving?2.2:1.2)));cam.position.copy(camPos);camLook.lerp(new T.Vector3(frog.position.x+Math.sin(frog.rotation.y)*2.5,frog.position.y+1.4,frog.position.z+Math.cos(frog.rotation.y)*2.5),Math.min(1,dt*4));cam.lookAt(camLook);
+ const gy=groundH(frog.position.x,frog.position.z);const want2=new T.Vector3(frog.position.x+Math.sin(camYaw)*10.5,gy+8.2,frog.position.z+Math.cos(camYaw)*10.5);
+ camPos.lerp(want2,Math.min(1,dt*7));cam.position.copy(camPos);camLook.lerp(new T.Vector3(frog.position.x,gy+1.3,frog.position.z),Math.min(1,dt*9));cam.lookAt(camLook);
  sun.position.set(frog.position.x+18,30,frog.position.z+12);sun.target.position.copy(frog.position);
  hudT-=dt;if(hudT<=0){hudT=.5;hud()}}
 let hudT=0;
@@ -326,5 +331,5 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!paused&&!
 const started={no:true};
 $("mStart").onclick=()=>{ac();$("menu").style.display="none";started.no=false;coach();offline()};
 buildWorld(G.world);if(G.boss[G.world]&&G.world<WORLDS.length-1&&G.unl>G.world+1)makePortal();hud();requestAnimationFrame(loop);
-window.QXJ={G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
+window.QXJ={get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
 </script></body></html>
