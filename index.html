@@ -385,7 +385,8 @@ const VERSIONS=[
 {n:66,d:"12.12.2026, 11:45",neu:["🚁 Heli-Rundflug mit Chauffeur buchbar – in Washington und Berlin für 90 Taler","👨‍✈️ Der Pilot begrüßt Quaxi, er steigt sichtbar ein, der Heli hebt ab, kreist über dem Wahrzeichen und landet auf dem Stadtplatz","🎥 Mitflieg-Kamera hinter dem Heli; buchen per Chat („Rundflug“, „Heli“) oder im Handy: Events → 🏛️ Kultur"]},
 {n:67,d:"12.12.2026, 13:30",neu:["🏙️ Neue Stadtgrafik: echte 3D-Gebäude und Hochhäuser aus dem Kenney-Paket (frei nutzbar, CC0) in der Heimatstadt und in allen Reisezielen","🚶 Animierte Menschen mit echtem Laufzyklus in den Städten und auf dem Weihnachtsmarkt","🛟 Wenn die neuen Modelle nicht laden, bleibt automatisch die alte Grafik"]},
 {n:68,d:"12.12.2026, 14:20",neu:["🎢 Neuer Froschland-Park: Freizeitpark mit Eingang, Kasse und Themenbereichen (Italien, Holland, Raumfahrt, Griechenland)","⚡ Achterbahn „Blitz-Frosch“ mit Lift-Hügel und Abfahrt – Quaxi steigt ein und fährt mit, die Kamera fährt mit","🎡 Riesenrad, Karussell mit Pferdchen, Wildwasserbahn, Pommes-, Eis- und Limo-Stände; im Advent Winterzauber mit Christbaum","🕘 Öffnungszeiten wie bei echten Parks: Sommer April–Anfang Nov 9–18 Uhr, Winter 28. Nov–10. Jan 11–19 Uhr · Eintritt 52 Taler · Handy ▸ Kultur oder im Chat „Freizeitpark“"]},
-{n:69,d:"12.12.2026, 15:10",neu:["🧠 Quaxi versteht dich jetzt auch ohne Claude viel besser: eingebautes Sprachverständnis mit über 40 Befehlen","✍️ Tippfehler, Schwäbisch („i gang schaffa“) und ganze Sätze („kannst du bitte in die Mine gehen?“) werden verstanden","🔗 Mehrere Befehle auf einmal: „geh an den Strand und dann fang Fliegen“","❓ Fragen wie „Wie geht's?“, „Wie viel Geld hast du?“, „Wie spät ist es?“ oder „Was kannst du?“ beantwortet er"]}];
+{n:69,d:"12.12.2026, 15:10",neu:["🧠 Quaxi versteht dich jetzt auch ohne Claude viel besser: eingebautes Sprachverständnis mit über 40 Befehlen","✍️ Tippfehler, Schwäbisch („i gang schaffa“) und ganze Sätze („kannst du bitte in die Mine gehen?“) werden verstanden","🔗 Mehrere Befehle auf einmal: „geh an den Strand und dann fang Fliegen“","❓ Fragen wie „Wie geht's?“, „Wie viel Geld hast du?“, „Wie spät ist es?“ oder „Was kannst du?“ beantwortet er"]},
+{n:70,d:"12.12.2026, 16:30",neu:["🧠 Quaxi-Hirn 2: versteht viel mehr Wörter, Wortformen und Umschreibungen","💬 Smalltalk: Witze, Gefühle, Fragen über Quaxi, Rucksack, Tagebuch, Rechnen","🔁 „nochmal“, „ja“/„nein“ auf seine Vorschläge","🟢 Antippbare Vorschläge im Verlauf","✅ Kein „versteh i net“ mehr: Quaxi macht immer das Sinnvollste"]}];
 const V=VERSIONS[VERSIONS.length-1];
 const $=id=>document.getElementById(id);
 if(!window.THREE){$("lp").textContent="Die 3D-Grafik konnte nicht geladen werden. Bitte später nochmal öffnen.";return}
@@ -754,7 +755,7 @@ const bubs=[];const v3=new T.Vector3();
 const SWB=[[/\bHallo\b/g,"Grüß Gott"],[/\bhallo\b/g,"grüß Gott"],[/\bTschüss\b/gi,"Ade"],[/\bnicht\b/g,"net"],[/\bNicht\b/g,"Net"],[/\bnichts\b/g,"nix"],[/\bist\b/g,"isch"],[/\bIst\b/g,"Isch"],[/\bbist\b/g,"bisch"],[/\bhast\b/g,"hosch"],[/\bhat\b/g,"hot"],[/\bhabe\b/g,"hab"],[/\bhaben\b/g,"hen"],
 [/\bich\b/g,"i"],[/\bIch\b/g,"I"],[/\bwir\b/g,"mir"],[/\bWir\b/g,"Mir"],[/\beinen\b/g,"en"],[/\beinem\b/g,"ama"],[/\beine\b/g,"a"],[/\bein\b/g,"a"],[/\bEin(e)?\b/g,"A"],[/\bkeine?n?\b/g,"koi"],[/\bKeine?n?\b/g,"Koi"],[/\bdas\b/g,"des"],[/\bDas\b/g,"Des"],
 [/\bauch\b/g,"au"],[/\bmal\b/g,"mol"],[/\bgut\b/g,"guad"],[/\bGut\b/g,"Guad"],[/\bsehr\b/g,"arg"],[/\bja\b/g,"jo"],[/\bJa\b/g,"Jo"],[/\bnein\b/gi,"noi"],[/\bschön\b/g,"schee"],[/\bgehe?\b/g,"gang"],[/\bgehen\b/g,"ganga"],[/\bgeht\b/g,"goht"],[/\bgeht's\b/g,"goht's"],
-[/\barbeiten\b/g,"schaffa"],[/\barbeite\b/g,"schaff"],[/\bsparen\b/g,"spara"],[/\bspare\b/g,"spar"],[/\bklein\b/g,"kloi"],[/\bheute\b/g,"heit"],[/\bHeute\b/g,"Heit"],[/\bjetzt\b/g,"jetzetle"],[/\bJetzt\b/g,"Jetzetle"],[/\bwas\b/g,"was"],[/\betwas\b/g,"ebbes"],
+[/\barbeiten\b/g,"schaffa"],[/\barbeite\b/g,"schaff"],[/\bsparen\b/g,"spara"],[/\bspare\b/g,"spar"],[/\bklein\b/g,"kloi"],[/\bheute\b/g,"heit"],[/\bHeute\b/g,"Heit"],[/\bjetzt\b/g,"jetzt"],[/\bJetzt\b/g,"Jetzt"],[/\bwas\b/g,"was"],[/\betwas\b/g,"ebbes"],
 [/\bnoch\b/g,"no"],[/\bschon\b/g,"scho"],[/\bmachen\b/g,"macha"],[/\bsuchen\b/g,"sucha"],[/\bkommen\b/g,"komma"],[/\bkommt\b/g,"kommt"],[/\bschauen\b/g,"gucka"],[/\bschau\b/g,"guck"],[/\bMädchen\b/g,"Mädle"],[/\bHaus\b/g,"Häusle"],[/\bauf\b/g,"uff"],[/\bAuf\b/g,"Uff"],
 [/\bwieder\b/g,"widder"],[/\bdenn\b/g,"denn"],[/\bmüde\b/g,"miad"],[/\bMüde\b/g,"Miad"],[/\bkaufen\b/g,"kaufa"],[/\bfinden\b/g,"finda"],[/\bfangen\b/g,"fanga"],[/\bwarum\b/g,"worum"],[/\bmein\b/g,"mei"],[/\bMein\b/g,"Mei"],[/\bmeine\b/g,"mei"],[/\bdein\b/g,"dei"],[/\bsein\b/g,"sei"],[/\bDanke\b/g,"Merci"],[/\bWarum\b/g,"Worum"],[/\bweißt du\b/g,"weisch"],[/\bWeißt du\b/g,"Weisch"],[/\bhabe ich\b/g,"hab i"],[/\bbin ich\b/g,"bin i"],[/\bkann ich\b/g,"ka i"],[/\bkann\b/g,"ka"],[/\bzwei\b/g,"zwoi"],[/\bdrei\b/g,"drei"],[/\bzu Hause\b/g,"dahoim"],[/\bnach Hause\b/g,"hoim"],[/\bKartoffeln?\b/g,"Grombiera"],[/\bBrötchen\b/g,"Weckle"],[/\bmüssen\b/g,"miasset"],[/\bglaube\b/g,"glaub"],[/\bgesehen\b/g,"g'sehe"],[/\bgemacht\b/g,"g'macht"],[/\bgefunden\b/g,"g'funda"],[/\bvielleicht\b/g,"vielleicht"],[/\bnichts\b/g,"nix"],[/\bfertig\b/g,"fertig"],[/\bsofort\b/g,"glei"],[/\bgleich\b/g,"glei"],[/\bSchnecken\b/g,"Schnecka"],
 [/\b([A-ZÄÖÜ][a-zäöüß]{2,})chen\b/g,"$1le"]];
@@ -762,7 +763,7 @@ const SWB_END=[" Gell?"," Heidenei!"," Ha noi!"," Des basst scho."];
 function schwaeb(t){let r=t;for(const [a,b] of SWB)r=r.replace(a,b);if(/\.$/.test(r)&&Math.random()<.18)r=r+SWB_END[Math.floor(Math.random()*SWB_END.length)];return r}
 function diaBtn(){$("bDia").textContent=G.dia===false?"🇩🇪 HOCHDEUTSCH":"🥨 SCHWÄBISCH"}
 $("bDia").onclick=e=>{e.stopPropagation();G.dia=G.dia===false;diaBtn();save();say(frog,G.dia===false?"Jetzt rede ich wieder Hochdeutsch.":"So, jetzt schwätz ich wie dahoim am See!")};
-let RAWSAY=false;function say(obj,text,who,sec){if(G.dia!==false&&!RAWSAY)text=schwaeb(text);const old=bubs.find(b=>b.obj===obj);const minShow=old?Math.max(4500,(old.until-old.t0)*.75):0;
+let RAWSAY=false;function say(obj,text,who,sec){if(G.dia!==false&&!RAWSAY)text=schwaeb(text);if(obj===frog&&window.QX_INCHAT>0){const u=obj.userData;u.sq=[];if(u.sqT){clearTimeout(u.sqT);u.sqT=0}window.QX_PRI=performance.now()+7000;return sayNow(obj,text,who,sec)}if(obj===frog&&window.QX_PRI&&performance.now()<window.QX_PRI){const u=obj.userData;u.sq=u.sq||[];if(u.sq.length<2)u.sq.push([text,who,sec]);if(!u.sqT)u.sqT=setTimeout(function nx(){u.sqT=0;const q=u.sq.shift();if(q){sayNow(obj,q[0],q[1],q[2]);if(u.sq.length)u.sqT=setTimeout(nx,5000)}},window.QX_PRI-performance.now()+50);return}const old=bubs.find(b=>b.obj===obj);const minShow=old?Math.max(4500,(old.until-old.t0)*.75):0;
 if(old&&performance.now()<old.t0+minShow){const u=obj.userData;u.sq=u.sq||[];if(u.sq.length>=2){if(/^(Hack|Tock|Schnapp|Klong)/i.test(text))return;u.sq.shift()}u.sq.push([text,who,sec]);
 if(!u.sqT){u.sqT=setTimeout(function nx(){u.sqT=0;const q=u.sq.shift();if(q){u.sq.length&&(u.sqT=setTimeout(nx,Math.max(4500,6000)));sayNow(obj,q[0],q[1],q[2])}},old.t0+minShow-performance.now()+50)}return}
 return sayNow(obj,text,who,sec,old)}
@@ -817,7 +818,7 @@ function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type
 function voiceBtn(){$("bVoice").textContent=!G.voice?"🔇":G.vmode==="claude"?"🗣️":"🎵"}
 $("bVoice").onclick=()=>{unlockAudio();
 if(!G.voice&&TTS){G.voice=true;G.vmode="claude";ttsErrN=0;toast("🗣️ Stimme an"+(G.dia!==false?" (Schwäbisch)":"")+". Hörst du nichts? Lautlos-Schalter am iPhone prüfen und lauter drehen.");
-try{TTS.stop()}catch(e){}ttsQ=0;const hi=G.dia!==false?"Grüß Gott! Hörsch mi jetzetle?":"Hallo! Hörst du mich jetzt?";logLine("Quaxi",hi,"q");TTS.speak(hi,{voice:"rounded",language:"de"}).then(()=>logLine(null,"✅ Stimme läuft","ev")).catch(ttsErr)}
+try{TTS.stop()}catch(e){}ttsQ=0;const hi=G.dia!==false?"Grüß Gott! Hörsch mi jetzt?":"Hallo! Hörst du mich jetzt?";logLine("Quaxi",hi,"q");TTS.speak(hi,{voice:"rounded",language:"de"}).then(()=>logLine(null,"✅ Stimme läuft","ev")).catch(ttsErr)}
 else if(!G.voice||G.vmode==="claude"){G.voice=true;G.vmode="laute";try{TTS&&TTS.stop()}catch(e){}ttsQ=0;toast(!TTS&&!G.voice?"🎵 Eine echte Stimme gibt es hier leider nicht, nur kurze Laute":"🎵 Nur kurze Laute");croak();emote("Hallo!","frog");
 logLine(null,"Hörst du keinen Quak? Dann steht das iPhone auf lautlos (Schalter links) oder ist zu leise.","ev")}
 else{G.voice=false;try{TTS&&TTS.stop()}catch(e){}ttsQ=0;toast("🔇 Ton aus")}voiceBtn();save()};
@@ -4857,6 +4858,137 @@ async function qbChat(text){const parts=String(text).split(/\s*(?:,|;| und dann 
   if(QB.unk>1)toast("💡 Tipp: „geh angeln“, „flieg nach Rom“, „iss Pizza“, „Freizeitpark“ oder „was kannst du?“");});
  return true}}
 window.QX_QB={qbNorm,qbChat,qbClause,qbAnswer};
+/* ===== V70: Quaxi-Hirn 2 – großes Sprachverständnis: Wortstämme, Synonyme, Zusammenhang, Smalltalk, macht IMMER etwas Sinnvolles ===== */
+const QB2={lastCmd:null,lastPlace:null,ask:null,mem:[]};
+function qb2Stem(w){if(w.length<5)return w;for(const e of["ungen","ung","heit","keit","chen","lein","ern","en","er","es","em","st","e","n","t","s"])if(w.length-e.length>=4&&w.endsWith(e))return w.slice(0,-e.length);return w}
+function qb2Words(s){return s.split(" ").filter(Boolean)}
+/* Lexikon: Absicht → [Werkzeug, Argumente, Antwort, Wörter (Wortstämme/Phrasen)] */
+const QB2L=[
+ ["aktion",{id:"job"},"Okay, i geh schaffa!","arbeit schaff job geld verdien schicht paket liefer post zustell malocht kohle mach geld mach jobb beruf"],
+ ["aktion",{id:"postin"},"I geh zur Postbotin Pia.","postbotin pia briefe post amt"],
+ ["aktion",{id:"bike"},"Ab aufs Fahrrad!","fahrrad radl radfahr velo rad fahr bike radtour"],
+ ["aktion",{id:"fish"},"I geh angeln!","angel fisch angl köder steg rute fang fisch felchen barsch hecht"],
+ ["aktion",{id:"mine"},"Ab in die Mine!","mine graben grab bergwerk diamant erz kristall spitzhack farm schürf stollen untertag kohle abbau gold such edelstein"],
+ ["aktion",{id:"jungle"},"I geh in den Dschungel!","dschungel jungle urwald wald busch machete lian baum tropen"],
+ ["aktion",{id:"quests"},"I schau, wer Hilfe braucht.","aufgab auftrag quest hilf helf mission nebenquest erledig"],
+ ["aktion",{id:"harbor"},"Ab zum Hafen!","hafen kai mole schiff anleger"],
+ ["aktion",{id:"beach"},"Ab an den Strand!","strand sand sonn muschel bad meer küste ufer sonnenbad"],
+ ["aktion",{id:"island"},"Auf zur Schatzinsel!","insel schatzinsel schatz segel piraten schatzkart"],
+ ["aktion",{id:"bugs"},"Fliegen fangen, lecker!","fliegen fang insekt fliege mück käfer zunge jag schnapp"],
+ ["aktion",{id:"village"},"I geh ins Froschdorf.","dorf froschdorf hütte opa nachbar"],
+ ["aktion",{id:"city"},"Ab in die Stadt!","stadt palmhafen innenstadt city zentrum straß hochhaus"],
+ ["aktion",{id:"explore"},"I geh auf Entdeckungstour!","erkund entdeck rumlauf umschau spazier abenteu wander herum lauf weg geh raus erforsch schau dich um tour"],
+ ["aktion",{id:"home"},"I geh hoim.","nach hause heim zuhaus wohnung daheim haus bett"],
+ ["aktion",{id:"farm"},"Ab auf den Acker!","bauernhof acker feld bauer traktor hof land landwirt"],
+ ["ernten",{},"I geh ernten!","ernt erntet ernte einhol"],
+ ["aktion",{id:"rest"},"Gähn … i leg mi a bissle hin.","schlaf ausruh pause müd nickerch penn ruh dich aus erhol leg dich hin chill entspann"],
+ ["aktion",{id:"drink"},"I hol mir was zu trinken.","trink durst wasser durstig"],
+ ["aktion",{id:"gym"},"Ab ins Frosch-Gym!","fitness trainier training gym sport muskel pump kraft hantel jogg lauf training work out workout stark werd"],
+ ["aktion",{id:"cafe"},"I geh ins Café.","cafe café kaffee kuchen cappuccino latte"],
+ ["aktion",{id:"shop"},"I geh einkaufen.","einkauf laden supermarkt shopp lebensmittel markt besorg"],
+ ["aktion",{id:"firma"},"I schau mir die Firma an.","firma lager logistik stapler fabrik büro unternehm konzern"],
+ ["aktion",{id:"diner"},"I geh essen!","diner restaurant essen geh imbiss lokal gaststätt pizzeria"],
+ ["aktion",{id:"police"},"I geh zur Polizei.","polizei polizist wache revier anzeig"],
+ ["aktion",{id:"drive"},"Brumm brumm!","auto fahr autofahr rumfahr spritztour cruisen fahr rum gas geb"],
+ ["aktion",{id:"cars"},"I schau beim Autohändler.","autohändl autohaus kalle händl"],
+ ["aktion",{id:"estate"},"I schau beim Makler.","makler immobili hauskauf"],
+ ["aktion",{id:"fly"},"Ab zum Flughafen!","flughafen flieger flugzeug airport abflug"],
+ ["aktion",{id:"eat"},"I hab Hunger, i ess was!","hunger hungrig was ess futter mampf mahlzeit fress"],
+ ["freizeitpark",{was:"hinfahren"},null,"freizeitpark froschland europapark achterbahn riesenrad karussell wildwasser vergnügungspark rummel kirmes jahrmarkt"],
+ ["weihnachtsmarkt",{kaufen:"nix"},null,"weihnachtsmarkt christkindl punsch glühwein advent"],
+ ["konzert",{aktion:"hingehen"},null,"konzert band live musik festival bühne party feier club disco tanz"],
+ ["fussball",{aktion:"zuschauen"},null,"fussball stadion fußball spiel kick tor schiess liga match"],
+ ["fussball",{aktion:"training"},null,"fussball training fußballtraining kick üb"],
+ ["tauchen",{aktion:"abtauchen",ort:"see"},null,"tauch unterwasser schnorchel schwimm see bodensee"],
+ ["tauchen",{aktion:"abtauchen",ort:"meer"},null,"meer tauch korall riff delfin wal schildkröt"],
+ ["marina",{aktion:"info"},null,"yacht jacht marina jetski speedboot boot motorboot superyacht"],
+ ["marina",{aktion:"rundflug"},null,"hubschrauber helikopter heli rundflug"],
+ ["marina",{aktion:"dinner"},null,"dinner seeperle schiffsrestaurant candlelight"],
+ ["boerse",{aktion:"zeigen"},"I schau mir die Froschbörse an! 📈","börse boerse aktie krypto bitcoin bitquak gold silber invest kurs depot trading"],
+ ["einkaufen_gehen",{ziel:"waffen"},null,"waffe waffenlad blaster pistol gewehr waffen kalle"],
+ ["einkaufen_gehen",{ziel:"mode"},null,"modehaus klamott kleid mode shirt jacke hose anzieh sachen schuhe"],
+ ["selbst_spielen",{an:true},"Okay, du steuerst!","selber spiel selbst spiel ich steuer steuern ich will spiel lass mich kontroll"],
+ ["selbst_entscheiden",{},"Okay, i mach mein Ding!","mach was du willst entscheid selbst du entscheid egal mach einfach überrasch mich frei"],
+ ["lebensweg",{weg:"gauner"},null,"gauner böse kriminell schiefe bahn gangster mafia verbrecher"],
+ ["lebensweg",{weg:"nett"},null,"sei nett brav anständig ehrlich leb gut leb"],
+];
+const QB2X=QB2L.map(([t,a,s,ws])=>({t,a,s,k:ws.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/é/g,"e").split(" ").filter(Boolean)}));
+/* Wortbedeutungen, die nicht zählen sollen */
+const QB2STOP=new Set("ich du er sie es wir ihr mal bitte doch jetzt dann und oder aber auch noch schon mir dir mich dich den die das der dem des ein eine einen einem zu zum zur in im ins an am auf ab mit bei von vom nach für fuer um so ja nein hey hallo quaxi kannst könntest willst würdest sollst geh gehen mach machen lass uns wir gehe mache einfach bisschen etwas was wie wo".split(" "));
+function qb2Score(w){const ws=w.filter(x=>!QB2STOP.has(x));const stems=ws.map(qb2Stem);const joined=" "+ws.join(" ")+" ";let best=null,bs=0,fuzzy=false;
+ for(const it of QB2X){let sc=0,fz=false;for(const k of it.k){if(k.length<3)continue;
+   if(stems.some(s=>s===k||s.startsWith(k)||(k.length>=5&&k.startsWith(s)&&s.length>=4))||joined.includes(" "+k)){sc+=k.length>=6?1.4:1;continue}
+   const tol=k.length>=8?2:k.length>=5?1:0;if(tol&&ws.some(x=>qbLev(x.slice(0,k.length),k)<=tol||qbLev(x,k)<=tol)){sc+=.6;fz=true}}
+  if(sc>bs){bs=sc;best=it;fuzzy=fz}}
+ return{best,bs,fuzzy}}
+/* Klickbare Vorschläge im Verlauf */
+function qb2Chips(list){try{const d=logLine("","","qbchips");d.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin:3px 0 6px";for(const [lab,cmd] of list){const b=document.createElement("button");b.textContent=lab;b.style.cssText="border:1px solid rgba(255,255,255,.35);background:rgba(80,200,120,.25);color:#fff;border-radius:14px;padding:4px 10px;font:inherit;font-size:13px";b.onclick=e=>{e.stopPropagation();logLine("Du",cmd,"me");ruleChat(cmd)};d.appendChild(b)}}catch(e){}}
+function qb2Suggest(){const L=[];if(G.sat<45)L.push(["🍕 Iss was","iss was","was essen"]);if((G.thirst||60)<40)L.push(["🥤 Trink was","trink was","was trinken"]);const h=new Date().getHours();if(h>=22||h<6)L.push(["😴 Schlafen","geh schlafen","schlafen gehen"]);
+ for(const x of[["🎣 Angeln","geh angeln","angeln gehen"],["⛏️ Mine","ab in die Mine","in die Mine gehen"],["📦 Arbeiten","geh schaffa","schaffa gehen"],["🎢 Freizeitpark","fahr in den Freizeitpark","in den Freizeitpark fahren"],["✈️ Paris","flieg nach Paris","nach Paris fliegen"],["🏙️ Stadt","ab in die Stadt","in die Stadt gehen"],["🌴 Dschungel","geh in den Dschungel","in den Dschungel gehen"],["💪 Training","trainier im Gym","im Gym trainieren"],["🤿 Tauchen","geh tauchen","tauchen gehen"],["⚓ Hafen","geh zum Hafen","zum Hafen gehen"]].sort(()=>Math.random()-.5))if(L.length<4)L.push(x);return L}
+/* Witze & Gespräch */
+const QB2JOKES=["Was sagt ein Frosch, wenn er telefoniert? Quak, wer isch dran?","Warum hüpfen Frösche so gern? Weil Laufen viel zu langweilig isch!","Was isst ein Frosch am liebsten zum Frühstück? Fliegenpilz-Müsli … nei, Spaß: Fliegen!","Wie nennt man einen Frosch ohne Beine? Hilflos.","Was macht ein Frosch im Büro? Er quakt Überstunden.","Treffen sich zwei Frösche. Sagt der eine: Quak. Sagt der andere: Des wollt i grad sage!"];
+function qb2Small(s,raw){const L=level();const R=x=>({say:x});const s2=s+" "+s.replace(/ae/g,"ä").replace(/oe/g,"ö").replace(/ue/g,"ü");
+ /* Rechnen */
+ const m=s.match(/(-?\d+(?:[.,]\d+)?)\s*(\+|plus|-|minus|\*|x|mal|\/|geteilt durch|durch)\s*(-?\d+(?:[.,]\d+)?)/);if(m){const a=parseFloat(m[1].replace(",",".")),b=parseFloat(m[3].replace(",","."));const o=m[2];let r=/\+|plus/.test(o)?a+b:/^-$|minus/.test(o)?a-b:/\*|^x$|mal/.test(o)?a*b:b?a/b:NaN;return R(isNaN(r)?"Durch null teilen kann nicht mal i!":"Des gibt "+(Math.round(r*1000)/1000).toString().replace(".",",")+". Frösche können rechnen!")}
+ if(/witz|lustig|bring mich zum lachen|was lustiges/.test(s2))return R(pick(QB2JOKES));
+ if(/langweil|nix zu tun|nichts los|öde|oede/.test(s2))return{say:"Langweilig? Des ändern mer! Komm, mir fahren in den Freizeitpark!",cmd:"fahr in den Freizeitpark"};
+ if(/traurig|schlecht drauf|weinen|deprimiert|einsam|allein/.test(s2))return R("Oh nei … komm her, i drück di ganz fest. 💚 Wenn du magst, erzähl mir, was los isch. Und danach machen mir was Schönes, ja?");
+ if(/mir geht es gut|mir gehts gut|ich bin gut drauf|bin glücklich|bin gluecklich|freu mich/.test(s2))return R("Des freut mi riesig! Gute Laune steckt an – i hüpf grad vor Freude!");
+ if(/ich bin müde|ich bin muede|bin kaputt|bin fertig/.test(s2))return R("Dann ruh di aus, i pass solang auf alles auf. Schlaf guad!");
+ if(/(du bist|bist du) (doof|dumm|blöd|bloed|langsam|nervig|scheisse|kacke)|halt die klappe|halts maul/.test(s2))return R(pick(["Hey, des war jetzt net nett! Aber i bin dir net bös. Was solle mer mache?","Autsch! Okay, i streng mi mehr an. Sag mir, was du willst!"]));
+ if(/(du bist|bist du) (toll|super|cool|süß|suess|lieb|der beste|klug|schlau)/.test(s2))return R(pick(["Oh, danke! Jetzt werd i ganz rot … also noch grüner!","Du bisch au super! Mir zwei sind a Team!"]));
+ if(/lieblingsessen|was isst du gern|was magst du essen/.test(s2))return R("Am liebsten frische Fliegen! Aber Käsespätzle sind au der Hammer.");
+ if(/lieblingsfarbe/.test(s2))return R("Grün natürlich! Wie mei Haut.");
+ if(/wie alt/.test(s2))return R("I bin noch a junger Frosch – erst seit Kurzem auf der Welt, aber schon Level "+L.l+"!");
+ if(/wo wohnst|wo lebst|dein zuhause/.test(s2))return R(G.home?"I wohn in meiner eigenen Wohnung! Aber am liebsten bin i draußen.":"Im Teich am Bodensee! Irgendwann kauf i mir a Haus.");
+ if(/freund|kumpel|familie/.test(s2)&&/hast du|wer sind|deine/.test(s2))return R("Klar! Opa Quak, Lilli Laubfrosch, Postbotin Pia, Bauer Hinnerk … und natürlich du, mei bester Freund!");
+ if(/was willst du|was ist dein ziel|wovon träumst|traum|was wünschst/.test(s2))return R(pick(["I will mal a riesige Yacht und a Villa am See! Dafür muss i aber noch viel schaffa.","Mei Traum? Einmal um die ganze Welt fliegen!","I will der berühmteste Frosch der Welt werden!"]));
+ if(/wer hat dich gemacht|wer hat dich erfunden|wer bist du eigentlich|bist du eine ki|bist du echt/.test(s2))return R("I bin Quaxi, a Frosch mit eigenem Kopf! Gemacht für di, damit du a Begleiter hast.");
+ if(/sing|lied/.test(s2))return R("🎵 Quak quak, i bin der Frosch vom See, quak quak, und i hüpf so schee … 🎵");
+ if(/tanz/.test(s2))return{say:"Guck mal, i tanz! 💃",fx:"hop"};
+ if(/was hast du (heute )?(gemacht|erlebt)|was war los|erzähl mal|erzaehl mal|was gibt.?s neues/.test(s2)){try{const P=phG();const d=(P.diary||[]).slice(0,3).map(x=>x.t);if(d.length)return R("Heut hab i … "+d.join(" Dann: ")+".")}catch(e){}return R("Bis jetzt war's ruhig. Lass uns was erleben!")}
+ if(/rucksack|inventar|was hast du dabei|was hast du alles|deine sachen|was besitzt/.test(s2)){try{const it=Object.entries(G.inv||{}).filter(([k,v])=>v>0&&ITEMS[k]).slice(0,10).map(([k,v])=>ITEMS[k][0]+" "+(v>1?v+"× ":"")+ITEMS[k][1]);return R(it.length?"In meim Rucksack: "+it.join(", ")+".":"Mei Rucksack isch grad leer.")}catch(e){}}
+ if(/fahrzeug|auto hast|was fährst|was faehrst/.test(s2)){try{const v=Object.keys(G.veh||{}).filter(k=>G.veh[k]);return R(v.length?"I hab: "+v.join(", ")+".":"No hab i koi eigenes Fahrzeug. Aber i spar!")}catch(e){}}
+ if(/warum|wieso|weshalb/.test(s2)){const md=F.mode&&MODES[F.mode]?MODES[F.mode].n||F.mode:"des";return R("Weil i grad Lust drauf hab! I mach "+md+" – aber wenn du was anderes willst, sag's einfach.")}
+ if(/was hältst du von|was haeltst du von|magst du|findest du/.test(s2)){const t=s.replace(/.*(von|magst du|findest du)\s*/,"").replace(/\s*(gut|toll|schön)$/,"");return R(t?"„"+t+"“? Klingt guad! I bin für alles zu haben.":"Find i super!")}
+ if(/^(ja|jo|jep|klar|okay|ok|gerne|gern|mach|los|yes|auf jeden fall|genau)\b/.test(s)&&QB2.ask){const c=QB2.ask;QB2.ask=null;return{say:"Super, los geht's!",cmd:c}}
+ if(/^(ja|jo|jep|klar|okay|ok|gerne|gern|yes|genau)$/.test(s)){qb2Chips(qb2Suggest());return R("Jaaa! Was solle mer mache? Such dir was aus oder sag's mir einfach.")}
+ if(/^(nein|nö|noe|nee|lieber nicht|ne)\b/.test(s)){QB2.ask=null;return R("Okay, dann net. Was magsch stattdessen?")}
+ if(/gute nacht|schlaf gut|bis morgen|tschüss|tschuess|ciao|bye|bis später|bis spaeter/.test(s2))return R(pick(["Guad Nacht! I pass auf alles auf.","Tschüss! Bis bald, gell?","Ade! I freu mi, wenn du wieder da bisch."]));
+ if(/wie spät|wie spaet|uhrzeit|wieviel uhr|welcher tag|welches datum|datum/.test(s2)){const d=new Date();return R("Heut isch "+d.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})+", "+d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")+" Uhr.")}
+ if(/fliegen.*(hast|viele)|wie viele fliegen/.test(s2))return R("I hab "+((G.inv&&G.inv.fly)||G.flies||0)+" Fliegen im Bauch-Vorrat. Lecker!");
+ return null}
+/* hat der Satz einen Handlungs-Wunsch? */
+function qb2IsCmd(s){return /\b(geh|gehe|gehen|lauf|flieg|fahr|mach|kauf|iss|ess|trink|hol|spiel|such|bau|schwimm|tauch|zieh|ab |los|bitte|kannst du|könntest du|koenntest du|würdest du|wuerdest du|willst du nicht|lass uns|komm|probier|versuch|besuch|schau dir|hau ab|fang|jag|trainier|arbeite|schlaf|ruh|kletter|spring|hüpf|huepf|rennen|renn)\b/.test(s)}
+/* nicht verstanden → trotzdem sinnvoll handeln */
+async function qb2Fallback(raw,s){const sc=qb2Score(qb2Words(s));
+ if(sc.best&&sc.bs>=.6){const r=await qbRun(sc.best.t,sc.best.a);if(r!=null){say(frog,"I glaub, du moinsch: "+(sc.best.s||"des da")+" Mach i!");QB2.lastCmd=raw;return true}}
+ if(qb2IsCmd(s)){try{qbRun("wunsch_merken",{wunsch:String(raw).slice(0,120)})}catch(e){}
+  const sug=qb2Suggest();say(frog,"Des genau gibt's in meiner Welt no net – i hab's mir als Wunsch aufgschrieben! Solang mach i was Ähnliches: "+sug[0][2]+"!");QB2.lastCmd=sug[0][1];await qbChat(sug[0][1]);qb2Chips(sug.slice(1));return true}
+ const sug=qb2Suggest();QB2.ask=sug[0][1];say(frog,pick(["Spannend! Erzähl mir mehr. Oder solle mer "+sug[0][2]+"?","Hmm, da denk i drüber nach … Magsch derweil mit mir "+sug[0][2]+"?","Des merk i mir! Solle mer "+sug[0][2]+"? Sag einfach ja."]));qb2Chips(sug);return true}
+/* neue Satzverarbeitung */
+const _qbClause69=qbClause;
+qbClause=async function(raw){const s=qbNorm(raw);const w=qb2Words(s);if(!w.length)return false;
+ /* wiederholen / dorthin */
+ if(/^(nochmal|noch mal|nochmals|wieder|noch einmal|das gleiche|mach weiter|weiter)$/.test(s)&&QB2.lastCmd){say(frog,"Okay, nochmal!");return await qbClause(QB2.lastCmd)}
+ const cmd=qb2IsCmd(s);
+ if(/\b(such|grab|schuerf|schürf|find|abbau|bau ab|hol)\w*\b.*\b(gold|diamant|edelstein|kristall|erz)|\b(gold|diamant)\w* (such|grab|find)/.test(s)){const r=await qbRun("aktion",{id:"mine"});if(r!=null){say(frog,"Ab in die Mine, Gold und Diamanten suchen!");QB2.lastCmd=raw;return true}}
+ if(/\b(fahrrad|radl|rad|velo|radfahren|radtour)\b/.test(s)&&!/kauf/.test(s)){const r=await qbRun("aktion",{id:"bike"});if(r!=null){say(frog,"Ab aufs Fahrrad!");QB2.lastCmd=raw;return true}}
+ /* Gespräch zuerst, wenn es keine Handlung ist */
+ if(!cmd){const sm=qb2Small(s,raw);if(sm){say(frog,sm.say);if(sm.fx==="hop")try{F.hop=1}catch(e){}if(sm.cmd){QB2.lastCmd=sm.cmd;await new Promise(r=>setTimeout(r,900));await qbChat(sm.cmd)}return true}}
+ /* bekannte genaue Befehle (Städte, Personen, Kaufen, Essen …) */
+ const ok=await _qbClause69(raw);if(ok){QB2.lastCmd=raw;return true}
+ /* großes Lexikon */
+ const sc=qb2Score(w);if(sc.best&&sc.bs>=1&&!/\b(nicht|kein|keine|nie)\b/.test(s)){const r=await qbRun(sc.best.t,sc.best.a);if(r!=null){say(frog,sc.best.s||(r.length<140?r.replace(/^ok$/i,"Okay, mach i!"):"Okay!"));QB2.lastCmd=raw;return true}}
+ if(cmd){const sm=qb2Small(s,raw);if(sm){say(frog,sm.say);return true}}
+ return false};
+/* ganze Nachricht: nichts bleibt unbeantwortet */
+{const _rc70=ruleChat;ruleChat=function(t){window.QX_INCHAT=(window.QX_INCHAT||0)+1;let _dn=false;const done=()=>{if(_dn)return;_dn=true;window.QX_INCHAT=Math.max(0,(window.QX_INCHAT||1)-1)};setTimeout(done,6000);const low=String(t).toLowerCase();
+ if(/weihnachtsmarkt|punsch|lebkuchen|heli|hubschrauber|rundflug|f(ü|ue)hrung|louvre|bundestag|wei(ß|ss)es haus|kabine|arcade|anzieh|zieh .* an|garderobe|skin|hut|brille|bunker|verwandel|wann.*(land|da)|sind wir bald/.test(low)){const r=_rc70(t);setTimeout(done,400);return r}
+ qbChat(t).then(async ok=>{if(ok){QB.unk=0;return}await qb2Fallback(t,qbNorm(t))}).finally(()=>setTimeout(done,250));return true}}
+try{for(const it of QBI){if(it.t==="boerse"){it.k=it.k.filter(k=>k!=="gold"&&k!=="silber");it.s="I schau mir die Froschbörse an! 📈"}if(it.t==="marina"&&!it.s)it.s="Ab in die Marina!";if(it.t==="tauchen"&&!it.s)it.s="Blubb, i tauch ab!"}}catch(e){}
+window.QX_QB2={qb2Score,qb2Small,qb2Fallback,QB2};
+
 
 window.QX_AI=()=>aiTools();
 window.QX44={HSH,hsBook,hsEnd,hsAvail,XM,xmGo,xmBuy,xmOpen,xmSeason,xmBuild,XMSPOT,XMC,TKS,LMX,tourReq,tourEnd,tourHere,tourOpen,buildTour,lm64,btLive,btNext,phKultur,get TOUR(){return TOUR},get HELA(){return HELA},navBoat,navBoatPlan,navBoatK,wPath,navIsle,BRET:()=>BRET,EV,EVV,BANDS,evAttend,evLeave,evLive,evNext,evAt,evStage,phEvents,evG,evPosters,get EVMU(){return EVMU},SD,stWatch,stTrain,stPlay,stLeave,stStartMatch,phFussball,fbG,fixtures,liveFix,STC,NV:()=>NV,navStart,navStop,navPlaces,phNavi,get MAR(){return MAR},mrStart,mrDinner,mrTour,phMarina,mrG,MRD,mrFleetShow,makeJetski,makeSpeedboat,makeSailYacht,makeMotorYacht,makeSuperYacht,makeHeli,get DV(){return DV},diveEnter,diveLeave,dvBuild,phBoerse,mkDetail,mkBuy,mkSell,get MK(){return MK},mkG,get CR(){return CR},get IPEOPLE(){return IPEOPLE},crimeGo,robStart,wpG,wpDraw,courierOrder,get COURIER(){return COURIER},phOnline,flatB,ruleChat:t=>ruleChat(t),get BUNK(){return BUNK},bunkEnter,bunkLeave,bunkTrans,hwPanel,hwG,get PH(){return PHM},buildPH,goInside,get LIMO(){return LIMO},limoGo,bookJet,limoMesh,get frog(){return frog},get plane(){return plane},get cam(){return cam},shopWindows,get TERM(){return TERM},termGo,get CAB(){return CAB},cabAct,setCabCam:v=>CABCAM=v,tripPh:()=>tripPh(),airTalk:n=>airTalk(n),npcBy,FW2:()=>FW2,lkwState,SCR,get FW(){return FW},firmaGate,shiftNow,firmaPhase,get G(){return G},get INS(){return INS},get F(){return F},Q,frog,QXB,bldgOf,goBldg,doorEnter,leaveInside,phHealth,phClose,drawMap,tw,setLife(v){lifeCD=v}};
