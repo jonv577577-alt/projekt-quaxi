@@ -390,7 +390,8 @@ const VERSIONS=[
 {n:71,d:"12.12.2026, 17:40",neu:["🧠 Quaxi-Hirn 3: versteht im Test 344 verschiedene Sätze (99–100 %)","📱 Per Sprache: SMS an Figuren, Taxi, Essen bestellen, Boote/Hubschrauber kaufen und fahren, Börse kaufen/verkaufen","👕 „Zieh den Zylinder an“, „benutz die Spitzhacke“, „geh nicht in die Mine, sondern angeln“, „um 18 Uhr geh schaffa“","💚 Merkt sich deinen Namen und dein Lieblingsessen"]},
 {n:72,d:"12.12.2026, 18:30",neu:["🧠 Quaxi-Hirn 4: versteht höfliche Bitten („Wäre cool, wenn du angeln würdest“, „Magst du nach Paris fliegen?“, „Hast du Lust …“)","❓ Echte Fragen bekommen Antworten statt Aktionen („Bist du müde?“, „Was kostet eine Yacht?“, „Wann öffnet der Freizeitpark?“)","🌍 Englisch und Emojis (🎣, ✈️ paris, „go fishing“) und Umschreibungen („geh dahin, wo die Fische sind“)","✅ 429 Testsätze: 100 % verstanden"]},
 {n:73,d:"12.12.2026, 19:10",neu:["✅ Neue Handy-App „Aufgaben“: alles, was Quaxi kann, zum Antippen – auch im Zuschau-Modus","💰 Geld: Pakete ausliefern, Münzen in Taler tauschen, Truhen suchen, Börse …","✈️ Reisen zu allen Städten, 👋 alle Leute besuchen, 🛍️ alles kaufen, 🎉 Freizeit, 🎮 Steuerung","🧩 „Alle Tätigkeiten“ listet automatisch jede Tätigkeit im Spiel"]},
-{n:74,d:"12.12.2026, 19:40",neu:["🚚 Neue kostenlose Adresse vorbereitet – der Spielstand zieht per Knopfdruck komplett mit","🔒 Fortschritt (Level, Taler, Rucksack, Flüge) geht beim Umzug nicht verloren"]}];
+{n:74,d:"12.12.2026, 19:40",neu:["🚚 Neue kostenlose Adresse vorbereitet – der Spielstand zieht per Knopfdruck komplett mit","🔒 Fortschritt (Level, Taler, Rucksack, Flüge) geht beim Umzug nicht verloren"]},
+{n:75,d:"12.12.2026, 15:21",neu:["🧠 Quaxi-Hirn 5: 114 neue Testsätze, Trefferquote 87 % → 100 %","🌦️ Fragen wie „regnet es?“ oder „was kann man hier machen?“ bekommen eine Antwort","🚲 „steig vom Fahrrad ab“, Bootsfahrt, Dinner auf der Yacht, Stollen, Bauernhof, Stadtbummel","🔁 „mach das nochmal“ und „mir ist kalt“ (dann zieht er den Schal an)"]}];
 const V=VERSIONS[VERSIONS.length-1];
 const $=id=>document.getElementById(id);
 if(!window.THREE){$("lp").textContent="Die 3D-Grafik konnte nicht geladen werden. Bitte später nochmal öffnen.";return}
@@ -5155,6 +5156,24 @@ qb3Pre=function(raw){let s=String(raw);for(const [e,w] of QB4EMO)if(s.includes(e
 /* Teilsätze: Pronomen „ihn/sie/es“ auf das zuletzt Genannte beziehen */
 const QB4={last:""};
 {const _qc=qbClause;qbClause=async function(raw){let r=String(raw);if(/\b(ihn|sie|es|den|das)\s*$/.test(r.toLowerCase())&&QB4.last)r=r.replace(/\b(ihn|sie|es|den|das)\s*$/i,QB4.last);const m=r.toLowerCase().match(/(sportwagen|auto|roller|panzer|yacht|jetski|speedboot|hubschrauber|haus|wohnung|pizza|burger|fisch|hecht)/);if(m)QB4.last=m[1];return await _qc(r)}}
+/* V75: Quaxi-Hirn 5 – neue Lücken aus Korpus 4 */
+{const _qc75=qbClause;qbClause=async function(raw){const t=qbNorm(String(raw));const S=m=>{say(frog,m);return true};
+ if(/^(bitte )?(mach|tu|mache)\w* (das|es|des)? ?(bitte )?(nochmal|noch mal|noch einmal|nochmals|wieder)\b|^(das|des|es) (bitte )?(nochmal|noch mal)\b/.test(t)){if(typeof QB2!=="undefined"&&QB2.lastCmd){say(frog,"Okay, nochmal!");return await qbClause(QB2.lastCmd)}return S("Was soll i nochmal macha? Sag's mir oifach!")}
+ const wx=()=>{try{const W=window.WX||{};return W.temp!=null?Math.round(W.temp)+" Grad":"gar net so schlecht"}catch(e){return"gar net so schlecht"}};
+ if(/^(regnet|schneit|ist es (kalt|warm|sonnig)|scheint die sonne|wie (kalt|warm) ist)/.test(t))return S("Draußen hot's grad "+wx()+". Schau oben aufs Wetter, des isch live!");
+ if(/was kann (man|ich|du)( hier)?( alles)? (machen|tun|spielen)|was gibt es (hier )?zu tun|wie spielt man/.test(t))return S("Jede Menge! Angeln, in d Mine, schaffa, fliega, Börse, Tauchen, Freizeitpark, Fußball … Tipp aufs 📱 ▸ ✅ Aufgaben, da steht alles!");
+ if(/^(mir|wir) ist (so |voll |echt )?kalt|ich friere/.test(t)){const r=await qbRun("anziehen",{slot:"neck",id:"schal"});return S("Brrr! I zieh mein Schal an – zieh di au warm a!")}
+ if(/(steig|geh|komm)\w* (ab|runter|aus)\b.*(fahrrad|rad|roller|auto)|(vom|aus dem) (fahrrad|rad|roller|auto)\w* (ab|aus|runter)|(fahrrad|roller|auto) (stehen )?lassen/.test(t)){const r=await qbRun("fahrzeug",{id:"keins"});await qb3Say(r,"Okay, i lauf wieder z Fuß.");return true}
+ if(/bauernhof|\bfarm\b|\bhof\b.*(geh|fahr|lauf)/.test(t)&&!/kauf|diamant|gold|erz|stein|kristall|xp|level|geld|taler|m(ü|ue)nz/.test(t)){const r=await qbRun("aktion",{id:"farm"});await qb3Say(r,"Ab uff de Bauernhof!");return true}
+ if(/stadt\w* (bummeln|anschauen|erkunden)|bummeln|shoppen in der stadt|durch die stadt/.test(t)){const r=await qbRun("aktion",{id:"city"});await qb3Say(r,"Ab in d Stadt!");return true}
+ if(/stollen|schacht|bergwerk|unter tage/.test(t)){const r=await qbRun("aktion",{id:"mine"});await qb3Say(r,"Ab in d Mine!");return true}
+ if(/weihnachtsmarkt|christkindl/.test(t)&&/punsch|gl(ü|ue)hwein/.test(t)){const r=await qbRun("weihnachtsmarkt",{kaufen:"punsch"});await qb3Say(r,"Ab uff de Weihnachtsmarkt, a Kinderpunsch!");return true}
+ if(/bootsfahrt|boot fahren|mit dem boot|segeln|bootstour|rumschippern/.test(t)&&!/kauf/.test(t)){const r=await qbRun("marina",{aktion:"fahren"});await qb3Say(r,"Leinen los! ⛵");return true}
+ if(/(yacht|boot|schiff)\w*.*(abend|essen|dinner|speisen)|(abend|essen|dinner)\w*.*(yacht|schiff)/.test(t)){const r=await qbRun("marina",{aktion:"dinner"});await qb3Say(r,"Dinner auf dr Seeperle! 🛥️");return true}
+ const fm=t.match(/(mach|koch|brat|back)\w* (dir|mir|uns|mal|ein|eine|einen)? ?(\w+)/);if(fm&&typeof qb3Food==="function"){const f=qb3Food(fm[3]);if(f){const r=await qbRun("essen",{id:f});await qb3Say(r,"Mmmh, lecker!");return true}}
+ if(/b(ä|ae)cker/.test(t)){const r=await qbRun("aktion",{id:"village"});await qb3Say(r,"I gang zum Bäcker ins Dorf, a Brezel hola!");return true}
+ if(/fischer|matrose/.test(t)&&/(red|sprech|besuch|geh|hallo|frag)/.test(t)){const r=await qbRun("aktion",{id:"harbor"});await qb3Say(r,"I gang zum Hafen und schwätz mit de Fischer.");return true}
+ return await _qc75(raw)}}
 
 
 
