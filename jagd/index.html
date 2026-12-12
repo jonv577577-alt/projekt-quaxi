@@ -81,7 +81,7 @@ body.inmenu #top,body.inmenu #world,body.inmenu #tongue,body.inmenu #joy,body.in
 <button class="mb s" id="mHelp" style="width:100%;margin-bottom:8px">❓ So geht's</button>
 <button class="mb s" id="mFree" style="width:100%">🌍 Freie Welt (alter Modus) öffnen</button></div></div>
 <div id="menu"><div class="mt"><h1>QUAXI<span>FLIEGENJAGD</span></h1><div id="mInfo" class="glass"></div></div>
-<div class="mbox"><p id="mIntro">Ein Berg aus 10 Millionen Fliegen! Friss ihn mit der Zunge ab, grab Schätze aus, kauf stärkere Werkzeuge – und schalte immer größere Berge frei.</p>
+<div class="mbox"><p id="mIntro">Ein Berg aus 10 Millionen Fliegen! Am Anfang schafft Quaxi nur eine Fliege pro Bissen – friss ihn trotzdem ab, grab Schätze aus, kauf stärkere Werkzeuge – und schalte immer größere Berge frei.</p>
 <button class="mb" id="mStart">▶ Spielen</button>
 <div class="mrow"><button class="mb s" id="mWard">👕 Garderobe</button><button class="mb s" id="mMore">☰ Mehr</button></div>
 <div id="mMoreBox"><button class="mb s" id="mSave2">💾 Spielstand sichern</button><button class="mb s" id="mHelp2">❓ So geht's</button><button class="mb s" id="mFree2">🌍 Freie Welt (alter Modus)</button></div></div></div>
@@ -107,13 +107,12 @@ const WORLDS=[
   flies:[["Wolkenfliege","☁️",0xdde8ff,.16,2,1,1,52],["Sternkäfer","⭐",0xffe14a,.2,2.2,2,2,28],["Kometenfalter","☄️",0x8ad1ff,.3,2.6,6,5,14],["Himmelslibelle","🌠",0xffffff,.36,3.2,25,16,4]],boss:["Sturm-Drache",0x6a8aff,30],props:{tree:10,rock:0,reed:0,lily:0,flower:30,cloud:40}}
 ];
 const UPS=[
- ["reach","👅","Lange Zunge","+8 % Bissen-Umkreis pro Stufe",150,1.9,40],
- ["tspeed","⚡","Schnelle Zunge","+8 % schneller schnappen pro Stufe",150,1.9,30],
+ ["tspeed","⚡","Schnelle Zunge","+5 % schneller schnappen pro Stufe",200,1.9,20],
+ ["count","😮","Großes Maul","+5 % mehr Fliegen pro Bissen",300,1.95,30],
  ["move","🦵","Sprungkraft","Quaxi hüpft schneller",80,1.7,12],
- ["count","😮","Großes Maul","+10 % mehr Fliegen pro Bissen",250,1.95,40],
- ["luck","💎","Schatz-Spürsinn","Stufe 1: Anzahl Schätze · 2: Funkeln in der Nähe · ab 4: Pfeil",1500,2.4,12],
- ["magnet","🧲","Münz-Magnet","+10 % Münzen pro Stufe",500,2.0,30],
- ["auto","🤖","Auto-Zunge","Schnappt von selbst – auch wenn du weg bist (halb so schnell)",3000,2.3,10],
+ ["luck","💎","Schatz-Spürsinn","Stufe 1: Anzahl Schätze · 2: Funkeln in der Nähe · ab 4: Pfeil",3000,2.4,12],
+ ["magnet","🧲","Münz-Magnet","+10 % Münzen pro Stufe",600,2.0,30],
+ ["auto","🤖","Auto-Zunge","Schnappt von selbst – auch wenn du weg bist (halb so schnell)",5000,2.3,10],
  ["belly","🧠","Schlauer Frosch","+8 % Erfahrung pro Stufe",300,1.9,15]];
 /* ================= Spielstand ================= */
 const KEY="quaxijagd1";
@@ -400,56 +399,56 @@ addEventListener("pagehide",svNow);document.addEventListener("visibilitychange",
 /* ================= Laden mit 50 Items + Exklusiv-Artikel ================= */
 // [id, emoji, name, welt, preis, art, effekte, text]
 const ITEMS=[
-["k1","📰","Zeitungsrolle",0,60,"werkzeug",{tr:1.15,tp:0.090},"Bissen 1,15 m · Kraft 0,09"],
-["k2","🏓","Fliegenklatsche",0,90,"werkzeug",{tr:1.20,tp:0.095},"Bissen 1,20 m · Kraft 0,09"],
-["k3","🥄","Holzlöffel",0,140,"werkzeug",{tr:1.26,tp:0.099},"Bissen 1,26 m · Kraft 0,10"],
-["k4","🔨","Gummihammer",0,200,"werkzeug",{tr:1.31,tp:0.104},"Bissen 1,31 m · Kraft 0,10"],
-["k5","🧹","Reisigbesen",0,300,"werkzeug",{tr:1.37,tp:0.109},"Bissen 1,37 m · Kraft 0,11"],
-["k6","⛏️","Spitzhacke",0,460,"werkzeug",{tr:1.43,tp:0.115},"Bissen 1,43 m · Kraft 0,11"],
-["k7","🥅","Kescher",0,680,"werkzeug",{tr:1.50,tp:0.121},"Bissen 1,50 m · Kraft 0,12"],
-["k8","🌬️","Laubbläser",0,1000,"werkzeug",{tr:1.56,tp:0.127},"Bissen 1,56 m · Kraft 0,13"],
-["k9","🪵","Holzhammer",0,1500,"werkzeug",{tr:1.64,tp:0.133},"Bissen 1,64 m · Kraft 0,13"],
-["k10","💦","Wasserschlauch",1,2300,"werkzeug",{tr:1.71,tp:0.140},"Bissen 1,71 m · Kraft 0,14"],
-["k11","🛠️","Vorschlaghammer",1,3500,"werkzeug",{tr:1.79,tp:0.147},"Bissen 1,79 m · Kraft 0,15"],
-["k12","🪃","Fliegen-Bumerang",1,5200,"werkzeug",{tr:1.87,tp:0.154},"Bissen 1,87 m · Kraft 0,15"],
-["k13","🌀","Sprungfeder",1,7800,"werkzeug",{tr:1.95,tp:0.162},"Bissen 1,95 m · Kraft 0,16"],
-["k14","🫧","Seifenblasen-Kanone",1,12000,"werkzeug",{tr:2.04,tp:0.170},"Bissen 2,04 m · Kraft 0,17"],
-["k15","🎐","Windspiel-Welle",1,18000,"werkzeug",{tr:2.13,tp:0.178},"Bissen 2,13 m · Kraft 0,18"],
-["k16","🌪️","Mini-Tornado",1,26000,"werkzeug",{tr:2.23,tp:0.187},"Bissen 2,23 m · Kraft 0,19"],
-["k17","🎉","Konfetti-Kanone",1,39000,"werkzeug",{tr:2.33,tp:0.196},"Bissen 2,33 m · Kraft 0,20"],
-["k18","🐸","Frosch-Stampfer",2,59000,"werkzeug",{tr:2.43,tp:0.206},"Bissen 2,43 m · Kraft 0,21"],
-["k19","⚡","Donnerschlag",2,89000,"werkzeug",{tr:2.54,tp:0.217},"Bissen 2,54 m · Kraft 0,22"],
-["k20","🧲","Magnet-Hammer",2,130000,"werkzeug",{tr:2.65,tp:0.227},"Bissen 2,65 m · Kraft 0,23"],
-["k21","🎣","Riesen-Kescher",2,200000,"werkzeug",{tr:2.77,tp:0.239},"Bissen 2,77 m · Kraft 0,24"],
-["k22","❄️","Schneeball-Werfer",2,300000,"werkzeug",{tr:2.90,tp:0.251},"Bissen 2,90 m · Kraft 0,25"],
-["k23","⭐","Sternen-Schleuder",2,450000,"werkzeug",{tr:3.03,tp:0.263},"Bissen 3,03 m · Kraft 0,26"],
-["k24","🥾","Erdbeben-Stiefel",2,670000,"werkzeug",{tr:3.16,tp:0.276},"Bissen 3,16 m · Kraft 0,28"],
-["k25","💨","Wirbelwind",2,1000000,"werkzeug",{tr:3.31,tp:0.290},"Bissen 3,31 m · Kraft 0,29"],
-["k26","🎆","Feuerwerk",2,1500000,"werkzeug",{tr:3.46,tp:0.305},"Bissen 3,46 m · Kraft 0,30"],
-["k27","🪄","Blitz-Stab",3,2300000,"werkzeug",{tr:3.61,tp:0.320},"Bissen 3,61 m · Kraft 0,32"],
-["k28","🌋","Vulkan-Stampfer",3,3400000,"werkzeug",{tr:3.77,tp:0.336},"Bissen 3,77 m · Kraft 0,34"],
-["k29","💥","Schockwelle",3,5100000,"werkzeug",{tr:3.94,tp:0.353},"Bissen 3,94 m · Kraft 0,35"],
-["k30","💎","Kristall-Hammer",3,7700000,"werkzeug",{tr:4.12,tp:0.370},"Bissen 4,12 m · Kraft 0,37"],
-["k31","🔔","Donner-Glocke",3,12000000,"werkzeug",{tr:4.31,tp:0.389},"Bissen 4,31 m · Kraft 0,39"],
-["k32","🌊","Flutwelle",3,17000000,"werkzeug",{tr:4.50,tp:0.408},"Bissen 4,50 m · Kraft 0,41"],
-["k33","☄️","Meteor-Schlag",3,26000000,"werkzeug",{tr:4.70,tp:0.429},"Bissen 4,70 m · Kraft 0,43"],
-["k34","🌈","Regenbogen-Welle",3,39000000,"werkzeug",{tr:4.92,tp:0.450},"Bissen 4,92 m · Kraft 0,45"],
-["k35","🌙","Mond-Hammer",4,58000000,"werkzeug",{tr:5.14,tp:0.473},"Bissen 5,14 m · Kraft 0,47"],
-["k36","☀️","Sonnen-Strahl",4,87000000,"werkzeug",{tr:5.37,tp:0.496},"Bissen 5,37 m · Kraft 0,50"],
-["k37","🌌","Polarlicht",4,130000000,"werkzeug",{tr:5.61,tp:0.521},"Bissen 5,61 m · Kraft 0,52"],
-["k38","🐉","Drachen-Atem",4,200000000,"werkzeug",{tr:5.86,tp:0.547},"Bissen 5,86 m · Kraft 0,55"],
-["k39","🦾","Titan-Faust",4,290000000,"werkzeug",{tr:6.13,tp:0.575},"Bissen 6,13 m · Kraft 0,57"],
-["k40","🌩️","Gewitter-Wolke",4,440000000,"werkzeug",{tr:6.40,tp:0.603},"Bissen 6,40 m · Kraft 0,60"],
-["k41","✨","Sternenstaub",4,660000000,"werkzeug",{tr:6.69,tp:0.634},"Bissen 6,69 m · Kraft 0,63"],
-["k42","🔮","Zauber-Kugel",4,1000000000,"werkzeug",{tr:6.99,tp:0.665},"Bissen 6,99 m · Kraft 0,67"],
-["k43","🌠","Kometen-Regen",4,1500000000,"werkzeug",{tr:7.30,tp:0.699},"Bissen 7,30 m · Kraft 0,70"],
-["k44","🕳️","Schwarzes Loch",5,2200000000,"werkzeug",{tr:7.63,tp:0.733},"Bissen 7,63 m · Kraft 0,73"],
-["k45","💫","Urknall",5,3400000000,"werkzeug",{tr:7.98,tp:0.770},"Bissen 7,98 m · Kraft 0,77"],
-["k46","⏳","Zeitstopp",5,5000000000,"werkzeug",{tr:8.34,tp:0.809},"Bissen 8,34 m · Kraft 0,81"],
-["k47","🪐","Planeten-Hammer",5,7600000000,"werkzeug",{tr:8.71,tp:0.849},"Bissen 8,71 m · Kraft 0,85"],
-["k48","🌟","Supernova",5,11000000000,"werkzeug",{tr:9.10,tp:0.892},"Bissen 9,10 m · Kraft 0,89"],
-["k49","👊","Froschgott-Faust",5,17000000000,"werkzeug",{tr:9.51,tp:0.936},"Bissen 9,51 m · Kraft 0,94"],
-["k50","👑","Fliegenkönigs-Krone",5,26000000000,"werkzeug",{tr:9.94,tp:0.983},"Bissen 9,94 m · Kraft 0,98"]];
+["k1","📰","Zeitungsrolle",0,100,"werkzeug",{tr:1.00,fp:1.200},"1,2 Fliegen pro Bissen"],
+["k2","🏓","Fliegenklatsche",0,160,"werkzeug",{tr:1.04,fp:1.344},"1,3 Fliegen pro Bissen"],
+["k3","🥄","Holzlöffel",0,260,"werkzeug",{tr:1.08,fp:1.505},"1,5 Fliegen pro Bissen"],
+["k4","🔨","Gummihammer",0,410,"werkzeug",{tr:1.12,fp:1.686},"1,7 Fliegen pro Bissen"],
+["k5","🧹","Reisigbesen",0,660,"werkzeug",{tr:1.16,fp:1.888},"1,9 Fliegen pro Bissen"],
+["k6","⛏️","Spitzhacke",0,1000,"werkzeug",{tr:1.20,fp:2.115},"2,1 Fliegen pro Bissen"],
+["k7","🥅","Kescher",0,1700,"werkzeug",{tr:1.24,fp:2.369},"2,4 Fliegen pro Bissen"],
+["k8","🌬️","Laubbläser",0,2700,"werkzeug",{tr:1.28,fp:2.653},"2,7 Fliegen pro Bissen"],
+["k9","🪵","Holzhammer",0,4300,"werkzeug",{tr:1.32,fp:2.971},"3,0 Fliegen pro Bissen"],
+["k10","💦","Wasserschlauch",1,6900,"werkzeug",{tr:1.36,fp:3.328},"3,3 Fliegen pro Bissen"],
+["k11","🛠️","Vorschlaghammer",1,11000,"werkzeug",{tr:1.40,fp:3.727},"3,7 Fliegen pro Bissen"],
+["k12","🪃","Fliegen-Bumerang",1,18000,"werkzeug",{tr:1.44,fp:4.174},"4,2 Fliegen pro Bissen"],
+["k13","🌀","Sprungfeder",1,28000,"werkzeug",{tr:1.48,fp:4.675},"4,7 Fliegen pro Bissen"],
+["k14","🫧","Seifenblasen-Kanone",1,45000,"werkzeug",{tr:1.52,fp:5.236},"5,2 Fliegen pro Bissen"],
+["k15","🎐","Windspiel-Welle",1,72000,"werkzeug",{tr:1.56,fp:5.865},"5,9 Fliegen pro Bissen"],
+["k16","🌪️","Mini-Tornado",1,120000,"werkzeug",{tr:1.60,fp:6.568},"6,6 Fliegen pro Bissen"],
+["k17","🎉","Konfetti-Kanone",1,180000,"werkzeug",{tr:1.64,fp:7.356},"7,4 Fliegen pro Bissen"],
+["k18","🐸","Frosch-Stampfer",2,300000,"werkzeug",{tr:1.68,fp:8.239},"8,2 Fliegen pro Bissen"],
+["k19","⚡","Donnerschlag",2,470000,"werkzeug",{tr:1.72,fp:9.228},"9,2 Fliegen pro Bissen"],
+["k20","🧲","Magnet-Hammer",2,760000,"werkzeug",{tr:1.76,fp:10.335},"10,3 Fliegen pro Bissen"],
+["k21","🎣","Riesen-Kescher",2,1200000,"werkzeug",{tr:1.80,fp:11.576},"11,6 Fliegen pro Bissen"],
+["k22","❄️","Schneeball-Werfer",2,1900000,"werkzeug",{tr:1.84,fp:12.965},"13,0 Fliegen pro Bissen"],
+["k23","⭐","Sternen-Schleuder",2,3100000,"werkzeug",{tr:1.88,fp:14.520},"14,5 Fliegen pro Bissen"],
+["k24","🥾","Erdbeben-Stiefel",2,5000000,"werkzeug",{tr:1.92,fp:16.263},"16,3 Fliegen pro Bissen"],
+["k25","💨","Wirbelwind",2,7900000,"werkzeug",{tr:1.96,fp:18.214},"18,2 Fliegen pro Bissen"],
+["k26","🎆","Feuerwerk",2,13000000,"werkzeug",{tr:2.00,fp:20.400},"20,4 Fliegen pro Bissen"],
+["k27","🪄","Blitz-Stab",3,20000000,"werkzeug",{tr:2.04,fp:22.848},"22,8 Fliegen pro Bissen"],
+["k28","🌋","Vulkan-Stampfer",3,32000000,"werkzeug",{tr:2.08,fp:25.590},"25,6 Fliegen pro Bissen"],
+["k29","💥","Schockwelle",3,52000000,"werkzeug",{tr:2.12,fp:28.661},"28,7 Fliegen pro Bissen"],
+["k30","💎","Kristall-Hammer",3,83000000,"werkzeug",{tr:2.16,fp:32.100},"32,1 Fliegen pro Bissen"],
+["k31","🔔","Donner-Glocke",3,130000000,"werkzeug",{tr:2.20,fp:35.952},"36,0 Fliegen pro Bissen"],
+["k32","🌊","Flutwelle",3,210000000,"werkzeug",{tr:2.24,fp:40.266},"40,3 Fliegen pro Bissen"],
+["k33","☄️","Meteor-Schlag",3,340000000,"werkzeug",{tr:2.28,fp:45.098},"45,1 Fliegen pro Bissen"],
+["k34","🌈","Regenbogen-Welle",3,540000000,"werkzeug",{tr:2.32,fp:50.510},"50,5 Fliegen pro Bissen"],
+["k35","🌙","Mond-Hammer",4,870000000,"werkzeug",{tr:2.36,fp:56.571},"56,6 Fliegen pro Bissen"],
+["k36","☀️","Sonnen-Strahl",4,1400000000,"werkzeug",{tr:2.40,fp:63.360},"63,4 Fliegen pro Bissen"],
+["k37","🌌","Polarlicht",4,2200000000,"werkzeug",{tr:2.44,fp:70.963},"71,0 Fliegen pro Bissen"],
+["k38","🐉","Drachen-Atem",4,3600000000,"werkzeug",{tr:2.48,fp:79.478},"79,5 Fliegen pro Bissen"],
+["k39","🦾","Titan-Faust",4,5700000000,"werkzeug",{tr:2.52,fp:89.016},"89,0 Fliegen pro Bissen"],
+["k40","🌩️","Gewitter-Wolke",4,9100000000,"werkzeug",{tr:2.56,fp:99.697},"99,7 Fliegen pro Bissen"],
+["k41","✨","Sternenstaub",4,15000000000,"werkzeug",{tr:2.60,fp:111.661},"112 Fliegen pro Bissen"],
+["k42","🔮","Zauber-Kugel",4,23000000000,"werkzeug",{tr:2.64,fp:125.061},"125 Fliegen pro Bissen"],
+["k43","🌠","Kometen-Regen",4,37000000000,"werkzeug",{tr:2.68,fp:140.068},"140 Fliegen pro Bissen"],
+["k44","🕳️","Schwarzes Loch",5,60000000000,"werkzeug",{tr:2.72,fp:156.876},"157 Fliegen pro Bissen"],
+["k45","💫","Urknall",5,96000000000,"werkzeug",{tr:2.76,fp:175.701},"176 Fliegen pro Bissen"],
+["k46","⏳","Zeitstopp",5,150000000000,"werkzeug",{tr:2.80,fp:196.785},"197 Fliegen pro Bissen"],
+["k47","🪐","Planeten-Hammer",5,250000000000,"werkzeug",{tr:2.84,fp:220.399},"220 Fliegen pro Bissen"],
+["k48","🌟","Supernova",5,390000000000,"werkzeug",{tr:2.88,fp:246.847},"247 Fliegen pro Bissen"],
+["k49","👊","Froschgott-Faust",5,630000000000,"werkzeug",{tr:2.92,fp:276.469},"276 Fliegen pro Bissen"],
+["k50","👑","Fliegenkönigs-Krone",5,1000000000000,"werkzeug",{tr:2.96,fp:309.645},"310 Fliegen pro Bissen"]];
 // Exklusiv: nur im Tagesangebot erhältlich
 const EXCL=[
 ["x1","🌟","Goldene Haut","skin",{coin:.1},"Exklusiv: Quaxi glänzt golden, +10 % Münzen",0xe0b23a],
@@ -461,7 +460,7 @@ const EXCL=[
 ["x7","🎅","Weihnachtsmütze","hut",{coin:.12,xp:.12},"Exklusiv: +12 % Münzen und Erfahrung"]];
 G.items=G.items||{};G.eq=G.eq||{};
 const dayN=()=>Math.floor((Date.now()+36e5)/864e5);
-const offer=()=>{const e=EXCL[dayN()%EXCL.length];const tier=Math.max(0,(G.unl||1)-1);return{e,price:Math.round(mtBase(G.hp?G.hp.n:0)*.8)}};
+const offer=()=>{const e=EXCL[dayN()%EXCL.length];const tier=Math.max(0,(G.unl||1)-1);return{e,price:Math.round(mtBase(G.hp?G.hp.n:0)*.05)}};
 const LVR=[[5,"l1","💚","Smaragd-Frosch","skin",{coin:.05},"Level 5: smaragdgrüne Haut, +5 % Münzen",0x1f9e6a],
 [10,"l2","🐯","Tiger-Frosch","skin",{xp:.08},"Level 10: Tiger-Orange, +8 % Erfahrung",0xf08a24],
 [15,"l3","🎩","Meisterhut","hut",{luck:.1},"Level 15: +10 % Glück",0,"x2"],
@@ -563,7 +562,7 @@ function hpNew(n){const seed=(Math.random()*1e9)|0,r=rnd(seed+7),m=mtInfo(n),tot
 let hpDirty=false,hpSaveT=0;
 function hpSaveMap(now){hpDirty=true;if(!now&&Date.now()-hpSaveT<2000)return;hpSaveT=Date.now();hpDirty=false;try{const u=new Uint8Array(HM.length);for(let i=0;i<HM.length;i++)u[i]=Math.min(255,Math.round(HM[i]/16*255));let b="";for(let i=0;i<u.length;i+=4096)b+=String.fromCharCode.apply(null,u.subarray(i,i+4096));localStorage.setItem(KEY+"_heap","v2:"+G.hp.seed+":"+btoa(b))}catch(e){}}
 function hpLoadMap(){try{let s=localStorage.getItem(KEY+"_heap")||"";let sc=HMAX;if(s.slice(0,3)==="v2:"){s=s.slice(3);sc=16}const i=s.indexOf(":");if(i<0||+s.slice(0,i)!==G.hp.seed)return false;const b=atob(s.slice(i+1));if(b.length!==HM.length)return false;for(let k=0;k<HM.length;k++)HM[k]=b.charCodeAt(k)/255*sc;return true}catch(e){return false}}
-function hpFit(){/* Höhenkarte an die übrigen Fliegen anpassen (z. B. nach Offline-Fortschritt oder auf neuem Gerät) */const v=hpVolume(),want=G.hp.v0*G.hp.left/G.hp.total;if(v>1e-6&&Math.abs(v-want)/G.hp.v0>.01){const f=want/v;for(let i=0;i<HM.length;i++)HM[i]*=f}}
+function hpFit(){/* Höhenkarte an die übrigen Fliegen anpassen (z. B. nach Offline-Fortschritt oder auf neuem Gerät) */const v=hpVolume(),want=G.hp.v0*G.hp.left/G.hp.total;if(v>1e-6&&Math.abs(v-want)/G.hp.v0>.002){const f=want/v;for(let i=0;i<HM.length;i++)HM[i]*=f}}
 // Darstellung
 const flyTex=(()=>{const c=document.createElement("canvas");c.width=c.height=512;const x=c.getContext("2d");x.fillStyle="#1f1e1a";x.fillRect(0,0,512,512);
  for(let i=0;i<2600;i++){const px=Math.random()*512,py=Math.random()*512,a=Math.random()*6.28,s=.8+Math.random()*.6;x.save();x.translate(px,py);x.rotate(a);x.scale(s,s);
@@ -621,19 +620,20 @@ function needleReset(){needle.visible=false;G.hp.rev=0}
 const nArrow=new T.Mesh(new T.ConeGeometry(.35,1,16),new T.MeshBasicMaterial({color:0xffd54a,transparent:true,opacity:.85,depthTest:false}));nArrow.geometry.rotateX(Math.PI/2);nArrow.renderOrder=5;nArrow.visible=false;scene.add(nArrow);
 // Werkzeug & Schlag
 function toolBest(){let b=null;for(const r of ITEMS){if(G.items[r[0]]&&r[5]==="werkzeug")b=IT[r[0]]}return b}
-function toolNow(){const t=toolBest();const R0=t?t.ef.tr:1.0,P0=t?t.ef.tp:.08;const hard=Math.pow(3,G.hp?G.hp.n:0);return{t,R:R0*(1+U("reach")*.08),P:P0*(1+U("count")*.1)/hard}}
+function toolNow(){const t=toolBest();return{t,R:t?t.ef.tr:.9,F:(t&&t.ef.fp?t.ef.fp:1)*(1+U("count")*.05)}}
 function toolNext(){let i=0;for(let k=0;k<ITEMS.length;k++){if(G.items[ITEMS[k][0]])i=k+1}return ITEMS[i]?ITEMS[i][0]:null}
-const mtBase=n=>6000*Math.pow(2.5,n);
-const cpf=()=>((G.rush||0)>Date.now()?2:1)*(G.hp?mtBase(G.hp.n)/G.hp.total:.001)*(1+(G.lvl-1)*.02)*(1+IS("coin")+U("magnet")*.1);
-const digCd=()=>.5/(1+U("tspeed")*.08);
+const mtBase=n=>mtInfo(n).fl*Math.pow(1.6,n);
+const cpf=()=>((G.rush||0)>Date.now()?2:1)*Math.pow(1.6,G.hp?G.hp.n:0)*(1+(G.lvl-1)*.01)*(1+IS("coin")+U("magnet")*.1);
+const digCd=()=>.5/(1+U("tspeed")*.05);
 let digT=0,digHeld=false,ftT=0,ftSum=0,ftCoin=0;
 function digHold(on){digHeld=on;if(on&&digT<=0)digOnce()}
 function digOnce(auto){if(paused||!G.hp)return 0;if(!auto){if(digT>0)return 0;digT=digCd()}
- const {t,R,P}=toolNow();const fw=frog.rotation.y;const off=1.5+Math.min(R*.3,2.2);const cx=frog.position.x+Math.sin(fw)*off,cz=frog.position.z+Math.cos(fw)*off;
- const i0=Math.max(0,Math.floor((cx-R+HE)/HC)),i1=Math.min(HN,Math.ceil((cx+R+HE)/HC)),j0=Math.max(0,Math.floor((cz-R+HE)/HC)),j1=Math.min(HN,Math.ceil((cz+R+HE)/HC));let vol=0;
- for(let iz=j0;iz<=j1;iz++)for(let ix=i0;ix<=i1;ix++){const x=-HE+ix*HC,z=-HE+iz*HC,d=Math.hypot(x-cx,z-cz);if(d>R)continue;const k=iz*HV+ix;if(HM[k]<=0)continue;const rem=Math.min(HM[k],P*(1-.6*(d/R)*(d/R)));HM[k]-=rem;vol+=rem}
- vol*=HC*HC;let flies=Math.min(G.hp.left,Math.round(vol*G.hp.total/G.hp.v0));
- if(G.hp.left-flies<G.hp.total*.002){flies=G.hp.left}
+ const {t,R,F}=toolNow();const fw=frog.rotation.y;const off=1.5+Math.min(R*.3,2.2);const cx=frog.position.x+Math.sin(fw)*off,cz=frog.position.z+Math.cos(fw)*off;
+ G.fcar=(G.fcar||0)+F;let want=Math.floor(G.fcar);
+ const i0=Math.max(0,Math.floor((cx-R+HE)/HC)),i1=Math.min(HN,Math.ceil((cx+R+HE)/HC)),j0=Math.max(0,Math.floor((cz-R+HE)/HC)),j1=Math.min(HN,Math.ceil((cz+R+HE)/HC));
+ const cells=[];let S=0,A=0;for(let iz=j0;iz<=j1;iz++)for(let ix=i0;ix<=i1;ix++){const x=-HE+ix*HC,z=-HE+iz*HC,d=Math.hypot(x-cx,z-cz);if(d>R)continue;const k=iz*HV+ix;if(HM[k]<=0)continue;const w=1-.6*(d/R)*(d/R);cells.push([k,w]);S+=w;A+=HM[k]}
+ const per=G.hp.v0/G.hp.total/(HC*HC);let flies=Math.min(G.hp.left,want,Math.floor(A/per));
+ if(flies>0){const vol=flies*per;for(const [k,w] of cells){HM[k]-=Math.min(HM[k],vol*w/S)}G.fcar-=flies}else if(!cells.length)G.fcar=Math.min(G.fcar,F);
  G.hp.left-=flies;
  {const mp=mouthPos(),tgt=new T.Vector3(cx,groundH(cx,cz)+.15,cz);frog.userData.face=Math.atan2(cx-frog.position.x,cz-frog.position.z);sTongue();TG.st=1;TG.len=0;TG.hit=false;TG.target=null;TG.carry=null;TG.dir=tgt.clone().sub(mp).normalize();TG.max=Math.max(.6,tgt.distanceTo(mp));TG.spd=TG.max/.17}
  if(false){const ring=new T.Mesh(new T.RingGeometry(.85,1,48),new T.MeshBasicMaterial({color:0xffe9a8,transparent:true,opacity:.8,side:T.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.set(cx,groundH(cx,cz)+.2,cz);scene.add(ring);const t0=performance.now();(function an(){const k=(performance.now()-t0)/320;ring.scale.setScalar(Math.max(.05,k*R));ring.material.opacity=Math.max(0,.8-k*.8);if(k<1)requestAnimationFrame(an);else{scene.remove(ring);ring.geometry.dispose();ring.material.dispose()}})();
@@ -649,15 +649,15 @@ function trPop(x,y,z,col){const g=new T.Group();const box=new T.Mesh(new T.BoxGe
  const gl=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:col,transparent:true,opacity:.9,depthWrite:false,blending:T.AdditiveBlending}));gl.scale.setScalar(3);g.add(gl);g.position.set(x,y,z);g.scale.setScalar(1.4);scene.add(g);const t0=performance.now();
  (function an(){const k=(performance.now()-t0)/1300;g.position.y=y+Math.sin(Math.min(1,k)*Math.PI)*2.2+k*.6;g.rotation.y+=.12;gl.material.opacity=Math.max(0,.9-k*.7);if(k<1)requestAnimationFrame(an);else{scene.remove(g);g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})}})()}
 function needleCheck(){if(!G.hp||!G.hp.tr)return;for(const t of G.hp.tr){if(t[4])continue;if(heapAt(t[0],t[1])<=t[2]){t[4]=1;trGet(t)}}
- const pct=1-G.hp.left/G.hp.total;for(const [i,p] of [[1,.25],[2,.5],[4,.75]]){if(!(G.hp.ms&i)&&pct>=p){G.hp.ms|=i;const c=Math.round(mtVal()*.03);G.coins+=c;toast("🏁 "+Math.round(p*100)+" % geschafft! +"+fmt(c)+" 🪙");sLevel()}}
+ const pct=1-G.hp.left/G.hp.total;for(const [i,p] of [[1,.25],[2,.5],[4,.75]]){if(!(G.hp.ms&i)&&pct>=p){G.hp.ms|=i;const c=Math.round(mtVal()*.005);G.coins+=c;toast("🏁 "+Math.round(p*100)+" % geschafft! +"+fmt(c)+" 🪙");sLevel()}}
  if(G.hp.left<=0&&!G.hp.done){G.hp.done=1;mtDone()}}
 function trGet(t){const y=_gh0(t[0],t[1])+heapAt(t[0],t[1])+.3;const ty=TRT[t[3]];let msg="";
- if(t[3]==="m"){const c=Math.round(mtVal()*(.012+Math.random()*.02));G.coins+=c;msg="+"+fmt(c)+" 🪙";trPop(t[0],y,t[1],0xffc928)}
+ if(t[3]==="m"){const c=Math.round(mtVal()*(.002+Math.random()*.003));G.coins+=c;msg="+"+fmt(c)+" 🪙";trPop(t[0],y,t[1],0xffc928)}
  else if(t[3]==="x"){const x=Math.round(need(G.lvl)*.35);addXp(x);msg="+"+fmt(x)+" XP";trPop(t[0],y,t[1],0x4aa8ff)}
  else if(t[3]==="r"){G.rush=Math.max(Date.now(),G.rush||0)+45000;msg="45 s doppelte Münzen!";trPop(t[0],y,t[1],0xff7ad8)}
- else{const free=EXCL.filter(x=>!G.items[x[0]]);if(free.length){const e=free[(Math.random()*free.length)|0];G.items[e[0]]=1;msg=e[1]+" "+e[2]+" – exklusiv!";itApplyLook()}else{const c=Math.round(mtVal()*.1);G.coins+=c;msg="+"+fmt(c)+" 🪙"}trPop(t[0],y,t[1],0xb47bff)}
+ else{const free=EXCL.filter(x=>!G.items[x[0]]);if(free.length){const e=free[(Math.random()*free.length)|0];G.items[e[0]]=1;msg=e[1]+" "+e[2]+" – exklusiv!";itApplyLook()}else{const c=Math.round(mtVal()*.01);G.coins+=c;msg="+"+fmt(c)+" 🪙"}trPop(t[0],y,t[1],0xb47bff)}
  toast(ty[0]+" "+ty[1]+": "+msg);beep(880,.15,"triangle",.1);setTimeout(()=>beep(1320,.2,"triangle",.09),110);save()}
-function mtDone(){const n=G.hp.n,m=mtInfo(n),bonus=Math.round(mtVal()*.2);G.coins+=bonus;G.mdone=(G.mdone|0)+1;G.mbest=Math.max(G.mbest|0,n+1);
+function mtDone(){const n=G.hp.n,m=mtInfo(n),bonus=Math.round(mtVal()*.05);G.coins+=bonus;G.mdone=(G.mdone|0)+1;G.mbest=Math.max(G.mbest|0,n+1);
  G.unl=Math.max(G.unl||1,1+[1,2,3,5,7].filter(t=>(G.mbest|0)>=t).length);sLevel();burst(frog.position.clone().setY(frog.position.y+2),0xffd54a,60);
  toast("🏔️ "+m.name+" abgetragen! +"+fmt(bonus)+" 🪙");save();setTimeout(()=>{drawMts(true);openDlg("dWorld")},1400)}
 function drawMts(done){const best=G.mbest|0;let h=(done?`<div class="sub" style="font-weight:800">🎉 Geschafft! Such dir den nächsten Berg aus.</div>`:`<div class="sub">Trag einen Berg ganz ab, dann öffnet sich der nächste – größer, anders geformt und mehr wert.</div>`);
@@ -680,24 +680,24 @@ function trNear(){if(!G.hp||!G.hp.tr)return null;let b=null,bd=1e9;for(const t o
 const SPK=[];for(let i=0;i<30;i++){const sp=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:0xffe680,transparent:true,opacity:0,depthWrite:false,depthTest:false,blending:T.AdditiveBlending}));sp.scale.setScalar(1.2);scene.add(sp);SPK.push(sp)}
 function sparks(){let k=0;if(U("luck")>=2&&G.hp&&G.hp.tr){for(const t of G.hp.tr){if(t[4]||k>=SPK.length)continue;if(Math.hypot(t[0]-frog.position.x,t[1]-frog.position.z)>12)continue;const sp=SPK[k++];sp.position.set(t[0],_gh0(t[0],t[1])+heapAt(t[0],t[1])+.3,t[1]);sp.material.opacity=.35+Math.random()*.4}}for(;k<SPK.length;k++)SPK[k].material.opacity=0}
 function hpHud(){if(!G.hp)return;const m=mtInfo(G.hp.n),tr=G.hp.tr||[],got=tr.filter(t=>t[4]).length,rush=(G.rush||0)>Date.now();
- $("world").textContent="🏔️ "+m.name+" · "+Math.floor((1-G.hp.left/G.hp.total)*100)+" % · 💎 "+got+(U("luck")>=1?"/"+tr.length:"")+(rush?" · ⚡ x2":"");
- $("wpl").textContent="🪰 "+fmt(G.hp.left);$("wpb").firstChild.style.width=(G.hp.left/G.hp.total*100)+"%"}
+ $("world").textContent="🏔️ "+m.name+" · "+((1-G.hp.left/G.hp.total)*100).toFixed(G.hp.left/G.hp.total>.99?3:1).replace(".",",")+" % · 💎 "+got+(U("luck")>=1?"/"+tr.length:"")+(rush?" · ⚡ x2":"");
+ $("wpl").textContent="🪰 "+G.hp.left.toLocaleString("de-DE");$("wpb").firstChild.style.width=(G.hp.left/G.hp.total*100)+"%"}
 // HUD/Offline/Welt an das neue Spiel anpassen
 {const _hud=hud;hud=function(){_hud();hpHud()}}
 {const _bw=buildWorld;buildWorld=function(){_bw(0);G.world=0;if(WG){WG.children.slice().forEach(o=>{const d=Math.hypot(o.position.x,o.position.z);if(d>.5&&d<HR+3)WG.remove(o)})}
  for(let i=COLL.length-1;i>=0;i--){if(Math.hypot(COLL[i][0],COLL[i][1])<HR+3)COLL.splice(i,1)}for(let i=TREES.length-1;i>=0;i--){if(Math.hypot(TREES[i].position.x,TREES[i].position.z)<HR+3)TREES.splice(i,1)}}}
 travel=function(){};weapStep=function(){const b=$("weap");if(b)b.style.display="none"};fireWeapon=function(){digOnce()};
 offline=function(){const away=Math.min(8*3600,(Date.now()-(G.last||Date.now()))/1000);G.last=Date.now();if(away<60||!G.hp)return;
- const rate=ST.auto()?.5/ST.auto():1/60;const hits=Math.floor(away*rate*(1+IS("off")));if(hits<1)return;const {R,P}=toolNow();
- const perHit=Math.PI*R*R*P*.6*G.hp.total/G.hp.v0;const floor=Math.round(G.hp.total*.05);let flies=Math.max(0,Math.min(G.hp.left-floor,Math.round(hits*perHit)));if(flies<1)return;
- G.hp.left-=flies;hpFit();hpGeo();hpSaveMap(true);needleCheck();const coin=Math.round(flies*cpf());G.coins+=coin;G.caught+=flies;addXp(Math.round(Math.sqrt(perHit)/4*hits*(1+IS("xp"))));
+ const rate=ST.auto()?.5/ST.auto():1/60;const hits=Math.floor(away*rate*(1+IS("off")));if(hits<1)return;const {F}=toolNow();
+ const perHit=F;const floor=Math.round(G.hp.total*.05);let flies=Math.max(0,Math.min(G.hp.left-floor,Math.round(hits*perHit)));if(flies<1)return;
+ G.hp.left-=flies;hpFit();hpGeo();hpSaveMap(true);needleCheck();const coin=Math.round(flies*cpf());G.coins+=coin;G.caught+=flies;addXp(Math.round(Math.max(1,Math.sqrt(perHit)/4)*hits*(1+IS("xp"))));
  const h=Math.floor(away/3600),m=Math.round(away%3600/60);setTimeout(()=>toast(`🌙 ${h?h+" Std. ":""}${m} Min. weg: Quaxi hat ${fmt(flies)} Fliegen gefressen, +${fmt(coin)} 🪙`),900);hud();save()};
 // Start: Haufen laden oder neu anlegen
 for(const k of ["hut","brille","ruecken"]){if(G.eq[k]&&IT[G.eq[k]]&&IT[G.eq[k]].k!==k&&!LVA[G.eq[k]])G.eq[k]=null}
-if(!G.hp||!G.hp.total)hpNew(0);else{hpShape(G.hp.seed,G.hp.n);if(!hpLoadMap())hpFit();hpGeo();if(!G.hp.tr){const r=rnd(G.hp.seed+11);G.hp.tr=[];for(let i=0;i<12;i++){const a=r()*6.283,d=Math.sqrt(r())*21;const x=Math.cos(a)*d,z=Math.sin(a)*d,h=heapAt(x,z);if(h>.4)G.hp.tr.push([+x.toFixed(2),+z.toFixed(2),+(h*(.1+r()*.5)).toFixed(2),r()<.6?"m":r()<.6?"x":"r",0])}G.hp.ms=0}G.hp.rev=2;needle.visible=false;G.mbest=Math.max(G.mbest|0,G.hp.n|0);needleCheck()}
+if(!G.hp||!G.hp.total)hpNew(0);else{hpShape(G.hp.seed,G.hp.n);hpLoadMap();hpFit();hpGeo();if(!G.hp.tr){const r=rnd(G.hp.seed+11);G.hp.tr=[];for(let i=0;i<12;i++){const a=r()*6.283,d=Math.sqrt(r())*21;const x=Math.cos(a)*d,z=Math.sin(a)*d,h=heapAt(x,z);if(h>.4)G.hp.tr.push([+x.toFixed(2),+z.toFixed(2),+(h*(.1+r()*.5)).toFixed(2),r()<.6?"m":r()<.6?"x":"r",0])}G.hp.ms=0}G.hp.rev=2;needle.visible=false;G.mbest=Math.max(G.mbest|0,G.hp.n|0);needleCheck()}
 buildWorld(0);frog.position.set(0,0,HR+5);frog.rotation.y=Math.PI;frog.userData.face=Math.PI;
 addEventListener("pagehide",()=>hpSaveMap(true));document.addEventListener("visibilitychange",()=>{if(document.hidden)hpSaveMap(true)});
-{const _sa=svApply;svApply=function(o,why){const r=_sa(o,why);try{if(G.hp){hpShape(G.hp.seed,G.hp.n);if(!hpLoadMap())hpFit();hpGeo();needleCheck()}else hpNew(0)}catch(e){}return r}}
+{const _sa=svApply;svApply=function(o,why){const r=_sa(o,why);try{if(G.hp){hpShape(G.hp.seed,G.hp.n);hpLoadMap();hpFit();hpGeo();needleCheck()}else hpNew(0)}catch(e){}return r}}
 
 window.QXJ={TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
 </script></body></html>
