@@ -41,7 +41,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d2a1c;font-family:-a
 .buy[disabled]{background:#5a6a62;color:#cfd8d3}
 .wd{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;margin-bottom:8px;color:#fff;border:2px solid transparent}
 .wd.cur{border-color:#ffd54a}.wd.lock{opacity:.5}.wd .ic{font-size:34px}
-#menu{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 30%,#2c7a4b,#0b2418 70%);text-align:center;padding:20px}
+#menu{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:calc(env(safe-area-inset-top) + 26px) 20px calc(env(safe-area-inset-bottom) + 22px);background:linear-gradient(180deg,rgba(8,30,20,.78) 0%,rgba(8,30,20,0) 30%,rgba(8,30,20,0) 46%,rgba(8,30,20,.9) 72%,rgba(8,30,20,.97) 100%)}
+body.inmenu #top,body.inmenu #world,body.inmenu #tongue,body.inmenu #joy,body.inmenu #hint,body.inmenu #weap,body.inmenu #coach,body.inmenu #boss,body.inmenu #combo{display:none!important}
+#dWard .sheet{max-height:50%}#dWard.dlg{background:rgba(0,0,0,.08)}
+#menu .mt{display:flex;flex-direction:column;align-items:center;gap:10px}#mInfo{padding:6px 14px;font-weight:800;font-size:14px}
+#menu .mbox{display:flex;flex-direction:column;align-items:center;gap:10px}.mrow{display:flex;gap:10px;width:min(320px,86vw)}.mrow .mb{flex:1;width:auto}
+#mMoreBox{display:none;flex-direction:column;gap:8px;width:min(320px,86vw)}#mMoreBox.on{display:flex}#mMoreBox .mb{width:100%}
+#dWard .dlg,#dWard{align-items:flex-end}.wslot{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}.wi{border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:8px 10px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px}.wi.on{border-color:#ffd54a;background:rgba(255,213,74,.18)}.wi span{font-size:24px}
 #menu h1{font-size:44px;line-height:1;margin:0;letter-spacing:1px;text-shadow:0 4px 0 #0a1f14}
 #menu h1 span{display:block;font-size:20px;color:#ffd54a;letter-spacing:4px;margin-top:6px}
 #menu p{max-width:340px;opacity:.85;font-size:15px;line-height:1.35;margin:4px 0 8px}
@@ -70,9 +76,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d2a1c;font-family:-a
 <button class="mb s" id="mSnd" style="width:100%;margin-bottom:8px">🔊 Ton: an</button>
 <button class="mb s" id="mHelp" style="width:100%;margin-bottom:8px">❓ So geht's</button>
 <button class="mb s" id="mFree" style="width:100%">🌍 Freie Welt (alter Modus) öffnen</button></div></div>
-<div id="menu"><h1>QUAXI<span>FLIEGENJAGD</span></h1>
-<p>Fang Fliegen, werde stärker und reise durch 6 Welten. Je weiter du kommst, desto seltener und wertvoller werden die Fliegen.</p>
-<button class="mb" id="mStart">▶ Spielen</button><button class="mb s" id="mFree2">🌍 Freie Welt (alter Modus)</button></div>
+<div id="menu"><div class="mt"><h1>QUAXI<span>FLIEGENJAGD</span></h1><div id="mInfo" class="glass"></div></div>
+<div class="mbox"><p id="mIntro">Fang Fliegen, werde stärker und reise durch 6 Welten. Je weiter du kommst, desto wertvoller die Fliegen.</p>
+<button class="mb" id="mStart">▶ Spielen</button>
+<div class="mrow"><button class="mb s" id="mWard">👕 Garderobe</button><button class="mb s" id="mMore">☰ Mehr</button></div>
+<div id="mMoreBox"><button class="mb s" id="mSave2">💾 Spielstand sichern</button><button class="mb s" id="mHelp2">❓ So geht's</button><button class="mb s" id="mFree2">🌍 Freie Welt (alter Modus)</button></div></div></div>
+<div class="dlg" id="dWard"><div class="sheet"><button class="x" data-closew>✕</button><h2>👕 Garderobe</h2><div class="sub">Tipp auf ein Teil zum An- oder Ablegen. Neue Teile gibt es im 🏪 Laden – Exklusiv-Teile nur im Tagesangebot.</div><div id="wardList"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 "use strict";
@@ -266,7 +275,7 @@ $("bWorld").onclick=()=>{drawWorlds();openDlg("dWorld")};
 $("bMenu").onclick=()=>{$("mStats").textContent=`${fmt(G.caught)} Fliegen gefangen · Level ${G.lvl} · ${G.unl}/${WORLDS.length} Welten`;$("mSnd").textContent="🔊 Ton: "+(G.snd?"an":"aus");openDlg("dMenu")};
 $("mSnd").onclick=()=>{G.snd=G.snd?0:1;$("mSnd").textContent="🔊 Ton: "+(G.snd?"an":"aus");save()};
 $("mHelp").onclick=()=>{$("dMenu").classList.remove("on");paused=false;G.tut=0;coach()};
-const goFree=()=>{save();location.href="../"};$("mFree").onclick=goFree;$("mFree2").onclick=goFree;
+const goFree=()=>{save();location.href="../?welt=1"};$("mFree").onclick=goFree;$("mFree2").onclick=goFree;
 let bossFly=null;function bossUi(){if(!bossFly)return;$("bossN").textContent="👑 "+bossFly.d[0];$("bossH").style.width=(bossFly.hp/bossFly.maxhp*100)+"%"}
 function travel(i){FL.slice().forEach(killFly);dropPortal();bossFly=null;$("boss").style.display="none";G.world=i;buildWorld(i);frog.position.set(0,0,6);frog.rotation.y=Math.PI;camYaw=0;camPos.set(0,8.2,16.5);if(G.boss[i]&&i<WORLDS.length-1&&G.unl>i+1)makePortal();hud();save();toast(WORLDS[i].ic+" Willkommen in: "+WORLDS[i].n)}
 /* ================= Anleitung ================= */
@@ -327,9 +336,23 @@ function step(dt){const W=WORLDS[G.world];
  sun.position.set(frog.position.x+18,30,frog.position.z+12);sun.target.position.copy(frog.position);
  hudT-=dt;if(hudT<=0){hudT=.5;hud()}}
 let hudT=0;
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!paused&&!started.no)step(dt);R.render(scene,cam);requestAnimationFrame(loop)}
+let WARD=false;function showcase(dt){const a=frog.rotation.y,gy=groundH(frog.position.x,frog.position.z);const d=WARD?6.4:7,h=WARD?3.2:2.8;const want=new T.Vector3(frog.position.x+Math.sin(a+.35)*d,gy+h,frog.position.z+Math.cos(a+.35)*d);cam.position.lerp(want,Math.min(1,dt*4));camLook.lerp(new T.Vector3(frog.position.x,gy+(WARD?-.9:1.5),frog.position.z),Math.min(1,dt*5));cam.lookAt(camLook);const t=performance.now()/1000;F.B.scale.set(1+Math.sin(t*2.2)*.015,1-Math.sin(t*2.2)*.02,1);F.eyes.forEach(e=>{e.scale.y=(Math.sin(t*.7)>.985)?.15:1});shadowBlob.position.set(frog.position.x,gy+.03,frog.position.z);shadowBlob.scale.setScalar(1.6)}
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(started.no||WARD)showcase(dt);else if(!paused)step(dt);R.render(scene,cam);requestAnimationFrame(loop)}
 const started={no:true};
-$("mStart").onclick=()=>{ac();$("menu").style.display="none";started.no=false;coach();offline()};
+$("mStart").onclick=()=>{ac();document.body.classList.remove("inmenu");$("menu").style.display="none";started.no=false;camPos.copy(cam.position);coach();offline()};
+$("mMore").onclick=()=>$("mMoreBox").classList.toggle("on");
+$("mHelp2").onclick=()=>{G.tut=0;$("mStart").click()};
+function menuInfo(){$("mInfo").textContent="Level "+G.lvl+" · 🪙 "+fmt(G.coins)+" · "+WORLDS[G.world].ic+" Welt "+(G.world+1);$("mIntro").style.display=G.caught>0?"none":"block";$("mStart").textContent=G.caught>0?"▶ Weiterspielen":"▶ Spielen"}
+document.body.classList.add("inmenu");{const a=frog.rotation.y;cam.position.set(frog.position.x+Math.sin(a+.35)*7,2.8,frog.position.z+Math.cos(a+.35)*7);camLook.set(frog.position.x,1.5,frog.position.z);cam.lookAt(camLook)}setTimeout(menuInfo,0);setTimeout(menuInfo,1500);
+function drawWard(){const own=Object.keys(G.items||{}).map(id=>IT[id]).filter(i=>i&&["hut","brille","ruecken","skin"].includes(i.k));
+ const sl=[["hut","🎩 Kopf"],["brille","👓 Augen"],["ruecken","🪽 Rücken"],["skin","🎨 Haut"]];
+ let h=sl.map(([k,l])=>{const it=own.filter(i=>i.k===k);return`<div style="font-weight:900;margin-top:4px">${l}</div><div class="wslot">`+(it.length?it.map(i=>`<button class="wi ${G.eq[k]===i.id?"on":""}" data-w="${i.id}"><span>${i.ic}</span>${i.n}</button>`).join(""):`<small style="opacity:.6">Noch nichts – im 🏪 Laden kaufen</small>`)+`</div>`}).join("");
+ h+=`<button class="mb" id="wShop" style="width:100%;margin-top:6px">🏪 Zum Laden</button>`;$("wardList").innerHTML=h;
+ $("wardList").querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const i=IT[b.dataset.w];G.eq[i.k]=G.eq[i.k]===i.id?null:i.id;itApplyLook();save();beep(700,.08,"triangle",.08);drawWard()});
+ $("wShop").onclick=()=>{closeWard();shopTab=Math.max(0,Math.min(G.unl-1,G.world));drawShop();openDlg("dShop")}}
+function openWard(){WARD=true;document.body.classList.add("inmenu");{const a2=frog.rotation.y,gy=groundH(frog.position.x,frog.position.z);cam.position.set(frog.position.x+Math.sin(a2+.35)*6.4,gy+3.2,frog.position.z+Math.cos(a2+.35)*6.4);camLook.set(frog.position.x,gy-.9,frog.position.z);cam.lookAt(camLook)}$("menu").style.display="none";drawWard();$("dWard").classList.add("on");paused=true}
+function closeWard(){WARD=false;$("dWard").classList.remove("on");paused=false;if(started.no){$("menu").style.display="flex";menuInfo()}else document.body.classList.remove("inmenu")}
+$("mWard").onclick=openWard;document.querySelector("[data-closew]").onclick=closeWard;$("dWard").addEventListener("pointerdown",e=>{if(e.target===$("dWard"))closeWard()});
 /* ================= Sichere Speicherung (V2) ================= */
 const SV={idb:null,t:0};
 function idbOpen(cb){if(SV.idb)return cb(SV.idb);try{const r=indexedDB.open("quaxijagd",1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onsuccess=()=>{SV.idb=r.result;cb(SV.idb)};r.onerror=()=>cb(null)}catch(e){cb(null)}}
@@ -468,5 +491,7 @@ function drawShop(){const el=$("shopList");if(!el)return;const o=offer(),oe=IT[o
 if(/iPhone|iPad/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)&&!navigator.standalone)setTimeout(()=>toast("⚠️ Öffne das Spiel in Safari (Teilen → In Safari öffnen), damit nichts verloren geht"),4000);
 
 buildWorld(G.world);if(G.boss[G.world]&&G.world<WORLDS.length-1&&G.unl>G.world+1)makePortal();hud();requestAnimationFrame(loop);
-window.QXJ={ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
+$("mSave2").onclick=()=>{const b=[...document.querySelectorAll("#dMenu .mb")].find(x=>/Spielstand-Link kopieren/.test(x.textContent));if(b)b.click()};
+{const s2=$("dMenu").querySelector(".sheet");const w=document.createElement("button");w.className="mb s";w.style.cssText="width:100%;margin-bottom:8px";w.textContent="👕 Garderobe";w.onclick=()=>{$("dMenu").classList.remove("on");openWard()};s2.insertBefore(w,$("mSnd"))}
+window.QXJ={openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
 </script></body></html>
