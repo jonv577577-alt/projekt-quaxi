@@ -230,7 +230,12 @@ const joy=$("joy"),knob=$("knob");
 let rotId=null,rx0=0,ry0=0,rMoved=false;
 cv.addEventListener("pointerdown",e=>{ac();if(e.clientX<innerWidth*.5&&joyId===null){joyId=e.pointerId;jx=e.clientX;jy=e.clientY;joy.style.left=(jx-60)+"px";joy.style.top=(jy-60)+"px";joy.style.display="block";joy.style.opacity=1;knob.style.transform="translate(0,0)";cv.setPointerCapture(e.pointerId)}else if(rotId===null){rotId=e.pointerId;rx0=e.clientX;ry0=e.clientY;rMoved=false;cv.setPointerCapture(e.pointerId)}});
 cv.addEventListener("pointermove",e=>{if(e.pointerId===rotId){const dx=e.clientX-rx0;if(Math.abs(dx)>10||rMoved){rMoved=true;camYaw-=dx*.0085;rx0=e.clientX;ry0=e.clientY}return}if(e.pointerId!==joyId)return;let dx=e.clientX-jx,dy=e.clientY-jy;const L=Math.hypot(dx,dy),m=48;if(L>m){dx*=m/L;dy*=m/L}knob.style.transform=`translate(${dx}px,${dy}px)`;IN.x=dx/m;IN.z=dy/m});
-const jEnd=e=>{if(e.pointerId===rotId){rotId=null;if(!rMoved)tapFly(e.clientX,e.clientY);return}if(e.pointerId!==joyId)return;joyId=null;IN.x=IN.z=0;joyIdle()};cv.addEventListener("pointerup",jEnd);cv.addEventListener("pointercancel",jEnd);
+const jEnd=e=>{if(e.pointerId===rotId){rotId=null;if(!rMoved)tapFly(e.clientX,e.clientY);return}if(e.pointerId!==joyId)return;joyId=null;IN.x=IN.z=0;joyIdle()};cv.addEventListener("pointerup",jEnd);cv.addEventListener("pointercancel",jEnd);cv.addEventListener("lostpointercapture",jEnd);addEventListener("pointerup",jEnd);addEventListener("pointercancel",jEnd);
+function inReset(){joyId=null;rotId=null;IN.x=IN.z=0;for(const k in KEYS)KEYS[k]=0;try{joyIdle()}catch(e){}}
+addEventListener("blur",inReset);document.addEventListener("visibilitychange",()=>{if(document.hidden)inReset()});addEventListener("pagehide",inReset);
+addEventListener("touchend",e=>{if(e.touches.length===0&&(joyId!==null||rotId!==null)){setTimeout(()=>{if(joyId!==null||rotId!==null)inReset()},60)}},{passive:true});
+addEventListener("touchcancel",inReset,{passive:true});
+document.addEventListener("contextmenu",e=>e.preventDefault());
 $("tongue").addEventListener("pointerdown",e=>{e.preventDefault();ac();shoot()});
 /* ================= Zunge ================= */
 const TG={st:0,t:0,len:0,target:null,dir:new T.Vector3(),hit:false,carry:null};
@@ -366,7 +371,7 @@ const SV={idb:null,t:0};
 function idbOpen(cb){if(SV.idb)return cb(SV.idb);try{const r=indexedDB.open("quaxijagd",1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onsuccess=()=>{SV.idb=r.result;cb(SV.idb)};r.onerror=()=>cb(null)}catch(e){cb(null)}}
 function idbPut(str){idbOpen(db=>{if(!db)return;try{db.transaction("s","readwrite").objectStore("s").put(str,"save")}catch(e){}})}
 function idbGet(cb){idbOpen(db=>{if(!db)return cb(null);try{const q=db.transaction("s").objectStore("s").get("save");q.onsuccess=()=>cb(q.result||null);q.onerror=()=>cb(null)}catch(e){cb(null)}})}
-function save(){G.last=Date.now();G.v=2;const s=JSON.stringify(G);try{localStorage.setItem(KEY,s);localStorage.setItem(KEY+"_bak",s)}catch(e){}clearTimeout(SV.t);SV.t=setTimeout(()=>idbPut(s),400)}
+function save(){G.last=Date.now();G.v=2;const s=JSON.stringify(G);try{localStorage.setItem(KEY,s);localStorage.setItem(KEY+"_bak",s)}catch(e){}clearTimeout(SV.t);SV.t=setTimeout(()=>idbPut(s),400);try{svUrl()}catch(e){}}
 addEventListener("beforeunload",save);addEventListener("blur",save);
 const svScore=o=>(o.unl||1)*1e12+(o.lvl||1)*1e6+(o.caught||0);
 function svApply(o,why){if(!o||typeof o!=="object")return false;const keep=Object.keys(G);for(const k of keep)if(!(k in o))o[k]=G[k];Object.assign(G,o);G.up=G.up||{};G.items=G.items||{};G.wprog=G.wprog||[0,0,0,0,0,0];G.boss=G.boss||[0,0,0,0,0,0];G.world=Math.min(G.world|0,(G.unl||1)-1);
@@ -379,7 +384,19 @@ function svApply(o,why){if(!o||typeof o!=="object")return false;const keep=Objec
 const svEnc=()=>{const s=JSON.stringify(G);return"QJ1."+btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
 const svDec=t=>{t=(t||"").trim();const m=t.match(/QJ1\.([A-Za-z0-9_-]+)/);if(!m)return null;try{let b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}};
 const svLink=()=>location.origin+location.pathname+"#qj="+svEnc();
-if(/#qj=/.test(location.hash)){const o=svDec(location.hash);history.replaceState(null,"",location.pathname);if(o){setTimeout(()=>{if(svScore(o)<svScore(G)&&!confirm("Dieser Link hat einen älteren Spielstand (Level "+o.lvl+") als dein jetziger (Level "+G.lvl+"). Trotzdem laden?"))return;svApply(o,"💾 Spielstand vom Link geladen")},500)}}
+if(!G.dev){G.dev=Math.random().toString(36).slice(2,10);}
+if(/#qj=/.test(location.hash)){const o=svDec(location.hash);const manual=/qjm=1/.test(location.hash)||/qjm=1/.test(location.search);if(o){setTimeout(()=>{
+ const fresh=!(G.caught>0||G.lvl>1);
+ if(svScore(o)<=svScore(G)){if(manual&&svScore(o)<svScore(G)&&confirm("Dieser Link hat einen älteren Spielstand (Level "+o.lvl+") als dein jetziger (Level "+G.lvl+"). Trotzdem laden?"))svApply(o,"💾 Spielstand vom Link geladen");return}
+ if(o.dev&&o.dev===G.dev){svApply(o,"💾 Spielstand wiederhergestellt");return}
+ if(fresh||manual){if(confirm("Spielstand aus diesem Link übernehmen? (Level "+o.lvl+", "+(o.caught||0)+" Fliegen)"))svApply(o,"💾 Spielstand geladen");return}
+ if(confirm("Dieser Link hat einen weiteren Spielstand (Level "+o.lvl+"). Statt deinem (Level "+G.lvl+") laden?"))svApply(o,"💾 Spielstand geladen")},500)}}
+// Spielstand zusätzlich in der Adresse mitführen: „In Safari öffnen“ nimmt ihn mit
+let svUrlT=0,svUrlP=0;function svUrl(){const n=Date.now();if(n-svUrlT<2500){if(!svUrlP)svUrlP=setTimeout(()=>{svUrlP=0;svUrl()},2600-(n-svUrlT));return}svUrlT=n;try{if(G.caught>0||G.lvl>1)history.replaceState(null,"",location.pathname+location.search+"#qj="+svEnc())}catch(e){}}
+// Häufiger und sofort sichern
+setInterval(save,2000);
+const svNow=()=>{save();try{idbPut(JSON.stringify(G))}catch(e){}svUrlT=0;svUrl()};
+addEventListener("pagehide",svNow);document.addEventListener("visibilitychange",()=>{if(document.hidden)svNow()});addEventListener("touchend",()=>save(),{passive:true});addEventListener("pointerup",()=>save());
 /* ================= Laden mit 50 Items + Exklusiv-Artikel ================= */
 // [id, emoji, name, welt, preis, art, effekte, text]
 const ITEMS=[
@@ -508,7 +525,7 @@ function drawShop(){const el=$("shopList");if(!el)return;const o=offer(),oe=IT[o
  const c=document.createElement("button");c.className="mb s";c.style.cssText="width:100%;margin-bottom:8px";c.textContent="📥 Spielstand-Link einfügen";c.onclick=()=>{const t=prompt("Spielstand-Link oder Code einfügen:");const o=svDec(t);if(!o){if(t)toast("❌ Das ist kein gültiger Spielstand-Link");return}$("dMenu").classList.remove("on");paused=false;svApply(o,"💾 Spielstand geladen")};
  s.insertBefore(c,$("mFree"));s.insertBefore(a,c)}
 // Hinweis im App-Fenster (eigener Speicher, kann verloren gehen)
-if(/iPhone|iPad/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)&&!navigator.standalone)setTimeout(()=>toast("⚠️ Öffne das Spiel in Safari (Teilen → In Safari öffnen), damit nichts verloren geht"),4000);
+if(/iPhone|iPad/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)&&!navigator.standalone){const w=document.createElement("div");w.id="inappW";w.style.cssText="margin:8px 0 0;padding:9px 12px;border-radius:14px;background:rgba(255,190,60,.18);border:1px solid rgba(255,200,80,.5);font-size:13px;font-weight:700;line-height:1.35";w.innerHTML="⚠️ Du spielst in einem App-Fenster. Damit nichts verloren geht: unten <b>„In Safari öffnen“</b> tippen. Dein Spielstand kommt automatisch mit.";const mb=document.querySelector("#menu .mbox");if(mb)mb.appendChild(w)}
 
 buildWorld(G.world);if(G.boss[G.world]&&G.world<WORLDS.length-1&&G.unl>G.world+1)makePortal();hud();requestAnimationFrame(loop);
 $("mSave2").onclick=()=>{const b=[...document.querySelectorAll("#dMenu .mb")].find(x=>/Spielstand-Link kopieren/.test(x.textContent));if(b)b.click()};
