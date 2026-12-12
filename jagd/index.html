@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0d2a1c">
+<title>Quaxi: Fliegenjagd</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d2a1c;font-family:-apple-system,"Nunito","Segoe UI",sans-serif;color:#fff;touch-action:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+.glass{background:rgba(10,30,22,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:16px}
+#top{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);display:flex;gap:8px;align-items:flex-start;z-index:5;pointer-events:none}
+#stats{flex:1;padding:8px 12px;display:flex;flex-direction:column;gap:5px}
+.row{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;white-space:nowrap}
+#coins{color:#ffd54a;font-size:18px}#lvl{font-size:13px;opacity:.9}
+.bar{height:7px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden;flex:1}
+.bar>i{display:block;height:100%;width:0;border-radius:5px;transition:width .3s}
+#xpb>i{background:linear-gradient(90deg,#7be36b,#c9ff7a)}#hgb>i{background:linear-gradient(90deg,#ff8f5a,#ffcf5a)}#wpb>i{background:linear-gradient(90deg,#4ad1ff,#b38cff)}
+.lab{font-size:11px;font-weight:800;opacity:.85;min-width:58px}
+#btns{display:flex;flex-direction:column;gap:6px;pointer-events:auto}
+.ib{width:46px;height:46px;border-radius:14px;font-size:22px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.16);background:rgba(10,30,22,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;cursor:pointer;position:relative}
+.ib b{position:absolute;top:-4px;right:-4px;background:#ff4d6d;border-radius:9px;font-size:11px;padding:1px 5px;display:none}
+#world{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 98px);font-weight:900;font-size:13px;padding:5px 12px;z-index:5;pointer-events:none;white-space:nowrap}
+#tongue{position:fixed;right:calc(env(safe-area-inset-right) + 22px);bottom:calc(env(safe-area-inset-bottom) + 28px);width:96px;height:96px;border-radius:50%;font-size:42px;border:3px solid rgba(255,255,255,.55);background:radial-gradient(circle at 35% 30%,#ff9db5,#e0466e);box-shadow:0 6px 24px rgba(224,70,110,.55);z-index:6;color:#fff;display:flex;align-items:center;justify-content:center}
+#tongue:active{transform:scale(.93)}
+#joy{position:fixed;width:120px;height:120px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);z-index:4;display:none;pointer-events:none}
+#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.55)}
+#hint{position:fixed;left:16px;bottom:calc(env(safe-area-inset-bottom) + 40px);font-size:13px;font-weight:700;opacity:.75;z-index:3;pointer-events:none;max-width:52%}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:7;overflow:hidden}
+.ft{position:absolute;font-weight:900;font-size:17px;text-shadow:0 2px 4px rgba(0,0,0,.6);animation:up 1.1s ease-out forwards;white-space:nowrap}
+@keyframes up{from{transform:translate(-50%,0) scale(.7);opacity:0}15%{transform:translate(-50%,-14px) scale(1.15);opacity:1}to{transform:translate(-50%,-70px) scale(1);opacity:0}}
+#combo{position:fixed;right:22px;bottom:calc(env(safe-area-inset-bottom) + 136px);font-weight:900;font-size:22px;color:#ffe066;text-shadow:0 2px 6px rgba(0,0,0,.6);z-index:6;opacity:0;transition:opacity .2s}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 172px);transform:translateX(-50%);padding:9px 16px;font-weight:800;font-size:14px;z-index:8;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90%;text-align:center}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.dlg.on{display:flex}
+.sheet{width:100%;max-width:520px;max-height:82%;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);background:#12352a;border:1px solid rgba(255,255,255,.12)}
+.sheet h2{margin:2px 0 4px;font-size:21px}.sheet .sub{opacity:.75;font-size:13px;margin-bottom:12px}
+.x{float:right;background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:12px;width:36px;height:36px;font-size:18px}
+.up{display:flex;align-items:center;gap:12px;padding:11px;border-radius:14px;background:rgba(255,255,255,.07);margin-bottom:8px}
+.up .ic{font-size:30px;width:40px;text-align:center}.up .t{flex:1}.up .t b{display:block;font-size:15px}.up .t small{opacity:.75;font-size:12px}
+.buy{border:0;border-radius:12px;padding:10px 12px;font-weight:900;font-size:14px;background:#ffd54a;color:#3a2a00;min-width:84px}
+.buy[disabled]{background:#5a6a62;color:#cfd8d3}
+.wd{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;margin-bottom:8px;color:#fff;border:2px solid transparent}
+.wd.cur{border-color:#ffd54a}.wd.lock{opacity:.5}.wd .ic{font-size:34px}
+#menu{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 30%,#2c7a4b,#0b2418 70%);text-align:center;padding:20px}
+#menu h1{font-size:44px;line-height:1;margin:0;letter-spacing:1px;text-shadow:0 4px 0 #0a1f14}
+#menu h1 span{display:block;font-size:20px;color:#ffd54a;letter-spacing:4px;margin-top:6px}
+#menu p{max-width:340px;opacity:.85;font-size:15px;line-height:1.35;margin:4px 0 8px}
+.mb{width:min(320px,86vw);padding:15px;border-radius:18px;border:0;font-weight:900;font-size:19px;color:#13301f;background:#ffd54a;box-shadow:0 6px 0 #b8901c}
+.mb.s{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;font-size:15px;padding:12px}
+#coach{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 172px);transform:translateX(-50%);padding:12px 16px;font-weight:800;font-size:15px;z-index:9;display:none;text-align:center;max-width:86%}
+#boss{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 130px);width:220px;padding:6px 10px;z-index:6;display:none;font-weight:900;font-size:12px;text-align:center}
+#boss .bar>i{background:linear-gradient(90deg,#ff4d6d,#ff9a3c)}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="top"><div id="stats" class="glass">
+ <div class="row"><span id="coins">🪙 0</span><span id="lvl">Lv 1</span><div class="bar" id="xpb"><i></i></div></div>
+ <div class="row"><span class="lab">🍽️ Hunger</span><div class="bar" id="hgb"><i></i></div></div>
+ <div class="row"><span class="lab" id="wpl">🌍 0/25</span><div class="bar" id="wpb"><i></i></div></div>
+</div><div id="btns"><button class="ib" id="bUp" aria-label="Upgrades">🛒<b id="upDot">!</b></button><button class="ib" id="bWorld" aria-label="Welten">🗺️</button><button class="ib" id="bMenu" aria-label="Menü">☰</button></div></div>
+<div id="world" class="glass"></div>
+<div id="boss" class="glass"><div id="bossN">👑 Boss</div><div class="bar"><i id="bossH"></i></div></div>
+<div id="combo"></div><div id="toast" class="glass"></div><div id="coach" class="glass"></div>
+<div id="hint">Links ziehen = laufen · 👅 = Zunge · oder direkt auf eine Fliege tippen</div>
+<div id="joy"><div id="knob"></div></div>
+<button id="tongue" aria-label="Zunge">👅</button>
+<div id="fx"></div>
+<div class="dlg" id="dUp"><div class="sheet"><button class="x" data-close>✕</button><h2>🛒 Upgrades</h2><div class="sub">Mach Quaxi stärker. Jede Stufe hilft in allen Welten.</div><div id="upList"></div></div></div>
+<div class="dlg" id="dWorld"><div class="sheet"><button class="x" data-close>✕</button><h2>🗺️ Welten</h2><div class="sub">Fang genug Fliegen, besiege den Boss und das Portal zur nächsten Welt öffnet sich. Höhere Welten = wertvollere Fliegen.</div><div id="wList"></div></div></div>
+<div class="dlg" id="dMenu"><div class="sheet"><button class="x" data-close>✕</button><h2>☰ Menü</h2><div class="sub" id="mStats"></div>
+<button class="mb s" id="mSnd" style="width:100%;margin-bottom:8px">🔊 Ton: an</button>
+<button class="mb s" id="mHelp" style="width:100%;margin-bottom:8px">❓ So geht's</button>
+<button class="mb s" id="mFree" style="width:100%">🌍 Freie Welt (alter Modus) öffnen</button></div></div>
+<div id="menu"><h1>QUAXI<span>FLIEGENJAGD</span></h1>
+<p>Fang Fliegen, werde stärker und reise durch 6 Welten. Je weiter du kommst, desto seltener und wertvoller werden die Fliegen.</p>
+<button class="mb" id="mStart">▶ Spielen</button><button class="mb s" id="mFree2">🌍 Freie Welt (alter Modus)</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+"use strict";
+const T=THREE,$=id=>document.getElementById(id);
+if(!window.THREE){document.body.innerHTML='<p style="padding:30px;font-size:18px">Das Spiel konnte nicht laden. Bitte Internet prüfen und neu laden.</p>'}
+/* ================= Daten ================= */
+const WORLDS=[
+ {n:"Seerosenteich",ic:"🌿",sky:[0x8fd3ff,0xe9f8ff],fog:0xcdeeff,gr:[0x4a8f36,0x5fa442,0x3c7a2f],water:0x3aa6c9,mult:1,goal:25,
+  flies:[["Stubenfliege","🪰",0x2b2b2b,.16,1.4,1,1,60],["Mücke","🦟",0x6b5b4b,.12,2.2,2,2,25],["Libelle","🐉",0x3fd1ff,.28,2.6,6,5,12],["Goldfliege","✨",0xffd24a,.18,2.0,25,15,3]],boss:["Brummer-König",0x3b3b3b,6],props:{tree:28,rock:18,reed:40,lily:22,flower:60}},
+ {n:"Sumpfwald",ic:"🌳",sky:[0x5f8f7a,0xb8d6c4],fog:0x8fb3a0,gr:[0x3d6b35,0x52803f,0x2f5a2c],water:0x456b4f,mult:4,goal:40,
+  flies:[["Sumpfmücke","🦟",0x4b5b3b,.13,2.2,1,1,55],["Schmeißfliege","🪰",0x1f6b3f,.18,1.8,2,2,28],["Glühwürmchen","💡",0xd8ff5a,.15,1.6,6,5,13],["Smaragdlibelle","💚",0x2bff9a,.3,2.8,20,12,4]],boss:["Moor-Brummer",0x264d2e,10],props:{tree:45,rock:14,reed:55,lily:18,flower:20}},
+ {n:"Blumenwiese",ic:"🌸",sky:[0x9ad7ff,0xfff3e0],fog:0xffeedd,gr:[0x7bc44f,0x95d65a,0x68b245],water:0x55c2e0,mult:15,goal:55,
+  flies:[["Kohlweißling","🦋",0xf5f5f5,.24,1.5,1,1,52],["Hummel","🐝",0xffb000,.2,1.4,2,2,28],["Pfauenauge","🦋",0xd8425a,.28,1.9,6,5,14],["Regenbogenfalter","🌈",0xb46bff,.3,2.4,22,14,4]],boss:["Riesen-Hornisse",0xffa000,14],props:{tree:14,rock:10,reed:10,lily:8,flower:220}},
+ {n:"Vulkaninsel",ic:"🌋",sky:[0x5a3a3a,0xff9a5a],fog:0x8a5a4a,gr:[0x3a3230,0x4a3e38,0x2c2624],water:0xff6a1a,mult:60,goal:70,
+  flies:[["Aschefliege","🪰",0x555555,.17,1.9,1,1,52],["Feuerkäfer","🔥",0xff5a1a,.2,1.7,2,2,28],["Glutmotte","🌟",0xffb34a,.24,2.3,6,5,14],["Phönixfliege","🐦‍🔥",0xff2a00,.32,3.0,22,14,4]],boss:["Lava-Brummer",0xff3d00,18],props:{tree:8,rock:60,reed:0,lily:0,flower:0}},
+ {n:"Kristallhöhle",ic:"💎",sky:[0x1b1640,0x3a3a8a],fog:0x2a2a5a,gr:[0x2e2b55,0x3a3670,0x24224a],water:0x6a5aff,mult:250,goal:85,
+  flies:[["Kristallmücke","🦟",0x9ad7ff,.13,2.2,1,1,52],["Saphirkäfer","🔷",0x3a6bff,.2,1.8,2,2,28],["Amethystfalter","🟣",0xb46bff,.28,2.2,6,5,14],["Diamantlibelle","💎",0xe8fbff,.32,3.0,22,14,4]],boss:["Kristall-Titan",0x8ad1ff,24],props:{tree:0,rock:40,reed:0,lily:0,flower:0,crystal:70}},
+ {n:"Wolkenreich",ic:"☁️",sky:[0x6ab6ff,0xffffff],fog:0xeaf6ff,gr:[0xf2f7ff,0xe3ecfa,0xffffff],water:0xbfe3ff,mult:1000,goal:100,
+  flies:[["Wolkenfliege","☁️",0xdde8ff,.16,2,1,1,52],["Sternkäfer","⭐",0xffe14a,.2,2.2,2,2,28],["Kometenfalter","☄️",0x8ad1ff,.3,2.6,6,5,14],["Himmelslibelle","🌠",0xffffff,.36,3.2,25,16,4]],boss:["Sturm-Drache",0x6a8aff,30],props:{tree:10,rock:0,reed:0,lily:0,flower:30,cloud:40}}
+];
+const UPS=[
+ ["reach","👅","Zungen-Reichweite","Fliegen weiter weg fangen",40,1.55,15],
+ ["tspeed","⚡","Zungen-Tempo","Zunge schnellt schneller",40,1.55,15],
+ ["move","🦵","Sprungkraft","Quaxi hüpft schneller",30,1.5,12],
+ ["count","🪰","Fliegenschwarm","Mehr Fliegen in der Welt",60,1.6,12],
+ ["luck","🍀","Glück","Seltene Fliegen kommen öfter",80,1.65,12],
+ ["magnet","🧲","Fliegen-Magnet","Fliegen kommen zu dir",120,1.7,10],
+ ["auto","🤖","Auto-Zunge","Fängt von selbst – auch wenn du weg bist",200,1.75,10],
+ ["belly","🍽️","Großer Magen","Hunger sinkt langsamer",50,1.5,10]];
+/* ================= Spielstand ================= */
+const KEY="quaxijagd1";
+const DEF={v:1,coins:0,xp:0,lvl:1,hunger:100,world:0,unl:1,wprog:[0,0,0,0,0,0],boss:[0,0,0,0,0,0],up:{},caught:0,best:{},snd:1,tut:0,last:Date.now()};
+let G;try{G=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){G=Object.assign({},DEF)}
+G.up=G.up||{};G.wprog=G.wprog||[0,0,0,0,0,0];G.boss=G.boss||[0,0,0,0,0,0];G.best=G.best||{};
+function save(){G.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+setInterval(save,5000);addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save();else offline()});
+const U=k=>G.up[k]|0;
+const ST={reach:()=>5.6+U("reach")*.8,tspeed:()=>16+U("tspeed")*3.2,move:()=>4.2+U("move")*.45,count:()=>9+U("count")*3,luck:()=>1+U("luck")*.18,magnet:()=>U("magnet")?3+U("magnet")*1.1:0,auto:()=>U("auto")?Math.max(1.2,6.5-U("auto")*.55):0,belly:()=>1/(1+U("belly")*.18)};
+const upCost=u=>Math.round(u[4]*Math.pow(u[5],U(u[0])));
+const need=l=>Math.round(30*Math.pow(l,1.55));
+/* ================= Ton ================= */
+let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function beep(f,d,type,vol){if(!G.snd)return;const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,a.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.6,a.currentTime+d);g.gain.setValueAtTime(vol||.12,a.currentTime);g.gain.exponentialRampToValueAtTime(.0005,a.currentTime+d);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+d)}
+const sCatch=r=>{beep(520+r*160,.12,"triangle",.13);if(r>=2)setTimeout(()=>beep(880+r*120,.14,"sine",.1),70)};
+const sTongue=()=>beep(260,.08,"square",.04);
+const sLevel=()=>{[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.18,"triangle",.12),i*90))};
+/* ================= Renderer & Szene ================= */
+const cv=$("cv");const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"});R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const scene=new T.Scene();const cam=new T.PerspectiveCamera(52,1,.1,400);
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?60:48;cam.updateProjectionMatrix()}addEventListener("resize",resize);resize();
+const hemi=new T.HemisphereLight(0xffffff,0x446633,.7);scene.add(hemi);
+const sun=new T.DirectionalLight(0xffffff,1.05);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);const sc=sun.shadow.camera;sc.left=sc.bottom=-22;sc.right=sc.top=22;sc.near=1;sc.far=90;sun.shadow.bias=-.0008;scene.add(sun);scene.add(sun.target);
+const skyGeo=new T.SphereGeometry(300,24,12);const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{a:{value:new T.Color()},b:{value:new T.Color()}},vertexShader:"varying float h;void main(){h=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:"uniform vec3 a;uniform vec3 b;varying float h;void main(){gl_FragColor=vec4(mix(b,a,clamp(h*1.6+.1,0.,1.)),1.);}"});
+scene.add(new T.Mesh(skyGeo,skyMat));
+let WG=null;const COLL=[];const RAD=62;
+function rnd(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function std(c,r){return new T.MeshStandardMaterial({color:c,roughness:r==null?.85:r,metalness:0})}
+function buildWorld(i){if(WG){scene.remove(WG);WG.traverse(o=>{if(o.geometry)o.geometry.dispose()})}WG=new T.Group();scene.add(WG);COLL.length=0;const W=WORLDS[i],r=rnd(1234+i*97);
+ skyMat.uniforms.a.value.setHex(W.sky[0]);skyMat.uniforms.b.value.setHex(W.sky[1]);scene.fog=new T.Fog(W.fog,35,120);hemi.color.setHex(i===4?0x8a8aff:0xffffff);hemi.groundColor.setHex(W.gr[2]);sun.color.setHex(i===3?0xffb38a:i===4?0xa8b8ff:0xfff4e0);sun.intensity=i===4?.6:1.05;
+ // Boden mit sanften Hügeln und Farbrauschen
+ const g=new T.PlaneGeometry(260,260,110,110);g.rotateX(-Math.PI/2);const p=g.attributes.position,col=[],c0=new T.Color(W.gr[0]),c1=new T.Color(W.gr[1]),c2=new T.Color(W.gr[2]);
+ for(let k=0;k<p.count;k++){const x=p.getX(k),z=p.getZ(k),d=Math.hypot(x,z);let h=Math.sin(x*.07)*Math.cos(z*.06)*.35+Math.sin(x*.21+z*.13)*.12;if(d<12)h*=d/12;if(d>RAD)h+=(d-RAD)*.35;p.setY(k,h);const n=(Math.sin(x*.9)*Math.cos(z*.8)+Math.sin(x*.31-z*.27))*.25+.5;const c=c0.clone().lerp(c1,n).lerp(c2,Math.max(0,(d-RAD*.8)/40));col.push(c.r,c.g,c.b)}
+ g.setAttribute("color",new T.Float32BufferAttribute(col,3));g.computeVertexNormals();const gm=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.95}));gm.receiveShadow=true;WG.add(gm);
+ // Teich
+ const wpos=[[14,-10,9],[-18,16,7]];for(const [x,z,rr] of wpos){const w=new T.Mesh(new T.CircleGeometry(rr,48),new T.MeshStandardMaterial({color:W.water,roughness:.15,metalness:.1,transparent:true,opacity:i===3?.95:.82,emissive:i===3?0xff3a00:0x000000,emissiveIntensity:i===3?.6:0}));w.rotation.x=-Math.PI/2;w.position.set(x,.06,z);WG.add(w);
+  const rim=new T.Mesh(new T.RingGeometry(rr,rr+.6,48),std(i===3?0x2a2220:0x8a7a5a));rim.rotation.x=-Math.PI/2;rim.position.set(x,.05,z);WG.add(rim)}
+ const inPond=(x,z)=>wpos.some(([a,b,rr])=>Math.hypot(x-a,z-b)<rr+1.2);
+ const place=()=>{for(let t=0;t<30;t++){const a=r()*6.283,d=8+r()*(RAD-6);const x=Math.cos(a)*d,z=Math.sin(a)*d;if(!inPond(x,z))return[x,z]}return[RAD,RAD]};
+ const P=W.props;
+ // Bäume
+ const trunkM=std(i===5?0xd8d8e8:0x6a4528),leafMs=[0,1,2].map(k=>std(new T.Color(i===5?0xffffff:i===2?[0x5fb04a,0x7cc25a,0xe88ab0][k]:[0x2f7a33,0x3d8f3a,0x4a9e3f][k]).getHex(),.8));
+ for(let k=0;k<(P.tree||0);k++){const[x,z]=place();const t=new T.Group(),s=.8+r()*.9;const tr=new T.Mesh(new T.CylinderGeometry(.22,.38,2.6,7),trunkM);tr.position.y=1.3;tr.castShadow=true;t.add(tr);
+  for(let j=0;j<3;j++){const l=new T.Mesh(new T.IcosahedronGeometry(1.25-j*.18,1),leafMs[(k+j)%3]);l.position.set((r()-.5)*.8,2.8+j*.75,(r()-.5)*.8);l.castShadow=true;t.add(l)}t.position.set(x,0,z);t.scale.setScalar(s);t.rotation.y=r()*6;WG.add(t);COLL.push([x,z,.7*s])}
+ // Felsen
+ const rockM=std(i===3?0x2a2422:i===4?0x4a4680:0x8a8a84,.9);for(let k=0;k<(P.rock||0);k++){const[x,z]=place();const s=.5+r()*1.4;const m=new T.Mesh(new T.DodecahedronGeometry(s,0),rockM);m.scale.y=.6+r()*.4;m.position.set(x,s*.25,z);m.rotation.set(r(),r()*6,r());m.castShadow=m.receiveShadow=true;WG.add(m);COLL.push([x,z,s*.85])}
+ // Kristalle
+ for(let k=0;k<(P.crystal||0);k++){const[x,z]=place();const c=[0x8ad1ff,0xb46bff,0x6affd8][k%3];const m=new T.Mesh(new T.OctahedronGeometry(.6+r()*.9,0),new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.45,roughness:.2,metalness:.3}));m.scale.y=2+r()*1.5;m.position.set(x,1,z);m.rotation.set((r()-.5)*.4,r()*6,(r()-.5)*.4);WG.add(m);COLL.push([x,z,.6])}
+ // Wolken (Wolkenreich)
+ for(let k=0;k<(P.cloud||0);k++){const[x,z]=place();const g2=new T.Group();for(let j=0;j<4;j++){const b=new T.Mesh(new T.SphereGeometry(.9+r()*.6,14,10),std(0xffffff,.95));b.position.set(j*.9-1.3,r()*.4,(r()-.5)*.8);g2.add(b)}g2.position.set(x,.5,z);WG.add(g2)}
+ // Schilf, Seerosen, Blumen (gebündelt)
+ const reedM=std(i===1?0x7a8a3a:0x8aa04a);for(let k=0;k<(P.reed||0);k++){const[a,b,rr]=wpos[k%2];const ang=r()*6.283,d=rr+.2+r()*1.2;const x=a+Math.cos(ang)*d,z=b+Math.sin(ang)*d;const h=1+r()*1.2;const m=new T.Mesh(new T.CylinderGeometry(.03,.05,h,4),reedM);m.position.set(x,h/2,z);m.rotation.z=(r()-.5)*.25;WG.add(m);if(r()<.5){const kb=new T.Mesh(new T.CylinderGeometry(.08,.08,.35,6),std(0x5a3a20));kb.position.set(x,h-.05,z);WG.add(kb)}}
+ for(let k=0;k<(P.lily||0);k++){const[a,b,rr]=wpos[k%2];const ang=r()*6.283,d=r()*(rr-1);const m=new T.Mesh(new T.CircleGeometry(.5+r()*.35,14,.3,5.6),std(0x3f9a3a,.7));m.rotation.x=-Math.PI/2;m.rotation.z=r()*6;m.position.set(a+Math.cos(ang)*d,.09,b+Math.sin(ang)*d);WG.add(m);if(r()<.3){const f=new T.Mesh(new T.SphereGeometry(.16,8,6),std(0xffb0cc,.6));f.scale.y=.6;f.position.copy(m.position);f.position.y=.17;WG.add(f)}}
+ if(P.flower){const fg=new T.SphereGeometry(.12,6,4),stg=new T.CylinderGeometry(.015,.015,.35,3);const cols=[0xffffff,0xffe14a,0xff7ab0,0xb47bff,0xff8a3a];const fm=new T.InstancedMesh(fg,new T.MeshStandardMaterial({roughness:.6}),P.flower),sm=new T.InstancedMesh(stg,std(0x4a8a3a),P.flower);const M=new T.Matrix4();
+  for(let k=0;k<P.flower;k++){const[x,z]=place();M.makeTranslation(x,.35,z);fm.setMatrixAt(k,M);fm.setColorAt(k,new T.Color(cols[k%5]));M.makeTranslation(x,.17,z);sm.setMatrixAt(k,M)}WG.add(fm,sm)}
+ // Grasbüschel (instanziert)
+ if(i!==3&&i!==4){const n=900,bg=new T.ConeGeometry(.06,.5,3);bg.translate(0,.25,0);const im=new T.InstancedMesh(bg,std(new T.Color(W.gr[1]).multiplyScalar(.85).getHex()),n);const M=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(),v=new T.Vector3(),s=new T.Vector3();
+  for(let k=0;k<n;k++){const[x,z]=place();e.set((r()-.5)*.4,r()*6,(r()-.5)*.4);q.setFromEuler(e);v.set(x,0,z);const sc2=.6+r()*.9;s.set(sc2,sc2,sc2);M.compose(v,q,s);im.setMatrixAt(k,M)}WG.add(im)}
+ // Rand: Ring aus Bäumen/Felsen als Grenze
+ for(let k=0;k<44;k++){const a=k/44*6.283,x=Math.cos(a)*(RAD+3),z=Math.sin(a)*(RAD+3);const m=new T.Mesh(i===0||i===1||i===2?new T.IcosahedronGeometry(2.4,1):new T.DodecahedronGeometry(2.2,0),i<=2?leafMs[k%3]:rockM);m.position.set(x,1.6,z);m.scale.y=1.3;WG.add(m)}
+}
+/* ================= Quaxi (großer, detaillierter Frosch) ================= */
+function bumpTex(){const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");x.fillStyle="#808080";x.fillRect(0,0,128,128);for(let i=0;i<700;i++){const v=110+Math.random()*110|0;x.fillStyle="rgb("+v+","+v+","+v+")";x.beginPath();x.arc(Math.random()*128,Math.random()*128,.6+Math.random()*2,0,7);x.fill()}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(3,3);return t}
+const frog=new T.Group(),F={};
+(function(){const bt=bumpTex();const skin=new T.MeshPhysicalMaterial({color:0x4fae38,roughness:.35,clearcoat:1,clearcoatRoughness:.15,bumpMap:bt,bumpScale:.004}),dark=new T.MeshPhysicalMaterial({color:0x3b8f2a,roughness:.4,clearcoat:.8,bumpMap:bt,bumpScale:.004}),belly=new T.MeshPhysicalMaterial({color:0xf1f7c9,roughness:.5,clearcoat:.5}),white=new T.MeshStandardMaterial({color:0xffffff,roughness:.2}),iris=new T.MeshStandardMaterial({color:0xe0a52e,roughness:.15,emissive:0x2a1800}),pup=new T.MeshStandardMaterial({color:0x101010,roughness:.1}),pink=new T.MeshStandardMaterial({color:0xff8fa8,roughness:.4});
+ const B=new T.Group();frog.add(B);F.B=B;
+ const body=new T.Mesh(new T.SphereGeometry(.62,40,28),skin);body.scale.set(1,.72,1.12);body.position.y=.5;body.castShadow=true;B.add(body);
+ const bel=new T.Mesh(new T.SphereGeometry(.5,32,22),belly);bel.scale.set(.88,.6,.62);bel.position.set(0,.42,.3);B.add(bel);
+ const head=new T.Group();head.position.set(0,.78,.34);B.add(head);F.head=head;
+ const hd=new T.Mesh(new T.SphereGeometry(.5,36,24),skin);hd.scale.set(1.08,.62,.92);head.add(hd);hd.castShadow=true;
+ const jaw=new T.Mesh(new T.SphereGeometry(.48,32,16,0,Math.PI*2,Math.PI/2,Math.PI/2),belly);jaw.scale.set(1.02,.5,.9);jaw.position.set(0,-.03,.02);head.add(jaw);F.jaw=jaw;
+ const mouthIn=new T.Mesh(new T.CircleGeometry(.3,20),new T.MeshBasicMaterial({color:0x7a1f35}));mouthIn.position.set(0,-.06,.42);mouthIn.scale.y=.01;head.add(mouthIn);F.mouth=mouthIn;
+ for(const sd of[-1,1]){const eg=new T.Group();eg.position.set(sd*.28,.27,.12);head.add(eg);const lid=new T.Mesh(new T.SphereGeometry(.2,24,16),skin);eg.add(lid);lid.castShadow=true;
+  const ew=new T.Mesh(new T.SphereGeometry(.17,24,16),white);ew.position.set(sd*.02,.04,.07);eg.add(ew);const ir=new T.Mesh(new T.SphereGeometry(.105,20,14),iris);ir.position.set(sd*.03,.05,.19);eg.add(ir);const pp=new T.Mesh(new T.SphereGeometry(.06,14,10),pup);pp.scale.set(1.4,.7,.6);pp.position.set(sd*.035,.05,.27);eg.add(pp);
+  const gl=new T.Mesh(new T.SphereGeometry(.025,8,6),new T.MeshBasicMaterial({color:0xffffff}));gl.position.set(sd*.0+.04,.11,.29);eg.add(gl);
+  const ck=new T.Mesh(new T.SphereGeometry(.09,12,8),new T.MeshBasicMaterial({color:0xff9aa8,transparent:true,opacity:.55}));ck.scale.set(1,.5,.3);ck.position.set(sd*.42,-.08,.3);head.add(ck);(F.eyes=F.eyes||[]).push(eg)}
+ for(const [x,z,s] of [[.2,-.25,.1],[-.24,-.05,.08],[.06,.12,.07],[-.1,-.45,.08],[.28,.05,.06]]){const sp=new T.Mesh(new T.SphereGeometry(s,10,8),dark);sp.scale.y=.35;sp.position.set(x,.92-Math.abs(z)*.3,z);B.add(sp)}
+ F.legs=[];for(const sd of[-1,1]){const th=new T.Group();th.position.set(sd*.48,.32,-.35);B.add(th);const thigh=new T.Mesh(new T.SphereGeometry(.3,20,14),skin);thigh.scale.set(.75,.62,1.25);thigh.castShadow=true;th.add(thigh);const shin=new T.Mesh(new T.SphereGeometry(.18,14,10),skin);shin.scale.set(.6,.5,1.5);shin.position.set(sd*.06,-.14,.3);th.add(shin);
+  const ft=new T.Group();ft.position.set(sd*.08,-.27,.48);th.add(ft);for(let t=-1;t<=1;t++){const toe=new T.Mesh(new T.SphereGeometry(.06,10,8),skin);toe.scale.set(.7,.4,2.2);toe.position.set(t*.08,0,.1);toe.rotation.y=t*.35;ft.add(toe);const pad=new T.Mesh(new T.SphereGeometry(.035,8,6),dark);pad.position.set(t*.11,0,.23);ft.add(pad)}F.legs.push(th)}
+ F.arms=[];for(const sd of[-1,1]){const a=new T.Group();a.position.set(sd*.42,.36,.48);B.add(a);const up=new T.Mesh(new T.SphereGeometry(.1,12,8),skin);up.scale.set(1,2,1);up.position.y=-.08;up.rotation.z=sd*.3;a.add(up);const hand=new T.Group();hand.position.set(sd*.06,-.25,.06);a.add(hand);for(let t=-1;t<=1;t++){const f=new T.Mesh(new T.SphereGeometry(.045,8,6),skin);f.scale.set(.7,.5,2);f.position.set(t*.06,0,.07);f.rotation.y=t*.4;hand.add(f)}F.arms.push(a)}
+ // Zunge
+ const tg=new T.Mesh(new T.CylinderGeometry(.05,.07,1,10,1,true),pink);tg.geometry.translate(0,.5,0);tg.geometry.rotateX(Math.PI/2);tg.visible=false;scene.add(tg);F.tongue=tg;
+ const tip=new T.Mesh(new T.SphereGeometry(.13,14,10),pink);tip.visible=false;scene.add(tip);F.tip=tip;
+ frog.scale.setScalar(1.6);scene.add(frog)})();
+const shadowBlob=new T.Mesh(new T.CircleGeometry(.9,24),new T.MeshBasicMaterial({color:0,transparent:true,opacity:.25,depthWrite:false}));shadowBlob.rotation.x=-Math.PI/2;scene.add(shadowBlob);
+/* ================= Fliegen ================= */
+const FL=[];const wingG=new T.PlaneGeometry(.5,.22);wingG.translate(.25,0,0);const wingM=new T.MeshBasicMaterial({color:0xddeeff,transparent:true,opacity:.55,side:T.DoubleSide,depthWrite:false});
+const glowTex=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.4,"rgba(255,255,255,.35)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
+function pickType(W){const luck=ST.luck();const ws=W.flies.map((f,k)=>f[7]*(k>=2?luck:1));const sum=ws.reduce((a,b)=>a+b,0);let x=Math.random()*sum;for(let k=0;k<ws.length;k++){x-=ws[k];if(x<=0)return k}return 0}
+function makeFly(k,boss){const W=WORLDS[G.world];const d=boss?[W.boss[0],"👑",W.boss[1],.9,2.6,60,40,0]:W.flies[k];const g=new T.Group(),s=d[3];
+ const bm=new T.MeshStandardMaterial({color:d[2],roughness:.35,metalness:.2,emissive:k>=2||boss?d[2]:0,emissiveIntensity:k>=3?.55:k===2?.25:boss?.15:0});
+ const b=new T.Mesh(new T.SphereGeometry(s,12,10),bm);b.scale.set(.8,.75,1.35);g.add(b);const h=new T.Mesh(new T.SphereGeometry(s*.6,10,8),bm);h.position.z=s*1.15;g.add(h);
+ for(const sd of[-1,1]){const e=new T.Mesh(new T.SphereGeometry(s*.28,8,6),new T.MeshStandardMaterial({color:boss?0xff2a2a:0x8a1010,roughness:.2}));e.position.set(sd*s*.35,s*.2,s*1.45);g.add(e)}
+ const wl=new T.Mesh(wingG,wingM),wr=new T.Mesh(wingG,wingM);wl.scale.setScalar(s*4);wr.scale.setScalar(s*4);wr.rotation.y=Math.PI;wl.position.y=wr.position.y=s*.6;g.add(wl,wr);
+ if(k>=2||boss){const sp=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:d[2],transparent:true,opacity:k>=3?.9:.5,depthWrite:false,blending:T.AdditiveBlending}));sp.scale.setScalar(s*(k>=3?9:6));g.add(sp)}
+ const a=Math.random()*6.283,dd=boss?12:5+Math.random()*18;const fp=frog.position;let x=fp.x+Math.cos(a)*dd,z=fp.z+Math.sin(a)*dd;const L=Math.hypot(x,z);if(L>RAD-4){x*=(RAD-4)/L;z*=(RAD-4)/L}
+ g.scale.setScalar(boss?1.4:1.9);g.position.set(x,1+Math.random()*2.5,z);scene.add(g);const f={g,k,boss:!!boss,d,wl,wr,hp:boss?d[0]&&WORLDS[G.world].boss[2]:1,maxhp:boss?WORLDS[G.world].boss[2]:1,home:new T.Vector3(x,0,z),ph:Math.random()*99,spd:d[4],caught:false,born:performance.now()};FL.push(f);return f}
+function killFly(f){scene.remove(f.g);f.g.traverse(o=>{if(o.geometry&&o.geometry!==wingG)o.geometry.dispose();if(o.material&&o.material!==wingM)o.material.dispose()});const i=FL.indexOf(f);if(i>=0)FL.splice(i,1)}
+/* ================= Portal ================= */
+let portal=null;function makePortal(){if(portal)return;portal=new T.Group();const r1=new T.Mesh(new T.TorusGeometry(2.2,.25,16,48),new T.MeshStandardMaterial({color:0xb38cff,emissive:0x8a5aff,emissiveIntensity:1}));r1.position.y=2.6;portal.add(r1);const d=new T.Mesh(new T.CircleGeometry(2.1,40),new T.MeshBasicMaterial({color:0xd8c8ff,transparent:true,opacity:.55,side:T.DoubleSide}));d.position.y=2.6;portal.add(d);portal.userData.d=d;portal.userData.r=r1;
+ const L=new T.PointLight(0xb38cff,1.5,14);L.position.y=2.6;portal.add(L);{const a=frog.rotation.y;let x=frog.position.x+Math.sin(a)*12,z=frog.position.z+Math.cos(a)*12;const L=Math.hypot(x,z);if(L>RAD-6){x*=(RAD-6)/L;z*=(RAD-6)/L}portal.position.set(x,0,z)}portal.userData.age=0;scene.add(portal)}
+function dropPortal(){if(portal){scene.remove(portal);portal=null}}
+/* ================= Steuerung ================= */
+const IN={x:0,z:0},KEYS={};let joyId=null,jx=0,jy=0;
+addEventListener("keydown",e=>{KEYS[e.key.toLowerCase()]=1;if(e.key===" "){shoot();e.preventDefault()}});addEventListener("keyup",e=>{KEYS[e.key.toLowerCase()]=0});
+const joy=$("joy"),knob=$("knob");
+cv.addEventListener("pointerdown",e=>{ac();if(e.clientX<innerWidth*.5&&joyId===null){joyId=e.pointerId;jx=e.clientX;jy=e.clientY;joy.style.left=(jx-60)+"px";joy.style.top=(jy-60)+"px";joy.style.display="block";knob.style.transform="translate(0,0)";cv.setPointerCapture(e.pointerId);G.tut=Math.max(G.tut,1);coach()}else{tapFly(e.clientX,e.clientY)}});
+cv.addEventListener("pointermove",e=>{if(e.pointerId!==joyId)return;let dx=e.clientX-jx,dy=e.clientY-jy;const L=Math.hypot(dx,dy),m=48;if(L>m){dx*=m/L;dy*=m/L}knob.style.transform=`translate(${dx}px,${dy}px)`;IN.x=dx/m;IN.z=dy/m});
+const jEnd=e=>{if(e.pointerId!==joyId)return;joyId=null;IN.x=IN.z=0;joy.style.display="none"};cv.addEventListener("pointerup",jEnd);cv.addEventListener("pointercancel",jEnd);
+$("tongue").addEventListener("pointerdown",e=>{e.preventDefault();ac();shoot()});
+/* ================= Zunge ================= */
+const TG={st:0,t:0,len:0,target:null,dir:new T.Vector3(),hit:false,carry:null};
+function mouthPos(){const v=new T.Vector3(0,-.04,.5);F.head.localToWorld(v);return v}
+function canReach(f){const m=mouthPos();return f.g.position.distanceTo(m)<=ST.reach()*1.0+(f.boss?1.5:0)}
+function bestTarget(){const fw=new T.Vector3(Math.sin(frog.rotation.y),0,Math.cos(frog.rotation.y));let best=null,bs=1e9;const m=mouthPos();for(const f of FL){if(f.caught)continue;const v=f.g.position.clone().sub(m),d=v.length();if(d>ST.reach()+(f.boss?1.5:0))continue;v.y=0;v.normalize();const ang=1-v.dot(fw);const sc=d*(1+ang*1.4)-(f.boss?3:0)-f.k*.4;if(sc<bs){bs=sc;best=f}}return best}
+function nearestFly(){let b=null,bd=1e9;for(const f of FL){if(f.caught)continue;const d=f.g.position.distanceTo(frog.position);if(d<bd){bd=d;b=f}}return b}
+function shoot(target){if(TG.st)return;const f=target||bestTarget();if(!f&&!target){const n=nearestFly();if(n&&!frog.userData.goal){frog.userData.goal=n;toast("🐸 Quaxi hüpft zur nächsten Fliege …")}}sTongue();TG.st=1;TG.len=0;TG.hit=false;TG.target=f;TG.carry=null;
+ if(f){const v=f.g.position.clone().sub(frog.position);frog.userData.face=Math.atan2(v.x,v.z)}TG.dir=f?f.g.position.clone().sub(mouthPos()).normalize():new T.Vector3(Math.sin(frog.rotation.y),.25,Math.cos(frog.rotation.y)).normalize();TG.max=f?f.g.position.distanceTo(mouthPos()):ST.reach()*.8;
+ if(G.tut<2){G.tut=2;coach()}}
+function tapFly(x,y){let best=null,bd=70;for(const f of FL){if(f.caught)continue;const v=f.g.position.clone().project(cam);if(v.z>1)continue;const sx=(v.x+1)/2*innerWidth,sy=(1-v.y)/2*innerHeight;const d=Math.hypot(sx-x,sy-y);if(d<bd){bd=d;best=f}}
+ if(best){if(canReach(best))shoot(best);else{toast("Zu weit weg – lauf näher ran oder kauf 👅 Reichweite");frog.userData.goal=best}}else shoot()}
+function tongueStep(dt){const tg=F.tongue,tip=F.tip;if(!TG.st){tg.visible=tip.visible=false;F.mouth.scale.y+=(0.01-F.mouth.scale.y)*.3;return}
+ const m=mouthPos();F.mouth.scale.y+=(.75-F.mouth.scale.y)*.5;const sp=ST.tspeed();
+ if(TG.st===1){if(TG.target&&!TG.target.caught&&FL.includes(TG.target)){TG.dir=TG.target.g.position.clone().sub(m).normalize();TG.max=TG.target.g.position.distanceTo(m)}TG.len=Math.min(TG.max,TG.len+sp*dt);if(TG.len>=TG.max-.01){TG.st=2;if(TG.target&&FL.includes(TG.target)){hitFly(TG.target)}}}
+ else{TG.len=Math.max(0,TG.len-sp*1.15*dt);if(TG.len<=0){TG.st=0;if(TG.carry){eatFly(TG.carry);TG.carry=null}}}
+ const end=m.clone().addScaledVector(TG.dir,TG.len);tg.visible=tip.visible=TG.len>.05;tg.position.copy(m);tg.lookAt(end);tg.scale.set(frog.scale.x*.9,frog.scale.x*.9,Math.max(.01,TG.len));tip.position.copy(end);tip.scale.setScalar(frog.scale.x*.75);
+ if(TG.carry)TG.carry.g.position.copy(end)}
+function hitFly(f){if(f.boss){f.hp--;beep(180,.15,"sawtooth",.1);floatTxt(f.g.position,"💥","#ff9a3c");f.g.position.y+=.6;bossUi();if(f.hp>0)return}f.caught=true;TG.carry=f}
+function eatFly(f){const W=WORLDS[G.world];const mult=W.mult*(1+(G.lvl-1)*.05);let coin=Math.max(1,Math.round(f.d[5]*mult*comboMul())),xp=Math.round(f.d[6]*(1+G.world*.6));
+ G.coins+=coin;G.caught++;G.hunger=Math.min(100,G.hunger+(f.boss?40:4+f.k*3));addXp(xp);const pos=frog.position.clone();pos.y+=2.4;floatTxt(pos,"+"+fmt(coin)+" 🪙"+(comboN>1?"  x"+comboMul().toFixed(1):""),f.k>=3||f.boss?"#ffe066":"#fff");if(f.k>=2&&!f.boss)toast(f.d[1]+" "+f.d[0]+"!"+(f.k>=3?" Super selten!":""));
+ sCatch(f.boss?4:f.k);burst(pos,f.d[2]);G.best[f.d[0]]=(G.best[f.d[0]]|0)+1;combo();
+ if(f.boss){G.boss[G.world]=1;toast("👑 "+f.d[0]+" besiegt! Das Portal zur nächsten Welt ist offen!");if(G.world<WORLDS.length-1){G.unl=Math.max(G.unl,G.world+2);makePortal()}$("boss").style.display="none";bossFly=null;sLevel()}
+ else if(!G.boss[G.world]){G.wprog[G.world]=Math.min(W.goal,(G.wprog[G.world]|0)+1)}
+ killFly(f);hud();save()}
+let comboN=0,comboT=0;function combo(){comboN=comboT>0?comboN+1:1;comboT=2.6;const el=$("combo");if(comboN>1){el.textContent="Combo x"+comboMul().toFixed(1);el.style.opacity=1}}
+const comboMul=()=>Math.min(3,1+(comboN-1)*.1);
+function addXp(x){G.xp+=x;let up=false;while(G.xp>=need(G.lvl)){G.xp-=need(G.lvl);G.lvl++;up=true}if(up){sLevel();toast("⭐ Level "+G.lvl+"! Alle Fliegen bringen jetzt "+((G.lvl-1)*5)+" % mehr Münzen");burst(frog.position.clone().setY(2),0xffe066,30)}}
+/* ================= Effekte & HUD ================= */
+const fmt=n=>n>=1e9?(n/1e9).toFixed(1)+" Mrd":n>=1e6?(n/1e6).toFixed(1)+" Mio":n>=1e4?Math.round(n/1e3)+"k":String(Math.round(n));
+function floatTxt(p,t,c){const v=p.clone().project(cam);const d=document.createElement("div");d.className="ft";d.textContent=t;d.style.color=c||"#fff";d.style.left=((v.x+1)/2*innerWidth)+"px";d.style.top=((1-v.y)/2*innerHeight)+"px";$("fx").appendChild(d);setTimeout(()=>d.remove(),1150)}
+const PT=[];function burst(p,c,n){for(let i=0;i<(n||14);i++){const m=new T.Mesh(new T.SphereGeometry(.06,6,4),new T.MeshBasicMaterial({color:c,transparent:true}));m.position.copy(p);scene.add(m);PT.push({m,v:new T.Vector3((Math.random()-.5)*5,Math.random()*4+1,(Math.random()-.5)*5),t:.8})}}
+function ptStep(dt){for(let i=PT.length-1;i>=0;i--){const p=PT[i];p.t-=dt;p.v.y-=9*dt;p.m.position.addScaledVector(p.v,dt);p.m.material.opacity=Math.max(0,p.t/.8);if(p.t<=0){scene.remove(p.m);p.m.geometry.dispose();p.m.material.dispose();PT.splice(i,1)}}}
+let toastT=0;function toast(t){const e=$("toast");e.textContent=t;e.style.opacity=1;toastT=2.6}
+function hud(){const W=WORLDS[G.world];$("coins").textContent="🪙 "+fmt(G.coins);$("lvl").textContent="Lv "+G.lvl;$("xpb").firstChild.style.width=(G.xp/need(G.lvl)*100)+"%";$("hgb").firstChild.style.width=G.hunger+"%";
+ const pr=G.wprog[G.world]|0;$("wpl").textContent=G.boss[G.world]?"🌀 Portal":pr>=W.goal?"👑 Boss!":"🌍 "+pr+"/"+W.goal;$("wpb").firstChild.style.width=(G.boss[G.world]?100:pr/W.goal*100)+"%";
+ $("world").textContent=W.ic+" Welt "+(G.world+1)+": "+W.n+(G.boss[G.world]?(G.world<WORLDS.length-1?" · 🌀 Portal offen":" · 🏆 Gemeistert"):pr>=W.goal?" · 👑 Boss ist da!":" · Fang "+(W.goal-pr)+" Fliegen");
+ $("upDot").style.display=UPS.some(u=>U(u[0])<u[6]&&G.coins>=upCost(u))?"block":"none"}
+/* ================= Upgrades & Welten ================= */
+function openDlg(id){document.querySelectorAll(".dlg").forEach(d=>d.classList.remove("on"));$(id).classList.add("on");paused=true}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{b.closest(".dlg").classList.remove("on");paused=false});
+document.querySelectorAll(".dlg").forEach(d=>d.addEventListener("pointerdown",e=>{if(e.target===d){d.classList.remove("on");paused=false}}));
+function drawUps(){$("upList").innerHTML=UPS.map(u=>{const l=U(u[0]),mx=l>=u[6],c=upCost(u);return`<div class="up"><div class="ic">${u[1]}</div><div class="t"><b>${u[2]} · Stufe ${l}/${u[6]}</b><small>${u[3]}</small></div><button class="buy" data-u="${u[0]}" ${mx||G.coins<c?"disabled":""}>${mx?"MAX":"🪙 "+fmt(c)}</button></div>`}).join("");
+ $("upList").querySelectorAll(".buy").forEach(b=>b.onclick=()=>{const u=UPS.find(x=>x[0]===b.dataset.u),c=upCost(u);if(G.coins<c||U(u[0])>=u[6])return;G.coins-=c;G.up[u[0]]=U(u[0])+1;beep(660,.12,"triangle",.12);setTimeout(()=>beep(990,.16,"triangle",.1),90);burst(frog.position.clone().setY(2),0x7be36b,16);hud();save();drawUps();if(G.tut<3){G.tut=3;coach()}})}
+$("bUp").onclick=()=>{drawUps();openDlg("dUp")};
+function drawWorlds(){$("wList").innerHTML=WORLDS.map((w,i)=>{const lock=i>=G.unl;return`<div class="wd ${i===G.world?"cur":""} ${lock?"lock":""}" data-w="${i}" style="background:linear-gradient(90deg,#${new T.Color(w.gr[0]).getHexString()}cc,#${new T.Color(w.sky[0]).getHexString()}99)"><div class="ic">${lock?"🔒":w.ic}</div><div class="t"><b>Welt ${i+1}: ${w.n}</b><small>${lock?"Besiege den Boss von Welt "+i:"Fliegen x"+fmt(w.mult)+" wert · "+(G.boss[i]?"✅ gemeistert":(G.wprog[i]|0)+"/"+w.goal+" gefangen")}</small></div></div>`}).join("");
+ $("wList").querySelectorAll(".wd").forEach(d=>d.onclick=()=>{const i=+d.dataset.w;if(i>=G.unl)return;$("dWorld").classList.remove("on");paused=false;travel(i)})}
+$("bWorld").onclick=()=>{drawWorlds();openDlg("dWorld")};
+$("bMenu").onclick=()=>{$("mStats").textContent=`${fmt(G.caught)} Fliegen gefangen · Level ${G.lvl} · ${G.unl}/${WORLDS.length} Welten`;$("mSnd").textContent="🔊 Ton: "+(G.snd?"an":"aus");openDlg("dMenu")};
+$("mSnd").onclick=()=>{G.snd=G.snd?0:1;$("mSnd").textContent="🔊 Ton: "+(G.snd?"an":"aus");save()};
+$("mHelp").onclick=()=>{$("dMenu").classList.remove("on");paused=false;G.tut=0;coach()};
+const goFree=()=>{save();location.href="../"};$("mFree").onclick=goFree;$("mFree2").onclick=goFree;
+let bossFly=null;function bossUi(){if(!bossFly)return;$("bossN").textContent="👑 "+bossFly.d[0];$("bossH").style.width=(bossFly.hp/bossFly.maxhp*100)+"%"}
+function travel(i){FL.slice().forEach(killFly);dropPortal();bossFly=null;$("boss").style.display="none";G.world=i;buildWorld(i);frog.position.set(0,0,6);frog.rotation.y=Math.PI;camPos.set(0,9,18);if(G.boss[i]&&i<WORLDS.length-1&&G.unl>i+1)makePortal();hud();save();toast(WORLDS[i].ic+" Willkommen in: "+WORLDS[i].n)}
+/* ================= Anleitung ================= */
+const COACH=["👈 Zieh links auf dem Bildschirm, um Quaxi laufen zu lassen.","👅 Tipp auf den Zungen-Knopf oder direkt auf eine Fliege, um sie zu schnappen.","🛒 Super! Mit Münzen kaufst du oben Upgrades. Probier eins aus!"];
+function coach(){const c=$("coach");if(G.tut<COACH.length){c.textContent=COACH[G.tut];c.style.display="block"}else c.style.display="none";$("hint").style.display=G.tut>=3?"none":"block"}
+/* ================= Offline-Fortschritt ================= */
+function offline(){const away=Math.min(8*3600,(Date.now()-(G.last||Date.now()))/1000);G.last=Date.now();if(away<60)return;const W=WORLDS[G.world];
+ const rate=ST.auto()?1/ST.auto()*.5:1/90;const n=Math.floor(away*rate);if(n<1)return;let coin=0;for(let i=0;i<n;i++){const k=pickType(W);coin+=W.flies[k][5]*W.mult}coin=Math.round(coin*(1+(G.lvl-1)*.05));G.coins+=coin;G.caught+=n;addXp(n*(1+G.world));if(!G.boss[G.world])G.wprog[G.world]=Math.min(W.goal,(G.wprog[G.world]|0)+n);
+ const h=Math.floor(away/3600),m=Math.round(away%3600/60);setTimeout(()=>toast(`🌙 Während du weg warst (${h?h+" Std. ":""}${m} Min.) hat Quaxi ${n} Fliegen gefangen: +${fmt(coin)} 🪙`+(ST.auto()?"":" · Mit 🤖 Auto-Zunge werden es viel mehr!")),900);hud();save()}
+/* ================= Hauptschleife ================= */
+let paused=false,last=performance.now(),autoT=0;const camPos=new T.Vector3(0,9,18),camLook=new T.Vector3();frog.userData.face=Math.PI;frog.position.set(0,0,6);
+function groundH(x,z){const d=Math.hypot(x,z);let h=Math.sin(x*.07)*Math.cos(z*.06)*.35+Math.sin(x*.21+z*.13)*.12;if(d<12)h*=d/12;return h}
+function step(dt){const W=WORLDS[G.world];
+ // Bewegung
+ let mx=IN.x+((KEYS.d||KEYS.arrowright)?1:0)-((KEYS.a||KEYS.arrowleft)?1:0),mz=IN.z+((KEYS.s||KEYS.arrowdown)?1:0)-((KEYS.w||KEYS.arrowup)?1:0);
+ // Kamera-relative Richtung
+ const cy=Math.atan2(frog.position.x-camPos.x,frog.position.z-camPos.z);let moving=Math.hypot(mx,mz)>.12;
+ if(!moving&&frog.userData.goal&&FL.includes(frog.userData.goal)){const v=frog.userData.goal.g.position.clone().sub(frog.position);if(canReach(frog.userData.goal)){shoot(frog.userData.goal);frog.userData.goal=null}else{const a=Math.atan2(v.x,v.z);mx=Math.sin(a-cy);mz=-Math.cos(a-cy);moving=true}}
+ const hungry=G.hunger<=0;const sp=ST.move()*(hungry?.55:1);
+ if(moving){const L=Math.min(1,Math.hypot(mx,mz));const a=Math.atan2(mx,-mz)+cy;frog.userData.face=a;frog.userData.hop=(frog.userData.hop||0)+dt*(5+sp*.6);const nx=frog.position.x+Math.sin(a)*sp*L*dt,nz=frog.position.z+Math.cos(a)*sp*L*dt;frog.position.x=nx;frog.position.z=nz;if(G.tut===0){G.tut=1;coach()}}
+ else frog.userData.hop=0;
+ for(const [x,z,r] of COLL){const dx=frog.position.x-x,dz=frog.position.z-z,d=Math.hypot(dx,dz),rr=r+.8;if(d<rr&&d>1e-4){frog.position.x=x+dx/d*rr;frog.position.z=z+dz/d*rr}}
+ const L=Math.hypot(frog.position.x,frog.position.z);if(L>RAD-1){frog.position.x*=(RAD-1)/L;frog.position.z*=(RAD-1)/L}
+ let dr=frog.userData.face-frog.rotation.y;dr=Math.atan2(Math.sin(dr),Math.cos(dr));frog.rotation.y+=dr*Math.min(1,dt*10);
+ const hp=frog.userData.hop,hy=moving?Math.abs(Math.sin(hp))*.55:0;frog.position.y=groundH(frog.position.x,frog.position.z)+hy;
+ const t=performance.now()/1000;F.B.scale.set(1+Math.sin(t*2.2)*.015,1-Math.sin(t*2.2)*.02+(moving?Math.cos(hp*2)*.05:0),1);
+ F.legs.forEach((l,i)=>{l.rotation.x=moving?Math.sin(hp)*.7*(i?1:1):0});F.arms.forEach((a,i)=>{a.rotation.x=moving?-Math.sin(hp)*.5:Math.sin(t*1.3+i)*.05});
+ F.eyes.forEach(e=>{e.scale.y=(Math.sin(t*.7)>.985)?.15:1});
+ shadowBlob.position.set(frog.position.x,groundH(frog.position.x,frog.position.z)+.03,frog.position.z);shadowBlob.scale.setScalar(1.6*(1-hy*.4));
+ // Hunger
+ G.hunger=Math.max(0,G.hunger-dt*.35*ST.belly());if(hungry&&Math.random()<dt*.08)toast("😩 Quaxi hat Hunger – fang Fliegen, dann ist er wieder schnell!");
+ // Fliegen
+ const want=ST.count();if(FL.filter(f=>!f.boss).length<want&&Math.random()<dt*3)makeFly(pickType(W));
+ const pr=G.wprog[G.world]|0;if(!G.boss[G.world]&&pr>=W.goal&&!bossFly){bossFly=makeFly(0,true);bossFly.hp=bossFly.maxhp;$("boss").style.display="block";bossUi();toast("👑 Der "+W.boss[0]+" ist erschienen! Schnapp ihn "+W.boss[2]+"-mal!");beep(110,.6,"sawtooth",.12)}
+ const mag=ST.magnet();
+ for(const f of FL){if(f.caught)continue;f.ph+=dt;const g=f.g;const tt=f.ph*f.spd*.45;
+  const tx=f.home.x+Math.sin(tt*1.1+f.ph*.1)*3.2,tz=f.home.z+Math.cos(tt*.9)*3.2,ty=(f.boss?2.4:1.3)+Math.sin(tt*2.3)*.7;
+  const tgt=new T.Vector3(tx,ty,tz);const df=g.position.distanceTo(frog.position);
+  if(mag&&df<mag+5&&!f.boss){f.home.lerp(frog.position,dt*.6)}
+  else if(df<3.2&&f.k>=1&&!f.boss){const away=g.position.clone().sub(frog.position).setY(0).normalize();f.home.addScaledVector(away,dt*f.spd*1.5)}
+  if(f.boss&&df>10)f.home.lerp(frog.position,dt*.25);
+  const hl=Math.hypot(f.home.x,f.home.z);if(hl>RAD-4){f.home.x*=(RAD-4)/hl;f.home.z*=(RAD-4)/hl}
+  const prev=g.position.clone();g.position.lerp(tgt,Math.min(1,dt*1.8));const mv=g.position.clone().sub(prev);if(mv.lengthSq()>1e-6)g.rotation.y=Math.atan2(mv.x,mv.z);
+  const fl=Math.sin(t*(f.boss?28:55)+f.ph)*.9;f.wl.rotation.z=fl;f.wr.rotation.z=-fl;
+  if(!f.boss&&df>45)f.home.set(frog.position.x+(Math.random()-.5)*20,0,frog.position.z+(Math.random()-.5)*20)}
+ // Auto-Zunge
+ if(ST.auto()&&!TG.st){autoT-=dt;if(autoT<=0){const b=bestTarget();if(b){shoot(b);autoT=ST.auto()}else autoT=.5}}
+ tongueStep(dt);ptStep(dt);
+ if(comboT>0){comboT-=dt;if(comboT<=0){comboN=0;$("combo").style.opacity=0}}
+ if(toastT>0){toastT-=dt;if(toastT<=0)$("toast").style.opacity=0}
+ // Portal
+ if(portal){portal.userData.r.rotation.z+=dt;portal.userData.d.material.opacity=.45+Math.sin(t*3)*.15;portal.lookAt(cam.position.x,0,cam.position.z);portal.userData.age+=dt;if(portal.userData.age>2&&frog.position.distanceTo(portal.position)<2.2&&G.unl>G.world+1){travel(G.world+1)}}
+ // Kamera: hinter/über Quaxi, ruhig nachgeführt
+ const back=frog.rotation.y+Math.PI;const want2=new T.Vector3(frog.position.x+Math.sin(back)*9.5,frog.position.y+6.2,frog.position.z+Math.cos(back)*9.5);
+ camPos.lerp(want2,Math.min(1,dt*(moving?2.2:1.2)));cam.position.copy(camPos);camLook.lerp(new T.Vector3(frog.position.x+Math.sin(frog.rotation.y)*2.5,frog.position.y+1.4,frog.position.z+Math.cos(frog.rotation.y)*2.5),Math.min(1,dt*4));cam.lookAt(camLook);
+ sun.position.set(frog.position.x+18,30,frog.position.z+12);sun.target.position.copy(frog.position);
+ hudT-=dt;if(hudT<=0){hudT=.5;hud()}}
+let hudT=0;
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!paused&&!started.no)step(dt);R.render(scene,cam);requestAnimationFrame(loop)}
+const started={no:true};
+$("mStart").onclick=()=>{ac();$("menu").style.display="none";started.no=false;coach();offline()};
+buildWorld(G.world);if(G.boss[G.world]&&G.world<WORLDS.length-1&&G.unl>G.world+1)makePortal();hud();requestAnimationFrame(loop);
+window.QXJ={G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
+</script></body></html>

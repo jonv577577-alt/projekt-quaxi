@@ -294,7 +294,8 @@ body.cabfree #pad{display:block}#trip.mini{width:auto;padding:4px 10px;top:96px}
 <button class="pbtn" id="pB" aria-label="Hüpfen">B</button>
 <div id="menu" class="on" role="dialog" aria-label="Startmenü">
 <div class="mpanel" id="mMain"><h1>QUAXIS<br>WELT</h1><p class="msub" id="mSub"></p>
-<button class="mbtn main" id="mWatch">▶ Zuschauen<small>Quaxi lebt und spielt ganz allein</small></button>
+<a class="mbtn main" id="mJagd" href="jagd/" style="display:block;text-decoration:none;background:linear-gradient(135deg,#ffd54a,#ff9a3c);color:#3a2000">🪰 Fliegenjagd · NEU<small style="color:#5a3a00">Fliegen fangen, Upgrades kaufen, 6 Welten freischalten</small></a>
+<button class="mbtn" id="mWatch">▶ Zuschauen<small>Quaxi lebt und spielt ganz allein</small></button>
 <button class="mbtn" id="mGoals">🎯 Ziele &amp; Fortschritt<small>Kapitel, Tagesaufgaben und Sammelbuch</small></button>
 <button class="mbtn" id="mPlay">🎮 Selbst spielen<small>Du steuerst Quaxi mit Joystick oder Tastatur</small></button>
 <button class="mbtn" id="mWard">👕 Garderobe<small>Hautfarben, Hüte, Brillen und mehr</small></button>
@@ -401,7 +402,8 @@ const VERSIONS=[
 {n:82,d:"12.12.2026, 18:55",neu:["📖 Hauptgeschichte: Rettet den Froschteich vor Baron Beton","🔰 7 Teich-Siegel (eins pro Kapitel), jedes gibt dauerhaft +5 % Taler und einen neuen Rang","💰 Teich-Fonds: spende Taler für die große Abstimmung im Rathaus – mit Finale und Teichfest","💬 Frag Quaxi „was ist meine Mission?“ – Menü ☰ → Geschichte"]},
 {n:83,d:"12.12.2026, 19:22",neu:["📍 Goldener Wegweiser: Pfeil am Frosch, Lichtsäule am Ziel und Punkt auf der Minikarte","📱 Die Geschichte kommt jetzt als animierte Chat-Nachrichten von Opa Quak und Baron Beton","🔰 Siegel-Stempel mit Konfetti bei jedem geschafften Kapitel","⚙️ Wegweiser in den Optionen ein- und ausschaltbar"]},
 {n:84,d:"12.12.2026, 19:45",neu:["✨ Leuchtspur: Goldene Pfeile auf dem Boden zeigen den echten Weg zum Ziel, um Häuser und Bäume herum","🧭 Fehler behoben: Der Pfeil am Frosch zeigte verkehrt herum, jetzt zeigt er wirklich zum Ziel","🗺️ Minikarte: Die ganze Route ist als goldene Linie eingezeichnet, das Ziel mit einem blinkenden !","🎯 Das Ziel springt nicht mehr ständig hin und her"]},
-{n:85,d:"12.12.2026, 20:15",neu:["🌳 Die Leuchtspur liegt jetzt flach auf dem Boden: Bäume und Häuser verdecken sie, bis man daran vorbei ist","🚧 Die Spur geht nie mehr durch Bäume oder Häuser, auch nicht in Kurven","🧭 Auch der Pfeil am Frosch verschwindet hinter Hindernissen statt durchzuscheinen"]}];
+{n:85,d:"12.12.2026, 20:15",neu:["🌳 Die Leuchtspur liegt jetzt flach auf dem Boden: Bäume und Häuser verdecken sie, bis man daran vorbei ist","🚧 Die Spur geht nie mehr durch Bäume oder Häuser, auch nicht in Kurven","🧭 Auch der Pfeil am Frosch verschwindet hinter Hindernissen statt durchzuscheinen"]},
+{n:86,d:"12.12.2026, 20:40",neu:["🪰 NEU: Quaxi Fliegenjagd – das neue Hauptspiel mit klarem Ziel: Fliegen fangen, Münzen sammeln, Upgrades kaufen","🌍 6 Welten vom Seerosenteich bis ins Wolkenreich, jede mit wertvolleren Fliegen und einem Boss","🐸 Größerer, detaillierter Frosch und eine ruhige Kamera hinter Quaxi","🌙 Mit der Auto-Zunge fängt Quaxi auch Fliegen, wenn du weg bist"]}];
 const V=VERSIONS[VERSIONS.length-1];
 const $=id=>document.getElementById(id);
 if(!window.THREE){$("lp").textContent="Die 3D-Grafik konnte nicht geladen werden. Bitte später nochmal öffnen.";return}
