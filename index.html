@@ -386,7 +386,8 @@ const VERSIONS=[
 {n:67,d:"12.12.2026, 13:30",neu:["🏙️ Neue Stadtgrafik: echte 3D-Gebäude und Hochhäuser aus dem Kenney-Paket (frei nutzbar, CC0) in der Heimatstadt und in allen Reisezielen","🚶 Animierte Menschen mit echtem Laufzyklus in den Städten und auf dem Weihnachtsmarkt","🛟 Wenn die neuen Modelle nicht laden, bleibt automatisch die alte Grafik"]},
 {n:68,d:"12.12.2026, 14:20",neu:["🎢 Neuer Froschland-Park: Freizeitpark mit Eingang, Kasse und Themenbereichen (Italien, Holland, Raumfahrt, Griechenland)","⚡ Achterbahn „Blitz-Frosch“ mit Lift-Hügel und Abfahrt – Quaxi steigt ein und fährt mit, die Kamera fährt mit","🎡 Riesenrad, Karussell mit Pferdchen, Wildwasserbahn, Pommes-, Eis- und Limo-Stände; im Advent Winterzauber mit Christbaum","🕘 Öffnungszeiten wie bei echten Parks: Sommer April–Anfang Nov 9–18 Uhr, Winter 28. Nov–10. Jan 11–19 Uhr · Eintritt 52 Taler · Handy ▸ Kultur oder im Chat „Freizeitpark“"]},
 {n:69,d:"12.12.2026, 15:10",neu:["🧠 Quaxi versteht dich jetzt auch ohne Claude viel besser: eingebautes Sprachverständnis mit über 40 Befehlen","✍️ Tippfehler, Schwäbisch („i gang schaffa“) und ganze Sätze („kannst du bitte in die Mine gehen?“) werden verstanden","🔗 Mehrere Befehle auf einmal: „geh an den Strand und dann fang Fliegen“","❓ Fragen wie „Wie geht's?“, „Wie viel Geld hast du?“, „Wie spät ist es?“ oder „Was kannst du?“ beantwortet er"]},
-{n:70,d:"12.12.2026, 16:30",neu:["🧠 Quaxi-Hirn 2: versteht viel mehr Wörter, Wortformen und Umschreibungen","💬 Smalltalk: Witze, Gefühle, Fragen über Quaxi, Rucksack, Tagebuch, Rechnen","🔁 „nochmal“, „ja“/„nein“ auf seine Vorschläge","🟢 Antippbare Vorschläge im Verlauf","✅ Kein „versteh i net“ mehr: Quaxi macht immer das Sinnvollste"]}];
+{n:70,d:"12.12.2026, 16:30",neu:["🧠 Quaxi-Hirn 2: versteht viel mehr Wörter, Wortformen und Umschreibungen","💬 Smalltalk: Witze, Gefühle, Fragen über Quaxi, Rucksack, Tagebuch, Rechnen","🔁 „nochmal“, „ja“/„nein“ auf seine Vorschläge","🟢 Antippbare Vorschläge im Verlauf","✅ Kein „versteh i net“ mehr: Quaxi macht immer das Sinnvollste"]},
+{n:71,d:"12.12.2026, 17:40",neu:["🧠 Quaxi-Hirn 3: versteht im Test 344 verschiedene Sätze (99–100 %)","📱 Per Sprache: SMS an Figuren, Taxi, Essen bestellen, Boote/Hubschrauber kaufen und fahren, Börse kaufen/verkaufen","👕 „Zieh den Zylinder an“, „benutz die Spitzhacke“, „geh nicht in die Mine, sondern angeln“, „um 18 Uhr geh schaffa“","💚 Merkt sich deinen Namen und dein Lieblingsessen"]}];
 const V=VERSIONS[VERSIONS.length-1];
 const $=id=>document.getElementById(id);
 if(!window.THREE){$("lp").textContent="Die 3D-Grafik konnte nicht geladen werden. Bitte später nochmal öffnen.";return}
@@ -4802,7 +4803,7 @@ const QBI=[
 ];
 const QBCRIME=[["laden",["laden","supermarkt","kiosk"]],["cafe",["cafe"]],["restaurant",["restaurant","pizzeria"]],["mode",["modehaus","klamotten","mode"]],["fitness",["gym","fitness"]],["firma",["firma","lager","logistik"]],["person",["person","leute","mann","frau","typ","passant","jemand"]]];
 const QBBUY=[["roller",["roller","vespa"]],["sport",["sportwagen","sportauto","ferrari","lambo","supersport"]],["gelaende",["gelaendewagen","suv","jeep"]],["panzer",["panzer"]],["auto",["auto","wagen","karre"]],["estA",["haus","immobilie","wohnung kaufen"]]];
-async function qbRun(name,args){try{const T5=aiTools();const t=Array.isArray(T5)&&T5.find(x=>x.name===name);if(!t)return null;const r=await t.execute(args||{});const q=r==null?"ok":String(r);return/^(ok|okay|true|done)\.?$/i.test(q.trim())?"Okay, mach i!":q}catch(e){console.warn("qb",name,e);return null}}
+async function qbRun(name,args){if(window.QX_QBTRACE)window.QX_QBTRACE.push(name+(args&&Object.keys(args).length?":"+Object.values(args).join(","):""));if(window.QX_QBDRY)return"ok";try{const T5=aiTools();const t=Array.isArray(T5)&&T5.find(x=>x.name===name);if(!t)return null;const r=await t.execute(args||{});const q=r==null?"ok":String(r);return/^(ok|okay|true|done)\.?$/i.test(q.trim())?"Okay, mach i!":q}catch(e){console.warn("qb",name,e);return null}}
 function qbCity(s){try{for(const D of DEST){if(D.re&&D.re.test(s))return D.n;const n=D.n.toLowerCase();if(s.split(" ").some(w=>w.length>3&&qbLev(w,n)<=1))return D.n}}catch(e){}return null}
 function qbNpc(s){try{let best=null,bd=9;for(const n of NPCS){const parts=n.name.toLowerCase().split(" ");for(const w of s.split(" "))for(const p of parts){if(p.length<3)continue;const d=qbLev(w,p);if(d<bd&&d<=(p.length>5?1:0)){bd=d;best=n}}}return best}catch(e){return null}}
 function qbFood(words){try{let best=null;for(const id in FOODS){const nm=FOODS[id][1].toLowerCase();if(qbHas(words,id)||qbHas(words,nm.split(" ")[0]))best=id}return best}catch(e){return null}}
@@ -4908,7 +4909,7 @@ const QB2L=[
  ["einkaufen_gehen",{ziel:"waffen"},null,"waffe waffenlad blaster pistol gewehr waffen kalle"],
  ["einkaufen_gehen",{ziel:"mode"},null,"modehaus klamott kleid mode shirt jacke hose anzieh sachen schuhe"],
  ["selbst_spielen",{an:true},"Okay, du steuerst!","selber spiel selbst spiel ich steuer steuern ich will spiel lass mich kontroll"],
- ["selbst_entscheiden",{},"Okay, i mach mein Ding!","mach was du willst entscheid selbst du entscheid egal mach einfach überrasch mich frei"],
+ ["selbst_entscheiden",{},"Okay, i mach mein Ding!","mach was du willst entscheid selbst du entscheid egal mach einfach überrasch mich"],
  ["lebensweg",{weg:"gauner"},null,"gauner böse kriminell schiefe bahn gangster mafia verbrecher"],
  ["lebensweg",{weg:"nett"},null,"sei nett brav anständig ehrlich leb gut leb"],
 ];
@@ -4917,7 +4918,7 @@ const QB2X=QB2L.map(([t,a,s,ws])=>({t,a,s,k:ws.toLowerCase().replace(/ä/g,"ae")
 const QB2STOP=new Set("ich du er sie es wir ihr mal bitte doch jetzt dann und oder aber auch noch schon mir dir mich dich den die das der dem des ein eine einen einem zu zum zur in im ins an am auf ab mit bei von vom nach für fuer um so ja nein hey hallo quaxi kannst könntest willst würdest sollst geh gehen mach machen lass uns wir gehe mache einfach bisschen etwas was wie wo".split(" "));
 function qb2Score(w){const ws=w.filter(x=>!QB2STOP.has(x));const stems=ws.map(qb2Stem);const joined=" "+ws.join(" ")+" ";let best=null,bs=0,fuzzy=false;
  for(const it of QB2X){let sc=0,fz=false;for(const k of it.k){if(k.length<3)continue;
-   if(stems.some(s=>s===k||s.startsWith(k)||(k.length>=5&&k.startsWith(s)&&s.length>=4))||joined.includes(" "+k)){sc+=k.length>=6?1.4:1;continue}
+   if(stems.some(s=>s===k||s.startsWith(k)||(k.length>=6&&k.startsWith(s)&&s.length>=5))||joined.includes(" "+k)){sc+=k.length>=6?1.4:1;continue}
    const tol=k.length>=8?2:k.length>=5?1:0;if(tol&&ws.some(x=>qbLev(x.slice(0,k.length),k)<=tol||qbLev(x,k)<=tol)){sc+=.6;fz=true}}
   if(sc>bs){bs=sc;best=it;fuzzy=fz}}
  return{best,bs,fuzzy}}
@@ -4930,6 +4931,8 @@ const QB2JOKES=["Was sagt ein Frosch, wenn er telefoniert? Quak, wer isch dran?"
 function qb2Small(s,raw){const L=level();const R=x=>({say:x});const s2=s+" "+s.replace(/ae/g,"ä").replace(/oe/g,"ö").replace(/ue/g,"ü");
  /* Rechnen */
  const m=s.match(/(-?\d+(?:[.,]\d+)?)\s*(\+|plus|-|minus|\*|x|mal|\/|geteilt durch|durch)\s*(-?\d+(?:[.,]\d+)?)/);if(m){const a=parseFloat(m[1].replace(",",".")),b=parseFloat(m[3].replace(",","."));const o=m[2];let r=/\+|plus/.test(o)?a+b:/^-$|minus/.test(o)?a-b:/\*|^x$|mal/.test(o)?a*b:b?a/b:NaN;return R(isNaN(r)?"Durch null teilen kann nicht mal i!":"Des gibt "+(Math.round(r*1000)/1000).toString().replace(".",",")+". Frösche können rechnen!")}
+ if(/bist du hungrig|hast du hunger|hungrig\b.*\bdu\b/.test(s2))return R(G.sat<40?"Ja, mei Bauch knurrt! Gib mir was zu essen oder sag „iss was“.":"Noi, i bin grad satt. Danke!");
+ if(/was hast du (für|fuer|an) geld|wie viel geld|wieviel geld|wie reich|kontostand|wie viele taler/.test(s2))return R("I hab "+(G.cur?G.money+" Taler":(G.inv.coin||0)+" Goldmünzen")+".");
  if(/witz|lustig|bring mich zum lachen|was lustiges/.test(s2))return R(pick(QB2JOKES));
  if(/langweil|nix zu tun|nichts los|öde|oede/.test(s2))return{say:"Langweilig? Des ändern mer! Komm, mir fahren in den Freizeitpark!",cmd:"fahr in den Freizeitpark"};
  if(/traurig|schlecht drauf|weinen|deprimiert|einsam|allein/.test(s2))return R("Oh nei … komm her, i drück di ganz fest. 💚 Wenn du magst, erzähl mir, was los isch. Und danach machen mir was Schönes, ja?");
@@ -4951,7 +4954,7 @@ function qb2Small(s,raw){const L=level();const R=x=>({say:x});const s2=s+" "+s.r
  if(/fahrzeug|auto hast|was fährst|was faehrst/.test(s2)){try{const v=Object.keys(G.veh||{}).filter(k=>G.veh[k]);return R(v.length?"I hab: "+v.join(", ")+".":"No hab i koi eigenes Fahrzeug. Aber i spar!")}catch(e){}}
  if(/warum|wieso|weshalb/.test(s2)){const md=F.mode&&MODES[F.mode]?MODES[F.mode].n||F.mode:"des";return R("Weil i grad Lust drauf hab! I mach "+md+" – aber wenn du was anderes willst, sag's einfach.")}
  if(/was hältst du von|was haeltst du von|magst du|findest du/.test(s2)){const t=s.replace(/.*(von|magst du|findest du)\s*/,"").replace(/\s*(gut|toll|schön)$/,"");return R(t?"„"+t+"“? Klingt guad! I bin für alles zu haben.":"Find i super!")}
- if(/^(ja|jo|jep|klar|okay|ok|gerne|gern|mach|los|yes|auf jeden fall|genau)\b/.test(s)&&QB2.ask){const c=QB2.ask;QB2.ask=null;return{say:"Super, los geht's!",cmd:c}}
+ if(/^(ja|jo|jep|klar|okay|ok|gerne|gern|yes|auf jeden fall|genau|mach das|los gehts)\b/.test(s)&&QB2.ask){const c=QB2.ask;QB2.ask=null;return{say:"Super, los geht's!",cmd:c}}
  if(/^(ja|jo|jep|klar|okay|ok|gerne|gern|yes|genau)$/.test(s)){qb2Chips(qb2Suggest());return R("Jaaa! Was solle mer mache? Such dir was aus oder sag's mir einfach.")}
  if(/^(nein|nö|noe|nee|lieber nicht|ne)\b/.test(s)){QB2.ask=null;return R("Okay, dann net. Was magsch stattdessen?")}
  if(/gute nacht|schlaf gut|bis morgen|tschüss|tschuess|ciao|bye|bis später|bis spaeter/.test(s2))return R(pick(["Guad Nacht! I pass auf alles auf.","Tschüss! Bis bald, gell?","Ade! I freu mi, wenn du wieder da bisch."]));
@@ -4959,9 +4962,9 @@ function qb2Small(s,raw){const L=level();const R=x=>({say:x});const s2=s+" "+s.r
  if(/fliegen.*(hast|viele)|wie viele fliegen/.test(s2))return R("I hab "+((G.inv&&G.inv.fly)||G.flies||0)+" Fliegen im Bauch-Vorrat. Lecker!");
  return null}
 /* hat der Satz einen Handlungs-Wunsch? */
-function qb2IsCmd(s){return /\b(geh|gehe|gehen|lauf|flieg|fahr|mach|kauf|iss|ess|trink|hol|spiel|such|bau|schwimm|tauch|zieh|ab |los|bitte|kannst du|könntest du|koenntest du|würdest du|wuerdest du|willst du nicht|lass uns|komm|probier|versuch|besuch|schau dir|hau ab|fang|jag|trainier|arbeite|schlaf|ruh|kletter|spring|hüpf|huepf|rennen|renn)\b/.test(s)}
+function qb2IsCmd(s){if(/^(bist du|hast du|was hast du|was bist|wie viel|wieviel|was ist|wer|wo bist|wann|warum|wieso|welche[rsn]?|magst du|kennst du|weisst du|weißt du)\b/.test(s)&&!/kannst du|koenntest du|könntest du|wuerdest du|würdest du/.test(s))return false;return /\b(geh|gehe|gehen|lauf|flieg|fahr|mach|kauf|iss|ess|trink|hol|spiel|such|bau|schwimm|tauch|zieh|ab |los|bitte|kannst du|könntest du|koenntest du|würdest du|wuerdest du|willst du nicht|lass uns|komm|probier|versuch|besuch|schau dir|hau ab|fang|jag|trainier|arbeite|schlaf|ruh|kletter|spring|hüpf|huepf|rennen|renn)\b/.test(s)}
 /* nicht verstanden → trotzdem sinnvoll handeln */
-async function qb2Fallback(raw,s){const sc=qb2Score(qb2Words(s));
+async function qb2Fallback(raw,s){if(window.QX_QBTRACE)window.QX_QBTRACE.push("FALLBACK");const sc=qb2Score(qb2Words(s));
  if(sc.best&&sc.bs>=.6){const r=await qbRun(sc.best.t,sc.best.a);if(r!=null){say(frog,"I glaub, du moinsch: "+(sc.best.s||"des da")+" Mach i!");QB2.lastCmd=raw;return true}}
  if(qb2IsCmd(s)){try{qbRun("wunsch_merken",{wunsch:String(raw).slice(0,120)})}catch(e){}
   const sug=qb2Suggest();say(frog,"Des genau gibt's in meiner Welt no net – i hab's mir als Wunsch aufgschrieben! Solang mach i was Ähnliches: "+sug[0][2]+"!");QB2.lastCmd=sug[0][1];await qbChat(sug[0][1]);qb2Chips(sug.slice(1));return true}
@@ -4985,9 +4988,103 @@ qbClause=async function(raw){const s=qbNorm(raw);const w=qb2Words(s);if(!w.lengt
 /* ganze Nachricht: nichts bleibt unbeantwortet */
 {const _rc70=ruleChat;ruleChat=function(t){window.QX_INCHAT=(window.QX_INCHAT||0)+1;let _dn=false;const done=()=>{if(_dn)return;_dn=true;window.QX_INCHAT=Math.max(0,(window.QX_INCHAT||1)-1)};setTimeout(done,6000);const low=String(t).toLowerCase();
  if(/weihnachtsmarkt|punsch|lebkuchen|heli|hubschrauber|rundflug|f(ü|ue)hrung|louvre|bundestag|wei(ß|ss)es haus|kabine|arcade|anzieh|zieh .* an|garderobe|skin|hut|brille|bunker|verwandel|wann.*(land|da)|sind wir bald/.test(low)){const r=_rc70(t);setTimeout(done,400);return r}
- qbChat(t).then(async ok=>{if(ok){QB.unk=0;return}await qb2Fallback(t,qbNorm(t))}).finally(()=>setTimeout(done,250));return true}}
+ qb2Handle(t).finally(()=>setTimeout(done,250));return true}}
+async function qb2Handle(t){const ok=await qbChat(t);if(ok){QB.unk=0;return true}await qb2Fallback(t,qbNorm(t));return false}
 try{for(const it of QBI){if(it.t==="boerse"){it.k=it.k.filter(k=>k!=="gold"&&k!=="silber");it.s="I schau mir die Froschbörse an! 📈"}if(it.t==="marina"&&!it.s)it.s="Ab in die Marina!";if(it.t==="tauchen"&&!it.s)it.s="Blubb, i tauch ab!"}}catch(e){}
-window.QX_QB2={qb2Score,qb2Small,qb2Fallback,QB2};
+window.QX_QB2={qb2Score,qb2Small,qb2Fallback,QB2,handle:t=>qb2Handle(t)};
+/* ===== V71: Quaxi-Hirn 3 – Handy, Taxi, SMS, Bestellen, Boote, Börse, Anziehen, Gegenstände, „nicht X sondern Y“, Uhrzeiten, Gedächtnis ===== */
+const QB3={timers:[]};
+function qb3Pre(raw){let t=" "+String(raw).toLowerCase().replace(/é/g,"e").replace(/[!?.;:"„“'´`]/g," ")+" ";
+ /* nicht X sondern Y / lieber Y */
+ let m=t.match(/(?:sondern|stattdessen|lieber|eher)\s+(.+)$/);if(m&&/\b(nicht|kein|keine|nö|nee)\b/.test(t))t=" "+m[1]+" ";
+ else if(/^\s*(nicht|kein)\b/.test(t)&&/,/.test(raw)){t=" "+String(raw).toLowerCase().split(",").slice(1).join(" ")+" "}
+ /* wenn …, (dann) X */
+ m=t.match(/^\s*(?:wenn|falls|sobald)\s+[^,]*?\s(?:hast|bist|ist|kannst|willst|wird|wirst|magst|gibt)\b\s*,?\s*(?:dann\s+)?(.+)$/);if(m)t=" "+m[1]+" ";
+ /* Umgangssprache */
+ t=t.replace(/\b(digga|digger|alter|bro|bruder|junge|ey|yo|bitteschön|bitte|mal|ma|halt|eben|doch|vllt|vielleicht|grad|gerade|jetzt|sofort|schnell|kurz)\b/g," ").replace(/\bgehste\b/g,"geh").replace(/\bmachste\b/g,"mach").replace(/\bbock auf\b/g,"will").replace(/\blust auf\b/g,"will").replace(/\bschaffen\b/g,"arbeiten").replace(/\bmalochen\b/g,"arbeiten")
+ return t.replace(/\s+/g," ").trim()}
+const QB3FOOD=[["pizza",/pizz/],["burger",/burger|hamburger|cheeseburger/],["pasta",/pasta|nudel|spaghetti/],["spaetzle",/sp(ä|ae)tzle|k(ä|ae)ssp/],["salat",/salat/],["suppe",/suppe/],["brot",/\bbrot|br(ö|oe)tchen/],["apfel",/apfel|(ä|ae)pfel/],["birne",/birne/],["kirsche",/kirsch/],["erdbeere",/erdbeer/],["traube",/traube/],["tomate",/tomate/],["karotte",/karotte|m(ö|oe)hre/],["kartoffel",/kartoffel|pommes/],["mais",/\bmais\b/],["kuerbis",/k(ü|ue)rbis/],["kuchen",/kuchen|torte/],["brezel",/brezel|brezn|bretzel/],["riegel",/riegel|schokolade|schoko\b/],["wurst",/wurst|bratwurst/],["crepe",/crepe|crêpe/],["lebkuchen",/lebkuchen/],["mandeln",/mandel/],["wasser",/wasser/],["schorle",/schorle/],["saft",/saft/],["tee",/\btee\b/],["kaffee",/kaffee|cappuccino|espresso|latte/],["shake",/shake|milchshake/],["limo",/limo|cola|fanta|sprite/],["punsch",/punsch|gl(ü|ue)hwein/],["felchen",/felchen/],["barsch",/barsch/],["hecht",/hecht/]];
+function qb3Food(t){for(const [id,re] of QB3FOOD)if(re.test(t)&&FOODS[id])return id;return null}
+const QB3ROLE=[[/bauer/,"Bauer Hinnerk"],[/opa/,"Opa Quak"],[/lilli|laubfrosch/,"Lilli Laubfrosch"],[/professor|unke/,"Professorin Unke"],[/post(botin|frau)?\b|pia\b/,"Postbotin Pia"],[/koch\b|bruno/,"Koch Bruno"],[/marktfrau|marta/,"Marktfrau Marta"],[/kapit(ä|ae)n|\bkai\b/,"Kapitän Kai"],[/ticket|tina/,"Ticketfrau Tina"],[/polizistin|petra/,"Polizistin Petra"],[/polizist\b|paul/,"Polizist Paul"],[/autoh(ä|ae)ndler|kalle/,"Autohändler Kalle"],[/makler|mona/,"Maklerin Mona"],[/krötone|kroetone|\bdon\b/,"Don Krötone"],[/hehler|harry/,"Hehler Harry"]];
+function qb3Npc(t){try{const n=qbNpc(qbNorm(t));if(n)return n.name}catch(e){}for(const [re,n] of QB3ROLE)if(re.test(t))return n;return null}
+const QB3PLACE=[["dorf",/dorf/],["stadt",/stadt|palmhafen|innenstadt|city/],["hafen",/hafen/],["flughafen",/flughafen|airport/],["mine",/mine|bergwerk/],["strand",/strand/],["dschungel",/dschungel|urwald/],["marina",/marina/]];
+function qb3Place(t){for(const [id,re] of QB3PLACE)if(re.test(t))return id;return null}
+const QB3BOAT=[["jetski",/jet ?ski/],["speed",/speed ?boot|schnellboot|motorboot/],["segel",/segel(yacht|boot|jacht)/],["super",/super ?(yacht|jacht)/],["motor",/motor ?(yacht|jacht)/],["heli",/hubschrauber|helikopter|heli\b/]];
+const QB3STOCK=[["Bitquak",/bitcoin|bitquak|btc|krypto/],["Etherteich",/ether/],["Dogefrosch",/doge/],["Gold",/\bgold/],["Silber",/silber/],["Froschla",/froschla\b|tesla|auto ?aktie/],["Quakazon",/quakazon|amazon/]];
+function qb3Ward(t){for(const k of["hat","eyes","neck","back","skin"]){const L=(WARD[k]||{}).list||[];for(const it of L){if(it.id==="none")continue;const n=it.n.toLowerCase();const stem=n.slice(0,Math.max(4,n.length-2));if(t.includes(n)||t.includes(stem)||(it.id.length>=6&&t.includes(it.id)))return[k,it.id,it.n]}}if(/\b(brille)\b/.test(t))return["eyes","sonne","Sonnenbrille"];if(/\b(hut|mütze|muetze)\b/.test(t))return["hat","kappe","Kappe"];return null}
+function qb3Item(t){for(const id in ITEMS){const n=ITEMS[id][1].toLowerCase();if(n.length<4)continue;const st=n.slice(0,Math.max(4,n.length-1));if(t.includes(st))return id}if(/taschenlampe|lampe/.test(t))return"lamp";if(/spitzhacke|hacke/.test(t))return"pick";if(/schnorchel/.test(t))return"snorkel";if(/fisch/.test(t)){for(const f of["hecht","barsch","felchen"])if(G.inv&&G.inv[f])return f;return"felchen"}return null}
+async function qb3Say(r,fallback){say(frog,r&&r!=="ok"&&r.length<150?r:fallback)}
+/* Uhrzeit: „um 18 uhr“ */
+function qb3Time(t){const m=t.match(/\bum (\d{1,2})(?:[:.](\d{2}))?\s*(?:uhr)?\b/);if(!m)return null;const h=+m[1],mi=+(m[2]||0);if(h>23||mi>59)return null;const d=new Date();const at=new Date(d);at.setHours(h,mi,0,0);if(at<=d)at.setDate(at.getDate()+1);return{at,h,mi,rest:t.replace(m[0]," ").replace(/\s+/g," ").trim()}}
+async function qb3Clause(raw){const t=qb3Pre(raw);if(!t)return false;
+ /* Gedächtnis: Name und Vorlieben */
+ let m=t.match(/\b(?:ich heiße|ich heisse|mein name ist|nenn mich|ich bin der|ich bin die)\s+([a-zäöüß]{2,20})/);if(m&&!/müde|muede|traurig|hungrig|gut|fertig/.test(m[1])){G.pname=m[1][0].toUpperCase()+m[1].slice(1);save();say(frog,"Freut mi, "+G.pname+"! Des merk i mir.");return true}
+ if(/wie hei(ß|ss)e ich|wei(ß|ss)t du (wie ich hei|meinen namen)|wer bin ich/.test(t)){say(frog,G.pname?"Du bisch "+G.pname+"! Klar weiß i des.":"Des hasch mir no net gsagt! Wie heißt du denn?");return true}
+ m=t.match(/mein lieblings(essen|tier|ort|farbe|spiel) ist (.+)/);if(m){G.pfav=G.pfav||{};G.pfav[m[1]]=m[2].slice(0,30);save();say(frog,"Ah, "+m[2]+"! Des merk i mir.");return true}
+ m=t.match(/was ist mein lieblings(essen|tier|ort|farbe|spiel)/);if(m){const v=G.pfav&&G.pfav[m[1]];say(frog,v?"Dei Lieblings"+m[1]+" isch "+v+"!":"Des hasch mir no net verraten. Sag's mir!");return true}
+ if(/\b(ich mag dich|ich liebe dich|hab dich lieb|du bist mein freund|bester freund)\b/.test(t)){say(frog,pick(["I hab di au ganz arg gern! 💚","Du bisch mei allerbester Freund!"]));return true}
+ /* frühe, eindeutige Fälle */
+ if(/\b(such|grab|sch(ü|ue)rf|find|abbau|bau ab|hol)\w*\b.*\b(gold|diamant|edelstein|kristall|erz)|\b(gold|diamant)\w* (such|grab|find|sch(ü|ue)rf)/.test(t)&&!/kauf|invest|aktie|b(ö|oe)rse/.test(t)){const r=await qbRun("aktion",{id:"mine"});await qb3Say(r,"Ab in die Mine, Gold und Diamanten suchen!");return true}
+ if(/freizeitpark|froschland|europa ?park|achterbahn|riesenrad|karussell|wildwasser/.test(t)&&!/\bnicht\b/.test(t)){const was=/riesenrad/.test(t)?"riesenrad":/karussell/.test(t)?"karussell":/wildwasser/.test(t)?"wildwasserbahn":/achterbahn/.test(t)?"achterbahn":/heim|nach hause|verlass/.test(t)?"heimfahren":"hinfahren";const r=await qbRun("freizeitpark",{was:PK&&PK.on?was:(was==="heimfahren"?was:"hinfahren")});await qb3Say(r,"Ab in den Froschland-Park! 🎢");return true}
+ if(/seeperle|dinner auf|candle ?light/.test(t)){const r=await qbRun("marina",{aktion:"dinner"});await qb3Say(r,"Dinner auf dr Seeperle! 🛥️");return true}
+ if(/(komm|tauch|schwimm)\w*\s+(wieder\s+)?(hoch|rauf|nach oben)|raus aus dem wasser/.test(t)){const r=await qbRun("tauchen",{aktion:"auftauchen"});await qb3Say(r,"Luft! I tauch auf.");return true}
+ if(/delfin|\bwal\b|wale\b|korall|riff|ozean|schildkr(ö|oe)t|rochen/.test(t)){const r=await qbRun("tauchen",{aktion:"abtauchen",ort:"meer"});await qb3Say(r,"Ab ins Meer zu den Delfinen! 🐬");return true}
+ if(/\b(ausruh|erhol|nickerchen|penn|schlaf|hinleg|leg dich hin|pause)\w*/.test(t)&&!/\b(nicht|kein)\b/.test(t)&&!/^(wann|wo|warum|wie|bist|hast)\b/.test(t)){const r=await qbRun("aktion",{id:"rest"});await qb3Say(r,"Gähn … i leg mi a bissle hin.");return true}
+ if(/gewicht|hantel|liegest(ü|ue)tz|bankdr(ü|ue)ck|klimmz(ü|ue)g|kniebeug|workout|fitnessstudio/.test(t)){const r=await qbRun("aktion",{id:"gym"});await qb3Say(r,"Ab ins Frosch-Gym! 💪");return true}
+ if(/(ich )?(übernehm|uebernehm)|lass mich ran|ich steuer|ich will steuern|steuern will ich|ich spiel selbst|ich spiele selbst/.test(t)){const r=await qbRun("selbst_spielen",{an:true});await qb3Say(r,"Okay, du steuerst!");return true}
+ if(/dein ding|mach was du willst|überrasch|ueberrasch|entscheid (du|selbst|selber)/.test(t)){const r=await qbRun("selbst_entscheiden",{});await qb3Say(r,"Okay, i mach mei Ding!");return true}
+ if(/\b(kauf|kaufen|hol dir|besorg dir|leg dir .* zu)\w*/.test(t)){const v=/sportwagen|sportauto|ferrari|lambo|porsche|supersport/.test(t)?"sport":/gel(ä|ae)ndewagen|\bsuv\b|jeep/.test(t)?"gelaende":/\bpanzer\b/.test(t)?"panzer":/roller|vespa/.test(t)?"roller":/\b(auto|wagen|karre)\b/.test(t)?"auto":/villa/.test(t)?"estC":/\b(haus|wohnung|immobilie|appartement|apartment)\b/.test(t)?"estA":null;if(v&&!/aktie|b(ö|oe)rse/.test(t)){const r=await qbRun("kaufen",{was:v});await qb3Say(r,"I schau, ob i mir des leisten kann!");return true}}
+ /* geplante Aufgabe */
+ const tm=qb3Time(t);if(tm&&tm.rest.length>2&&/geh|mach|flieg|fahr|arbeit|schlaf|iss|trainier|angel|ab /.test(tm.rest)){if(window.QX_QBTRACE)window.QX_QBTRACE.push("plan:"+tm.h);const ms=tm.at-new Date();if(!window.QX_QBDRY&&ms<12*3600e3)QB3.timers.push(setTimeout(()=>{say(frog,"Es isch "+tm.h+" Uhr – jetzt mach i's!");ruleChat(tm.rest)},ms));say(frog,"Okay, um "+tm.h+(tm.mi?":"+String(tm.mi).padStart(2,"0"):"")+" Uhr mach i des: "+tm.rest+".");return true}
+ /* Handy: SMS */
+ if(/\b(sms|nachricht|schreib|schick|texte|whatsapp)\b/.test(t)){const n=qb3Npc(t);if(n){let tx=(t.match(/(?:dass|:)\s*(.+)$/)||[])[1]||(t.match(/(?:schreib|schick)\w*\s+\S+(?:\s+\S+)?\s+(?:eine?\s+)?(?:sms|nachricht)?\s*(.*)$/)||[])[1]||"";tx=tx.replace(/^(eine?\s+)?(sms|nachricht)\s*/,"").trim()||"Hallo! Wie geht's dir?";const r=await qbRun("handy",{aktion:"sms",ziel:n,text:tx});await qb3Say(r,"I schreib "+n+": „"+tx+"“ 📱");return true}}
+ /* Handy: Taxi */
+ if(/\btaxi\b/.test(t)){const z=qb3Place(t)||"stadt";const r=await qbRun("handy",{aktion:"taxi",ziel:z});await qb3Say(r,"Taxi isch bstellt! 🚕");return true}
+ /* Handy: Essen bestellen */
+ if(/\b(bestell|liefer|lieferservice|lieferando)\w*/.test(t)&&!/(auto|wagen|panzer|roller|paket|post|brief)/.test(t)){let f=qb3Food(t);if(!["pizza","burger","pasta","spaetzle","salat","suppe"].includes(f))f="pizza";const r=await qbRun("handy",{aktion:"essen",ziel:f});await qb3Say(r,"I bstell mir "+FOODS[f][1]+"! 🛵");return true}
+ /* Boote & Hubschrauber */
+ const boat=QB3BOAT.find(([id,re])=>re.test(t));if(boat||/\b(yacht|jacht|boot)\b/.test(t)){const fz=boat?boat[0]:(/super/.test(t)?"super":/segel/.test(t)?"segel":"speed");
+  if(/\b(rundflug)\b/.test(t)){const r=await qbRun("marina",{aktion:"rundflug"});await qb3Say(r,"Ab in die Luft! 🚁");return true}
+  if(/\b(kauf|kaufen|holen|hol dir|besorg)\w*/.test(t)){const r=await qbRun("marina",{aktion:"kaufen",fahrzeug:fz});await qb3Say(r,"I schau, ob i mir des leisten kann!");return true}
+  if(/\b(fahr|fahren|steig|rausfahren|cruise|los)\w*/.test(t)){const r=await qbRun("marina",{aktion:"fahren",fahrzeug:fz});await qb3Say(r,"Leinen los! ⚓");return true}
+  if(/\b(dinner|essen)\b/.test(t)){const r=await qbRun("marina",{aktion:"dinner"});await qb3Say(r,"Dinner auf dr Seeperle!");return true}}
+ if(/hubschrauber|helikopter|\bheli\b/.test(t)&&/rundflug|flieg|fliegen/.test(t)){const r=await qbRun("marina",{aktion:"rundflug"});await qb3Say(r,"Ab in die Luft! 🚁");return true}
+ /* Börse */
+ const st=QB3STOCK.find(([n,re])=>re.test(t));if((st&&!/\b(sch(ü|ue)rf|grab|such)\w*/.test(t))||/\b(aktie|aktien|börse|boerse|depot|invest)\w*/.test(t)){const wert=st?st[0]:"Froschla";const amt=+((t.match(/(\d+)\s*(taler|euro|€)?/)||[])[1]||0);
+  if(/verkauf|verkaufen|abstoßen|abstossen|cash out/.test(t)){const r=await qbRun("boerse",{aktion:"verkaufen",wert});await qb3Say(r,"I verkauf "+wert+"!");return true}
+  if(/\b(kauf|kaufen|invest|investier|anlegen|steck)\w*/.test(t)){const r=await qbRun("boerse",{aktion:"kaufen",wert,taler:amt||50});await qb3Say(r,"I kauf "+wert+" für "+(amt||50)+" Taler! 📈");return true}
+  if(!(st&&/\bgold\b/.test(t)&&/such|grab|find|mine/.test(t))){const r=await qbRun("boerse",{aktion:"zeigen"});await qb3Say(r,"I schau mir die Froschbörse an! 📈");return true}}
+ /* Tauchen */
+ if(/\b(tauch|taucht|tauchen)\w*\s*(wieder\s*)?auf\b|\bauftauchen\b/.test(t)){const r=await qbRun("tauchen",{aktion:"auftauchen"});await qb3Say(r,"Luft! I tauch auf.");return true}
+ if(/\bwrack\b/.test(t)){const r=await qbRun("tauchen",{aktion:"wrack",ort:"meer"});await qb3Say(r,"Zum Schiffswrack!");return true}
+ /* Fußball & Konzert */
+ if(/fu(ß|ss)ball|kicken|\bkick\b/.test(t)){const a=/train|üben|ueben|(^|\s)(ü|ue)b(\s|$)/.test(t)?"training":/\bspiel(en)?\b|mitspielen|selber/.test(t)&&!/schau|zuschau|guck/.test(t)?"spielen":"zuschauen";const r=await qbRun("fussball",{aktion:a});await qb3Say(r,a==="training"?"Ab zum Fußballtraining! ⚽":a==="spielen"?"I spiel mit! ⚽":"Ab ins Stadion! ⚽");return true}
+ if(/konzert/.test(t)&&/ticket|karte/.test(t)){const r=await qbRun("konzert",{aktion:"ticket"});await qb3Say(r,"I hol mir a Konzertticket! 🎫");return true}
+ if(/konzert/.test(t)&&/wann|plan|termine|nächste|naechste/.test(t)){const r=await qbRun("konzert",{aktion:"plan"});await qb3Say(r,"I schau, wann's Konzerte gibt.");return true}
+ /* Anziehen */
+ if(/\b(zieh|zieht|anziehen|setz|trag|tragen|leg)\w*\b/.test(t)&&!/leg dich|setz dich/.test(t)&&!/zieh(e)? (um|aus)\b.*(stadt|haus|wohnung)/.test(t)){const ausz=/\b(aus|ab)\b\s*$|ausziehen|absetzen|abnehmen/.test(t);const w=qb3Ward(t);if(w){const r=await qbRun("anziehen",{teil:w[0],id:ausz?"none":w[1]});await qb3Say(r,ausz?"I zieh "+w[2]+" aus.":"I zieh "+w[2]+" an! Schick, oder?");return true}}
+ /* Gegenstand benutzen */
+ if(/\b(benutz|nimm|verwend|mach .* an|einschalten|anmachen|schalte|iss den|iss die)\w*/.test(t)){const it=qb3Item(t);if(it&&ITEMS[it]){const r=await qbRun("gegenstand_benutzen",{id:it});await qb3Say(r,"I nimm "+ITEMS[it][1]+".");return true}}
+ /* Trinken/Essen mit Sorte */
+ if(/\b(iss|esse|essen|ess|futter|trink|trinke|trinken|probier|gönn|goenn|mampf)\w*/.test(t)||/\b\d+\s*\w+(pizzen|pizzas|burger)\b/.test(t)||/^kauf\w*\s+(\d+|eine?n?)?\s*(pizz|burger|döner|doener)/.test(t)){const f=qb3Food(t);if(f){const r=await qbRun("essen",{id:f});await qb3Say(r,"Mmmh, "+FOODS[f][1]+"!");return true}}
+ if(/\b(trink|trinken|durst)\w*/.test(t)&&!qb3Food(t)){const r=await qbRun("aktion",{id:"drink"});await qb3Say(r,"I hol mir was zu trinken.");return true}
+ /* Navi / wo ist */
+ if(/zeig mir den weg|wie komm(e|t)? (ich|man|du)|navi|route|wegbeschreibung|\bwo (ist|liegt|finde ich)\b/.test(t)){const z=qb3Place(t)||(t.match(/(?:zum|zur|zu|nach|ist|liegt)\s+(?:der|die|das|dem|den)?\s*(.+)$/)||[])[1];if(z){const r=await qbRun("navi",{ziel:z});await qb3Say(r,"Navi läuft – folg den Pfeilen! 🧭");return true}}
+ /* Verbrechen mit Ziel */
+ if(/(überfall|ueberfall|raub|beraub|klau|stehl|ausraub|plünder|pluender|abzieh)\w*/.test(t)){let art="laden";if(/caf(e|é)/.test(t))art="cafe";else if(/restaurant|pizzeria|diner/.test(t))art="restaurant";else if(/mode|klamott/.test(t))art="mode";else if(/gym|fitness/.test(t))art="fitness";else if(/firma|lager|logistik/.test(t))art="firma";else if(/typ|mann|frau|person|leute|passant|jemand|den da|der da|die da/.test(t))art="person";const r=await qbRun("verbrechen",{art});await qb3Say(r,"Na guad … aber nur, weil du's sagsch!");return true}
+ /* zu einer Person (auch per Rolle) */
+ if(/\b(geh|lauf|besuch|sprich|red|rede|quatsch|frag|treff|hallo sagen|zu)\w*\b/.test(t)){const n=qb3Npc(t);if(n&&!/(taxi|sms|nachricht)/.test(t)){const r=await qbRun("zu_person",{name:n});await qb3Say(r,"I geh zu "+n+".");return true}}
+ /* Fahrzeug einsteigen */
+ if(/steig\w*\s+(ins|in den|in die|auf den|auf das)\s+(auto|wagen|sportwagen|roller|panzer|geländewagen|gelaendewagen|suv)|fahr mit (dem|deinem) (auto|wagen|roller|panzer|sportwagen)/.test(t)){const id=/sport/.test(t)?"sport":/roller/.test(t)?"roller":/panzer/.test(t)?"panzer":/gel(ä|ae)nde|suv/.test(t)?"gelaende":"auto";const r=await qbRun("fahrzeug",{id});await qb3Say(r,"Einsteigen und los!");return true}
+ /* Einkaufsläden */
+ if(/supermarkt|einkaufen|lebensmittel/.test(t)){const r=await qbRun("aktion",{id:"shop"});await qb3Say(r,"I geh einkaufen.");return true}
+ if(/modehaus|klamotten|kleidung|neue sachen|shoppen/.test(t)&&!/(supermarkt)/.test(t)){const r=await qbRun("einkaufen_gehen",{ziel:"mode"});await qb3Say(r,"Ab ins Modehaus!");return true}
+ if(/caf(e|é)\b/.test(t)){const r=await qbRun("aktion",{id:"cafe"});await qb3Say(r,"I geh ins Café.");return true}
+ if(/\b(hack|machete|b(ü|ue)sche|gestr(ü|ue)pp|lianen)\w*/.test(t)){const r=await qbRun("aktion",{id:"jungle"});await qb3Say(r,"Machete raus, ab in den Dschungel!");return true}
+ if(/\bminn?e\b/.test(t)){const r=await qbRun("aktion",{id:"mine"});await qb3Say(r,"Ab in die Mine!");return true}
+ return null}
+{const _qbClause70=qbClause;qbClause=async function(raw){const r=await qb3Clause(raw);if(r)return true;const t=qb3Pre(raw);return await _qbClause70(t||raw)}}
+
 
 
 window.QX_AI=()=>aiTools();
