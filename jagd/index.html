@@ -111,7 +111,7 @@ const UPS=[
  ["tspeed","⚡","Schnelle Schläge","Schneller hintereinander schlagen",40,1.55,15],
  ["move","🦵","Sprungkraft","Quaxi hüpft schneller",30,1.5,12],
  ["count","💪","Schlagkraft","+10 % Kraft pro Stufe",60,1.6,12],
- ["luck","🧭","Nadel-Spürsinn","Stufe 1: Meter bis zur Nadel · ab Stufe 3: Pfeil",80,1.65,12],
+ ["luck","🧭","Nadel-Spürsinn","Stufe 1: warm/kalt · Stufe 2: Meter · ab Stufe 4: Pfeil",400,2.1,12],
  ["magnet","🧲","Münz-Magnet","+10 % Münzen pro Stufe",120,1.7,10],
  ["auto","🤖","Auto-Schlag","Schlägt von selbst – auch wenn du weg bist",200,1.75,10],
  ["belly","🧠","Schlauer Frosch","+12 % Erfahrung pro Stufe",50,1.5,10]];
@@ -291,7 +291,7 @@ const goFree=()=>{save();location.href="../?welt=1"};$("mFree").onclick=goFree;$
 let bossFly=null;function bossUi(){if(!bossFly)return;$("bossN").textContent="👑 "+bossFly.d[0];$("bossH").style.width=(bossFly.hp/bossFly.maxhp*100)+"%"}
 function travel(i){FL.slice().forEach(killFly);dropPortal();bossFly=null;$("boss").style.display="none";G.world=i;buildWorld(i);frog.position.set(0,0,6);frog.rotation.y=Math.PI;camYaw=0;camPos.set(0,8.2,16.5);if(G.boss[i]&&i<WORLDS.length-1&&G.unl>i+1)makePortal();hud();save();toast(WORLDS[i].ic+" Willkommen in: "+WORLDS[i].n)}
 /* ================= Anleitung ================= */
-const COACH=["Links ziehen zum Laufen","Großen Knopf drücken: in den Haufen schlagen","Finde die goldene Nadel – 🧭 oben zeigt warm oder kalt"];
+const COACH=["Links ziehen zum Laufen","Großen Knopf drücken: in den Haufen schlagen","Irgendwo im Haufen steckt die goldene Nadel – grab sie aus!"];
 function coach(){const c=$("coach");if(G.tut<COACH.length){c.textContent=COACH[G.tut];c.style.display="block";c.style.opacity=1;clearTimeout(coach._t);coach._t=setTimeout(()=>{c.style.opacity=0;setTimeout(()=>{if(c.style.opacity==="0")c.style.display="none"},400)},4200)}else c.style.display="none";$("hint").style.display="none"}
 /* ================= Offline-Fortschritt ================= */
 function offline(){const away=Math.min(8*3600,(Date.now()-(G.last||Date.now()))/1000);G.last=Date.now();if(away<60)return;const W=WORLDS[G.world];
@@ -400,56 +400,56 @@ addEventListener("pagehide",svNow);document.addEventListener("visibilitychange",
 /* ================= Laden mit 50 Items + Exklusiv-Artikel ================= */
 // [id, emoji, name, welt, preis, art, effekte, text]
 const ITEMS=[
-["k1","📰","Zeitungsrolle",0,40,"werkzeug",{tr:1.6,tp:0.18},"Umkreis 1,6 m · Kraft 0,18"],
-["k2","🏓","Fliegenklatsche",0,50,"werkzeug",{tr:1.9,tp:0.19},"Umkreis 1,9 m · Kraft 0,19"],
-["k3","🥄","Holzlöffel",0,70,"werkzeug",{tr:2.2,tp:0.2},"Umkreis 2,2 m · Kraft 0,2"],
-["k4","🔨","Gummihammer",0,90,"werkzeug",{tr:2.5,tp:0.21},"Umkreis 2,5 m · Kraft 0,21"],
-["k5","🧹","Reisigbesen",0,130,"werkzeug",{tr:2.8,tp:0.22},"Umkreis 2,8 m · Kraft 0,22"],
-["k6","⛏️","Spitzhacke",0,170,"werkzeug",{tr:3.1,tp:0.24},"Umkreis 3,1 m · Kraft 0,24"],
-["k7","🥅","Kescher",0,220,"werkzeug",{tr:3.4,tp:0.25},"Umkreis 3,4 m · Kraft 0,25"],
-["k8","🌬️","Laubbläser",0,290,"werkzeug",{tr:3.7,tp:0.26},"Umkreis 3,7 m · Kraft 0,26"],
-["k9","🪵","Holzhammer",0,390,"werkzeug",{tr:4.0,tp:0.28},"Umkreis 4,0 m · Kraft 0,28"],
-["k10","💦","Wasserschlauch",1,520,"werkzeug",{tr:4.3,tp:0.29},"Umkreis 4,3 m · Kraft 0,29"],
-["k11","🛠️","Vorschlaghammer",1,690,"werkzeug",{tr:4.6,tp:0.31},"Umkreis 4,6 m · Kraft 0,31"],
-["k12","🪃","Fliegen-Bumerang",1,920,"werkzeug",{tr:4.9,tp:0.32},"Umkreis 4,9 m · Kraft 0,32"],
-["k13","🌀","Sprungfeder",1,1200,"werkzeug",{tr:5.2,tp:0.34},"Umkreis 5,2 m · Kraft 0,34"],
-["k14","🫧","Seifenblasen-Kanone",1,1600,"werkzeug",{tr:5.5,tp:0.36},"Umkreis 5,5 m · Kraft 0,36"],
-["k15","🎐","Windspiel-Welle",1,2200,"werkzeug",{tr:5.8,tp:0.38},"Umkreis 5,8 m · Kraft 0,38"],
-["k16","🌪️","Mini-Tornado",1,2900,"werkzeug",{tr:6.1,tp:0.4},"Umkreis 6,1 m · Kraft 0,4"],
-["k17","🎉","Konfetti-Kanone",1,3800,"werkzeug",{tr:6.4,tp:0.42},"Umkreis 6,4 m · Kraft 0,42"],
-["k18","🐸","Frosch-Stampfer",2,5100,"werkzeug",{tr:6.7,tp:0.45},"Umkreis 6,7 m · Kraft 0,45"],
-["k19","⚡","Donnerschlag",2,6800,"werkzeug",{tr:7.0,tp:0.47},"Umkreis 7,0 m · Kraft 0,47"],
-["k20","🧲","Magnet-Hammer",2,9000,"werkzeug",{tr:7.3,tp:0.5},"Umkreis 7,3 m · Kraft 0,5"],
-["k21","🎣","Riesen-Kescher",2,12000,"werkzeug",{tr:7.6,tp:0.53},"Umkreis 7,6 m · Kraft 0,53"],
-["k22","❄️","Schneeball-Werfer",2,16000,"werkzeug",{tr:7.9,tp:0.55},"Umkreis 7,9 m · Kraft 0,55"],
-["k23","⭐","Sternen-Schleuder",2,21200,"werkzeug",{tr:8.2,tp:0.58},"Umkreis 8,2 m · Kraft 0,58"],
-["k24","🥾","Erdbeben-Stiefel",2,28200,"werkzeug",{tr:8.5,tp:0.62},"Umkreis 8,5 m · Kraft 0,62"],
-["k25","💨","Wirbelwind",2,37500,"werkzeug",{tr:8.8,tp:0.65},"Umkreis 8,8 m · Kraft 0,65"],
-["k26","🎆","Feuerwerk",2,50000,"werkzeug",{tr:9.1,tp:0.69},"Umkreis 9,1 m · Kraft 0,69"],
-["k27","🪄","Blitz-Stab",3,66000,"werkzeug",{tr:9.4,tp:0.72},"Umkreis 9,4 m · Kraft 0,72"],
-["k28","🌋","Vulkan-Stampfer",3,88000,"werkzeug",{tr:9.7,tp:0.76},"Umkreis 9,7 m · Kraft 0,76"],
-["k29","💥","Schockwelle",3,117000,"werkzeug",{tr:10.0,tp:0.81},"Umkreis 10,0 m · Kraft 0,81"],
-["k30","💎","Kristall-Hammer",3,156000,"werkzeug",{tr:10.3,tp:0.85},"Umkreis 10,3 m · Kraft 0,85"],
-["k31","🔔","Donner-Glocke",3,208000,"werkzeug",{tr:10.6,tp:0.9},"Umkreis 10,6 m · Kraft 0,9"],
-["k32","🌊","Flutwelle",3,276000,"werkzeug",{tr:10.9,tp:0.95},"Umkreis 10,9 m · Kraft 0,95"],
-["k33","☄️","Meteor-Schlag",3,368000,"werkzeug",{tr:11.2,tp:1.0},"Umkreis 11,2 m · Kraft 1,0"],
-["k34","🌈","Regenbogen-Welle",3,489000,"werkzeug",{tr:11.5,tp:1.05},"Umkreis 11,5 m · Kraft 1,05"],
-["k35","🌙","Mond-Hammer",4,650000,"werkzeug",{tr:11.8,tp:1.11},"Umkreis 11,8 m · Kraft 1,11"],
-["k36","☀️","Sonnen-Strahl",4,865000,"werkzeug",{tr:12.1,tp:1.17},"Umkreis 12,1 m · Kraft 1,17"],
-["k37","🌌","Polarlicht",4,1150000,"werkzeug",{tr:12.4,tp:1.24},"Umkreis 12,4 m · Kraft 1,24"],
-["k38","🐉","Drachen-Atem",4,1530000,"werkzeug",{tr:12.7,tp:1.31},"Umkreis 12,7 m · Kraft 1,31"],
-["k39","🦾","Titan-Faust",4,2034000,"werkzeug",{tr:13.0,tp:1.38},"Umkreis 13,0 m · Kraft 1,38"],
-["k40","🌩️","Gewitter-Wolke",4,2706000,"werkzeug",{tr:13.3,tp:1.45},"Umkreis 13,3 m · Kraft 1,45"],
-["k41","✨","Sternenstaub",4,3599000,"werkzeug",{tr:13.6,tp:1.53},"Umkreis 13,6 m · Kraft 1,53"],
-["k42","🔮","Zauber-Kugel",4,4786000,"werkzeug",{tr:13.9,tp:1.62},"Umkreis 13,9 m · Kraft 1,62"],
-["k43","🌠","Kometen-Regen",4,6365000,"werkzeug",{tr:14.2,tp:1.71},"Umkreis 14,2 m · Kraft 1,71"],
-["k44","🕳️","Schwarzes Loch",5,8466000,"werkzeug",{tr:14.5,tp:1.8},"Umkreis 14,5 m · Kraft 1,8"],
-["k45","💫","Urknall",5,11260000,"werkzeug",{tr:14.8,tp:1.9},"Umkreis 14,8 m · Kraft 1,9"],
-["k46","⏳","Zeitstopp",5,14976000,"werkzeug",{tr:15.1,tp:2.0},"Umkreis 15,1 m · Kraft 2,0"],
-["k47","🪐","Planeten-Hammer",5,19918000,"werkzeug",{tr:15.4,tp:2.11},"Umkreis 15,4 m · Kraft 2,11"],
-["k48","🌟","Supernova",5,26490000,"werkzeug",{tr:15.7,tp:2.23},"Umkreis 15,7 m · Kraft 2,23"],
-["k49","👊","Froschgott-Faust",5,35232000,"werkzeug",{tr:16.0,tp:2.35},"Umkreis 16,0 m · Kraft 2,35"],
-["k50","👑","Fliegenkönigs-Krone",5,46859000,"werkzeug",{tr:16.3,tp:2.48},"Umkreis 16,3 m · Kraft 2,48"]];
+["k1","📰","Zeitungsrolle",0,50,"werkzeug",{tr:1.4,tp:0.12},"Umkreis 1,4 m · Kraft 0,12"],
+["k2","🏓","Fliegenklatsche",0,70,"werkzeug",{tr:1.65,tp:0.13},"Umkreis 1,65 m · Kraft 0,13"],
+["k3","🥄","Holzlöffel",0,100,"werkzeug",{tr:1.9,tp:0.13},"Umkreis 1,9 m · Kraft 0,13"],
+["k4","🔨","Gummihammer",0,140,"werkzeug",{tr:2.15,tp:0.14},"Umkreis 2,15 m · Kraft 0,14"],
+["k5","🧹","Reisigbesen",0,200,"werkzeug",{tr:2.4,tp:0.14},"Umkreis 2,4 m · Kraft 0,14"],
+["k6","⛏️","Spitzhacke",0,290,"werkzeug",{tr:2.65,tp:0.15},"Umkreis 2,65 m · Kraft 0,15"],
+["k7","🥅","Kescher",0,410,"werkzeug",{tr:2.9,tp:0.16},"Umkreis 2,9 m · Kraft 0,16"],
+["k8","🌬️","Laubbläser",0,580,"werkzeug",{tr:3.15,tp:0.16},"Umkreis 3,15 m · Kraft 0,16"],
+["k9","🪵","Holzhammer",0,830,"werkzeug",{tr:3.4,tp:0.17},"Umkreis 3,4 m · Kraft 0,17"],
+["k10","💦","Wasserschlauch",1,1200,"werkzeug",{tr:3.65,tp:0.18},"Umkreis 3,65 m · Kraft 0,18"],
+["k11","🛠️","Vorschlaghammer",1,1700,"werkzeug",{tr:3.9,tp:0.19},"Umkreis 3,9 m · Kraft 0,19"],
+["k12","🪃","Fliegen-Bumerang",1,2400,"werkzeug",{tr:4.15,tp:0.19},"Umkreis 4,15 m · Kraft 0,19"],
+["k13","🌀","Sprungfeder",1,3400,"werkzeug",{tr:4.4,tp:0.2},"Umkreis 4,4 m · Kraft 0,2"],
+["k14","🫧","Seifenblasen-Kanone",1,4800,"werkzeug",{tr:4.65,tp:0.21},"Umkreis 4,65 m · Kraft 0,21"],
+["k15","🎐","Windspiel-Welle",1,6800,"werkzeug",{tr:4.9,tp:0.22},"Umkreis 4,9 m · Kraft 0,22"],
+["k16","🌪️","Mini-Tornado",1,9600,"werkzeug",{tr:5.15,tp:0.23},"Umkreis 5,15 m · Kraft 0,23"],
+["k17","🎉","Konfetti-Kanone",1,14000,"werkzeug",{tr:5.4,tp:0.24},"Umkreis 5,4 m · Kraft 0,24"],
+["k18","🐸","Frosch-Stampfer",2,19000,"werkzeug",{tr:5.65,tp:0.25},"Umkreis 5,65 m · Kraft 0,25"],
+["k19","⚡","Donnerschlag",2,28000,"werkzeug",{tr:5.9,tp:0.27},"Umkreis 5,9 m · Kraft 0,27"],
+["k20","🧲","Magnet-Hammer",2,39000,"werkzeug",{tr:6.15,tp:0.28},"Umkreis 6,15 m · Kraft 0,28"],
+["k21","🎣","Riesen-Kescher",2,56000,"werkzeug",{tr:6.4,tp:0.29},"Umkreis 6,4 m · Kraft 0,29"],
+["k22","❄️","Schneeball-Werfer",2,79000,"werkzeug",{tr:6.65,tp:0.3},"Umkreis 6,65 m · Kraft 0,3"],
+["k23","⭐","Sternen-Schleuder",2,110000,"werkzeug",{tr:6.9,tp:0.32},"Umkreis 6,9 m · Kraft 0,32"],
+["k24","🥾","Erdbeben-Stiefel",2,160000,"werkzeug",{tr:7.15,tp:0.33},"Umkreis 7,15 m · Kraft 0,33"],
+["k25","💨","Wirbelwind",2,230000,"werkzeug",{tr:7.4,tp:0.35},"Umkreis 7,4 m · Kraft 0,35"],
+["k26","🎆","Feuerwerk",2,320000,"werkzeug",{tr:7.65,tp:0.36},"Umkreis 7,65 m · Kraft 0,36"],
+["k27","🪄","Blitz-Stab",3,460000,"werkzeug",{tr:7.9,tp:0.38},"Umkreis 7,9 m · Kraft 0,38"],
+["k28","🌋","Vulkan-Stampfer",3,650000,"werkzeug",{tr:8.15,tp:0.39},"Umkreis 8,15 m · Kraft 0,39"],
+["k29","💥","Schockwelle",3,920000,"werkzeug",{tr:8.4,tp:0.41},"Umkreis 8,4 m · Kraft 0,41"],
+["k30","💎","Kristall-Hammer",3,1300000,"werkzeug",{tr:8.65,tp:0.43},"Umkreis 8,65 m · Kraft 0,43"],
+["k31","🔔","Donner-Glocke",3,1900000,"werkzeug",{tr:8.9,tp:0.45},"Umkreis 8,9 m · Kraft 0,45"],
+["k32","🌊","Flutwelle",3,2600000,"werkzeug",{tr:9.15,tp:0.47},"Umkreis 9,15 m · Kraft 0,47"],
+["k33","☄️","Meteor-Schlag",3,3700000,"werkzeug",{tr:9.4,tp:0.49},"Umkreis 9,4 m · Kraft 0,49"],
+["k34","🌈","Regenbogen-Welle",3,5300000,"werkzeug",{tr:9.65,tp:0.51},"Umkreis 9,65 m · Kraft 0,51"],
+["k35","🌙","Mond-Hammer",4,7500000,"werkzeug",{tr:9.9,tp:0.54},"Umkreis 9,9 m · Kraft 0,54"],
+["k36","☀️","Sonnen-Strahl",4,11000000,"werkzeug",{tr:10.15,tp:0.56},"Umkreis 10,15 m · Kraft 0,56"],
+["k37","🌌","Polarlicht",4,15000000,"werkzeug",{tr:10.4,tp:0.59},"Umkreis 10,4 m · Kraft 0,59"],
+["k38","🐉","Drachen-Atem",4,22000000,"werkzeug",{tr:10.65,tp:0.61},"Umkreis 10,65 m · Kraft 0,61"],
+["k39","🦾","Titan-Faust",4,31000000,"werkzeug",{tr:10.9,tp:0.64},"Umkreis 10,9 m · Kraft 0,64"],
+["k40","🌩️","Gewitter-Wolke",4,43000000,"werkzeug",{tr:11.15,tp:0.67},"Umkreis 11,15 m · Kraft 0,67"],
+["k41","✨","Sternenstaub",4,62000000,"werkzeug",{tr:11.4,tp:0.7},"Umkreis 11,4 m · Kraft 0,7"],
+["k42","🔮","Zauber-Kugel",4,88000000,"werkzeug",{tr:11.65,tp:0.73},"Umkreis 11,65 m · Kraft 0,73"],
+["k43","🌠","Kometen-Regen",4,120000000,"werkzeug",{tr:11.9,tp:0.76},"Umkreis 11,9 m · Kraft 0,76"],
+["k44","🕳️","Schwarzes Loch",5,180000000,"werkzeug",{tr:12.15,tp:0.8},"Umkreis 12,15 m · Kraft 0,8"],
+["k45","💫","Urknall",5,250000000,"werkzeug",{tr:12.4,tp:0.83},"Umkreis 12,4 m · Kraft 0,83"],
+["k46","⏳","Zeitstopp",5,360000000,"werkzeug",{tr:12.65,tp:0.87},"Umkreis 12,65 m · Kraft 0,87"],
+["k47","🪐","Planeten-Hammer",5,510000000,"werkzeug",{tr:12.9,tp:0.91},"Umkreis 12,9 m · Kraft 0,91"],
+["k48","🌟","Supernova",5,720000000,"werkzeug",{tr:13.15,tp:0.95},"Umkreis 13,15 m · Kraft 0,95"],
+["k49","👊","Froschgott-Faust",5,1000000000,"werkzeug",{tr:13.4,tp:0.99},"Umkreis 13,4 m · Kraft 0,99"],
+["k50","👑","Fliegenkönigs-Krone",5,1400000000,"werkzeug",{tr:13.65,tp:1.04},"Umkreis 13,65 m · Kraft 1,04"]];
 // Exklusiv: nur im Tagesangebot erhältlich
 const EXCL=[
 ["x1","🌟","Goldene Haut","skin",{coin:.1},"Exklusiv: Quaxi glänzt golden, +10 % Münzen",0xe0b23a],
@@ -512,7 +512,7 @@ function drawShop(){const el=$("shopList");if(!el)return;const o=offer(),oe=IT[o
  h+=`<div style="display:flex;gap:6px;overflow-x:auto;margin:10px 0">`+WORLDS.map((w,i)=>`<button class="buy" data-tab="${i}" style="min-width:auto;padding:8px 10px;background:${i===shopTab?"#ffd54a":"rgba(255,255,255,.12)"};color:${i===shopTab?"#3a2a00":"#fff"}">${i<G.unl?"⚒️":"🔒"} Stufe ${i+1}</button>`).join("")+`</div>`;
  const lock=shopTab>=G.unl;h+=ITEMS.filter(i=>i[3]===shopTab).map(r=>{const i=IT[r[0]],own=G.items[i.id];const eqd=G.eq[i.k]===i.id;const lab=own?(["hut","brille","ruecken"].includes(i.k)?(eqd?"Ablegen":"Anziehen"):(i.k==="werkzeug"?(toolBest()&&toolBest().id===i.id?"✔ In Benutzung":"✔ Hast du"):"✔ Aktiv")):lock?"🔒":"🪙 "+fmt(i.p);
   return`<div class="up"><div class="ic">${i.ic}</div><div class="t"><b>${i.n}${i.k==="werkzeug"?" ⚒️":""}</b><small>${i.t}</small></div><button class="buy" data-b="${i.id}" data-p="${i.p}" ${(!own&&(lock||G.coins<i.p))||(own&&!["hut","brille","ruecken"].includes(i.k))?"disabled":""}>${lab}</button></div>`}).join("");
- if(lock)h+=`<div class="sub" style="text-align:center">🔒 Diese Stufe öffnet sich mit der ${shopTab}. gefundenen Nadel.</div>`;
+ if(lock)h+=`<div class="sub" style="text-align:center">🔒 Diese Stufe öffnet sich bei ${[0,1,3,6,10,15][shopTab]} gefundenen Nadeln.</div>`;
  const ex=EXCL.filter(x=>G.items[x[0]]);if(ex.length)h+=`<h2 style="font-size:16px;margin-top:14px">✨ Deine Exklusiv-Sammlung</h2>`+ex.map(x=>{const i=IT[x[0]],eqd=G.eq[i.k]===i.id;return`<div class="up"><div class="ic">${i.ic}</div><div class="t"><b>${i.n}</b><small>${i.t}</small></div><button class="buy" data-b="${i.id}" data-p="0">${eqd?"Ablegen":"Anziehen"}</button></div>`}).join("");
  el.innerHTML=h;
  el.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{shopTab=+b.dataset.tab;drawShop()});
@@ -550,15 +550,47 @@ function hpSaveMap(now){hpDirty=true;if(!now&&Date.now()-hpSaveT<2000)return;hpS
 function hpLoadMap(){try{const s=localStorage.getItem(KEY+"_heap")||"";const i=s.indexOf(":");if(i<0||+s.slice(0,i)!==G.hp.seed)return false;const b=atob(s.slice(i+1));if(b.length!==HM.length)return false;for(let k=0;k<HM.length;k++)HM[k]=b.charCodeAt(k)/255*HMAX;return true}catch(e){return false}}
 function hpFit(){/* Höhenkarte an die übrigen Fliegen anpassen (z. B. nach Offline-Fortschritt oder auf neuem Gerät) */const v=hpVolume(),want=G.hp.v0*G.hp.left/G.hp.total;if(v>1e-6&&Math.abs(v-want)/G.hp.v0>.01){const f=want/v;for(let i=0;i<HM.length;i++)HM[i]*=f}}
 // Darstellung
-const flyTex=(()=>{const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");x.fillStyle="#2b2a24";x.fillRect(0,0,256,256);
- for(let i=0;i<1400;i++){const px=Math.random()*256,py=Math.random()*256,a=Math.random()*6.28;x.save();x.translate(px,py);x.rotate(a);x.fillStyle=Math.random()<.5?"#121210":"#1d1c18";x.beginPath();x.ellipse(0,0,3.2,1.9,0,0,6.28);x.fill();
-  x.fillStyle="rgba(190,215,255,"+(.18+Math.random()*.25)+")";x.beginPath();x.ellipse(-.5,-2.2,2.6,1.1,.5,0,6.28);x.fill();x.beginPath();x.ellipse(-.5,2.2,2.6,1.1,-.5,0,6.28);x.fill();if(Math.random()<.3){x.fillStyle="#7a1a12";x.fillRect(2,-.8,1.2,1.6)}x.restore()}
- const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(14,14);t.anisotropy=4;return t})();
+const flyTex=(()=>{const c=document.createElement("canvas");c.width=c.height=512;const x=c.getContext("2d");x.fillStyle="#1f1e1a";x.fillRect(0,0,512,512);
+ for(let i=0;i<2600;i++){const px=Math.random()*512,py=Math.random()*512,a=Math.random()*6.28,s=.8+Math.random()*.6;x.save();x.translate(px,py);x.rotate(a);x.scale(s,s);
+  x.fillStyle="rgba(0,0,0,.35)";x.beginPath();x.ellipse(.8,.8,6,3.6,0,0,6.28);x.fill();
+  const gb=x.createLinearGradient(-6,0,6,0);gb.addColorStop(0,"#0e0e0c");gb.addColorStop(.6,"#2c2a24");gb.addColorStop(1,"#3b372e");x.fillStyle=gb;x.beginPath();x.ellipse(-1.5,0,4.6,3,0,0,6.28);x.fill();
+  x.fillStyle="#3a352b";x.beginPath();x.ellipse(2.6,0,2.4,2.4,0,0,6.28);x.fill();x.fillStyle="#4a120c";x.beginPath();x.arc(4.6,-1.4,1.1,0,6.28);x.arc(4.6,1.4,1.3,0,6.28);x.fill();
+  x.fillStyle="rgba(150,165,185,"+(.12+Math.random()*.16)+")";x.strokeStyle="rgba(60,70,90,.5)";x.lineWidth=.4;for(const sd of[-1,1]){x.beginPath();x.ellipse(-2.5,sd*3.2,5,1.8,sd*.35,0,6.28);x.fill();x.stroke()}
+  x.fillStyle="rgba(255,255,255,.35)";x.beginPath();x.arc(1.5,-1,.8,0,6.28);x.fill();x.restore()}
+ const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(16,16);t.anisotropy=8;return t})();
 const hpGeoObj=new T.PlaneGeometry(HE*2,HE*2,HN,HN);hpGeoObj.rotateX(-Math.PI/2);
-const hpMesh=new T.Mesh(hpGeoObj,new T.MeshStandardMaterial({map:flyTex,roughness:.75,metalness:.05,color:0xffffff}));hpMesh.receiveShadow=true;hpMesh.castShadow=true;scene.add(hpMesh);
+const hpMesh=new T.Mesh(hpGeoObj,new T.MeshStandardMaterial({map:flyTex,bumpMap:flyTex,bumpScale:.05,roughness:.55,metalness:.15,color:0xffffff}));hpMesh.receiveShadow=true;hpMesh.castShadow=true;scene.add(hpMesh);
 function hpGeo(){const p=hpGeoObj.attributes.position;for(let k=0;k<HV*HV;k++){const x=p.getX(k),z=p.getZ(k);const h=HM[k];p.setY(k,h>.02?_gh0(x,z)+h:_gh0(x,z)-.25)}p.needsUpdate=true;hpGeoObj.computeVertexNormals()}
 // krabbelnde Fliegen auf dem Haufen
-const CRN=700;const crG=new T.SphereGeometry(.07,6,4);crG.scale(1,.7,1.6);const crawl=new T.InstancedMesh(crG,new T.MeshStandardMaterial({color:0x151512,roughness:.3,metalness:.3}),CRN);scene.add(crawl);
+// echte 3D-Fliegen: ein zusammengesetztes Modell für viele Instanzen
+function mergeParts(parts){const pos=[],nor=[],col=[];for(const [g,c,m] of parts){const ng=g.index?g.toNonIndexed():g;ng.applyMatrix4(m);const pp=ng.attributes.position.array,nn=ng.attributes.normal.array,cc=new T.Color(c);for(let i=0;i<pp.length;i++){pos.push(pp[i]);nor.push(nn[i])}for(let i=0;i<pp.length/3;i++)col.push(cc.r,cc.g,cc.b)}
+ const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(pos,3));g.setAttribute("normal",new T.Float32BufferAttribute(nor,3));g.setAttribute("color",new T.Float32BufferAttribute(col,3));return g}
+const FLYG=(()=>{const M=(x,y,z,sx,sy,sz,rx,ry,rz)=>new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx||0,ry||0,rz||0)),new T.Vector3(sx,sy,sz));
+ const sp=(a,b)=>new T.SphereGeometry(1,a,b);const parts=[
+  [sp(7,5),0x1b1a17,M(0,.05,-.07,.055,.045,.09)],   // Hinterleib
+  [sp(6,4),0x34302a,M(0,.06,.03,.05,.045,.05)],     // Brust
+  [sp(6,4),0x1e1d1a,M(0,.06,.085,.038,.035,.033)],  // Kopf
+  [sp(5,4),0x6e1610,M(-.028,.07,.1,.022,.024,.02)],[sp(5,4),0x6e1610,M(.028,.07,.1,.022,.024,.02)], // Augen
+  [new T.PlaneGeometry(1,1),0x55606b,M(-.05,.095,-.035,.085,.036,1,-Math.PI/2+.12,0,.35)],[new T.PlaneGeometry(1,1),0x55606b,M(.05,.095,-.035,.085,.036,1,-Math.PI/2+.12,0,-.35)], // Flügel
+  [sp(4,3),0x121210,M(-.04,.02,.03,.008,.008,.05,0,.9,0)],[sp(4,3),0x121210,M(.04,.02,.03,.008,.008,.05,0,-.9,0)] // Beine
+ ];return mergeParts(parts)})();
+const FLYM=new T.MeshStandardMaterial({vertexColors:true,roughness:.38,metalness:.25,side:T.DoubleSide});
+// Teppich aus echten Fliegen rund um Quaxi
+const CSP=.24,CRAD=8.5,CMAX=4200;const carpet=new T.InstancedMesh(FLYG,FLYM,CMAX);carpet.castShadow=false;carpet.receiveShadow=true;carpet.frustumCulled=false;scene.add(carpet);
+let cpX=1e9,cpZ=1e9,cpDirty=true;const hsh=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
+const _m=new T.Matrix4(),_q=new T.Quaternion(),_e=new T.Euler(),_p=new T.Vector3(),_s=new T.Vector3();
+function carpetBuild(){const fx=frog.position.x,fz=frog.position.z;cpX=fx;cpZ=fz;cpDirty=false;let n=0;const r=Math.ceil(CRAD/CSP),bx=Math.round(fx/CSP),bz=Math.round(fz/CSP);
+ for(let j=-r;j<=r&&n<CMAX;j++)for(let i=-r;i<=r&&n<CMAX;i++){const ix=bx+i,iz=bz+j;const h1=hsh(ix,iz),h2=hsh(iz+3.1,ix-7.7);const x=ix*CSP+(h1-.5)*CSP*.9,z=iz*CSP+(h2-.5)*CSP*.9;
+  const dd=Math.hypot(x-fx,z-fz);if(dd>CRAD)continue;const h=heapAt(x,z);if(h<.06)continue;
+  const sl=heapAt(x+.2,z)-heapAt(x-.2,z),sz=heapAt(x,z+.2)-heapAt(x,z-.2);
+  _e.set(-sz*1.2+(h1-.5)*.6,h1*6.283,sl*1.2+(h2-.5)*.6);_q.setFromEuler(_e);const sc=(1.1+h2*.7)*(dd>CRAD-1.2?(CRAD-dd)/1.2:1);
+  _p.set(x,_gh0(x,z)+h-.015,z);_s.setScalar(Math.max(.01,sc)*1.6);_m.compose(_p,_q,_s);carpet.setMatrixAt(n++,_m)}
+ carpet.count=n;carpet.instanceMatrix.needsUpdate=true}
+// Fliegenwolke beim Schlag
+const PFN=220;const pfl=new T.InstancedMesh(FLYG,FLYM,PFN);pfl.frustumCulled=false;scene.add(pfl);const PF=[];for(let i=0;i<PFN;i++)PF.push({t:0});pfl.count=PFN;
+function flyCloud(x,y,z,n,R){for(let k=0;k<n;k++){const f=PF.find(o=>o.t<=0);if(!f)break;const a=Math.random()*6.283,r=Math.random()*R;f.x=x+Math.cos(a)*r;f.z=z+Math.sin(a)*r;f.y=y;f.vx=Math.cos(a)*(1+Math.random()*3);f.vz=Math.sin(a)*(1+Math.random()*3);f.vy=2.5+Math.random()*4;f.t=1+Math.random()*.8;f.r=Math.random()*6.28}}
+function cloudStep(dt){const tt=performance.now()/1000;for(let i=0;i<PFN;i++){const f=PF[i];if(f.t>0){f.t-=dt;f.vy+=dt*.6;f.x+=f.vx*dt;f.y+=f.vy*dt;f.z+=f.vz*dt;f.r+=dt*4;_e.set(Math.sin(tt*40+i)*.4,f.r,0);_q.setFromEuler(_e);_p.set(f.x,f.y,f.z);_s.setScalar(f.t>0?2.1*Math.min(1,f.t*2):0)}else{_s.setScalar(0);_p.set(0,-50,0)}_m.compose(_p,_q,_s);pfl.setMatrixAt(i,_m)}pfl.instanceMatrix.needsUpdate=true}
+const CRN=700;const crG=new T.SphereGeometry(.07,6,4);crG.scale(1,.7,1.6);const crawl=new T.InstancedMesh(FLYG,FLYM,CRN);scene.add(crawl);
 const CR=[];for(let i=0;i<CRN;i++){const a=Math.random()*6.283,d=Math.sqrt(Math.random())*HR*.95;CR.push({x:Math.cos(a)*d,z:Math.sin(a)*d,a:Math.random()*6.28,s:.6+Math.random()*.9})}
 const crM=new T.Matrix4(),crQ=new T.Quaternion(),crS=new T.Vector3(),crP=new T.Vector3(),crE=new T.Euler();
 function crawlStep(dt){for(let i=0;i<CRN;i++){const c=CR[i];c.a+=(Math.random()-.5)*dt*6;c.x+=Math.sin(c.a)*dt*.35;c.z+=Math.cos(c.a)*dt*.35;if(Math.hypot(c.x,c.z)>HR*.95){c.a+=Math.PI}
@@ -574,8 +606,8 @@ function needleReset(){needle.visible=false;G.hp.rev=0}
 const nArrow=new T.Mesh(new T.ConeGeometry(.35,1,16),new T.MeshBasicMaterial({color:0xffd54a,transparent:true,opacity:.85,depthTest:false}));nArrow.geometry.rotateX(Math.PI/2);nArrow.renderOrder=5;nArrow.visible=false;scene.add(nArrow);
 // Werkzeug & Schlag
 function toolBest(){let b=null;for(const r of ITEMS){if(G.items[r[0]]&&r[5]==="werkzeug")b=IT[r[0]]}return b}
-function toolNow(){const t=toolBest();const R0=t?t.ef.tr:1.2,P0=t?t.ef.tp:.12;return{t,R:R0*(1+U("reach")*.08),P:P0*(1+U("count")*.1)}}
-const cpf=()=>.004*(1+.5*(G.hp?G.hp.n:0))*(1+(G.lvl-1)*.05)*(1+IS("coin")+U("magnet")*.1);
+function toolNow(){const t=toolBest();const R0=t?t.ef.tr:1.1,P0=t?t.ef.tp:.1;return{t,R:R0*(1+U("reach")*.08),P:P0*(1+U("count")*.1)}}
+const cpf=()=>.0015*(1+.35*(G.hp?G.hp.n:0))*(1+(G.lvl-1)*.05)*(1+IS("coin")+U("magnet")*.1);
 const digCd=()=>.34/(1+U("tspeed")*.12);
 let digT=0,digHeld=false,ftT=0,ftSum=0,ftCoin=0;
 function digHold(on){digHeld=on;if(on&&digT<=0)digOnce()}
@@ -589,13 +621,13 @@ function digOnce(auto){if(paused||!G.hp)return 0;if(!auto){if(digT>0)return 0;di
  if(!auto){frog.userData.slam=.22;const ring=new T.Mesh(new T.RingGeometry(.85,1,48),new T.MeshBasicMaterial({color:0xffe9a8,transparent:true,opacity:.8,side:T.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.set(cx,groundH(cx,cz)+.2,cz);scene.add(ring);const t0=performance.now();(function an(){const k=(performance.now()-t0)/320;ring.scale.setScalar(Math.max(.05,k*R));ring.material.opacity=Math.max(0,.8-k*.8);if(k<1)requestAnimationFrame(an);else{scene.remove(ring);ring.geometry.dispose();ring.material.dispose()}})();
   beep(110+Math.random()*30,.09,"square",.05)}
  if(flies>0){const coin=Math.max(1,Math.round(flies*cpf()));G.coins+=coin;G.caught+=flies;addXp(Math.max(1,Math.round(Math.sqrt(flies)/4*(1+IS("xp")+U("belly")*.12))));
-  ftSum+=flies;ftCoin+=coin;if(!auto){burst(new T.Vector3(cx,groundH(cx,cz)+.6,cz),0x1a1a16,Math.min(26,6+Math.round(R*2)))}
-  hpGeo();hpSaveMap();if(G.tut<2){G.tut=2;coach()}}
+  ftSum+=flies;ftCoin+=coin;if(!auto){flyCloud(cx,groundH(cx,cz)+.2,cz,Math.min(40,8+Math.round(R*3)),R*.8)}
+  hpGeo();cpDirty=true;hpSaveMap();if(G.tut<2){G.tut=2;coach()}}
  else if(!auto&&Math.random()<.3)toast("Hier ist nichts mehr – lauf zum Haufen 🪰");
  needleCheck();hud();return flies}
-function needleCheck(){if(!G.hp)return;const h=heapAt(G.hp.nx,G.hp.nz);if(!G.hp.rev&&h<.25){G.hp.rev=1;toast("✨ Die goldene Nadel blitzt auf! Lauf hin!");beep(880,.2,"triangle",.1);setTimeout(()=>beep(1320,.3,"triangle",.1),140)}
+function needleCheck(){if(!G.hp)return;const h=heapAt(G.hp.nx,G.hp.nz);if(!G.hp.rev&&h<.07){G.hp.rev=1;toast("✨ Die goldene Nadel blitzt auf! Lauf hin!");beep(880,.2,"triangle",.1);setTimeout(()=>beep(1320,.3,"triangle",.1),140)}
  needle.visible=!!G.hp.rev}
-function needleFound(){const n=G.hp.n,bonus=Math.round(G.hp.total*cpf()*.3);G.coins+=bonus;G.needles=(G.needles|0)+1;G.unl=Math.min(6,Math.max(G.unl||1,1+G.needles));
+function needleFound(){const n=G.hp.n,bonus=Math.round(G.hp.total*cpf()*.3);G.coins+=bonus;G.needles=(G.needles|0)+1;G.unl=Math.max(G.unl||1,1+[1,3,6,10,15].filter(t=>G.needles>=t).length);
  burst(needle.position.clone().setY(groundH(needle.position.x,needle.position.z)+1.5),0xffd54a,60);sLevel();
  const nx=Math.round(1e7*Math.pow(1.5,n+1));toast("🪡 Nadel gefunden! +"+fmt(bonus)+" 🪙 · Neuer Haufen: "+fmt(nx)+" Fliegen");
  setTimeout(()=>{hpNew(n+1);hud();save()},900);G.hp.rev=2;needle.visible=false;save()}
@@ -603,17 +635,17 @@ function heapStep(dt){if(digT>0)digT-=dt;if(digHeld&&digT<=0)digOnce();
  if(ST.auto()){autoT-=dt;if(autoT<=0){autoT=ST.auto();const f=digOnce(true);if(f>0){const p=frog.position.clone();p.y+=2.6;floatTxt(p,"🤖 +"+fmt(f)+" 🪰","#cfe")}}}
  ftT-=dt;if(ftT<=0&&ftSum>0){const p=frog.position.clone();p.y+=2.4;floatTxt(p,"+"+fmt(ftSum)+" 🪰  +"+fmt(ftCoin)+" 🪙","#fff2b0");ftSum=ftCoin=0;ftT=.45}
  if(frog.userData.slam>0){frog.userData.slam-=dt;const k=frog.userData.slam/.22;F.B.scale.y*=1-.18*Math.sin(k*Math.PI)}
- crawlStep(dt);
+ crawlStep(dt);cloudStep(dt);if(cpDirty||Math.hypot(frog.position.x-cpX,frog.position.z-cpZ)>.6)carpetBuild();
  if(G.hp&&G.hp.rev===1){const gy=groundH(G.hp.nx,G.hp.nz);needle.position.set(G.hp.nx,gy-.05,G.hp.nz);needle.rotation.y+=dt*1.2;needle.userData.gl.material.opacity=.6+Math.sin(performance.now()/200)*.3;
   if(Math.hypot(frog.position.x-G.hp.nx,frog.position.z-G.hp.nz)<1.7)needleFound()}
  // Pfeil zur Nadel (Spürsinn ab Stufe 3)
- if(G.hp&&U("luck")>=3&&G.hp.rev!==2){const a=Math.atan2(G.hp.nx-frog.position.x,G.hp.nz-frog.position.z);nArrow.visible=true;nArrow.position.set(frog.position.x+Math.sin(a)*2.4,frog.position.y+.4,frog.position.z+Math.cos(a)*2.4);nArrow.rotation.set(0,a,0)}else nArrow.visible=false;
+ if(G.hp&&U("luck")>=4&&G.hp.rev!==2){const a=Math.atan2(G.hp.nx-frog.position.x,G.hp.nz-frog.position.z);nArrow.visible=true;nArrow.position.set(frog.position.x+Math.sin(a)*2.4,frog.position.y+.4,frog.position.z+Math.cos(a)*2.4);nArrow.rotation.set(0,a,0)}else nArrow.visible=false;
  hpHudT-=dt;if(hpHudT<=0){hpHudT=.3;hpHud()}
  if(hpDirty&&Date.now()-hpSaveT>2000)hpSaveMap()}
 let hpHudT=0;
 function hpTemp(){const d=Math.hypot(frog.position.x-G.hp.nx,frog.position.z-G.hp.nz);return d<3?"🔥 heiß":d<7?"♨️ warm":d<13?"🌤️ lauwarm":d<20?"❄️ kalt":"🧊 eiskalt"}
 function hpHud(){if(!G.hp)return;const d=Math.hypot(frog.position.x-G.hp.nx,frog.position.z-G.hp.nz);
- $("world").textContent=G.hp.rev===1?"✨ Nadel sichtbar – lauf hin!":"🪡 Nadel: "+hpTemp()+(U("luck")>=1?" · "+Math.round(d)+" m":"");
+ $("world").textContent=G.hp.rev===1?"✨ Nadel sichtbar – lauf hin!":U("luck")<1?"🪡 Irgendwo steckt die Nadel …":"🪡 Nadel: "+hpTemp()+(U("luck")>=2?" · "+Math.round(d)+" m":"");
  $("wpl").textContent="🪰 "+fmt(G.hp.left);$("wpb").firstChild.style.width=(G.hp.left/G.hp.total*100)+"%"}
 // HUD/Offline/Welt an das neue Spiel anpassen
 {const _hud=hud;hud=function(){_hud();hpHud()}}
