@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:390,height:780},deviceScaleFactor:1});const errs=[];p.on('pageerror',e=>errs.push('ERR '+e.stack));
+await p.addInitScript(()=>{const RD=Date;const off=(12-new RD().getHours())*3600e3;class D extends RD{constructor(...a){if(a.length)super(...a);else super(RD.now()+off)}static now(){return RD.now()+off}};window.Date=D});
+await p.goto('http://localhost:8767/index.html');await p.waitForTimeout(5000);await p.evaluate(()=>{QX_WORLD.closeMenu();document.getElementById('dNew').classList.remove('on')});
+const spots=(process.argv[2]||'jungle').split(',');
+for(const s of spots){await p.evaluate(s=>{const W=QX_WORLD;const P={dorf:[-75,-7],ufer:[-60,40],jungle:[-30,-20],beach:[10,60],village:[-10,20],city:[75,20],harbor:[45,45],temple:[-60,-50]}[s];W.frog.position.set(P[0],0,P[1])},s);await p.waitForTimeout(6000);await p.screenshot({path:'look_'+s+'.png'})}
+console.log(JSON.stringify(await p.evaluate(()=>({n:QX_NAT.n,ok:QX_NAT.ok,fl:QX_NAT.flowers,m:Object.keys(QX_NAT.M).length}))));console.log(errs.join('\n')||'no errors');await b.close()})()

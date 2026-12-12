@@ -396,7 +396,8 @@ const VERSIONS=[
 {n:77,d:"12.12.2026",neu:["👁️ Ego-Perspektive: oben rechts auf 👁️ tippen, wischen zum Umschauen, 🎯 zum Schießen","🎯 Blaster schießen echt: Munition, Reichweite, Tippen auf ein Tier = Schuss","🔫 Blaster-Shop-App: Blaster und Munition online bestellen, Lieferung in 30 Sekunden","🚆 QuakBahn-App: Live-Abfahrten und Online-Tickets","🚨 Schwarzfahren: 50 % Kontrolle, 60 Taler Strafe – wer nicht zahlen kann, wird festgenommen","🧠 Quaxi versteht: Ego an/aus, Munition kaufen, Online-Ticket, Schießstand"]},
 {n:78,d:"12.12.2026",neu:["💫 Getroffene Leute gehen K.o. (Cartoon), 🚑 ein Krankenwagen holt sie ab","🚨 Fahndungssterne bei Angriffen, Polizist umhauen = 3 Sterne","📬 Neue Handy-App Post: Vorladung vom Amtsgericht mit echtem Termin","⚖️ Gerichtssaal mit Richterin und Staatsanwalt: Geldstrafe oder Haft – Termin verpasst = doppelte Strafe, dann Haftbefehl","🔒 Knast mit Zelle, Restzeit und Kaution"]},
 {n:79,d:"12.12.2026",neu:["⏱️ Quaxi spielt weiter, auch wenn die App zu ist: beim Zurückkommen wird nachgerechnet, was er gemacht hat (bis 24 Std.)","🎯 Dein Auftrag bleibt gespeichert (z. B. Angeln, Pakete, Mine) – nach 3 Std. sucht er sich eigene Abenteuer","⭐ Spürbar mehr Erfahrung, Taler und Funde in der Zeit, in der du weg bist; nachts schläft er, Lieferjob nur 7–19 Uhr","📱 Klappt auch, wenn die App nur im Hintergrund war"]},
-{n:80,d:"12.12.2026",neu:["💬 Gespräche hängen nicht mehr: dieselbe Figur höchstens 2× in 3 Min., keine wiederholten Sätze, alle laufen nach spätestens 14 s weiter","🌤️ Echte Wetter-App: dein Standort automatisch, Städte suchen, stündlich, 7 Tage, Wind, Sonne – und das Wetter in Quaxis Welt kommt von deinem Ort","📌 Auftrag für die Abwesenheit nur, wenn du ihn festlegst („wenn ich weg bin, geh angeln“ oder 📌 in der Aufgaben-App) – sonst spielt Quaxi frei"]}];
+{n:80,d:"12.12.2026",neu:["💬 Gespräche hängen nicht mehr: dieselbe Figur höchstens 2× in 3 Min., keine wiederholten Sätze, alle laufen nach spätestens 14 s weiter","🌤️ Echte Wetter-App: dein Standort automatisch, Städte suchen, stündlich, 7 Tage, Wind, Sonne – und das Wetter in Quaxis Welt kommt von deinem Ort","📌 Auftrag für die Abwesenheit nur, wenn du ihn festlegst („wenn ich weg bin, geh angeln“ oder 📌 in der Aufgaben-App) – sonst spielt Quaxi frei"]},
+{n:81,d:"12.12.2026, 18:41",neu:["💾 Spielstand sicherer: zweite Kopie im Gerät, dauerhafter Speicher","🔗 Neu im Menü: Spielstand sichern – Link teilen und überall zurückholen","🌳 Bäume, Palmen, Büsche, Felsen und Blumen aus dem Natur-Paket","⚠️ Hinweis, wenn du in einem App-Fenster spielst, das nicht dauerhaft speichert"]}];
 const V=VERSIONS[VERSIONS.length-1];
 const $=id=>document.getElementById(id);
 if(!window.THREE){$("lp").textContent="Die 3D-Grafik konnte nicht geladen werden. Bitte später nochmal öffnen.";return}
@@ -5655,6 +5656,92 @@ phWeather=function(){phWetter()};
  if(/(wetter|regnet|grad|temperatur|vorhersage)/.test(t)&&/(app|handy|in |für |morgen|woche|vorhersage)/.test(t)){const m=t.match(/(?:in|für) ([a-zäöüß .-]{3,30})$/);return R("wetter_app",m&&!/^(der|die|das|meiner|quaxis)\b/.test(m[1])?{ort:m[1]}:{},"Do isch's Wetter!")}
  return await _qc80b(raw)}}
 window.QX_V80={TALKLOG,talkTooOften,diaPick,WXA,wmo,wxFetch,wxUseWorld,wxStart,phWetter,awaySet,get TASKPIN(){return TASKPIN}};
+/* ===== V81: Natur-Grafik aus dem Kenney Nature-Kit (Bäume, Palmen, Büsche, Felsen, Blumen) ===== */
+const NAT={ok:false,M:{},n:0,flowers:0};
+function natLoad(){try{if(!T.GLTFLoader||window.QX_SAFE||!location.protocol.startsWith("http")||!(G.opt&&G.opt.gfx))return;const L=new T.GLTFLoader();
+ const names=["tree_oak","tree_default","tree_detailed","tree_fat","tree_tall","tree_simple","tree_pineRoundB","tree_palmDetailedTall","tree_palmDetailedShort","tree_palmBend","plant_bushDetailed","plant_bushLarge","plant_bush","rock_largeA","rock_largeB","rock_largeC","rock_largeD","flower_redA","flower_yellowA","flower_purpleA"];
+ Promise.all(names.map(n=>new Promise(r=>L.load("assets/nature/"+n+".glb",g=>r([n,g]),null,()=>r([n,null]))))).then(list=>{
+  /* Farben an Quaxis Welt anpassen (das Paket ist türkis eingefärbt) */
+  const LEAF=[0x2f7a33,0x3a8a35,0x2a6a2e,0x4a9638,0x357f2c],PAL={woodBark:0x6e4527,woodBarkDark:0x4f3320,leafsDark:0x23562c,grass:0x58a33a,dirt:0x8f8576,colorRed:0xd8354a,colorYellow:0xf2cf3a,colorPurple:0x9a5ad0};
+  const MC=new Map();const mat=(m,n,i)=>{const nm=m.name||"";const rock=/^rock/.test(n);let hex;
+   if(nm==="leafsGreen")hex=LEAF[i%LEAF.length];else if(nm==="_defaultMat")hex=rock?0x9a9a94:(/pine/.test(n)?0x23562c:LEAF[(i+2)%LEAF.length]);else if(rock&&nm==="grass")hex=0x5f9a3c;else hex=PAL[nm];
+   const k=nm+"|"+hex;if(!MC.has(k)){const c=hex!=null?new T.Color(hex):(m.color?m.color.clone().convertLinearToSRGB():new T.Color(0xffffff));MC.set(k,new T.MeshLambertMaterial({color:c,side:m.side}))}return MC.get(k)};
+  let li=0;for(const[n,g]of list){li++;if(!g)continue;const parts=[];g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh){const geo=o.geometry.clone();geo.applyMatrix4(o.matrixWorld);parts.push({geo,mat:mat(o.material,n,li)})}});if(!parts.length)continue;
+   const bb=new T.Box3();for(const p of parts){p.geo.computeBoundingBox();bb.union(p.geo.boundingBox)}const sz=bb.getSize(new T.Vector3()),c=bb.getCenter(new T.Vector3());
+   for(const p of parts)p.geo.translate(-c.x,-bb.min.y,-c.z);NAT.M[n]={parts,h:sz.y,w:Math.max(sz.x,sz.z)}}
+  NAT.ok=Object.keys(NAT.M).length>=8;if(!NAT.ok)return;natApply();
+ })}catch(e){console.warn("nat",e)}}
+function natMesh(n,h,tint){const M=NAT.M[n];if(!M)return null;const g=new T.Group();const s=h/M.h;for(const p of M.parts){let mt=p.mat;if(tint){mt=mt.clone();mt.color.multiply(tint)}const m=new T.Mesh(p.geo,mt);m.scale.setScalar(s);g.add(m)}g.userData.nat=n;return g}
+const NATTREE=["tree_oak","tree_default","tree_detailed","tree_fat","tree_tall","tree_simple","tree_oak","tree_detailed","tree_pineRoundB"],NATPALM=["tree_palmDetailedTall","tree_palmDetailedShort","tree_palmBend"],NATBUSH=["plant_bushDetailed","plant_bushLarge","plant_bush"],NATROCK=["rock_largeA","rock_largeB","rock_largeC","rock_largeD"];
+const NATHIDE=new T.MeshBasicMaterial({visible:false});
+function natApply(){let n=0;const hsh=(x,z)=>Math.abs(Math.round(x*7.13+z*3.71))%997;
+ /* Bäume und Palmen: Stamm + alte Krone ausblenden, Modell als neue "Krone" (für das Ausblenden vor der Kamera) */
+ for(let i=crowns.length-1;i>=0;i--){const c=crowns[i],g=c.parent;if(!g||g.userData.nat||!g.parent)continue;const palm=c.geometry&&c.geometry.type==="SphereGeometry";const P=g.position,hs=hsh(P.x,P.z);
+  const name=palm?NATPALM[hs%NATPALM.length]:NATTREE[hs%NATTREE.length];const h=palm?4.6+(hs%10)*.12:(name==="tree_pineRoundB"?4.4:3.6)+(hs%13)*.09;
+  const m=natMesh(name,h);if(!m)continue;for(const k of g.children){if(k!==g.userData.shadow)k.visible=false}m.rotation.y=(hs%63)*.1;g.add(m);g.userData.nat=1;crowns[i]=m;n++}
+ /* Büsche und Felsen (Objekte zum Hacken/Abbauen) */
+ for(const o of objs){const m=o.mesh;if(!m||m.userData.nat)continue;let k=null,h=1,tint=null;const hs=hsh(o.tx,o.tz);
+  if(o.type==="bush"){k=NATBUSH[hs%NATBUSH.length];h=1.05+(hs%7)*.05}
+  else if(o.type==="rock"){k=NATROCK[hs%NATROCK.length];h=1.1+(hs%5)*.08;if(m.material===MAT.ore)tint=new T.Color(0.62,0.58,0.75)}
+  if(!k)continue;const nm=natMesh(k,h,tint);if(!nm)continue;
+  /* das Modell gleicht Skalierung/Höhe des alten Objekts aus */
+  const sx=m.scale.x||1,sy=m.scale.y||1;nm.scale.set(1/sx,1/sy,1/sx);nm.position.y=-m.position.y/sy;nm.rotation.y=(hs%63)*.1;
+  if(m.isMesh){m.userData.oldMat=m.material;m.material=NATHIDE}for(const ch of m.children)ch.visible=false;m.add(nm);m.userData.nat=1;n++}
+ /* Wildblumen-Tupfer im Dorf und am Dschungelrand (nur Deko, nicht im Weg) */
+ try{const fl=["flower_redA","flower_yellowA","flower_purpleA"].filter(f=>NAT.M[f]);if(fl.length&&!NAT.flowers){const grp=new T.Group();grp.userData.nat=1;let c=0;
+  for(let tx=0;tx<N&&c<160;tx++)for(let tz=0;tz<N&&c<160;tz++){const b=biome(tx,tz);if(b!=="village"&&b!=="jungle")continue;const key=k(tx,tz);if(occ[key]||reserved.has(key))continue;const hs=hsh(tx*1.3,tz*2.1);if(hs%23)continue;
+   const f=natMesh(fl[hs%fl.length],.55+(hs%5)*.06);if(!f)continue;const p=tw(tx,tz);f.position.set(p.x+((hs%7)-3)*.15,0,p.z+((hs%5)-2)*.15);f.rotation.y=hs*.37;grp.add(f);c++}
+  scene.add(grp);NAT.flowers=c}}catch(e){console.warn("nat fl",e)}
+ NAT.n=n;NAT.grp=true;if(n&&typeof toast==="function")toast("🌳 Neue Natur-Grafik geladen");}
+/* Sparmodus: zurück zur einfachen Grafik nur nach Neuladen nötig – neu gebaute Welt-Teile bekommen die Modelle direkt */
+{const _ga81=gfx2Apply;gfx2Apply=function(hi){_ga81(hi);if(hi&&!NAT.ok&&!NAT.try){NAT.try=1;setTimeout(natLoad,300)}}}
+setTimeout(()=>{if(!NAT.try){NAT.try=1;natLoad()}},900);
+window.QX_NAT=NAT;window.QX_NATAPI={natLoad,natApply,natMesh};
+/* ===== V81: Spielstand-Sicherung (dauerhaft speichern, Spielstand-Code/-Link, Wiederherstellen) ===== */
+const SV={};
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+/* zweite Kopie in IndexedDB (falls der Browser localStorage leert) */
+function svIdb(cb){try{const r=indexedDB.open("quaxiwelt",1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onsuccess=()=>cb(r.result);r.onerror=()=>cb(null)}catch(e){cb(null)}}
+function svIdbPut(str){svIdb(db=>{if(!db)return;try{db.transaction("s","readwrite").objectStore("s").put(str,"save")}catch(e){}})}
+function svIdbGet(cb){svIdb(db=>{if(!db)return cb(null);try{const q=db.transaction("s").objectStore("s").get("save");q.onsuccess=()=>cb(q.result||null);q.onerror=()=>cb(null)}catch(e){cb(null)}})}
+const svMirror=()=>{if(!SV.idbOk)return;try{const j=localStorage.getItem(KEY);if(j)svIdbPut(j)}catch(e){}};setInterval(svMirror,20000);try{const _si=Storage.prototype.setItem;let tm=0;Storage.prototype.setItem=function(k,v){_si.call(this,k,v);if(k===KEY&&this===localStorage&&!tm)tm=setTimeout(()=>{tm=0;svMirror()},3000)}}catch(e){}addEventListener("pagehide",()=>{try{save()}catch(e){}svMirror()});document.addEventListener("visibilitychange",()=>{if(document.hidden){try{save()}catch(e){}svMirror()}});
+/* Code: komprimiert (deflate) + base64url, Vorsilbe QX1. – sonst QX0. + JSON */
+const b64u=b=>{let s="";const a=new Uint8Array(b);for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const ub64u=t=>{t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";const s=atob(t);const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a};
+async function svEncode(){let j;try{save()}catch(e){}try{j=localStorage.getItem(KEY)}catch(e){}j=j||saveStr();
+ try{if(window.CompressionStream){const cs=new Blob([j]).stream().pipeThrough(new CompressionStream("deflate-raw"));return "QX1."+b64u(await new Response(cs).arrayBuffer())}}catch(e){}return "QX0."+b64u(new TextEncoder().encode(j))}
+async function svDecode(code){code=(code||"").trim();const m=code.match(/QX[01]\.[A-Za-z0-9_-]+/);if(!m){const h=code.match(/qxsave=([^&\s]+)/);if(h)return JSON.parse(decodeURIComponent(h[1]));throw new Error("kein Code")}
+ const c=m[0],bytes=ub64u(c.slice(4));let txt;if(c[2]==="1"){const ds=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));txt=await new Response(ds).text()}else txt=new TextDecoder().decode(bytes);const o=JSON.parse(txt);if(!o||typeof o!=="object")throw new Error("leer");return o}
+function svLink(code){return location.origin+location.pathname+"#qx="+code}
+function svApply(o){try{for(const k of Object.keys(G))delete G[k];Object.assign(G,o)}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}svIdbPut(JSON.stringify(o));try{sessionStorage.setItem("qxRestored","1")}catch(e){}history.replaceState(null,"",location.pathname+location.search);location.reload()}
+const lvOf=xp=>{let l=1;while(20*Math.pow(l,1.5)<=(xp||0)&&l<999){xp-=20*Math.pow(l,1.5);l++}return l};
+/* Link mit #qx=… geöffnet: Spielstand übernehmen (nachfragen, wenn er kleiner ist als der hier) */
+(async()=>{try{const m=(location.hash||"").match(/qx=(QX[01]\.[A-Za-z0-9_-]+)/);if(!m)return;const o=await svDecode(m[1]);history.replaceState(null,"",location.pathname+location.search);
+ if((o.xp||0)>=(G.xp||0)||confirm("Dieser Spielstand-Link hat Level "+lvOf(o.xp)+", hier bist du Level "+level().l+". Trotzdem laden?"))svApply(o)}catch(e){console.warn("qx link",e)}})();
+/* localStorage leer, aber IndexedDB hat einen Stand: zurückholen */
+if(!HADLOCAL)svIdbGet(s=>{try{if(s){const o=JSON.parse(s);if((o.xp||0)>(G.xp||0)&&sessionStorage.getItem("qxIdb")!=="1"){sessionStorage.setItem("qxIdb","1");svApply(o);return}}}catch(e){}SV.idbOk=1});else SV.idbOk=1;
+/* Dialog */
+function svOpen(){let d=$("dSave");if(!d){d=document.createElement("div");d.id="dSave";d.className="dlg";document.body.appendChild(d)}
+ d.innerHTML='<div class="box" style="max-width:420px"><h2>💾 Spielstand sichern</h2><p style="font-size:14px;margin:6px 0">Dein Fortschritt (Level '+level().l+', '+(G.money||0)+' Taler) wird auf diesem Gerät gespeichert. Mit dem <b>Spielstand-Link</b> holst du ihn überall zurück – speichere ihn z. B. in den Notizen.</p>'
+ +'<button class="mbtn" id="svShare">🔗 Spielstand-Link teilen / kopieren</button><button class="mbtn" id="svLoad">📥 Spielstand laden (Link oder Code einfügen)</button><div id="svBox" style="display:none"><textarea id="svTxt" rows="4" style="width:100%;font-size:13px;border-radius:10px;border:2px solid #14231b;padding:6px" placeholder="Spielstand-Link oder Code hier einfügen"></textarea><button class="mbtn" id="svGo">✅ Laden</button></div>'
+ +'<p id="svMsg" style="font-size:13px;min-height:18px;margin:6px 0"></p><button class="mbtn" id="svX">Schließen</button></div>';
+ d.classList.add("on");$("svX").onclick=()=>d.classList.remove("on");
+ $("svShare").onclick=async()=>{const c=await svEncode();const url=svLink(c);G.svLast=Date.now();save();let ok=false;
+  try{if(navigator.share){await navigator.share({title:"Mein Quaxi-Spielstand",text:"Quaxis Welt – mein Spielstand (Level "+level().l+")",url});ok=true}}catch(e){}
+  if(!ok){try{await navigator.clipboard.writeText(url);ok=true;$("svMsg").textContent="✅ Link kopiert! Füge ihn in deine Notizen ein."}catch(e){$("svBox").style.display="block";$("svTxt").value=url;$("svTxt").select();$("svMsg").textContent="Link markiert – kopieren und in den Notizen speichern."}}else $("svMsg").textContent="✅ Gesichert!"};
+ $("svLoad").onclick=()=>{$("svBox").style.display="block";$("svTxt").value="";$("svTxt").focus()};
+ $("svGo").onclick=async()=>{try{const o=await svDecode($("svTxt").value);if((o.xp||0)<(G.xp||0)&&!confirm("Der eingefügte Spielstand ist Level "+lvOf(o.xp)+", hier bist du Level "+level().l+". Trotzdem laden?"))return;$("svMsg").textContent="⏳ Lade …";svApply(o)}catch(e){$("svMsg").textContent="❌ Das ist kein gültiger Spielstand-Link oder -Code."}};}
+/* Knopf im Startmenü */
+try{const ref=$("mWard");if(ref&&!$("mSave")){const b=document.createElement("button");b.className="mbtn";b.id="mSave";b.innerHTML="💾 Spielstand sichern<small>Link zum Zurückholen – nie wieder bei Level 1 anfangen</small>";b.onclick=()=>{closeMenu();svOpen()};ref.after(b)}}catch(e){}
+/* Hinweise: wiederhergestellt / neu gestartet / Claude-Fenster */
+setTimeout(()=>{try{if(sessionStorage.getItem("qxRestored")==="1"){sessionStorage.removeItem("qxRestored");toast("✅ Spielstand geladen: Level "+level().l+" · "+(G.money||0)+" Taler")}
+ const ua=navigator.userAgent||"";const ios=/iPhone|iPad|iPod/.test(ua);const inapp=ios&&!/Safari\//.test(ua)||/Claude|FBAN|Instagram|Line\//i.test(ua);
+ if(inapp&&!sessionStorage.getItem("qxInapp")){sessionStorage.setItem("qxInapp","1");banner&&banner("⚠️ Du spielst in einem App-Fenster – dort kann der Spielstand beim Schließen verloren gehen. Öffne Quaxis Welt in Safari (⋯ → In Safari öffnen) oder über dein Home-Bildschirm-Symbol.")}
+ else if(!HADLOCAL&&!location.hash&&(G.xp||0)<30&&!sessionStorage.getItem("qxNewHint")){sessionStorage.setItem("qxNewHint","1");toast("💾 Schon mal gespielt? Menü ☰ → Spielstand sichern → Spielstand laden")}
+ /* Erinnerung: ab Level 3 alle 2 Tage einmal den Link sichern */
+ if(level().l>=3&&Date.now()-(G.svLast||0)>2*864e5&&!sessionStorage.getItem("qxSvRem")){sessionStorage.setItem("qxSvRem","1");setTimeout(()=>{try{toast("💾 Tipp: Sichere deinen Spielstand-Link (Menü ☰ → Spielstand sichern)")}catch(e){}},60000)}}catch(e){}},5000);
+{const _qs81=qbChat;qbChat=function(t){if(/(spiel ?stand|fortschritt|speicher)/i.test(t||"")&&/(sicher|speicher|link|lad|zurück|backup|übertrag|wiederher)/i.test(t||"")){try{svOpen()}catch(e){}return}return _qs81.apply(this,arguments)}}
+window.QX_SAVE={svEncode,svDecode,svLink,svOpen,svIdbGet,lvOf};
 
 
 window.QX44={HSH,hsBook,hsEnd,hsAvail,XM,xmGo,xmBuy,xmOpen,xmSeason,xmBuild,XMSPOT,XMC,TKS,LMX,tourReq,tourEnd,tourHere,tourOpen,buildTour,lm64,btLive,btNext,phKultur,get TOUR(){return TOUR},get HELA(){return HELA},navBoat,navBoatPlan,navBoatK,wPath,navIsle,BRET:()=>BRET,EV,EVV,BANDS,evAttend,evLeave,evLive,evNext,evAt,evStage,phEvents,evG,evPosters,get EVMU(){return EVMU},SD,stWatch,stTrain,stPlay,stLeave,stStartMatch,phFussball,fbG,fixtures,liveFix,STC,NV:()=>NV,navStart,navStop,navPlaces,phNavi,get MAR(){return MAR},mrStart,mrDinner,mrTour,phMarina,mrG,MRD,mrFleetShow,makeJetski,makeSpeedboat,makeSailYacht,makeMotorYacht,makeSuperYacht,makeHeli,get DV(){return DV},diveEnter,diveLeave,dvBuild,phBoerse,mkDetail,mkBuy,mkSell,get MK(){return MK},mkG,get CR(){return CR},get IPEOPLE(){return IPEOPLE},crimeGo,robStart,wpG,wpDraw,courierOrder,get COURIER(){return COURIER},phOnline,flatB,ruleChat:t=>ruleChat(t),get BUNK(){return BUNK},bunkEnter,bunkLeave,bunkTrans,hwPanel,hwG,get PH(){return PHM},buildPH,goInside,get LIMO(){return LIMO},limoGo,bookJet,limoMesh,get frog(){return frog},get plane(){return plane},get cam(){return cam},shopWindows,get TERM(){return TERM},termGo,get CAB(){return CAB},cabAct,setCabCam:v=>CABCAM=v,tripPh:()=>tripPh(),airTalk:n=>airTalk(n),npcBy,FW2:()=>FW2,lkwState,SCR,get FW(){return FW},firmaGate,shiftNow,firmaPhase,get G(){return G},get INS(){return INS},get F(){return F},Q,frog,QXB,bldgOf,goBldg,doorEnter,leaveInside,phHealth,phClose,drawMap,tw,setLife(v){lifeCD=v}};
