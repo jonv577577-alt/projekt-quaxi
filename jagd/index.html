@@ -78,13 +78,15 @@ body.inmenu #top,body.inmenu #world,body.inmenu #tongue,body.inmenu #joy,body.in
 <div class="dlg" id="dWorld"><div class="sheet"><button class="x" data-close>✕</button><h2>🏔️ Berge</h2><div class="sub">Jeder Berg ist größer und mehr wert.</div><div id="wList"></div></div></div>
 <div class="dlg" id="dMenu"><div class="sheet"><button class="x" data-close>✕</button><h2>☰ Menü</h2><div class="sub" id="mStats"></div>
 <button class="mb s" id="mSnd" style="width:100%;margin-bottom:8px">🔊 Ton: an</button>
+<button class="mb s" id="mAch" style="width:100%;margin-bottom:8px">🏅 Erfolge &amp; Statistik</button>
 <button class="mb s" id="mHelp" style="width:100%;margin-bottom:8px">❓ So geht's</button>
 <button class="mb s" id="mFree" style="width:100%">🌍 Freie Welt (alter Modus) öffnen</button></div></div>
 <div id="menu"><div class="mt"><h1>QUAXI<span>FLIEGENJAGD</span></h1><div id="mInfo" class="glass"></div></div>
 <div class="mbox"><p id="mIntro">Ein Berg aus 10 Millionen Fliegen! Am Anfang schafft Quaxi nur eine Fliege pro Bissen – friss ihn trotzdem ab, grab Schätze aus, kauf stärkere Werkzeuge – und schalte immer größere Berge frei.</p>
 <button class="mb" id="mStart">▶ Spielen</button>
 <div class="mrow"><button class="mb s" id="mWard">👕 Garderobe</button><button class="mb s" id="mMore">☰ Mehr</button></div>
-<div id="mMoreBox"><button class="mb s" id="mSave2">💾 Spielstand sichern</button><button class="mb s" id="mHelp2">❓ So geht's</button><button class="mb s" id="mFree2">🌍 Freie Welt (alter Modus)</button></div></div></div>
+<div id="mMoreBox"><button class="mb s" id="mAch2">🏅 Erfolge</button><button class="mb s" id="mSave2">💾 Spielstand sichern</button><button class="mb s" id="mHelp2">❓ So geht's</button><button class="mb s" id="mFree2">🌍 Freie Welt (alter Modus)</button></div></div></div>
+<div class="dlg" id="dAch"><div class="sheet"><button class="x" data-closea>✕</button><h2>🏅 Erfolge</h2><div id="achList"></div></div></div>
 <div class="dlg" id="dWard"><div class="sheet"><button class="x" data-closew>✕</button><h2>👕 Garderobe</h2><div class="sub">Tipp auf ein Teil zum An- oder Ablegen. Neue Teile gibt es im 🏪 Laden – Exklusiv-Teile nur im Tagesangebot.</div><div id="wardList"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -283,7 +285,7 @@ $("bUp").onclick=()=>{drawUps();openDlg("dUp")};
 function drawWorlds(){$("wList").innerHTML=WORLDS.map((w,i)=>{const lock=i>=G.unl;return`<div class="wd ${i===G.world?"cur":""} ${lock?"lock":""}" data-w="${i}" style="background:linear-gradient(90deg,#${new T.Color(w.gr[0]).getHexString()}cc,#${new T.Color(w.sky[0]).getHexString()}99)"><div class="ic">${lock?"🔒":w.ic}</div><div class="t"><b>Welt ${i+1}: ${w.n}</b><small>${lock?"Besiege den Boss von Welt "+i:"Fliegen x"+fmt(w.mult)+" wert · "+(G.boss[i]?"✅ gemeistert":(G.wprog[i]|0)+"/"+w.goal+" gefangen")}</small></div></div>`}).join("");
  $("wList").querySelectorAll(".wd").forEach(d=>d.onclick=()=>{const i=+d.dataset.w;if(i>=G.unl)return;$("dWorld").classList.remove("on");paused=false;travel(i)})}
 $("bWorld").onclick=()=>{drawWorlds();openDlg("dWorld")};
-$("bMenu").onclick=()=>{$("mStats").textContent=`${fmt(G.caught)} Fliegen gefangen · Level ${G.lvl} · ${G.mdone|0} Berge abgetragen`;$("mSnd").textContent="🔊 Ton: "+(G.snd?"an":"aus");openDlg("dMenu")};
+$("bMenu").onclick=()=>{$("mStats").textContent=`🏆 ${titleNow()} · ${fmt(G.caught)} Fliegen gefressen · Level ${G.lvl} · ${G.mdone|0} Berge abgetragen`;$("mSnd").textContent="🔊 Ton: "+(G.snd?"an":"aus");openDlg("dMenu")};
 $("mSnd").onclick=()=>{G.snd=G.snd?0:1;$("mSnd").textContent="🔊 Ton: "+(G.snd?"an":"aus");save()};
 $("mHelp").onclick=()=>{$("dMenu").classList.remove("on");paused=false;G.tut=0;coach()};
 const goFree=()=>{save();location.href="../?welt=1"};$("mFree").onclick=goFree;$("mFree2").onclick=goFree;
@@ -634,7 +636,7 @@ function digOnce(auto){if(paused||!G.hp)return 0;if(!auto){if(digT>0)return 0;di
  const cells=[];let S=0,A=0;for(let iz=j0;iz<=j1;iz++)for(let ix=i0;ix<=i1;ix++){const x=-HE+ix*HC,z=-HE+iz*HC,d=Math.hypot(x-cx,z-cz);if(d>R)continue;const k=iz*HV+ix;if(HM[k]<=0)continue;const w=1-.6*(d/R)*(d/R);cells.push([k,w]);S+=w;A+=HM[k]}
  const per=G.hp.v0/G.hp.total/(HC*HC);let flies=Math.min(G.hp.left,want,Math.floor(A/per));
  if(flies>0){const vol=flies*per;for(const [k,w] of cells){HM[k]-=Math.min(HM[k],vol*w/S)}G.fcar-=flies}else if(!cells.length)G.fcar=Math.min(G.fcar,F);
- G.hp.left-=flies;
+ G.hp.left-=flies;G.st=G.st||{};if(flies>0)G.st.bites=(G.st.bites|0)+1;
  {const mp=mouthPos(),tgt=new T.Vector3(cx,groundH(cx,cz)+.15,cz);frog.userData.face=Math.atan2(cx-frog.position.x,cz-frog.position.z);sTongue();TG.st=1;TG.len=0;TG.hit=false;TG.target=null;TG.carry=null;TG.dir=tgt.clone().sub(mp).normalize();TG.max=Math.max(.6,tgt.distanceTo(mp));TG.spd=TG.max/.17}
  if(false){const ring=new T.Mesh(new T.RingGeometry(.85,1,48),new T.MeshBasicMaterial({color:0xffe9a8,transparent:true,opacity:.8,side:T.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.set(cx,groundH(cx,cz)+.2,cz);scene.add(ring);const t0=performance.now();(function an(){const k=(performance.now()-t0)/320;ring.scale.setScalar(Math.max(.05,k*R));ring.material.opacity=Math.max(0,.8-k*.8);if(k<1)requestAnimationFrame(an);else{scene.remove(ring);ring.geometry.dispose();ring.material.dispose()}})();
   }
@@ -699,5 +701,41 @@ buildWorld(0);frog.position.set(0,0,HR+5);frog.rotation.y=Math.PI;frog.userData.
 addEventListener("pagehide",()=>hpSaveMap(true));document.addEventListener("visibilitychange",()=>{if(document.hidden)hpSaveMap(true)});
 {const _sa=svApply;svApply=function(o,why){const r=_sa(o,why);try{if(G.hp){hpShape(G.hp.seed,G.hp.n);hpLoadMap();hpFit();hpGeo();needleCheck()}else hpNew(0)}catch(e){}return r}}
 
-window.QXJ={TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
+
+
+/* ===== Erfolge, Titel & Statistik ===== */
+G.st=G.st||{};G.ach=G.ach||{};
+const ACH=[];
+{const A=(id,ic,n,d,f,goal)=>ACH.push({id,ic,n,d,f,goal});
+ [[1,"Erster Bissen"],[100,"Kleiner Hunger"],[1000,"Fliegenfreund"],[1e4,"Vielfraß"],[1e5,"Nimmersatt"],[1e6,"Millionen-Maul"],[1e7,"Berg-Verschlinger"],[1e8,"Fliegen-Tsunami"],[1e9,"Milliarden-Magen"]].forEach(([g,n],i)=>A("f"+i,"🪰",n,g.toLocaleString("de-DE")+" Fliegen gefressen",()=>G.caught,g));
+ [[100,"Zungen-Training"],[1000,"Schnapp-Profi"],[1e4,"Zungen-Marathon"],[1e5,"Zunge aus Stahl"],[1e6,"Ewiger Schnapper"]].forEach(([g,n],i)=>A("b"+i,"👅",n,g.toLocaleString("de-DE")+" Bissen",()=>G.st.bites|0,g));
+ [[1,"Erstes Werkzeug"],[5,"Werkzeugkiste"],[10,"Handwerker"],[20,"Werkstatt"],[35,"Werkzeug-Sammler"],[50,"Alle 50 Werkzeuge"]].forEach(([g,n],i)=>A("t"+i,"⚒️",n,g+" Werkzeug"+(g>1?"e":"")+" gekauft",()=>ITEMS.filter(r=>G.items[r[0]]).length,g));
+ [[5,"Aufsteiger"],[10,"Zweistellig"],[25,"Erfahrener Frosch"],[50,"Teich-Veteran"],[100,"Level 100"]].forEach(([g,n],i)=>A("l"+i,"⭐",n,"Level "+g+" erreicht",()=>G.lvl,g));
+ [[1,"Gipfelstürmer"],[3,"Bergsammler"],[5,"Gebirgsfresser"],[7,"Riesenbezwinger"]].forEach(([g,n],i)=>A("m"+i,"🏔️",n,g+" Berg"+(g>1?"e":"")+" ganz abgefressen",()=>G.mbest|0,g));
+ [[1,"Schatzfinder"],[10,"Schatzjäger"],[50,"Schatzkönig"]].forEach(([g,n],i)=>A("s"+i,"💎",n,g+" Sch"+(g>1?"ätze":"atz")+" gefunden",()=>G.st.tr|0,g));
+ [[3600,"Eine Stunde"],[36000,"Zehn Stunden"],[360000,"Hundert Stunden"]].forEach(([g,n],i)=>A("p"+i,"⏱️",n,Math.round(g/3600)+" Std. gespielt",()=>G.st.play|0,g));
+ [[1,"Exklusiv!"],[5,"Sammler-Stück"]].forEach(([g,n],i)=>A("x"+i,"✨",n,g+" Exklusiv-Teil"+(g>1?"e":""),()=>EXCL.filter(x=>G.items[x[0]]).length,g))}
+const TITLES=[[0,"Kaulquappe"],[4,"Fliegen-Schnapper"],[8,"Zungen-Profi"],[13,"Berg-Fresser"],[18,"Fliegen-Meister"],[24,"Sumpf-König"],[30,"Legende vom Teich"],[ACH.length,"Unersättlich"]];
+function achN(){return ACH.filter(a=>G.ach[a.id]).length}
+function titleNow(){let t=TITLES[0][1];const n=achN();for(const [k,x] of TITLES)if(n>=k)t=x;return t}
+let achInit=false;
+function achCheck(){let neu=0;for(const a of ACH){if(G.ach[a.id])continue;if(a.f()>=a.goal){G.ach[a.id]=Date.now();neu++;if(achInit){addXp(Math.max(1,Math.round(need(G.lvl)*.1)));toast("🏅 Erfolg: "+a.n+"!");beep(784,.12,"triangle",.1);setTimeout(()=>beep(1175,.18,"triangle",.09),120)}}}
+ if(neu)save();achInit=true}
+const fmtT=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+" Std. "+m+" Min.":m+" Min."};
+function drawAch(){const n=achN(),next=TITLES.find(t=>t[0]>n);
+ let h=`<div class="up" style="border:2px solid #ffd54a;background:rgba(90,60,10,.45)"><div class="ic">🏆</div><div class="t"><b>Titel: ${titleNow()}</b><small>${n}/${ACH.length} Erfolge${next?" · nächster Titel „"+next[1]+"“ ab "+next[0]+" Erfolgen":""}</small></div></div>`;
+ h+=`<div class="sub" style="line-height:1.6">🪰 ${G.caught.toLocaleString("de-DE")} Fliegen gefressen · 👅 ${(G.st.bites|0).toLocaleString("de-DE")} Bissen<br>⏱️ ${fmtT(G.st.play|0)} gespielt · 💎 ${G.st.tr|0} Schätze · 🏔️ ${G.mbest|0} Berge</div>`;
+ const so=[...ACH].sort((a,b)=>(!!G.ach[a.id])-(!!G.ach[b.id])||(b.f()/b.goal)-(a.f()/a.goal));
+ h+=so.map(a=>{const ok=G.ach[a.id],v=Math.min(a.goal,a.f()),pc=Math.floor(v/a.goal*100);return`<div class="up"><div class="ic" style="${ok?"":"filter:grayscale(1);opacity:.5"}">${a.ic}</div><div class="t"><b>${a.n}${ok?" ✔":""}</b><small>${a.d}${ok?"":" · "+pc+" %"}</small>${ok?"":`<div style="height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:5px"><div style="height:100%;width:${pc}%;border-radius:3px;background:#ffd54a"></div></div>`}</div></div>`}).join("");
+ $("achList").innerHTML=h}
+function openAch(){achCheck();drawAch();openDlg("dAch")}
+{const d=$("dAch");d.querySelector("[data-closea]").onclick=()=>{d.classList.remove("on");paused=started.no};
+ $("mAch").onclick=openAch;$("mAch2").onclick=openAch}
+{const _tg=trGet;trGet=function(t){G.st.tr=(G.st.tr|0)+1;return _tg(t)}}
+setInterval(()=>{if(!started.no&&!paused&&!document.hidden){G.st.play=(G.st.play|0)+1}},1000);
+setInterval(achCheck,2000);setTimeout(achCheck,1200);
+{const _mi=menuInfo;menuInfo=function(){_mi();$("mInfo").textContent+=" · 🏆 "+titleNow()}}
+try{menuInfo()}catch(e){}
+
+window.QXJ={achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
 </script></body></html>
