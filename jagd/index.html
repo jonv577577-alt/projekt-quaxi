@@ -66,7 +66,7 @@ body.inmenu #top,body.inmenu #world,body.inmenu #tongue,body.inmenu #joy,body.in
 <div id="top"><div id="stats" class="glass">
  <div class="row"><span id="coins">🪙 0</span><span id="lvl">Lv 1</span><div class="bar" id="xpb"><i></i></div></div>
   <div class="row"><span class="lab" id="wpl">🌍 0/25</span><div class="bar" id="wpb"><i></i></div></div>
-</div><div id="btns"><button class="ib" id="bUp" aria-label="Upgrades"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6"/><path d="M6 11l6-6 6 6"/><path d="M5 21h14"/></svg><b id="upDot">!</b></button><button class="ib" id="bWorld" aria-label="Welten"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></button><button class="ib" id="bMenu" aria-label="Menü"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg></button></div></div>
+</div><div id="btns"><button class="ib" id="bUp" aria-label="Upgrades"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6"/><path d="M6 11l6-6 6 6"/><path d="M5 21h14"/></svg><b id="upDot">!</b></button><button class="ib" id="bWorld" aria-label="Berge"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20l7-12 4 6 3-4 6 10z"/><path d="M7.5 10.5l1.5 1.5 1.5-1.5"/></svg></button><button class="ib" id="bMenu" aria-label="Menü"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg></button></div></div>
 <div id="world" class="glass"></div>
 <div id="boss" class="glass"><div id="bossN">👑 Boss</div><div class="bar"><i id="bossH"></i></div></div>
 <div id="combo"></div><div id="toast" class="glass"></div><div id="coach" class="glass"></div>
@@ -75,13 +75,13 @@ body.inmenu #top,body.inmenu #world,body.inmenu #tongue,body.inmenu #joy,body.in
 <button id="tongue" aria-label="Schlagen"><svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10-4-5 10 10 5-11 3 3 11-9-7-7 9-1-11-11 1 8-8-7-8 11 1z" fill="rgba(255,255,255,.18)"/><circle cx="24" cy="24" r="4" fill="#fff" stroke="none"/></svg></button>
 <div id="fx"></div>
 <div class="dlg" id="dUp"><div class="sheet"><button class="x" data-close>✕</button><h2>🛒 Upgrades</h2><div class="sub">Mach Quaxi stärker. Jede Stufe hilft bei jedem Haufen.</div><div id="upList"></div></div></div>
-<div class="dlg" id="dWorld"><div class="sheet"><button class="x" data-close>✕</button><h2>🗺️ Welten</h2><div class="sub">Fang genug Fliegen, besiege den Boss und das Portal zur nächsten Welt öffnet sich. Höhere Welten = wertvollere Fliegen.</div><div id="wList"></div></div></div>
+<div class="dlg" id="dWorld"><div class="sheet"><button class="x" data-close>✕</button><h2>🏔️ Berge</h2><div class="sub">Jeder Berg ist größer und mehr wert.</div><div id="wList"></div></div></div>
 <div class="dlg" id="dMenu"><div class="sheet"><button class="x" data-close>✕</button><h2>☰ Menü</h2><div class="sub" id="mStats"></div>
 <button class="mb s" id="mSnd" style="width:100%;margin-bottom:8px">🔊 Ton: an</button>
 <button class="mb s" id="mHelp" style="width:100%;margin-bottom:8px">❓ So geht's</button>
 <button class="mb s" id="mFree" style="width:100%">🌍 Freie Welt (alter Modus) öffnen</button></div></div>
 <div id="menu"><div class="mt"><h1>QUAXI<span>FLIEGENJAGD</span></h1><div id="mInfo" class="glass"></div></div>
-<div class="mbox"><p id="mIntro">Ein Haufen aus 10 Millionen Fliegen – irgendwo darin steckt die goldene Nadel 🪡. Schlag dich durch, kauf stärkere Werkzeuge und finde sie!</p>
+<div class="mbox"><p id="mIntro">Ein Berg aus 10 Millionen Fliegen! Schlag ihn ab, grab Schätze aus, kauf stärkere Werkzeuge – und schalte immer größere Berge frei.</p>
 <button class="mb" id="mStart">▶ Spielen</button>
 <div class="mrow"><button class="mb s" id="mWard">👕 Garderobe</button><button class="mb s" id="mMore">☰ Mehr</button></div>
 <div id="mMoreBox"><button class="mb s" id="mSave2">💾 Spielstand sichern</button><button class="mb s" id="mHelp2">❓ So geht's</button><button class="mb s" id="mFree2">🌍 Freie Welt (alter Modus)</button></div></div></div>
@@ -111,7 +111,7 @@ const UPS=[
  ["tspeed","⚡","Schnelle Schläge","Schneller hintereinander schlagen",40,1.55,15],
  ["move","🦵","Sprungkraft","Quaxi hüpft schneller",30,1.5,12],
  ["count","💪","Schlagkraft","+10 % Kraft pro Stufe",60,1.6,12],
- ["luck","🧭","Nadel-Spürsinn","Stufe 1: warm/kalt · Stufe 2: Meter · ab Stufe 4: Pfeil",400,2.1,12],
+ ["luck","💎","Schatz-Spürsinn","Stufe 1: Anzahl Schätze · 2: Funkeln in der Nähe · ab 4: Pfeil",400,2.1,12],
  ["magnet","🧲","Münz-Magnet","+10 % Münzen pro Stufe",120,1.7,10],
  ["auto","🤖","Auto-Schlag","Schlägt von selbst – auch wenn du weg bist",200,1.75,10],
  ["belly","🧠","Schlauer Frosch","+12 % Erfahrung pro Stufe",50,1.5,10]];
@@ -284,14 +284,14 @@ $("bUp").onclick=()=>{drawUps();openDlg("dUp")};
 function drawWorlds(){$("wList").innerHTML=WORLDS.map((w,i)=>{const lock=i>=G.unl;return`<div class="wd ${i===G.world?"cur":""} ${lock?"lock":""}" data-w="${i}" style="background:linear-gradient(90deg,#${new T.Color(w.gr[0]).getHexString()}cc,#${new T.Color(w.sky[0]).getHexString()}99)"><div class="ic">${lock?"🔒":w.ic}</div><div class="t"><b>Welt ${i+1}: ${w.n}</b><small>${lock?"Besiege den Boss von Welt "+i:"Fliegen x"+fmt(w.mult)+" wert · "+(G.boss[i]?"✅ gemeistert":(G.wprog[i]|0)+"/"+w.goal+" gefangen")}</small></div></div>`}).join("");
  $("wList").querySelectorAll(".wd").forEach(d=>d.onclick=()=>{const i=+d.dataset.w;if(i>=G.unl)return;$("dWorld").classList.remove("on");paused=false;travel(i)})}
 $("bWorld").onclick=()=>{drawWorlds();openDlg("dWorld")};
-$("bMenu").onclick=()=>{$("mStats").textContent=`${fmt(G.caught)} Fliegen gefangen · Level ${G.lvl} · ${G.needles|0} Nadeln gefunden`;$("mSnd").textContent="🔊 Ton: "+(G.snd?"an":"aus");openDlg("dMenu")};
+$("bMenu").onclick=()=>{$("mStats").textContent=`${fmt(G.caught)} Fliegen gefangen · Level ${G.lvl} · ${G.mdone|0} Berge abgetragen`;$("mSnd").textContent="🔊 Ton: "+(G.snd?"an":"aus");openDlg("dMenu")};
 $("mSnd").onclick=()=>{G.snd=G.snd?0:1;$("mSnd").textContent="🔊 Ton: "+(G.snd?"an":"aus");save()};
 $("mHelp").onclick=()=>{$("dMenu").classList.remove("on");paused=false;G.tut=0;coach()};
 const goFree=()=>{save();location.href="../?welt=1"};$("mFree").onclick=goFree;$("mFree2").onclick=goFree;
 let bossFly=null;function bossUi(){if(!bossFly)return;$("bossN").textContent="👑 "+bossFly.d[0];$("bossH").style.width=(bossFly.hp/bossFly.maxhp*100)+"%"}
 function travel(i){FL.slice().forEach(killFly);dropPortal();bossFly=null;$("boss").style.display="none";G.world=i;buildWorld(i);frog.position.set(0,0,6);frog.rotation.y=Math.PI;camYaw=0;camPos.set(0,8.2,16.5);if(G.boss[i]&&i<WORLDS.length-1&&G.unl>i+1)makePortal();hud();save();toast(WORLDS[i].ic+" Willkommen in: "+WORLDS[i].n)}
 /* ================= Anleitung ================= */
-const COACH=["Links ziehen zum Laufen","Großen Knopf drücken: in den Haufen schlagen","Irgendwo im Haufen steckt die goldene Nadel – grab sie aus!"];
+const COACH=["Links ziehen zum Laufen","Großen Knopf drücken: in den Haufen schlagen","Im Berg stecken Schätze 💎 – trag ihn ganz ab für den nächsten Berg!"];
 function coach(){const c=$("coach");if(G.tut<COACH.length){c.textContent=COACH[G.tut];c.style.display="block";c.style.opacity=1;clearTimeout(coach._t);coach._t=setTimeout(()=>{c.style.opacity=0;setTimeout(()=>{if(c.style.opacity==="0")c.style.display="none"},400)},4200)}else c.style.display="none";$("hint").style.display="none"}
 /* ================= Offline-Fortschritt ================= */
 function offline(){const away=Math.min(8*3600,(Date.now()-(G.last||Date.now()))/1000);G.last=Date.now();if(away<60)return;const W=WORLDS[G.world];
@@ -354,7 +354,7 @@ const started={no:true};
 $("mStart").onclick=()=>{ac();document.body.classList.remove("inmenu");$("menu").style.display="none";started.no=false;camPos.copy(cam.position);coach();offline()};
 $("mMore").onclick=()=>$("mMoreBox").classList.toggle("on");
 $("mHelp2").onclick=()=>{G.tut=0;$("mStart").click()};
-function menuInfo(){$("mInfo").textContent="Level "+G.lvl+" · 🪙 "+fmt(G.coins)+" · 🪡 "+(G.needles|0)+" Nadeln";$("mIntro").style.display=G.caught>0?"none":"block";$("mStart").textContent=G.caught>0?"▶ Weiterspielen":"▶ Spielen"}
+function menuInfo(){$("mInfo").textContent="Level "+G.lvl+" · 🪙 "+fmt(G.coins)+" · 🏔️ Berg "+((G.hp?G.hp.n:0)+1);$("mIntro").style.display=G.caught>0?"none":"block";$("mStart").textContent=G.caught>0?"▶ Weiterspielen":"▶ Spielen"}
 document.body.classList.add("inmenu");{const a=frog.rotation.y;cam.position.set(frog.position.x+Math.sin(a+.35)*7,2.8,frog.position.z+Math.cos(a+.35)*7);camLook.set(frog.position.x,1.5,frog.position.z);cam.lookAt(camLook)}setTimeout(menuInfo,0);setTimeout(menuInfo,1500);
 function drawWard(){const own=Object.keys(G.items||{}).map(id=>IT[id]).filter(i=>i&&["hut","brille","ruecken","skin"].includes(i.k));
  const sl=[["hut","🎩 Kopf"],["brille","👓 Augen"],["ruecken","🪽 Rücken"],["skin","🎨 Haut"]];
@@ -373,7 +373,7 @@ function idbPut(str){idbOpen(db=>{if(!db)return;try{db.transaction("s","readwrit
 function idbGet(cb){idbOpen(db=>{if(!db)return cb(null);try{const q=db.transaction("s").objectStore("s").get("save");q.onsuccess=()=>cb(q.result||null);q.onerror=()=>cb(null)}catch(e){cb(null)}})}
 function save(){G.last=Date.now();G.v=2;const s=JSON.stringify(G);try{localStorage.setItem(KEY,s);localStorage.setItem(KEY+"_bak",s)}catch(e){}clearTimeout(SV.t);SV.t=setTimeout(()=>idbPut(s),400);try{svUrl()}catch(e){}}
 addEventListener("beforeunload",save);addEventListener("blur",save);
-const svScore=o=>(o.needles|0)*1e14+(o.lvl||1)*1e9+Math.min(o.caught||0,9e8);
+const svScore=o=>((o.mbest|0)+(o.needles|0))*1e14+(o.lvl||1)*1e9+Math.min(o.caught||0,9e8);
 function svApply(o,why){if(!o||typeof o!=="object")return false;const keep=Object.keys(G);for(const k of keep)if(!(k in o))o[k]=G[k];Object.assign(G,o);G.up=G.up||{};G.items=G.items||{};G.wprog=G.wprog||[0,0,0,0,0,0];G.boss=G.boss||[0,0,0,0,0,0];G.world=Math.min(G.world|0,(G.unl||1)-1);
  try{FL.slice().forEach(killFly)}catch(e){}buildWorld(G.world);dropPortal();if(G.boss[G.world]&&G.world<WORLDS.length-1&&G.unl>G.world+1)makePortal();itApplyLook();hud();save();if(why)toast(why);return true}
 // Beim Start: localStorage leer oder älter als Sicherung? -> aus Backup/IndexedDB holen
@@ -512,12 +512,12 @@ function drawShop(){const el=$("shopList");if(!el)return;const o=offer(),oe=IT[o
  h+=`<div style="display:flex;gap:6px;overflow-x:auto;margin:10px 0">`+WORLDS.map((w,i)=>`<button class="buy" data-tab="${i}" style="min-width:auto;padding:8px 10px;background:${i===shopTab?"#ffd54a":"rgba(255,255,255,.12)"};color:${i===shopTab?"#3a2a00":"#fff"}">${i<G.unl?"⚒️":"🔒"} Stufe ${i+1}</button>`).join("")+`</div>`;
  const lock=shopTab>=G.unl;h+=ITEMS.filter(i=>i[3]===shopTab).map(r=>{const i=IT[r[0]],own=G.items[i.id];const eqd=G.eq[i.k]===i.id;const lab=own?(["hut","brille","ruecken"].includes(i.k)?(eqd?"Ablegen":"Anziehen"):(i.k==="werkzeug"?(toolBest()&&toolBest().id===i.id?"✔ In Benutzung":"✔ Hast du"):"✔ Aktiv")):lock?"🔒":"🪙 "+fmt(i.p);
   return`<div class="up"><div class="ic">${i.ic}</div><div class="t"><b>${i.n}${i.k==="werkzeug"?" ⚒️":""}</b><small>${i.t}</small></div><button class="buy" data-b="${i.id}" data-p="${i.p}" ${(!own&&(lock||G.coins<i.p))||(own&&!["hut","brille","ruecken"].includes(i.k))?"disabled":""}>${lab}</button></div>`}).join("");
- if(lock)h+=`<div class="sub" style="text-align:center">🔒 Diese Stufe öffnet sich bei ${[0,1,3,6,10,15][shopTab]} gefundenen Nadeln.</div>`;
+ if(lock)h+=`<div class="sub" style="text-align:center">🔒 Diese Stufe öffnet sich, wenn du Berg ${[0,1,2,3,5,7][shopTab]+1} erreicht hast.</div>`;
  const ex=EXCL.filter(x=>G.items[x[0]]);if(ex.length)h+=`<h2 style="font-size:16px;margin-top:14px">✨ Deine Exklusiv-Sammlung</h2>`+ex.map(x=>{const i=IT[x[0]],eqd=G.eq[i.k]===i.id;return`<div class="up"><div class="ic">${i.ic}</div><div class="t"><b>${i.n}</b><small>${i.t}</small></div><button class="buy" data-b="${i.id}" data-p="0">${eqd?"Ablegen":"Anziehen"}</button></div>`}).join("");
  el.innerHTML=h;
  el.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{shopTab=+b.dataset.tab;drawShop()});
  el.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const id=b.dataset.b,i=IT[id];if(G.items[id]){if(["hut","brille","ruecken","skin"].includes(i.k)){G.eq[i.k]=G.eq[i.k]===id?null:id;itApplyLook();save();drawShop()}return}buyItem(id,+b.dataset.p)})}
-{const d=document.createElement("div");d.className="dlg";d.id="dShop";d.innerHTML='<div class="sheet"><button class="x" data-close2>✕</button><h2>🏪 Laden</h2><div class="sub">50 Werkzeuge mit immer größerem Flächenschaden. Jede gefundene Nadel schaltet die nächste Stufe frei. Dazu jeden Tag ein Exklusiv-Artikel.</div><div id="shopList"></div></div>';document.body.appendChild(d);
+{const d=document.createElement("div");d.className="dlg";d.id="dShop";d.innerHTML='<div class="sheet"><button class="x" data-close2>✕</button><h2>🏪 Laden</h2><div class="sub">50 Werkzeuge mit immer größerem Flächenschaden. Neue Berge schalten die nächsten Stufen frei. Dazu jeden Tag ein Exklusiv-Artikel.</div><div id="shopList"></div></div>';document.body.appendChild(d);
  d.querySelector("[data-close2]").onclick=()=>{d.classList.remove("on");paused=false};d.addEventListener("pointerdown",e=>{if(e.target===d){d.classList.remove("on");paused=false}});
  const b=document.createElement("button");b.className="ib";b.id="bShop";b.setAttribute("aria-label","Laden");b.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b id="shopDot">!</b>';$("btns").insertBefore(b,$("bWorld"));b.onclick=()=>{shopTab=Math.max(0,Math.min(G.unl-1,G.world));drawShop();openDlg("dShop")}}
 // Spielstand im Menü
@@ -538,16 +538,29 @@ const _gh0=groundH;
 function heapAt(x,z){const fx=(x+HE)/HC,fz=(z+HE)/HC;if(fx<0||fz<0||fx>=HN||fz>=HN)return 0;const ix=fx|0,iz=fz|0,ax=fx-ix,az=fz-iz,k=iz*HV+ix;
  return (HM[k]*(1-ax)+HM[k+1]*ax)*(1-az)+(HM[k+HV]*(1-ax)+HM[k+HV+1]*ax)*az}
 groundH=(x,z)=>_gh0(x,z)+heapAt(x,z);
-function hpShape(seed){const r=rnd(seed);const ph=[r()*6.28,r()*6.28,r()*6.28,r()*6.28];
- for(let iz=0;iz<HV;iz++)for(let ix=0;ix<HV;ix++){const x=-HE+ix*HC,z=-HE+iz*HC,d=Math.hypot(x,z);let h=0;
-  if(d<HR){h=HMAX*Math.pow(1-(d/HR)*(d/HR),.75)*(1+.12*Math.sin(x*.35+ph[0])*Math.cos(z*.31+ph[1])+.07*Math.sin(x*.9+z*.7+ph[2]))}HM[iz*HV+ix]=Math.max(0,h)}}
+// Berge: [Name, Form, Radius, Höhe, Fliegen]
+const MTS=[["Fliegenberg","kuppel",24,7.2,1e7],["Doppelgipfel","doppel",24,8.5,4e7],["Fliegen-Vulkan","vulkan",24,9.5,1.5e8],["Tafelberg","tafel",23,8,6e8],["Bergkamm","kamm",24,11,2.5e9],["Stufenberg","stufen",24,12,1e10],["Riesengipfel","kuppel",24,14,5e10]];
+const SHP=["kuppel","doppel","vulkan","tafel","kamm","stufen"];
+function mtInfo(n){if(n<MTS.length){const m=MTS[n];return{name:m[0],form:m[1],r:m[2],h:m[3],fl:m[4]}}const k=n-MTS.length+1;return{name:"Mega-Berg "+k,form:SHP[k%SHP.length],r:24,h:Math.min(15,12+k*.3),fl:5e10*Math.pow(4,k)}}
+function hpShape(seed,n){const m=mtInfo(n|0),r=rnd(seed);const ph=[r()*6.28,r()*6.28,r()*6.28,r()*6.28],rr=m.r,H=m.h,ang=r()*6.28;
+ for(let iz=0;iz<HV;iz++)for(let ix=0;ix<HV;ix++){const x=-HE+ix*HC,z=-HE+iz*HC,d=Math.hypot(x,z);let h=0;const q=d/rr;
+  if(q<1){const noise=1+.12*Math.sin(x*.35+ph[0])*Math.cos(z*.31+ph[1])+.07*Math.sin(x*.9+z*.7+ph[2]);let b=Math.pow(1-q*q,.75);
+   if(m.form==="doppel"){const ox=Math.cos(ang)*rr*.42,oz=Math.sin(ang)*rr*.42;const a1=Math.max(0,1-Math.hypot(x-ox,z-oz)/(rr*.62)),a2=Math.max(0,1-Math.hypot(x+ox,z+oz)/(rr*.62));b=Math.max(Math.pow(a1,.8),Math.pow(a2,.8)*.85,b*.35)}
+   else if(m.form==="vulkan"){b=Math.pow(1-q*q,.6)*Math.min(1,Math.pow(q/.38,2.2)*.95+.12)}
+   else if(m.form==="tafel"){b=Math.min(1,Math.pow(1-q*q,.5)*1.35)}
+   else if(m.form==="kamm"){const ca=Math.cos(ang),sa=Math.sin(ang);const u=(x*ca+z*sa)/rr,v=(-x*sa+z*ca)/(rr*.42);const qq=u*u+v*v;b=qq<1?Math.pow(1-qq,.7)*(1+.15*Math.sin(u*9+ph[3])):0}
+   else if(m.form==="stufen"){b=Math.ceil(Math.pow(1-q*q,.75)*5)/5*(.9+.1*Math.sin(d*.5))}
+   h=H*b*noise}HM[iz*HV+ix]=Math.max(0,h)}}
 const hpVolume=()=>{let v=0;for(let i=0;i<HM.length;i++)v+=HM[i];return v*HC*HC};
-function hpNew(n){const seed=(Math.random()*1e9)|0,r=rnd(seed+7),a=r()*6.283,d=2+r()*HR*.75,tot=Math.round(1e7*Math.pow(1.5,n));
- hpShape(seed);G.hp={n,seed,total:tot,left:tot,nx:Math.cos(a)*d,nz:Math.sin(a)*d,v0:hpVolume(),rev:0};hpSaveMap(true);hpGeo();needleReset()}
+function hpNew(n){const seed=(Math.random()*1e9)|0,r=rnd(seed+7),m=mtInfo(n),tot=Math.round(m.fl);
+ hpShape(seed,n);const tr=[];const K=12+Math.min(18,n*3);let ex=0;
+ for(let i=0;i<K;i++){let x,z,h,tries=0;do{const a=r()*6.283,d=Math.sqrt(r())*m.r*.92;x=Math.cos(a)*d;z=Math.sin(a)*d;h=heapAt(x,z);tries++}while(h<.6&&tries<20);
+  const w=r();let t=w<.58?"m":w<.78?"x":w<.93?"r":"e";if(t==="e"){if(ex){t="m"}else ex=1}tr.push([+x.toFixed(2),+z.toFixed(2),+(h*(.08+r()*.62)).toFixed(2),t,0])}
+ G.hp={n,seed,total:tot,left:tot,nx:0,nz:0,v0:hpVolume(),rev:2,tr,ms:0};hpSaveMap(true);hpGeo();cpDirty=true;needle.visible=false}
 // Höhenkarte speichern (eigener Schlüssel, damit der Spielstand klein bleibt)
 let hpDirty=false,hpSaveT=0;
-function hpSaveMap(now){hpDirty=true;if(!now&&Date.now()-hpSaveT<2000)return;hpSaveT=Date.now();hpDirty=false;try{const u=new Uint8Array(HM.length);for(let i=0;i<HM.length;i++)u[i]=Math.min(255,Math.round(HM[i]/HMAX*255));let b="";for(let i=0;i<u.length;i+=4096)b+=String.fromCharCode.apply(null,u.subarray(i,i+4096));localStorage.setItem(KEY+"_heap",G.hp.seed+":"+btoa(b))}catch(e){}}
-function hpLoadMap(){try{const s=localStorage.getItem(KEY+"_heap")||"";const i=s.indexOf(":");if(i<0||+s.slice(0,i)!==G.hp.seed)return false;const b=atob(s.slice(i+1));if(b.length!==HM.length)return false;for(let k=0;k<HM.length;k++)HM[k]=b.charCodeAt(k)/255*HMAX;return true}catch(e){return false}}
+function hpSaveMap(now){hpDirty=true;if(!now&&Date.now()-hpSaveT<2000)return;hpSaveT=Date.now();hpDirty=false;try{const u=new Uint8Array(HM.length);for(let i=0;i<HM.length;i++)u[i]=Math.min(255,Math.round(HM[i]/16*255));let b="";for(let i=0;i<u.length;i+=4096)b+=String.fromCharCode.apply(null,u.subarray(i,i+4096));localStorage.setItem(KEY+"_heap","v2:"+G.hp.seed+":"+btoa(b))}catch(e){}}
+function hpLoadMap(){try{let s=localStorage.getItem(KEY+"_heap")||"";let sc=HMAX;if(s.slice(0,3)==="v2:"){s=s.slice(3);sc=16}const i=s.indexOf(":");if(i<0||+s.slice(0,i)!==G.hp.seed)return false;const b=atob(s.slice(i+1));if(b.length!==HM.length)return false;for(let k=0;k<HM.length;k++)HM[k]=b.charCodeAt(k)/255*sc;return true}catch(e){return false}}
 function hpFit(){/* Höhenkarte an die übrigen Fliegen anpassen (z. B. nach Offline-Fortschritt oder auf neuem Gerät) */const v=hpVolume(),want=G.hp.v0*G.hp.left/G.hp.total;if(v>1e-6&&Math.abs(v-want)/G.hp.v0>.01){const f=want/v;for(let i=0;i<HM.length;i++)HM[i]*=f}}
 // Darstellung
 const flyTex=(()=>{const c=document.createElement("canvas");c.width=c.height=512;const x=c.getContext("2d");x.fillStyle="#1f1e1a";x.fillRect(0,0,512,512);
@@ -607,7 +620,7 @@ const nArrow=new T.Mesh(new T.ConeGeometry(.35,1,16),new T.MeshBasicMaterial({co
 // Werkzeug & Schlag
 function toolBest(){let b=null;for(const r of ITEMS){if(G.items[r[0]]&&r[5]==="werkzeug")b=IT[r[0]]}return b}
 function toolNow(){const t=toolBest();const R0=t?t.ef.tr:1.1,P0=t?t.ef.tp:.1;return{t,R:R0*(1+U("reach")*.08),P:P0*(1+U("count")*.1)}}
-const cpf=()=>.0015*(1+.35*(G.hp?G.hp.n:0))*(1+(G.lvl-1)*.05)*(1+IS("coin")+U("magnet")*.1);
+const cpf=()=>((G.rush||0)>Date.now()?2:1)*.0015*(1+.35*(G.hp?G.hp.n:0))*(1+(G.lvl-1)*.05)*(1+IS("coin")+U("magnet")*.1);
 const digCd=()=>.34/(1+U("tspeed")*.12);
 let digT=0,digHeld=false,ftT=0,ftSum=0,ftCoin=0;
 function digHold(on){digHeld=on;if(on&&digT<=0)digOnce()}
@@ -625,27 +638,44 @@ function digOnce(auto){if(paused||!G.hp)return 0;if(!auto){if(digT>0)return 0;di
   hpGeo();cpDirty=true;hpSaveMap();if(G.tut<2){G.tut=2;coach()}}
  else if(!auto&&Math.random()<.3)toast("Hier ist nichts mehr – lauf zum Haufen 🪰");
  needleCheck();hud();return flies}
-function needleCheck(){if(!G.hp)return;const h=heapAt(G.hp.nx,G.hp.nz);if(!G.hp.rev&&h<.07){G.hp.rev=1;toast("✨ Die goldene Nadel blitzt auf! Lauf hin!");beep(880,.2,"triangle",.1);setTimeout(()=>beep(1320,.3,"triangle",.1),140)}
- needle.visible=!!G.hp.rev}
-function needleFound(){const n=G.hp.n,bonus=Math.round(G.hp.total*cpf()*.3);G.coins+=bonus;G.needles=(G.needles|0)+1;G.unl=Math.max(G.unl||1,1+[1,3,6,10,15].filter(t=>G.needles>=t).length);
- burst(needle.position.clone().setY(groundH(needle.position.x,needle.position.z)+1.5),0xffd54a,60);sLevel();
- const nx=Math.round(1e7*Math.pow(1.5,n+1));toast("🪡 Nadel gefunden! +"+fmt(bonus)+" 🪙 · Neuer Haufen: "+fmt(nx)+" Fliegen");
- setTimeout(()=>{hpNew(n+1);hud();save()},900);G.hp.rev=2;needle.visible=false;save()}
+const TRT={m:["💰","Münzsack"],x:["🔷","Erfahrungs-Kristall"],r:["⚡","Fliegenrausch"],e:["🎁","Exklusiv-Truhe"]};
+const mtVal=()=>G.hp.total*cpf();
+function trPop(x,y,z,col){const g=new T.Group();const box=new T.Mesh(new T.BoxGeometry(.7,.5,.5),new T.MeshStandardMaterial({color:col,metalness:.6,roughness:.3,emissive:col,emissiveIntensity:.3}));g.add(box);const lid=new T.Mesh(new T.BoxGeometry(.74,.16,.54),new T.MeshStandardMaterial({color:0xffd54a,metalness:.8,roughness:.2}));lid.position.y=.3;g.add(lid);
+ const gl=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:col,transparent:true,opacity:.9,depthWrite:false,blending:T.AdditiveBlending}));gl.scale.setScalar(3);g.add(gl);g.position.set(x,y,z);g.scale.setScalar(1.4);scene.add(g);const t0=performance.now();
+ (function an(){const k=(performance.now()-t0)/1300;g.position.y=y+Math.sin(Math.min(1,k)*Math.PI)*2.2+k*.6;g.rotation.y+=.12;gl.material.opacity=Math.max(0,.9-k*.7);if(k<1)requestAnimationFrame(an);else{scene.remove(g);g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})}})()}
+function needleCheck(){if(!G.hp||!G.hp.tr)return;for(const t of G.hp.tr){if(t[4])continue;if(heapAt(t[0],t[1])<=t[2]){t[4]=1;trGet(t)}}
+ const pct=1-G.hp.left/G.hp.total;for(const [i,p] of [[1,.25],[2,.5],[4,.75]]){if(!(G.hp.ms&i)&&pct>=p){G.hp.ms|=i;const c=Math.round(mtVal()*.03);G.coins+=c;toast("🏁 "+Math.round(p*100)+" % geschafft! +"+fmt(c)+" 🪙");sLevel()}}
+ if(G.hp.left<=0&&!G.hp.done){G.hp.done=1;mtDone()}}
+function trGet(t){const y=_gh0(t[0],t[1])+heapAt(t[0],t[1])+.3;const ty=TRT[t[3]];let msg="";
+ if(t[3]==="m"){const c=Math.round(mtVal()*(.012+Math.random()*.02));G.coins+=c;msg="+"+fmt(c)+" 🪙";trPop(t[0],y,t[1],0xffc928)}
+ else if(t[3]==="x"){const x=Math.round(need(G.lvl)*.35);addXp(x);msg="+"+fmt(x)+" XP";trPop(t[0],y,t[1],0x4aa8ff)}
+ else if(t[3]==="r"){G.rush=Math.max(Date.now(),G.rush||0)+45000;msg="45 s doppelte Münzen!";trPop(t[0],y,t[1],0xff7ad8)}
+ else{const free=EXCL.filter(x=>!G.items[x[0]]);if(free.length){const e=free[(Math.random()*free.length)|0];G.items[e[0]]=1;msg=e[1]+" "+e[2]+" – exklusiv!";itApplyLook()}else{const c=Math.round(mtVal()*.1);G.coins+=c;msg="+"+fmt(c)+" 🪙"}trPop(t[0],y,t[1],0xb47bff)}
+ toast(ty[0]+" "+ty[1]+": "+msg);beep(880,.15,"triangle",.1);setTimeout(()=>beep(1320,.2,"triangle",.09),110);save()}
+function mtDone(){const n=G.hp.n,m=mtInfo(n),bonus=Math.round(mtVal()*.2);G.coins+=bonus;G.mdone=(G.mdone|0)+1;G.mbest=Math.max(G.mbest|0,n+1);
+ G.unl=Math.max(G.unl||1,1+[1,2,3,5,7].filter(t=>(G.mbest|0)>=t).length);sLevel();burst(frog.position.clone().setY(frog.position.y+2),0xffd54a,60);
+ toast("🏔️ "+m.name+" abgetragen! +"+fmt(bonus)+" 🪙");save();setTimeout(()=>{drawMts(true);openDlg("dWorld")},1400)}
+function drawMts(done){const best=G.mbest|0;let h=(done?`<div class="sub" style="font-weight:800">🎉 Geschafft! Such dir den nächsten Berg aus.</div>`:`<div class="sub">Trag einen Berg ganz ab, dann öffnet sich der nächste – größer, anders geformt und mehr wert.</div>`);
+ for(let i=0;i<=Math.max(best,G.hp.n)+1;i++){const m=mtInfo(i),lock=i>best,cur=i===G.hp.n&&!G.hp.done;
+  h+=`<div class="wd ${cur?"cur":""} ${lock?"lock":""}" data-m="${i}" style="background:linear-gradient(90deg,#3a3326cc,#2a4a6a99)"><div class="ic">${lock?"🔒":i<best?"✅":"🏔️"}</div><div class="t"><b style="display:block">${m.name}</b><small style="display:block">${fmt(m.fl)} Fliegen · Form: ${m.form} · ${cur?"läuft gerade ("+Math.round((1-G.hp.left/G.hp.total)*100)+" %)":lock?"erst den Berg davor abtragen":i<best?"nochmal spielen":"neu!"}</small></div></div>`}
+ $("wList").innerHTML=h;$("wList").querySelectorAll("[data-m]").forEach(d=>d.onclick=()=>{const i=+d.dataset.m;if(i>best)return;if(i===G.hp.n&&!G.hp.done){$("dWorld").classList.remove("on");paused=false;return}
+  if(!G.hp.done&&G.hp.left<G.hp.total&&!confirm("Den angefangenen Berg verlassen? Der Fortschritt dort geht verloren."))return;$("dWorld").classList.remove("on");paused=false;hpNew(i);frog.position.set(0,0,HR+5);hud();save();toast("🏔️ Neuer Berg: "+mtInfo(i).name+" – "+fmt(mtInfo(i).fl)+" Fliegen")})}
+$("bWorld").onclick=()=>{drawMts(false);openDlg("dWorld")};
 function heapStep(dt){if(digT>0)digT-=dt;if(digHeld&&digT<=0)digOnce();
  if(ST.auto()){autoT-=dt;if(autoT<=0){autoT=ST.auto();const f=digOnce(true);if(f>0){const p=frog.position.clone();p.y+=2.6;floatTxt(p,"🤖 +"+fmt(f)+" 🪰","#cfe")}}}
  ftT-=dt;if(ftT<=0&&ftSum>0){const p=frog.position.clone();p.y+=2.4;floatTxt(p,"+"+fmt(ftSum)+" 🪰  +"+fmt(ftCoin)+" 🪙","#fff2b0");ftSum=ftCoin=0;ftT=.45}
  if(frog.userData.slam>0){frog.userData.slam-=dt;const k=frog.userData.slam/.22;F.B.scale.y*=1-.18*Math.sin(k*Math.PI)}
  crawlStep(dt);cloudStep(dt);if(cpDirty||Math.hypot(frog.position.x-cpX,frog.position.z-cpZ)>.6)carpetBuild();
- if(G.hp&&G.hp.rev===1){const gy=groundH(G.hp.nx,G.hp.nz);needle.position.set(G.hp.nx,gy-.05,G.hp.nz);needle.rotation.y+=dt*1.2;needle.userData.gl.material.opacity=.6+Math.sin(performance.now()/200)*.3;
-  if(Math.hypot(frog.position.x-G.hp.nx,frog.position.z-G.hp.nz)<1.7)needleFound()}
- // Pfeil zur Nadel (Spürsinn ab Stufe 3)
- if(G.hp&&U("luck")>=4&&G.hp.rev!==2){const a=Math.atan2(G.hp.nx-frog.position.x,G.hp.nz-frog.position.z);nArrow.visible=true;nArrow.position.set(frog.position.x+Math.sin(a)*2.4,frog.position.y+.4,frog.position.z+Math.cos(a)*2.4);nArrow.rotation.set(0,a,0)}else nArrow.visible=false;
+ const nt=trNear();if(nt&&U("luck")>=4){const a=Math.atan2(nt[0]-frog.position.x,nt[1]-frog.position.z);nArrow.visible=true;nArrow.position.set(frog.position.x+Math.sin(a)*2.4,frog.position.y+.4,frog.position.z+Math.cos(a)*2.4);nArrow.rotation.set(0,a,0)}else nArrow.visible=false;
+ sparkT-=dt;if(sparkT<=0){sparkT=.5;sparks()}
  hpHudT-=dt;if(hpHudT<=0){hpHudT=.3;hpHud()}
  if(hpDirty&&Date.now()-hpSaveT>2000)hpSaveMap()}
-let hpHudT=0;
-function hpTemp(){const d=Math.hypot(frog.position.x-G.hp.nx,frog.position.z-G.hp.nz);return d<3?"🔥 heiß":d<7?"♨️ warm":d<13?"🌤️ lauwarm":d<20?"❄️ kalt":"🧊 eiskalt"}
-function hpHud(){if(!G.hp)return;const d=Math.hypot(frog.position.x-G.hp.nx,frog.position.z-G.hp.nz);
- $("world").textContent=G.hp.rev===1?"✨ Nadel sichtbar – lauf hin!":U("luck")<1?"🪡 Irgendwo steckt die Nadel …":"🪡 Nadel: "+hpTemp()+(U("luck")>=2?" · "+Math.round(d)+" m":"");
+let hpHudT=0,sparkT=0;
+function trNear(){if(!G.hp||!G.hp.tr)return null;let b=null,bd=1e9;for(const t of G.hp.tr){if(t[4])continue;const d=Math.hypot(t[0]-frog.position.x,t[1]-frog.position.z);if(d<bd){bd=d;b=t}}return b}
+const SPK=[];for(let i=0;i<30;i++){const sp=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:0xffe680,transparent:true,opacity:0,depthWrite:false,depthTest:false,blending:T.AdditiveBlending}));sp.scale.setScalar(1.2);scene.add(sp);SPK.push(sp)}
+function sparks(){let k=0;if(U("luck")>=2&&G.hp&&G.hp.tr){for(const t of G.hp.tr){if(t[4]||k>=SPK.length)continue;if(Math.hypot(t[0]-frog.position.x,t[1]-frog.position.z)>12)continue;const sp=SPK[k++];sp.position.set(t[0],_gh0(t[0],t[1])+heapAt(t[0],t[1])+.3,t[1]);sp.material.opacity=.35+Math.random()*.4}}for(;k<SPK.length;k++)SPK[k].material.opacity=0}
+function hpHud(){if(!G.hp)return;const m=mtInfo(G.hp.n),tr=G.hp.tr||[],got=tr.filter(t=>t[4]).length,rush=(G.rush||0)>Date.now();
+ $("world").textContent="🏔️ "+m.name+" · "+Math.floor((1-G.hp.left/G.hp.total)*100)+" % · 💎 "+got+(U("luck")>=1?"/"+tr.length:"")+(rush?" · ⚡ x2":"");
  $("wpl").textContent="🪰 "+fmt(G.hp.left);$("wpb").firstChild.style.width=(G.hp.left/G.hp.total*100)+"%"}
 // HUD/Offline/Welt an das neue Spiel anpassen
 {const _hud=hud;hud=function(){_hud();hpHud()}}
@@ -659,10 +689,10 @@ offline=function(){const away=Math.min(8*3600,(Date.now()-(G.last||Date.now()))/
  const h=Math.floor(away/3600),m=Math.round(away%3600/60);setTimeout(()=>toast(`🌙 ${h?h+" Std. ":""}${m} Min. weg: Quaxi hat ${fmt(flies)} Fliegen weggeschlagen, +${fmt(coin)} 🪙`),900);hud();save()};
 // Start: Haufen laden oder neu anlegen
 for(const k of ["hut","brille","ruecken"]){if(G.eq[k]&&IT[G.eq[k]]&&IT[G.eq[k]].k!==k&&!LVA[G.eq[k]])G.eq[k]=null}
-if(!G.hp||!G.hp.total)hpNew(0);else{hpShape(G.hp.seed);if(!hpLoadMap())hpFit();hpGeo();needleCheck()}
-buildWorld(0);frog.position.set(0,0,HR+5);frog.rotation.y=Math.PI;frog.userData.face=Math.PI;$("bWorld").style.display="none";
+if(!G.hp||!G.hp.total)hpNew(0);else{hpShape(G.hp.seed,G.hp.n);if(!hpLoadMap())hpFit();hpGeo();if(!G.hp.tr){const r=rnd(G.hp.seed+11);G.hp.tr=[];for(let i=0;i<12;i++){const a=r()*6.283,d=Math.sqrt(r())*21;const x=Math.cos(a)*d,z=Math.sin(a)*d,h=heapAt(x,z);if(h>.4)G.hp.tr.push([+x.toFixed(2),+z.toFixed(2),+(h*(.1+r()*.5)).toFixed(2),r()<.6?"m":r()<.6?"x":"r",0])}G.hp.ms=0}G.hp.rev=2;needle.visible=false;G.mbest=Math.max(G.mbest|0,G.hp.n|0);needleCheck()}
+buildWorld(0);frog.position.set(0,0,HR+5);frog.rotation.y=Math.PI;frog.userData.face=Math.PI;
 addEventListener("pagehide",()=>hpSaveMap(true));document.addEventListener("visibilitychange",()=>{if(document.hidden)hpSaveMap(true)});
-{const _sa=svApply;svApply=function(o,why){const r=_sa(o,why);try{if(G.hp){hpShape(G.hp.seed);if(!hpLoadMap())hpFit();hpGeo();needleCheck()}else hpNew(0)}catch(e){}return r}}
+{const _sa=svApply;svApply=function(o,why){const r=_sa(o,why);try{if(G.hp){hpShape(G.hp.seed,G.hp.n);if(!hpLoadMap())hpFit();hpGeo();needleCheck()}else hpNew(0)}catch(e){}return r}}
 
-window.QXJ={digOnce,heapAt,HM,needleFound,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
+window.QXJ={digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
 </script></body></html>
