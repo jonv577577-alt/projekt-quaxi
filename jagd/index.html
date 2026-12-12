@@ -56,19 +56,23 @@ body.inmenu #top,body.inmenu #world,body.inmenu #tongue,body.inmenu #joy,body.in
 #coach{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 172px);transform:translateX(-50%);padding:12px 16px;font-weight:800;font-size:15px;z-index:9;display:none;text-align:center;max-width:86%}
 #boss{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 130px);width:220px;padding:6px 10px;z-index:6;display:none;font-weight:900;font-size:12px;text-align:center}
 #boss .bar>i{background:linear-gradient(90deg,#ff4d6d,#ff9a3c)}
+.cn{display:inline-block;width:15px;height:15px;border-radius:50%;margin-right:5px;vertical-align:-2px;background:radial-gradient(circle at 35% 30%,#fff3b0,#f2c230 45%,#b8860b);box-shadow:inset 0 0 0 2px rgba(120,80,0,.35)}
+.ib svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+#coach,#toast{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 142px)!important;font-size:12.5px!important;padding:6px 12px!important;border-radius:999px!important;max-width:58%!important;opacity:.92;transition:opacity .4s}
+#toast{bottom:calc(env(safe-area-inset-bottom) + 176px)!important}
+#world{font-size:11.5px;opacity:.85;padding:3px 10px}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="top"><div id="stats" class="glass">
  <div class="row"><span id="coins">🪙 0</span><span id="lvl">Lv 1</span><div class="bar" id="xpb"><i></i></div></div>
- <div class="row"><span class="lab">🍽️ Hunger</span><div class="bar" id="hgb"><i></i></div></div>
- <div class="row"><span class="lab" id="wpl">🌍 0/25</span><div class="bar" id="wpb"><i></i></div></div>
-</div><div id="btns"><button class="ib" id="bUp" aria-label="Upgrades">🛒<b id="upDot">!</b></button><button class="ib" id="bWorld" aria-label="Welten">🗺️</button><button class="ib" id="bMenu" aria-label="Menü">☰</button></div></div>
+  <div class="row"><span class="lab" id="wpl">🌍 0/25</span><div class="bar" id="wpb"><i></i></div></div>
+</div><div id="btns"><button class="ib" id="bUp" aria-label="Upgrades"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6"/><path d="M6 11l6-6 6 6"/><path d="M5 21h14"/></svg><b id="upDot">!</b></button><button class="ib" id="bWorld" aria-label="Welten"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></button><button class="ib" id="bMenu" aria-label="Menü"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg></button></div></div>
 <div id="world" class="glass"></div>
 <div id="boss" class="glass"><div id="bossN">👑 Boss</div><div class="bar"><i id="bossH"></i></div></div>
 <div id="combo"></div><div id="toast" class="glass"></div><div id="coach" class="glass"></div>
 <div id="hint">Links: Joystick zum Laufen · Rechts wischen: Kamera drehen · Fliege antippen oder 👅</div>
 <div id="joy"><div id="knob"></div></div>
-<button id="tongue" aria-label="Zunge">👅</button>
+<button id="tongue" aria-label="Zunge"><svg viewBox="0 0 48 48" width="50" height="50"><path d="M10 16c4 6 24 6 28 0" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M19 20h10v10a5 5 0 0 1-10 0z" fill="#fff"/><path d="M24 22v8" stroke="#e0466e" stroke-width="2" stroke-linecap="round"/></svg></button>
 <div id="fx"></div>
 <div class="dlg" id="dUp"><div class="sheet"><button class="x" data-close>✕</button><h2>🛒 Upgrades</h2><div class="sub">Mach Quaxi stärker. Jede Stufe hilft in allen Welten.</div><div id="upList"></div></div></div>
 <div class="dlg" id="dWorld"><div class="sheet"><button class="x" data-close>✕</button><h2>🗺️ Welten</h2><div class="sub">Fang genug Fliegen, besiege den Boss und das Portal zur nächsten Welt öffnet sich. Höhere Welten = wertvollere Fliegen.</div><div id="wList"></div></div></div>
@@ -110,7 +114,7 @@ const UPS=[
  ["luck","🍀","Glück","Seltene Fliegen kommen öfter",80,1.65,12],
  ["magnet","🧲","Fliegen-Magnet","Fliegen kommen zu dir",120,1.7,10],
  ["auto","🤖","Auto-Zunge","Fängt von selbst – auch wenn du weg bist",200,1.75,10],
- ["belly","🍽️","Großer Magen","Hunger sinkt langsamer",50,1.5,10]];
+ ["belly","🧠","Schlauer Frosch","+12 % Erfahrung pro Stufe",50,1.5,10]];
 /* ================= Spielstand ================= */
 const KEY="quaxijagd1";
 const DEF={v:1,coins:0,xp:0,lvl:1,hunger:100,world:0,unl:1,wprog:[0,0,0,0,0,0],boss:[0,0,0,0,0,0],up:{},caught:0,best:{},snd:1,tut:0,items:{},eq:{},last:Date.now()};
@@ -132,7 +136,7 @@ const sLevel=()=>{[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.18,"t
 /* ================= Renderer & Szene ================= */
 const cv=$("cv");const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"});R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
 const scene=new T.Scene();const cam=new T.PerspectiveCamera(52,1,.1,400);
-function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?60:48;cam.updateProjectionMatrix()}addEventListener("resize",resize);resize();
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?72:58;cam.updateProjectionMatrix()}addEventListener("resize",resize);resize();
 const hemi=new T.HemisphereLight(0xffffff,0x446633,.7);scene.add(hemi);
 const sun=new T.DirectionalLight(0xffffff,1.05);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);const sc=sun.shadow.camera;sc.left=sc.bottom=-22;sc.right=sc.top=22;sc.near=1;sc.far=90;sun.shadow.bias=-.0008;scene.add(sun);scene.add(sun.target);
 const skyGeo=new T.SphereGeometry(300,24,12);const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{a:{value:new T.Color()},b:{value:new T.Color()}},vertexShader:"varying float h;void main(){h=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:"uniform vec3 a;uniform vec3 b;varying float h;void main(){gl_FragColor=vec4(mix(b,a,clamp(h*1.6+.1,0.,1.)),1.);}"});
@@ -140,7 +144,10 @@ scene.add(new T.Mesh(skyGeo,skyMat));
 let WG=null;const COLL=[];const RAD=62;
 function rnd(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
 function std(c,r){return new T.MeshStandardMaterial({color:c,roughness:r==null?.85:r,metalness:0})}
-function buildWorld(i){if(WG){scene.remove(WG);WG.traverse(o=>{if(o.geometry)o.geometry.dispose()})}WG=new T.Group();scene.add(WG);COLL.length=0;const W=WORLDS[i],r=rnd(1234+i*97);
+const TREES=[];function treeFade(dt){const cx=cam.position.x,cz=cam.position.z,fx=frog.position.x,fz=frog.position.z,dx=fx-cx,dz=fz-cz,L2=dx*dx+dz*dz||1;
+ for(const t of TREES){const px=t.position.x-cx,pz=t.position.z-cz;const u=(px*dx+pz*dz)/L2;let hide=false;if(u>0&&u<1.08){const qx=px-u*dx,qz=pz-u*dz;hide=Math.hypot(qx,qz)<t.userData.r}
+  const tg=hide?.22:1;t.userData.op=(t.userData.op==null?1:t.userData.op);if(Math.abs(t.userData.op-tg)<.01)continue;t.userData.op+=(tg-t.userData.op)*Math.min(1,dt*8);const o2=t.userData.op;t.traverse(o=>{if(o.isMesh){o.material.opacity=o2;o.material.depthWrite=o2>.95;o.castShadow=o2>.95}})}}
+function buildWorld(i){if(WG){scene.remove(WG);WG.traverse(o=>{if(o.geometry)o.geometry.dispose()})}WG=new T.Group();scene.add(WG);COLL.length=0;TREES.length=0;const W=WORLDS[i],r=rnd(1234+i*97);
  skyMat.uniforms.a.value.setHex(W.sky[0]);skyMat.uniforms.b.value.setHex(W.sky[1]);scene.fog=new T.Fog(W.fog,35,120);hemi.color.setHex(i===4?0x8a8aff:0xffffff);hemi.groundColor.setHex(W.gr[2]);sun.color.setHex(i===3?0xffb38a:i===4?0xa8b8ff:0xfff4e0);sun.intensity=i===4?.6:1.05;
  // Boden mit sanften Hügeln und Farbrauschen
  const g=new T.PlaneGeometry(260,260,110,110);g.rotateX(-Math.PI/2);const p=g.attributes.position,col=[],c0=new T.Color(W.gr[0]),c1=new T.Color(W.gr[1]),c2=new T.Color(W.gr[2]);
@@ -155,7 +162,7 @@ function buildWorld(i){if(WG){scene.remove(WG);WG.traverse(o=>{if(o.geometry)o.g
  // Bäume
  const trunkM=std(i===5?0xd8d8e8:0x6a4528),leafMs=[0,1,2].map(k=>std(new T.Color(i===5?0xffffff:i===2?[0x5fb04a,0x7cc25a,0xe88ab0][k]:[0x2f7a33,0x3d8f3a,0x4a9e3f][k]).getHex(),.8));
  for(let k=0;k<(P.tree||0);k++){const[x,z]=place();const t=new T.Group(),s=.8+r()*.9;const tr=new T.Mesh(new T.CylinderGeometry(.22,.38,2.6,7),trunkM);tr.position.y=1.3;tr.castShadow=true;t.add(tr);
-  for(let j=0;j<3;j++){const l=new T.Mesh(new T.IcosahedronGeometry(1.25-j*.18,1),leafMs[(k+j)%3]);l.position.set((r()-.5)*.8,2.8+j*.75,(r()-.5)*.8);l.castShadow=true;t.add(l)}t.position.set(x,0,z);t.scale.setScalar(s);t.rotation.y=r()*6;WG.add(t);COLL.push([x,z,.7*s])}
+  for(let j=0;j<3;j++){const l=new T.Mesh(new T.IcosahedronGeometry(1.25-j*.18,1),leafMs[(k+j)%3]);l.position.set((r()-.5)*.8,2.8+j*.75,(r()-.5)*.8);l.castShadow=true;t.add(l)}t.position.set(x,0,z);t.scale.setScalar(s);t.rotation.y=r()*6;WG.add(t);COLL.push([x,z,.7*s]);t.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.transparent=true}});t.userData.r=1.7*s;TREES.push(t)}
  // Felsen
  const rockM=std(i===3?0x2a2422:i===4?0x4a4680:0x8a8a84,.9);for(let k=0;k<(P.rock||0);k++){const[x,z]=place();const s=.5+r()*1.4;const m=new T.Mesh(new T.DodecahedronGeometry(s,0),rockM);m.scale.y=.6+r()*.4;m.position.set(x,s*.25,z);m.rotation.set(r(),r()*6,r());m.castShadow=m.receiveShadow=true;WG.add(m);COLL.push([x,z,s*.85])}
  // Kristalle
@@ -243,22 +250,22 @@ function tongueStep(dt){const tg=F.tongue,tip=F.tip;if(!TG.st){tg.visible=tip.vi
  const end=m.clone().addScaledVector(TG.dir,TG.len);tg.visible=tip.visible=TG.len>.05;tg.position.copy(m);tg.lookAt(end);tg.scale.set(frog.scale.x*.9,frog.scale.x*.9,Math.max(.01,TG.len));tip.position.copy(end);tip.scale.setScalar(frog.scale.x*.75);
  if(TG.carry)TG.carry.g.position.copy(end)}
 function hitFly(f){if(f.boss){f.hp-=1+IS("boss");beep(180,.15,"sawtooth",.1);floatTxt(f.g.position,"💥","#ff9a3c");f.g.position.y+=.6;bossUi();if(f.hp>0)return}f.caught=true;TG.carry=f}
-function eatFly(f){const W=WORLDS[G.world];const mult=W.mult*(1+(G.lvl-1)*.05)*(1+IS("coin"));let coin=Math.max(1,Math.round(f.d[5]*mult*comboMul())),xp=Math.round(f.d[6]*(1+G.world*.6)*(1+IS("xp")));
- G.coins+=coin;G.caught++;G.hunger=Math.min(100,G.hunger+(f.boss?40:4+f.k*3));addXp(xp);const pos=frog.position.clone();pos.y+=2.4;floatTxt(pos,"+"+fmt(coin)+" 🪙"+(comboN>1?"  x"+comboMul().toFixed(1):""),f.k>=3||f.boss?"#ffe066":"#fff");if(f.k>=2&&!f.boss)toast(f.d[1]+" "+f.d[0]+"!"+(f.k>=3?" Super selten!":""));
+function eatFly(f){const W=WORLDS[G.world];const mult=W.mult*(1+(G.lvl-1)*.05)*(1+IS("coin"));let coin=Math.max(1,Math.round(f.d[5]*mult*comboMul())),xp=Math.round(f.d[6]*(1+G.world*.6)*(1+IS("xp")+U("belly")*.12));
+ G.coins+=coin;G.caught++;addXp(xp);const pos=frog.position.clone();pos.y+=2.4;floatTxt(pos,"+"+fmt(coin)+" 🪙"+(comboN>1?"  x"+comboMul().toFixed(1):""),f.k>=3||f.boss?"#ffe066":"#fff");if(f.k>=2&&!f.boss)toast(f.d[1]+" "+f.d[0]+"!"+(f.k>=3?" Super selten!":""));
  sCatch(f.boss?4:f.k);burst(pos,f.d[2]);G.best[f.d[0]]=(G.best[f.d[0]]|0)+1;combo();
  if(f.boss){G.boss[G.world]=1;toast("👑 "+f.d[0]+" besiegt! Das Portal zur nächsten Welt ist offen!");if(G.world<WORLDS.length-1){G.unl=Math.max(G.unl,G.world+2);makePortal()}$("boss").style.display="none";bossFly=null;sLevel()}
  else if(!G.boss[G.world]){G.wprog[G.world]=Math.min(W.goal,(G.wprog[G.world]|0)+1)}
  killFly(f);hud();save()}
 let comboN=0,comboT=0;function combo(){comboN=comboT>0?comboN+1:1;comboT=2.6;const el=$("combo");if(comboN>1){el.textContent="Combo x"+comboMul().toFixed(1);el.style.opacity=1}}
 const comboMul=()=>Math.min(3,1+(comboN-1)*.1);
-function addXp(x){G.xp+=x;let up=false;while(G.xp>=need(G.lvl)){G.xp-=need(G.lvl);G.lvl++;up=true}if(up){sLevel();toast("⭐ Level "+G.lvl+"! Alle Fliegen bringen jetzt "+((G.lvl-1)*5)+" % mehr Münzen");burst(frog.position.clone().setY(2),0xffe066,30)}}
+function addXp(x){G.xp+=x;let up=false;while(G.xp>=need(G.lvl)){G.xp-=need(G.lvl);G.lvl++;up=true}if(up){sLevel();toast("⭐ Level "+G.lvl+"!");if(typeof lvGrant==="function")lvGrant();burst(frog.position.clone().setY(2),0xffe066,30)}}
 /* ================= Effekte & HUD ================= */
 const fmt=n=>n>=1e9?(n/1e9).toFixed(1)+" Mrd":n>=1e6?(n/1e6).toFixed(1)+" Mio":n>=1e4?Math.round(n/1e3)+"k":String(Math.round(n));
 function floatTxt(p,t,c){const v=p.clone().project(cam);const d=document.createElement("div");d.className="ft";d.textContent=t;d.style.color=c||"#fff";d.style.left=((v.x+1)/2*innerWidth)+"px";d.style.top=((1-v.y)/2*innerHeight)+"px";$("fx").appendChild(d);setTimeout(()=>d.remove(),1150)}
 const PT=[];function burst(p,c,n){for(let i=0;i<(n||14);i++){const m=new T.Mesh(new T.SphereGeometry(.06,6,4),new T.MeshBasicMaterial({color:c,transparent:true}));m.position.copy(p);scene.add(m);PT.push({m,v:new T.Vector3((Math.random()-.5)*5,Math.random()*4+1,(Math.random()-.5)*5),t:.8})}}
 function ptStep(dt){for(let i=PT.length-1;i>=0;i--){const p=PT[i];p.t-=dt;p.v.y-=9*dt;p.m.position.addScaledVector(p.v,dt);p.m.material.opacity=Math.max(0,p.t/.8);if(p.t<=0){scene.remove(p.m);p.m.geometry.dispose();p.m.material.dispose();PT.splice(i,1)}}}
-let toastT=0;function toast(t){const e=$("toast");e.textContent=t;e.style.opacity=1;toastT=2.6}
-function hud(){const W=WORLDS[G.world];$("coins").textContent="🪙 "+fmt(G.coins);$("lvl").textContent="Lv "+G.lvl;$("xpb").firstChild.style.width=(G.xp/need(G.lvl)*100)+"%";$("hgb").firstChild.style.width=G.hunger+"%";
+let toastT=0;function toast(t){const e=$("toast");e.textContent=t;e.style.opacity=1;toastT=1.8}
+function hud(){const W=WORLDS[G.world];$("coins").innerHTML='<i class="cn"></i>'+fmt(G.coins);$("lvl").textContent="Lv "+G.lvl;$("xpb").firstChild.style.width=(G.xp/need(G.lvl)*100)+"%";
  const pr=G.wprog[G.world]|0;$("wpl").textContent=G.boss[G.world]?"🌀 Portal":pr>=W.goal?"👑 Boss!":"🌍 "+pr+"/"+W.goal;$("wpb").firstChild.style.width=(G.boss[G.world]?100:pr/W.goal*100)+"%";
  $("world").textContent=W.ic+" Welt "+(G.world+1)+": "+W.n+(G.boss[G.world]?(G.world<WORLDS.length-1?" · 🌀 Portal offen":" · 🏆 Gemeistert"):pr>=W.goal?" · 👑 Boss ist da!":" · Fang "+(W.goal-pr)+" Fliegen");
  {const sd=$("shopDot");if(sd)sd.style.display=ITEMS.some(i=>i[3]<G.unl&&!G.items[i[0]]&&G.coins>=i[4])?"block":"none"}$("upDot").style.display=UPS.some(u=>U(u[0])<u[6]&&G.coins>=upCost(u))?"block":"none"}
@@ -279,8 +286,8 @@ const goFree=()=>{save();location.href="../?welt=1"};$("mFree").onclick=goFree;$
 let bossFly=null;function bossUi(){if(!bossFly)return;$("bossN").textContent="👑 "+bossFly.d[0];$("bossH").style.width=(bossFly.hp/bossFly.maxhp*100)+"%"}
 function travel(i){FL.slice().forEach(killFly);dropPortal();bossFly=null;$("boss").style.display="none";G.world=i;buildWorld(i);frog.position.set(0,0,6);frog.rotation.y=Math.PI;camYaw=0;camPos.set(0,8.2,16.5);if(G.boss[i]&&i<WORLDS.length-1&&G.unl>i+1)makePortal();hud();save();toast(WORLDS[i].ic+" Willkommen in: "+WORLDS[i].n)}
 /* ================= Anleitung ================= */
-const COACH=["👈 Zieh mit dem Daumen links, um Quaxi laufen zu lassen. Nach oben ziehen = von dir weg.","👅 Tipp auf den Zungen-Knopf oder direkt auf eine Fliege, um sie zu schnappen.","🛒 Super! Mit Münzen kaufst du oben Upgrades. Tipp: Rechts wischen dreht die Kamera."];
-function coach(){const c=$("coach");if(G.tut<COACH.length){c.textContent=COACH[G.tut];c.style.display="block"}else c.style.display="none";$("hint").style.display=G.tut>=3?"none":"block"}
+const COACH=["Links ziehen zum Laufen","Fliege antippen oder Zunge drücken","Mit Münzen oben Upgrades kaufen"];
+function coach(){const c=$("coach");if(G.tut<COACH.length){c.textContent=COACH[G.tut];c.style.display="block";c.style.opacity=1;clearTimeout(coach._t);coach._t=setTimeout(()=>{c.style.opacity=0;setTimeout(()=>{if(c.style.opacity==="0")c.style.display="none"},400)},4200)}else c.style.display="none";$("hint").style.display="none"}
 /* ================= Offline-Fortschritt ================= */
 function offline(){const away=Math.min(8*3600,(Date.now()-(G.last||Date.now()))/1000);G.last=Date.now();if(away<60)return;const W=WORLDS[G.world];
  const rate=(ST.auto()?1/ST.auto()*.5:1/90)*(1+IS("off"));const n=Math.floor(away*rate);if(n<1)return;let coin=0;for(let i=0;i<n;i++){const k=pickType(W);coin+=W.flies[k][5]*W.mult}coin=Math.round(coin*(1+(G.lvl-1)*.05));G.coins+=coin;G.caught+=n;addXp(n*(1+G.world));if(!G.boss[G.world])G.wprog[G.world]=Math.min(W.goal,(G.wprog[G.world]|0)+n);
@@ -296,7 +303,7 @@ function step(dt){const W=WORLDS[G.world];
  const cs=Math.cos(camYaw),sn=Math.sin(camYaw);let wx=cs*mx+sn*mz,wz=-sn*mx+cs*mz;let moving=Math.hypot(wx,wz)>.12;
  if(moving)frog.userData.goal=null;
  if(!moving&&frog.userData.goal&&FL.includes(frog.userData.goal)){const v=frog.userData.goal.g.position.clone().sub(frog.position);v.y=0;if(canReach(frog.userData.goal)){shoot(frog.userData.goal);frog.userData.goal=null}else{v.normalize();wx=v.x;wz=v.z;moving=true}}
- const hungry=G.hunger<=0;const sp=ST.move()*(hungry?.55:1);
+ const sp=ST.move();
  if(moving){const L=Math.min(1,Math.hypot(wx,wz));const a=Math.atan2(wx,wz);frog.userData.face=a;frog.userData.hop=(frog.userData.hop||0)+dt*(5+sp*.6);const nx=frog.position.x+Math.sin(a)*sp*L*dt,nz=frog.position.z+Math.cos(a)*sp*L*dt;frog.position.x=nx;frog.position.z=nz;if(G.tut===0&&!frog.userData.goal){G.tut=1;coach()}}
  else frog.userData.hop=0;
  for(const [x,z,r] of COLL){const dx=frog.position.x-x,dz=frog.position.z-z,d=Math.hypot(dx,dz),rr=r+.8;if(d<rr&&d>1e-4){frog.position.x=x+dx/d*rr;frog.position.z=z+dz/d*rr}}
@@ -308,7 +315,7 @@ function step(dt){const W=WORLDS[G.world];
  F.eyes.forEach(e=>{e.scale.y=(Math.sin(t*.7)>.985)?.15:1});
  shadowBlob.position.set(frog.position.x,groundH(frog.position.x,frog.position.z)+.03,frog.position.z);shadowBlob.scale.setScalar(1.6*(1-hy*.4));
  // Hunger
- G.hunger=Math.max(0,G.hunger-dt*.35*ST.belly());if(hungry&&Math.random()<dt*.08)toast("😩 Quaxi hat Hunger – fang Fliegen, dann ist er wieder schnell!");
+
  // Fliegen
  const want=ST.count();if(FL.filter(f=>!f.boss).length<want&&Math.random()<dt*3)makeFly(pickType(W));
  const pr=G.wprog[G.world]|0;if(!G.boss[G.world]&&pr>=W.goal&&!bossFly){bossFly=makeFly(0,true);bossFly.hp=bossFly.maxhp;$("boss").style.display="block";bossUi();toast("👑 Der "+W.boss[0]+" ist erschienen! Schnapp ihn "+W.boss[2]+"-mal!");beep(110,.6,"sawtooth",.12)}
@@ -325,13 +332,13 @@ function step(dt){const W=WORLDS[G.world];
   if(!f.boss&&df>45)f.home.set(frog.position.x+(Math.random()-.5)*20,0,frog.position.z+(Math.random()-.5)*20)}
  // Auto-Zunge
  if(ST.auto()&&!TG.st){autoT-=dt;if(autoT<=0){const b=bestTarget();if(b){shoot(b);autoT=ST.auto()}else autoT=.5}}
- tongueStep(dt);ptStep(dt);weapStep(dt);if(lookG&&lookG.userData.back.userData.w)lookG.userData.back.userData.w.forEach((w,i)=>w.rotation.y=Math.sin(t*9)*.35*(i?1:-1));
+ tongueStep(dt);ptStep(dt);try{if(!WARD&&started&&!started.no)treeFade(dt)}catch(e){};weapStep(dt);if(lookG&&lookG.userData.back.userData.w)lookG.userData.back.userData.w.forEach((w,i)=>w.rotation.y=Math.sin(t*9)*.35*(i?1:-1));
  if(comboT>0){comboT-=dt;if(comboT<=0){comboN=0;$("combo").style.opacity=0}}
  if(toastT>0){toastT-=dt;if(toastT<=0)$("toast").style.opacity=0}
  // Portal
  if(portal){portal.userData.r.rotation.z+=dt;portal.userData.d.material.opacity=.45+Math.sin(t*3)*.15;portal.lookAt(cam.position.x,0,cam.position.z);portal.userData.age+=dt;if(portal.userData.age>2&&frog.position.distanceTo(portal.position)<2.2&&G.unl>G.world+1){travel(G.world+1)}}
  // Kamera: hinter/über Quaxi, ruhig nachgeführt
- const gy=groundH(frog.position.x,frog.position.z);const want2=new T.Vector3(frog.position.x+Math.sin(camYaw)*10.5,gy+8.2,frog.position.z+Math.cos(camYaw)*10.5);
+ const gy=groundH(frog.position.x,frog.position.z);const want2=new T.Vector3(frog.position.x+Math.sin(camYaw)*12.5,gy+11.5,frog.position.z+Math.cos(camYaw)*12.5);
  camPos.lerp(want2,Math.min(1,dt*7));cam.position.copy(camPos);camLook.lerp(new T.Vector3(frog.position.x,gy+1.3,frog.position.z),Math.min(1,dt*9));cam.lookAt(camLook);
  sun.position.set(frog.position.x+18,30,frog.position.z+12);sun.target.position.copy(frog.position);
  hudT-=dt;if(hudT<=0){hudT=.5;hud()}}
@@ -347,6 +354,7 @@ document.body.classList.add("inmenu");{const a=frog.rotation.y;cam.position.set(
 function drawWard(){const own=Object.keys(G.items||{}).map(id=>IT[id]).filter(i=>i&&["hut","brille","ruecken","skin"].includes(i.k));
  const sl=[["hut","🎩 Kopf"],["brille","👓 Augen"],["ruecken","🪽 Rücken"],["skin","🎨 Haut"]];
  let h=sl.map(([k,l])=>{const it=own.filter(i=>i.k===k);return`<div style="font-weight:900;margin-top:4px">${l}</div><div class="wslot">`+(it.length?it.map(i=>`<button class="wi ${G.eq[k]===i.id?"on":""}" data-w="${i.id}"><span>${i.ic}</span>${i.n}</button>`).join(""):`<small style="opacity:.6">Noch nichts – im 🏪 Laden kaufen</small>`)+`</div>`}).join("");
+ const nx=LVR.filter(r=>!G.items[r[1]]).slice(0,3);if(nx.length)h+=`<div style="font-weight:900;margin-top:6px">🎁 Level-Belohnungen</div><div class="wslot">`+nx.map(r=>`<button class="wi" disabled style="opacity:.55"><span>${r[2]}</span>${r[3]} · ab Lv ${r[0]}</button>`).join("")+`</div>`;
  h+=`<button class="mb" id="wShop" style="width:100%;margin-top:6px">🏪 Zum Laden</button>`;$("wardList").innerHTML=h;
  $("wardList").querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const i=IT[b.dataset.w];G.eq[i.k]=G.eq[i.k]===i.id?null:i.id;itApplyLook();save();beep(700,.08,"triangle",.08);drawWard()});
  $("wShop").onclick=()=>{closeWard();shopTab=Math.max(0,Math.min(G.unl-1,G.world));drawShop();openDlg("dShop")}}
@@ -380,7 +388,7 @@ const ITEMS=[
 ["k3","🍃","Seerosen-Sohlen",0,130,"",{move:.4},"Quaxi hüpft schneller"],
 ["k4","🪶","Feder-Wedel",0,170,"",{magnet:2},"Fliegen-Magnet +2 m"],
 ["k5","🧪","Zuckerwasser-Falle",0,220,"",{count:2},"+2 Fliegen in der Welt"],
-["k6","🎒","Kleiner Rucksack",0,280,"",{belly:.15},"Hunger sinkt 15 % langsamer"],
+["k6","🎒","Kleiner Rucksack",0,280,"",{xp:.1},"+10 % Erfahrung"],
 ["k7","🔫","Wasserspritze",0,350,"waffe",{wr:3,wc:10},"Waffe: Umkreis 3 m"],
 ["k8","🥽","Taucherbrille",0,420,"brille",{xp:.08},"+8 % Erfahrung"],
 ["k9","🐌","Schnecken-Talisman",0,500,"",{coin:.05},"+5 % Münzen"],
@@ -391,7 +399,7 @@ const ITEMS=[
 ["k14","🥾","Sumpfstiefel",1,2500,"",{move:.6},"Schneller unterwegs"],
 ["k15","🪃","Bumerang",1,3500,"waffe",{wr:5,wc:8},"Waffe: Umkreis 5 m"],
 ["k16","🐸","Kaulquappen-Pfeife",1,4500,"",{auto:.15},"Auto-Zunge 15 % schneller"],
-["k17","🧴","Sattmacher-Trank",1,6000,"",{belly:.25},"Hunger sinkt 25 % langsamer"],
+["k17","🧴","Sattmacher-Trank",1,6000,"",{xp:.2},"+20 % Erfahrung"],
 ["k18","🌻","Sonnenblumen-Schild",2,10000,"",{coin:.1},"+10 % Münzen"],
 ["k19","🎐","Windspiel",2,14000,"",{magnet:3},"Fliegen-Magnet +3 m"],
 ["k20","🍯","Honigtopf",2,18000,"",{count:3},"+3 Fliegen in der Welt"],
@@ -400,7 +408,7 @@ const ITEMS=[
 ["k23","🦋","Falterflügel",2,45000,"ruecken",{move:.8},"Flügel auf dem Rücken, deutlich schneller"],
 ["k24","🎀","Blumenkranz",2,60000,"hut",{xp:.25},"+25 % Erfahrung"],
 ["k25","🐝","Bienen-Amulett",2,80000,"",{coin:.15},"+15 % Münzen"],
-["k26","🧯","Hitzeanzug",3,120000,"",{belly:.3},"Hunger sinkt 30 % langsamer"],
+["k26","🧯","Hitzeanzug",3,120000,"",{xp:.3},"+30 % Erfahrung"],
 ["k27","🔥","Feuerzunge",3,180000,"",{reach:1.2,tspeed:.15},"Zunge +1,2 m und 15 % schneller"],
 ["k28","💣","Rauchbombe",3,250000,"waffe",{wr:7,wc:10},"Waffe: Umkreis 7 m"],
 ["k29","🪨","Lavastiefel",3,320000,"",{move:1},"Viel schneller unterwegs"],
@@ -437,7 +445,19 @@ const EXCL=[
 G.items=G.items||{};G.eq=G.eq||{};
 const dayN=()=>Math.floor((Date.now()+36e5)/864e5);
 const offer=()=>{const e=EXCL[dayN()%EXCL.length];const tier=Math.max(0,(G.unl||1)-1);return{e,price:Math.round(400*WORLDS[tier].mult)}};
-const allIt=()=>ITEMS.map(i=>({id:i[0],ic:i[1],n:i[2],w:i[3],p:i[4],k:i[5],ef:i[6],t:i[7]})).concat(EXCL.map(x=>({id:x[0],ic:x[1],n:x[2],w:-1,p:0,k:x[3],ef:x[4],t:x[5],col:x[6],ex:1})));
+const LVR=[[5,"l1","💚","Smaragd-Frosch","skin",{coin:.05},"Level 5: smaragdgrüne Haut, +5 % Münzen",0x1f9e6a],
+[10,"l2","🐯","Tiger-Frosch","skin",{xp:.08},"Level 10: Tiger-Orange, +8 % Erfahrung",0xf08a24],
+[15,"l3","🎩","Meisterhut","hut",{luck:.1},"Level 15: +10 % Glück",0,"x2"],
+[20,"l4","🌌","Mitternachts-Frosch","skin",{coin:.1},"Level 20: Nachtblau, +10 % Münzen",0x2a2f6a],
+[30,"l5","🔥","Feuerkrone","hut",{coin:.15},"Level 30: +15 % Münzen",0,"k33"],
+[40,"l6","❤️","Rubin-Frosch","skin",{xp:.15},"Level 40: Rubinrot, +15 % Erfahrung",0xc0203a],
+[50,"l7","🪽","Engelsflügel","ruecken",{coin:.2},"Level 50: +20 % Münzen",0,"k45"],
+[75,"l8","💎","Diamant-Frosch","skin",{luck:.25},"Level 75: Diamant-Haut, +25 % Glück",0x9fe8ff],
+[100,"l9","👑","Legenden-Krone","hut",{coin:.5},"Level 100: +50 % Münzen",0,"k50"]];
+const LVA={};LVR.forEach(r=>{if(r[8])LVA[r[1]]=r[8]});
+function lvGrant(quiet){for(const r of LVR){if(G.lvl>=r[0]&&!G.items[r[1]]){G.items[r[1]]=1;if(!quiet){setTimeout(()=>toast("🎁 Level "+r[0]+": "+r[2]+" "+r[3]+" freigeschaltet!"),900)}}}}
+const allIt=()=>ITEMS.map(i=>({id:i[0],ic:i[1],n:i[2],w:i[3],p:i[4],k:i[5],ef:i[6],t:i[7]})).concat(EXCL.map(x=>({id:x[0],ic:x[1],n:x[2],w:-1,p:0,k:x[3],ef:x[4],t:x[5],col:x[6],ex:1}))).concat(LVR.map(r=>({id:r[1],ic:r[2],n:r[3],w:-1,p:0,k:r[4],ef:r[5],t:r[6],col:r[7]||undefined,lv:r[0]})));
+setTimeout(()=>{lvGrant(true);save()},0);
 const IT={};allIt().forEach(i=>IT[i.id]=i);
 function IS(k){let s=0;for(const id in G.items){const i=IT[id];if(i&&i.ef[k])s+=i.ef[k]}return s}
 {const b={...ST};ST.reach=()=>b.reach()+IS("reach");ST.tspeed=()=>b.tspeed()*(1+IS("tspeed"));ST.move=()=>b.move()+IS("move");ST.count=()=>b.count()+IS("count");ST.luck=()=>b.luck()+IS("luck");ST.magnet=()=>{const m=b.magnet()+IS("magnet");return m};ST.belly=()=>b.belly()*Math.max(.25,1-IS("belly"));ST.auto=()=>{const a=b.auto();return a?a/(1+IS("auto")):0}}
@@ -455,7 +475,7 @@ addEventListener("keydown",e=>{if(e.key.toLowerCase()==="f")fireWeapon()});
 // Aussehen: Hut, Brille, Flügel, Haut
 let lookG=null;function itApplyLook(){if(lookG){lookG.parent&&lookG.parent.remove(lookG)}lookG=new T.Group();F.head.add(lookG);const back=new T.Group();lookG.userData.back=back;F.B.add(back);
  const M=c=>new T.MeshStandardMaterial({color:c,roughness:.5,metalness:c===0xffd54a||c===0xffc928?.6:0});
- const hat=G.eq.hut,br=G.eq.brille,rk=G.eq.ruecken,skin=G.eq.skin;
+ const hat=LVA[G.eq.hut]||G.eq.hut,br=G.eq.brille,rk=LVA[G.eq.ruecken]||G.eq.ruecken,skin=G.eq.skin;
  if(hat){const g=new T.Group();g.position.set(0,.33,-.02);lookG.add(g);
   if(hat==="k2"){const c=new T.Mesh(new T.SphereGeometry(.34,20,12,0,6.283,0,1.6),M(0x6aa84f));c.scale.y=.6;g.add(c);const s=new T.Mesh(new T.CylinderGeometry(.33,.33,.03,20,1,false,-1.2,2.4),M(0x5a8a3f));s.position.set(0,0,.18);g.add(s)}
   else if(hat==="k12"){const c=new T.Mesh(new T.SphereGeometry(.4,20,12,0,6.283,0,1.5),M(0xd8423a));c.scale.y=.6;c.position.y=.1;g.add(c);for(let i=0;i<6;i++){const d=new T.Mesh(new T.SphereGeometry(.05,8,6),M(0xffffff));const a=i;d.position.set(Math.cos(a)*.25,.3,Math.sin(a)*.25);g.add(d)}const st=new T.Mesh(new T.CylinderGeometry(.12,.14,.15,12),M(0xf5ecd0));g.add(st)}
@@ -482,7 +502,7 @@ function drawShop(){const el=$("shopList");if(!el)return;const o=offer(),oe=IT[o
  el.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const id=b.dataset.b,i=IT[id];if(G.items[id]){if(["hut","brille","ruecken","skin"].includes(i.k)){G.eq[i.k]=G.eq[i.k]===id?null:id;itApplyLook();save();drawShop()}return}buyItem(id,+b.dataset.p)})}
 {const d=document.createElement("div");d.className="dlg";d.id="dShop";d.innerHTML='<div class="sheet"><button class="x" data-close2>✕</button><h2>🏪 Laden</h2><div class="sub">50 Gegenstände in 6 Stufen – dazu jeden Tag ein Exklusiv-Artikel, den es nur heute gibt.</div><div id="shopList"></div></div>';document.body.appendChild(d);
  d.querySelector("[data-close2]").onclick=()=>{d.classList.remove("on");paused=false};d.addEventListener("pointerdown",e=>{if(e.target===d){d.classList.remove("on");paused=false}});
- const b=document.createElement("button");b.className="ib";b.id="bShop";b.setAttribute("aria-label","Laden");b.innerHTML='🏪<b id="shopDot">!</b>';$("btns").insertBefore(b,$("bWorld"));b.onclick=()=>{shopTab=Math.max(0,Math.min(G.unl-1,G.world));drawShop();openDlg("dShop")}}
+ const b=document.createElement("button");b.className="ib";b.id="bShop";b.setAttribute("aria-label","Laden");b.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b id="shopDot">!</b>';$("btns").insertBefore(b,$("bWorld"));b.onclick=()=>{shopTab=Math.max(0,Math.min(G.unl-1,G.world));drawShop();openDlg("dShop")}}
 // Spielstand im Menü
 {const s=$("dMenu").querySelector(".sheet");const a=document.createElement("button");a.className="mb s";a.style.cssText="width:100%;margin-bottom:8px";a.textContent="💾 Spielstand-Link kopieren (Sicherung)";a.onclick=async()=>{const l=svLink();try{if(navigator.share){await navigator.share({title:"Mein Quaxi-Spielstand",url:l})}else{await navigator.clipboard.writeText(l);toast("💾 Link kopiert – in Notizen speichern!")}}catch(e){try{await navigator.clipboard.writeText(l);toast("💾 Link kopiert")}catch(e2){prompt("Diesen Link aufheben:",l)}}};
  const c=document.createElement("button");c.className="mb s";c.style.cssText="width:100%;margin-bottom:8px";c.textContent="📥 Spielstand-Link einfügen";c.onclick=()=>{const t=prompt("Spielstand-Link oder Code einfügen:");const o=svDec(t);if(!o){if(t)toast("❌ Das ist kein gültiger Spielstand-Link");return}$("dMenu").classList.remove("on");paused=false;svApply(o,"💾 Spielstand geladen")};
@@ -493,5 +513,5 @@ if(/iPhone|iPad/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent
 buildWorld(G.world);if(G.boss[G.world]&&G.world<WORLDS.length-1&&G.unl>G.world+1)makePortal();hud();requestAnimationFrame(loop);
 $("mSave2").onclick=()=>{const b=[...document.querySelectorAll("#dMenu .mb")].find(x=>/Spielstand-Link kopieren/.test(x.textContent));if(b)b.click()};
 {const s2=$("dMenu").querySelector(".sheet");const w=document.createElement("button");w.className="mb s";w.style.cssText="width:100%;margin-bottom:8px";w.textContent="👕 Garderobe";w.onclick=()=>{$("dMenu").classList.remove("on");openWard()};s2.insertBefore(w,$("mSnd"))}
-window.QXJ={openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
+window.QXJ={addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
 </script></body></html>
