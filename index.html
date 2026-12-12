@@ -311,6 +311,7 @@ body.cabfree #pad{display:block}#trip.mini{width:auto;padding:4px 10px;top:96px}
 <div id="goal" role="button" aria-label="Ziele anzeigen"></div>
 <div id="taxiFx" aria-live="polite"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/lib/GLTFLoader.js"></script><script src="assets/lib/SkeletonUtils.js"></script>
 <script>
 (function(){try{const k="qx_boot",n=+(localStorage.getItem(k)||0);if(n>=2){window.QX_SAFE=1;window.QX_PRMAX=1}localStorage.setItem(k,n+1);setTimeout(()=>{try{localStorage.setItem(k,0)}catch(e){}},25000)}catch(e){}})();
 (function(){
@@ -381,7 +382,8 @@ const VERSIONS=[
 {n:63,d:"12.12.2026, 08:40",neu:["Alle alten Fenster im neuen Glas-Stil: Garderobe, Optionen, Ziele, Was-ist-neu, Speisekarte und Arcade","Handy mit edlerem Rahmen, sanftem Aufklapp-Effekt und neuem Hintergrund","Tabs und Knöpfe in den Menüs moderner und angenehmer zu tippen"]},
 {n:64,d:"12.12.2026, 09:10",neu:["🏛️ Neues Reiseziel Washington mit dem Weißen Haus: Säulen, Rasen, Brunnen, Zaun, Wachen und Hubschrauber-Landeplatz","🇩🇪 Berlin bekommt den Bundestag mit Glaskuppel – Besucherführung durch Plenarsaal (Sitzungen Mi–Fr nachgestellt) und die Kuppel-Spirale hoch","🇫🇷 Paris: Louvre mit Glaspyramide – Führung durch die Grande Galerie bis zur Mona Lisa","🚁 Helikopter mit Chauffeur fliegen Gäste zu Veranstaltungen · Events-App mit neuem Reiter 🏛️ Kultur"]},
 {n:65,d:"12.12.2026, 10:40",neu:["🎄 Weihnachtsmarkt im Froschdorf am Strand – wie in echt nur im Advent (24. Nov–23. Dez), täglich 11–21 Uhr","🍵 8 Holzbuden mit Verkäufern: Kinderpunsch, Lebkuchen, gebrannte Mandeln, Crêpes, Rote Wurst, Schokoäpfel, Kerzen und Holzspielzeug","✨ Christbaum mit Stern und Kugeln, Lichterketten, Eingangsbogen und Besucher, die von Bude zu Bude schlendern","💬 Schreib „Weihnachtsmarkt“ oder „hol mir einen Punsch“ – oder im Handy: Events → 🏛️ Kultur bzw. Navi"]},
-{n:66,d:"12.12.2026, 11:45",neu:["🚁 Heli-Rundflug mit Chauffeur buchbar – in Washington und Berlin für 90 Taler","👨‍✈️ Der Pilot begrüßt Quaxi, er steigt sichtbar ein, der Heli hebt ab, kreist über dem Wahrzeichen und landet auf dem Stadtplatz","🎥 Mitflieg-Kamera hinter dem Heli; buchen per Chat („Rundflug“, „Heli“) oder im Handy: Events → 🏛️ Kultur"]}];
+{n:66,d:"12.12.2026, 11:45",neu:["🚁 Heli-Rundflug mit Chauffeur buchbar – in Washington und Berlin für 90 Taler","👨‍✈️ Der Pilot begrüßt Quaxi, er steigt sichtbar ein, der Heli hebt ab, kreist über dem Wahrzeichen und landet auf dem Stadtplatz","🎥 Mitflieg-Kamera hinter dem Heli; buchen per Chat („Rundflug“, „Heli“) oder im Handy: Events → 🏛️ Kultur"]},
+{n:67,d:"12.12.2026, 13:30",neu:["🏙️ Neue Stadtgrafik: echte 3D-Gebäude und Hochhäuser aus dem Kenney-Paket (frei nutzbar, CC0) in der Heimatstadt und in allen Reisezielen","🚶 Animierte Menschen mit echtem Laufzyklus in den Städten und auf dem Weihnachtsmarkt","🛟 Wenn die neuen Modelle nicht laden, bleibt automatisch die alte Grafik"]}];
 const V=VERSIONS[VERSIONS.length-1];
 const $=id=>document.getElementById(id);
 if(!window.THREE){$("lp").textContent="Die 3D-Grafik konnte nicht geladen werden. Bitte später nochmal öffnen.";return}
@@ -4578,6 +4580,47 @@ function hsEnd(abort){const a=HSH.a;HSH.on=false;document.body.classList.remove(
 {const _rc66=ruleChat;ruleChat=function(t){const s=String(t).toLowerCase();if(G.trip&&tripPh()==="stay"&&/heli|hubschrauber|rundflug|chauffeur/.test(s)){if(HSH.on&&/raus|stopp|landen|abbrech/.test(s)){HSH.i=HSH.wp.length-1;return true}hsBook(true);return true}return _rc66(t)}}
 {const _ai66=aiTools;aiTools=function(){const a=_ai66();if(Array.isArray(a))a.push({name:"heli_rundflug",description:"Am Reiseziel (Washington oder Berlin) einen Helikopter-Rundflug mit Chauffeur buchen ("+HSH_PRICE+" Taler): Quaxi steigt ein, fliegt über das Wahrzeichen und landet auf dem Stadtplatz.",inputSchema:{type:"object",properties:{}},execute:()=>hsBook(true)?"ok":"geht grad nicht"});return a}}
 {const _pk66=phKultur;phKultur=function(){_pk66();try{if(!hsAvail())return;const b=$("phBody");if(!b)return;const d=document.createElement("div");d.style.cssText="flex:none;margin:8px 10px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#14213d,#2a4d69);color:#eaf4ff";d.innerHTML='<b>🚁 Heli-Rundflug mit Chauffeur</b><br><small>Über '+DEST[G.trip.d].n+' und das Wahrzeichen, Landung auf dem Stadtplatz · '+HSH_PRICE+' Taler</small><br><button style="margin-top:6px;padding:6px 12px;border-radius:10px;border:0;font-weight:700">Jetzt buchen</button>';d.querySelector("button").onclick=()=>{try{phClose()}catch(e){}hsBook(true)};const tabs=b.querySelector(".phTabs");if(tabs&&tabs.nextSibling)b.insertBefore(d,tabs.nextSibling);else b.prepend(d)}catch(e){}}}
+
+/* ===== V67: Kenney-Grafik (CC0, kenney.nl) – echte Gebäude & animierte Figuren, mit Rückfall auf alte Grafik ===== */
+const KEN={ok:0,city:[],sky:[],char:{},anim:{},skins:[],mixers:[]};
+function kenMat(src,tex){const t=tex||src.map;if(t){t.encoding=T.LinearEncoding;t.needsUpdate=true}return new T.MeshLambertMaterial({map:t})}
+function kenLoad(){try{if(!T.GLTFLoader||window.QX_SAFE||!location.protocol.startsWith("http"))return;const L=new T.GLTFLoader(),TL=new T.TextureLoader(),B="assets/";
+ const one=u=>new Promise(r=>L.load(B+u,g=>r(g),null,()=>r(null)));
+ const cn="abcdefghijklmn".split("").map(c=>"city/building-"+c+".glb"),sn="abcde".split("").map(c=>"city/building-skyscraper-"+c+".glb");
+ const skins=["adventurer","criminal-masculine","cyborg-feminine","skater-feminine","skater-masculine"];
+ Promise.all([Promise.all(cn.map(one)),Promise.all(sn.map(one)),Promise.all(["feminine","medium","large"].map(n=>one("chars/character-"+n+".glb"))),Promise.all(["idle","walk"].map(n=>one("chars/anim/"+n+".glb"))),Promise.all(skins.map(s=>new Promise(r=>TL.load(B+"chars/skins/"+s+".png",t=>{t.flipY=false;t.encoding=T.LinearEncoding;r(t)},null,()=>r(null)))))]).then(([c,s,ch,an,sk])=>{
+  const prep=g=>{if(!g)return null;let mesh=null;g.scene.traverse(o=>{if(o.isMesh&&!mesh)mesh=o});if(!mesh)return null;mesh.geometry.computeBoundingBox();const bb=mesh.geometry.boundingBox,sz=bb.getSize(new T.Vector3());return{geo:mesh.geometry,mat:kenMat(mesh.material),sz,min:bb.min.clone()}};
+  KEN.city=c.map(prep).filter(Boolean);KEN.sky=s.map(prep).filter(Boolean);
+  KEN.charG=ch.filter(Boolean);KEN.skins=sk.filter(Boolean);
+  an.forEach((a,j)=>{if(!a)return;const cl=a.animations.find(c=>!/target|pose/i.test(c.name))||a.animations[a.animations.length-1];if(cl)KEN.anim[j?"walk":"idle"]=cl});
+  KEN.ok=KEN.city.length>3;if(!KEN.ok)return;
+  try{kenHome()}catch(e){console.warn("ken home",e)}try{if(DG)kenDest(DG)}catch(e){console.warn("ken dest",e)}try{kenPeople()}catch(e){console.warn("ken ppl",e)}
+  if(typeof toast==="function")toast("🏙️ Neue Stadtgrafik geladen");
+ })}catch(e){console.warn("ken",e)}}
+/* passendes Modell: Seitenverhältnis Höhe/Breite möglichst ähnlich */
+function kenPick(w,d,h,seed){const tall=h/Math.max(w,d)>1.6&&KEN.sky.length?KEN.sky:KEN.city;let best=null,bs=1e9;tall.forEach((M,i)=>{const sc=Math.abs(Math.log((h/w)/(M.sz.y/M.sz.x)))+Math.abs(Math.log((d/w)/(M.sz.z/M.sz.x)))*.7+((i*7+seed)%5)*.08;if(sc<bs){bs=sc;best=M}});return best}
+function kenMesh(M,w,h,d){const m=new T.Mesh(M.geo,M.mat.clone());m.scale.set(w/M.sz.x,h/M.sz.y,d/M.sz.z);m.position.y=-M.min.y*m.scale.y;const g=new T.Group();m.position.x=-(M.min.x+M.sz.x/2)*m.scale.x;m.position.z=-(M.min.z+M.sz.z/2)*m.scale.z;g.add(m);g.userData.kmat=m.material;return g}
+/* Heimatstadt: Kisten-Häuser gegen Kenney-Gebäude tauschen (die Kiste bleibt unsichtbar für Klick/Ausblenden) */
+function kenHome(){const L=window.QXB||[];let n=0;for(const c of CITYFADE){const m=c.m;if(!m||m.userData.ken)continue;const b=m.userData.bld;const P=m.position,sx=m.scale.x,sz=m.scale.z,h=m.scale.y;
+ const ry=b&&b.g?b.g.rotation.y:0,side=Math.abs(Math.sin(ry))>.5;const lw=side?sz:sx,ld=side?sx:sz;
+ const M=kenPick(lw,ld,h,Math.round(P.x*3+P.z));if(!M)continue;
+ for(const o of scene.children){if(o===m||(b&&o===b.g))continue;const q=o.position;if(Math.abs(q.x-P.x)<sx/2-.01&&Math.abs(q.z-P.z)<sz/2-.01&&(q.y>.2))o.visible=false}
+ m.visible=false;m.userData.ken=1;const g=kenMesh(M,lw-.1,h+.4,ld-.1);g.position.set(P.x,0,P.z);g.rotation.y=ry;scene.add(g);c.mats=[g.userData.kmat];c.o=1;n++}
+ KEN.home=n}
+/* Reiseziele: Hintergrund-Häuser tauschen */
+function kenDest(G){if(!KEN.ok||!G||G.userData.ken)return;G.userData.ken=1;const L=[];G.children.forEach(o=>{if(o.isMesh&&Array.isArray(o.material)&&o.material[2]===ROOFM&&o.scale.y>=4)L.push(o)});
+ for(const o of L){const w=o.scale.x,h=o.scale.y,d=o.scale.z;const M=kenPick(w,d,h,Math.round(o.position.x+o.position.z));if(!M)continue;const g=kenMesh(M,w,h,d);g.position.set(o.position.x,0,o.position.z);g.rotation.y=Math.atan2(-o.position.x,-o.position.z);o.visible=false;G.add(g)}}
+/* animierte Figuren: in die vorhandene Menschen-Gruppe einsetzen, alte Glieder ausblenden */
+function kenPerson(h,i){if(!KEN.charG||!KEN.charG.length||!T.SkeletonUtils||!h||h.userData.ken)return;const src=KEN.charG[i%KEN.charG.length].scene;const c=T.SkeletonUtils.clone(src);const sk=KEN.skins[i%Math.max(1,KEN.skins.length)];
+ c.traverse(o=>{if(o.isMesh){o.material=new T.MeshLambertMaterial({map:sk||null,skinning:true,color:sk?0xffffff:0xc8a27a});o.frustumCulled=false;o.castShadow=false}});
+ c.scale.setScalar(2.1/3.76);for(const k of h.children)k.visible=false;h.add(c);h.userData.ken=1;
+ const mx=new T.AnimationMixer(c);const A={};for(const k in KEN.anim){A[k]=mx.clipAction(KEN.anim[k]);}if(A.idle)A.idle.play();KEN.mixers.push({mx,A,h,last:new T.Vector3().copy(h.getWorldPosition(new T.Vector3())),cur:"idle",spd:0})}
+function kenPeople(){if(!KEN.ok)return;let i=0;for(const p of (DPEOPLE||[]))kenPerson(p.m,i++);try{if(typeof XM!=="undefined"&&XM.people)for(const p of XM.people)kenPerson(p.m||p,i++)}catch(e){}}
+const _kenV=new T.Vector3();
+function kenStep(dt){if(!KEN.mixers.length)return;for(let j=KEN.mixers.length-1;j>=0;j--){const e=KEN.mixers[j];if(!e.h.parent){KEN.mixers.splice(j,1);continue}e.h.getWorldPosition(_kenV);const v=_kenV.distanceTo(e.last)/Math.max(dt,1e-3);e.last.copy(_kenV);e.spd+=(v-e.spd)*Math.min(1,dt*6);const want=e.spd>.4&&e.A.walk?"walk":"idle";if(want!==e.cur&&e.A[want]){e.A[want].reset().fadeIn(.25).play();if(e.A[e.cur])e.A[e.cur].fadeOut(.25);e.cur=want}if(e.A.walk)e.A.walk.timeScale=Math.min(1.6,Math.max(.6,e.spd/1.6));const F0=window.QX_WORLD&&QX_WORLD.frog;if(!F0||_kenV.distanceTo(F0.position)<110)e.mx.update(dt)}}
+{let _kt=0;const kl=t=>{const dt=_kt?Math.min(.1,(t-_kt)/1000):0;_kt=t;try{if(dt&&!document.hidden)kenStep(dt)}catch(e){}requestAnimationFrame(kl)};requestAnimationFrame(kl)}
+{const _bd67=buildDest;buildDest=function(i){_bd67(i);try{if(KEN.ok&&DG){kenDest(DG);kenPeople()}}catch(e){}}}
+window.QX_KEN=KEN;setTimeout(kenLoad,600);
 
 window.QX44={HSH,hsBook,hsEnd,hsAvail,XM,xmGo,xmBuy,xmOpen,xmSeason,xmBuild,XMSPOT,XMC,TKS,LMX,tourReq,tourEnd,tourHere,tourOpen,buildTour,lm64,btLive,btNext,phKultur,get TOUR(){return TOUR},get HELA(){return HELA},navBoat,navBoatPlan,navBoatK,wPath,navIsle,BRET:()=>BRET,EV,EVV,BANDS,evAttend,evLeave,evLive,evNext,evAt,evStage,phEvents,evG,evPosters,get EVMU(){return EVMU},SD,stWatch,stTrain,stPlay,stLeave,stStartMatch,phFussball,fbG,fixtures,liveFix,STC,NV:()=>NV,navStart,navStop,navPlaces,phNavi,get MAR(){return MAR},mrStart,mrDinner,mrTour,phMarina,mrG,MRD,mrFleetShow,makeJetski,makeSpeedboat,makeSailYacht,makeMotorYacht,makeSuperYacht,makeHeli,get DV(){return DV},diveEnter,diveLeave,dvBuild,phBoerse,mkDetail,mkBuy,mkSell,get MK(){return MK},mkG,get CR(){return CR},get IPEOPLE(){return IPEOPLE},crimeGo,robStart,wpG,wpDraw,courierOrder,get COURIER(){return COURIER},phOnline,flatB,ruleChat:t=>ruleChat(t),get BUNK(){return BUNK},bunkEnter,bunkLeave,bunkTrans,hwPanel,hwG,get PH(){return PHM},buildPH,goInside,get LIMO(){return LIMO},limoGo,bookJet,limoMesh,get frog(){return frog},get plane(){return plane},get cam(){return cam},shopWindows,get TERM(){return TERM},termGo,get CAB(){return CAB},cabAct,setCabCam:v=>CABCAM=v,tripPh:()=>tripPh(),airTalk:n=>airTalk(n),npcBy,FW2:()=>FW2,lkwState,SCR,get FW(){return FW},firmaGate,shiftNow,firmaPhase,get G(){return G},get INS(){return INS},get F(){return F},Q,frog,QXB,bldgOf,goBldg,doorEnter,leaveInside,phHealth,phClose,drawMap,tw,setLife(v){lifeCD=v}};
 requestAnimationFrame(loop);
