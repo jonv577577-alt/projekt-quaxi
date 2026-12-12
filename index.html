@@ -394,7 +394,8 @@ const VERSIONS=[
 {n:75,d:"12.12.2026, 15:21",neu:["🧠 Quaxi-Hirn 5: 114 neue Testsätze, Trefferquote 87 % → 100 %","🌦️ Fragen wie „regnet es?“ oder „was kann man hier machen?“ bekommen eine Antwort","🚲 „steig vom Fahrrad ab“, Bootsfahrt, Dinner auf der Yacht, Stollen, Bauernhof, Stadtbummel","🔁 „mach das nochmal“ und „mir ist kalt“ (dann zieht er den Schal an)"]},
 {n:76,d:"12.12.2026, 16:18",neu:["🚆 Hauptbahnhof mit Zügen nach echtem Fahrplan: RB 7 zum Froschland-Park (:12/:42) und S 3 Seeufer-Rundfahrt (:00/:20/:40), Güterzüge alle 10 Min.","🎫 Fahrkartenautomat, Abfahrtstafel, Bahnhofsuhr – der Zug wartet nicht! (Schwarzfahren: 50 % Kontrolle)","🅿️ Parken: Parkschein, Garage, Kontrolleur mit Knöllchen (Handy ▸ Parken)","🔫 Waffen-Kalle mit neuen Blastern, Kisten und Zielscheiben"]},
 {n:77,d:"12.12.2026",neu:["👁️ Ego-Perspektive: oben rechts auf 👁️ tippen, wischen zum Umschauen, 🎯 zum Schießen","🎯 Blaster schießen echt: Munition, Reichweite, Tippen auf ein Tier = Schuss","🔫 Blaster-Shop-App: Blaster und Munition online bestellen, Lieferung in 30 Sekunden","🚆 QuakBahn-App: Live-Abfahrten und Online-Tickets","🚨 Schwarzfahren: 50 % Kontrolle, 60 Taler Strafe – wer nicht zahlen kann, wird festgenommen","🧠 Quaxi versteht: Ego an/aus, Munition kaufen, Online-Ticket, Schießstand"]},
-{n:78,d:"12.12.2026",neu:["💫 Getroffene Leute gehen K.o. (Cartoon), 🚑 ein Krankenwagen holt sie ab","🚨 Fahndungssterne bei Angriffen, Polizist umhauen = 3 Sterne","📬 Neue Handy-App Post: Vorladung vom Amtsgericht mit echtem Termin","⚖️ Gerichtssaal mit Richterin und Staatsanwalt: Geldstrafe oder Haft – Termin verpasst = doppelte Strafe, dann Haftbefehl","🔒 Knast mit Zelle, Restzeit und Kaution"]}];
+{n:78,d:"12.12.2026",neu:["💫 Getroffene Leute gehen K.o. (Cartoon), 🚑 ein Krankenwagen holt sie ab","🚨 Fahndungssterne bei Angriffen, Polizist umhauen = 3 Sterne","📬 Neue Handy-App Post: Vorladung vom Amtsgericht mit echtem Termin","⚖️ Gerichtssaal mit Richterin und Staatsanwalt: Geldstrafe oder Haft – Termin verpasst = doppelte Strafe, dann Haftbefehl","🔒 Knast mit Zelle, Restzeit und Kaution"]},
+{n:79,d:"12.12.2026",neu:["⏱️ Quaxi spielt weiter, auch wenn die App zu ist: beim Zurückkommen wird nachgerechnet, was er gemacht hat (bis 24 Std.)","🎯 Dein Auftrag bleibt gespeichert (z. B. Angeln, Pakete, Mine) – nach 3 Std. sucht er sich eigene Abenteuer","⭐ Spürbar mehr Erfahrung, Taler und Funde in der Zeit, in der du weg bist; nachts schläft er, Lieferjob nur 7–19 Uhr","📱 Klappt auch, wenn die App nur im Hintergrund war"]}];
 const V=VERSIONS[VERSIONS.length-1];
 const $=id=>document.getElementById(id);
 if(!window.THREE){$("lp").textContent="Die 3D-Grafik konnte nicht geladen werden. Bitte später nochmal öffnen.";return}
@@ -1726,7 +1727,7 @@ const vHtml=v=>"<p><b>Version "+v.n+"</b> · "+v.d+"</p><ul>"+v.neu.map(x=>"<li>
 $("bNew").onclick=()=>$("dNew").classList.add("on");$("bClose").onclick=()=>$("dNew").classList.remove("on");
 /* ----- Start ----- */
 if(G.quest&&G.quest.t==="find"&&G.quest.at&&!G.inv[G.quest.item])placeLost(G.quest);
-hud();voiceBtn();diaBtn();{const L0=$("load");L0.style.transition="opacity .5s";L0.style.opacity="0";L0.style.pointerEvents="none";L0.id="loadOut";setTimeout(()=>L0.remove(),550)}away();
+hud();voiceBtn();diaBtn();{const L0=$("load");L0.style.transition="opacity .5s";L0.style.opacity="0";L0.style.pointerEvents="none";L0.id="loadOut";setTimeout(()=>L0.remove(),550)}setTimeout(()=>away(),0);
 if(G.seenV!==V.n){G.seenV=V.n;window.QX_NEWPEND=1;save()}
 setTimeout(()=>say(frog,"Quaak! Ich gehe auf Entdeckungstour."),600);
 let t0=performance.now(),clock=0,saveT=0;
@@ -5541,6 +5542,58 @@ function phPost(){const C=G.court;for(const p of G.post)p.read=true;try{phBadge(
  if((/(schie(ß|ss)|knall|baller|abknall|umhau|hau .* um|t(ö|oe)t|kill|umbring|erschie|angreif|abschie)/.test(t)||/\bgreif\w* .*\ban\b/.test(t))&&!/(tier|fuchs|zombie|wolf|b(ä|ae)r|wildschwein|schie(ß|ss)stand|fliege|insekt)/.test(t)){const n=qbNpc(t);if(n)return R("angreifen",{person:n.name},"Okay …")}
  return await _qc78(raw)}}
 window.QX_KO={koStep,ctStep:dt=>ctStep(dt),KOT,npcKO,npcHurt,ambCall,attackNpc,CT,ctGo,ctTick,ctBuild,jailStart,jailEnd,jailBail,phPost,ctVerdict};
+/* ===== V79: Quaxi lebt weiter, auch wenn die App zu ist (Auftrag merken + nachrechnen) ===== */
+const OFFP={
+ fish:{l:"🎣 Angeln",xp:5},mine:{l:"⛏️ In der Mine graben",xp:6},job:{l:"📦 Pakete ausliefern",xp:4},gym:{l:"🏋️ Trainieren",xp:5},bugs:{l:"👅 Fliegen fangen",xp:4},
+ jungle:{l:"🌴 Dschungel erkunden",xp:5},explore:{l:"🧭 Entdecken",xp:5},island:{l:"🏝️ Schatzinsel",xp:6},farm:{l:"🌾 Bauernhof",xp:4},beach:{l:"🐚 Strand",xp:4},
+ rest:{l:"😴 Ausruhen",xp:1},home:{l:"🏠 Daheim",xp:1},city:{l:"🏙️ Stadtbummel",xp:3},harbor:{l:"⚓ Hafen",xp:4},village:{l:"🏘️ Dorf",xp:3},firma:{l:"🏭 Firma",xp:4},bike:{l:"🚲 Radfahren",xp:4},mix:{l:"🎲 Eigene Abenteuer",xp:5}};
+function offAct(o){if(!o)return null;if(o.name==="aktion"&&o.args&&OFFP[o.args.id])return o.args.id;if(o.name==="ernten")return"farm";if(o.name==="tauchen")return"fish";return null}
+/* Aufträge des Spielers merken (Chat und Aufgaben-App) */
+let QBUSER=0;
+{const _qr79=qbRun;qbRun=async function(name,args){try{if(QBUSER>0&&!window.QX_QBDRY){const o={name,args:args||{}};if(name==="selbst_entscheiden"){delete G.order}else if(offAct(o)){G.order={name,args:args||{},t:Date.now(),lbl:OFFP[offAct(o)].l}}}}catch(e){}return _qr79(name,args)}}
+{const _qc79=qbChat;qbChat=async function(t){QBUSER++;try{return await _qc79(t)}finally{QBUSER--}}}
+{const _tr79=taskRun;taskRun=async function(lab,tool,args){QBUSER++;try{return await _tr79(lab,tool,args)}finally{QBUSER--}}}
+/* Nachrechnen: was hat Quaxi gemacht, während die App zu war? */
+function offSim(min){const res={min,acts:{},xp:0,money:0,items:{},ate:0,depth0:G.depth||0,lv0:level().l,orderMin:0};const startT=Date.now()-min*6e4;let act=offAct(G.order)||"mix",left=G.order?Math.max(0,180-((G.order.off||0))):0;
+ const add=(id,n)=>{if(n>0){G.inv[id]=(G.inv[id]||0)+n;res.items[id]=(res.items[id]||0)+n}};const pay=n=>{if(n<=0)return;if(G.cur){G.money+=n;res.money+=n}else add("coin",Math.max(1,Math.round(n/10)))};
+ let sat=G.sat==null?80:G.sat,th=G.thirst==null?80:G.thirst;
+ for(let i=0;i<min;i++){const t=new Date(startT+i*6e4),h=t.getHours();let a=act;
+  if(G.order&&a!=="mix"){if(left>0){left--;res.orderMin++;G.order.off=(G.order.off||0)+1}else a="mix"}
+  if(a==="mix"){const r=(i*7919+h*31)%10;a=["bugs","explore","jungle","fish","beach","farm","bugs","mine","harbor","city"][r]}
+  if(h>=23||h<6){if(!(a==="job"))a=a==="mine"?"mine":"rest"}
+  if(a==="job"&&(h<7||h>=19))a="rest";
+  res.acts[a]=(res.acts[a]||0)+1;const lv=level().l;const xp=(OFFP[a]||OFFP.mix).xp*.6*(1+lv*.1);G.xp+=xp;res.xp+=xp;
+  const R=Math.random();
+  if(a==="fish"){if(R<.18)add(R<.01?"hecht":R<.08?"barsch":"felchen",1)}
+  else if(a==="mine"){if(R<.06){G.depth=(G.depth||0)+.5}if(R<.25)add("stone",1);else if(R<.31&&(G.depth||0)>=5)add("coal",1);else if(R<.34)add("ore",1);else if(R<.345&&(G.depth||0)>=12)add("gem",1);else if(R<.3467&&(G.depth||0)>=25)add("diamond",1)}
+  else if(a==="job"){if(i%5===0)pay(9+Math.floor(Math.random()*5)+(G.inv.bike?4:0))}
+  else if(a==="jungle"||a==="explore"||a==="island"){if(R<.03)add("coin",1+Math.floor(Math.random()*3));else if(R<.035)add(["shell","key","map","gem"][Math.floor(Math.random()*4)],1)}
+  else if(a==="beach"){if(R<.1)add("shell",1)}
+  else if(a==="farm"){if(R<.04)pay(6)}
+  else if(a==="gym"){G.fit=Math.min(100,(G.fit||0)+.05)}
+  else if(a==="bugs"){G.stats.bugs=(G.stats.bugs||0)+(R<.6?1:0)}
+  else if(a==="rest"||a==="home"){sat+=0;th+=0}
+  sat-=a==="rest"?.03:.07;th-=a==="rest"?.04:.1;
+  if(sat<35||th<30){const c=8;if(G.cur&&G.money>=c){G.money-=c;res.money-=c;sat=85;th=90;res.ate++}else if((G.inv.felchen||0)>0){G.inv.felchen--;sat=75;th=Math.max(th,60);res.ate++}else{sat=Math.max(sat,20);th=Math.max(th,20)}}}
+ G.sat=Math.max(10,Math.min(100,sat));G.thirst=Math.max(10,Math.min(100,th));res.lv1=level().l;res.depth1=G.depth||0;return res}
+function offShow(r){const fmt=m=>m>=60?Math.floor(m/60)+" Std. "+(m%60?Math.round(m%60)+" Min.":""):Math.round(m)+" Min.";
+ const acts=Object.entries(r.acts).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([a,m])=>"<li>"+(OFFP[a]||OFFP.mix).l+" · "+fmt(m)+"</li>").join("");
+ const it=Object.entries(r.items).map(([id,n])=>(ITEMS[id]?ITEMS[id][0]+" "+n+"× "+ITEMS[id][1]:id+" "+n)).join(", ");
+ $("awayTxt").innerHTML="<p>Quaxi hat <b>"+fmt(r.min)+"</b> allein weitergespielt"+(G.order?" und an deinem Auftrag <b>"+G.order.lbl+"</b> gearbeitet":"")+":</p><ul>"+acts+"</ul>"+
+  "<p>⭐ +"+Math.round(r.xp)+" Erfahrung"+(r.lv1>r.lv0?" · <b>Level "+r.lv0+" → "+r.lv1+"!</b>":"")+(r.money?" · 💰 "+(r.money>0?"+":"")+r.money+" Taler":"")+(r.depth1>r.depth0?" · ⛏️ "+r.depth0.toFixed(1)+" → "+r.depth1.toFixed(1)+" m tief":"")+(r.ate?" · 🍽️ "+r.ate+"× gegessen":"")+"</p>"+
+  (it?"<p>🎒 Gefunden: "+it+"</p>":"")+(G.order&&r.orderMin<r.min&&(G.order.off||0)>=180?"<p>Nach 3 Stunden an deinem Auftrag hat er sich eigene Abenteuer gesucht.</p>":"")+(G.order?"<p>Er macht jetzt weiter mit: <b>"+G.order.lbl+"</b>. Sag ihm einfach was anderes, wenn du willst.</p>":"");
+ $("dAway").classList.add("on")}
+function offRun(from){if(G.trip||(typeof CT!=="undefined"&&CT.on)||(typeof BA!=="undefined"&&BA.on)||(typeof PK!=="undefined"&&PK.on))return false;const min=Math.floor(Math.min(24*60,(Date.now()-from)/6e4));if(min<1)return false;
+ const r=offSim(min);try{hud()}catch(e){}if(r.lv1>r.lv0){try{banner("LEVEL "+r.lv1+"!")}catch(e){}}if(min>=2)offShow(r);else toast("⏱️ Quaxi hat 1 Min. weitergespielt · +"+Math.round(r.xp)+" EP");
+ try{diary("Während du weg warst: "+Math.round(min)+" Min. gespielt, +"+Math.round(r.xp)+" EP")}catch(e){}
+ if(G.order){const o=G.order;setTimeout(()=>{try{if(!INS&&!G.trip)qbRun(o.name,o.args)}catch(e){}},1600)}if(G.order)G.order.off=0;G.hideAt=0;try{save()}catch(e){}return r}
+away=function(){try{if(!G.seenV)return;offRun(G.hideAt||G.last||Date.now())}catch(e){console.warn(e)}};
+document.addEventListener("visibilitychange",()=>{try{if(document.hidden){G.hideAt=Date.now();save()}else if(G.hideAt){const f=G.hideAt;G.hideAt=0;if(Date.now()-f>=60000)offRun(f)}}catch(e){console.warn(e)}});
+window.addEventListener("pagehide",()=>{try{if(!G.hideAt)G.hideAt=Date.now();save()}catch(e){}});
+/* Auftrag auch im Spiel beibehalten: wenn Quaxi nichts zu tun hat, nimmt er den Auftrag wieder auf */
+setInterval(()=>{try{if(!G.order||document.hidden||G.trip||INS||(typeof CT!=="undefined"&&CT.on)||(typeof BA!=="undefined"&&BA.on)||(typeof PK!=="undefined"&&PK.on))return;if(G.play)return;if(!F.mode&&(!Q.path||!Q.path.length)&&!Q.target){qbRun(G.order.name,G.order.args)}}catch(e){}},45000);
+window.QX_OFF={offSim,offRun,offAct,OFFP};
+{const st=document.createElement("style");st.textContent="body:has(.dlg.on) #povBtn{display:none}";document.head.appendChild(st)}
 
 
 window.QX44={HSH,hsBook,hsEnd,hsAvail,XM,xmGo,xmBuy,xmOpen,xmSeason,xmBuild,XMSPOT,XMC,TKS,LMX,tourReq,tourEnd,tourHere,tourOpen,buildTour,lm64,btLive,btNext,phKultur,get TOUR(){return TOUR},get HELA(){return HELA},navBoat,navBoatPlan,navBoatK,wPath,navIsle,BRET:()=>BRET,EV,EVV,BANDS,evAttend,evLeave,evLive,evNext,evAt,evStage,phEvents,evG,evPosters,get EVMU(){return EVMU},SD,stWatch,stTrain,stPlay,stLeave,stStartMatch,phFussball,fbG,fixtures,liveFix,STC,NV:()=>NV,navStart,navStop,navPlaces,phNavi,get MAR(){return MAR},mrStart,mrDinner,mrTour,phMarina,mrG,MRD,mrFleetShow,makeJetski,makeSpeedboat,makeSailYacht,makeMotorYacht,makeSuperYacht,makeHeli,get DV(){return DV},diveEnter,diveLeave,dvBuild,phBoerse,mkDetail,mkBuy,mkSell,get MK(){return MK},mkG,get CR(){return CR},get IPEOPLE(){return IPEOPLE},crimeGo,robStart,wpG,wpDraw,courierOrder,get COURIER(){return COURIER},phOnline,flatB,ruleChat:t=>ruleChat(t),get BUNK(){return BUNK},bunkEnter,bunkLeave,bunkTrans,hwPanel,hwG,get PH(){return PHM},buildPH,goInside,get LIMO(){return LIMO},limoGo,bookJet,limoMesh,get frog(){return frog},get plane(){return plane},get cam(){return cam},shopWindows,get TERM(){return TERM},termGo,get CAB(){return CAB},cabAct,setCabCam:v=>CABCAM=v,tripPh:()=>tripPh(),airTalk:n=>airTalk(n),npcBy,FW2:()=>FW2,lkwState,SCR,get FW(){return FW},firmaGate,shiftNow,firmaPhase,get G(){return G},get INS(){return INS},get F(){return F},Q,frog,QXB,bldgOf,goBldg,doorEnter,leaveInside,phHealth,phClose,drawMap,tw,setLife(v){lifeCD=v}};
