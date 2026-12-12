@@ -397,7 +397,8 @@ const VERSIONS=[
 {n:78,d:"12.12.2026",neu:["💫 Getroffene Leute gehen K.o. (Cartoon), 🚑 ein Krankenwagen holt sie ab","🚨 Fahndungssterne bei Angriffen, Polizist umhauen = 3 Sterne","📬 Neue Handy-App Post: Vorladung vom Amtsgericht mit echtem Termin","⚖️ Gerichtssaal mit Richterin und Staatsanwalt: Geldstrafe oder Haft – Termin verpasst = doppelte Strafe, dann Haftbefehl","🔒 Knast mit Zelle, Restzeit und Kaution"]},
 {n:79,d:"12.12.2026",neu:["⏱️ Quaxi spielt weiter, auch wenn die App zu ist: beim Zurückkommen wird nachgerechnet, was er gemacht hat (bis 24 Std.)","🎯 Dein Auftrag bleibt gespeichert (z. B. Angeln, Pakete, Mine) – nach 3 Std. sucht er sich eigene Abenteuer","⭐ Spürbar mehr Erfahrung, Taler und Funde in der Zeit, in der du weg bist; nachts schläft er, Lieferjob nur 7–19 Uhr","📱 Klappt auch, wenn die App nur im Hintergrund war"]},
 {n:80,d:"12.12.2026",neu:["💬 Gespräche hängen nicht mehr: dieselbe Figur höchstens 2× in 3 Min., keine wiederholten Sätze, alle laufen nach spätestens 14 s weiter","🌤️ Echte Wetter-App: dein Standort automatisch, Städte suchen, stündlich, 7 Tage, Wind, Sonne – und das Wetter in Quaxis Welt kommt von deinem Ort","📌 Auftrag für die Abwesenheit nur, wenn du ihn festlegst („wenn ich weg bin, geh angeln“ oder 📌 in der Aufgaben-App) – sonst spielt Quaxi frei"]},
-{n:81,d:"12.12.2026, 18:41",neu:["💾 Spielstand sicherer: zweite Kopie im Gerät, dauerhafter Speicher","🔗 Neu im Menü: Spielstand sichern – Link teilen und überall zurückholen","🌳 Bäume, Palmen, Büsche, Felsen und Blumen aus dem Natur-Paket","⚠️ Hinweis, wenn du in einem App-Fenster spielst, das nicht dauerhaft speichert"]}];
+{n:81,d:"12.12.2026, 18:41",neu:["💾 Spielstand sicherer: zweite Kopie im Gerät, dauerhafter Speicher","🔗 Neu im Menü: Spielstand sichern – Link teilen und überall zurückholen","🌳 Bäume, Palmen, Büsche, Felsen und Blumen aus dem Natur-Paket","⚠️ Hinweis, wenn du in einem App-Fenster spielst, das nicht dauerhaft speichert"]},
+{n:82,d:"12.12.2026, 18:55",neu:["📖 Hauptgeschichte: Rettet den Froschteich vor Baron Beton","🔰 7 Teich-Siegel (eins pro Kapitel), jedes gibt dauerhaft +5 % Taler und einen neuen Rang","💰 Teich-Fonds: spende Taler für die große Abstimmung im Rathaus – mit Finale und Teichfest","💬 Frag Quaxi „was ist meine Mission?“ – Menü ☰ → Geschichte"]}];
 const V=VERSIONS[VERSIONS.length-1];
 const $=id=>document.getElementById(id);
 if(!window.THREE){$("lp").textContent="Die 3D-Grafik konnte nicht geladen werden. Bitte später nochmal öffnen.";return}
@@ -5742,6 +5743,58 @@ setTimeout(()=>{try{if(sessionStorage.getItem("qxRestored")==="1"){sessionStorag
  if(level().l>=3&&Date.now()-(G.svLast||0)>2*864e5&&!sessionStorage.getItem("qxSvRem")){sessionStorage.setItem("qxSvRem","1");setTimeout(()=>{try{toast("💾 Tipp: Sichere deinen Spielstand-Link (Menü ☰ → Spielstand sichern)")}catch(e){}},60000)}}catch(e){}},5000);
 {const _qs81=qbChat;qbChat=function(t){if(/(spiel ?stand|fortschritt|speicher)/i.test(t||"")&&/(sicher|speicher|link|lad|zurück|backup|übertrag|wiederher)/i.test(t||"")){try{svOpen()}catch(e){}return}return _qs81.apply(this,arguments)}}
 window.QX_SAVE={svEncode,svDecode,svLink,svOpen,svIdbGet,lvOf};
+/* ===== V82: Hauptgeschichte „Rettet den Froschteich“ (Mission, Teich-Siegel, Teich-Fonds, Finale) ===== */
+const STORY={
+ intro:{e:"🐸",t:"Quaxis große Mission",p:["Opa Quak kommt aufgeregt angehüpft: „Quaxi! Baron Beton, der reichste Kröterich im Land, will unseren Froschteich zuschütten und einen riesigen Parkplatz draufbauen!“","„Nur wer 7 Teich-Siegel sammelt und 5000 Taler im Teich-Fonds hat, kann im Rathaus die große Abstimmung gewinnen und den Teich für immer retten.“","Jedes geschaffte Kapitel bringt ein Teich-Siegel 🔰 und macht Quaxi stärker: mehr Taler für alles, neue Titel und am Ende das große Teichfest."]},
+ ch:[
+ {s:"Neu im Dorf",in:"Zuerst brauchst du Freunde und Mut. Erkunde den Dschungel und das Froschdorf.",out:"Die Dorfbewohner kennen dich jetzt. „Der Kleine hat Mumm“, sagt Bauer Hinnerk. Das erste Teich-Siegel gehört dir!"},
+ {s:"Teich-Sparer",in:"Ohne Taler kein Teich-Fonds. Finde den Hafen und verdien dein erstes Geld.",out:"Marta am Hafen staunt: „Du arbeitest ja für zwei!“ Du hast gelernt, wie man Taler verdient. Zweites Siegel!"},
+ {s:"Urkunden-Sucher",in:"Opa Quak erinnert sich: Tief in der Mine liegt die alte Teich-Urkunde. Grab danach!",out:"In 10 Metern Tiefe findest du eine rostige Kiste – die alte Teich-Urkunde! Sie beweist: Der Teich gehört den Fröschen. Drittes Siegel!"},
+ {s:"Dorfheld",in:"Baron Beton erzählt überall, Frösche seien faul. Zeig allen, dass das nicht stimmt!",out:"Du lieferst Päckle aus, hältst Zombies fern und sparst fleißig. Das ganze Dorf redet von dir. Viertes Siegel!"},
+ {s:"Stimmberechtigt",in:"Abstimmen darf nur, wer im Ort wohnt. Du brauchst ein eigenes Zuhause!",out:"Mit deinem eigenen Haus bist du jetzt offiziell Bürger von Palmhafen – und darfst abstimmen. Fünftes Siegel!"},
+ {s:"Unterschriften-Sammler",in:"Der Baron hat Freunde in aller Welt. Du auch! Flieg in andere Städte und sammle Unterschriften.",out:"Aus 3 Städten kommen Unterstützer-Briefe. Sogar die Zeitung schreibt über den mutigen Frosch. Sechstes Siegel!"},
+ {s:"Froschkönig",in:"Letzte Vorbereitung vor der großen Abstimmung: Werde der stärkste Frosch, den Palmhafen je gesehen hat.",out:"Alle 7 Teich-Siegel sind deins! Jetzt fehlt nur noch der volle Teich-Fonds für die Abstimmung im Rathaus."}],
+ fin:{e:"🎉",t:"Der Teich ist gerettet!",p:["Im Rathaus ist es mucksmäuschenstill. Dann die Verkündung: „Der Froschteich bleibt – für immer!“","Baron Beton grummelt und zieht beleidigt ab. Das ganze Dorf feiert das große Teichfest mit Musik, Seerosen-Laternen und Fliegen-Kuchen.","Quaxi ist jetzt Ehrenbürgermeister von Palmhafen. Aber das Abenteuer geht weiter: Jede Woche wartet ein neuer Rekord!"]}};
+const FUNDGOAL=5000,TITLES=["Neuling","Dorffrosch","Teich-Sparer","Urkunden-Finder","Dorfheld","Bürger","Weltenbummler","Teich-Retter","Ehrenbürgermeister"];
+function stG(){G.story=G.story||{seen:{},fund:0,fin:0};return G.story}
+const seals=()=>Math.min(7,G.chap||0);
+function stTitle(){const S=stG();return S.fin?TITLES[8]:TITLES[Math.min(7,seals())]}
+function stDlg(e,t,paras,btns){let d=$("dStory");if(!d){d=document.createElement("div");d.id="dStory";d.className="dlg";document.body.appendChild(d)}
+ d.innerHTML='<div class="box" style="max-width:430px;text-align:left"><div style="font-size:46px;text-align:center">'+e+'</div><h2 style="text-align:center;margin:4px 0 8px">'+t+'</h2>'+paras.map(p=>'<p style="font-size:15px;line-height:1.4;margin:8px 0">'+p+'</p>').join("")+'<div id="stB"></div></div>';
+ const B=$("stB");(btns||[["Los geht's! 🐸",()=>{}]]).forEach(([l,f])=>{const b=document.createElement("button");b.className="mbtn";b.textContent=l;b.onclick=()=>{d.classList.remove("on");try{f()}catch(e){}};B.appendChild(b)});d.classList.add("on")}
+function sealBar(){let s="";for(let i=0;i<7;i++)s+=i<seals()?"🔰":"▫️";return s}
+function fundBar(){const S=stG(),p=Math.min(1,S.fund/FUNDGOAL);return'<div style="background:#0b1611;border-radius:8px;height:14px;overflow:hidden;border:1px solid #345a48"><div style="height:100%;width:'+(p*100).toFixed(1)+'%;background:linear-gradient(90deg,#3fae5a,#9be07a)"></div></div><small>💰 Teich-Fonds: '+S.fund+' / '+FUNDGOAL+' Taler</small>'}
+function stDonate(n){const S=stG();if(!G.cur||G.money<=0){toast("Du hast noch keine Taler zum Spenden.");return false}n=Math.min(n,G.money,FUNDGOAL-S.fund);if(n<=0){toast("Der Teich-Fonds ist schon voll!");return false}G.money-=n;S.fund+=n;gain(Math.round(n/10));toast("💚 "+n+" Taler für den Teich-Fonds · "+S.fund+"/"+FUNDGOAL);say(frog,pick(["Für unsern Teich!","Jeder Taler zählt!","Baron Beton, pass auf!"]));try{hud()}catch(e){}save();stCheckFin();return true}
+function stCheckFin(){const S=stG();if(S.fin||seals()<7||S.fund<FUNDGOAL)return;S.fin=Date.now();save();banner("🎉 DER TEICH IST GERETTET!");reward(3000,0,"Teich gerettet");setTimeout(()=>stDlg(STORY.fin.e,STORY.fin.t,STORY.fin.p),1200);diary&&diary("Der Froschteich ist gerettet! Ich bin jetzt Ehrenbürgermeister.")}
+function stOpen(){const S=stG();const c=Math.min(G.chap||0,6);const C=STORY.ch[c];const g=typeof nextGoal==="function"?nextGoal():null;
+ const paras=['<b>Rang:</b> '+stTitle()+' · <b>Siegel:</b> '+sealBar(),
+  S.fin?"🎉 Du hast den Froschteich gerettet! Halte jetzt Rekorde und sammle alles im Sammelbuch.":(seals()<7?'<b>Kapitel '+(c+1)+': „'+C.s+'“</b><br>'+C.in+(g?'<br>👉 Nächstes Ziel: <b>'+g.t+'</b> ('+gv(g)+'/'+g.m+')':''):"<b>Großes Finale:</b> Fülle den Teich-Fonds, dann gewinnt Quaxi die Abstimmung im Rathaus!"),
+  fundBar(),'<small>🔰 Jedes Siegel gibt dauerhaft +5 % Taler (jetzt +'+seals()*5+' %).</small>'];
+ const btns=[];if(!S.fin&&G.cur&&G.money>0){btns.push(["💰 100 Taler spenden",()=>{stDonate(100);setTimeout(stOpen,300)}]);if(G.money>=500)btns.push(["💰 500 Taler spenden",()=>{stDonate(500);setTimeout(stOpen,300)}])}
+ btns.push(["🎯 Zu den Zielen",()=>{try{openMenu();showP("mGoalP");drawGoals()}catch(e){}}]);btns.push(["Schließen",()=>{}]);
+ stDlg("📖","Rettet den Froschteich",paras,btns)}
+/* Siegel-Bonus auf alle Taler */
+{const _pay82=pay;pay=function(n,why){const b=seals();if(b&&n>0)n=Math.round(n*(1+.05*b));return _pay82(n,why)}}
+/* Kapitelwechsel erkennen: Geschichte erzählen */
+{let lastC=null;const _gs82=goalStep;goalStep=function(dt){const a=G.chap||0;_gs82(dt);const b=G.chap||0;if(lastC===null){lastC=b;return}
+ if(b>lastC){const S=stG();for(let i=lastC;i<b&&i<7;i++){if(S.seen["o"+i])continue;S.seen["o"+i]=1;const done=STORY.ch[i],nx=STORY.ch[i+1];
+   setTimeout(()=>{banner("🔰 TEICH-SIEGEL "+(i+1)+"/7");stDlg("🔰","Teich-Siegel "+(i+1)+" von 7",[done.out,nx?"<b>Nächstes Kapitel: „"+nx.s+"“</b><br>"+nx.in:"Jetzt nur noch den Teich-Fonds füllen!",'<small>Neuer Rang: '+stTitle()+' · Taler-Bonus jetzt +'+seals()*5+' %</small>'],[["Weiter! 🐸",()=>{}],["📖 Geschichte",stOpen]])},1800)}
+  save();stCheckFin()}lastC=b}}
+/* Ziel-Anzeige: Siegel davor */
+{const _gp82=goalPill;goalPill=function(){_gp82();try{const el=$("goal");if(el&&!/^🔰/.test(el.textContent)){const t="🔰"+seals()+"/7 · "+el.textContent;el.textContent=t;GOALTXT=t}}catch(e){}}}
+/* Startmenü: Geschichte */
+try{const ref=$("mGoals");if(ref&&!$("mStory")){const b=document.createElement("button");b.className="mbtn";b.id="mStory";b.innerHTML="📖 Geschichte: Rettet den Froschteich<small>Deine Mission, Teich-Siegel und Teich-Fonds</small>";b.onclick=()=>{closeMenu();stOpen()};ref.before(b)}}catch(e){}
+/* Chat */
+{const _qs82=qbChat;qbChat=function(t){const s=(t||"").toLowerCase();
+ if(/(mission|geschichte|story|sinn (des|vom|von dem) spiel|was ist (das|mein) ziel|worum geht|was soll ich (hier )?(machen|tun)|teich.?siegel|baron)/.test(s)){stOpen();return}
+ const m=s.match(/spend\w*\s*(\d+)?/);if(m&&/(spend)/.test(s)){stDonate(parseInt(m[1]||"100",10));return}
+ return _qs82.apply(this,arguments)}}
+/* Aufgaben-App */
+{const _qr82=qbRun;qbRun=function(name,args){if(name==="geschichte"){args=args||{};if(args.spende)stDonate(+args.spende);else stOpen();return true}return _qr82.apply(this,arguments)}}
+try{TASKS.unshift({c:"📖 Geschichte",l:[["📖 Mission anzeigen","geschichte",{}],["💰 100 Taler spenden","geschichte",{spende:100}],["💰 500 Taler spenden","geschichte",{spende:500}]]})}catch(e){}
+/* Einstieg: Mission einmal erzählen (auch für bestehende Spielstände) */
+setTimeout(()=>{try{const S=stG();if(S.seen.intro)return;const go=()=>{if(MENUON||document.querySelector(".dlg.on")){setTimeout(go,4000);return}S.seen.intro=1;save();stDlg(STORY.intro.e,STORY.intro.t,STORY.intro.p.concat(G.chap?['Du hast schon <b>'+seals()+' von 7 Siegeln</b> – weiter so!']:[]),[["Ich rette den Teich! 🐸",()=>{try{say(frog,"Baron Beton, ned mit mir!")}catch(e){}}],["📖 Mehr dazu",stOpen]])};go()}catch(e){}},6000);
+window.QX_STORY={STORY,stOpen,stDonate,stCheckFin,seals,stTitle,FUNDGOAL};
 
 
 window.QX44={HSH,hsBook,hsEnd,hsAvail,XM,xmGo,xmBuy,xmOpen,xmSeason,xmBuild,XMSPOT,XMC,TKS,LMX,tourReq,tourEnd,tourHere,tourOpen,buildTour,lm64,btLive,btNext,phKultur,get TOUR(){return TOUR},get HELA(){return HELA},navBoat,navBoatPlan,navBoatK,wPath,navIsle,BRET:()=>BRET,EV,EVV,BANDS,evAttend,evLeave,evLive,evNext,evAt,evStage,phEvents,evG,evPosters,get EVMU(){return EVMU},SD,stWatch,stTrain,stPlay,stLeave,stStartMatch,phFussball,fbG,fixtures,liveFix,STC,NV:()=>NV,navStart,navStop,navPlaces,phNavi,get MAR(){return MAR},mrStart,mrDinner,mrTour,phMarina,mrG,MRD,mrFleetShow,makeJetski,makeSpeedboat,makeSailYacht,makeMotorYacht,makeSuperYacht,makeHeli,get DV(){return DV},diveEnter,diveLeave,dvBuild,phBoerse,mkDetail,mkBuy,mkSell,get MK(){return MK},mkG,get CR(){return CR},get IPEOPLE(){return IPEOPLE},crimeGo,robStart,wpG,wpDraw,courierOrder,get COURIER(){return COURIER},phOnline,flatB,ruleChat:t=>ruleChat(t),get BUNK(){return BUNK},bunkEnter,bunkLeave,bunkTrans,hwPanel,hwG,get PH(){return PHM},buildPH,goInside,get LIMO(){return LIMO},limoGo,bookJet,limoMesh,get frog(){return frog},get plane(){return plane},get cam(){return cam},shopWindows,get TERM(){return TERM},termGo,get CAB(){return CAB},cabAct,setCabCam:v=>CABCAM=v,tripPh:()=>tripPh(),airTalk:n=>airTalk(n),npcBy,FW2:()=>FW2,lkwState,SCR,get FW(){return FW},firmaGate,shiftNow,firmaPhase,get G(){return G},get INS(){return INS},get F(){return F},Q,frog,QXB,bldgOf,goBldg,doorEnter,leaveInside,phHealth,phClose,drawMap,tw,setLife(v){lifeCD=v}};
