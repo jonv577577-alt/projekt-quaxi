@@ -398,7 +398,8 @@ const VERSIONS=[
 {n:79,d:"12.12.2026",neu:["⏱️ Quaxi spielt weiter, auch wenn die App zu ist: beim Zurückkommen wird nachgerechnet, was er gemacht hat (bis 24 Std.)","🎯 Dein Auftrag bleibt gespeichert (z. B. Angeln, Pakete, Mine) – nach 3 Std. sucht er sich eigene Abenteuer","⭐ Spürbar mehr Erfahrung, Taler und Funde in der Zeit, in der du weg bist; nachts schläft er, Lieferjob nur 7–19 Uhr","📱 Klappt auch, wenn die App nur im Hintergrund war"]},
 {n:80,d:"12.12.2026",neu:["💬 Gespräche hängen nicht mehr: dieselbe Figur höchstens 2× in 3 Min., keine wiederholten Sätze, alle laufen nach spätestens 14 s weiter","🌤️ Echte Wetter-App: dein Standort automatisch, Städte suchen, stündlich, 7 Tage, Wind, Sonne – und das Wetter in Quaxis Welt kommt von deinem Ort","📌 Auftrag für die Abwesenheit nur, wenn du ihn festlegst („wenn ich weg bin, geh angeln“ oder 📌 in der Aufgaben-App) – sonst spielt Quaxi frei"]},
 {n:81,d:"12.12.2026, 18:41",neu:["💾 Spielstand sicherer: zweite Kopie im Gerät, dauerhafter Speicher","🔗 Neu im Menü: Spielstand sichern – Link teilen und überall zurückholen","🌳 Bäume, Palmen, Büsche, Felsen und Blumen aus dem Natur-Paket","⚠️ Hinweis, wenn du in einem App-Fenster spielst, das nicht dauerhaft speichert"]},
-{n:82,d:"12.12.2026, 18:55",neu:["📖 Hauptgeschichte: Rettet den Froschteich vor Baron Beton","🔰 7 Teich-Siegel (eins pro Kapitel), jedes gibt dauerhaft +5 % Taler und einen neuen Rang","💰 Teich-Fonds: spende Taler für die große Abstimmung im Rathaus – mit Finale und Teichfest","💬 Frag Quaxi „was ist meine Mission?“ – Menü ☰ → Geschichte"]}];
+{n:82,d:"12.12.2026, 18:55",neu:["📖 Hauptgeschichte: Rettet den Froschteich vor Baron Beton","🔰 7 Teich-Siegel (eins pro Kapitel), jedes gibt dauerhaft +5 % Taler und einen neuen Rang","💰 Teich-Fonds: spende Taler für die große Abstimmung im Rathaus – mit Finale und Teichfest","💬 Frag Quaxi „was ist meine Mission?“ – Menü ☰ → Geschichte"]},
+{n:83,d:"12.12.2026, 19:22",neu:["📍 Goldener Wegweiser: Pfeil am Frosch, Lichtsäule am Ziel und Punkt auf der Minikarte","📱 Die Geschichte kommt jetzt als animierte Chat-Nachrichten von Opa Quak und Baron Beton","🔰 Siegel-Stempel mit Konfetti bei jedem geschafften Kapitel","⚙️ Wegweiser in den Optionen ein- und ausschaltbar"]}];
 const V=VERSIONS[VERSIONS.length-1];
 const $=id=>document.getElementById(id);
 if(!window.THREE){$("lp").textContent="Die 3D-Grafik konnte nicht geladen werden. Bitte später nochmal öffnen.";return}
@@ -5795,6 +5796,112 @@ try{TASKS.unshift({c:"📖 Geschichte",l:[["📖 Mission anzeigen","geschichte",
 /* Einstieg: Mission einmal erzählen (auch für bestehende Spielstände) */
 setTimeout(()=>{try{const S=stG();if(S.seen.intro)return;const go=()=>{if(MENUON||document.querySelector(".dlg.on")){setTimeout(go,4000);return}S.seen.intro=1;save();stDlg(STORY.intro.e,STORY.intro.t,STORY.intro.p.concat(G.chap?['Du hast schon <b>'+seals()+' von 7 Siegeln</b> – weiter so!']:[]),[["Ich rette den Teich! 🐸",()=>{try{say(frog,"Baron Beton, ned mit mir!")}catch(e){}}],["📖 Mehr dazu",stOpen]])};go()}catch(e){}},6000);
 window.QX_STORY={STORY,stOpen,stDonate,stCheckFin,seals,stTitle,FUNDGOAL};
+/* ===== V83: Wegweiser zum nächsten Ziel + Geschichte als animierte Chat-Nachrichten ===== */
+/* --- Wegweiser --- */
+const WP={pos:null,lbl:"",key:"",t:0,on:true};
+const BCEN={};(()=>{const acc={};for(let x=0;x<N;x+=2)for(let z=0;z<N;z+=2){const b=biome(x,z);if(!acc[b])acc[b]=[0,0,0];acc[b][0]+=x;acc[b][1]+=z;acc[b][2]++}for(const b in acc){let bx=Math.round(acc[b][0]/acc[b][2]),bz=Math.round(acc[b][1]/acc[b][2]);if(biome(bx,bz)!==b){let best=1e9;for(let x=0;x<N;x++)for(let z=0;z<N;z++)if(biome(x,z)===b){const d=(x-bx)**2+(z-bz)**2;if(d<best){best=d;BCEN[b]=[x,z]}}}else BCEN[b]=[bx,bz]}})();
+const wpNpc=id=>{const n=npcBy(id);return n&&n.mesh?n.mesh.position.clone():null};
+const wpTile=(tx,tz)=>{const v=tw(tx,tz);v.y=0;return v};
+function wpTarget(f){try{switch(f){
+ case"job":case"postin":return wpNpc((typeof JOB!=="undefined"&&JOB.to)||"pia")||wpNpc("pia");
+ case"harbor":return G.places.harbor?wpNpc("marta"):wpTile(...BCEN.harbor);
+ case"fish":return G.inv.rod?wpTile(70,SEA+6):wpNpc("kai");
+ case"mine":return wpTile(MINE[0],MINE[1]);
+ case"cars":return wpNpc("kalle");case"estate":return wpNpc("mona");case"fly":return wpNpc("tina");case"bike":return G.inv.bike?null:wpNpc("marta");
+ case"jungle":{const c=objs.filter(o=>o.alive&&(o.type==="chest"||(o.type==="bush"&&G.inv.machete&&!G.inv.pick))).sort((a,b)=>a.mesh.position.distanceTo(frog.position)-b.mesh.position.distanceTo(frog.position))[0];return c?c.mesh.position.clone().setY(0):wpTile(...BCEN.jungle)}
+ case"bugs":{const b=bugs.filter(b=>b.alive).sort((a,c)=>a.m.position.distanceTo(frog.position)-c.m.position.distanceTo(frog.position))[0];return b?b.m.position.clone().setY(0):null}
+ case"quests":{if(G.quest&&G.quest.to){const n=npcBy(G.quest.to);if(n&&n.mesh)return n.mesh.position.clone()}const n=NPCS.filter(n=>!n.shop&&!n.resident&&n.mesh).sort((a,b)=>a.mesh.position.distanceTo(frog.position)-b.mesh.position.distanceTo(frog.position))[0];return n?n.mesh.position.clone():null}
+ case"village":case"city":case"beach":case"island":return BCEN[f]?wpTile(...BCEN[f]):null;
+ case"explore":{const unk=Object.keys(PLACE).filter(b=>!G.places[b]&&b!=="water"&&(b!=="island"||G.boat)&&BCEN[b]);return unk.length?wpTile(...BCEN[unk[0]]):null}
+ case"home":{const id=["estC","estB","estA"].find(i=>G.homes&&G.homes[i]);return id&&CBLK[id]?wpTile(CBLK[id][0]+2,CBLK[id][1]+4):null}
+ case"farm":{const r=typeof nearRipe==="function"&&nearRipe();return r?wpTile(r.tx+1,r.tz+1):null}
+ }}catch(e){}return null}
+/* 3D: Lichtsäule am Ziel + Pfeil am Frosch */
+let wpBeam=null,wpArrow=null;function wpInit(){wpBeam=new T.Group();{const m=new T.Mesh(new T.CylinderGeometry(1.1,1.1,60,16,1,true),new T.MeshBasicMaterial({fog:false,color:0xffd34a,transparent:true,opacity:.3,depthWrite:false,side:T.DoubleSide}));m.position.y=30;wpBeam.add(m);
+ const d=new T.Mesh(new T.OctahedronGeometry(1.2,0),new T.MeshBasicMaterial({fog:false,color:0xffc928}));d.scale.y=1.4;d.position.y=3.2;wpBeam.add(d);wpBeam.userData.dia=d;
+ const r=new T.Mesh(new T.RingGeometry(1.1,1.5,32),new T.MeshBasicMaterial({fog:false,color:0xffd34a,transparent:true,opacity:.8,side:T.DoubleSide,depthWrite:false}));r.rotation.x=-Math.PI/2;r.position.y=.06;wpBeam.add(r);wpBeam.userData.ring=r;wpBeam.visible=false;scene.add(wpBeam)}
+wpArrow=new T.Group();{const s=new T.Shape();s.moveTo(0,1.15);s.lineTo(.62,.25);s.lineTo(.22,.25);s.lineTo(.22,-.55);s.lineTo(-.22,-.55);s.lineTo(-.22,.25);s.lineTo(-.62,.25);s.closePath();
+ const m=new T.Mesh(new T.ShapeGeometry(s),new T.MeshBasicMaterial({fog:false,color:0xffd34a,transparent:true,opacity:.92,depthWrite:false,depthTest:false,side:T.DoubleSide}));m.rotation.x=-Math.PI/2+.2;m.position.z=3.3;m.position.y=.45;m.renderOrder=999;m.scale.setScalar(1.5);wpArrow.add(m);const ol=new T.Mesh(m.geometry,new T.MeshBasicMaterial({fog:false,color:0x7a5200,transparent:true,opacity:.35,depthWrite:false,depthTest:false,side:T.DoubleSide}));ol.rotation.copy(m.rotation);ol.position.copy(m.position);ol.position.y-=.04;ol.scale.setScalar(1.75);ol.renderOrder=998;wpArrow.add(ol);wpArrow.userData.m=m;wpArrow.visible=false;scene.add(wpArrow)}}
+function wpGoalKey(){if(typeof nextGoal!=="function")return null;const g=nextGoal();if(!g||!g.f)return null;return g}
+function wpStep(dt){if(!wpBeam){if(performance.now()<8000)return;wpInit()}const g=wpGoalKey();const hide=!WP.on||!g||G.trip||INS||(typeof MENUON!=="undefined"&&MENUON)||(window.QX_CAMFIX)||frog.position.y>30;
+ if(hide){wpBeam.visible=wpArrow.visible=false;WP.pos=null;return}
+ WP.t-=dt;if(WP.t<=0||WP.key!==g.t){WP.t=2.5;WP.key=g.t;WP.pos=wpTarget(g.f);WP.lbl=g.t}
+ if(!WP.pos){wpBeam.visible=wpArrow.visible=false;return}
+ const dx=WP.pos.x-frog.position.x,dz=WP.pos.z-frog.position.z,d=Math.hypot(dx,dz);WP.dist=d;
+ wpBeam.visible=d>4;wpBeam.position.set(WP.pos.x,0,WP.pos.z);const tt=performance.now()/1000;wpBeam.userData.dia.position.y=4.5+Math.sin(tt*2.4)*.5;wpBeam.userData.dia.rotation.y=tt*1.6;wpBeam.userData.ring.scale.setScalar(1+.15*Math.sin(tt*3));
+ wpArrow.visible=d>6;wpArrow.position.set(frog.position.x,frog.position.y,frog.position.z);wpArrow.rotation.y=Math.atan2(dx,dz);wpArrow.userData.m.material.opacity=.85+.15*Math.sin(tt*4);wpArrow.userData.m.position.z=3.3+.25*Math.sin(tt*4)}
+{let _wl=0;const lp=t=>{const dt=_wl?Math.min(.1,(t-_wl)/1000):0;_wl=t;try{if(dt&&!document.hidden)wpStep(dt)}catch(e){}requestAnimationFrame(lp)};requestAnimationFrame(lp)}
+/* Ziel-Anzeige mit Entfernung */
+{const _gp83=goalPill;goalPill=function(){_gp83();try{const el=$("goal");if(el&&WP.pos&&WP.dist>6){const m=Math.round(WP.dist*1.5);const t=el.textContent.replace(/ · 📍 \d+ m$/,"")+" · 📍 "+m+" m";if(t!==el.textContent){el.textContent=t;GOALTXT=t}}}catch(e){}}}
+/* Minikarte: goldener Punkt */
+{const _dm83=drawMap;drawMap=function(){_dm83.apply(this,arguments);try{if(!WP.pos)return;const cv=$("mmap"),c=cv.getContext("2d");const[tx,tz]=tile(WP.pos);const k=cv.width/N;const big=cv.classList.contains("big");const x=(tx+.5)*k,z=(tz+.5)*k,r=big?7:Math.max(4,k*2.2);const tt=performance.now()/300;
+ c.save();c.fillStyle="#ffcf3a";c.strokeStyle="#5a3a00";c.lineWidth=2;c.beginPath();c.arc(x,z,r*(1+.18*Math.sin(tt)),0,6.283);c.fill();c.stroke();c.fillStyle="#5a3a00";c.font="bold "+Math.round(r*1.5)+"px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("!",x,z+.5);c.restore()}catch(e){}}}
+/* Optionen: Wegweiser an/aus */
+try{if(typeof OPTS!=="undefined")OPTS.push(["📍 Wegweiser zum Ziel",()=>G.opt&&G.opt.wp===0?"Aus":"An",()=>{G.opt=G.opt||{};G.opt.wp=G.opt.wp===0?1:0;WP.on=G.opt.wp!==0;save()}]);WP.on=!(G.opt&&G.opt.wp===0)}catch(e){}
+
+/* --- Geschichte als Chat-Nachrichten --- */
+const STW={opa:["👴","Opa Quak","#5aa65a"],baron:["🎩","Baron Beton","#8a6a4a"],quaxi:["🐸","Quaxi","#2f8f4a"],hinnerk:["👨‍🌾","Bauer Hinnerk","#b08a3a"],marta:["⚓","Marta","#3a7ab0"],dorf:["🏘️","Froschdorf","#7a7ab0"],news:["📰","Palmhafener Zeitung","#555"],mona:["🏠","Maklerin Mona","#b05a7a"]};
+const SCHAT={
+ intro:[["opa","Quaxi!! Gut, dass du da bisch! 😰"],["opa","Baron Beton war grad im Dorf …"],["baron","Dieser Tümpel? Weg damit! Hier kommt mein Beton-Parkplatz hin. 🚧"],["opa","Er will unseren Froschteich zuschütten!"],["quaxi","WAS?! Des lass i ned zu! 😤"],["opa","Es gibt nur einen Weg: die große Abstimmung im Rathaus."],["opa","Sammle 7 Teich-Siegel 🔰 und 5000 Taler für den Teich-Fonds 💰"],["opa","Jedes Siegel macht dich stärker: +5 % Taler und ein neuer Rang. Der goldene Pfeil 📍 zeigt dir immer den Weg!"]],
+ o:[
+  [["hinnerk","Der Kleine hat ja richtig Mumm! 💪"],["opa","Das erste Teich-Siegel gehört dir! 🔰"],["baron","Pah. Ein Siegel. Ich hab zwölf Bagger. 🚜"],["opa","Lass dich ned ärgern. Jetzt brauchen wir Taler – ab zum Hafen!"]],
+  [["marta","Du arbeitest ja für zwei! ⚓"],["opa","Siegel Nummer zwei! 🔰🔰"],["baron","Ein paar Taler … wie niedlich. 😏"],["opa","Hör zu: Tief in der Mine liegt die alte Teich-Urkunde. Grab danach!"]],
+  [["quaxi","Opa! In 10 Metern Tiefe – eine rostige Kiste! 📜"],["opa","Die Teich-Urkunde! Sie beweist: Der Teich gehört den Fröschen! 🔰🔰🔰"],["baron","WAS? Gib das sofort her! 😠"],["opa","Jetzt zeig dem ganzen Dorf, was in dir steckt."]],
+  [["news","Fleißiger Frosch liefert Päckle und vertreibt Zombies!"],["dorf","Quaxi for Bürgermeister! 🎉"],["opa","Vier Siegel! 🔰🔰🔰🔰"],["baron","Abstimmen darf nur, wer hier WOHNT. Und du wohnst im Tümpel. 😂"],["opa","Dann kaufen wir dir ein Zuhause!"]],
+  [["mona","Herzlichen Glückwunsch zum eigenen Haus! 🏠"],["opa","Jetzt bist du offiziell Bürger und darfst abstimmen! 🔰×5"],["baron","Meine Freunde in aller Welt stimmen gegen dich! 🌍"],["opa","Dann holen wir uns Unterstützer in anderen Städten. Ab zum Flughafen! ✈️"]],
+  [["news","Briefe aus aller Welt: Rettet den Froschteich! ✉️"],["opa","Sechs Siegel! Nur noch eins! 🔰×6"],["baron","Ich … ich hab immer noch mehr Geld als du!"],["opa","Werde der stärkste Frosch, den Palmhafen je gesehen hat!"]],
+  [["opa","ALLE SIEBEN SIEGEL! 🔰🔰🔰🔰🔰🔰🔰"],["baron","Das … das ist unmöglich!"],["opa","Jetzt nur noch den Teich-Fonds auf 5000 Taler füllen – dann ab ins Rathaus!"]]],
+ fin:[["news","EILMELDUNG: Abstimmung im Rathaus!"],["opa","Es ist so still, man hört die Fliegen summen …"],["dorf","„Der Froschteich bleibt – FÜR IMMER!“ 🎉🎉🎉"],["baron","Grmpf. Ich geh dann mal … 🎩💨"],["opa","Quaxi, du bist jetzt Ehrenbürgermeister von Palmhafen! 👑"],["quaxi","Teichfest! Fliegen-Kuchen für alle! 🍰"]]};
+const STCSS=document.createElement("style");STCSS.textContent=`
+#stChat{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(6,14,10,.35),rgba(6,14,10,.88));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:14px 12px calc(14px + env(safe-area-inset-bottom))}
+#stChat.on{display:flex}
+#stChat .sh{position:absolute;top:calc(14px + env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:10px;background:rgba(19,34,28,.92);border:2px solid #345a48;border-radius:16px;padding:8px 12px;color:#eaf6dc;font:800 15px Nunito,sans-serif}
+#stChat .sh small{display:block;font-weight:600;font-size:12px;color:#9cc9a8}
+#stChat .sh .sk{margin-left:auto;white-space:nowrap;background:#2a4a3a;color:#eaf6dc;border:0;border-radius:10px;padding:6px 10px;font:800 13px Nunito,sans-serif}
+#stMsgs{display:flex;flex-direction:column;gap:8px;max-height:68vh;overflow:auto;padding-top:70px}
+.stm{display:flex;align-items:flex-end;gap:8px;animation:stIn .32s cubic-bezier(.2,1.4,.4,1) both;max-width:92%}
+.stm.me{align-self:flex-end;flex-direction:row-reverse}
+.stm .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:20px;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.stm .bb{background:#f4fbef;color:#14231b;border-radius:16px 16px 16px 4px;padding:8px 12px;font:600 15px/1.35 Nunito,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.stm.me .bb{background:#bdf0a8;border-radius:16px 16px 4px 16px}
+.stm .bb b{display:block;font-size:11.5px;opacity:.65;margin-bottom:2px}
+.stm .dots{display:inline-flex;gap:4px;padding:4px 2px}.stm .dots i{width:7px;height:7px;border-radius:50%;background:#6a7a70;animation:stDot 1s infinite}.stm .dots i:nth-child(2){animation-delay:.15s}.stm .dots i:nth-child(3){animation-delay:.3s}
+#stRep{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px;min-height:46px}
+#stRep button{animation:stIn .3s both;border:0;border-radius:22px;padding:11px 16px;font:800 15px Nunito,sans-serif;background:#ffd34a;color:#3a2a00;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#stRep button.sec{background:#eaf6dc;color:#14231b}
+#stTap{position:absolute;bottom:calc(70px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#cfe8d6;font:700 12px Nunito,sans-serif;opacity:.7;pointer-events:none}
+#stSeal{position:fixed;inset:0;z-index:31;display:none;place-items:center;pointer-events:none}
+#stSeal.on{display:grid}#stSeal div{font-size:150px;filter:drop-shadow(0 10px 30px rgba(255,210,60,.7));animation:stStamp 1.4s cubic-bezier(.2,1.6,.4,1) both}
+#stSeal p{position:absolute;top:62%;left:0;right:0;text-align:center;color:#ffe27a;font:900 28px Nunito,sans-serif;text-shadow:0 3px 0 #5a3a00,0 0 20px rgba(0,0,0,.6);animation:stIn .5s .5s both}
+.stcf{position:fixed;z-index:32;top:-20px;width:10px;height:14px;border-radius:2px;pointer-events:none;animation:stFall linear forwards}
+@keyframes stIn{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes stDot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+@keyframes stStamp{0%{transform:scale(3) rotate(-30deg);opacity:0}40%{transform:scale(.9) rotate(6deg);opacity:1}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes stFall{to{transform:translateY(110vh) rotate(720deg)}}`;document.head.appendChild(STCSS);
+function stConfetti(n){const cs=["#ffd34a","#5ad06a","#ff6a8a","#6ab0ff","#ffffff","#c08aff"];for(let i=0;i<(n||70);i++){const e=document.createElement("i");e.className="stcf";e.style.left=Math.random()*100+"vw";e.style.background=cs[i%cs.length];e.style.animationDuration=(1.8+Math.random()*1.8)+"s";e.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),4500)}}
+function stBlip(hi){try{const A=window.QXAC||(window.QXAC=new (window.AudioContext||window.webkitAudioContext)());if(A.state==="suspended")return;const o=A.createOscillator(),g=A.createGain();o.type="sine";o.frequency.value=hi?880:620;g.gain.setValueAtTime(.0001,A.currentTime);g.gain.exponentialRampToValueAtTime(.06,A.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+.18);o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+.2)}catch(e){}}
+let STRUN=null;
+const STQ=[];function stChat(script,title,replies){if(window.QX_NOSTORY)return()=>{};{const o=$("stChat");if(o&&o.classList.contains("on")){STQ.push([script,title,replies]);return()=>{}}}let d=$("stChat");if(!d){d=document.createElement("div");d.id="stChat";d.innerHTML='<div class="sh"><span style="font-size:26px">📱</span><div><span id="stTitle"></span><small id="stSub"></small></div><button class="sk" id="stSkip">Überspringen ⏭</button></div><div id="stMsgs"></div><div id="stRep"></div><div id="stTap">Tippen = schneller</div>';document.body.appendChild(d)}
+ if(STRUN)STRUN.stop=true;const run={stop:false,fast:false};STRUN=run;
+ $("stTitle").textContent=title||"Froschteich-Gruppe";$("stSub").textContent="Opa Quak, Quaxi"+(script.some(m=>m[0]==="baron")?", Baron Beton":"")+" …";$("stMsgs").innerHTML="";$("stRep").innerHTML="";$("stTap").style.display="block";d.classList.add("on");
+ const close=()=>{run.stop=true;d.classList.remove("on");if(STQ.length){const n=STQ.shift();setTimeout(()=>stChat(...n),350)}};
+ d.onclick=e=>{if(e.target.closest("#stRep button")||e.target.id==="stSkip")return;run.fast=true};
+ const box=$("stMsgs");const wait=ms=>new Promise(r=>setTimeout(r,run.fast?Math.min(ms,90):ms));
+ const showReplies=()=>{$("stTap").style.display="none";(replies||[["Los geht's! 🐸",null]]).forEach(([l,f],i)=>{const b=document.createElement("button");b.textContent=l;if(i)b.className="sec";b.onclick=()=>{close();if(i===0&&!f){}try{f&&f()}catch(e){}};$("stRep").appendChild(b)})};
+ $("stSkip").onclick=()=>{run.fast=true};
+ (async()=>{for(const[who,text]of script){if(run.stop)return;const W=STW[who]||STW.opa,me=who==="quaxi";
+   const row=document.createElement("div");row.className="stm"+(me?" me":"");row.innerHTML='<div class="av" style="background:'+W[2]+'">'+W[0]+'</div><div class="bb"><b>'+W[1]+'</b><span class="dots"><i></i><i></i><i></i></span></div>';box.appendChild(row);box.scrollTop=box.scrollHeight;
+   await wait(500+Math.min(1300,text.length*22));if(run.stop)return;row.querySelector(".bb").innerHTML='<b>'+W[1]+'</b>'+text;stBlip(me);box.scrollTop=box.scrollHeight;await wait(650)}
+  if(!run.stop)showReplies()})();
+ return close}
+function stSealFx(i,then){let s=$("stSeal");if(!s){s=document.createElement("div");s.id="stSeal";document.body.appendChild(s)}s.innerHTML='<div>🔰</div><p>TEICH-SIEGEL '+(i+1)+' / 7</p>';s.classList.add("on");stConfetti(90);try{stBlip(true);setTimeout(()=>stBlip(true),180)}catch(e){}setTimeout(()=>{s.classList.remove("on");then&&then()},1900)}
+/* bisherige Story-Dialoge durch den Chat ersetzen */
+{const _dl83=stDlg;stDlg=function(e,t,paras,btns){
+ if(t===STORY.intro.t)return stChat(SCHAT.intro,"Froschteich-Gruppe",[["Ich rette den Teich! 🐸",()=>{try{say(frog,"Baron Beton, ned mit mir!")}catch(e){}}],["📖 Mission",stOpen]]);
+ if(t===STORY.fin.t){stConfetti(160);return stChat(SCHAT.fin,"🎉 Teichfest!",[["Feiern! 🎉",()=>stConfetti(120)]])}
+ const m=/^Teich-Siegel (\d) von 7$/.exec(t||"");if(m){const i=+m[1]-1;return stSealFx(i,()=>stChat(SCHAT.o[i]||[["opa","Ein neues Siegel! 🔰"]],"Froschteich-Gruppe",[["Weiter! 🐸",null],["📖 Mission",stOpen]]))}
+ return _dl83(e,t,paras,btns)}}
+window.QX_V83={WP,wpTarget,wpStep,BCEN,stChat,SCHAT,stSealFx,stConfetti};
 
 
 window.QX44={HSH,hsBook,hsEnd,hsAvail,XM,xmGo,xmBuy,xmOpen,xmSeason,xmBuild,XMSPOT,XMC,TKS,LMX,tourReq,tourEnd,tourHere,tourOpen,buildTour,lm64,btLive,btNext,phKultur,get TOUR(){return TOUR},get HELA(){return HELA},navBoat,navBoatPlan,navBoatK,wPath,navIsle,BRET:()=>BRET,EV,EVV,BANDS,evAttend,evLeave,evLive,evNext,evAt,evStage,phEvents,evG,evPosters,get EVMU(){return EVMU},SD,stWatch,stTrain,stPlay,stLeave,stStartMatch,phFussball,fbG,fixtures,liveFix,STC,NV:()=>NV,navStart,navStop,navPlaces,phNavi,get MAR(){return MAR},mrStart,mrDinner,mrTour,phMarina,mrG,MRD,mrFleetShow,makeJetski,makeSpeedboat,makeSailYacht,makeMotorYacht,makeSuperYacht,makeHeli,get DV(){return DV},diveEnter,diveLeave,dvBuild,phBoerse,mkDetail,mkBuy,mkSell,get MK(){return MK},mkG,get CR(){return CR},get IPEOPLE(){return IPEOPLE},crimeGo,robStart,wpG,wpDraw,courierOrder,get COURIER(){return COURIER},phOnline,flatB,ruleChat:t=>ruleChat(t),get BUNK(){return BUNK},bunkEnter,bunkLeave,bunkTrans,hwPanel,hwG,get PH(){return PHM},buildPH,goInside,get LIMO(){return LIMO},limoGo,bookJet,limoMesh,get frog(){return frog},get plane(){return plane},get cam(){return cam},shopWindows,get TERM(){return TERM},termGo,get CAB(){return CAB},cabAct,setCabCam:v=>CABCAM=v,tripPh:()=>tripPh(),airTalk:n=>airTalk(n),npcBy,FW2:()=>FW2,lkwState,SCR,get FW(){return FW},firmaGate,shiftNow,firmaPhase,get G(){return G},get INS(){return INS},get F(){return F},Q,frog,QXB,bldgOf,goBldg,doorEnter,leaveInside,phHealth,phClose,drawMap,tw,setLife(v){lifeCD=v}};
