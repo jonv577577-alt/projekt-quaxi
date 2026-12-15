@@ -115,7 +115,8 @@ const UPS=[
  ["luck","💎","Schatz-Spürsinn","Stufe 1: Anzahl Schätze · 2: Funkeln in der Nähe · ab 4: Pfeil",3000,2.4,12],
  ["magnet","🧲","Münz-Magnet","+10 % Münzen pro Stufe",600,2.0,30],
  ["auto","🤖","Auto-Zunge","Schnappt von selbst – auch wenn du weg bist (halb so schnell)",5000,2.3,10],
- ["belly","🧠","Schlauer Frosch","+8 % Erfahrung pro Stufe",300,1.9,15]];
+ ["belly","🧠","Schlauer Frosch","+8 % Erfahrung pro Stufe",300,1.9,15],
+ ["bag","🎒","Großer Sack","+40 % mehr Fliegen pro Gang zur Spinnen-Waage",150,1.85,25]];
 /* ================= Spielstand ================= */
 const KEY="quaxijagd1";
 const DEF={v:1,coins:0,xp:0,lvl:1,hunger:100,world:0,unl:1,wprog:[0,0,0,0,0,0],boss:[0,0,0,0,0,0],up:{},caught:0,best:{},snd:1,tut:0,items:{},eq:{},last:Date.now()};
@@ -571,7 +572,7 @@ const hpVolume=()=>{let v=0;for(let i=0;i<HM.length;i++)v+=HM[i];return v*HC*HC}
 function hpNew(n){const seed=(Math.random()*1e9)|0,r=rnd(seed+7),m=mtInfo(n),tot=Math.round(m.fl);
  hpShape(seed,n);const tr=[];const K=12+Math.min(18,n*3);let ex=0;
  for(let i=0;i<K;i++){let x,z,h,tries=0;do{const a=r()*6.283,d=Math.sqrt(r())*m.r*.92;x=Math.cos(a)*d;z=Math.sin(a)*d;h=heapAt(x,z);tries++}while(h<.6&&tries<20);
-  const w=r();let t=w<.58?"m":w<.78?"x":w<.93?"r":"e";if(t==="e"){if(ex){t="m"}else ex=1}tr.push([+x.toFixed(2),+z.toFixed(2),+(h*(.08+r()*.62)).toFixed(2),t,0])}
+  const w=r();let t=w<.58?"m":w<.78?"x":w<.93?"r":"e";if(t==="e"){if(ex){t="m"}else ex=1}if(i===K-1&&r()<.35){t="s";h=h*.35/(.08+.31)}tr.push([+x.toFixed(2),+z.toFixed(2),+(h*(.08+r()*.62)).toFixed(2),t,0])}
  G.hp={n,seed,total:tot,left:tot,nx:0,nz:0,v0:hpVolume(),rev:2,tr,ms:0};hpSaveMap(true);hpGeo();cpDirty=true;needle.visible=false}
 // Höhenkarte speichern (eigener Schlüssel, damit der Spielstand klein bleibt)
 let hpDirty=false,hpSaveT=0;
@@ -635,16 +636,16 @@ function needleReset(){needle.visible=false;G.hp.rev=0}
 const nArrow=new T.Mesh(new T.ConeGeometry(.35,1,16),new T.MeshBasicMaterial({color:0xffd54a,transparent:true,opacity:.85,depthTest:false}));nArrow.geometry.rotateX(Math.PI/2);nArrow.renderOrder=5;nArrow.visible=false;scene.add(nArrow);
 // Werkzeug & Schlag
 function toolBest(){let b=null;for(const r of ITEMS){if(G.items[r[0]]&&r[5]==="werkzeug")b=IT[r[0]]}return b}
-function toolNow(){const t=toolBest();return{t,R:t?t.ef.tr:.9,F:(t&&t.ef.fp?t.ef.fp:1)*(1+U("count")*.05)}}
+function toolNow(){const t=toolBest();return{t,R:t?t.ef.tr:.9,F:(t&&t.ef.fp?t.ef.fp:1)*(1+U("count")*.05)*(1+secN()*.02)}}
 function toolNext(){let i=0;for(let k=0;k<ITEMS.length;k++){if(G.items[ITEMS[k][0]])i=k+1}return ITEMS[i]?ITEMS[i][0]:null}
 const mtBase=n=>mtInfo(n).fl*Math.pow(1.6,n);
 const cpf=()=>((G.rush||0)>Date.now()?2:1)*Math.pow(1.6,G.hp?G.hp.n:0)*(1+(G.lvl-1)*.01)*(1+IS("coin")+U("magnet")*.1);
 const digCd=()=>.5/(1+U("tspeed")*.05);
 let digT=0,digHeld=false,ftT=0,ftSum=0,ftCoin=0;
 function digHold(on){digHeld=on;if(on&&digT<=0)digOnce()}
-function digOnce(auto){if(paused||!G.hp)return 0;if(!auto){if(digT>0)return 0;digT=digCd()}
+function digOnce(auto){if(paused||!G.hp)return 0;if(!auto&&bagCap()-G.bag<1){if(bagMsgT<=0){bagMsgT=3;toast("🎒 Sack voll! Bring die Fliegen zur Spinnen-Waage ⚖️ (folge dem Pfeil)")}return 0}if(!auto){if(digT>0)return 0;digT=digCd()}
  const {t,R,F}=toolNow();const fw=frog.rotation.y;const off=1.5+Math.min(R*.3,2.2);const cx=frog.position.x+Math.sin(fw)*off,cz=frog.position.z+Math.cos(fw)*off;
- G.fcar=(G.fcar||0)+F;let want=Math.floor(G.fcar);
+ G.fcar=(G.fcar||0)+F;let want=Math.floor(G.fcar);if(!auto)want=Math.min(want,bagCap()-G.bag);
  const i0=Math.max(0,Math.floor((cx-R+HE)/HC)),i1=Math.min(HN,Math.ceil((cx+R+HE)/HC)),j0=Math.max(0,Math.floor((cz-R+HE)/HC)),j1=Math.min(HN,Math.ceil((cz+R+HE)/HC));
  const cells=[];let S=0,A=0;for(let iz=j0;iz<=j1;iz++)for(let ix=i0;ix<=i1;ix++){const x=-HE+ix*HC,z=-HE+iz*HC,d=Math.hypot(x-cx,z-cz);if(d>R)continue;const k=iz*HV+ix;if(HM[k]<=0)continue;const w=1-.6*(d/R)*(d/R);cells.push([k,w]);S+=w;A+=HM[k]}
  const per=G.hp.v0/G.hp.total/(HC*HC);let flies=Math.min(G.hp.left,want,Math.floor(A/per));
@@ -653,12 +654,12 @@ function digOnce(auto){if(paused||!G.hp)return 0;if(!auto){if(digT>0)return 0;di
  {const mp=mouthPos(),tgt=new T.Vector3(cx,groundH(cx,cz)+.15,cz);frog.userData.face=Math.atan2(cx-frog.position.x,cz-frog.position.z);sTongue();TG.st=1;TG.len=0;TG.hit=false;TG.target=null;TG.carry=null;TG.dir=tgt.clone().sub(mp).normalize();TG.max=Math.max(.6,tgt.distanceTo(mp));TG.spd=TG.max/.17}
  if(false){const ring=new T.Mesh(new T.RingGeometry(.85,1,48),new T.MeshBasicMaterial({color:0xffe9a8,transparent:true,opacity:.8,side:T.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.set(cx,groundH(cx,cz)+.2,cz);scene.add(ring);const t0=performance.now();(function an(){const k=(performance.now()-t0)/320;ring.scale.setScalar(Math.max(.05,k*R));ring.material.opacity=Math.max(0,.8-k*.8);if(k<1)requestAnimationFrame(an);else{scene.remove(ring);ring.geometry.dispose();ring.material.dispose()}})();
   }
- if(flies>0){const coin=Math.max(1,Math.round(flies*cpf()));G.coins+=coin;G.caught+=flies;addXp(Math.max(1,Math.round(Math.sqrt(flies)/4*(1+IS("xp")+U("belly")*.08))));
-  ftSum+=flies;ftCoin+=coin;flyCloud(cx,groundH(cx,cz)+.2,cz,auto?6:Math.min(40,8+Math.round(R*3)),R*.8)
+ if(flies>0){const coin=Math.max(1,Math.round(flies*cpf()));if(auto)G.coins+=coin;else G.bag+=flies;G.caught+=flies;if(!auto&&Math.random()<1/600000)secGive("Glücksgriff");addXp(Math.max(1,Math.round(Math.sqrt(flies)/4*(1+IS("xp")+U("belly")*.08))));
+  ftSum+=flies;ftCoin+=auto?coin:0;flyCloud(cx,groundH(cx,cz)+.2,cz,auto?6:Math.min(40,8+Math.round(R*3)),R*.8)
   hpGeo();cpDirty=true;hpSaveMap();if(G.tut<2){G.tut=2;coach()}}
  else if(!auto&&Math.random()<.3)toast("Hier ist nichts mehr – lauf zum Haufen 🪰");
  needleCheck();hud();return flies}
-const TRT={m:["💰","Münzsack"],x:["🔷","Erfahrungs-Kristall"],r:["⚡","Fliegenrausch"],e:["🎁","Exklusiv-Truhe"]};
+const TRT={s:["🗝️","Geheim-Truhe"],m:["💰","Münzsack"],x:["🔷","Erfahrungs-Kristall"],r:["⚡","Fliegenrausch"],e:["🎁","Exklusiv-Truhe"]};
 const mtVal=()=>mtBase(G.hp.n);
 function trPop(x,y,z,col){const g=new T.Group();const box=new T.Mesh(new T.BoxGeometry(.7,.5,.5),new T.MeshStandardMaterial({color:col,metalness:.6,roughness:.3,emissive:col,emissiveIntensity:.3}));g.add(box);const lid=new T.Mesh(new T.BoxGeometry(.74,.16,.54),new T.MeshStandardMaterial({color:0xffd54a,metalness:.8,roughness:.2}));lid.position.y=.3;g.add(lid);
  const gl=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:col,transparent:true,opacity:.9,depthWrite:false,blending:T.AdditiveBlending}));gl.scale.setScalar(3);g.add(gl);g.position.set(x,y,z);g.scale.setScalar(1.4);scene.add(g);const t0=performance.now();
@@ -670,6 +671,7 @@ function trGet(t){const y=_gh0(t[0],t[1])+heapAt(t[0],t[1])+.3;const ty=TRT[t[3]
  if(t[3]==="m"){const c=Math.round(mtVal()*(.002+Math.random()*.003));G.coins+=c;msg="+"+fmt(c)+" 🪙";trPop(t[0],y,t[1],0xffc928)}
  else if(t[3]==="x"){const x=Math.round(need(G.lvl)*.35);addXp(x);msg="+"+fmt(x)+" XP";trPop(t[0],y,t[1],0x4aa8ff)}
  else if(t[3]==="r"){G.rush=Math.max(Date.now(),G.rush||0)+45000;msg="45 s doppelte Münzen!";trPop(t[0],y,t[1],0xff7ad8)}
+ else if(t[3]==="s"){trPop(t[0],y,t[1],0x3a0a6a);secGive("Geheim-Truhe");msg="tief im Berg gefunden!"}
  else{const free=EXCL.filter(x=>!G.items[x[0]]);if(free.length){const e=free[(Math.random()*free.length)|0];G.items[e[0]]=1;msg=e[1]+" "+e[2]+" – exklusiv!";itApplyLook()}else{const c=Math.round(mtVal()*.01);G.coins+=c;msg="+"+fmt(c)+" 🪙"}trPop(t[0],y,t[1],0xb47bff)}
  toast(ty[0]+" "+ty[1]+": "+msg);beep(880,.15,"triangle",.1);setTimeout(()=>beep(1320,.2,"triangle",.09),110);save()}
 function mtDone(){const n=G.hp.n,m=mtInfo(n),bonus=Math.round(mtVal()*.05);G.coins+=bonus;G.mdone=(G.mdone|0)+1;G.mbest=Math.max(G.mbest|0,n+1);
@@ -683,7 +685,7 @@ function drawMts(done){const best=G.mbest|0;let h=(done?`<div class="sub" style=
 $("bWorld").onclick=()=>{drawMts(false);openDlg("dWorld")};
 function heapStep(dt){if(digT>0)digT-=dt;if(digHeld&&digT<=0)digOnce();
  if(ST.auto()){autoT-=dt;if(autoT<=0){autoT=ST.auto();const f=digOnce(true);if(f>0){const p=frog.position.clone();p.y+=2.6;floatTxt(p,"🤖 +"+fmt(f)+" 🪰","#cfe")}}}
- ftT-=dt;if(ftT<=0&&ftSum>0){const p=frog.position.clone();p.y+=2.4;floatTxt(p,"+"+fmt(ftSum)+" 🪰  +"+fmt(ftCoin)+" 🪙","#fff2b0");ftSum=ftCoin=0;ftT=.45}
+ ftT-=dt;if(ftT<=0&&ftSum>0){const p=frog.position.clone();p.y+=2.4;floatTxt(p,"+"+fmt(ftSum)+" 🪰"+(ftCoin?"  +"+fmt(ftCoin)+" 🪙":" 🎒"),"#fff2b0");ftSum=ftCoin=0;ftT=.45}
  if(frog.userData.slam>0&&false){frog.userData.slam-=dt;const k=frog.userData.slam/.22;F.B.scale.y*=1-.18*Math.sin(k*Math.PI)}
  crawlStep(dt);cloudStep(dt);if(cpDirty||Math.hypot(frog.position.x-cpX,frog.position.z-cpZ)>.6)carpetBuild();
  const nt=trNear();if(nt&&U("luck")>=4){const a=Math.atan2(nt[0]-frog.position.x,nt[1]-frog.position.z);nArrow.visible=true;nArrow.position.set(frog.position.x+Math.sin(a)*2.4,frog.position.y+.4,frog.position.z+Math.cos(a)*2.4);nArrow.rotation.set(0,a,0)}else nArrow.visible=false;
@@ -750,5 +752,152 @@ setInterval(achCheck,2000);setTimeout(achCheck,1200);
 {const _mi=menuInfo;menuInfo=function(){_mi();$("mInfo").textContent+=" · 🏆 "+titleNow()}}
 try{menuInfo()}catch(e){}
 
-window.QXJ={achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
+
+/* ================= Fabrik: Spinnen-Waage, Fliegensack, Maschinen, Geheim-Waffen ================= */
+const SECRET=[["s1","🌟","Sternen-Zunge"],["s2","❄️","Frost-Gebläse"],["s3","🌈","Regenbogen-Netz"],["s4","🔱","Dreizack des Teichkönigs"],["s5","☄️","Kometen-Klatsche"]];
+const MACH=[["feuer","🕯️","Feuerzeug-Pfahl","Kokelt alle 4 s ein paar Fliegen vom Rand",2000,.02,4],
+ ["flamme","🔥","Flammenwerfer-Arm","Brennt alle 3 s eine Ecke vom Berg weg",25000,.03,3],
+ ["band","⚙️","Förderband mit Ofen","Schaufelt laufend Fliegen aufs Band in den Ofen",150000,.04,2],
+ ["tnt","🧨","TNT-Kiste","Alle 30 s ein Rumms – reißt ein Loch in den Berg",600000,.05,30],
+ ["zap","⚡","Blitz-Pfahl","Blitzt alle 6 s in den Haufen",2000000,.06,6]];
+G.bag=G.bag|0;G.sec=G.sec||{};G.mach=G.mach||{};G.mcar=G.mcar||{};G.wq=G.wq||[];
+const secN=()=>SECRET.filter(s=>G.sec[s[0]]).length;
+const bagCap=()=>{const {F}=toolNow();return Math.max(Math.round(40*Math.pow(1.4,U("bag"))),Math.ceil(F*25))};
+const ST_POS={x:0,z:HR+11};
+// --- Spinnen-Waage bauen ---
+const FAB=new T.Group();scene.add(FAB);
+function fabMat(c,o){return new T.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.1},o||{}))}
+const STN=new T.Group();FAB.add(STN);
+{const y0=_gh0(ST_POS.x,ST_POS.z);STN.position.set(ST_POS.x,y0,ST_POS.z);STN.rotation.y=Math.PI/2;
+ // Förderband (vom Abwurf links zur Waage rechts)
+ const belt=new T.Mesh(new T.BoxGeometry(6,.35,1.3),fabMat(0x2b2f36,{roughness:.9}));belt.position.set(0,.55,0);belt.castShadow=belt.receiveShadow=true;STN.add(belt);
+ const bc=document.createElement("canvas");bc.width=128;bc.height=16;const bx=bc.getContext("2d");bx.fillStyle="#1d2126";bx.fillRect(0,0,128,16);bx.fillStyle="#3c434d";for(let i=0;i<128;i+=16)bx.fillRect(i,0,8,16);
+ const btex=new T.CanvasTexture(bc);btex.wrapS=T.RepeatWrapping;btex.repeat.set(3,1);STN.userData.btex=btex;
+ const top=new T.Mesh(new T.PlaneGeometry(6,1.2),new T.MeshStandardMaterial({map:btex,roughness:.8}));top.rotation.x=-Math.PI/2;top.position.set(0,.735,0);STN.add(top);
+ for(const x of [-2.7,2.7]){const r=new T.Mesh(new T.CylinderGeometry(.22,.22,1.4,16),fabMat(0x8a939e,{metalness:.7,roughness:.3}));r.rotation.x=Math.PI/2;r.position.set(x,.55,0);STN.add(r)}
+ for(const x of [-2.4,0,2.4])for(const z of [-.5,.5]){const l=new T.Mesh(new T.BoxGeometry(.14,.5,.14),fabMat(0x555d66,{metalness:.6}));l.position.set(x,.2,z);STN.add(l)}
+ // Abwurf-Trichter
+ const hop=new T.Mesh(new T.CylinderGeometry(.95,.45,.8,20,1,true),fabMat(0xc9862e,{side:T.DoubleSide,metalness:.3}));hop.position.set(-2.6,1.25,0);STN.add(hop);
+ // Waage
+ const sb=new T.Mesh(new T.BoxGeometry(1.8,.9,1.8),fabMat(0x6f7c88,{metalness:.5,roughness:.35}));sb.position.set(4,.45,0);sb.castShadow=true;STN.add(sb);
+ const pl=new T.Mesh(new T.CylinderGeometry(.8,.8,.1,28),fabMat(0xd8dde2,{metalness:.8,roughness:.2}));pl.position.set(4,.95,0);STN.add(pl);STN.userData.plate=pl;
+ const dc=document.createElement("canvas");dc.width=256;dc.height=96;STN.userData.dc=dc;const dtex=new T.CanvasTexture(dc);STN.userData.dtex=dtex;
+ const post=new T.Mesh(new T.BoxGeometry(.18,1.6,.18),fabMat(0x555d66));post.position.set(4.95,1.3,0);STN.add(post);
+ const disp=new T.Mesh(new T.PlaneGeometry(1.5,.56),new T.MeshBasicMaterial({map:dtex}));disp.position.set(4.95,2.2,.1);disp.rotation.y=-Math.PI/2;const disp2=disp.clone();disp2.rotation.y=Math.PI/2;disp2.position.x=4.95;STN.add(disp);
+ const dframe=new T.Mesh(new T.BoxGeometry(.08,.7,1.66),fabMat(0x22262b));dframe.position.set(4.95,2.2,0);STN.add(dframe);disp.position.x=4.86;disp2.position.x=5.04;STN.add(disp2);
+ // Spinnennetz-Rahmen über der Waage
+ const fr=new T.Group();fr.position.set(4,0,0);STN.add(fr);
+ for(const z of [-1.3,1.3]){const p=new T.Mesh(new T.CylinderGeometry(.09,.11,4.6,10),fabMat(0x6b4a2b,{roughness:.9}));p.position.set(0,2.3,z);p.castShadow=true;fr.add(p)}
+ const wc=document.createElement("canvas");wc.width=wc.height=256;const wx=wc.getContext("2d");wx.strokeStyle="rgba(255,255,255,.85)";wx.lineWidth=1.6;
+ for(let i=0;i<12;i++){const a=i/12*Math.PI*2;wx.beginPath();wx.moveTo(128,128);wx.lineTo(128+Math.cos(a)*126,128+Math.sin(a)*126);wx.stroke()}
+ for(let r=14;r<124;r+=11){wx.beginPath();for(let i=0;i<=12;i++){const a=i/12*Math.PI*2,rr=r+(i%2)*2;const x=128+Math.cos(a)*rr,y=128+Math.sin(a)*rr;i?wx.lineTo(x,y):wx.moveTo(x,y)}wx.stroke()}
+ const web=new T.Mesh(new T.PlaneGeometry(2.6,2.6),new T.MeshBasicMaterial({map:new T.CanvasTexture(wc),transparent:true,side:T.DoubleSide,depthWrite:false}));web.position.set(0,3.4,0);web.rotation.y=Math.PI/2;fr.add(web);
+ // Spinne
+ const sp=new T.Group();const bm=fabMat(0x1b1410,{roughness:.5});
+ const ab=new T.Mesh(new T.SphereGeometry(.34,18,14),bm);ab.scale.set(1,.85,1.2);ab.position.z=-.28;sp.add(ab);
+ const ce=new T.Mesh(new T.SphereGeometry(.22,16,12),bm);ce.position.z=.12;sp.add(ce);
+ const mark=new T.Mesh(new T.SphereGeometry(.12,10,8),fabMat(0xc0302a,{emissive:0x401010}));mark.position.set(0,.27,-.3);mark.scale.set(1,.3,1.3);sp.add(mark);
+ for(const s of [-1,1])for(let i=0;i<4;i++){const lg=new T.Group();lg.position.set(s*.15,0,.1-i*.12);const a=new T.Mesh(new T.CylinderGeometry(.025,.03,.5,6),bm);a.position.set(s*.2,.15,0);a.rotation.z=-s*1.0;lg.add(a);const b=new T.Mesh(new T.CylinderGeometry(.02,.025,.55,6),bm);b.position.set(s*.47,-.05,0);b.rotation.z=s*.5;lg.add(b);lg.rotation.y=s*(i-1.5)*.35;sp.add(lg)}
+ for(const s of [-1,1]){const e=new T.Mesh(new T.SphereGeometry(.045,8,6),new T.MeshBasicMaterial({color:0xffffff}));e.position.set(s*.08,.1,.3);sp.add(e)}
+ sp.position.set(0,3.6,0);fr.add(sp);STN.userData.spider=sp;
+ const silk=new T.Mesh(new T.CylinderGeometry(.01,.01,1,4),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.7}));fr.add(silk);STN.userData.silk=silk;
+ // Schild
+ const sc=document.createElement("canvas");sc.width=256;sc.height=96;const sx=sc.getContext("2d");sx.fillStyle="#5a3b1f";sx.fillRect(0,0,256,96);sx.strokeStyle="#ffd54a";sx.lineWidth=6;sx.strokeRect(3,3,250,90);sx.fillStyle="#fff";sx.font="bold 34px system-ui";sx.textAlign="center";sx.fillText("Spinnen-Waage",128,60);
+ const sign=new T.Mesh(new T.PlaneGeometry(2.2,.82),new T.MeshBasicMaterial({map:new T.CanvasTexture(sc)}));sign.position.set(-2.6,2.3,.75);sign.rotation.y=0;STN.add(sign);
+ // Leuchtring zum Abladen
+ const ring=new T.Mesh(new T.RingGeometry(1.3,1.6,40),new T.MeshBasicMaterial({color:0xffd54a,transparent:true,opacity:.55,side:T.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.set(-2.6,.06,-2.1);STN.add(ring);STN.userData.ring=ring;
+ STN.traverse(o=>{if(o.isMesh&&!o.material.transparent){o.castShadow=true}});
+ if(typeof COLL!=="undefined")COLL.push([ST_POS.x,ST_POS.z,1.2]);
+ if(typeof TREES!=="undefined"){for(let i=TREES.length-1;i>=0;i--){const t=TREES[i];if(Math.hypot(t.position.x-ST_POS.x,t.position.z-ST_POS.z)<9){t.visible=false;TREES.splice(i,1)}}}
+ if(typeof WG!=="undefined"&&WG)WG.children.forEach(o=>{if(Math.hypot(o.position.x-ST_POS.x,o.position.z-ST_POS.z)<8)o.visible=false})}
+const dropPt=()=>{const p=new T.Vector3(-2.6,0,-2.1);STN.localToWorld(p);return p};
+function wDisp(g,c){const dc=STN.userData.dc,x=dc.getContext("2d");x.fillStyle="#0c1a12";x.fillRect(0,0,256,96);x.fillStyle="#7dff9a";x.font="bold 44px ui-monospace,monospace";x.textAlign="right";x.fillText(g,240,50);x.font="bold 28px system-ui";x.fillStyle="#ffd54a";x.fillText(c,240,86);STN.userData.dtex.needsUpdate=true}
+wDisp("0,00 g","Waage bereit");
+// --- Pakete auf dem Band ---
+const PK=[];
+function pkMake(fl,coin,f){const g=new T.Group();const n=Math.min(14,3+Math.round(Math.log10(fl+1)*3));const m=fabMat(0x1a1a1a,{roughness:.7});
+ for(let i=0;i<n;i++){const s=new T.Mesh(new T.SphereGeometry(.09+Math.random()*.05,8,6),m);s.position.set((Math.random()-.5)*.45,Math.random()*.25,(Math.random()-.5)*.45);g.add(s)}
+ const p=new T.Vector3(-2.6,.85,0);STN.localToWorld(p);g.position.copy(p);scene.add(g);PK.push({g,fl,coin,f,t:0,st:0})}
+function fmtG(fl){const g=fl*.012;return g>=1000?(g/1000).toFixed(2).replace(".",",")+" kg":g.toFixed(2).replace(".",",")+" g"}
+function bagDrop(){if(!G.bag)return;const fl=G.bag;G.bag=0;const f=.9+Math.random()*.2;const coin=Math.max(1,Math.round(fl*cpf()*f));G.wq.push([fl,coin,+f.toFixed(3)]);pkMake(fl,coin,f);beep(300,.12,"triangle",.1);save();hud()}
+function wqPay(i){const q=G.wq[i];if(!q)return;G.wq.splice(i,1);G.coins+=q[1];G.caught+=0;save();hud()}
+// Pakete aus einem alten Spielstand (Seite zu, bevor gewogen wurde) sofort auszahlen
+setTimeout(()=>{if(G.wq.length){let c=0;for(const q of G.wq)c+=q[1];G.coins+=c;G.wq=[];toast("⚖️ Offene Ladung gewogen: +"+fmt(c)+" 🪙");save();hud()}},1500);
+let spT=0,spBusy=null;
+function pkStep(dt){STN.userData.btex.offset.x-=dt*.6;
+ for(let i=PK.length-1;i>=0;i--){const k=PK[i];k.t+=dt;
+  if(k.st===0){const a=Math.min(1,k.t/2.4);const p=new T.Vector3(-2.6+a*6.6,.85+(a>.9?.1:0),0);STN.localToWorld(p);k.g.position.copy(p);if(a>=1){k.st=1;k.t=0;const kg=fmtG(k.fl);wDisp(kg,"+"+fmt(k.coin)+" 🪙");
+    const pct=Math.round((k.f-1)*100);floatTxt(k.g.position.clone().setY(k.g.position.y+1.6),"⚖️ "+kg+" → +"+fmt(k.coin)+" 🪙"+(pct?" ("+(pct>0?"+":"")+pct+" %)":""),pct>=0?"#fff2b0":"#ffd0c0");
+    const qi=G.wq.findIndex(q=>q[0]===k.fl&&q[1]===k.coin);wqPay(qi>=0?qi:0);beep(660,.1,"sine",.1);setTimeout(()=>beep(990,.14,"sine",.09),90)}}
+  else if(k.st===1){if(k.t>.5&&!spBusy){spBusy=k;k.st=2;k.t=0}}
+  else if(k.st===2){}
+  else if(k.st===3){k.t+=0}}
+ // Spinne holt Pakete
+ const sp=STN.userData.spider,silk=STN.userData.silk;
+ if(spBusy){const k=spBusy;k.t+=0;spT+=dt;const top=3.6,low=1.25;
+  if(spT<.7){sp.position.y=top-(top-low)*(spT/.7)}
+  else if(spT<1.6){sp.position.y=low;sp.rotation.y+=dt*9;k.g.rotation.y+=dt*9;if(!k.wr&&spT>1.0){k.wr=1;k.g.children.forEach(c=>c.material=fabMat(0xf4f1ea,{roughness:.9}));k.g.scale.set(1,1.3,1)}}
+  else if(spT<2.4){const a=(spT-1.6)/.8;sp.position.y=low+(top-low)*a;const p=new T.Vector3(4,sp.position.y-.35,0);STN.localToWorld(p);k.g.position.copy(p)}
+  else{scene.remove(k.g);k.g.traverse(o=>{if(o.geometry)o.geometry.dispose()});PK.splice(PK.indexOf(k),1);spBusy=null;spT=0;sp.rotation.y=0}}
+ else sp.position.y=3.6+Math.sin(performance.now()/700)*.05;
+ silk.visible=sp.position.y<3.55;if(silk.visible){const h=3.75-sp.position.y;silk.scale.y=h;silk.position.set(0,sp.position.y+h/2,0)}
+ const r=STN.userData.ring;r.material.opacity=G.bag>0?.45+Math.sin(performance.now()/180)*.3:.18}
+// --- Pfeil zur Waage, wenn der Sack voll ist ---
+const bagArrow=new T.Mesh(new T.ConeGeometry(.35,.9,12),new T.MeshBasicMaterial({color:0xffd54a}));bagArrow.rotation.x=Math.PI/2;const bagArrowG=new T.Group();bagArrowG.add(bagArrow);scene.add(bagArrowG);bagArrowG.visible=false;
+let bagMsgT=0;
+function bagStep(dt){const d=dropPt();const dist=Math.hypot(frog.position.x-d.x,frog.position.z-d.z);
+ if(G.bag>0&&dist<2.2)bagDrop();
+ const full=G.bag>=bagCap();bagArrowG.visible=full&&dist>4;if(bagArrowG.visible){const a=Math.atan2(d.x-frog.position.x,d.z-frog.position.z);bagArrowG.position.set(frog.position.x+Math.sin(a)*2.2,frog.position.y+1.1+Math.sin(performance.now()/200)*.12,frog.position.z+Math.cos(a)*2.2);bagArrowG.rotation.y=a}
+ bagMsgT-=dt;const el=$("bagPill");if(el){const c=bagCap();el.textContent="🎒 "+fmt(G.bag)+" / "+fmt(c);el.style.background=full?"rgba(220,120,30,.85)":"rgba(0,0,0,.38)"}}
+// HUD-Anzeige für den Sack
+{const p=document.createElement("div");p.id="bagPill";p.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 74px);padding:4px 12px;border-radius:999px;color:#fff;font:800 13px system-ui;z-index:5;pointer-events:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .3s";document.body.appendChild(p)}
+// --- Maschinen rund um den Berg ---
+const MANG={feuer:1.25,flamme:2.2,band:3.14,tnt:4.1,zap:5.05},MOBJ={};
+function machBuild(id){if(MOBJ[id])return;const a=MANG[id],r=HR+2.8,x=Math.sin(a)*r,z=Math.cos(a)*r,y=_gh0(x,z);const g=new T.Group();g.position.set(x,y,z);g.rotation.y=a+Math.PI;scene.add(g);MOBJ[id]=g;
+ const base=new T.Mesh(new T.CylinderGeometry(.8,.95,.4,20),fabMat(0x5b636c,{metalness:.5}));base.position.y=.2;g.add(base);
+ if(id==="feuer"){const p=new T.Mesh(new T.CylinderGeometry(.12,.14,2,12),fabMat(0x7a5a3a));p.position.y=1.2;g.add(p);const l=new T.Mesh(new T.BoxGeometry(.32,.55,.2),fabMat(0xd23b3b,{metalness:.3,roughness:.3}));l.position.y=2.45;g.add(l);const cap=new T.Mesh(new T.BoxGeometry(.3,.12,.2),fabMat(0xcfd4da,{metalness:.9,roughness:.2}));cap.position.y=2.78;g.add(cap);g.userData.tip=new T.Vector3(0,3,0)}
+ if(id==="flamme"){const c=new T.Mesh(new T.BoxGeometry(.9,.9,.9),fabMat(0x9a3b1f,{metalness:.4}));c.position.y=.85;g.add(c);const arm=new T.Group();arm.position.y=1.4;g.add(arm);const a1=new T.Mesh(new T.CylinderGeometry(.13,.13,1.8,10),fabMat(0x8d959e,{metalness:.8,roughness:.3}));a1.rotation.x=Math.PI/2;a1.position.z=.9;arm.add(a1);const no=new T.Mesh(new T.ConeGeometry(.2,.4,12),fabMat(0x2a2a2a,{metalness:.7}));no.rotation.x=Math.PI/2;no.position.z=1.9;arm.add(no);const tk=new T.Mesh(new T.CylinderGeometry(.22,.22,.8,14),fabMat(0xe0b020,{metalness:.5,roughness:.3}));tk.position.set(.55,1,0);g.add(tk);g.userData.arm=arm;g.userData.tip=new T.Vector3(0,1.4,2.1)}
+ if(id==="band"){const b=new T.Mesh(new T.BoxGeometry(.9,.25,3.2),fabMat(0x2b2f36));b.position.set(0,.9,.9);b.rotation.x=-.32;g.add(b);const ov=new T.Mesh(new T.BoxGeometry(1.4,1.5,1.3),fabMat(0x6a4a3a,{roughness:.8}));ov.position.set(0,.95,-1);g.add(ov);const mo=new T.Mesh(new T.PlaneGeometry(.7,.5),new T.MeshBasicMaterial({color:0xff7a1a}));mo.position.set(0,.85,-.34);g.add(mo);const ch=new T.Mesh(new T.CylinderGeometry(.16,.2,1.2,10),fabMat(0x3a3a3a));ch.position.set(.4,2.2,-1.2);g.add(ch);g.userData.mo=mo;g.userData.tip=new T.Vector3(0,1.5,2.3)}
+ if(id==="tnt"){for(let i=0;i<3;i++){const s=new T.Mesh(new T.CylinderGeometry(.16,.16,.9,12),fabMat(0xc4281c,{roughness:.5}));s.position.set((i-1)*.34,.85,0);g.add(s)}const bd=new T.Mesh(new T.BoxGeometry(1.1,.14,.4),fabMat(0x2a2a2a));bd.position.y=.85;g.add(bd);const fu=new T.Mesh(new T.CylinderGeometry(.02,.02,.5,4),fabMat(0x333333));fu.position.set(0,1.5,0);g.add(fu);g.userData.tip=new T.Vector3(0,1.6,0)}
+ if(id==="zap"){const p=new T.Mesh(new T.CylinderGeometry(.1,.16,3.2,12),fabMat(0x9aa6b2,{metalness:.9,roughness:.25}));p.position.y=1.8;g.add(p);for(let i=0;i<3;i++){const c=new T.Mesh(new T.TorusGeometry(.32-i*.06,.05,8,20),fabMat(0xc98a2a,{metalness:.9,roughness:.2}));c.rotation.x=Math.PI/2;c.position.y=2.4+i*.35;g.add(c)}const o=new T.Mesh(new T.SphereGeometry(.22,16,12),new T.MeshBasicMaterial({color:0x9fe3ff}));o.position.y=3.55;g.add(o);g.userData.orb=o;g.userData.tip=new T.Vector3(0,3.55,0)}
+ g.traverse(o=>{if(o.isMesh)o.castShadow=true});if(typeof COLL!=="undefined")COLL.push([x,z,1])}
+function heapTake(cx,cz,R,want){if(!G.hp||G.hp.left<=0||want<1)return 0;
+ const i0=Math.max(0,Math.floor((cx-R+HE)/HC)),i1=Math.min(HN,Math.ceil((cx+R+HE)/HC)),j0=Math.max(0,Math.floor((cz-R+HE)/HC)),j1=Math.min(HN,Math.ceil((cz+R+HE)/HC));
+ const cells=[];let S=0,A=0;for(let iz=j0;iz<=j1;iz++)for(let ix=i0;ix<=i1;ix++){const x=-HE+ix*HC,z=-HE+iz*HC,d=Math.hypot(x-cx,z-cz);if(d>R)continue;const k=iz*HV+ix;if(HM[k]<=0)continue;const w=1-.6*(d/R)*(d/R);cells.push([k,w]);S+=w;A+=HM[k]}
+ const per=G.hp.v0/G.hp.total/(HC*HC);const fl=Math.min(G.hp.left,want,Math.floor(A/per));if(fl<1)return 0;const vol=fl*per;for(const [k,w] of cells)HM[k]-=Math.min(HM[k],vol*w/S);G.hp.left-=fl;hpDirty=true;cpDirty=true;return fl}
+function machTarget(a){for(let d=HR+1;d>0;d-=.5){const x=Math.sin(a)*d,z=Math.cos(a)*d;if(heapAt(x,z)>.08)return[x,z]}
+ // nichts mehr auf dieser Seite: nächste Stelle irgendwo am Berg suchen
+ for(let k=0;k<24;k++){const b=a+k*.27;for(let d=HR;d>0;d-=1){const x=Math.sin(b)*d,z=Math.cos(b)*d;if(heapAt(x,z)>.08)return[x,z]}}return null}
+const MT={};let machFlies=0,machCoins=0,machShowT=0;
+function fireFx(from,to,col,n){for(let i=0;i<(n||10);i++){const s=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:col,transparent:true,opacity:.95,depthWrite:false,blending:T.AdditiveBlending}));s.scale.setScalar(.8+Math.random()*.8);s.position.copy(from);scene.add(s);const t0=performance.now(),dl=i*25,jit=new T.Vector3((Math.random()-.5),(Math.random()-.2),(Math.random()-.5)).multiplyScalar(.9);
+ (function an(){const k=(performance.now()-t0-dl)/420;if(k<0){requestAnimationFrame(an);return}s.position.lerpVectors(from,to,Math.min(1,k)).add(jit.clone().multiplyScalar(Math.sin(Math.min(1,k)*Math.PI)));s.material.opacity=Math.max(0,.95-k*.8);s.scale.multiplyScalar(1.01);if(k<1.15)requestAnimationFrame(an);else{scene.remove(s);s.material.dispose()}})()}}
+function zapFx(from,to){const pts=[];for(let i=0;i<=8;i++){const p=from.clone().lerp(to,i/8);if(i&&i<8)p.add(new T.Vector3((Math.random()-.5)*.8,(Math.random()-.5)*.8,(Math.random()-.5)*.8));pts.push(p)}const l=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0xbfefff,transparent:true,opacity:1}));scene.add(l);const t0=performance.now();(function an(){const k=(performance.now()-t0)/260;l.material.opacity=1-k;if(k<1)requestAnimationFrame(an);else{scene.remove(l);l.geometry.dispose();l.material.dispose()}})()}
+function machStep(dt){if(!G.hp||G.hp.done)return;const {F}=toolNow();const rate=F/digCd();
+ for(const m of MACH){const id=m[0];if(!G.mach[id])continue;machBuild(id);MT[id]=(MT[id]||Math.random()*m[6])-dt;const g=MOBJ[id];
+  if(id==="zap"&&g.userData.orb)g.userData.orb.material.color.setHSL(.55,1,.6+Math.sin(performance.now()/120)*.2);
+  if(id==="band"&&g.userData.mo)g.userData.mo.material.color.setHSL(.06,1,.45+Math.sin(performance.now()/90)*.08);
+  if(MT[id]>0)continue;MT[id]=m[6];
+  G.mcar[id]=(G.mcar[id]||0)+rate*m[5]*m[6];const want=Math.floor(G.mcar[id]);const tg=machTarget(MANG[id]);if(!tg)continue;
+  const R=id==="tnt"?2.4:id==="flamme"?1.4:1;const fl=heapTake(tg[0],tg[1],R,want);G.mcar[id]-=fl;if(G.mcar[id]>want*3+50)G.mcar[id]=want;
+  const tp=new T.Vector3(tg[0],_gh0(tg[0],tg[1])+heapAt(tg[0],tg[1])+.2,tg[1]);const tip=g.userData.tip.clone();g.localToWorld(tip);
+  if(g.userData.arm){g.userData.arm.lookAt(tp.x,g.position.y+1.4,tp.z);g.userData.arm.rotation.x=0}
+  if(id==="feuer")fireFx(tip,tp,0xff9a2a,5);else if(id==="flamme")fireFx(tip,tp,0xff6a1a,14);else if(id==="band")fireFx(tp,tip,0x333333,6);
+  else if(id==="tnt"){burst(tp,0xff7a1a,26);fireFx(tp,tp.clone().setY(tp.y+3),0xffc04a,12);beep(90,.35,"sawtooth",.12)}else if(id==="zap"){zapFx(tip,tp);zapFx(tip,tp);beep(1800,.06,"square",.03)}
+  if(fl>0){const coin=Math.max(1,Math.round(fl*cpf()*(.9+Math.random()*.2)));G.coins+=coin;G.caught+=fl;machFlies+=fl;machCoins+=coin;if(typeof flyCloud==="function")flyCloud(tp.x,tp.y,tp.z,Math.min(12,3+fl),R*.6)}}
+ machShowT-=dt;if(machShowT<=0&&machFlies>0){machShowT=6;const p=frog.position.clone();p.y+=3;floatTxt(p,"⚙️ Maschinen: +"+fmt(machFlies)+" 🪰 +"+fmt(machCoins)+" 🪙","#d8f0ff");machFlies=machCoins=0;hpGeo();needleCheck();hud()}}
+for(const m of MACH)if(G.mach[m[0]])machBuild(m[0]);
+{const _hs=heapStep;heapStep=function(dt){_hs(dt);try{pkStep(dt);bagStep(dt);machStep(dt)}catch(e){console.error(e)}}}
+// --- Laden: Sack-Upgrade, Maschinen, Geheim-Sammlung ---
+{const _ds=drawShop;drawShop=function(){_ds();const el=$("shopList");if(!el)return;
+ let h=`<div style="margin:14px 0 6px;font-weight:900;font-size:15px">⚙️ Maschinen-Pfad <small style="font-weight:600;opacity:.75">– arbeiten automatisch, solange du spielst</small></div>`;
+ let prev=true;for(const m of MACH){const own=G.mach[m[0]];const lk=!prev&&!own;h+=`<div class="up" style="${own?"opacity:.8":""}"><div class="ic">${m[1]}</div><div class="t"><b>${m[2]}</b><small>${m[3]} · ${Math.round(m[5]*100)} % deines Tempos${lk?" · 🔒 erst die Maschine davor":""}</small></div><button class="buy" data-mach="${m[0]}" ${own||lk||G.coins<m[4]?"disabled":""}>${own?"✔ Läuft":"🪙 "+fmt(m[4])}</button></div>`;prev=!!own}
+ h+=`<div class="up" style="background:linear-gradient(90deg,#1a1030,#3a1d5a);border:1px solid #b47bff"><div class="ic">🗝️</div><div class="t"><b>Geheim-Waffen ${secN()}/${SECRET.length}</b><small>${SECRET.map(s=>G.sec[s[0]]?s[1]+" "+s[2]:"❔ ???").join(" · ")}<br>Nur aus Geheim-Truhen tief im Berg oder ganz selten beim Schnappen · je +2 % Fliegen pro Bissen</small></div></div>`;
+ const box=document.createElement("div");box.innerHTML=h;el.appendChild(box);
+ box.querySelectorAll("[data-mach]").forEach(b=>b.onclick=()=>{const m=MACH.find(x=>x[0]===b.dataset.mach);if(!m||G.mach[m[0]]||G.coins<m[4])return;G.coins-=m[4];G.mach[m[0]]=1;machBuild(m[0]);toast(m[1]+" "+m[2]+" gebaut! Schau am Bergrand 👀");sLevel&&sLevel();save();hud();drawShop()})}}
+// --- Geheim-Waffe finden ---
+function secGive(why){const free=SECRET.filter(s=>!G.sec[s[0]]);if(!free.length){const c=Math.round(mtVal()*.02);G.coins+=c;toast("🗝️ "+why+": +"+fmt(c)+" 🪙");return}
+ const s=free[(Math.random()*free.length)|0];G.sec[s[0]]=1;burst(frog.position.clone().setY(frog.position.y+2),0xb47bff,70);beep(523,.2,"triangle",.12);setTimeout(()=>beep(784,.2,"triangle",.12),150);setTimeout(()=>beep(1046,.35,"triangle",.12),300);
+ toast("🗝️ GEHEIM-WAFFE! "+s[1]+" "+s[2]+" – das hat fast keiner!");save();hud()}
+
+window.QXJ={bagDrop,bagCap,heapTake,machStep,secGive,SECRET,MACH,STN,PK,dropPt,achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
 </script></body></html>
