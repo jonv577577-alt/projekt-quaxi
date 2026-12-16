@@ -1,7 +1,7 @@
 // Quaxis Abenteuer – offene Welt in Draufsicht (Canvas 2D)
 (()=>{"use strict";
 const $=id=>document.getElementById(id);
-const cvs=$("c"),X=cvs.getContext("2d");
+const cvs=$("c");let X=cvs.getContext("2d");
 const TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,k)=>a+(b-a)*k,sst=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 function hash(n){n=Math.sin(n*127.1+311.7)*43758.5453;return n-Math.floor(n)}
 function h2(x,y){const n=Math.sin(x*127.1+y*311.7+.123)*43758.5453;return n-Math.floor(n)}
@@ -345,7 +345,7 @@ function evStart(){EV.on=true;EV.t=30;EV.n=14;EV.left=EV.n;const a0=Math.random(
  toast("Ein goldener Schwarm zieht vorbei! Fang so viele du kannst!");sfx("treasure");if(window.QXA&&QXA.pool)QXA.pool([1]);bufDraw()}
 function evEnd(){EV.on=false;EV.next=170+Math.random()*130;for(const f of FLY)if(f.tmp)f.gone=1;musicZone(true);bufDraw()}
 // ---------- Zunge ----------
-function mouth(){const z=F.z+(F.swim?-12:0);if(F.dir==="l"||F.dir==="r")return{x:F.x+F.face*17,y:F.y-z-24};if(F.dir==="u")return{x:F.x,y:F.y-z-30};return{x:F.x,y:F.y-z-21}}
+function mouth(){const z=F.z+(F.swim?-12:0);if(F.dir==="l"||F.dir==="r")return{x:F.x+F.face*22,y:F.y-z-31};if(F.dir==="u")return{x:F.x,y:F.y-z-39};return{x:F.x,y:F.y-z-28}}
 function tTargets(){const out=[];for(const f of FLY)if(f.dead<=0&&!f.gone)out.push({x:f.x,y:f.y,fly:f});if(scene==="world"||scene==="cave")for(const g of GOLD)if(!S.gold[g.id]&&(scene==="cave")===!!g.cave)out.push({x:g.x,y:g.y-20,gold:g});if(bossVuln()){const h=sHead();out.push({x:h.x,y:h.y,boss:1})}return out}
 function tongueAt(tx,ty){if(F.tng)return;const m=mouth();let best=null,bd=80;for(const o of tTargets()){const d=Math.hypot(o.x-tx,o.y-ty);if(d<bd&&Math.hypot(o.x-m.x,o.y-m.y)<TR()+40){bd=d;best=o}}
  if(best){tx=best.x;ty=best.y}let dx=tx-m.x,dy=ty-m.y;const L=Math.hypot(dx,dy)||1;setDir(dx,dy);F.tng={dx:dx/L,dy:dy/L,len:0,max:Math.min(TR()+(best?40:0),best?L:TR()),st:1,tgt:best,carry:null};sfx("tongue")}
@@ -660,7 +660,7 @@ function drawHat(h){ink(2.5);if(h==="stroh"){X.fillStyle="#e8c878";X.beginPath()
 function frogSide(o){const{air,run,rp,swim,face,legK,look,blink,mouthOpen,happy,sac}=o;
  ink(3);X.fillStyle="#4a9230";X.beginPath();X.ellipse(-13,-10+legK*3,13,9,-.3-legK*.5,0,TAU);X.fill();X.stroke();
  const fx=-24-legK*16,fy=1+legK*12;X.fillStyle="#3f8a2a";X.beginPath();X.moveTo(-17-legK*5,-3+legK*6);X.quadraticCurveTo(-24-legK*10,2+legK*8,fx,fy);X.lineTo(fx-6,fy+3);X.lineTo(fx-2,fy-2);X.lineTo(fx-7,fy-3);X.lineTo(-14-legK*8,0+legK*6);X.closePath();X.fill();X.stroke();
- const g=X.createRadialGradient(-6,-32,3,0,-20,32);g.addColorStop(0,"#a8ec74");g.addColorStop(.6,"#6cc244");g.addColorStop(1,"#4a9230");X.fillStyle=g;X.beginPath();X.ellipse(0,-20,24,20,0,0,TAU);X.fill();X.stroke();
+ const g=X.createRadialGradient(-6,-32,3,0,-20,32);g.addColorStop(0,"#c8f77e");g.addColorStop(.55,"#7ad64a");g.addColorStop(1,"#3f8f26");X.fillStyle=g;X.beginPath();X.ellipse(0,-20,24,20,0,0,TAU);X.fill();X.stroke();
  X.fillStyle="#f6f2c0";X.beginPath();X.ellipse(9,-13,13,10.5,.25,0,TAU);X.fill();X.fillStyle="rgba(255,255,255,.35)";X.beginPath();X.ellipse(-8,-33,8,4,-.4,0,TAU);X.fill();
  X.fillStyle="rgba(40,100,20,.45)";for(const[px,py,r]of[[-12,-27,4],[-3,-35,2.6],[-17,-17,3],[-6,-14,2.2]]){X.beginPath();X.arc(px,py,r,0,TAU);X.fill()}
  if(sac>0){const k=Math.sin(Math.min(1,sac/.7)*Math.PI);X.fillStyle="rgba(255,250,200,.95)";X.beginPath();X.arc(15,-15,3+k*10,0,TAU);X.fill();ink(2.5);X.stroke()}
@@ -673,7 +673,7 @@ function frogFront(o,back){const{air,run,rp,swim,legK,look,blink,mouthOpen,happy
  // Hinterbeine mit Schwimmfüßen
  for(const s of[-1,1]){const k=air?legK:run?Math.max(0,Math.sin(rp+(s>0?Math.PI:0))):0;ink(3);X.fillStyle="#4a9230";X.beginPath();X.ellipse(s*19,-9+k*4,11,10,s*.3,0,TAU);X.fill();X.stroke();
   const fx=s*(26+k*4),fy=2+k*10;X.fillStyle="#3f8a2a";X.beginPath();X.moveTo(fx-s*8,fy-4);X.lineTo(fx+s*6,fy+2);X.lineTo(fx+s*2,fy+5);X.lineTo(fx-s*3,fy+3);X.lineTo(fx-s*8,fy+5);X.closePath();X.fill();X.stroke()}
- const g=X.createRadialGradient(-6,-32,3,0,-20,34);g.addColorStop(0,back?"#94d866":"#a8ec74");g.addColorStop(.6,back?"#5cb23a":"#6cc244");g.addColorStop(1,"#4a9230");X.fillStyle=g;ink(3);X.beginPath();X.ellipse(0,-20,25,20,0,0,TAU);X.fill();X.stroke();
+ const g=X.createRadialGradient(-6,-32,3,0,-20,34);g.addColorStop(0,back?"#a6e470":"#c8f77e");g.addColorStop(.55,back?"#62bc3c":"#7ad64a");g.addColorStop(1,"#3f8f26");X.fillStyle=g;ink(3);X.beginPath();X.ellipse(0,-20,25,20,0,0,TAU);X.fill();X.stroke();
  if(back){X.fillStyle="rgba(40,100,20,.5)";for(const[px,py,r]of[[-9,-24,4.5],[8,-28,3.5],[2,-14,3],[-14,-12,2.6],[14,-14,2.8]]){X.beginPath();X.arc(px,py,r,0,TAU);X.fill()}X.strokeStyle="rgba(30,80,20,.35)";X.lineWidth=2;X.beginPath();X.moveTo(0,-36);X.lineTo(0,-8);X.stroke()}
  else{X.fillStyle="#f6f2c0";X.beginPath();X.ellipse(0,-12,15,10,0,0,TAU);X.fill();X.fillStyle="rgba(255,255,255,.35)";X.beginPath();X.ellipse(-10,-32,8,4,-.4,0,TAU);X.fill();
   if(sac>0){const k=Math.sin(Math.min(1,sac/.7)*Math.PI);X.fillStyle="rgba(255,250,200,.95)";X.beginPath();X.arc(0,-16,3+k*11,0,TAU);X.fill();ink(2.5);X.stroke()}
@@ -686,14 +686,23 @@ function frogFront(o,back){const{air,run,rp,swim,legK,look,blink,mouthOpen,happy
   X.fillStyle="rgba(255,120,140,.5)";X.beginPath();X.ellipse(-17,-25,4.5,3,0,0,TAU);X.ellipse(17,-25,4.5,3,0,0,TAU);X.fill()}}
 function drawFrogAt(x,y,z,dir,face,st){// st: Zustand für Animationen
  const air=st.air,swim=st.swim,run=st.run,rp=st.rp;let syy=1,sxx=1;if(st.land>0){const k=Math.min(1,st.land/.18);syy=1-k*.26;sxx=1+k*.22}else if(st.stretch>0){syy=1+st.stretch*.7;sxx=1-st.stretch*.4}else if(air){const v=clamp(st.vz/700,-.6,.6);syy=1+v*.14;sxx=1-v*.08}else if(!run&&!swim){const b=Math.sin(T*2.4)*.022;syy=1+b;sxx=1-b*.8}
- const hop=run?Math.abs(Math.sin(rp))*7:0;X.save();X.translate(x,y-z-hop+(swim?14+Math.sin(T*3)*2:0));
- if(swim){X.beginPath();X.rect(-60,-120,120,112);X.clip()}
+ const hop=run?Math.abs(Math.sin(rp))*7:0;X.save();X.translate(x,y-z-hop+(swim?14+Math.sin(T*3)*2:0));X.scale(FSC,FSC);
+ if(swim){X.beginPath();X.rect(-60,-120,120,108);X.clip()}
  if(st.flip>0){X.translate(0,-22);X.rotate((dir==="l"?-1:1)*(1-st.flip/.45)*TAU);X.translate(0,22)}
  const o={air,run,rp,swim,face,legK:air?(st.vz>0?1:.55):swim?.5+.5*Math.sin(T*9):run?Math.max(0,Math.sin(rp)):0,look:st.look||[0,0],blink:st.blink,mouthOpen:st.mo,happy:st.happy,sac:st.sac||0};
  if(dir==="l"||dir==="r"){X.scale(face*sxx,syy);frogSide(o);if(st.hat)drawHat(st.hat)}else{X.scale(sxx,syy);frogFront(o,dir==="u");if(st.hat){X.translate(-6,dir==="u"?1:0);drawHat(st.hat)}}
  X.restore();if(swim){X.strokeStyle="rgba(255,255,255,.7)";X.lineWidth=2.5;const k=(T*1.4)%1;X.beginPath();X.ellipse(x,y+6,26+k*14,8+k*4,0,0,TAU);X.globalAlpha=1-k;X.stroke();X.globalAlpha=1;X.strokeStyle="rgba(255,255,255,.9)";X.beginPath();X.ellipse(x,y+6,24,7,0,0,TAU);X.stroke()}}
-function drawFrog(){const run=!F.air&&!F.swim&&Math.hypot(F.vx,F.vy)>30;if(F.inv>0&&Math.floor(T*14)%2)X.globalAlpha=.45;
- drawFrogAt(F.x,F.y,F.z,F.dir,F.face,{air:F.air,swim:F.swim,run,rp:F.hop,land:F.land,stretch:F.stretch,vz:F.vz,flip:F.flip,look:frogLook(),blink:F.blink<0,mo:!!F.tng,happy:combo>=5&&comboT>0||F.sit>0,sac:F.sac,hat:S.hat});X.globalAlpha=1;
+// Quaxi wird in ein eigenes Bild gezeichnet und bekommt einen hellen Rand, damit man ihn überall sofort sieht
+const FSC=1.3,FBW=180,FBH=210,FOY=150;let FCv=null,FCx=null,FSil=null,FSx=null,frogOcc=false;
+function frogImg(st){const R=DPR*SC;if(!FCv){FCv=document.createElement("canvas");FCx=FCv.getContext("2d");FSil=document.createElement("canvas");FSx=FSil.getContext("2d")}
+ const pw=Math.ceil(FBW*R),ph=Math.ceil(FBH*R);if(FCv.width!==pw||FCv.height!==ph){FCv.width=FSil.width=pw;FCv.height=FSil.height=ph}
+ FCx.setTransform(1,0,0,1,0,0);FCx.clearRect(0,0,pw,ph);FCx.setTransform(R,0,0,R,FBW/2*R,FOY*R);FCx.lineJoin="round";FCx.lineCap="round";
+ const keep=X;X=FCx;try{drawFrogAt(0,0,0,F.dir,F.face,st)}finally{X=keep}
+ FSx.globalCompositeOperation="source-over";FSx.clearRect(0,0,pw,ph);const dd=2.6*R;for(let i=0;i<8;i++){const an=i/8*TAU;FSx.drawImage(FCv,Math.cos(an)*dd,Math.sin(an)*dd)}FSx.globalCompositeOperation="source-in";FSx.fillStyle="#fffbe8";FSx.fillRect(0,0,pw,ph);FSx.globalCompositeOperation="source-over"}
+function frogBlit(flash){const x=F.x-FBW/2,y=F.y-F.z-FOY;X.globalAlpha=.95;X.drawImage(FSil,x,y,FBW,FBH);X.globalAlpha=1;X.drawImage(FCv,x,y,FBW,FBH);if(flash){X.globalAlpha=.6;X.drawImage(FSil,x,y,FBW,FBH);X.globalAlpha=1}}
+function frogXray(){if(!frogOcc||!FCv)return;const x=F.x-FBW/2,y=F.y-F.z-FOY;X.globalAlpha=.62;X.drawImage(FCv,x,y,FBW,FBH);X.globalAlpha=1}
+function drawFrog(){const run=!F.air&&!F.swim&&Math.hypot(F.vx,F.vy)>30;const fl=F.inv>0&&Math.floor(T*14)%2;
+ frogImg({air:F.air,swim:F.swim,run,rp:F.hop,land:F.land,stretch:F.stretch,vz:F.vz,flip:F.flip,look:frogLook(),blink:F.blink<0,mo:!!F.tng,happy:combo>=5&&comboT>0||F.sit>0,sac:F.sac,hat:S.hat});frogBlit(fl);
  if(F.tng){const m=mouth(),t=F.tng,tx=m.x+t.dx*t.len,ty=m.y+t.dy*t.len,wob=Math.sin(T*40)*2*(t.st===1?1:0);X.strokeStyle="#c2456a";X.lineWidth=8;X.beginPath();X.moveTo(m.x,m.y);X.quadraticCurveTo((m.x+tx)/2-t.dy*wob,(m.y+ty)/2+t.dx*wob,tx,ty);X.stroke();X.strokeStyle="#ff86a8";X.lineWidth=5;X.stroke();X.fillStyle="#ff86a8";X.beginPath();X.arc(tx,ty,8,0,TAU);X.fill();ink(2.5);X.stroke();X.fillStyle="rgba(255,255,255,.6)";X.beginPath();X.arc(tx-2,ty-3,2.5,0,TAU);X.fill()}}
 
 function drawNPC(list){for(const n of list){const x=n.x;const y=n.y,bl=((T+x*.01)%4)<.12,face=F.x<x?-1:1;X.save();X.translate(x,y);X.scale(1.3,1.3);
@@ -802,7 +811,7 @@ function drawGroundFx(){
  if(RACE.on){const r=RACE.r;r.rings.forEach((q,i)=>{if(!inView(q[0],q[1],80))return;const cur=i===RACE.i,done=i<RACE.i;X.fillStyle=done?"rgba(139,224,106,.25)":cur?`rgba(255,215,90,${.35+.2*Math.sin(T*8)})`:"rgba(255,255,255,.18)";X.beginPath();X.ellipse(q[0],q[1],46,20,0,0,TAU);X.fill()});
   const q=r.rings[RACE.i]||[r.sx,r.sy],dx=q[0]-F.x,dy=q[1]-F.y,d=Math.hypot(dx,dy);if(d>120){const ux=dx/d,uy=dy/d,ax=F.x+ux*70,ay=F.y+uy*70;X.fillStyle="rgba(255,215,90,.9)";X.beginPath();X.moveTo(ax+ux*16,ay+uy*16);X.lineTo(ax-uy*10,ay+ux*10);X.lineTo(ax+uy*10,ay-ux*10);X.closePath();X.fill();ink(2);X.stroke()}}
  // Schatten
- gshadow(F.x,F.y+2,22*(1-Math.min(.45,F.z/300)),6*(1-Math.min(.45,F.z/300)),F.swim?0:.22);
+ {const k=1-Math.min(.45,F.z/300);gshadow(F.x,F.y+2,29*k,8*k,F.swim?0:.26);if(!F.swim&&scene==="world"){const p=.5+.5*Math.sin(T*3);X.strokeStyle=`rgba(255,250,215,${.4+.2*p})`;X.lineWidth=2.5;X.beginPath();X.ellipse(F.x,F.y+3,(34+p*3)*k,(11+p)*k,0,0,TAU);X.stroke()}}
  for(const w of WASP)if(inView(w.x,w.y,60))gshadow(w.x,w.y+4,12,4,.16);
  for(const p of PIKE){if(!inView(p.x,p.y,80))continue;if(p.st==="lurk"){X.save();X.translate(p.x,p.y);X.rotate(p.ang);X.fillStyle="rgba(20,40,60,.35)";X.beginPath();X.ellipse(0,0,30,11,0,0,TAU);X.moveTo(-26,0);X.lineTo(-42,-10);X.lineTo(-42,10);X.closePath();X.fill();X.restore()}else gshadow(p.x,p.y,24,7,.25)}}
 // ---------- Tiefensortierung ----------
@@ -819,8 +828,8 @@ function drawSorted(){DLn=0;const m=160;
  for(const r of RACES)if(inView(r.sx,r.sy,200))dl(r.sy-30,"r",r);if(RACE.on)RACE.r.rings.forEach((q,i)=>{if(i>=RACE.i&&inView(q[0],q[1],140))dl(q[1],"q",{q,i})});if(RACE.on&&RACE.gh&&RACE.t>0)dl(ghostPos()[1],"h",null);
  if(BOSS.st==="idle"&&inView(ARENA_SPOT.x,ARENA_SPOT.y,200))dl(ARENA_SPOT.y-40,"a",null);
  dl(F.y,"F",null);
- const A=DL.slice(0,DLn).sort((a,b)=>a.y-b.y);
- for(const e of A){const o=e.o;switch(e.k){
+ const A=DL.slice(0,DLn).sort((a,b)=>a.y-b.y);let fDone=false;frogOcc=false;
+ for(const e of A){const o=e.o;if(fDone&&!frogOcc&&(e.k==="o"||e.k==="b")){const s=e.k==="o"?objSpr(o):bSpr(o.id);if(s.h>50&&Math.abs(o.x-F.x)<s.w*.4+20&&o.y-s.h*.92<F.y-F.z-10&&o.y-10>F.y-F.z-70)frogOcc=true}if(e.k==="F")fDone=true;switch(e.k){
   case"o":{const s=objSpr(o);const tall=s.h>120&&o.r>0;let al=1;if(tall&&F.y<o.y-4&&F.y>o.y-s.h*.85&&Math.abs(F.x-o.x)<s.w*.36)al=.45;const sw=SWAY[o.t];
    if(sw){const k=Math.sin(T*1.7+o.x*.013+o.y*.007)*sw*(1+rain);X.save();X.globalAlpha=al;X.transform(1,0,k,1,-k*(o.y+(SBASE[o.t]||0)),0);blit(s,o.x,o.y+(SBASE[o.t]||0),.5,1);X.restore()}else{if(al<1)X.globalAlpha=al;blit(s,o.x,o.y+(SBASE[o.t]||0),.5,1);X.globalAlpha=1}
    if(o.t==="lantern"){const n=nightK();if(n>.2){X.fillStyle=`rgba(255,220,120,${.25*n})`;X.beginPath();X.arc(o.x,o.y-75,22,0,TAU);X.fill()}}break}
@@ -846,7 +855,7 @@ function drawSorted(){DLn=0;const m=160;
   case"q":{const[x,y]=o.q,cur=o.i===RACE.i;X.strokeStyle=cur?"#ffd75a":"rgba(255,215,90,.45)";X.lineWidth=cur?8:5;X.beginPath();X.ellipse(x,y-40,26,40,0,0,TAU);X.stroke();ink(2);X.beginPath();X.ellipse(x,y-40,31,45,0,0,TAU);X.stroke();if(cur){X.fillStyle="rgba(255,240,180,.25)";X.beginPath();X.ellipse(x,y-40,24,38,0,0,TAU);X.fill()}break}
   case"h":{const[x,y,z,d]=ghostPos();X.globalAlpha=.42;drawFrogAt(x,y,z,d,d==="l"?-1:1,{air:z>2,swim:false,run:false,rp:0,look:[0,0]});X.globalAlpha=.8;X.font="600 12px Fredoka, sans-serif";X.textAlign="center";X.fillStyle="#dff6ff";X.fillText("Bestzeit",x,y-z-66);X.globalAlpha=1;break}
   case"a":{const sx=ARENA_SPOT.x,sy=ARENA_SPOT.y-40;ink(3);X.fillStyle="#8a5a32";X.fillRect(sx-4,sy-74,8,74);X.strokeRect(sx-4,sy-74,8,74);X.save();X.translate(sx,sy-92);X.rotate(-.05);X.fillStyle="#f2d9a0";X.beginPath();X.roundRect?X.roundRect(-58,-26,116,46,8):X.rect(-58,-26,116,46);X.fill();ink(3);X.stroke();X.fillStyle="#c0392b";X.font="700 14px Fredoka, sans-serif";X.textAlign="center";X.fillText("ACHTUNG",0,-8);X.fillStyle=INK;X.font="600 12px Fredoka, sans-serif";X.fillText("Storchennest!",8,11);X.restore();break}
-  case"F":drawFrog();break}}}
+  case"F":drawFrog();break}}frogXray()}
 function ghostPos(){const g=RACE.gh,i=Math.min(g.length-1,Math.floor(RACE.t*10)),j=Math.min(g.length-1,i+1),f=RACE.t*10-Math.floor(RACE.t*10);return[lerp(g[i][0],g[j][0],f),lerp(g[i][1],g[j][1],f),lerp(g[i][2]||0,g[j][2]||0,f),g[i][3]||"d"]}
 function chk(x,y,w,h){const n=6,cw=w/n,ch=h/3;for(let i=0;i<n;i++)for(let j=0;j<3;j++){X.fillStyle=(i+j)%2?"#fff":INK;X.fillRect(x+i*cw,y+j*ch+Math.sin(T*4+i*.6)*2,cw+.5,ch+.5)}ink(2);X.strokeRect(x,y,w,h)}
 function gate(x,y,lbl,name,med){ink(3);for(const s of[-1,1]){X.fillStyle="#a8743f";X.fillRect(x+s*52-5,y-130,10,130);X.strokeRect(x+s*52-5,y-130,10,130);X.fillStyle="#ffd75a";X.beginPath();X.arc(x+s*52,y-134,7,0,TAU);X.fill();X.stroke()}
