@@ -1,0 +1,53 @@
+// Neuigkeiten: kurze Übersicht über Updates – gemeinsam für Fliegenjagd und Abenteuer.
+// Neue Einträge OBEN anfügen und die id hochzählen. Kurz halten: Titel + 2–4 Stichpunkte.
+// g: "jagd" | "welt" | "beide"
+(function(){
+const NEWS=[
+ {id:13,d:"16.12.2026",g:"welt",t:"Neue Steuerung im Abenteuer",p:["Moderner Joystick: Daumen links irgendwo aufsetzen und ziehen – er wandert mit","Langsam schleichen oder voll rennen, je nachdem wie weit du ziehst","Neue Glas-Knöpfe für Sprung und Zunge, mit Vibration auf Android"]},
+ {id:12,d:"16.12.2026",g:"welt",t:"Boss: Storch Klapperschnabel",p:["Am Ende der Blumenwiese wartet der Storch – 8 Treffer, 3 Stufen, eigener Kampf-Song","Triff ihn, wenn sein Schnabel im Boden steckt","Belohnung: Münzen und der Hut „Storchenfeder“"]},
+ {id:11,d:"16.12.2026",g:"welt",t:"Zeitrennen mit Medaillen",p:["Wiesen-Sprint, Klippen-Rennen und Wolken-Hüpfer","Bronze, Silber, Gold – und ein Geister-Quaxi läuft deine Bestzeit mit","Gold in allen drei Rennen bringt den „Rennhelm“"]},
+ {id:10,d:"16.12.2026",g:"jagd",t:"Überraschungs-Ereignisse",p:["Waage-Glückstag (×1,5 Münzen), Ei-Fieber und Zungen-Rausch (doppelte XP)","Mit großem Banner, leuchtendem Rand, Fanfare und eigener Musik"]},
+ {id:9,d:"16.12.2026",g:"welt",t:"Quaxi lebt",p:["Neue Animationen: Laufen, Strecken, Salto, Schallblase, Augen folgen Fliegen","Bewohner vor jedem Laden, eigene Stimmung in jedem Gebiet","Ereignis „Goldener Schwarm“"]},
+ {id:8,d:"16.12.2026",g:"beide",t:"Neue Musik und Geräusche",p:["3 neue Songs, die Musik wechselt je nach Gebiet","Wasserfall, Bienen, Tropfen, Windspiel und Schritte auf Gras, Holz und Stein"]},
+ {id:7,d:"16.12.2026",g:"welt",t:"Abenteuer ausgebaut",p:["Quaxis Hütte mit Tagesgeschenk, Schreinerei mit Deko fürs Dorf","Pilz-Händler, Sternwarte mit Fliegen-Album, seltene Fliegen, Combos","20 Missionen, doppelt gesicherter Spielstand und Spielstand-Link"]},
+ {id:6,d:"16.12.2026",g:"jagd",t:"Begleiter und Erfolge",p:["Begleiter-Nest: seltene Eier aus der Waagschale, 6 Begleiter laufen in 3D mit","10 neue Erfolge, XP für jedes volle Prozent vom Berg"]},
+ {id:5,d:"16.12.2026",g:"jagd",t:"Viel flüssiger",p:["60-Bilder-Takt für schnelle Handys (weniger Hitze)","Weniger Ruckler beim Start, Auflösung passt sich automatisch an"]},
+ {id:4,d:"16.12.2026",g:"welt",t:"Neue offene Welt",p:["„Quaxis Abenteuer“ ersetzt die alte freie Welt komplett","6 Gebiete vom Seerosendorf bis zum Wolkengipfel – ohne Chat, einfach spielen"]},
+ {id:3,d:"16.12.2026",g:"jagd",t:"Begehbare Orte",p:["Laden, Schmiede, Auftragsbrett, Glücksbrunnen, Pilz-Schrein","Angelsteg mit Angel-Minispiel, Fallen-Garten und Quaxis Museum"]},
+ {id:2,d:"16.12.2026",g:"jagd",t:"Neuer Look",p:["Frosch und Spinne neu gestaltet, eigene handgezeichnete Symbole","Querformat überarbeitet, kleinere obere Leiste"]}
+];
+const KEY="quaxinews_seen",TAG={jagd:["Fliegenjagd","#5fb03a"],welt:["Abenteuer","#3f9ad8"],beide:["Beide Spiele","#e0a020"]};
+const seen=()=>{try{return +localStorage.getItem(KEY)||0}catch(e){return 0}};
+const unseen=()=>NEWS.filter(n=>n.id>seen()).length;
+const IC=n=>window.QXI&&QXI.ic?QXI.ic(n):"";
+let css=false;function addCss(){if(css)return;css=true;const s=document.createElement("style");s.textContent=`
+.qxn-btn{position:relative;display:inline-flex;align-items:center;gap:7px;padding:7px 14px 7px 9px;border-radius:999px;border:2px solid #2a1a0e;background:linear-gradient(180deg,#fff6dc,#f2d9a0);color:#2a1a0e;font:600 14px Fredoka,system-ui,sans-serif;box-shadow:0 3px 0 #2a1a0e;cursor:pointer}
+.qxn-btn .qi{width:22px;height:22px}.qxn-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #2a1a0e}
+.qxn-dot{position:absolute;right:-6px;top:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e2463c;color:#fff;font:700 12px/16px Fredoka,sans-serif;border:2px solid #2a1a0e;text-align:center;animation:qxnp 1.4s ease-in-out infinite}
+@keyframes qxnp{50%{transform:scale(1.15)}}
+.qxn-ov{position:fixed;inset:0;z-index:100;background:rgba(8,20,16,.6);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);animation:qxnf .18s ease-out}
+@keyframes qxnf{from{opacity:0}}
+.qxn-box{width:100%;max-width:560px;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:22px;padding:16px 16px 18px;background:linear-gradient(180deg,#1c4a39,#11312a);border:2.5px solid #2a1a0e;box-shadow:0 10px 40px rgba(0,0,0,.4);color:#fff2d2;font:500 14px/1.4 Fredoka,system-ui,sans-serif;position:relative;text-align:left;animation:qxnu .22s ease-out}
+@keyframes qxnu{from{transform:translateY(20px) scale(.97)}}
+.qxn-box h2{margin:0 0 2px;font:700 23px Fredoka,sans-serif;display:flex;align-items:center;gap:8px;text-shadow:0 2px 0 #2a1a0e}.qxn-box h2 .qi{width:32px;height:32px}
+.qxn-sub{opacity:.75;font-size:13px;margin-bottom:12px}
+.qxn-x{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:12px;border:2.5px solid #2a1a0e;background:#2c5a47;color:#fff2d2;font-size:18px;cursor:pointer}
+.qxn-it{padding:10px 12px;border-radius:14px;background:rgba(255,241,207,.07);border:1.5px solid rgba(255,241,207,.14);margin-bottom:8px}
+.qxn-it.new{background:rgba(255,215,90,.12);border-color:rgba(255,215,90,.45)}
+.qxn-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.qxn-t{font-weight:700;font-size:15.5px}
+.qxn-tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;color:#fff;border:1.5px solid rgba(0,0,0,.35)}
+.qxn-new{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:#e2463c;color:#fff}
+.qxn-d{margin-left:auto;font-size:11.5px;opacity:.6}
+.qxn-it ul{margin:6px 0 0;padding-left:18px}.qxn-it li{margin:2px 0;font-size:13.5px;opacity:.92}
+`;document.head.appendChild(s)}
+function refresh(){const n=unseen();document.querySelectorAll(".qxn-btn").forEach(b=>{let d=b.querySelector(".qxn-dot");if(n&&!d){d=document.createElement("span");d.className="qxn-dot";b.appendChild(d)}if(d){if(n)d.textContent=n;else d.remove()}})}
+function open(onClose){addCss();const last=seen();const o=document.createElement("div");o.className="qxn-ov";
+ let h=`<div class="qxn-box"><button class="qxn-x" aria-label="Schließen">✕</button><h2>${IC("news")} Neuigkeiten</h2><div class="qxn-sub">Die neuesten Updates rund um Quaxi – kurz und knapp.</div>`;
+ for(const n of NEWS){const tg=TAG[n.g]||TAG.beide;h+=`<div class="qxn-it ${n.id>last?"new":""}"><div class="qxn-h"><span class="qxn-t">${n.t}</span><span class="qxn-tag" style="background:${tg[1]}">${tg[0]}</span>${n.id>last?'<span class="qxn-new">NEU</span>':""}<span class="qxn-d">${n.d}</span></div><ul>${n.p.map(x=>"<li>"+x+"</li>").join("")}</ul></div>`}
+ o.innerHTML=h+"</div>";const close=()=>{o.remove();if(typeof onClose==="function")onClose()};o.addEventListener("pointerdown",e=>{e.stopPropagation();if(e.target===o)close()});o.querySelector(".qxn-x").onclick=close;
+ ["pointerup","pointermove","touchstart","touchmove"].forEach(ev=>o.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+ document.body.appendChild(o);try{localStorage.setItem(KEY,String(NEWS[0].id))}catch(e){}refresh()}
+function button(label){addCss();const b=document.createElement("button");b.className="qxn-btn";b.type="button";b.innerHTML=IC("news")+"<span>"+(label||"Neuigkeiten")+"</span>";b.addEventListener("pointerdown",e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();open()};setTimeout(refresh,0);return b}
+function mount(el,label){if(!el)return null;const b=button(label);el.appendChild(b);return b}
+window.QXNEWS={list:NEWS,open,button,mount,unseen,refresh};
+})();

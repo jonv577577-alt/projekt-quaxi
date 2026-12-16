@@ -25,11 +25,24 @@ html,body{margin:0;height:100%;overflow:hidden;background:#123;color:var(--cream
 #trk .m{padding:5px 9px;font-size:12.5px;display:flex;align-items:center;gap:6px}#trk .m .qi{width:20px;height:20px}#trk b{color:var(--gold)}
 #trk .bar{height:5px;border-radius:4px;background:rgba(0,0,0,.35);margin-top:3px;overflow:hidden}#trk .bar i{display:block;height:100%;background:var(--leaf)}
 #ctl{position:fixed;inset:auto 0 0 0;height:0;z-index:4}
-.cb{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 18px);width:76px;height:76px;border-radius:50%;border:3px solid var(--ink);background:radial-gradient(circle at 40% 35%,#fff7e0,#efd9a8);box-shadow:0 4px 0 var(--ink),0 8px 18px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;opacity:.9}
-.cb .qi{width:40px;height:40px}.cb.on{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-#bL{left:calc(env(safe-area-inset-left) + 16px)}#bR{left:calc(env(safe-area-inset-left) + 104px)}
-#bJ{right:calc(env(safe-area-inset-right) + 18px);width:92px;height:92px;background:radial-gradient(circle at 40% 35%,#c7f59a,#5fb03a)}
-#bT{right:calc(env(safe-area-inset-right) + 124px);bottom:calc(env(safe-area-inset-bottom) + 30px);width:70px;height:70px;background:radial-gradient(circle at 40% 35%,#ffc0d4,#ff6f9a)}
+.cb{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 22px);border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;
+ border:2.5px solid rgba(255,255,255,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+ box-shadow:0 0 0 3px rgba(42,26,14,.28),0 8px 22px rgba(0,0,0,.28),inset 0 3px 0 rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,0,0,.12);
+ transition:transform .08s ease-out,filter .08s,box-shadow .08s}
+.cb .qi{width:42px;height:42px;filter:drop-shadow(0 2px 0 rgba(42,26,14,.35))}
+.cb.on{transform:scale(.9);filter:brightness(1.15);box-shadow:0 0 0 3px rgba(42,26,14,.28),0 0 0 9px rgba(255,255,255,.18),0 4px 12px rgba(0,0,0,.25),inset 0 3px 0 rgba(255,255,255,.45)}
+#bJ{right:calc(env(safe-area-inset-right) + 22px);width:88px;height:88px;background:radial-gradient(circle at 34% 28%,rgba(214,255,176,.85),rgba(110,196,66,.62) 55%,rgba(58,140,40,.62))}
+#bJ .qi{width:48px;height:48px}
+#bT{right:calc(env(safe-area-inset-right) + 124px);bottom:calc(env(safe-area-inset-bottom) + 54px);width:66px;height:66px;background:radial-gradient(circle at 34% 28%,rgba(255,214,228,.88),rgba(255,120,160,.62) 55%,rgba(220,70,120,.6))}
+#bT .qi{width:36px;height:36px}
+#joy{position:fixed;left:calc(env(safe-area-inset-left) + 92px);top:calc(100% - env(safe-area-inset-bottom) - 92px);width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;z-index:4;pointer-events:none;
+ background:radial-gradient(circle,rgba(255,255,255,.07) 40%,rgba(255,255,255,.16));border:2.5px solid rgba(255,255,255,.55);box-shadow:0 0 0 3px rgba(42,26,14,.18),0 8px 22px rgba(0,0,0,.18);
+ backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:.6;transition:opacity .2s}
+#joy.act{opacity:1;transition:none}
+#joy svg{position:absolute;inset:0;width:100%;height:100%}#joy .ar{fill:rgba(255,255,255,.65);transition:fill .1s}#joy.l .al,#joy.r .arr{fill:#ffd75a}
+#jk{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fffdf2,#f3dca6 60%,#e2c27c);border:2.5px solid #2a1a0e;
+ box-shadow:0 4px 0 rgba(42,26,14,.55),0 8px 16px rgba(0,0,0,.25),inset 0 -4px 6px rgba(160,110,40,.25)}
+#jk::after{content:"";position:absolute;left:14px;top:9px;width:16px;height:8px;border-radius:50%;background:rgba(255,255,255,.8);transform:rotate(-20deg)}
 #act{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 120px);z-index:5;display:none;align-items:center;gap:8px;padding:9px 16px 9px 11px;border-radius:999px;border:2.5px solid var(--ink);background:linear-gradient(180deg,#fff6dc,#f2d9a0);color:var(--ink);font:600 16px Fredoka,sans-serif;box-shadow:0 4px 0 var(--ink),0 8px 18px rgba(0,0,0,.3);animation:bob 1.4s ease-in-out infinite}
 #act .qi{width:28px;height:28px}
 @keyframes bob{50%{transform:translate(-50%,-5px)}}
@@ -55,10 +68,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#123;color:var(--cream
 .big{font-size:20px;padding:13px 34px;border-radius:16px}
 #title .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .ghost{background:linear-gradient(180deg,#2f6b52,#1d4636);color:var(--cream)}
-@media (orientation:landscape) and (max-height:520px){.cb{width:64px;height:64px;bottom:calc(env(safe-area-inset-bottom) + 12px)}#bR{left:calc(env(safe-area-inset-left) + 90px)}#bJ{width:80px;height:80px}#bT{right:calc(env(safe-area-inset-right) + 108px);width:62px;height:62px;bottom:calc(env(safe-area-inset-bottom) + 20px)}#act{bottom:calc(env(safe-area-inset-bottom) + 90px)}.sheet{max-width:640px;max-height:94%;border-radius:22px}.ov{align-items:center}}
-@media (hover:hover) and (pointer:fine){#ctl .cb{display:none}}
+@media (orientation:landscape) and (max-height:520px){.cb{bottom:calc(env(safe-area-inset-bottom) + 16px)}#bJ{width:78px;height:78px;right:calc(env(safe-area-inset-right) + 26px)}#bT{right:calc(env(safe-area-inset-right) + 118px);width:60px;height:60px;bottom:calc(env(safe-area-inset-bottom) + 44px)}#joy{left:calc(env(safe-area-inset-left) + 100px);top:calc(100% - env(safe-area-inset-bottom) - 82px);width:112px;height:112px;margin:-56px 0 0 -56px}#act{bottom:calc(env(safe-area-inset-bottom) + 90px)}.sheet{max-width:640px;max-height:94%;border-radius:22px}.ov{align-items:center}}
+@media (hover:hover) and (pointer:fine){#ctl .cb,#joy{display:none}}
 @media (orientation:landscape) and (max-height:520px){#trk{max-width:190px;gap:3px;top:calc(env(safe-area-inset-top) + 52px)}#trk .m{padding:3px 8px;font-size:11px}#trk .bar{height:4px}#hud .pan{padding:3px 9px;font-size:15px}#toast{top:calc(env(safe-area-inset-top) + 50px);font-size:13px;max-width:50vw;padding:6px 12px}}
-body.intro #hud,body.intro #trk,body.intro #zone,body.intro #ctl,body.intro #bMap,body.intro #bMenu{visibility:hidden}
+body.intro #joy,body.intro #hud,body.intro #trk,body.intro #zone,body.intro #ctl,body.intro #bMap,body.intro #bMenu{visibility:hidden}
 #bossb,#raceb{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 10px);z-index:5;display:none;align-items:center;gap:8px;padding:6px 14px 7px 10px;pointer-events:none}
 #bossb{background:linear-gradient(180deg,rgba(90,24,30,.92),rgba(50,12,18,.92))}#bossb .qi{width:30px;height:30px}
 #bossb .bn{font-size:13px;letter-spacing:.5px;color:#ffd7c8}#bossb .bh{width:min(46vw,260px);height:11px;border-radius:7px;background:rgba(0,0,0,.45);border:2px solid var(--ink);overflow:hidden;margin-top:2px}
@@ -77,15 +90,18 @@ body.intro #bossb,body.intro #raceb{visibility:hidden}
 <div class="pan" id="zone"></div>
 <div id="trk"></div>
 <div id="tbtns"><button class="ib" id="bMap" aria-label="Karte"></button><button class="ib" id="bMenu" aria-label="Menü"></button></div>
-<div id="ctl"><button class="cb" id="bL" aria-label="Links"></button><button class="cb" id="bR" aria-label="Rechts"></button><button class="cb" id="bT" aria-label="Zunge"></button><button class="cb" id="bJ" aria-label="Springen"></button></div>
+<div id="joy"><svg viewBox="0 0 124 124"><path class="ar al" d="M22 62l13-10v20z"/><path class="ar arr" d="M102 62l-13-10v20z"/></svg><div id="jk"></div></div>
+<div id="ctl"><button class="cb" id="bT" aria-label="Zunge"></button><button class="cb" id="bJ" aria-label="Springen"></button></div>
 <button id="act"></button>
 <div class="pan" id="toast"></div>
 <div class="ov" id="ov"><div class="sheet"><button class="x" id="ovX">✕</button><div id="ovB"></div></div></div>
 <div id="title"><h1>QUAXIS<span>ABENTEUER</span></h1><p>Hüpf, schwimm und schwing dich mit der Zunge durch eine riesige Welt – vom Seerosendorf bis hinauf zum Wolkengipfel.</p>
 <div class="row"><button class="buy big" id="tPlay">▶ Los geht's</button></div><div class="row"><button class="buy ghost" id="tJagd">🪰 Zur Fliegenjagd</button></div>
+<div class="row" id="tNews"></div>
 <p style="font-size:12.5px;opacity:.7">Tipp irgendwo auf den Bildschirm, um die Zunge dorthin zu schießen.</p></div>
 <script src="../jagd/icons.js"></script>
 <script src="../jagd/audio.js"></script>
+<script src="../jagd/news.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

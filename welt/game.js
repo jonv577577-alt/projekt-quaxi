@@ -150,7 +150,7 @@ document.addEventListener("visibilitychange",()=>{if(AC){if(document.hidden)AC.s
 // ================= Quaxi =================
 const F={x:S.x,y:S.y,vx:0,vy:0,on:false,face:1,hp:3,inv:0,crouch:0,air:0,jumps:0,swim:false,tng:null,swing:null,blink:2,land:0,stepT:0,hold:0,coyote:0};
 F.hp=maxHp();
-const IN={l:0,r:0,j:0,jp:0,t:0};
+const IN={l:0,r:0,j:0,jp:0,t:0,ax:0};
 const GRAV=2300,RUN=270,JV=()=>-(720+U("jump")*55),TR=()=>190+U("tng")*45;
 function hurt(dx){if(F.inv>0)return;F.hp--;F.inv=1.4;F.vx=dx*320;F.vy=-480;F.swing=null;F.tng=null;sfx("hurt");shake=8;hpDraw();if(F.hp<=0){if((S.inv.tee|0)>0){S.inv.tee--;F.hp=maxHp();F.inv=2;hpDraw();toast("Der Rettungstee wirkt – alle Herzen zurück!");pop(F.x,F.y-30,"#8be06a",24);sfx("level");save();return}toast("Uff! Zurück zum letzten Kontrollpunkt.");setTimeout(respawn,700)}}
 function respawn(){if(BOSS.on)bossEnd(false);if(RACE.on)raceStop("Rennen vorbei – versuch's nochmal!");F.x=S.cp;F.y=gy(S.cp)-2;const w=waterAt(F.x);if(w)F.y=w.y-40;F.vx=F.vy=0;F.hp=maxHp();F.inv=1.5;hpDraw()}
@@ -310,18 +310,21 @@ function splash(x,y){for(let i=0;i<14;i++){PT.push({x:x+(Math.random()-.5)*30,y,
 const FTX=[];function floatTxt(x,y,t,c){FTX.push({x,y,t,c:c||"#ffd75a",life:1.1})}
 // ================= Eingabe =================
 // Tasten: Zeiger wird festgehalten, damit ein leicht verrutschter Finger nicht mehr loslässt
-function bindBtn(id,k){const b=$(id);let pid=null;const on=e=>{e.preventDefault();e.stopPropagation();ac();if(pid!==null)return;pid=e.pointerId;try{b.setPointerCapture(pid)}catch(_){}if(!IN[k]&&k==="j")IN.jp=1;if(k==="t")tongueAuto();IN[k]=1;b.classList.add("on")};
+function bindBtn(id,k){const b=$(id);let pid=null;const on=e=>{e.preventDefault();e.stopPropagation();ac();if(pid!==null)return;pid=e.pointerId;try{b.setPointerCapture(pid)}catch(_){}if(!IN[k]&&k==="j")IN.jp=1;if(k==="t")tongueAuto();IN[k]=1;b.classList.add("on");try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}};
  const off=e=>{if(e.pointerId!==pid)return;pid=null;IN[k]=0;b.classList.remove("on")};
  b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointercancel",off);b.addEventListener("lostpointercapture",off)}
 bindBtn("bJ","j");bindBtn("bT","t");
-// Laufen: links/rechts-Tasten UND ein unsichtbares Wisch-Feld links unten. Man kann zwischen den Tasten rutschen.
-let mvP=null;const touchDev=matchMedia("(pointer:coarse)").matches||("ontouchstart" in window);
-function mvSet(d){IN.l=d<0?1:0;IN.r=d>0?1:0;$("bL").classList.toggle("on",d<0);$("bR").classList.toggle("on",d>0)}
-function mvMove(e){if(!mvP||e.pointerId!==mvP.id)return;let d=0;if(mvP.btn){const a=$("bL").getBoundingClientRect(),b=$("bR").getBoundingClientRect();d=e.clientX<(a.right+b.left)/2?-1:1}else{const dx=e.clientX-mvP.x0;d=Math.abs(dx)>12?Math.sign(dx):0;if(Math.abs(dx)>60)mvP.x0=e.clientX-Math.sign(dx)*60}mvSet(d)}
-function mvDown(e,el,btn){e.preventDefault();e.stopPropagation();ac();if(mvP)return;mvP={id:e.pointerId,x0:e.clientX,btn};try{el.setPointerCapture(e.pointerId)}catch(_){}mvMove(e)}
-function mvUp(e){if(!mvP||e.pointerId!==mvP.id)return;mvP=null;mvSet(0)}
-{const els=[[$("bL"),1],[$("bR"),1]];if(touchDev){const pad=document.createElement("div");pad.id="pad";pad.style.cssText="position:fixed;left:0;bottom:0;width:44vw;height:52vh;z-index:3;touch-action:none";document.body.appendChild(pad);els.push([pad,0])}
- for(const[el,btn]of els){el.addEventListener("pointerdown",e=>mvDown(e,el,btn));el.addEventListener("pointermove",mvMove);el.addEventListener("pointerup",mvUp);el.addEventListener("pointercancel",mvUp);el.addEventListener("lostpointercapture",mvUp)}}
+// Laufen: schwebender Joystick links. Er erscheint dort, wo der Daumen aufsetzt, und wandert mit, wenn man weiter zieht.
+let mvP=null;const touchDev=matchMedia("(pointer:coarse)").matches||("ontouchstart" in window);const JR=44;
+function joyIdle(){const j=$("joy");j.classList.remove("act");j.style.left=j.style.top="";$("jk").style.transform="";j.classList.remove("l","r")}
+function joyPos(){const j=$("joy");j.style.left=mvP.x0+"px";j.style.top=mvP.y0+"px"}
+function mvMove(e){if(!mvP||e.pointerId!==mvP.id)return;let dx=e.clientX-mvP.x0,dy=e.clientY-mvP.y0;const L=Math.hypot(dx,dy);if(L>JR){const k=(L-JR)/L;mvP.x0+=dx*k;mvP.y0+=dy*k;dx-=dx*k;dy-=dy*k;joyPos()}
+ $("jk").style.transform=`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`;let a=dx/JR;a=Math.abs(a)<.2?0:Math.sign(a)*Math.min(1,(Math.abs(a)-.2)/.5);IN.ax=a;IN.l=a<0?1:0;IN.r=a>0?1:0;const j=$("joy");j.classList.toggle("l",a<0);j.classList.toggle("r",a>0)}
+function mvDown(e,el){e.preventDefault();e.stopPropagation();ac();if(mvP)return;mvP={id:e.pointerId,x0:e.clientX,y0:e.clientY};try{el.setPointerCapture(e.pointerId)}catch(_){}$("joy").classList.add("act");joyPos();mvMove(e)}
+function mvUp(e){if(!mvP||e.pointerId!==mvP.id)return;mvP=null;IN.ax=0;IN.l=IN.r=0;joyIdle()}
+function mvSet(){mvP=null;IN.ax=0;IN.l=IN.r=0;joyIdle()}
+{const pad=document.createElement("div");pad.id="pad";pad.style.cssText="position:fixed;left:0;bottom:0;width:48vw;height:62vh;z-index:3;touch-action:none;"+(touchDev?"":"display:none");document.body.appendChild(pad);
+ pad.addEventListener("pointerdown",e=>mvDown(e,pad));pad.addEventListener("pointermove",mvMove);pad.addEventListener("pointerup",mvUp);pad.addEventListener("pointercancel",mvUp);pad.addEventListener("lostpointercapture",mvUp)}
 const KM={arrowleft:"l",a:"l",arrowright:"r",d:"r"," ":"j",w:"j",arrowup:"j",f:"t",e:"t"};
 addEventListener("keydown",e=>{const k=KM[e.key.toLowerCase()];if(!k)return;if(!IN[k]&&k==="j")IN.jp=1;if(k==="t"&&!IN.t)tongueAuto();IN[k]=1;ac();e.preventDefault()});
 addEventListener("keyup",e=>{const k=KM[e.key.toLowerCase()];if(k)IN[k]=0});
@@ -355,12 +358,12 @@ let last=performance.now(),started=false,ovOpen=false;const paused=()=>ovOpen||!
 let jBuf=0,jDbl=0,ringT=0,ringOn=false,zoneShown="",nearB=null;
 function step(dt){T+=dt;
  // Steuerung
- const mv=(IN.r?1:0)-(IN.l?1:0);
+ const mv=IN.ax||((IN.r?1:0)-(IN.l?1:0));
  if(F.swing){const s=F.swing,g=GRAV/ s.L;s.av+=(-g*Math.sin(s.ang)+mv*2.2)*dt;s.av*=.998;s.ang+=s.av*dt;s.ang=clamp(s.ang,-1.45,1.45);
   F.x=s.a.x+Math.sin(s.ang)*s.L;F.y=s.a.y+Math.cos(s.ang)*s.L+14;F.vx=Math.cos(s.ang)*s.av*s.L;F.vy=-Math.sin(s.ang)*s.av*s.L;F.face=F.vx>=0?1:-1;
   if(IN.jp){IN.jp=0;F.swing=null;F.vy=Math.min(F.vy,0)-420;F.vx*=1.15;F.jumps=1;F.flip=.5;sfx("swing")}
   if(gy(F.x)<F.y){F.swing=null}}
- else{const mx=RUN*(F.swim?(U("swim")?1:.6):1),kk=F.on?(mv?15:22):(mv?7:2.5);F.vx+=(mv*mx-F.vx)*clamp(kk*dt,0,1);if(mv)F.face=mv;
+ else{const mx=RUN*(F.swim?(U("swim")?1:.6):1),kk=F.on?(mv?15:22):(mv?7:2.5);F.vx+=(mv*mx-F.vx)*clamp(kk*dt,0,1);if(mv)F.face=Math.sign(mv);
   F.coyote=F.on?.1:Math.max(0,F.coyote-dt);
   if(IN.jp){IN.jp=0;jBuf=.14;jDbl=1}if(jBuf>0){jBuf-=dt;if(F.on||F.coyote>0||F.swim){jBuf=0;jDbl=0;F.vy=F.swim?-560:JV();F.on=false;F.coyote=0;F.jumps=1;F.hold=.2;F.land=-1;F.stretch=.25;sfx("jump");pop(F.x,F.y,"#d8c8a0",6,80)}else if(jDbl&&U("dbl")&&F.jumps<2){jBuf=0;jDbl=0;F.vy=JV()*.9;F.jumps=2;F.hold=.12;F.flip=.45;sfx("dbl");pop(F.x,F.y,"#ffffff",10,120)}else jDbl=0}
   if(F.hold>0){F.hold-=dt;if(IN.j)F.vy-=1500*dt;else{F.hold=0;if(F.vy<-220)F.vy*=.6}}
@@ -752,21 +755,21 @@ function showMap(){let h=`<h2>${IC("globe")} Karte</h2><canvas id="mapc" width="
  x.fillStyle="#ff86a8";x.beginPath();x.arc(mx(F.x),my(F.y)-14,11,0,TAU);x.fill();x.stroke();x.fillStyle="#fff";x.font="700 14px Fredoka";x.fillText("Q",mx(F.x),my(F.y)-9);
  $("ovB").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const p=PORT.find(o=>o.id===b.dataset.p);if(BOSS.on)bossEnd(false);if(RACE.on)raceStop("Rennen abgebrochen.");F.x=p.x+70;F.y=gy(F.x);F.vx=F.vy=0;F.swing=null;F.tng=null;camX=F.x-VW/2;camY=F.y-VH*.6;sfx("treasure");closeOv();pop(F.x,F.y-30,"#8cdcff",30)})}
 function showMenu(){openOv(`<h2>${IC("menu")} Menü</h2><div class="sub">Fliegen gefangen: <b>${S.flies}</b> · Missionen: <b>${Object.keys(S.mis).length}/${MIS.length}</b> · Goldfliegen: <b>${Object.keys(S.gold).length}/${GOLD.length}</b></div>
+ <div class="card"><div class="ic">${IC("news")}</div><div class="b"><div class="t">Neuigkeiten</div><div class="d">Was ist neu im Spiel?</div></div><button class="buy" id="oN">Ansehen${window.QXNEWS&&QXNEWS.unseen()?" ("+QXNEWS.unseen()+")":""}</button></div>
  <div class="card"><div class="ic">${IC("sound")}</div><div class="b"><div class="t">Töne</div></div><button class="buy" id="oS">${S.snd?"An":"Aus"}</button></div>
  <div class="card"><div class="ic">${IC("bell")}</div><div class="b"><div class="t">Musik</div></div><button class="buy" id="oM">${S.mus?"An":"Aus"}</button></div>
  <div class="card"><div class="ic">${IC("fly")}</div><div class="b"><div class="t">Zur Fliegenjagd</div><div class="d">Das große Berg-Spiel</div></div><button class="buy" id="oJ">Los</button></div>
  <div class="card"><div class="ic">${IC("save")}</div><div class="b"><div class="t">Spielstand-Link</div><div class="d">Kopieren und gut aufheben (z. B. als Notiz). Damit holst du deinen Fortschritt auf jedem Gerät zurück.</div></div><button class="buy" id="oL">Kopieren</button></div>
  <div class="card"><div class="ic">${IC("key")}</div><div class="b"><div class="t">Link einfügen</div><div class="d">Einen gesicherten Spielstand wiederherstellen</div></div><button class="buy" id="oI">Einfügen</button></div>
  <div class="card"><div class="ic">${IC("pin")}</div><div class="b"><div class="t">Zum letzten Kontrollpunkt</div><div class="d">Falls du feststeckst</div></div><button class="buy" id="oR">Zurück</button></div>`);
- $("oS").onclick=()=>{S.snd=S.snd?0:1;ac();window.QXA&&QXA.setSfx(!!S.snd);save();showMenu()};$("oM").onclick=()=>{S.mus=S.mus?0:1;ac();if(window.QXA){QXA.setMusic(!!S.mus);if(S.mus)QXA.play()}save();showMenu()};$("oJ").onclick=()=>{save();location.href="../jagd/"};$("oR").onclick=()=>{closeOv();respawn()};$("oL").onclick=async()=>{const l=saveLink();S.lsv=Date.now();save();try{await navigator.clipboard.writeText(l);toast("Spielstand-Link kopiert – gut aufheben!")}catch(e){prompt("Diesen Link kopieren und aufheben:",l)}};
+ $("oN").onclick=()=>{closeOv();if(window.QXNEWS){ovOpen=true;mvSet();QXNEWS.open(()=>{ovOpen=false;last=performance.now()})}};$("oS").onclick=()=>{S.snd=S.snd?0:1;ac();window.QXA&&QXA.setSfx(!!S.snd);save();showMenu()};$("oM").onclick=()=>{S.mus=S.mus?0:1;ac();if(window.QXA){QXA.setMusic(!!S.mus);if(S.mus)QXA.play()}save();showMenu()};$("oJ").onclick=()=>{save();location.href="../jagd/"};$("oR").onclick=()=>{closeOv();respawn()};$("oL").onclick=async()=>{const l=saveLink();S.lsv=Date.now();save();try{await navigator.clipboard.writeText(l);toast("Spielstand-Link kopiert – gut aufheben!")}catch(e){prompt("Diesen Link kopieren und aufheben:",l)}};
  $("oI").onclick=()=>{const t=prompt("Spielstand-Link hier einfügen:");if(!t)return;const m=/qw=([A-Za-z0-9_-]+)/.exec(t);try{const o=m&&dec(m[1]);if(!okSave(o))throw 0;if(!confirm("Spielstand mit "+o.flies+" Fliegen und "+o.coins+" Münzen übernehmen? Der jetzige wird ersetzt."))return;localStorage.setItem(KEY,JSON.stringify(o));localStorage.setItem(KEY+"_b",JSON.stringify(o));location.reload()}catch(e){toast("Dieser Link ist leider kein gültiger Spielstand.")}}}
 $("bMap").onclick=showMap;$("bMenu").onclick=showMenu;
-$("bMap").innerHTML=IC("globe");$("bMenu").innerHTML=IC("menu");$("bL").innerHTML='<svg viewBox="0 0 32 32" width="40" height="40"><path d="M20 6 9 16l11 10" fill="none" stroke="#2a1a0e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';$("bR").innerHTML='<svg viewBox="0 0 32 32" width="40" height="40"><path d="M12 6l11 10-11 10" fill="none" stroke="#2a1a0e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-$("bJ").innerHTML=IC("leg");$("bT").innerHTML=IC("tongue");
+$("bMap").innerHTML=IC("globe");$("bMenu").innerHTML=IC("menu");$("bJ").innerHTML=IC("leg");$("bT").innerHTML=IC("tongue");
 // Start
 $("tPlay").onclick=()=>{ac();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}$("title").style.display="none";document.body.classList.remove("intro");started=true;last=performance.now();if(window.QXA){QXA.pool&&QXA.pool(ZMUS[zoneAt(F.x).id]);if(S.mus)QXA.play()}if(!S.seen){S.seen=1;setTimeout(()=>toast("Geh zum Missionsbrett im Dorf – dort warten deine ersten Aufgaben!"),900);save()}};
 $("tJagd").onclick=()=>{location.href="../jagd/"};
-camX=F.x-VW/2;camY=F.y-VH*.6;coinDraw();hpDraw();trkDraw();
+camX=F.x-VW/2;camY=F.y-VH*.6;coinDraw();hpDraw();trkDraw();if(window.QXNEWS)QXNEWS.mount($("tNews"));
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});setInterval(()=>{if(started)save()},10000);
 if(started===false&&Date.now()-(S.lsvR||0)>7*864e5&&(S.flies|0)>30){S.lsvR=Date.now();setTimeout(()=>toast("Tipp: Sichere deinen Fortschritt im Menü mit „Spielstand-Link“."),4000)}
 requestAnimationFrame(loop);
