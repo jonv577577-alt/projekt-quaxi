@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:51,d:"16.12.",g:"jagd",t:"Werkzeuge mit echten Animationen",x:"Jedes Werkzeug hat jetzt ein feines Modell und seinen eigenen Schwung: Hämmer holen aus und schlagen ein, Netze kehren seitlich, Bumerangs fliegen wirklich, Zauberstäbe laden Funken auf. Dazu Staubwolken, Druckringe, Lichtblitze und für jeden besonderen Kopf ein eigener Effekt. Wird ein Relikt gefunden, steigt eine Lichtsäule auf."},
 {id:50,d:"16.12.",g:"welt",t:"Rüstungen, Verlies und Zauberbücher",x:"Helme, Harnische und Umhänge in 11 Sets – von Leder bis zu mythischen Sternen- und Schattenrüstungen, alle sichtbar am Frosch. Neue Gruft der Ahnen bei den Alten Ruinen: Ebene für Ebene tiefer, Truhen, Gruftkönig. Limitierte Tages- und Wochenrüstungen, die nie wiederkommen. Im Runenturm im Dorf verzauberst du mit Büchern. Und: Quaxi rutscht jetzt an Baumstämmen vorbei und springt über Hindernisse."},
 {id:49,d:"16.12.",g:"jagd",t:"Ereignis-Relikte",p:["3 neue Relikte, die man nur während eines Überraschungs-Ereignisses finden kann","Goldener Spinnfaden beim Waage-Glückstag, Wunder-Nest beim Ei-Fieber, Blitz-Feder beim Zungen-Rausch","Läuft ein Ereignis, steht in der Sammlung „jetzt findbar!“"]},
 {id:48,d:"16.12.",g:"welt",t:"Die Welt ist viel größer",x:"Fünf neue Gebiete: Frostfjord, Blütental mit Koi-Teich, Sonnenwüste mit Oase, Korallenküste und Alte Ruinen. Überall streifen jetzt Gegner umher – Käfer, Spinnen, Schnecken, Krabben und Skorpione. Dazu neue Portale und fünf neue goldene Fliegen."},
