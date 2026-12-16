@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+ {id:39,d:"16.12.2026",g:"jagd",t:"Online-Speicher mit Spieler-Code",p:["Im Menü: „Online-Speicher einschalten“ – dein Spielstand wird automatisch online gesichert","Du bekommst einen Spieler-Code: aufschreiben oder Bildschirmfoto machen","Auf einem neuen Handy: „Mit Spieler-Code laden“ – und weiter geht's"]},
  {id:38,d:"16.12.2026",g:"welt",t:"Zunge trifft sicher – auch quer",p:["Angreifende Wespen werden jetzt immer zuerst und aus größerer Entfernung getroffen","Neu: Zungen-Knopf gedrückt halten = Quaxi schnappt automatisch nach allem in Reichweite","Tippen neben den Knopf schießt nicht mehr ins Leere"]},
  {id:37,d:"16.12.2026",g:"jagd",t:"Neue Schatztruhen",p:["Truhen im Fliegenberg sind jetzt echte 3D-Truhen mit Beschlägen, Schloss und Edelstein","Jede Fundart hat ihre eigene Farbe","Beim Fund springt der Deckel auf, mit Lichtsäule, Funken und Münzregen","Auch die Tagestruhe am Pilz-Schrein ist neu"]},
  {id:36,d:"16.12.2026",g:"welt",t:"Neue Kisten im Kistenladen",p:["Jede Kiste ist neu gezeichnet, mit Metallbeschlägen, Glanz und Edelstein","Beim Öffnen leuchtet die Kiste auf und Lichtstrahlen und Funken sprühen","Je seltener der Fund, desto größer das Feuerwerk"]},
