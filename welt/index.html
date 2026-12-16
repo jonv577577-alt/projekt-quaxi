@@ -71,7 +71,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#123;color:var(--cream
 @media (orientation:landscape) and (max-height:520px){.cb{bottom:calc(env(safe-area-inset-bottom) + 16px)}#bJ{width:78px;height:78px;right:calc(env(safe-area-inset-right) + 26px)}#bT{right:calc(env(safe-area-inset-right) + 118px);width:60px;height:60px;bottom:calc(env(safe-area-inset-bottom) + 44px)}#joy{left:calc(env(safe-area-inset-left) + 100px);top:calc(100% - env(safe-area-inset-bottom) - 82px);width:112px;height:112px;margin:-56px 0 0 -56px}#act{bottom:calc(env(safe-area-inset-bottom) + 90px)}.sheet{max-width:640px;max-height:94%;border-radius:22px}.ov{align-items:center}}
 @media (hover:hover) and (pointer:fine){#ctl .cb,#joy{display:none}}
 @media (orientation:landscape) and (max-height:520px){#trk{max-width:190px;gap:3px;top:calc(env(safe-area-inset-top) + 52px)}#trk .m{padding:3px 8px;font-size:11px}#trk .bar{height:4px}#hud .pan{padding:3px 9px;font-size:15px}#toast{top:calc(env(safe-area-inset-top) + 50px);font-size:13px;max-width:50vw;padding:6px 12px}}
-body.intro #joy,body.intro #hud,body.intro #trk,body.intro #zone,body.intro #ctl,body.intro #bMap,body.intro #bMenu{visibility:hidden}
+body.intro #joy,body.intro #hud,body.intro #trk,body.intro #zone,body.intro #ctl,body.intro #bMap,body.intro #bMenu,body.intro #bShop{visibility:hidden}
 #bossb,#raceb{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 10px);z-index:5;display:none;align-items:center;gap:8px;padding:6px 14px 7px 10px;pointer-events:none}
 #bossb{background:linear-gradient(180deg,rgba(90,24,30,.92),rgba(50,12,18,.92))}#bossb .qi{width:30px;height:30px}
 #bossb .bn{font-size:13px;letter-spacing:.5px;color:#ffd7c8}#bossb .bh{width:min(46vw,260px);height:11px;border-radius:7px;background:rgba(0,0,0,.45);border:2px solid var(--ink);overflow:hidden;margin-top:2px}
@@ -91,6 +91,21 @@ body.intro #bossb,body.intro #raceb{visibility:hidden}
 body.intro #mini,body.intro #ban{visibility:hidden}
 #trk{pointer-events:auto;cursor:pointer}#trk .m{transition:transform .15s}#trk .m:active{transform:scale(.97)}#trk .mt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#trk .more{font:700 11px Fredoka,sans-serif;background:rgba(255,255,255,.16);border-radius:999px;padding:1px 7px;margin-left:2px}#trk .m.ok{border-color:#ffd75a;box-shadow:0 0 0 2px rgba(255,215,90,.35)}#trk .m.ok b{color:#9be86a}
 body.ban #toast{top:calc(env(safe-area-inset-top) + 140px)}@media (orientation:landscape) and (max-height:520px){body.ban #toast{top:calc(env(safe-area-inset-top) + 86px)}}
+
+#bShop{position:relative}#bShop.dot::after{content:"";position:absolute;right:4px;top:4px;width:11px;height:11px;border-radius:50%;background:#ff5a5a;border:2px solid var(--ink);animation:dotP 1.2s infinite}
+@keyframes dotP{50%{transform:scale(1.3)}}
+.crgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}@media(min-width:620px){.crgrid{grid-template-columns:repeat(4,1fr)}}
+.crc{text-align:center;padding:8px 6px 10px;border-radius:14px;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--rc) 28%,transparent),rgba(255,241,207,.05));border:1.5px solid color-mix(in srgb,var(--rc) 60%,transparent)}
+.crc .crimg svg{width:70px;height:64px}.crc .t{font-weight:700;font-size:14px}.crc .rr{font-size:11.5px;margin-bottom:6px}
+.cro{text-align:center;padding:10px 4px}.crb svg{width:170px;height:156px}.crt{font:700 18px Fredoka,sans-serif;opacity:.85}
+.crb.shake{animation:crS .12s linear infinite}@keyframes crS{0%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-3px)}100%{transform:rotate(-4deg)}}
+.crb.pop{animation:crP .45s cubic-bezier(.2,1.6,.4,1)}@keyframes crP{0%{transform:scale(.8)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.cro.r3 .crb,.cro.r4 .crb{filter:drop-shadow(0 0 18px rgba(255,215,90,.8))}.cro.r4 .crb{filter:drop-shadow(0 0 22px rgba(255,106,213,.9))}
+.crl{margin:6px auto 2px;width:84px;height:84px;border-radius:22px;display:grid;place-items:center;background:radial-gradient(circle,color-mix(in srgb,var(--rc) 55%,transparent),transparent 70%);animation:crG 1.6s ease-in-out infinite}.crl .qi{width:56px;height:56px}
+@keyframes crG{50%{transform:scale(1.08)}}.crn{font:700 14px Fredoka,sans-serif;letter-spacing:1px;text-transform:uppercase}.crx{font:700 20px Fredoka,sans-serif;margin:4px 0 10px}
+.crbtns{display:flex;gap:8px;justify-content:center}
+@media (orientation:landscape) and (max-height:520px){.cro{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"b r" "t r";align-items:center;column-gap:18px}.crb{grid-area:b}.crt{grid-area:t}.crr{grid-area:r}.crb svg{width:140px;height:128px}.crl{width:70px;height:70px}.crl .qi{width:46px;height:46px}}
+.wpb{position:relative;height:14px;border-radius:8px;background:rgba(0,0,0,.35);margin-top:5px;overflow:hidden;max-width:260px}.wpb i{display:block;height:100%}.wpb span{position:absolute;inset:0;font:700 10.5px/14px Fredoka,sans-serif;text-align:center}
 </style>
 </head>
 <body class="intro">
@@ -98,7 +113,7 @@ body.ban #toast{top:calc(env(safe-area-inset-top) + 140px)}@media (orientation:l
 <div id="hud"><div class="pan" id="coins"></div><div class="pan" id="hearts"></div><div class="pan" id="clk"></div></div><canvas id="mini" width="200" height="200"></canvas><div id="ban"></div>
 <div class="pan" id="zone"></div>
 <div id="trk"></div>
-<div id="tbtns"><button class="ib" id="bMap" aria-label="Karte"></button><button class="ib" id="bMenu" aria-label="Menü"></button></div>
+<div id="tbtns"><button class="ib" id="bShop" aria-label="Kistenladen"></button><button class="ib" id="bMap" aria-label="Karte"></button><button class="ib" id="bMenu" aria-label="Menü"></button></div>
 <div id="joy"><svg viewBox="0 0 124 124"><path class="ar al" d="M20 62l13-10v20z"/><path class="ar arr" d="M104 62l-13-10v20z"/><path class="ar au" d="M62 20l-10 13h20z"/><path class="ar ad" d="M62 104l-10-13h20z"/></svg><div id="jk"></div></div>
 <div id="ctl"><button class="cb" id="bT" aria-label="Zunge"></button><button class="cb" id="bJ" aria-label="Springen"></button></div>
 <button id="act"></button>

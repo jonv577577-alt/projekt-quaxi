@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+ {id:24,d:"16.12.2026",g:"welt",t:"Kistenladen und Geheimwaffen",p:["Neuer Laden-Knopf oben rechts: Holz-, Silber-, Gold- und Kristallkisten – die Holzkiste gibt es jeden Tag gratis","Tagesangebote wechseln täglich, ganz selten sogar die mythische Sternenkiste","4 Geheimwaffen für die Zunge (Blitz, Frost, Sternen, Drache) – nur mit seltenen Splittern","5 neue Kisten-Hüte vom Zauberhut bis zum Heiligenschein"]},
  {id:23,d:"16.12.2026",g:"jagd",t:"Quaxi von hinten und neuer Wegweiser",p:["Quaxis Rücken hat jetzt Streifen, Warzen, Flecken und gestreifte Beine","Passt sich jeder Hautfarbe aus der Garderobe an","Der Wegweiser hat große Schilder, ein Dach und einen Steinsockel"]},
  {id:22,d:"16.12.2026",g:"jagd",t:"Der Fliegenberg glänzt",p:["Der Berg ist kein dunkler Klumpen mehr","Man sieht jetzt einzelne Fliegen glänzen, grün und blau wie in echt","Oben auf den Kuppen ist er etwas heller"]},
  {id:21,d:"16.12.2026",g:"welt",t:"Zunge trifft Gegner und Tagesaufgaben",p:["Die Zunge zielt jetzt automatisch auf angreifende Wespen und springende Hechte","Rotes ! und Zielring zeigen, wann du zuschlagen kannst","Jeden Tag 3 neue Tagesaufgaben – alle geschafft gibt Bonus-Münzen","7 Tage in Folge: die neue Sonnenkrone"]},
