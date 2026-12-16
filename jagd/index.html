@@ -152,6 +152,7 @@ body{font-family:Nunito,-apple-system,"Segoe UI",sans-serif}
 <div class="dlg" id="dWorld"><div class="sheet"><button class="x" data-close>✕</button><h2>🏔️ Berge</h2><div class="sub">Jeder Berg ist größer und mehr wert.</div><div id="wList"></div></div></div>
 <div class="dlg" id="dMenu"><div class="sheet"><button class="x" data-close>✕</button><h2>☰ Menü</h2><div class="sub" id="mStats"></div>
 <button class="mb s" id="mSnd" style="width:100%;margin-bottom:8px">🔊 Ton: an</button>
+<button class="mb s" id="mMus" style="width:100%;margin-bottom:8px">🎵 Musik: an</button>
 <button class="mb s" id="mAch" style="width:100%;margin-bottom:8px">🏅 Erfolge &amp; Statistik</button>
 <button class="mb s" id="mHelp" style="width:100%;margin-bottom:8px">❓ So geht's</button>
 <button class="mb s" id="mFree" style="width:100%">🌍 Freie Welt (alter Modus) öffnen</button></div></div>
@@ -163,6 +164,7 @@ body{font-family:Nunito,-apple-system,"Segoe UI",sans-serif}
 <div class="dlg" id="dAch"><div class="sheet"><button class="x" data-closea>✕</button><h2>🏅 Erfolge</h2><div id="achList"></div></div></div>
 <div class="dlg" id="dWard"><div class="sheet"><button class="x" data-closew>✕</button><h2>👕 Garderobe</h2><div class="sub">Tipp auf ein Teil zum An- oder Ablegen. Neue Teile gibt es im 🏪 Laden – Exklusiv-Teile nur im Tagesangebot.</div><div id="wardList"></div></div></div>
 <script src="icons.js"></script>
+<script src="audio.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 "use strict";
@@ -212,11 +214,11 @@ const ST={reach:()=>5.6+U("reach")*.8,tspeed:()=>16+U("tspeed")*3.2,move:()=>4.2
 const upCost=u=>Math.round(u[4]*Math.pow(u[5],U(u[0])));
 const need=l=>Math.round(30*Math.pow(l,1.55));
 /* ================= Ton ================= */
-let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
-function beep(f,d,type,vol){if(!G.snd)return;const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,a.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.6,a.currentTime+d);g.gain.setValueAtTime(vol||.12,a.currentTime);g.gain.exponentialRampToValueAtTime(.0005,a.currentTime+d);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+d)}
-const sCatch=r=>{beep(520+r*160,.12,"triangle",.13);if(r>=2)setTimeout(()=>beep(880+r*120,.14,"sine",.1),70)};
-const sTongue=()=>beep(260,.08,"square",.04);
-const sLevel=()=>{[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.18,"triangle",.12),i*90))};
+let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();if(window.QXA){QXA.init(AC);QXA.setSfx(!!G.snd);QXA.setMusic(G.mus!==0)}}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function beep(f,d,type,vol){if(!G.snd)return;const a=ac();if(!a)return;if(window.QXA){QXA.FX.tone(f,d,type,vol);return}const o=a.createOscillator(),g=a.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,a.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.6,a.currentTime+d);g.gain.setValueAtTime(vol||.12,a.currentTime);g.gain.exponentialRampToValueAtTime(.0005,a.currentTime+d);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+d)}
+const sCatch=r=>{if(window.QXA&&G.snd&&ac()){QXA.FX.chomp();QXA.FX.gulp(r);if(r>=2)QXA.FX.coins(r);return}beep(520+r*160,.12,"triangle",.13);if(r>=2)setTimeout(()=>beep(880+r*120,.14,"sine",.1),70)};
+const sTongue=()=>{if(window.QXA&&G.snd&&ac()){QXA.FX.slurp();return}beep(260,.08,"square",.04)};
+const sLevel=()=>{if(window.QXA&&G.snd&&ac()){QXA.FX.level();return}[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.18,"triangle",.12),i*90))};
 /* ================= Renderer & Szene ================= */
 const cv=$("cv");const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"});R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
 R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.0;R.physicallyCorrectLights=false;
@@ -482,8 +484,10 @@ $("bUp").onclick=()=>{drawUps();openDlg("dUp")};
 function drawWorlds(){$("wList").innerHTML=WORLDS.map((w,i)=>{const lock=i>=G.unl;return`<div class="wd ${i===G.world?"cur":""} ${lock?"lock":""}" data-w="${i}" style="background:linear-gradient(90deg,#${new T.Color(w.gr[0]).getHexString()}cc,#${new T.Color(w.sky[0]).getHexString()}99)"><div class="ic">${lock?"🔒":w.ic}</div><div class="t"><b>Welt ${i+1}: ${w.n}</b><small>${lock?"Besiege den Boss von Welt "+i:"Fliegen x"+fmt(w.mult)+" wert · "+(G.boss[i]?"✅ gemeistert":(G.wprog[i]|0)+"/"+w.goal+" gefangen")}</small></div></div>`}).join("");
  $("wList").querySelectorAll(".wd").forEach(d=>d.onclick=()=>{const i=+d.dataset.w;if(i>=G.unl)return;$("dWorld").classList.remove("on");paused=false;travel(i)})}
 $("bWorld").onclick=()=>{drawWorlds();openDlg("dWorld")};
-$("bMenu").onclick=()=>{$("mStats").textContent=`🏆 ${titleNow()} · ${fmt(G.caught)} Fliegen gefressen · Level ${G.lvl} · ${G.mdone|0} Berge abgetragen`;$("mSnd").textContent="🔊 Ton: "+(G.snd?"an":"aus");openDlg("dMenu")};
-$("mSnd").onclick=()=>{G.snd=G.snd?0:1;$("mSnd").textContent="🔊 Ton: "+(G.snd?"an":"aus");save()};
+$("bMenu").onclick=()=>{$("mStats").textContent=`🏆 ${titleNow()} · ${fmt(G.caught)} Fliegen gefressen · Level ${G.lvl} · ${G.mdone|0} Berge abgetragen`;$("mSnd").textContent="🔊 Ton: "+(G.snd?"an":"aus");musLbl();openDlg("dMenu")};
+$("mSnd").onclick=()=>{G.snd=G.snd?0:1;$("mSnd").textContent="🔊 Ton: "+(G.snd?"an":"aus");if(window.QXA)QXA.setSfx(!!G.snd);save()};
+function musLbl(){$("mMus").textContent="🎵 Musik: "+(G.mus===0?"aus":"an")+(window.QXA&&QXA.ready&&G.mus!==0?" · „"+QXA.song+"“":"")}
+$("mMus").onclick=()=>{if(G.mus===0){G.mus=1;ac();if(window.QXA){QXA.setMusic(true);QXA.play()}}else if(window.QXA&&QXA.ready&&!$("mMus").dataset.n){$("mMus").dataset.n=1;QXA.next();setTimeout(()=>{delete $("mMus").dataset.n},4000)}else{G.mus=0;if(window.QXA)QXA.setMusic(false)}musLbl();save()};
 $("mHelp").onclick=()=>{$("dMenu").classList.remove("on");paused=false;G.tut=0;coach()};
 const goFree=()=>{save();location.href="../?welt=1"};$("mFree").onclick=goFree;$("mFree2").onclick=goFree;
 let bossFly=null;function bossUi(){if(!bossFly)return;$("bossN").textContent="👑 "+bossFly.d[0];$("bossH").style.width=(bossFly.hp/bossFly.maxhp*100)+"%"}
@@ -1169,7 +1173,14 @@ function fxTick(now){const dt=Math.min(.05,(now-fxLast)/1000);fxLast=now;const t
   g.rotation.y=Math.atan2(dir.x,dir.z)-Math.PI/2;const fl=Math.sin(t*16+b.ph)*1.1;b.l.rotation.x=0;b.l.rotation.z=fl;b.r.rotation.z=-fl}
  // Qualität automatisch anpassen
  if(!started.no&&!paused&&!document.hidden&&!(G.gfx|0)){fpsN++;fpsT+=dt;if(fpsT>=5){const fps=fpsN/fpsT;fpsN=0;fpsT=0;const l=gfxLvl();if(fps<40&&l>1){G.gfxA=l-1;gfxApply();toast("🎨 Grafik für flüssiges Spielen angepasst");save()}}}else{fpsN=0;fpsT=0}
- try{spiderAnim(dt)}catch(e){}requestAnimationFrame(fxTick)}
+ try{spiderAnim(dt)}catch(e){}
+ // Musik & Soundkulisse folgen dem Spiel
+ if(window.QXA&&QXA.ready){if(TG.st)audAct=t;const menu=!!started.no||paused;QXA.intensity(menu?0:(t-audAct<5?2:1));
+  const dh=Math.hypot(fx,fz),dp=Math.hypot(fx-POND[0],fz-POND[1]);QXA.amb({heap:menu?.25:Math.max(0,Math.min(1,1.25-dh/(HR+8)))*(heapAt(0,0)>.2?1:.3),pond:Math.max(0,Math.min(1,1.4-dp/(POND[2]+10))),wind:Math.min(1,dh/60)})}
+ requestAnimationFrame(fxTick)}
+let audAct=-99;
+{const go=()=>{if(!G.snd&&G.mus===0)return;const a=ac();if(a&&window.QXA&&G.mus!==0)QXA.play()};addEventListener("pointerdown",go,{passive:true});addEventListener("keydown",go)}
+document.addEventListener("visibilitychange",()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
 requestAnimationFrame(fxTick);gfxApply();
 // ---- HUD: eigene Symbole, Platzierung, Joystick ----
 {const q=n=>QXI.ic(n);const sw=(id,n)=>{const b=$(id);if(!b)return;const sv=b.querySelector("svg");if(sv)sv.outerHTML=q(n);else b.insertAdjacentHTML("afterbegin",q(n))};
@@ -1185,7 +1196,7 @@ const DUST=[];for(let i=0;i<24;i++){const sp=new T.Sprite(new T.SpriteMaterial({
 function dust(p,n,col){for(let k=0;k<n;k++){const d=DUST.find(o=>o.t<=0);if(!d)return;const a=Math.random()*6.283;d.sp.position.set(p.x+Math.cos(a)*.5,p.y+.15,p.z+Math.sin(a)*.5);d.v.set(Math.cos(a)*(1+Math.random()),.4+Math.random()*.6,Math.sin(a)*(1+Math.random()));d.t=.7+Math.random()*.3;d.T=d.t;d.sp.material.color.setHex(col||0xc8b48c);d.sp.visible=true}}
 function dustStep(dt){for(const d of DUST){if(d.t<=0)continue;d.t-=dt;const k=1-d.t/d.T;d.sp.position.addScaledVector(d.v,dt);d.v.multiplyScalar(1-dt*3);d.sp.scale.setScalar(.5+k*1.4);d.sp.material.opacity=.55*(1-k);if(d.t<=0)d.sp.visible=false}}
 const fA={bt:2,b:0,dbl:0,st:6,sac:0,hopN:0,lt:new T.Vector3(),lk:[{x:0,y:0},{x:0,y:0}],croak:0};
-function croakSnd(){if(!G.snd)return;const a=ac();if(!a)return;const t0=a.currentTime;for(const [d,f] of [[0,170],[.16,150]]){const o=a.createOscillator(),g=a.createGain(),fl=a.createBiquadFilter();o.type="sawtooth";fl.type="lowpass";fl.frequency.value=900;o.frequency.setValueAtTime(f,t0+d);o.frequency.exponentialRampToValueAtTime(f*.7,t0+d+.14);g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.07,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.15);o.connect(fl);fl.connect(g);g.connect(a.destination);o.start(t0+d);o.stop(t0+d+.17)}}
+function croakSnd(){if(!G.snd)return;const a=ac();if(!a)return;if(window.QXA){QXA.FX.croak();return}const t0=a.currentTime;for(const [d,f] of [[0,170],[.16,150]]){const o=a.createOscillator(),g=a.createGain(),fl=a.createBiquadFilter();o.type="sawtooth";fl.type="lowpass";fl.frequency.value=900;o.frequency.setValueAtTime(f,t0+d);o.frequency.exponentialRampToValueAtTime(f*.7,t0+d+.14);g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.07,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.15);o.connect(fl);fl.connect(g);g.connect(a.destination);o.start(t0+d);o.stop(t0+d+.17)}}
 function frogAnim(dt,menu){const t=performance.now()/1000;dustStep(dt);
  // Blinzeln
  fA.bt-=dt;if(fA.bt<=0){fA.b=1;fA.bt=2.2+Math.random()*4;if(Math.random()<.25)fA.dbl=.32}if(fA.dbl>0){fA.dbl-=dt;if(fA.dbl<=0)fA.b=1}
