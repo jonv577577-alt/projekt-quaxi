@@ -413,7 +413,7 @@ $("bMap").onclick=showMap;$("bMenu").onclick=showMenu;
 $("bMap").innerHTML=IC("globe");$("bMenu").innerHTML=IC("menu");$("bL").innerHTML='<svg viewBox="0 0 32 32" width="40" height="40"><path d="M20 6 9 16l11 10" fill="none" stroke="#2a1a0e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';$("bR").innerHTML='<svg viewBox="0 0 32 32" width="40" height="40"><path d="M12 6l11 10-11 10" fill="none" stroke="#2a1a0e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $("bJ").innerHTML=IC("leg");$("bT").innerHTML=IC("tongue");
 // Start
-$("tPlay").onclick=()=>{ac();$("title").style.display="none";document.body.classList.remove("intro");started=true;last=performance.now();if(window.QXA&&S.mus)QXA.play();if(!S.seen){S.seen=1;setTimeout(()=>toast("Geh zum Missionsbrett im Dorf – dort warten deine ersten Aufgaben!"),900);save()}};
+$("tPlay").onclick=()=>{ac();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}$("title").style.display="none";document.body.classList.remove("intro");started=true;last=performance.now();if(window.QXA&&S.mus)QXA.play();if(!S.seen){S.seen=1;setTimeout(()=>toast("Geh zum Missionsbrett im Dorf – dort warten deine ersten Aufgaben!"),900);save()}};
 $("tJagd").onclick=()=>{location.href="../jagd/"};
 camX=F.x-VW/2;camY=F.y-VH*.6;coinDraw();hpDraw();trkDraw();
 addEventListener("pagehide",save);
