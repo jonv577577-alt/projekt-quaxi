@@ -708,7 +708,7 @@ const ITEMS=[
 ["k49","👊","Froschgott-Faust",5,630000000000,"werkzeug",{tr:2.92,fp:276.469},"276 Fliegen pro Bissen"],
 ["k50","👑","Fliegenkönigs-Krone",5,1000000000000,"werkzeug",{tr:2.96,fp:309.645},"310 Fliegen pro Bissen"]];
 // Balance (16.12.): jeder Bissen bringt BM-mal so viele Fliegen. Ziel: erster Berg ca. 12 h für sehr gute, konzentrierte Spieler, ca. 1 Tag für normale
-const BM=6;for(const r of ITEMS)if(r[6]&&r[6].fp){r[6].fp=+(r[6].fp*BM).toFixed(2);r[7]=(r[6].fp<100?r[6].fp.toLocaleString("de-DE",{maximumFractionDigits:0}):Math.round(r[6].fp))+" Fliegen pro Bissen"}
+const BM=4;for(const r of ITEMS)if(r[6]&&r[6].fp){r[6].fp=+(r[6].fp*BM).toFixed(2);r[7]=(r[6].fp<100?r[6].fp.toLocaleString("de-DE",{maximumFractionDigits:0}):Math.round(r[6].fp))+" Fliegen pro Bissen"}
 // Exklusiv: nur im Tagesangebot erhältlich
 const EXCL=[
 ["x1","🌟","Goldene Haut","skin",{coin:.1},"Exklusiv: Quaxi glänzt golden, +10 % Münzen",0xe0b23a],
@@ -928,7 +928,7 @@ function needleReset(){needle.visible=false;G.hp.rev=0}
 const nArrow=new T.Mesh(new T.ConeGeometry(.35,1,16),new T.MeshBasicMaterial({color:0xffd54a,transparent:true,opacity:.85,depthTest:false}));nArrow.geometry.rotateX(Math.PI/2);nArrow.renderOrder=5;nArrow.visible=false;scene.add(nArrow);
 // Werkzeug & Schlag
 function toolBest(){let b=null;for(const r of ITEMS){if(G.items[r[0]]&&r[5]==="werkzeug")b=IT[r[0]]}return b}
-function toolNow(){const t=toolBest();return{t,R:t?t.ef.tr:.9,F:(t&&t.ef.fp?t.ef.fp:BM*.8)*(1+U("count")*.05)*(1+secN()*.02)*(1+.1*(G.rbp|0))*(1+.02*TL("m1"))}}
+function toolNow(){const t=toolBest();return{t,R:t?t.ef.tr:.9,F:(t&&t.ef.fp?t.ef.fp:1)*(1+U("count")*.05)*(1+secN()*.02)*(1+.1*(G.rbp|0))*(1+.02*TL("m1"))}}
 function toolNext(){let i=0;for(let k=0;k<ITEMS.length;k++){if(G.items[ITEMS[k][0]])i=k+1}return ITEMS[i]?ITEMS[i][0]:null}
 const mtBase=n=>mtInfo(n).fl*Math.pow(1.6,n);
 const cpf=()=>((G.rush||0)>Date.now()?2:1)*Math.pow(1.6,G.hp?G.hp.n:0)*(1+(G.lvl-1)*.01)*(1+IS("coin")+U("magnet")*.1)*(1+petB());
