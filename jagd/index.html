@@ -707,8 +707,8 @@ const ITEMS=[
 ["k48","🌟","Supernova",5,390000000000,"werkzeug",{tr:2.88,fp:246.847},"247 Fliegen pro Bissen"],
 ["k49","👊","Froschgott-Faust",5,630000000000,"werkzeug",{tr:2.92,fp:276.469},"276 Fliegen pro Bissen"],
 ["k50","👑","Fliegenkönigs-Krone",5,1000000000000,"werkzeug",{tr:2.96,fp:309.645},"310 Fliegen pro Bissen"]];
-// Balance (16.12.): jeder Bissen bringt BM-mal so viele Fliegen. Ziel: erster Berg ca. 12 h für sehr gute, konzentrierte Spieler, ca. 1 Tag für normale
-const BM=4;for(const r of ITEMS)if(r[6]&&r[6].fp){r[6].fp=+(r[6].fp*BM).toFixed(2);r[7]=(r[6].fp<100?r[6].fp.toLocaleString("de-DE",{maximumFractionDigits:0}):Math.round(r[6].fp))+" Fliegen pro Bissen"}
+// Balance (16.12.): jeder Bissen bringt BM-mal so viele Fliegen. Ziel (Nutzerwunsch): erster Berg ca. 6–8 h für gute Spieler, ca. 11–17 h für gemütliche
+const BM=6;for(const r of ITEMS)if(r[6]&&r[6].fp){r[6].fp=+(r[6].fp*BM).toFixed(2);r[7]=(r[6].fp<100?r[6].fp.toLocaleString("de-DE",{maximumFractionDigits:0}):Math.round(r[6].fp))+" Fliegen pro Bissen"}
 // Exklusiv: nur im Tagesangebot erhältlich
 const EXCL=[
 ["x1","🌟","Goldene Haut","skin",{coin:.1},"Exklusiv: Quaxi glänzt golden, +10 % Münzen",0xe0b23a],
