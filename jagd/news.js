@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+ {id:19,d:"16.12.2026",g:"jagd",t:"Glitzer-Splitter an der Waage",p:["Beim Wiegen liegt manchmal ein Glitzer-Splitter in der Waage","Ganz selten ist es sogar ein Gold-Splitter","Wer genug sammelt, bekommt neue Frosch-Farben: Spiegel, Sterne und Glanz","Deine Splitter siehst du im Laden bei den Waage-Rekorden"]},
  {id:18,d:"16.12.2026",g:"welt",t:"Schönerer Boden und schlanke Missionsleiste",p:["Dichteres Gras mit geschwungenen Halmen und Farbflecken","Wege mit Grasrändern und Kieseln, Teiche mit nassem Sand, Ufersteinen und Lichtspiegelungen","Missionsleiste zeigt nur noch die wichtigste Mission – antippen klappt alle auf"]},
  {id:17,d:"16.12.2026",g:"jagd",t:"Wiedergeburt für Profis",p:["Wenn du den ersten Berg geschafft hast, kannst du Quaxi neu beginnen lassen","Dafür gibt es Froschperlen: jede macht Quaxis Bissen für immer 10 % stärker","Level, Aussehen, Erfolge und Begleiter behältst du","Du findest sie im Berge-Menü – ganz freiwillig"]},
  {id:16,d:"16.12.2026",g:"welt",t:"Quaxi ist jetzt gut zu sehen",p:["Größer, kräftigere Farben und ein heller Rand – auf jedem Untergrund sichtbar","Leuchtender Ring unter den Füßen, hinter Bäumen scheint Quaxi durch","Treffer-Blinken leuchtet jetzt hell auf statt durchsichtig zu werden"]},
