@@ -54,7 +54,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#123;color:var(--cream
 .sub{opacity:.8;font-size:13.5px;margin-bottom:10px}
 .x{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:12px;border:2.5px solid var(--ink);background:#2c5a47;color:var(--cream);font-size:18px}
 .card{display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;background:rgba(255,241,207,.07);border:1.5px solid rgba(255,241,207,.14);margin-bottom:8px}
-.card .ic{width:40px;text-align:center}.card .ic .qi{width:36px;height:36px}.card .b{flex:1;min-width:0}.card .t{font-weight:700;font-size:15px}.card .d{font-size:12.5px;opacity:.85}
+.card .ic{width:40px;text-align:center}.card .ic svg.crs{width:44px;height:44px}.card .ic .qi{width:36px;height:36px}.card .b{flex:1;min-width:0}.card .t{font-weight:700;font-size:15px}.card .d{font-size:12.5px;opacity:.85}
 .card.done{opacity:.5}.card.lock{opacity:.45}
 .buy{border:2.5px solid var(--ink);border-radius:12px;padding:9px 12px;font:600 14px Fredoka,sans-serif;background:linear-gradient(180deg,#ffd75a,#f5b52a);color:var(--ink);box-shadow:0 3px 0 var(--ink);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .buy.dis{filter:grayscale(1);opacity:.55}.buy .qi{width:18px;height:18px}
@@ -99,7 +99,15 @@ body.ban #toast{top:calc(env(safe-area-inset-top) + 140px)}@media (orientation:l
 .crc .crimg svg{width:70px;height:64px}.crc .t{font-weight:700;font-size:14px}.crc .rr{font-size:11.5px;margin-bottom:6px}
 .cro{text-align:center;padding:10px 4px}.crb svg{width:170px;height:156px}.crt{font:700 18px Fredoka,sans-serif;opacity:.85}
 .crb.shake{animation:crS .12s linear infinite}@keyframes crS{0%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-3px)}100%{transform:rotate(-4deg)}}
-.crb.pop{animation:crP .45s cubic-bezier(.2,1.6,.4,1)}@keyframes crP{0%{transform:scale(.8)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.crb.pop{animation:crP .45s cubic-bezier(.2,1.6,.4,1)}
+.crb{position:relative}.crb svg{position:relative;z-index:1;overflow:visible}
+.crb.charge svg{animation:crC 1.2s ease-in forwards}
+@keyframes crC{from{filter:drop-shadow(0 0 0 transparent)}to{filter:drop-shadow(0 0 16px var(--cg,#ffd75a)) brightness(1.15)}}
+.crRay{position:absolute;left:50%;top:42%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--g) 0 7deg,transparent 7deg 22deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 68%);mask:radial-gradient(circle,#000 18%,transparent 68%);animation:crR 6s linear infinite,crRi .5s ease-out;opacity:.75;pointer-events:none}
+@keyframes crR{to{transform:rotate(360deg)}}@keyframes crRi{from{transform:scale(.2);opacity:0}}
+.crP{position:absolute;left:50%;top:40%;width:9px;height:9px;margin:-4px;z-index:2;background:var(--c);border-radius:2px;transform:rotate(45deg);box-shadow:0 0 8px var(--c);animation:crPf var(--d) cubic-bezier(.15,.8,.3,1) forwards;pointer-events:none}
+@keyframes crPf{from{transform:translate(0,0) rotate(45deg) scale(var(--s));opacity:1}to{transform:translate(var(--x),var(--y)) rotate(225deg) scale(0);opacity:0}}
+.cro.r0 .crRay{opacity:.45}@keyframes crP{0%{transform:scale(.8)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 .cro.r3 .crb,.cro.r4 .crb{filter:drop-shadow(0 0 18px rgba(255,215,90,.8))}.cro.r4 .crb{filter:drop-shadow(0 0 22px rgba(255,106,213,.9))}
 .crl{margin:6px auto 2px;width:84px;height:84px;border-radius:22px;display:grid;place-items:center;background:radial-gradient(circle,color-mix(in srgb,var(--rc) 55%,transparent),transparent 70%);animation:crG 1.6s ease-in-out infinite}.crl .qi{width:56px;height:56px}
 @keyframes crG{50%{transform:scale(1.08)}}.crn{font:700 14px Fredoka,sans-serif;letter-spacing:1px;text-transform:uppercase}.crx{font:700 20px Fredoka,sans-serif;margin:4px 0 10px}

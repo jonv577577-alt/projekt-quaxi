@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+ {id:36,d:"16.12.2026",g:"welt",t:"Neue Kisten im Kistenladen",p:["Jede Kiste ist neu gezeichnet, mit Metallbeschlägen, Glanz und Edelstein","Beim Öffnen leuchtet die Kiste auf und Lichtstrahlen und Funken sprühen","Je seltener der Fund, desto größer das Feuerwerk"]},
  {id:35,d:"16.12.2026",g:"jagd",t:"Spielstand als Datei sichern",p:["Im Menü gibt es jetzt „Spielstand als Datei sichern“","Leg die Datei in „Dateien“ oder iCloud ab – dann ist dein Fortschritt doppelt sicher","Mit „Spielstand aus Datei laden“ holst du ihn jederzeit zurück, auch auf einem neuen Handy"]},
  {id:34,d:"16.12.2026",g:"welt",t:"Neue Effekte im Abenteuer",p:["Fliegen fangen sprüht jetzt Funken, seltene Fliegen ziehen Glitzer hinter sich her","Neues Combo-Abzeichen mit Flamme ab 5er-Combo","Level-Aufstieg mit Lichtsäule, Treffer mit rotem Rand","Schönere Wasserspritzer und Portal-Wirbel"]},
  {id:33,d:"16.12.2026",g:"jagd",t:"5 neue Erfolge",p:["Erfolge für 10, 60 und 150 ausgebaute Talent-Stufen","Erfolge für den ersten und den 25. Glitzer-Splitter","Jetzt gibt es 52 Erfolge zu sammeln"]},
