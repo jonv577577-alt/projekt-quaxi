@@ -127,11 +127,28 @@ body.ban #toast{top:calc(env(safe-area-inset-top) + 140px)}@media (orientation:l
 .tnode .buy{white-space:nowrap;display:flex;align-items:center;gap:3px}.tnode .buy svg,.tnode .buy img{width:16px;height:16px}
 .tnode.pop{animation:tpop .5s}@keyframes tpop{0%{transform:scale(1)}40%{transform:scale(1.04);box-shadow:0 0 24px var(--pc)}100%{transform:scale(1)}}
 @media (orientation:landscape) and (max-height:520px){#lvl{width:40px;height:34px}#lvl svg{inset:2px 5px;width:30px;height:30px}#lvl b{font-size:13px}}
+
+/* Obere Leiste: nichts darf sich überdecken */
+#hud{flex-wrap:wrap;row-gap:6px;max-width:calc(100vw - 200px - env(safe-area-inset-left) - env(safe-area-inset-right))}
+#hearts{flex-wrap:wrap;row-gap:2px}#hearts.many .qi{width:18px;height:18px}#hearts.many{gap:1px}
+#clk{position:fixed;right:calc(env(safe-area-inset-right) + 10px);top:calc(env(safe-area-inset-top) + 170px);width:100px;justify-content:center;padding:2px 6px!important;font-size:12px!important;z-index:3;pointer-events:none;display:flex;align-items:center;gap:4px}
+#clk .qi{width:16px!important;height:16px!important}
+#trk{top:calc(var(--hudB,50px) + 8px)!important}
+#toast{top:calc(var(--hudB,50px) + 58px)}body.ban #toast{top:calc(var(--hudB,50px) + 150px)}
+#ban{top:calc(var(--hudB,50px) + 56px);width:max-content;max-width:min(92vw,440px)}
+#zone{top:24vh}
+@media (orientation:landscape) and (max-height:520px){
+ #clk{width:84px;top:calc(env(safe-area-inset-top) + 150px)}
+ #toast{top:calc(var(--hudB,44px) + 8px)}body.ban #toast{top:calc(var(--hudB,44px) + 8px)}
+ #ban{top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px);max-width:min(46vw,440px)}
+ #zone{top:auto;bottom:calc(env(safe-area-inset-bottom) + 18px)}
+ body.ban #zone{opacity:0!important}}
+body.intro #clk{visibility:hidden}
 </style>
 </head>
 <body class="intro">
 <canvas id="c"></canvas>
-<div id="hud"><button class="pan" id="lvl" aria-label="Froschstufe und Talente"></button><div class="pan" id="coins"></div><div class="pan" id="hearts"></div><div class="pan" id="clk"></div></div><canvas id="mini" width="200" height="200"></canvas><div id="ban"></div>
+<div id="hud"><button class="pan" id="lvl" aria-label="Froschstufe und Talente"></button><div class="pan" id="coins"></div><div class="pan" id="hearts"></div></div><canvas id="mini" width="200" height="200"></canvas><div class="pan" id="clk"></div><div id="ban"></div>
 <div class="pan" id="zone"></div>
 <div id="trk"></div>
 <div id="tbtns"><button class="ib" id="bShop" aria-label="Kistenladen"></button><button class="ib" id="bMap" aria-label="Karte"></button><button class="ib" id="bMenu" aria-label="Menü"></button></div>

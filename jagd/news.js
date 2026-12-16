@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+ {id:28,d:"16.12.2026",g:"welt",t:"Joystick und obere Leiste",p:["Der Joystick kann nicht mehr hängen bleiben – auch nicht bei verlorenen Fingern oder Wechsel der App","Laden-, Karten- und Menü-Knopf verdecken keine Herzen mehr","Die Uhr steht jetzt unter der Minikarte","Meldungen und Banner rutschen automatisch unter die Leiste"]},
  {id:27,d:"16.12.2026",g:"welt",t:"Froschstufen und Talent-Pfade",p:["Quaxi sammelt jetzt Erfahrung und steigt bis Stufe 60 auf – tipp oben links auf die Stufe","Jede Stufe bringt einen Talentpunkt für drei Pfade: Jäger, Springer und Sammler","18 Talente, z. B. Fliegen-Magnet, Glückstreffer, Dreifachsprung, Doppelzunge und Schwarmruf","Bisherige Fänge zählen schon als Erfahrung"]},
  {id:26,d:"16.12.2026",g:"welt",t:"Die Welt ist fast doppelt so groß",p:["5 neue Gebiete: Herbstwald, Kristallhöhen, Leuchtpilz-Hain, Sonnenstrand mit Meer und Glutberg mit Vulkan","Neue Orte: Kisten-Kontor am Strand, Glut-Schmiede für Waffen-Splitter, Kristall-Orakel mit täglichem Hinweis","12 neue Geheimnisse, 4 neue Truhen, 2 neue Fliegenarten und 5 neue Missionen","Eigene Musik, Geräusche und Effekte in jedem neuen Gebiet"]},
  {id:25,d:"16.12.2026",g:"jagd",t:"Dein Tagesrekord",p:["Quaxi zählt jetzt, wie viele Fliegen du heute gefressen hast","Schaffst du mehr als je zuvor, gibt es eine Meldung","Bei 25.000 Fliegen an einem Tag wartet der Morgenrot-Frosch","Du findest alles bei den Erfolgen"]},

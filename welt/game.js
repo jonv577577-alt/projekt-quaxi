@@ -1167,19 +1167,27 @@ function sfx(k,a){if(!S.snd||!window.QXA||!QXA.ready)return;const f=QXA.FX;try{s
  case"hurt":f.hurt?f.hurt():f.tone(160,.2,"sawtooth",.1);break;case"splash":f.splash?f.splash():f.whoosh();break;case"croak":f.croak();break;case"land":f.land&&f.land(a||1);break;case"step":f.step&&f.step(a);break;case"swimst":f.tone(180+Math.random()*40,.06,"sine",.025);break;case"combo":f.combo&&f.combo(a);break;case"clack":f.clack&&f.clack();break;
  case"bossHit":f.bossHit?f.bossHit():f.thud();break;case"fanfare":f.fanfare?f.fanfare():f.level();break;case"beep":f.beep?f.beep(a):f.tone(a?990:660,.15,"triangle",.08);break;case"thud":f.thud&&f.thud();break;case"whoosh":f.whoosh&&f.whoosh();break;case"swing":f.swing&&f.swing();break}}catch(e){}}
 // ================= Eingabe =================
-function bindBtn(id,k){const b=$(id);let pid=null;const on=e=>{e.preventDefault();e.stopPropagation();ac();if(pid!==null)return;pid=e.pointerId;try{b.setPointerCapture(pid)}catch(_){}if(k==="j")IN.jp=1;if(k==="t")tongueAuto();IN[k]=1;b.classList.add("on");try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}};
- const off=e=>{if(e.pointerId!==pid)return;pid=null;IN[k]=0;b.classList.remove("on")};b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointercancel",off);b.addEventListener("lostpointercapture",off)}
+const RELS=[];function bindBtn(id,k){const b=$(id);let pid=null;const on=e=>{e.preventDefault();e.stopPropagation();ac();if(pid!==null)return;pid=e.pointerId;try{b.setPointerCapture(pid)}catch(_){}if(k==="j")IN.jp=1;if(k==="t")tongueAuto();IN[k]=1;b.classList.add("on");try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}};
+ const off=e=>{if(e.pointerId!==pid)return;pid=null;IN[k]=0;b.classList.remove("on")};RELS.push(()=>{if(pid===null)return;pid=null;IN[k]=0;b.classList.remove("on")});b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointercancel",off);b.addEventListener("lostpointercapture",off)}
 bindBtn("bJ","j");bindBtn("bT","t");
 // Schwebender Joystick: erscheint unter dem Daumen, alle Richtungen, sanfter Totbereich
 let mvP=null;const touchDev=matchMedia("(pointer:coarse)").matches||("ontouchstart" in window);const JR=46;
 function joyIdle(){const j=$("joy");j.classList.remove("act");j.style.left=j.style.top="";$("jk").style.transform="";j.dataset.d=""}
 function joyPos(){const j=$("joy");j.style.left=mvP.x0+"px";j.style.top=mvP.y0+"px"}
-function mvMove(e){if(!mvP||e.pointerId!==mvP.id)return;let dx=e.clientX-mvP.x0,dy=e.clientY-mvP.y0;const L=Math.hypot(dx,dy);if(L>JR){const k=(L-JR)/L;mvP.x0+=dx*k;mvP.y0+=dy*k;dx-=dx*k;dy-=dy*k;joyPos()}
+function mvMove(e){if(!mvP||e.pointerId!==mvP.id)return;if(e.pointerType!=="mouse"&&e.buttons===0){mvUp(e);return}mvP.t=performance.now();let dx=e.clientX-mvP.x0,dy=e.clientY-mvP.y0;const L=Math.hypot(dx,dy);if(L>JR){const k=(L-JR)/L;mvP.x0+=dx*k;mvP.y0+=dy*k;dx-=dx*k;dy-=dy*k;joyPos()}
  $("jk").style.transform=`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`;const l=Math.hypot(dx,dy)/JR;const m=l<.16?0:Math.min(1,(l-.16)/.6);IN.ax=l?dx/(l*JR)*m:0;IN.ay=l?dy/(l*JR)*m:0;
  $("joy").dataset.d=m?(Math.abs(dx)>Math.abs(dy)?(dx<0?"l":"r"):(dy<0?"u":"d")):""}
-function mvDown(e,el){e.preventDefault();e.stopPropagation();ac();if(mvP)return;mvP={id:e.pointerId,x0:e.clientX,y0:e.clientY};try{el.setPointerCapture(e.pointerId)}catch(_){}$("joy").classList.add("act");joyPos();mvMove(e)}
+function mvDown(e,el){e.preventDefault();e.stopPropagation();ac();if(mvP&&mvP.id===e.pointerId)return;if(mvP){IN.ax=IN.ay=0}mvP={id:e.pointerId,x0:e.clientX,y0:e.clientY,t:performance.now(),pt:e.pointerType};try{el.setPointerCapture(e.pointerId)}catch(_){}$("joy").classList.add("act");joyPos();mvMove(e)}
 function mvUp(e){if(!mvP||e.pointerId!==mvP.id)return;mvP=null;IN.ax=IN.ay=0;joyIdle()}
 function mvSet(){mvP=null;IN.ax=IN.ay=0;joyIdle()}
+// Sicherheitsnetz: Joystick und Knöpfe lösen immer, wenn kein Finger mehr auf dem Bildschirm ist
+function inputReset(all){if(mvP)mvSet();if(all){for(const r of RELS)r();for(const k of["l","r","u","d"])IN[k]=0}}
+let touchN=0;addEventListener("touchstart",e=>{touchN=e.touches.length},{passive:true,capture:true});
+addEventListener("touchend",e=>{touchN=e.touches.length;if(!touchN)inputReset(true)},{passive:true,capture:true});
+addEventListener("touchcancel",e=>{touchN=e.touches.length;if(!touchN)inputReset(true)},{passive:true,capture:true});
+addEventListener("pointerup",e=>{if(mvP&&e.pointerId===mvP.id)mvUp(e)},true);addEventListener("pointercancel",e=>{if(mvP&&e.pointerId===mvP.id)mvUp(e)},true);
+addEventListener("blur",()=>inputReset(true));
+setInterval(()=>{if(mvP&&mvP.pt==="touch"&&touchN===0&&performance.now()-mvP.t>350)mvSet()},250);document.addEventListener("visibilitychange",()=>{if(document.hidden)inputReset(true)});
 {const pad=document.createElement("div");pad.id="pad";pad.style.cssText="position:fixed;left:0;bottom:0;width:50vw;height:70vh;z-index:3;touch-action:none;"+(touchDev?"":"display:none");document.body.appendChild(pad);
  pad.addEventListener("pointerdown",e=>mvDown(e,pad));pad.addEventListener("pointermove",mvMove);pad.addEventListener("pointerup",mvUp);pad.addEventListener("pointercancel",mvUp);pad.addEventListener("lostpointercapture",mvUp)}
 const KM={arrowleft:"l",a:"l",arrowright:"r",d:"r",arrowup:"u",w:"u",arrowdown:"d",s:"d"," ":"j",f:"t",e:"t",enter:"x",q:"x"};
@@ -1189,7 +1197,9 @@ cvs.addEventListener("pointerdown",e=>{ac();if(paused())return;tongueAt(camX+e.c
 $("act").addEventListener("pointerdown",e=>{e.stopPropagation();e.preventDefault();ac();doAct()});
 // ================= Anzeige =================
 function coinDraw(){const e=$("coins");const t=IC("coin")+"<span>"+S.coins+"</span>";if(e._t!==t){e._t=t;e.innerHTML=t}}
-function hpDraw(){let h="";for(let i=0;i<maxHp();i++)h+=i<F.hp?IC("rheart"):'<span style="opacity:.3">'+IC("rheart")+"</span>";$("hearts").innerHTML=h}
+function hpDraw(){let h="";for(let i=0;i<maxHp();i++)h+=i<F.hp?IC("rheart"):'<span style="opacity:.3">'+IC("rheart")+"</span>";const he=$("hearts");he.innerHTML=h;he.classList.toggle("many",maxHp()>5);hudLayout()}
+let hudB=-1;function hudLayout(){const e=$("hud");if(!e)return;const b=Math.round(e.getBoundingClientRect().bottom);if(b!==hudB&&b>0){hudB=b;document.documentElement.style.setProperty("--hudB",b+"px")}}
+addEventListener("resize",()=>setTimeout(hudLayout,50));setInterval(hudLayout,1000);
 // Missionsleiste: schlank – nur die wichtigste Mission, antippen klappt alle auf; bei Fortschritt kurz aufgeklappt
 let trkOpen=false,trkFlash=0,trkLast="";
 function trkDraw(){const L=misActive().map(m=>({m,p:Math.min(m.g,misProg(m))}));if(S.dq&&!S.dq.all){const n=S.dq.l.filter(q=>q.done).length,q=S.dq.l.find(q=>!q.done),t=DQP.find(o=>o.k===q.k),pp=dqProg(q);L.push({m:{id:"dq",ic:t.ic,n:"Heute: "+t.n,g:q.g},p:pp,dq:n})}L.sort((a,b)=>(b.p>=b.m.g&&!b.dq&&b.dq!==0)-(a.p>=a.m.g&&!a.dq&&a.dq!==0)||(b.m.id==="dq")-(a.m.id==="dq")||b.p/b.m.g-a.p/a.m.g);
