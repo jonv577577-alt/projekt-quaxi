@@ -820,11 +820,11 @@ const flyTex=(()=>{const S=1024,c=document.createElement("canvas");c.width=c.hei
  for(let lay=0;lay<3;lay++){const n=[900,1100,700][lay];for(let i=0;i<n;i++)one(Math.random()*S,Math.random()*S,Math.random()*6.283,.95+Math.random()*.45,lay)}
  const t=sRGB(new T.CanvasTexture(c));t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(15,15);t.anisotropy=8;return t})();
 const hpGeoObj=new T.PlaneGeometry(HE*2,HE*2,HN,HN);hpGeoObj.rotateX(-Math.PI/2);hpGeoObj.setAttribute("color",new T.Float32BufferAttribute(new Float32Array(HV*HV*3).fill(1),3));
-const hpMesh=new T.Mesh(hpGeoObj,new T.MeshStandardMaterial({map:flyTex,bumpMap:flyTex,bumpScale:.035,roughness:.62,metalness:.05,color:0xffffff,vertexColors:true,envMapIntensity:.55}));hpMesh.receiveShadow=true;hpMesh.castShadow=true;scene.add(hpMesh);
+const hpMesh=new T.Mesh(hpGeoObj,new T.MeshStandardMaterial({map:flyTex,bumpMap:flyTex,bumpScale:.04,roughness:.52,metalness:.08,color:0xffffff,vertexColors:true,envMapIntensity:.75}));hpMesh.receiveShadow=true;hpMesh.castShadow=true;scene.add(hpMesh);
 function hpGeo(){const p=hpGeoObj.attributes.position,C=hpGeoObj.attributes.color;for(let k=0;k<HV*HV;k++){const x=p.getX(k),z=p.getZ(k);const h=HM[k];p.setY(k,h>.02?_gh0(x,z)+h:_gh0(x,z)-.25)}
  // Schattierung: Mulden und Bergfuß dunkler, Kuppen heller
  for(let iz=0;iz<HV;iz++)for(let ix=0;ix<HV;ix++){const k=iz*HV+ix,h=HM[k];let a=0,n=0;for(const [dx,dz] of [[-2,0],[2,0],[0,-2],[0,2],[-1,-1],[1,1],[-1,1],[1,-1]]){const X=ix+dx,Z=iz+dz;if(X<0||Z<0||X>=HV||Z>=HV)continue;a+=HM[Z*HV+X];n++}
-  const cv=n?a/n-h:0;let f=1-Math.max(-.25,Math.min(.45,cv*.9));f*=.62+.38*Math.min(1,h/1.4);const v=Math.max(.35,Math.min(1.15,f));C.setXYZ(k,v,v*.99,v*.97)}
+  const cv=n?a/n-h:0;let f=1-Math.max(-.25,Math.min(.45,cv*.9));f*=.62+.38*Math.min(1,h/1.4);const v=Math.max(.35,Math.min(1.15,f));const sd=G.hp?G.hp.seed%97:0,nA=Math.sin(ix*.21+sd)*Math.cos(iz*.17-sd*.5)+.6*Math.sin((ix+iz)*.43+sd*1.7),gl=Math.max(0,nA)*.22,bl=Math.max(0,-nA)*.2,top=Math.min(1,h/3)*.08;C.setXYZ(k,v*(1+top-.04*gl),v*(1+gl+top),v*(1+bl+top*.6+gl*.35))}
  p.needsUpdate=true;C.needsUpdate=true;hpGeoObj.computeVertexNormals()}
 // krabbelnde Fliegen auf dem Haufen
 // echte 3D-Fliegen: ein zusammengesetztes Modell für viele Instanzen
