@@ -708,7 +708,10 @@ const GLS=[["g1","🪰","Minz-Frosch","skin",0x7fe0c0,"1 Million Fliegen gefress
 ["g8","🏔️","Gipfel-Krone","hut","k33","Den ersten Berg ganz abgefressen",()=>G.mbest|0,1],
 ["g9","✨","Spiegel-Frosch","skin",0xbfe8ff,"10 Glitzer-Splitter an der Waage gefunden",()=>G.shd|0,10],
 ["g10","🌟","Sternen-Frosch","skin",0x3a3f8f,"40 Glitzer-Splitter an der Waage gefunden",()=>G.shd|0,40],
-["g11","🏅","Glanz-Frosch","skin",0xfff1a8,"Einen seltenen Gold-Splitter gefunden",()=>G.shg|0,1]];
+["g11","🏅","Glanz-Frosch","skin",0xfff1a8,"Einen seltenen Gold-Splitter gefunden",()=>G.shg|0,1],
+["g12","📅","Morgenrot-Frosch","skin",0xff9a8a,"An einem Tag 25.000 Fliegen selbst gefressen",()=>(G.td&&G.td.best)|0,25000]];
+function tdKey(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function tdAdd(fl){const k=tdKey();let t=G.td;if(!t||typeof t!=="object")t=G.td={d:k,n:0,best:0,rt:""};if(t.d!==k){t.d=k;t.n=0}const old=t.best|0;t.n+=fl;if(t.n>old){t.best=Math.floor(t.n);if(old>=500&&t.rt!==k){t.rt=k;toast("📅 Neuer Tagesrekord! Heute schon "+fmt(Math.floor(t.n))+" Fliegen gefressen")}}}
 GLS.forEach(g=>{if(typeof g[4]==="string")LVA[g[0]]=g[4]});
 function goalCheck(){let n=0;for(const g of GLS){if(G.items[g[0]])continue;if(g[6]()>=g[7]){G.items[g[0]]=1;n++;setTimeout(()=>toast("🎯 Ziel erreicht: "+g[5]+" – "+g[1]+" "+g[2]+" ist neu in der Garderobe!"),600)}}if(n)save();return n}
 function lvGrant(quiet){for(const r of LVR){if(G.lvl>=r[0]&&!G.items[r[1]]){G.items[r[1]]=1;if(!quiet){setTimeout(()=>toast("🎁 Level "+r[0]+": "+r[2]+" "+r[3]+" freigeschaltet!"),900)}}}}
@@ -901,7 +904,7 @@ function digOnce(auto){if(paused||!G.hp)return 0;if(!auto&&bagCap()-G.bag<1){if(
  {const mp=mouthPos(),tgt=new T.Vector3(cx,groundH(cx,cz)+.15,cz);frog.userData.face=Math.atan2(cx-frog.position.x,cz-frog.position.z);sTongue();TG.st=1;TG.len=0;TG.hit=false;TG.target=null;TG.carry=null;TG.dir=tgt.clone().sub(mp).normalize();TG.max=Math.max(.6,tgt.distanceTo(mp));TG.spd=TG.max/.17}
  if(false){const ring=new T.Mesh(new T.RingGeometry(.85,1,48),new T.MeshBasicMaterial({color:0xffe9a8,transparent:true,opacity:.8,side:T.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.set(cx,groundH(cx,cz)+.2,cz);scene.add(ring);const t0=performance.now();(function an(){const k=(performance.now()-t0)/320;ring.scale.setScalar(Math.max(.05,k*R));ring.material.opacity=Math.max(0,.8-k*.8);if(k<1)requestAnimationFrame(an);else{scene.remove(ring);ring.geometry.dispose();ring.material.dispose()}})();
   }
- if(flies>0){const coin=Math.max(1,Math.round(flies*cpf()));if(auto)G.coins+=coin;else G.bag+=flies;G.caught+=flies;if(!auto&&Math.random()<1/600000)secGive("Glücksgriff");addXp(Math.max(1,Math.round(Math.sqrt(flies)/4*(1+IS("xp")+U("belly")*.08))));
+ if(flies>0){const coin=Math.max(1,Math.round(flies*cpf()));if(auto)G.coins+=coin;else G.bag+=flies;G.caught+=flies;if(!auto)tdAdd(flies);if(!auto&&Math.random()<1/600000)secGive("Glücksgriff");addXp(Math.max(1,Math.round(Math.sqrt(flies)/4*(1+IS("xp")+U("belly")*.08))));
   ftSum+=flies;ftCoin+=auto?coin:0;flyCloud(cx,groundH(cx,cz)+.2,cz,auto?6:Math.min(40,8+Math.round(R*3)),R*.8)
   hpGeo();cpDirty=true;hpSaveMap();if(G.tut<2){G.tut=2;coach()}}
  else if(!auto&&Math.random()<.3)toast("Hier ist nichts mehr – lauf zum Haufen 🪰");
@@ -999,7 +1002,7 @@ function achCheck(){try{goalCheck()}catch(e){}let neu=0;for(const a of ACH){if(G
 const fmtT=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+" Std. "+m+" Min.":m+" Min."};
 function drawAch(){const n=achN(),next=TITLES.find(t=>t[0]>n);
  let h=`<div class="up" style="border:2px solid #ffd54a;background:rgba(90,60,10,.45)"><div class="ic">🏆</div><div class="t"><b>Titel: ${titleNow()}</b><small>${n}/${ACH.length} Erfolge${next?" · nächster Titel „"+next[1]+"“ ab "+next[0]+" Erfolgen":""}</small></div></div>`;
- h+=`<div class="sub" style="line-height:1.6">🪰 ${G.caught.toLocaleString("de-DE")} Fliegen gefressen · 👅 ${(G.st.bites|0).toLocaleString("de-DE")} Bissen<br>⏱️ ${fmtT(G.st.play|0)} gespielt · 💎 ${G.st.tr|0} Schätze · 🏔️ ${G.mbest|0} Berge</div>`;
+ h+=`<div class="sub" style="line-height:1.6">🪰 ${G.caught.toLocaleString("de-DE")} Fliegen gefressen · 👅 ${(G.st.bites|0).toLocaleString("de-DE")} Bissen<br>⏱️ ${fmtT(G.st.play|0)} gespielt · 💎 ${G.st.tr|0} Schätze · 🏔️ ${G.mbest|0} Berge<br>📅 Heute: ${fmt(Math.floor((G.td&&G.td.d===tdKey()&&G.td.n)||0))} Fliegen · Tagesrekord: ${fmt((G.td&&G.td.best)|0)}</div>`;
  {const gd=GLS.filter(g=>G.items[g[0]]).length;h+=`<div class="up" style="border:2px solid #9fe07a;background:rgba(30,70,30,.45)"><div class="ic">🎯</div><div class="t"><b>Ziel-Tafel · ${gd}/${GLS.length}</b><small>Große Ziele für echte Profis – jedes schenkt ein besonderes Aussehen für Quaxi.</small></div></div>`;
  h+=GLS.map(g=>{const ok=G.items[g[0]],v=Math.min(g[7],g[6]()),pc=Math.floor(v/g[7]*100);return`<div class="up" style="border:1px solid ${ok?"#9fe07a":"rgba(159,224,122,.35)"}"><div class="ic" style="${ok?"":"filter:grayscale(.6);opacity:.7"}">${g[1]}</div><div class="t"><b>${g[5]}${ok?" ✔":""}</b><small>Belohnung: ${g[2]}${ok?" – in der Garderobe":" · "+fmt(v)+" / "+fmt(g[7])}</small>${ok?"":`<div style="height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:5px"><div style="height:100%;width:${pc}%;border-radius:3px;background:#9fe07a"></div></div>`}</div></div>`}).join("")}
  const so=[...ACH].sort((a,b)=>(!!G.ach[a.id])-(!!G.ach[b.id])||(b.f()/b.goal)-(a.f()/a.goal));
@@ -1308,7 +1311,7 @@ function spiderAnim(dt){const sp=STN&&STN.userData.spider;if(!sp||!sp.userData.l
 // Menüknopf für die Grafik
 {const s2=$("dMenu").querySelector(".sheet");const b=document.createElement("button");b.className="mb s";b.style.cssText="width:100%;margin-bottom:8px";const nm=["Auto","Niedrig","Mittel","Hoch"];
  const lab=()=>{b.textContent="🎨 Grafik: "+nm[G.gfx|0]+((G.gfx|0)?"":" ("+nm[gfxLvl()]+")")};lab();b.onclick=()=>{G.gfx=((G.gfx|0)+1)%4;if(!G.gfx)G.gfxA=0;gfxApply();lab();save()};s2.insertBefore(b,$("mSnd"));$("bMenu").addEventListener("click",lab)}
-window.QXJ={R,wRec,rbGain,rbDo,toolNow,GLS,goalCheck,EV,evOn,evStart,evTick,svGuard,needleCheck,petB,eggStep,eggNeed,PETS,scene,STN:typeof STN!=="undefined"?STN:null,bagDrop,bagCap,heapTake,machStep,secGive,SECRET,MACH,STN,PK,dropPt,achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
+window.QXJ={R,wRec,tdAdd,tdKey,rbGain,rbDo,toolNow,GLS,goalCheck,EV,evOn,evStart,evTick,svGuard,needleCheck,petB,eggStep,eggNeed,PETS,scene,STN:typeof STN!=="undefined"?STN:null,bagDrop,bagCap,heapTake,machStep,secGive,SECRET,MACH,STN,PK,dropPt,achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
 </script>
 <script src="places.js"></script>
 <script src="places2.js"></script>
