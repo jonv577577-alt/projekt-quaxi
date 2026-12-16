@@ -195,10 +195,19 @@ function buildSchrein(q){const g=base(q),P=PL.schrein;
   const av=dailyAvail();P.cglow.material.opacity=av?.45+Math.sin(t*3)*.2:0;const want=P.open>0?-1.6:(av?-.12-Math.max(0,Math.sin(t*5))*.12:0);P.open=Math.max(0,(P.open||0)-dt);P.lidA+=(want-P.lidA)*Math.min(1,dt*6);P.lid.rotation.x=P.lidA;ch.position.y=av?Math.max(0,Math.sin(t*5))*.04:0});
  P.coll=[[q.x,q.z,1.6],[q.x-Math.sin(q.a)*2.1,q.z-Math.cos(q.a)*2.1,.6]];P.r=4.8}
 // Wegweiser am Bergrand
-function buildWegweiser(){const a=.18,d=HR+5.2,x=Math.sin(a)*d,z=Math.cos(a)*d;const g=new T.Group();g.position.set(x,groundY(x,z),z);PG.add(g);mesh(new T.CylinderGeometry(.09,.11,3.1,8),mDWood,0,1.55,0,g);
- const L=[["laden","Laden"],["brett","Aufträge"],["werk","Schmiede"],["brunnen","Brunnen"],["schrein","Schrein"],["steg","Angelsteg"],["garten","Garten"],["museum","Museum"]].filter(([id])=>PLC.some(p=>p.id===id));L.forEach(([id,n],i)=>{const q=PLC.find(p=>p.id===id);const ang=Math.atan2(q.x-x,q.z-z);const arm=new T.Group();arm.position.y=2.75-i*.32;arm.rotation.y=ang-Math.PI/2;g.add(arm);
-  const tex=signTex([n],{bg:["#e9c07a","#d9a35e","#c8925a"][i%3],fs:92,h:120});const p=textPlane(tex,1.05,.26);p.position.x=.62;arm.add(p);const b=mesh(new T.BoxGeometry(1.1,.27,.05),mDWood,.62,0,-.03,arm);const tip=mesh(new T.ConeGeometry(.15,.22,3),mDWood,1.2,0,-.03,arm);tip.rotation.z=-Math.PI/2;
-  const p2=textPlane(tex,1.05,.26);p2.position.set(.62,0,-.06);p2.rotation.y=Math.PI;arm.add(p2)});COLLX.push([x,z,.35])}
+function buildWegweiser(){const a=.18,d=HR+5.2,x=Math.sin(a)*d,z=Math.cos(a)*d;const g=new T.Group();g.position.set(x,groundY(x,z),z);PG.add(g);
+ // Steinsockel mit Kieseln, dicker Pfosten, kleines Dach und Laterne obendrauf
+ mesh(new T.CylinderGeometry(.48,.6,.34,10),mStone,0,.17,0,g);for(let k=0;k<5;k++){const an=k*1.26+.3,r=.62+(k%2)*.12;const st=mesh(new T.DodecahedronGeometry(.11+(k%3)*.04,0),mStone,Math.cos(an)*r,.06,Math.sin(an)*r,g);st.rotation.set(k,k*2,0)}
+ mesh(new T.CylinderGeometry(.13,.16,4.1,10),mBark,0,2.2,0,g);mesh(new T.CylinderGeometry(.2,.2,.12,10),mDWood,0,4.24,0,g);
+ const roof=mesh(new T.ConeGeometry(.42,.42,4),mDWood,0,4.5,0,g);roof.rotation.y=Math.PI/4;mesh(new T.SphereGeometry(.07,8,6),mGold,0,4.75,0,g);
+ const L=[["laden","Laden"],["brett","Aufträge"],["werk","Schmiede"],["brunnen","Brunnen"],["schrein","Schrein"],["steg","Angelsteg"],["garten","Garten"],["museum","Museum"]].filter(([id])=>PLC.some(p=>p.id===id));
+ const sp=Math.min(.44,3.2/Math.max(1,L.length));
+ L.forEach(([id,n],i)=>{const q=PLC.find(p=>p.id===id);const ang=Math.atan2(q.x-x,q.z-z);const arm=new T.Group();arm.position.y=3.85-i*sp;arm.rotation.y=ang-Math.PI/2;g.add(arm);
+  const tex=signTex([n],{bg:["#f0cf8a","#e2b26e","#d6a066"][i%3],fs:96,h:120});
+  mesh(new T.BoxGeometry(1.45,.34,.07),mWood2,.86,0,0,arm);const tip=mesh(new T.CylinderGeometry(.24,.24,.07,3),mWood2,1.6,0,0,arm);tip.rotation.x=Math.PI/2;
+  for(const sd of[1,-1]){const p=textPlane(tex,1.36,.28);p.position.set(.86,0,sd*.037);if(sd<0)p.rotation.y=Math.PI;arm.add(p)}
+  for(const nx of[.22,1.5])for(const sd of[1,-1])mesh(new T.SphereGeometry(.025,6,4),mIron,nx,0,sd*.04,arm,false)});
+ COLLX.push([x,z,.6])}
 const COLLX=[];
 function addColl(){for(const k in PL)for(const c of PL[k].coll||[])COLL.push(c);for(const c of COLLX)COLL.push(c)}
 function finish(id){const P=PL[id];mergeStatic(P.g);P.det=[];P.g.traverse(o=>{if(o===P.g)return;if(o.isSprite||(o.userData.dyn&&o.parent&&!(function u(x){for(let p=x.parent;p&&p!==P.g;p=p.parent)if(p.userData.dyn)return 1})(o)))P.det.push(o);if(o.isMesh&&o.castShadow){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const sc=o.getWorldScale(new T.Vector3());if(o.geometry.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z)<.2)o.castShadow=false}})}
