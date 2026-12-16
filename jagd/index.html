@@ -952,7 +952,10 @@ const ACH=[];
  [[1,"Gipfelstürmer"],[3,"Bergsammler"],[5,"Gebirgsfresser"],[7,"Riesenbezwinger"]].forEach(([g,n],i)=>A("m"+i,"🏔️",n,g+" Berg"+(g>1?"e":"")+" ganz abgefressen",()=>G.mbest|0,g));
  [[1,"Schatzfinder"],[10,"Schatzjäger"],[50,"Schatzkönig"]].forEach(([g,n],i)=>A("s"+i,"💎",n,g+" Sch"+(g>1?"ätze":"atz")+" gefunden",()=>G.st.tr|0,g));
  [[3600,"Eine Stunde"],[36000,"Zehn Stunden"],[360000,"Hundert Stunden"]].forEach(([g,n],i)=>A("p"+i,"⏱️",n,Math.round(g/3600)+" Std. gespielt",()=>G.st.play|0,g));
- [[1,"Exklusiv!"],[5,"Sammler-Stück"]].forEach(([g,n],i)=>A("x"+i,"✨",n,g+" Exklusiv-Teil"+(g>1?"e":""),()=>EXCL.filter(x=>G.items[x[0]]).length,g))}
+ [[1,"Exklusiv!"],[5,"Sammler-Stück"]].forEach(([g,n],i)=>A("x"+i,"✨",n,g+" Exklusiv-Teil"+(g>1?"e":""),()=>EXCL.filter(x=>G.items[x[0]]).length,g));
+ [[10,"Wiege-Anfänger"],[100,"Waagen-Stammgast"],[1000,"Spinnen-Freund"],[1e4,"Waagen-Legende"]].forEach(([g,n],i)=>A("w"+i,"⚖️",n,g.toLocaleString("de-DE")+" Ladungen gewogen",()=>(G.wrec&&G.wrec.n)|0,g));
+ [[1,"Erster Begleiter"],[3,"Kleine Familie"],[6,"Volles Nest"]].forEach(([g,n],i)=>A("e"+i,"🥚",n,(g>1?g+" verschiedene Begleiter":"Ersten Begleiter ausgebrütet"),()=>Object.keys(G.pets||{}).filter(k=>G.pets[k]).length,g));
+ [[1000,"Maschinen-Fütterer"],[1e5,"Fabrik-Frosch"],[1e7,"Industrie-Quaxi"]].forEach(([g,n],i)=>A("k"+i,"⚙️",n,g.toLocaleString("de-DE")+" Fliegen von Maschinen",()=>Object.values(G.mst||{}).reduce((t,v)=>t+(v|0),0),g))}
 const TITLES=[[0,"Kaulquappe"],[4,"Fliegen-Schnapper"],[8,"Zungen-Profi"],[13,"Berg-Fresser"],[18,"Fliegen-Meister"],[24,"Sumpf-König"],[30,"Legende vom Teich"],[ACH.length,"Unersättlich"]];
 function achN(){return ACH.filter(a=>G.ach[a.id]).length}
 function titleNow(){let t=TITLES[0][1];const n=achN();for(const [k,x] of TITLES)if(n>=k)t=x;return t}
