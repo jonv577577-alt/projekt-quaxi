@@ -254,7 +254,7 @@ const TREES=[];function treeFade(dt){const cx=cam.position.x,cz=cam.position.z,f
 /* ---- Hilfen für die Natur-Grafik ---- */
 const HR0=24,STA=-.75,STP={x:Math.sin(STA)*(HR0+10),z:Math.cos(STA)*(HR0+10)},POND=[37,-25,7.5];
 // begehbare Orte: [id, Winkel, Abstand]
-const PLC=[["laden",.78,37],["brett",-.3,31.5],["werk",-1.95,37],["brunnen",1.5,36],["schrein",3.14,37]].map(([id,a,d])=>({id,a,d,x:Math.sin(a)*d,z:Math.cos(a)*d}));
+const PLC=[["laden",.78,37],["brett",-.3,31.5],["werk",-1.95,37],["brunnen",1.5,36],["schrein",3.14,37],["steg",2.166,35.4],["garten",2.62,37],["museum",-2.62,37]].map(([id,a,d])=>({id,a,d,x:Math.sin(a)*d,z:Math.cos(a)*d}));
 const vh=(x,z)=>{const v=Math.sin(x*127.1+z*311.7)*43758.5453;return v-Math.floor(v)};
 function vn(x,z){const ix=Math.floor(x),iz=Math.floor(z);let fx=x-ix,fz=z-iz;fx=fx*fx*(3-2*fx);fz=fz*fz*(3-2*fz);const a=vh(ix,iz),b=vh(ix+1,iz),c=vh(ix,iz+1),d=vh(ix+1,iz+1);return a+(b-a)*fx+(c-a)*fz+(a-b-c+d)*fx*fz}
 const fbm2=(x,z)=>vn(x,z)*.5+vn(x*2.1+5.2,z*2.1+1.3)*.25+vn(x*4.3+9.1,z*4.3+3.7)*.125+vn(x*8.7,z*8.7)*.0625;
@@ -1246,4 +1246,5 @@ function spiderAnim(dt){const sp=STN&&STN.userData.spider;if(!sp||!sp.userData.l
 window.QXJ={R,scene,STN:typeof STN!=="undefined"?STN:null,bagDrop,bagCap,heapTake,machStep,secGive,SECRET,MACH,STN,PK,dropPt,achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
 </script>
 <script src="places.js"></script>
+<script src="places2.js"></script>
 <script src="daynight.js"></script></body></html>

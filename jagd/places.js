@@ -6,7 +6,7 @@
 const TAU=Math.PI*2,V3=(x,y,z)=>new T.Vector3(x,y,z);
 const A=()=>window.QXA&&QXA.ready&&G.snd?QXA.FX:null;
 const dayKey=(o)=>{const d=new Date(Date.now()+(o||0)*864e5);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
-const bagVal=()=>Math.max(20,Math.round(cpf()*bagCap()));
+const bagVal=()=>Math.max(20,Math.round(cpf()*bagCap()/((G.rush||0)>Date.now()?2:1)));
 const pick=(r,a)=>a[(r()*a.length)|0];
 // ---------------- Texturen (Pinsel-Look) ----------------
 function cv(w,h,f){const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);sRGB(t);t.anisotropy=4;return t}
@@ -195,13 +195,15 @@ function buildSchrein(q){const g=base(q),P=PL.schrein;
   const av=dailyAvail();P.cglow.material.opacity=av?.45+Math.sin(t*3)*.2:0;const want=P.open>0?-1.6:(av?-.12-Math.max(0,Math.sin(t*5))*.12:0);P.open=Math.max(0,(P.open||0)-dt);P.lidA+=(want-P.lidA)*Math.min(1,dt*6);P.lid.rotation.x=P.lidA;ch.position.y=av?Math.max(0,Math.sin(t*5))*.04:0});
  P.coll=[[q.x,q.z,1.6],[q.x-Math.sin(q.a)*2.1,q.z-Math.cos(q.a)*2.1,.6]];P.r=4.8}
 // Wegweiser am Bergrand
-function buildWegweiser(){const a=.18,d=HR+5.2,x=Math.sin(a)*d,z=Math.cos(a)*d;const g=new T.Group();g.position.set(x,groundY(x,z),z);PG.add(g);mesh(new T.CylinderGeometry(.09,.11,2.6,8),mDWood,0,1.3,0,g);
- const L=[["laden","Laden"],["brett","Aufträge"],["werk","Schmiede"],["brunnen","Brunnen"],["schrein","Schrein"]];L.forEach(([id,n],i)=>{const q=PLC.find(p=>p.id===id);const ang=Math.atan2(q.x-x,q.z-z);const arm=new T.Group();arm.position.y=2.3-i*.36;arm.rotation.y=ang-Math.PI/2;g.add(arm);
+function buildWegweiser(){const a=.18,d=HR+5.2,x=Math.sin(a)*d,z=Math.cos(a)*d;const g=new T.Group();g.position.set(x,groundY(x,z),z);PG.add(g);mesh(new T.CylinderGeometry(.09,.11,3.1,8),mDWood,0,1.55,0,g);
+ const L=[["laden","Laden"],["brett","Aufträge"],["werk","Schmiede"],["brunnen","Brunnen"],["schrein","Schrein"],["steg","Angelsteg"],["garten","Garten"],["museum","Museum"]].filter(([id])=>PLC.some(p=>p.id===id));L.forEach(([id,n],i)=>{const q=PLC.find(p=>p.id===id);const ang=Math.atan2(q.x-x,q.z-z);const arm=new T.Group();arm.position.y=2.75-i*.32;arm.rotation.y=ang-Math.PI/2;g.add(arm);
   const tex=signTex([n],{bg:["#e9c07a","#d9a35e","#c8925a"][i%3],fs:92,h:120});const p=textPlane(tex,1.05,.26);p.position.x=.62;arm.add(p);const b=mesh(new T.BoxGeometry(1.1,.27,.05),mDWood,.62,0,-.03,arm);const tip=mesh(new T.ConeGeometry(.15,.22,3),mDWood,1.2,0,-.03,arm);tip.rotation.z=-Math.PI/2;
   const p2=textPlane(tex,1.05,.26);p2.position.set(.62,0,-.06);p2.rotation.y=Math.PI;arm.add(p2)});COLLX.push([x,z,.35])}
 const COLLX=[];
 function addColl(){for(const k in PL)for(const c of PL[k].coll||[])COLL.push(c);for(const c of COLLX)COLL.push(c)}
-function buildAll(){const B={laden:buildLaden,brett:buildBrett,werk:buildWerk,brunnen:buildBrunnen,schrein:buildSchrein};for(const q of PLC)try{B[q.id](q);const P=PL[q.id];mergeStatic(P.g);P.det=[];P.g.traverse(o=>{if(o===P.g)return;if(o.isSprite||(o.userData.dyn&&o.parent&&!(function u(x){for(let p=x.parent;p&&p!==P.g;p=p.parent)if(p.userData.dyn)return 1})(o)))P.det.push(o);if(o.isMesh&&o.castShadow){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const sc=o.getWorldScale(new T.Vector3());if(o.geometry.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z)<.2)o.castShadow=false}})}catch(e){console.warn("Ort",q.id,e)}try{buildWegweiser()}catch(e){console.warn(e)}
+function finish(id){const P=PL[id];mergeStatic(P.g);P.det=[];P.g.traverse(o=>{if(o===P.g)return;if(o.isSprite||(o.userData.dyn&&o.parent&&!(function u(x){for(let p=x.parent;p&&p!==P.g;p=p.parent)if(p.userData.dyn)return 1})(o)))P.det.push(o);if(o.isMesh&&o.castShadow){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const sc=o.getWorldScale(new T.Vector3());if(o.geometry.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z)<.2)o.castShadow=false}})}
+const BLD={laden:buildLaden,brett:buildBrett,werk:buildWerk,brunnen:buildBrunnen,schrein:buildSchrein};
+function buildAll(){for(const q of PLC){if(!BLD[q.id])continue;try{BLD[q.id](q);finish(q.id)}catch(e){console.warn("Ort",q.id,e)}}try{buildWegweiser()}catch(e){console.warn(e)}
  PG.traverse(o=>{if(o.isMesh&&o.material&&!o.material.isMeshBasicMaterial)o.material.envMapIntensity=o.material.envMapIntensity||.6});addColl()}
 {const _bw=buildWorld;buildWorld=function(i){_bw(i);addColl()}}
 // ---------------- Daten: Aufträge, Serie, Pfad ----------------
@@ -315,20 +317,20 @@ const mm=document.createElement("canvas");mm.id="mmap";mm.width=mm.height=184;do
 const trk=document.createElement("div");trk.id="qTrk";document.body.appendChild(trk);
 function layout(){const st=document.getElementById("stats");if(!st)return;const r=st.getBoundingClientRect();let top=r.bottom+8;const mid=document.getElementById("mid");if(mid){const m=mid.getBoundingClientRect();if(m.height&&m.left<r.left+104&&m.top<top+92)top=Math.max(top,m.bottom+8)}mm.style.top=top+"px";mm.style.left=r.left+"px";const land=innerWidth>innerHeight;trk.style.top=(land?top+4:top+98)+"px";trk.style.left=(land?r.left+102:r.left+2)+"px"}
 addEventListener("resize",()=>setTimeout(layout,60));setTimeout(layout,300);setInterval(layout,2000);
-const MMI={laden:"#e2463c",werk:"#3f6fd8",brett:"#e9c07a",brunnen:"#4fd8c4",schrein:"#ff86a8"};
+const MMI={laden:"#e2463c",werk:"#3f6fd8",brett:"#e9c07a",brunnen:"#4fd8c4",schrein:"#ff86a8",steg:"#c8925a",garten:"#8be06a",museum:"#f3e6c8"};
 function drawMap(){const W=184,S=W/2/(RAD+4);mx.save();mx.clearRect(0,0,W,W);mx.beginPath();mx.arc(W/2,W/2,W/2,0,TAU);mx.clip();
  mx.fillStyle="#5c9a38";mx.fillRect(0,0,W,W);mx.translate(W/2,W/2);mx.rotate(camYaw);
  const P=(x,z)=>[x*S,z*S];
  mx.fillStyle="#3c7330";for(let i=0;i<14;i++){const a=i/14*TAU;mx.beginPath();mx.arc(Math.sin(a)*(RAD-2)*S,Math.cos(a)*(RAD-2)*S,10,0,TAU);mx.fill()}
  // Pfade
- mx.strokeStyle="rgba(140,105,60,.8)";mx.lineWidth=4;mx.lineCap="round";for(const q of PLC){mx.beginPath();mx.moveTo(...P(Math.sin(q.a)*(HR0+2),Math.cos(q.a)*(HR0+2)));mx.lineTo(...P(q.x,q.z));mx.stroke()}
+ mx.strokeStyle="rgba(140,105,60,.8)";mx.lineWidth=4;mx.lineCap="round";for(const q of PLC){if(q.np)continue;mx.beginPath();mx.moveTo(...P(Math.sin(q.a)*(HR0+2),Math.cos(q.a)*(HR0+2)));mx.lineTo(...P(q.x,q.z));mx.stroke()}
  // Berg
  const left=G.hp?Math.max(.15,G.hp.left/G.hp.total):1;mx.fillStyle="#6e5537";mx.beginPath();mx.arc(0,0,(HR0+1)*S,0,TAU);mx.fill();mx.fillStyle="#2c333b";mx.beginPath();mx.arc(0,0,HR*S*Math.sqrt(left),0,TAU);mx.fill();
  mx.fillStyle="#2f8fb0";mx.beginPath();mx.arc(...P(POND[0],POND[1]),POND[2]*S,0,TAU);mx.fill();
  // Waage
  mx.fillStyle="#ffc93c";mx.beginPath();mx.arc(...P(STP.x,STP.z),5,0,TAU);mx.fill();mx.strokeStyle="#2a1a0e";mx.lineWidth=2;mx.stroke();
  const now=performance.now()/1000;
- for(const q of PLC){const[x,y]=P(q.x,q.z);const hot=(q.id==="brett"&&qClaimable())||(q.id==="schrein"&&dailyAvail());mx.fillStyle=MMI[q.id];mx.beginPath();mx.arc(x,y,hot?7+Math.sin(now*5)*1.5:6,0,TAU);mx.fill();mx.strokeStyle=hot?"#fff":"#2a1a0e";mx.lineWidth=2;mx.stroke()}
+ for(const q of PLC){const[x,y]=P(q.x,q.z);const hot=(q.id==="brett"&&qClaimable())||(q.id==="schrein"&&dailyAvail())||(PINFO[q.id]&&PINFO[q.id].hot&&PINFO[q.id].hot());mx.fillStyle=MMI[q.id];mx.beginPath();mx.arc(x,y,hot?7+Math.sin(now*5)*1.5:6,0,TAU);mx.fill();mx.strokeStyle=hot?"#fff":"#2a1a0e";mx.lineWidth=2;mx.stroke()}
  if(GS.on){const[x,y]=P(GS.x,GS.z);mx.fillStyle="#ffe14a";mx.beginPath();mx.arc(x,y,6+Math.sin(now*8)*2,0,TAU);mx.fill();mx.strokeStyle="#fff";mx.stroke()}
  // Quaxi
  const[fx,fz]=P(frog.position.x,frog.position.z);mx.translate(fx,fz);mx.rotate(-frog.rotation.y+Math.PI);mx.fillStyle="#9be06a";mx.strokeStyle="#2a1a0e";mx.lineWidth=2.4;mx.beginPath();mx.moveTo(0,-9);mx.lineTo(7,7);mx.lineTo(0,3);mx.lineTo(-7,7);mx.closePath();mx.fill();mx.stroke();
@@ -347,7 +349,7 @@ function gsEnd(){for(const f of GS.fl){GG.remove(f.g)}GS.fl=[];GS.on=false;GS.ne
 function gsStep(dt,t){if(!GS.on){if(!paused&&started&&!started.no&&!document.hidden){GS.next-=dt;if(GS.next<=0)gsStart()}return}
  GS.t-=dt;const fp=frog.position;let got=0;{const dx=GS.x-fp.x,dz=GS.z-fp.z,dd=Math.hypot(dx,dz);if(dd<7&&dd>.01){const nx=GS.x+dx/dd*dt*1.6,nz=GS.z+dz/dd*dt*1.6;if(Math.hypot(nx,nz)<RAD-6&&Math.hypot(nx,nz)>HR+2){GS.x=nx;GS.z=nz}}}
  for(let i=GS.fl.length-1;i>=0;i--){const f=GS.fl[i];f.a+=dt*f.sp;const x=GS.x+Math.cos(f.a)*f.rr+Math.sin(t*2+f.ph)*.3,z=GS.z+Math.sin(f.a)*f.rr,y=groundY(x,z)+f.h+Math.sin(t*3+f.ph)*.3;f.g.position.set(x,y,z);f.g.rotation.y=-f.a+(f.sp>0?0:Math.PI);const fl=Math.sin(t*50+f.ph)*.9;f.l.rotation.z=fl;f.r.rotation.z=-fl;
-  if(Math.hypot(x-fp.x,z-fp.z)<2.9){const c=Math.round(bagVal()*.35);G.coins+=c;G.caught+=1;floatTxt(f.g.position,"+"+fmt(c)+" 🪙","#ffd75a");burst(f.g.position,0xffd23a,12);GG.remove(f.g);GS.fl.splice(i,1);got++;if(A())A().coins(3);qAdd("gold",1)}}
+  if(Math.hypot(x-fp.x,z-fp.z)<2.9){const c=Math.round(bagVal()*.35);G.coins+=c;G.caught+=1;G.gfc=(G.gfc|0)+1;floatTxt(f.g.position,"+"+fmt(c)+" 🪙","#ffd75a");burst(f.g.position,0xffd23a,12);GG.remove(f.g);GS.fl.splice(i,1);got++;if(A())A().coins(3);qAdd("gold",1)}}
  if(got)hud();if(!GS.fl.length){toast("🌟 Ganzen goldenen Schwarm gefangen!");gsEnd();return}
  if(GS.t<=0){toast("Der goldene Schwarm ist weitergezogen …");gsEnd()}}
 // ---------------- Fortschritt messen ----------------
@@ -375,5 +377,5 @@ function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1
 buildAll();
 qEnsure();drawNotes();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{drawNotes()});
 requestAnimationFrame(tick);
-window.QXP={PL,GS,gsStart,drawQuest,drawWell,drawDaily,qAdd,starAdd,PINFO,QDEF};
+window.QXP={PL,GS,gsStart,drawQuest,drawWell,drawDaily,qAdd,starAdd,PINFO,QDEF,BLD,finish,addColl,H:{cv,woodTex,barkTex,stoneTex,stripeTex,shingleTex,signTex,M,mesh,glow,lantern,crate,barrel,textPlane,groundY,base,dlg,deco,bagVal,A,pick,dayKey,mWood,mWood2,mDWood,mBark,mStone,mGold,mIron,mGlass,mGlow,V3,TAU}};
 })();

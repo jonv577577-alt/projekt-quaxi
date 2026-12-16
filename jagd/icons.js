@@ -140,7 +140,12 @@ snail:P("M3 26c2-3 6-3 10-3h12c2 0 3-3 3-6v-3l2-6M27 14l-1-7","none")+P("M3 26c2
 beetle:P("M10 10c0-3 3-5 6-5s6 2 6 5Z","dark")+El(16,19,9,10,"#3f6fd8")+L("M16 10v19M7 14l-4-2M7 20H2M8 26l-4 2M25 14l4-2M25 20h5M24 26l4 2M13 6l-3-3M19 6l3-3")+Ci(12,16,1.8,"sky")+Ci(20,22,1.8,"sky")+H("M10 14a7 7 0 0 1 3-3"),
 sign:P("M15 10h2v19h-2Z","brown2")+P("M4 5h18l5 4-5 4H4Z","brown")+P("M6 14h18v6H10l-4-3Z","#c48a50")+L("M8 9h10M12 17h9")+H("M6 7h8"),
 chest:P("M4 14h24v13H4Z","brown")+P("M4 14c0-6 4-9 12-9s12 3 12 9Z","#c48a50")+P("M4 14h24v3H4Z","gold2")+P("M13 14h6v6h-6Z","gold")+Dot(16,17,1.3,"ink")+L("M9 6.5v20M23 6.5v20")+H("M7 11a8 8 0 0 1 4-4")});
-Object.assign(M,{"⛲":"well","📜":"scroll","📅":"cal","🍄":"shroom","📍":"pin","🎲":"dice","🐌":"snail","🪲":"beetle","🪧":"sign","🧰":"chest"});
+Object.assign(I,{
+fish:P("M3 16c4-6 10-8 16-6l8-5-1 11 1 11-8-5c-6 2-12 0-16-6Z","org")+P("M14 11c1 3 1 7 0 10","none")+L("M14 11c1.2 3 1.2 7 0 10")+Ci(8.5,14.5,1.8,"white")+Dot(8.8,14.6,.9,"ink")+P("M17 10l2-4 3 3","gold")+H("M6 13c1.5-2 3-3 5-3.4"),
+pearl:P("M3 20c2-7 7-10 13-10s11 3 13 10c-3 3-8 5-13 5S6 23 3 20Z","#d9b6a0")+L("M8 15l3 8M16 12v12M24 15l-3 8")+Ci(16,12,4.6,"cream")+H("M13.5 10.5a3 3 0 0 1 2-1.5"),
+plant:P("M8 20h16l-2 8H10Z","brown")+P("M16 20c0-6 1-10 4-12","none")+L("M16 20c0-5 1-9 3-12")+P("M19 8c-4-4-1-7 2-6 4 1 5 5 1 8Z","leaf")+P("M19 8c-1-3-4-3-6-1","none")+P("M9 14c4-3 7-1 7 6-4 0-7-2-7-6Z","leaf")+P("M23 13c-3-2-6 0-6 7 4 0 7-3 6-7Z","leaf2")+L("M20 3l1 2M23 4l-1 2M24 7l-2 0")+Dot(20.5,6,1,"red"),
+museum:P("M3 12 16 4l13 8Z","cream")+P("M4 12h24v2H4Z","#d8c8a0")+P("M6 15h3v10H6ZM12 15h3v10h-3ZM17 15h3v10h-3ZM23 15h3v10h-3Z","cream")+P("M3 25h26v3H3Z","#d8c8a0")+Ci(16,9,1.6,"gold")+H("M8 11l6-4")});
+Object.assign(M,{"⛲":"well","📜":"scroll","📅":"cal","🍄":"shroom","📍":"pin","🎲":"dice","🐌":"snail","🪲":"beetle","🪧":"sign","🧰":"chest","🐟":"fish","🦪":"pearl","🪴":"plant","🏛️":"museum","🏛":"museum"});
 const keys=Object.keys(M).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
 const RX=new RegExp("("+keys.join("|")+")\\uFE0F?","gu");
 function ic(n,cls){const b=I[n]||I[M[n]];if(!b)return n;return `<svg class="qi${cls?" "+cls:""}" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#qink)">${b}</g></svg>`}
