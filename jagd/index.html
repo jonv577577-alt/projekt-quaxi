@@ -2,6 +2,9 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0d2a1c">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-512.png">
+<meta name="apple-mobile-web-app-title" content="Quaxi">
 <title>Quaxi: Fliegenjagd</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -42,7 +45,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d2a1c;font-family:-a
 .buy[disabled]{background:#5a6a62;color:#cfd8d3}
 .wd{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;margin-bottom:8px;color:#fff;border:2px solid transparent}
 .wd.cur{border-color:#ffd54a}.wd.lock{opacity:.5}.wd .ic{font-size:34px}
-#menu{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:calc(env(safe-area-inset-top) + 26px) 20px calc(env(safe-area-inset-bottom) + 22px);background:linear-gradient(180deg,rgba(8,30,20,.78) 0%,rgba(8,30,20,0) 30%,rgba(8,30,20,0) 46%,rgba(8,30,20,.9) 72%,rgba(8,30,20,.97) 100%)}
+#menu{position:fixed;inset:0;z-index:30;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:calc(env(safe-area-inset-top) + 26px) 20px calc(env(safe-area-inset-bottom) + 22px);background:linear-gradient(180deg,rgba(8,30,20,.78) 0%,rgba(8,30,20,0) 30%,rgba(8,30,20,0) 46%,rgba(8,30,20,.9) 72%,rgba(8,30,20,.97) 100%)}
 body.inmenu #mid,body.inmenu #top,body.inmenu #world,body.inmenu #tongue,body.inmenu #joy,body.inmenu #hint,body.inmenu #weap,body.inmenu #coach,body.inmenu #boss,body.inmenu #combo{display:none!important}
 #dWard .sheet{max-height:50%}#dWard.dlg{background:rgba(0,0,0,.08)}
 #menu .mt{display:flex;flex-direction:column;align-items:center;gap:10px}#mInfo{padding:6px 14px;font-weight:800;font-size:14px}
@@ -112,6 +115,7 @@ body{font-family:Nunito,-apple-system,"Segoe UI",sans-serif}
 #menu h1 span{font-family:Fredoka;color:var(--gold);-webkit-text-stroke:1px var(--ink);text-shadow:0 3px 0 var(--ink)}
 #mInfo{font-family:Fredoka;font-weight:600;background:rgba(15,40,30,.8)!important;border:1.5px solid rgba(255,241,207,.2)!important;display:flex;align-items:center;gap:5px}
 #toast:empty,#coach:empty{display:none!important}#wpl .qi{width:17px;height:17px}
+.up .uv{display:block;margin-top:3px;font:600 11.5px Fredoka,sans-serif;color:#bff5a8}
 /* Querformat (Handy quer) */
 @media (orientation:landscape) and (max-height:560px){
  #top{top:calc(var(--st) + 6px)}
@@ -191,6 +195,10 @@ const UPS=[
  ["auto","🤖","Auto-Zunge","Schnappt von selbst – auch wenn du weg bist (halb so schnell)",5000,2.3,10],
  ["belly","🧠","Schlauer Frosch","+8 % Erfahrung pro Stufe",300,1.9,15],
  ["bag","🎒","Großer Sack","+40 % mehr Fliegen pro Gang zur Spinnen-Waage",150,1.85,25]];
+const upFx=(k,l)=>{const f=(v,d)=>v.toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d});switch(k){
+ case"tspeed":return f(.5/(1+l*.05),2)+" s Pause";case"count":return"×"+f(1+l*.05,2)+" Fliegen";case"bag":{let F=0;try{F=toolNow().F}catch(e){}return Math.max(Math.round(40*Math.pow(1.4,l)),Math.ceil(F*25))+" Fliegen"}
+ case"move":return f(4.2+l*.45,1)+" m/s";case"magnet":return"+"+(l*10)+" % Münzen";case"auto":return l?"alle "+f(Math.max(2.5,8.5-l*.6),1)+" s":"aus";
+ case"luck":return l?"Stufe "+l:"aus";case"belly":return"+"+(l*8)+" % Erfahrung"}return""};
 /* ================= Spielstand ================= */
 const KEY="quaxijagd1";
 const DEF={v:1,coins:0,xp:0,lvl:1,hunger:100,world:0,unl:1,wprog:[0,0,0,0,0,0],boss:[0,0,0,0,0,0],up:{},caught:0,best:{},snd:1,tut:0,items:{},eq:{},last:Date.now()};
@@ -468,7 +476,7 @@ function hud(){const W=WORLDS[G.world];$("coins").innerHTML='<i class="cn"></i>'
 function openDlg(id){document.querySelectorAll(".dlg").forEach(d=>d.classList.remove("on"));$(id).classList.add("on");paused=true}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{b.closest(".dlg").classList.remove("on");paused=false});
 document.querySelectorAll(".dlg").forEach(d=>d.addEventListener("pointerdown",e=>{if(e.target===d){d.classList.remove("on");paused=false}}));
-function drawUps(){$("upList").innerHTML=UPS.map(u=>{const l=U(u[0]),mx=l>=u[6],c=upCost(u);return`<div class="up"><div class="ic">${u[1]}</div><div class="t"><b>${u[2]} · Stufe ${l}/${u[6]}</b><small>${u[3]}</small></div><button class="buy" data-u="${u[0]}" ${mx||G.coins<c?"disabled":""}>${mx?"MAX":"🪙 "+fmt(c)}</button></div>`}).join("");
+function drawUps(){$("upList").innerHTML=UPS.map(u=>{const l=U(u[0]),mx=l>=u[6],c=upCost(u);return`<div class="up"><div class="ic">${u[1]}</div><div class="t"><b>${u[2]} · Stufe ${l}/${u[6]}</b><small>${u[3]}</small><span class="uv">${mx?upFx(u[0],l)+" · ganz ausgebaut":upFx(u[0],l)+"  →  "+upFx(u[0],l+1)}</span></div><button class="buy" data-u="${u[0]}" ${mx||G.coins<c?"disabled":""}>${mx?"MAX":"🪙 "+fmt(c)}</button></div>`}).join("");
  $("upList").querySelectorAll(".buy").forEach(b=>b.onclick=()=>{const u=UPS.find(x=>x[0]===b.dataset.u),c=upCost(u);if(G.coins<c||U(u[0])>=u[6])return;G.coins-=c;G.up[u[0]]=U(u[0])+1;beep(660,.12,"triangle",.12);setTimeout(()=>beep(990,.16,"triangle",.1),90);burst(frog.position.clone().setY(2),0x7be36b,16);hud();save();drawUps();if(G.tut<3){G.tut=3;coach()}})}
 $("bUp").onclick=()=>{drawUps();openDlg("dUp")};
 function drawWorlds(){$("wList").innerHTML=WORLDS.map((w,i)=>{const lock=i>=G.unl;return`<div class="wd ${i===G.world?"cur":""} ${lock?"lock":""}" data-w="${i}" style="background:linear-gradient(90deg,#${new T.Color(w.gr[0]).getHexString()}cc,#${new T.Color(w.sky[0]).getHexString()}99)"><div class="ic">${lock?"🔒":w.ic}</div><div class="t"><b>Welt ${i+1}: ${w.n}</b><small>${lock?"Besiege den Boss von Welt "+i:"Fliegen x"+fmt(w.mult)+" wert · "+(G.boss[i]?"✅ gemeistert":(G.wprog[i]|0)+"/"+w.goal+" gefangen")}</small></div></div>`}).join("");
@@ -730,7 +738,14 @@ function drawShop(){const el=$("shopList");if(!el)return;const o=offer(),oe=IT[o
   const n=parseInt(prompt("Welchen Spielstand laden? Nummer eingeben:\n\n"+l)||"",10);const x=h[n-1];if(!x)return;const o=svJ(x.s);if(o&&confirm("Spielstand von Level "+x.lvl+" laden?")){$("dMenu").classList.remove("on");paused=false;svApply(o,"💾 Älterer Spielstand geladen")}};
  s.insertBefore(c,$("mFree"));s.insertBefore(a,c);s.insertBefore(v,$("mFree"))}
 // Hinweis im App-Fenster (eigener Speicher, kann verloren gehen)
-if(/iPhone|iPad/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)&&!navigator.standalone){const w=document.createElement("div");w.id="inappW";w.style.cssText="margin:8px 0 0;padding:9px 12px;border-radius:14px;background:rgba(255,190,60,.18);border:1px solid rgba(255,200,80,.5);font-size:13px;font-weight:700;line-height:1.35";w.innerHTML="⚠️ Du spielst in einem App-Fenster. Damit nichts verloren geht: unten <b>„In Safari öffnen“</b> tippen. Dein Spielstand kommt automatisch mit.";const mb=document.querySelector("#menu .mbox");if(mb)mb.appendChild(w)}
+{const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);const sa=navigator.standalone||matchMedia("(display-mode: standalone)").matches;const mb=document.querySelector("#menu .mbox");
+ if(mb&&ios&&!sa&&!localStorage.getItem(KEY+"_hsok")){const w=document.createElement("div");w.id="inappW";w.style.cssText="box-sizing:border-box;width:340px;max-width:calc(100vw - 40px);white-space:normal;margin:6px 0 0;padding:9px 12px;border-radius:16px;background:rgba(255,190,60,.16);border:1px solid rgba(255,200,80,.55);font-size:13px;font-weight:700;line-height:1.45;text-align:left";
+  w.innerHTML='<div style="font-size:14px;font-weight:900;margin-bottom:4px">💾 So geht dein Fortschritt nie verloren</div>1. Unten auf <b>Teilen</b> <svg width="14" height="16" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 2v15M7 7l5-5 5 5"/><path d="M5 12H3v14h18V12h-2"/></svg> tippen<br>2. <b>„Zum Home-Bildschirm“</b> wählen<br>3. Ab jetzt <b>nur noch über das Quaxi-Icon</b> spielen – nie mehr über Links im Chat. Updates kommen von allein.<div style="display:flex;gap:8px;margin-top:8px"><button class="mb s" id="hsOk" style="flex:1;padding:8px">Erledigt ✔</button><button class="mb s" id="hsLater" style="flex:1;padding:8px;opacity:.8">Später</button></div>';
+  mb.appendChild(w);$("hsOk").onclick=()=>{localStorage.setItem(KEY+"_hsok","1");w.remove()};$("hsLater").onclick=()=>w.remove()}
+ // Frischer Speicher (neues Fenster/neuer Browser) ohne Spielstand im Link: Rettung anbieten
+ setTimeout(()=>{if(!mb||/#qj=/.test(location.hash))return;if(G.caught>0||G.lvl>1||(G.hp&&G.hp.left<G.hp.total))return;const r=document.createElement("div");r.style.cssText="box-sizing:border-box;width:340px;max-width:calc(100vw - 40px);white-space:normal;margin:6px 0 0;padding:9px 12px;border-radius:16px;background:rgba(120,190,255,.16);border:1px solid rgba(140,200,255,.5);font-size:13px;font-weight:700;line-height:1.45;text-align:left";
+  r.innerHTML='Woanders schon gespielt? Dort im Menü „Spielstand-Link kopieren“ und hier einfügen.<button class="mb s" id="rcPaste" style="width:100%;margin-top:8px;padding:8px">📥 Spielstand-Link einfügen</button>';
+  mb.appendChild(r);$("rcPaste").onclick=()=>{const t=prompt("Spielstand-Link oder Code einfügen:");const o=svDec(t);if(!o){if(t)toast("❌ Das ist kein gültiger Spielstand-Link");return}svApply(o,"💾 Spielstand geladen");r.remove()}},2500)}
 
 buildWorld(G.world);if(G.boss[G.world]&&G.world<WORLDS.length-1&&G.unl>G.world+1)makePortal();hud();requestAnimationFrame(loop);
 $("mSave2").onclick=()=>{const b=[...document.querySelectorAll("#dMenu .mb")].find(x=>/Spielstand-Link kopieren/.test(x.textContent));if(b)b.click()};
