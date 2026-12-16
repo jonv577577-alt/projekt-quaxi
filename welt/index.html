@@ -39,7 +39,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#123;color:var(--cream
  background:radial-gradient(circle,rgba(255,255,255,.07) 40%,rgba(255,255,255,.16));border:2.5px solid rgba(255,255,255,.55);box-shadow:0 0 0 3px rgba(42,26,14,.18),0 8px 22px rgba(0,0,0,.18);
  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:.6;transition:opacity .2s}
 #joy.act{opacity:1;transition:none}
-#joy svg{position:absolute;inset:0;width:100%;height:100%}#joy .ar{fill:rgba(255,255,255,.65);transition:fill .1s}#joy.l .al,#joy.r .arr{fill:#ffd75a}
+#joy svg{position:absolute;inset:0;width:100%;height:100%}#joy .ar{fill:rgba(255,255,255,.65);transition:fill .1s}#joy[data-d="l"] .al,#joy[data-d="r"] .arr,#joy[data-d="u"] .au,#joy[data-d="d"] .ad{fill:#ffd75a}
 #jk{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fffdf2,#f3dca6 60%,#e2c27c);border:2.5px solid #2a1a0e;
  box-shadow:0 4px 0 rgba(42,26,14,.55),0 8px 16px rgba(0,0,0,.25),inset 0 -4px 6px rgba(160,110,40,.25)}
 #jk::after{content:"";position:absolute;left:14px;top:9px;width:16px;height:8px;border-radius:50%;background:rgba(255,255,255,.8);transform:rotate(-20deg)}
@@ -82,23 +82,31 @@ body.intro #joy,body.intro #hud,body.intro #trk,body.intro #zone,body.intro #ctl
 .res{display:flex;align-items:center;gap:14px;margin:6px 0 12px}.rtime{font:700 38px Fredoka,sans-serif;color:var(--gold);text-shadow:0 3px 0 var(--ink)}
 body.fight #toast{top:calc(env(safe-area-inset-top) + 64px)}
 body.intro #bossb,body.intro #raceb{visibility:hidden}
+#clk .qi{width:20px;height:20px}#clk{font-size:14px;font-variant-numeric:tabular-nums}
+#mini{position:fixed;right:calc(env(safe-area-inset-right) + 10px);top:calc(env(safe-area-inset-top) + 64px);width:100px;height:100px;border-radius:50%;border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink),0 6px 16px rgba(0,0,0,.25),inset 0 0 0 2px rgba(255,255,255,.4);background:#1a3a2e;z-index:3;pointer-events:none}
+#ban{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 58px);transform:translate(-50%,-30px) scale(.9);opacity:0;z-index:7;display:flex;align-items:center;gap:10px;padding:8px 18px 9px 10px;border-radius:18px;border:2.5px solid var(--ink);background:linear-gradient(180deg,#fff6dc,#f2d9a0);color:var(--ink);box-shadow:0 4px 0 var(--ink),0 10px 26px rgba(0,0,0,.3);pointer-events:none;max-width:92vw}
+#ban.on{animation:ban 2.6s ease-out forwards}#ban .bi .qi{width:38px;height:38px}#ban .bt{font:700 17px Fredoka,sans-serif}#ban .bs{font-size:13px;opacity:.85}
+@keyframes ban{0%{opacity:0;transform:translate(-50%,-30px) scale(.9)}10%{opacity:1;transform:translate(-50%,0) scale(1.04)}16%{transform:translate(-50%,0) scale(1)}85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-14px)}}
+@media (orientation:landscape) and (max-height:520px){#mini{width:84px;height:84px;top:calc(env(safe-area-inset-top) + 60px)}#ban{top:calc(env(safe-area-inset-top) + 8px)}#ban .bt{font-size:15px}}
+body.intro #mini,body.intro #ban{visibility:hidden}
+body.ban #toast{top:calc(env(safe-area-inset-top) + 140px)}@media (orientation:landscape) and (max-height:520px){body.ban #toast{top:calc(env(safe-area-inset-top) + 86px)}}
 </style>
 </head>
 <body class="intro">
 <canvas id="c"></canvas>
-<div id="hud"><div class="pan" id="coins"></div><div class="pan" id="hearts"></div></div>
+<div id="hud"><div class="pan" id="coins"></div><div class="pan" id="hearts"></div><div class="pan" id="clk"></div></div><canvas id="mini" width="200" height="200"></canvas><div id="ban"></div>
 <div class="pan" id="zone"></div>
 <div id="trk"></div>
 <div id="tbtns"><button class="ib" id="bMap" aria-label="Karte"></button><button class="ib" id="bMenu" aria-label="Menü"></button></div>
-<div id="joy"><svg viewBox="0 0 124 124"><path class="ar al" d="M22 62l13-10v20z"/><path class="ar arr" d="M102 62l-13-10v20z"/></svg><div id="jk"></div></div>
+<div id="joy"><svg viewBox="0 0 124 124"><path class="ar al" d="M20 62l13-10v20z"/><path class="ar arr" d="M104 62l-13-10v20z"/><path class="ar au" d="M62 20l-10 13h20z"/><path class="ar ad" d="M62 104l-10-13h20z"/></svg><div id="jk"></div></div>
 <div id="ctl"><button class="cb" id="bT" aria-label="Zunge"></button><button class="cb" id="bJ" aria-label="Springen"></button></div>
 <button id="act"></button>
 <div class="pan" id="toast"></div>
 <div class="ov" id="ov"><div class="sheet"><button class="x" id="ovX">✕</button><div id="ovB"></div></div></div>
-<div id="title"><h1>QUAXIS<span>ABENTEUER</span></h1><p>Hüpf, schwimm und schwing dich mit der Zunge durch eine riesige Welt – vom Seerosendorf bis hinauf zum Wolkengipfel.</p>
+<div id="title"><h1>QUAXIS<span>ABENTEUER</span></h1><p>Eine riesige offene Welt zum Erkunden: Lauf in alle Richtungen, schwimm, spring und entdecke Geheimnisse – vom Seerosendorf bis hinauf zum Wolkengipfel.</p>
 <div class="row"><button class="buy big" id="tPlay">▶ Los geht's</button></div><div class="row"><button class="buy ghost" id="tJagd">🪰 Zur Fliegenjagd</button></div>
 <div class="row" id="tNews"></div>
-<p style="font-size:12.5px;opacity:.7">Tipp irgendwo auf den Bildschirm, um die Zunge dorthin zu schießen.</p></div>
+<p style="font-size:12.5px;opacity:.7">Links: Joystick zum Laufen · Tippen: Zunge schießen · Grüner Knopf: springen</p></div>
 <script src="../jagd/icons.js"></script>
 <script src="../jagd/audio.js"></script>
 <script src="../jagd/news.js"></script>
