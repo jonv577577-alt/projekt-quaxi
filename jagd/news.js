@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+ {id:26,d:"16.12.2026",g:"welt",t:"Die Welt ist fast doppelt so groß",p:["5 neue Gebiete: Herbstwald, Kristallhöhen, Leuchtpilz-Hain, Sonnenstrand mit Meer und Glutberg mit Vulkan","Neue Orte: Kisten-Kontor am Strand, Glut-Schmiede für Waffen-Splitter, Kristall-Orakel mit täglichem Hinweis","12 neue Geheimnisse, 4 neue Truhen, 2 neue Fliegenarten und 5 neue Missionen","Eigene Musik, Geräusche und Effekte in jedem neuen Gebiet"]},
  {id:25,d:"16.12.2026",g:"jagd",t:"Dein Tagesrekord",p:["Quaxi zählt jetzt, wie viele Fliegen du heute gefressen hast","Schaffst du mehr als je zuvor, gibt es eine Meldung","Bei 25.000 Fliegen an einem Tag wartet der Morgenrot-Frosch","Du findest alles bei den Erfolgen"]},
  {id:24,d:"16.12.2026",g:"welt",t:"Kistenladen und Geheimwaffen",p:["Neuer Laden-Knopf oben rechts: Holz-, Silber-, Gold- und Kristallkisten – die Holzkiste gibt es jeden Tag gratis","Tagesangebote wechseln täglich, ganz selten sogar die mythische Sternenkiste","4 Geheimwaffen für die Zunge (Blitz, Frost, Sternen, Drache) – nur mit seltenen Splittern","5 neue Kisten-Hüte vom Zauberhut bis zum Heiligenschein"]},
  {id:23,d:"16.12.2026",g:"jagd",t:"Quaxi von hinten und neuer Wegweiser",p:["Quaxis Rücken hat jetzt Streifen, Warzen, Flecken und gestreifte Beine","Passt sich jeder Hautfarbe aus der Garderobe an","Der Wegweiser hat große Schilder, ein Dach und einen Steinsockel"]},

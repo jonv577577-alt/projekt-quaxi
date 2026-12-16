@@ -31,14 +31,19 @@ save();
 function saveLink(){save();return location.origin+location.pathname+"#qw="+enc(S)}
 
 // ================= Welt =================
-const W=5200,H=5200;
+const W=7200,H=7200;
 const BIO={dorf:{n:"Seerosendorf",x:2600,y:2740,f:1.55,g:["#80c44c","#6cb03f","#94d25c"]},
  wiese:{n:"Blumenwiese",x:3950,y:2950,f:1,g:["#8ed250","#78bd42","#a8de64"]},
  wald:{n:"Dunkelwald",x:1100,y:2450,f:1,g:["#3f7c40","#2e6334","#4c8c48"]},
  teich:{n:"Großer Teich",x:2600,y:4200,f:1.08,g:["#74ba4c","#62a640","#88ca5a"]},
  klippen:{n:"Wasserfall-Klippen",x:2400,y:650,f:1,g:["#86a86a","#73946a","#98b47a"]},
  gipfel:{n:"Wolkengipfel",x:4350,y:750,f:1,g:["#e6eef6","#cfdbe8","#bcd8b0"]},
- sumpf:{n:"Nebelsumpf",x:1050,y:4300,f:1,g:["#5c7c4a","#4a6a46","#6c8c56"]}};
+ sumpf:{n:"Nebelsumpf",x:1050,y:4300,f:1,g:["#5c7c4a","#4a6a46","#6c8c56"]},
+ herbst:{n:"Herbstwald",x:6200,y:3400,f:1,g:["#b8a04a","#a48a3c","#cdb45c"]},
+ kristall:{n:"Kristallhöhen",x:6300,y:900,f:1,g:["#b4bfe2","#a0acd6","#c8d2f0"]},
+ pilzhain:{n:"Leuchtpilz-Hain",x:1100,y:6250,f:1,g:["#4f7a6a","#41665c","#5f8c78"]},
+ strand:{n:"Sonnenstrand",x:3800,y:6150,f:1,g:["#e8d6a0","#dac68a","#f2e4b6"]},
+ glut:{n:"Glutberg",x:6250,y:6050,f:1,g:["#6a5550","#594644","#7a625a"]}};
 const BK=Object.keys(BIO);
 function biomeW(x,y){const wx=x+(noise2(x*.0011,y*.0011)-.5)*700,wy=y+(noise2(x*.0011+50,y*.0011+50)-.5)*700;
  let b1=BK[0],d1=1e18,b2=BK[1],d2=1e18;for(const k of BK){const b=BIO[k],d=Math.hypot(wx-b.x,wy-b.y)*b.f;if(d<d1){d2=d1;b2=b1;d1=d;b1=k}else if(d<d2){d2=d;b2=k}}
@@ -54,14 +59,20 @@ function inBlob(b,x,y,m){if(x<b.x0-(m||0)||x>b.x1+(m||0)||y<b.y0-(m||0)||y>b.y1+
 const LAKES=[blob(2600,4180,560,.15,1),blob(2330,3000,150,.12,2),blob(2350,1140,85,.08,3),blob(4380,760,170,.13,4),blob(2330,880,110,.12,5),
  blob(780,4000,115,.2,6),blob(1260,4470,150,.2,7),blob(880,4680,95,.2,8),blob(1480,4120,85,.2,9),blob(620,4400,80,.2,10)];
 LAKES[0].big=1;LAKES[2].basin=1;for(let i=5;i<LAKES.length;i++)LAKES[i].bog=1;
-const ISLE=[blob(2810,4230,92,.1,11)];
+// Neue Gebiete: Meer, Herbstsee, Pilz-Tümpel
+const SEA=blob(3700,7720,1260,.05,30);SEA.sea=1;LAKES.push(SEA);LAKES.push(blob(5850,3860,190,.14,31));{const p=blob(1520,6520,120,.2,32);p.bog=1;LAKES.push(p)}
+const ISLE=[blob(2810,4230,92,.1,11),blob(3560,6930,96,.12,33)];
+// Lava-Seen am Glutberg (heiß, nicht betretbar)
+const LAVA=[blob(6320,5760,120,.22,40),blob(6680,6180,95,.22,41),blob(5980,6320,82,.22,42),blob(6900,5700,70,.2,43)];
+const lavaAt=(x,y)=>{for(const l of LAVA)if(inBlob(l,x,y))return l;return null};
+const VOLC={x:6620,y:5330,r:150};
 const LILYBIG={x:2440,y:4300,r:46};
 // --- Linien (Fluss, Bach, Wege, Klippe, Schlucht) ---
 function smoothLine(pts,seg,wob,seed){const out=[];for(let i=0;i<pts.length-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];const L=Math.hypot(p2[0]-p1[0],p2[1]-p1[1]),n=Math.max(1,Math.ceil(L/seg));
  for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t;let x=.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),y=.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3);
   if(wob){x+=(noise1(out.length*.3+seed)-.5)*wob;y+=(noise1(out.length*.3+seed+40)-.5)*wob}out.push([x,y])}}out.push(pts[pts.length-1]);return out}
 function mkLine(pts,w,kind,seg,wob,seed){const p=smoothLine(pts,seg||28,wob||0,seed||0);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const q of p){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}return{p,w,kind,x0:x0-w,x1:x1+w,y0:y0-w,y1:y1+w}}
-const RIVER=mkLine([[2350,1150],[2420,1420],[2700,1650],[3100,1760],[3500,1720],[3900,1830],[4300,2000],[4800,2150],[5320,2240]],84,"river",26,14,3);
+const RIVER=mkLine([[2350,1150],[2420,1420],[2700,1650],[3100,1760],[3500,1720],[3900,1830],[4300,2000],[4800,2150],[5320,2240],[5800,2330],[6300,2290],[6800,2400],[7320,2460]],84,"river",26,14,3);
 const CREEK=mkLine([[2420,3130],[2470,3330],[2560,3640]],32,"creek",22,8,5);
 const PATHS=[mkLine([[2600,2640],[2640,2300],[2720,1950],[2765,1700],[2760,1560],[2700,1350],[2840,1210]],38,"path",30,10,11),
  mkLine([[2720,2740],[3100,2780],[3500,2720],[3900,2880],[4160,3150]],36,"path",30,10,12),
@@ -70,7 +81,13 @@ const PATHS=[mkLine([[2600,2640],[2640,2300],[2720,1950],[2765,1700],[2760,1560]
  mkLine([[2060,3850],[1700,3980],[1350,4200],[1100,4280]],30,"path",30,12,15),
  mkLine([[2840,1210],[2600,900],[2200,700],[1900,620]],30,"path",30,12,16),
  mkLine([[3000,1500],[3250,1300],[3420,1150]],28,"path",30,10,17),
- mkLine([[3540,1150],[3900,1000],[4200,900]],28,"path",30,10,18)];
+ mkLine([[3540,1150],[3900,1000],[4200,900]],28,"path",30,10,18),
+ mkLine([[4160,3150],[4700,3000],[5300,3150],[5800,3300],[6200,3420]],32,"path",30,12,19),
+ mkLine([[4200,900],[4800,820],[5400,960],[6000,960],[6300,1060]],28,"path",30,12,23),
+ mkLine([[3200,3700],[3330,4300],[3480,4900],[3650,5500],[3800,6000]],30,"path",30,12,24),
+ mkLine([[1100,4280],[1000,4800],[1060,5400],[1120,6000]],30,"path",30,12,25),
+ mkLine([[3800,6000],[4400,6100],[5100,6000],[5650,5900]],30,"path",30,12,26),
+ mkLine([[6200,3420],[6150,4100],[6050,4800],[5900,5500],[5750,5800]],30,"path",30,12,27)];
 const PLAZA={x:2600,y:2740,r:150};
 const CLIFF=mkLine([[-60,1160],[500,1110],[1000,1170],[1500,1090],[1950,1140],[2300,1070],[2385,1060]],60,"cliff",30,10,21);
 const CHASM=mkLine([[3400,-80],[3440,450],[3380,950],[3470,1400],[3480,1790]],110,"chasm",30,16,22);
@@ -94,23 +111,30 @@ function pathAt(x,y){if(Math.hypot(x-PLAZA.x,y-PLAZA.y)<PLAZA.r)return 2;const r
 // ================= Orte, Geheimnisse =================
 const BLD=[{id:"heim",x:2400,y:2575,n:"Quaxis Hütte",ic:"frog",fw:200},{id:"schule",x:2835,y:2560,n:"Sprungschule",ic:"leg",fw:190},{id:"brett",x:2820,y:2950,n:"Missionsbrett",ic:"scroll",fw:190},
  {id:"laden",x:3080,y:2650,n:"Hutmacher",ic:"tophat",fw:190},{id:"kinder",x:2110,y:2870,n:"Kinderstube",ic:"rheart",fw:190},{id:"schreiner",x:3720,y:2640,n:"Schreinerei",ic:"hammer",fw:190},
- {id:"pilz",x:1800,y:2870,n:"Pilz-Händler",ic:"shroom",fw:180},{id:"stern",x:2980,y:1170,n:"Sternwarte",ic:"planet",fw:130},{id:"biber",x:2930,y:1880,n:"Biberbau",ic:"tools",fw:150}];
+ {id:"pilz",x:1800,y:2870,n:"Pilz-Händler",ic:"shroom",fw:180},{id:"stern",x:2980,y:1170,n:"Sternwarte",ic:"planet",fw:130},{id:"biber",x:2930,y:1880,n:"Biberbau",ic:"tools",fw:150},
+ {id:"kontor",x:4000,y:6020,n:"Kisten-Kontor",ic:"chest",fw:200},{id:"schmiede",x:5860,y:5560,n:"Glut-Schmiede",ic:"fire",fw:190},{id:"orakel",x:6150,y:1180,n:"Kristall-Orakel",ic:"diam",fw:150}];
 const bld=id=>BLD.find(b=>b.id===id);
 const PORT=[{id:"dorf",x:2600,y:3010,n:"Seerosendorf"},{id:"wiese",x:4000,y:3000,n:"Blumenwiese"},{id:"wald",x:1000,y:2620,n:"Dunkelwald"},{id:"teich",x:2720,y:3580,n:"Großer Teich"},
- {id:"klippen",x:2700,y:1420,n:"Wasserfall-Klippen"},{id:"gipfel",x:4100,y:990,n:"Wolkengipfel"},{id:"sumpf",x:1200,y:4230,n:"Nebelsumpf"}];
+ {id:"klippen",x:2700,y:1420,n:"Wasserfall-Klippen"},{id:"gipfel",x:4100,y:990,n:"Wolkengipfel"},{id:"sumpf",x:1200,y:4230,n:"Nebelsumpf"},
+ {id:"herbst",x:5900,y:3250,n:"Herbstwald"},{id:"kristall",x:5900,y:1000,n:"Kristallhöhen"},{id:"pilzhain",x:1250,y:6000,n:"Leuchtpilz-Hain"},{id:"strand",x:3560,y:6080,n:"Sonnenstrand"},{id:"glut",x:5600,y:5900,n:"Glutberg"}];
 const WELL={x:PLAZA.x,y:PLAZA.y,r:34};
 const ARENA={x:4380,y:3420,r:270,nest:{x:4380,y:3190}};
-const GOLD=[[2430,2520],[4950,3700],[520,3050],[1500,4820],[2985,1060],[4100,330],[2600,4020]].map(([x,y],i)=>({id:"g"+i,x,y}));GOLD.push({id:"g7",x:0,y:0,cave:1});
-const CHESTS=[{id:"c1",x:2830,y:4215,n:"Insel-Truhe"},{id:"c2",cave:1,n:"Höhlen-Truhe"},{id:"c3",x:620,y:2150,n:"Waldtruhe"},{id:"c4",x:4700,y:620,n:"Gipfel-Truhe"},{id:"c5",x:860,y:4520,n:"Sumpftruhe"},{id:"c6",x:3350,y:4750,n:"Der Kronschatz",dig:1}];
+const GOLD=[[2430,2520],[4950,3700],[520,3050],[1500,4820],[2985,1060],[4100,330],[2600,4020],[6820,2820],[6980,420],[2500,6560],[430,6780],[6880,6720]].map(([x,y],i)=>({id:"g"+(i<7?i:i+1),x,y}));GOLD.push({id:"g7",x:0,y:0,cave:1});
+const CHESTS=[{id:"c1",x:2830,y:4215,n:"Insel-Truhe"},{id:"c2",cave:1,n:"Höhlen-Truhe"},{id:"c3",x:620,y:2150,n:"Waldtruhe"},{id:"c4",x:4700,y:620,n:"Gipfel-Truhe"},{id:"c5",x:860,y:4520,n:"Sumpftruhe"},{id:"c6",x:3350,y:4750,n:"Der Kronschatz",dig:1},
+ {id:"c7",x:6680,y:3980,n:"Herbsttruhe"},{id:"c8",x:5760,y:430,n:"Kristalltruhe"},{id:"c9",x:3560,y:6920,n:"Schiffbruch-Truhe"},{id:"c10",x:6470,y:5980,n:"Glutschatz"}];
 const FRAGS=[{id:"f1",x:780,y:2800},{id:"f2",x:2000,y:520},{id:"f3",x:4600,y:3150},{id:"f4",x:4800,y:1250}];
-const SPEC=[{id:"echo",n:"Echo-Felsen",x:1950,y:780},{id:"mond",n:"Mondkreis",x:880,y:2300},{id:"thron",n:"Froschkönig-Thron",x:4550,y:430},{id:"hoehle",n:"Höhle hinter dem Wasserfall"},{id:"lily",n:"Riesenseerose"},{id:"brunnen",n:"Wunschbrunnen"}];
-const DIGS0=[[3300,3100],[4600,2500],[1300,2950],[700,2600],[2000,4300],[3100,4700],[2600,1450],[3000,800],[4000,1300],[1400,3700]].map(([x,y],i)=>({id:"d"+i,x,y}));const DIGS=DIGS0;
+const SPEC=[{id:"echo",n:"Echo-Felsen",x:1950,y:780},{id:"mond",n:"Mondkreis",x:880,y:2300},{id:"thron",n:"Froschkönig-Thron",x:4550,y:430},{id:"hoehle",n:"Höhle hinter dem Wasserfall"},{id:"lily",n:"Riesenseerose"},{id:"brunnen",n:"Wunschbrunnen"},
+ {id:"glocke",n:"Singende Kristalle",x:6700,y:780},{id:"feen",n:"Feenring",x:760,y:6020},{id:"flasche",n:"Flaschenpost",x:4320,y:6560},{id:"krater",n:"Herz des Vulkans",x:VOLC.x,y:VOLC.y+120}];
+const DIGS0=[[3300,3100],[4600,2500],[1300,2950],[700,2600],[2000,4300],[3100,4700],[2600,1450],[3000,800],[4000,1300],[1400,3700],[6450,3100],[5600,3700],[6500,1500],[900,5600],[1700,6200],[4600,6350],[3000,6300],[6100,5000]].map(([x,y],i)=>({id:"d"+i,x,y}));const DIGS=DIGS0;
 const TAD=[[950,4150],[4400,2650],[3330,3950]].map(([x,y],i)=>({id:"t"+i,x,y,hx:x,hy:y,fol:false}));
 const SECRETS=[...GOLD.map(g=>({k:"gold",id:g.id})),...CHESTS.map(c=>({k:"chest",id:c.id})),...SPEC.map(s=>({k:"sec",id:s.id}))];
 const secCount=()=>Object.keys(S.gold).length+Object.keys(S.chest).length+Object.keys(S.sec).length;
 const HINTS={g0:"Eine goldene Fliege versteckt sich hinter Quaxis eigener Hütte.",g1:"Ganz im Südosten, wo die Blumenwiese endet, glitzert etwas.",g2:"Tief im Westen des Dunkelwaldes summt es golden.",g3:"Am südlichen Rand des Nebelsumpfs schwirrt ein Goldstück.",g4:"Hinter der Sternwarte, wo keiner hinschaut.",g5:"Ganz oben im Norden des Wolkengipfels.",g6:"Mitten über dem Großen Teich – schwimm hin!",g7:"In der Höhle hinter dem Wasserfall.",
  c1:"Auf der kleinen Insel im Großen Teich steht eine Truhe.",c2:"Schwimm im Becken unter dem Wasserfall direkt gegen das fallende Wasser.",c3:"Im Nordwesten des Dunkelwaldes, zwischen den dichtesten Bäumen.",c4:"Am Bergsee des Wolkengipfels, etwas weiter östlich.",c5:"Zwischen den Tümpeln im Süden des Nebelsumpfs.",c6:"Sammle alle vier Schatzkarten-Stücke – dann zeigt die Karte ein X.",
- echo:"Bleib bei einem großen Felsen im Westen der Klippen still sitzen.",mond:"Im Dunkelwald steht ein Steinkreis. Geh nachts hinein.",thron:"Auf dem Wolkengipfel wartet ein Thron auf einen König.",hoehle:"Hinter fallendem Wasser verbirgt sich mehr.",lily:"Im Großen Teich gibt es eine Seerose, auf der ein Frosch stehen kann.",brunnen:"Wirf eine Münze in den Brunnen auf dem Dorfplatz."};
+ echo:"Bleib bei einem großen Felsen im Westen der Klippen still sitzen.",mond:"Im Dunkelwald steht ein Steinkreis. Geh nachts hinein.",thron:"Auf dem Wolkengipfel wartet ein Thron auf einen König.",hoehle:"Hinter fallendem Wasser verbirgt sich mehr.",lily:"Im Großen Teich gibt es eine Seerose, auf der ein Frosch stehen kann.",brunnen:"Wirf eine Münze in den Brunnen auf dem Dorfplatz.",
+ g8:"Im Osten des Herbstwaldes, kurz vor dem Fluss.",g9:"Ganz im Nordosten, hinter den letzten Kristallen.",g10:"Am westlichen Ende des Sonnenstrandes.",g11:"In der Südwest-Ecke des Leuchtpilz-Hains.",g12:"Im äußersten Südosten, hinter dem Glutberg.",
+ c7:"Am Südufer des Herbstsees steht eine Truhe.",c8:"Im Westen der Kristallhöhen, nah am Gipfel.",c9:"Auf der kleinen Insel vor dem Sonnenstrand – schwimm hin!",c10:"Zwischen den Lava-Seen am Glutberg glüht etwas.",
+ glocke:"Ein Kreis aus Kristallen in den Kristallhöhen. Bleib still in der Mitte stehen.",feen:"Im Leuchtpilz-Hain wachsen Pilze im Kreis. Geh nachts hinein.",flasche:"Am Ufer des Sonnenstrandes ist etwas angespült worden.",krater:"Geh ganz nah an den Fuß des Vulkans – aber erst, wenn du 5 Glutfunken gefangen hast."};
 // Rennen
 const RACES=[{id:"wiese",n:"Wiesen-Ringlauf",sx:3560,sy:3010,rings:[[3800,3250],[4050,3620],[4500,3740],[4820,3400],[4720,3000],[4420,2720],[4050,2600],[3760,2840]],med:[28,21,17],rw:1},
  {id:"teich",n:"Teich-Schwimmrennen",sx:2860,sy:3650,rings:[[2450,3820],[2250,4060],[2300,4400],[2600,4620],[2960,4460],[3060,4100],[2860,3800]],med:[22,16,13],rw:1.5}];
@@ -122,7 +146,7 @@ const KEEP=[];// Freiflächen um wichtige Punkte
 function keep(x,y,r){KEEP.push([x,y,r])}
 for(const b of BLD)keep(b.x,b.y-30,130);for(const p of PORT)keep(p.x,p.y,80);keep(WELL.x,WELL.y,PLAZA.r+40);keep(ARENA.x,ARENA.y,ARENA.r+40);keep(ARENA.nest.x,ARENA.nest.y,60);
 for(const g of GOLD)if(!g.cave)keep(g.x,g.y,60);for(const c of CHESTS)if(!c.cave)keep(c.x,c.y,70);for(const f of FRAGS)keep(f.x,f.y,50);for(const s of SPEC)if(s.x)keep(s.x,s.y,s.id==="mond"?130:70);for(const d of DIGS)keep(d.x,d.y,50);for(const t of TAD)keep(t.x,t.y,50);
-for(const r of RACES){keep(r.sx,r.sy,90);for(const q of r.rings)keep(q[0],q[1],70)}keep(2350,1100,140);
+for(const r of RACES){keep(r.sx,r.sy,90);for(const q of r.rings)keep(q[0],q[1],70)}keep(2350,1100,140);keep(VOLC.x,VOLC.y,VOLC.r+60);for(const l of LAVA)keep(l.cx,l.cy,l.R*1.5);
 function freeAt(x,y,m){for(const k of KEEP)if(Math.hypot(x-k[0],y-k[1])<k[2])return false;const r=lineNear(x,y);if(r&&r.e<(m||0))return false;return true}
 const LAMPS=[],LILY=[];
 const DECO=[{id:"laterne",n:"Laternenpfahl",c:60,x:2300,y:2665},{id:"beet",n:"Blumenbeet",c:90,x:2400,y:2790},{id:"bank",n:"Holzbank",c:120,x:2290,y:2805},{id:"pilzl",n:"Pilzlampen",c:160,x:2190,y:2630},{id:"matte",n:"Hängematte",c:220,x:2170,y:2545},{id:"brunnen",n:"Froschbrunnen",c:380,x:2190,y:2790},{id:"muehle",n:"Windrad",c:600,x:2265,y:2515},{id:"statue",n:"Goldene Quaxi-Statue",c:1000,x:2470,y:2870}];
@@ -131,10 +155,12 @@ const NPC=[{b:"schule",dx:92},{b:"laden",dx:-96},{b:"brett",dx:92},{b:"kinder",d
 for(const n of NPC)keep(n.x,n.y,40);
 (function genObjects(){const G=58;
  const T_={dorf:[["oak",.13],["bush",.1],["flowers",.12],["rock",.02]],wiese:[["oak",.08],["birch",.05],["bush",.08],["flowers",.3],["thorn",.025],["rock",.02]],wald:[["dark",.2],["pine",.07],["bush",.07],["mush",.06],["stump",.03],["thorn",.015],["flowers",.02]],
-  teich:[["willow",.08],["oak",.05],["bush",.08],["flowers",.08],["rock",.02]],klippen:[["pine",.12],["rock",.14],["bush",.05],["flowers",.03]],gipfel:[["snowpine",.1],["rock",.1],["flowers",.04]],sumpf:[["willow",.12],["mush",.12],["dark",.08],["reed",.08],["stump",.05]]};
+  teich:[["willow",.08],["oak",.05],["bush",.08],["flowers",.08],["rock",.02]],klippen:[["pine",.12],["rock",.14],["bush",.05],["flowers",.03]],gipfel:[["snowpine",.1],["rock",.1],["flowers",.04]],sumpf:[["willow",.12],["mush",.12],["dark",.08],["reed",.08],["stump",.05]],
+  herbst:[["autumn",.17],["birch",.03],["leafpile",.06],["mush",.03],["stump",.03],["bush",.04]],kristall:[["crystal",.1],["snowpine",.04],["rock",.06],["glowcry",.04]],pilzhain:[["gmush",.12],["mush",.18],["dark",.04],["reed",.03],["stump",.03]],
+  strand:[["palm",.07],["shell",.05],["rock",.02],["dune",.05]],glut:[["deadtree",.05],["lavarock",.09],["rock",.04],["ember",.03]]};
  for(let gx=0;gx*G<W;gx++)for(let gy=0;gy*G<H;gy++){const x=gx*G+h2(gx,gy)*G,y=gy*G+h2(gy+.5,gx+.5)*G;const r=h2(gx*1.7,gy*2.3);
-  const border=Math.min(x,y,W-x,H-y);if(border<170){if(r<.75&&!waterAt(x,y))addObj({x,y,t:y<1100||x>3500&&y<2000?"snowpine":"pine",s:(gx*7+gy)%5,r:16});continue}
-  const ww=waterAt(x,y);if(ww)continue
+  const border=Math.min(x,y,W-x,H-y);if(border<170){if(r<.75&&!waterAt(x,y)&&!lavaAt(x,y)){const bb=biomeAt(x,y);addObj({x,y,t:bb==="glut"?"lavarock":bb==="strand"?"palm":bb==="herbst"?"autumn":bb==="pilzhain"?"gmush":bb==="kristall"?"crystal":y<1100||x>3500&&y<2000?"snowpine":"pine",s:(gx*7+gy)%5,r:16})}continue}
+  const ww=waterAt(x,y);if(ww||lavaAt(x,y))continue
   // Schilf am Ufer
   let shore=false;for(const l of LAKES)if(!l.basin&&inBlob(l,x,y,26)){shore=true;break}
   if(!freeAt(x,y,22)||pathAt(x,y))continue;
@@ -142,7 +168,7 @@ for(const n of NPC)keep(n.x,n.y,40);
   const vd=Math.hypot(x-PLAZA.x,(y-PLAZA.y)*1.1);if(vd<620){if(r>.16||vd<420&&r>.07)continue;addObj({x,y,t:r<.1?"flowers":"bush",s:(gx*3+gy*5)%6,r:r<.1?0:13,low:1});continue}
   const b=biomeAt(x,y);if(b!=="dorf"&&noise2(x*.0045+9,y*.0045+3)<.32&&r>.03)continue;
   let acc=0;for(const[t,p]of T_[b]){acc+=p;if(r<acc){const o={x,y,t,s:(gx*3+gy*5)%6,r:0};
-    if(t==="oak"||t==="birch")o.r=15;else if(t==="pine"||t==="snowpine")o.r=13;else if(t==="dark")o.r=17;else if(t==="willow")o.r=16;else if(t==="rock"){o.big=h2(gx,gy*3)<.45;o.r=o.big?22:0;o.low=1}else if(t==="bush"){o.r=13;o.low=1}else if(t==="stump"){o.r=12;o.low=1}else if(t==="thorn"){o.r=15;o.low=1;o.hurt=1}
+    if(t==="oak"||t==="birch")o.r=15;else if(t==="pine"||t==="snowpine")o.r=13;else if(t==="dark")o.r=17;else if(t==="willow")o.r=16;else if(t==="rock"){o.big=h2(gx,gy*3)<.45;o.r=o.big?22:0;o.low=1}else if(t==="bush"){o.r=13;o.low=1}else if(t==="stump"){o.r=12;o.low=1}else if(t==="thorn"){o.r=15;o.low=1;o.hurt=1}else if(t==="autumn")o.r=15;else if(t==="gmush")o.r=18;else if(t==="palm")o.r=10;else if(t==="deadtree")o.r=12;else if(t==="crystal"){o.r=14;o.low=1}else if(t==="lavarock"){o.r=16;o.low=1}
     addObj(o);break}}}
  // Laternen entlang der Dorfwege
  for(const L of PATHS)for(let i=0;i<L.p.length;i+=7){const q=L.p[i];if(Math.hypot(q[0]-PLAZA.x,q[1]-PLAZA.y)>900)continue;const a=L.p[Math.min(L.p.length-1,i+1)],dx=a[0]-q[0],dy=a[1]-q[1],l=Math.hypot(dx,dy)||1,s=i%14?1:-1;const x=q[0]-dy/l*(L.w/2+18)*s,y=q[1]+dx/l*(L.w/2+18)*s;if(waterAt(x,y))continue;LAMPS.push(addObj({x,y,t:"lantern",r:6}))}
@@ -153,10 +179,15 @@ for(const n of NPC)keep(n.x,n.y,40);
  // Steinring der Storch-Arena
  for(let i=0;i<14;i++){const a=i/14*TAU;if(Math.abs(Math.sin(a/2-Math.PI*.36))<.12)continue;addObj({x:ARENA.x+Math.cos(a)*(ARENA.r+30),y:ARENA.y+Math.sin(a)*(ARENA.r+30)*.8,t:"stone",r:0,s:i})}
  addObj({x:ARENA.nest.x,y:ARENA.nest.y,t:"nesttree",r:18});
+ {const g=SPEC.find(s=>s.id==="glocke");for(let i=0;i<8;i++){const a=i/8*TAU;addObj({x:g.x+Math.cos(a)*110,y:g.y+Math.sin(a)*80,t:"crystal",r:12,s:i,low:1})}
+  const f=SPEC.find(s=>s.id==="feen");for(let i=0;i<10;i++){const a=i/10*TAU;addObj({x:f.x+Math.cos(a)*100,y:f.y+Math.sin(a)*74,t:"mush",r:0,s:i})}
+  addObj({x:VOLC.x,y:VOLC.y,t:"volcano",r:0});addObj({x:SPEC.find(s=>s.id==="flasche").x,y:SPEC.find(s=>s.id==="flasche").y,t:"bottle",r:0,low:1})}
  // Seerosen
- for(const l of LAKES){if(l.basin)continue;const n=l.big?40:l.bog?5:7;for(let i=0;i<n;i++){const a=hash(i*3.1+l.cx)*TAU,d=Math.sqrt(hash(i*7.7+l.cy))*l.R*.85;const x=l.cx+Math.cos(a)*d,y=l.cy+Math.sin(a)*d;if(waterAt(x,y)===1)LILY.push({x,y,r:16+hash(i)*10,rot:hash(i+5)*TAU,fl:hash(i+9)<.3})}}
+ for(const l of LAKES){if(l.basin||l.sea)continue;const n=l.big?40:l.bog?5:7;for(let i=0;i<n;i++){const a=hash(i*3.1+l.cx)*TAU,d=Math.sqrt(hash(i*7.7+l.cy))*l.R*.85;const x=l.cx+Math.cos(a)*d,y=l.cy+Math.sin(a)*d;if(waterAt(x,y)===1)LILY.push({x,y,r:16+hash(i)*10,rot:hash(i+5)*TAU,fl:hash(i+9)<.3})}}
 })();
 function blocked(x,y,air){if(x<90||y<90||x>W-90||y>H-90)return"edge";
+ if(lavaAt(x,y))return"lava";
+ if(Math.hypot(x-VOLC.x,(y-VOLC.y+20)*2.2)<VOLC.r+50)return"obj";
  for(const o of objsNear(x,y,60)){if(!o.r||(air&&o.low))continue;const dx=x-o.x,dy=(y-o.y)*1.4;if(dx*dx+dy*dy<(o.r+9)*(o.r+9))return o.hurt?"thorn":"obj"}
  for(const b of BLD)if(Math.abs(x-b.x)<b.fw/2&&y>b.y-46&&y<b.y+8)return"bld";
  if(Math.hypot(x-WELL.x,(y-WELL.y)*1.3)<WELL.r+8)return"well";
@@ -204,7 +235,93 @@ const TREES={
   x.fillStyle="#9a6a3a";x.strokeStyle=INK;x.lineWidth=3;x.beginPath();x.ellipse(w/2,b-124,46,14,0,0,TAU);x.fill();x.stroke();x.strokeStyle="#6a4422";x.lineWidth=2;for(let k=0;k<9;k++){x.beginPath();x.moveTo(w/2-42+k*10,b-122+(k%2?-4:6));x.lineTo(w/2-32+k*10,b-122+(k%2?8:-6));x.stroke()}}),
  lodge:()=>spr("lodge",200,130,(x,w,h)=>{const b=h-8;shadow(x,w/2+10,b,88,16);x.strokeStyle=INK;x.lineWidth=3;x.fillStyle="#8a6038";x.beginPath();x.moveTo(w/2-90,b);x.quadraticCurveTo(w/2-70,b-110,w/2,b-112);x.quadraticCurveTo(w/2+70,b-110,w/2+90,b);x.closePath();x.fill();x.stroke();x.strokeStyle="#5a3a20";x.lineWidth=4;for(let k=0;k<22;k++){const a=hash(k*3)*Math.PI,r=30+hash(k)*50;const cx=w/2+Math.cos(Math.PI+a)*r,cy=b-10-Math.sin(a)*r*1.1;x.beginPath();x.moveTo(cx-14,cy+3);x.lineTo(cx+14,cy-3);x.stroke()}
   x.fillStyle="#2a1a10";x.strokeStyle=INK;x.lineWidth=3;x.beginPath();x.ellipse(w/2,b-4,22,26,0,Math.PI,0);x.closePath();x.fill();x.stroke()})};
-function bSpr(id){if(id==="heim")return heimSpr();if(id==="pilz")return pilzSpr();if(id==="stern")return sternSpr();if(id==="biber")return TREES.lodge();return hutSpr(id)}
+function bSpr(id){if(id==="heim")return heimSpr();if(id==="pilz")return pilzSpr();if(id==="stern")return sternSpr();if(id==="biber")return TREES.lodge();if(id==="kontor")return kontorSpr();if(id==="schmiede")return schmiedeSpr();if(id==="orakel")return orakelSpr();return hutSpr(id)}
+
+// ================= Neue Gebiete: Zeichnungen =================
+function lavaGrad(x,cx,cy,r){const g=x.createRadialGradient(cx,cy,r*.1,cx,cy,r);g.addColorStop(0,"#fff3a0");g.addColorStop(.35,"#ffb23a");g.addColorStop(.75,"#ff6a1e");g.addColorStop(1,"#c8321a");return g}
+Object.assign(TREES,{
+ autumn:s=>spr("aut"+s,190,230,(x,w,h)=>{const r=n=>hash(s*17+n),b=h-10;shadow(x,w/2+16,b,62,17);trunk(x,w/2,b,82,12,"#6a4630");const P=[["#e0782a","#f4a04a"],["#d4482e","#ee6e48"],["#e8b830","#f8d860"],["#c86a2a","#e8904a"],["#b84030","#d86448"]][s%5];
+  const L=[[0,-120,50],[-38,-100,38],[40,-102,40],[-16,-150,36],[22,-146,38]].map(([dx,dy,rr])=>[w/2+dx,b+dy,rr*(.9+r(dx+dy)*.2)]);blobs(x,L,P[0],P[1]);
+  x.fillStyle="rgba(255,255,255,.2)";x.beginPath();x.arc(w/2-26,b-156,11,0,TAU);x.fill();
+  for(let k=0;k<7;k++){x.fillStyle=k%2?P[1]:"#f6c050";x.save();x.translate(w/2-60+r(k+30)*120,b-4+r(k+40)*6);x.rotate(r(k)*3);x.beginPath();x.ellipse(0,0,6,3,0,0,TAU);x.fill();x.restore()}}),
+ leafpile:s=>spr("lp"+s,90,44,(x,w,h)=>{const b=h-4;shadow(x,w/2+4,b,38,8,.15);const C=["#e0782a","#d4482e","#e8b830","#c86a2a"];for(let k=0;k<22;k++){const a=hash(k+s*9)*Math.PI,rr=hash(k*3+s)*30;x.fillStyle=C[k%4];x.strokeStyle="rgba(60,30,10,.5)";x.lineWidth=1;x.save();x.translate(w/2+Math.cos(a)*rr*1.2,b-6-Math.sin(a)*rr*.45);x.rotate(hash(k*5)*6);x.beginPath();x.ellipse(0,0,7,3.6,0,0,TAU);x.fill();x.stroke();x.restore()}}),
+ crystal:s=>spr("cry"+s,96,120,(x,w,h)=>{const b=h-6;shadow(x,w/2+6,b,34,9,.2);const P=[["#b48cff","#e2d0ff","#7a54d8"],["#6adcff","#d2f6ff","#2e9ad0"],["#ff8ad0","#ffd4ef","#d0509a"]][s%3];
+  const pr=(cx,hh,ww,lean)=>{x.save();x.translate(cx,b);x.rotate(lean);x.fillStyle=P[0];x.strokeStyle=INK;x.lineWidth=2.6;x.beginPath();x.moveTo(-ww,0);x.lineTo(-ww,-hh);x.lineTo(0,-hh-ww*1.4);x.lineTo(ww,-hh);x.lineTo(ww,0);x.closePath();x.fill();x.stroke();
+   x.fillStyle=P[2];x.beginPath();x.moveTo(ww*.15,0);x.lineTo(ww*.15,-hh);x.lineTo(0,-hh-ww*1.4);x.lineTo(ww,-hh);x.lineTo(ww,0);x.closePath();x.fill();x.fillStyle=P[1];x.globalAlpha=.8;x.beginPath();x.moveTo(-ww*.7,-4);x.lineTo(-ww*.7,-hh+4);x.lineTo(-ww*.35,-hh+2);x.lineTo(-ww*.35,-6);x.closePath();x.fill();x.globalAlpha=1;x.strokeStyle=INK;x.lineWidth=2.6;x.beginPath();x.moveTo(-ww,0);x.lineTo(-ww,-hh);x.lineTo(0,-hh-ww*1.4);x.lineTo(ww,-hh);x.lineTo(ww,0);x.stroke();x.restore()};
+  pr(w/2-20,40+hash(s)*14,9,-.32);pr(w/2+22,34+hash(s+1)*12,8,.36);pr(w/2,62+hash(s+2)*18,12,.02);x.fillStyle="#fff";x.globalAlpha=.9;x.beginPath();x.arc(w/2-4,b-70,2.5,0,TAU);x.fill();x.globalAlpha=1}),
+ glowcry:s=>spr("gcry"+s,80,96,(x,w,h)=>{const b=h-6;const g=x.createRadialGradient(w/2,b-36,2,w/2,b-36,40);g.addColorStop(0,"rgba(190,240,255,.7)");g.addColorStop(1,"rgba(190,240,255,0)");x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.fillStyle="#bff4ff";x.strokeStyle=INK;x.lineWidth=2.5;x.beginPath();x.moveTo(w/2-10,b);x.lineTo(w/2-12,b-46);x.lineTo(w/2,b-70);x.lineTo(w/2+12,b-46);x.lineTo(w/2+10,b);x.closePath();x.fill();x.stroke();x.fillStyle="#7ad8f8";x.beginPath();x.moveTo(w/2+1,b);x.lineTo(w/2+1,b-60);x.lineTo(w/2+12,b-46);x.lineTo(w/2+10,b);x.closePath();x.fill();x.fillStyle="#fff";x.fillRect(w/2-7,b-44,3,30)}),
+ gmush:s=>spr("gm"+s,190,220,(x,w,h)=>{const b=h-8;shadow(x,w/2+14,b,56,15,.28);const P=[["#3ac0b0","#7ae8d8","#1e7a74"],["#9a6ae0","#c8a0ff","#5e3a9a"],["#e86a8a","#ff9ab4","#a43a5a"]][s%3];
+  x.fillStyle="#f0e4c8";x.strokeStyle=INK;x.lineWidth=3.2;x.beginPath();x.moveTo(w/2-20,b);x.quadraticCurveTo(w/2-10,b-60,w/2-14,b-120);x.lineTo(w/2+14,b-120);x.quadraticCurveTo(w/2+10,b-60,w/2+22,b);x.closePath();x.fill();x.stroke();x.fillStyle="rgba(150,120,80,.25)";x.fillRect(w/2+2,b-118,8,112);
+  // Lamellen leuchten
+  x.fillStyle=P[1];x.globalAlpha=.85;x.beginPath();x.ellipse(w/2,b-122,76,16,0,0,TAU);x.fill();x.globalAlpha=1;x.strokeStyle=P[2];x.lineWidth=1.5;for(let k=-6;k<=6;k++){x.beginPath();x.moveTo(w/2,b-120);x.lineTo(w/2+k*11,b-112+Math.abs(k));x.stroke()}
+  x.fillStyle=P[0];x.strokeStyle=INK;x.lineWidth=3.4;x.beginPath();x.moveTo(w/2-84,b-122);x.bezierCurveTo(w/2-86,b-214,w/2+86,b-214,w/2+84,b-122);x.quadraticCurveTo(w/2,b-108,w/2-84,b-122);x.closePath();x.fill();x.stroke();
+  x.fillStyle="rgba(255,255,255,.25)";x.beginPath();x.ellipse(w/2-30,b-178,24,9,-.4,0,TAU);x.fill();x.fillStyle="#fff8e8";x.lineWidth=2;for(const[dx,dy,r]of[[-52,-142,8],[-14,-176,10],[30,-162,8],[58,-138,6],[8,-140,5]]){x.beginPath();x.arc(w/2+dx,b+dy,r,0,TAU);x.fill();x.stroke()}
+  for(const[dx,sz]of[[-46,.5],[42,.42]]){x.fillStyle="#f0e4c8";x.fillRect(w/2+dx-3,b-16*sz*2,6,16*sz*2);x.strokeRect(w/2+dx-3,b-16*sz*2,6,16*sz*2);x.fillStyle=P[0];x.beginPath();x.ellipse(w/2+dx,b-32*sz,20*sz,13*sz,0,Math.PI,0);x.closePath();x.fill();x.stroke()}}),
+ palm:s=>spr("palm"+s,190,260,(x,w,h)=>{const b=h-8,lean=(s%2?1:-1)*(16+hash(s)*14);shadow(x,w/2+30,b,48,12,.2);
+  const tx=w/2+lean,ty=b-170;for(let k=0;k<9;k++){const t0=k/9,t1=(k+1)/9;const p=t=>[w/2+lean*t*t,b-170*t];const[a0,b0]=p(t0),[a1,b1]=p(t1);x.fillStyle=k%2?"#a87a4a":"#946a3e";x.strokeStyle=INK;x.lineWidth=2.6;x.beginPath();x.moveTo(a0-11+k*.5,b0);x.lineTo(a1-10+k*.5,b1+2);x.lineTo(a1+10-k*.5,b1+2);x.lineTo(a0+11-k*.5,b0);x.closePath();x.fill();x.stroke()}
+  x.fillStyle="#6a4a2a";for(const[dx,dy]of[[-8,6],[8,8],[0,12]]){x.beginPath();x.arc(tx+dx,ty+dy,8,0,TAU);x.fill();x.stroke()}
+  const fr=[[-1.1,70],[-.5,78],[.15,74],[.8,76],[1.5,66],[2.6,58],[-2.3,58]];for(const[a,L]of fr){const ex=tx+Math.cos(a-Math.PI/2)*L,ey=ty+Math.sin(a-Math.PI/2)*L*.6+26;x.fillStyle=a>2||a<-2?"#3f8a3e":"#56a848";x.strokeStyle=INK;x.lineWidth=2.6;x.beginPath();x.moveTo(tx,ty);x.quadraticCurveTo((tx+ex)/2+Math.sin(a)*8,(ty+ey)/2-26,ex,ey);x.quadraticCurveTo((tx+ex)/2-Math.sin(a)*6,(ty+ey)/2-4,tx,ty);x.closePath();x.fill();x.stroke();x.strokeStyle="rgba(20,60,20,.5)";x.lineWidth=1.4;x.beginPath();x.moveTo(tx,ty);x.quadraticCurveTo((tx+ex)/2,(ty+ey)/2-15,ex,ey);x.stroke()}}),
+ shell:s=>spr("sh"+s,56,38,(x,w,h)=>{const b=h-6;x.strokeStyle=INK;x.lineWidth=2;if(s%2){x.fillStyle=["#ff9a7a","#ffd0a0","#f6e0c8"][s%3];x.beginPath();x.moveTo(w/2-14,b);x.quadraticCurveTo(w/2-16,b-20,w/2,b-22);x.quadraticCurveTo(w/2+16,b-20,w/2+14,b);x.closePath();x.fill();x.stroke();x.strokeStyle="rgba(140,70,50,.6)";x.lineWidth=1.3;for(let k=-2;k<=2;k++){x.beginPath();x.moveTo(w/2,b-1);x.lineTo(w/2+k*6,b-19+Math.abs(k)*2);x.stroke()}}
+  else{x.fillStyle="#ff8a5a";x.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k/10*TAU,r=k%2?5:13;x.lineTo(w/2+Math.cos(a)*r,b-10+Math.sin(a)*r*.75)}x.closePath();x.fill();x.stroke();x.fillStyle="#ffd0a0";for(let k=0;k<5;k++){const a=-Math.PI/2+k/5*TAU;x.beginPath();x.arc(w/2+Math.cos(a)*6,b-10+Math.sin(a)*4.5,1.4,0,TAU);x.fill()}}}),
+ dune:s=>spr("dn"+s,120,54,(x,w,h)=>{const b=h-4;x.fillStyle="#d8c084";x.beginPath();x.ellipse(w/2,b-4,54,14,0,Math.PI,0);x.fill();x.fillStyle="#efdcaa";x.beginPath();x.ellipse(w/2-10,b-8,36,8,0,Math.PI,0);x.fill();x.strokeStyle="#8aa04a";x.lineWidth=2;for(let k=0;k<7;k++){const fx=w/2-30+k*10+hash(k+s)*4,hh=12+hash(k*2+s)*16;x.beginPath();x.moveTo(fx,b-10);x.quadraticCurveTo(fx+3,b-10-hh*.6,fx+(k%2?6:-5),b-10-hh);x.stroke()}}),
+ deadtree:s=>spr("dt"+s,150,210,(x,w,h)=>{const b=h-8;shadow(x,w/2+10,b,40,10,.25);x.strokeStyle=INK;x.lineCap="round";const br=(x0,y0,a,L,wd,d)=>{const x1=x0+Math.cos(a)*L,y1=y0+Math.sin(a)*L;x.strokeStyle=INK;x.lineWidth=wd+3;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke();x.strokeStyle="#3a2c28";x.lineWidth=wd;x.stroke();if(d>0){br(x1,y1,a-.5-hash(d+s)*.2,L*.62,wd*.6,d-1);br(x1,y1,a+.45+hash(d*3+s)*.2,L*.58,wd*.6,d-1)}else{x.fillStyle="#ff8a3a";x.beginPath();x.arc(x1,y1,2.2,0,TAU);x.fill()}};
+  br(w/2,b,-Math.PI/2,82,14,3);x.fillStyle="rgba(255,120,40,.85)";for(let k=0;k<4;k++){x.beginPath();x.ellipse(w/2-4+hash(k+s)*8,b-12-k*18,2,4,0,0,TAU);x.fill()}}),
+ lavarock:s=>spr("lr"+s,100,76,(x,w,h)=>{const b=h-6,R=30+hash(s)*8;shadow(x,w/2+6,b,R*1.05,R*.3,.3);const g=x.createLinearGradient(0,b-R*1.5,0,b);g.addColorStop(0,"#5a4a4c");g.addColorStop(1,"#2c2226");x.fillStyle=g;x.strokeStyle=INK;x.lineWidth=3;x.beginPath();
+  for(let k=0;k<=10;k++){const a=Math.PI+k/10*Math.PI,r=R*(.8+hash(k+s*5)*.35);x.lineTo(w/2+Math.cos(a)*r,b-4+Math.sin(a)*r*.85)}x.closePath();x.fill();x.stroke();x.strokeStyle="#ff7a2a";x.lineWidth=2.4;x.beginPath();x.moveTo(w/2-R*.5,b-R*.5);x.lineTo(w/2-R*.15,b-R*.25);x.lineTo(w/2-R*.2,b-6);x.moveTo(w/2+R*.1,b-R*.75);x.lineTo(w/2+R*.35,b-R*.4);x.stroke();x.strokeStyle="#ffe08a";x.lineWidth=1;x.stroke();x.fillStyle="rgba(255,255,255,.14)";x.beginPath();x.ellipse(w/2-R*.35,b-R*.62,R*.28,R*.1,-.4,0,TAU);x.fill()}),
+ ember:s=>spr("em"+s,70,44,(x,w,h)=>{const b=h-6;const g=x.createRadialGradient(w/2,b-6,1,w/2,b-6,26);g.addColorStop(0,"rgba(255,170,60,.7)");g.addColorStop(1,"rgba(255,90,30,0)");x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle="#2c2226";x.strokeStyle=INK;x.lineWidth=2.4;x.beginPath();x.ellipse(w/2,b-4,22,9,0,0,TAU);x.fill();x.stroke();x.fillStyle=lavaGrad(x,w/2,b-5,14);x.beginPath();x.ellipse(w/2,b-5,13,5,0,0,TAU);x.fill()}),
+ bottle:()=>spr("bottle",70,46,(x,w,h)=>{const b=h-6;shadow(x,w/2+4,b,24,6,.2);x.save();x.translate(w/2,b-10);x.rotate(-.35);x.fillStyle="rgba(120,200,170,.85)";x.strokeStyle=INK;x.lineWidth=2.4;x.beginPath();x.roundRect?x.roundRect(-20,-9,32,18,7):x.rect(-20,-9,32,18);x.fill();x.stroke();x.fillRect(12,-4,10,8);x.strokeRect(12,-4,10,8);x.fillStyle="#a8743f";x.fillRect(21,-4,5,8);x.strokeRect(21,-4,5,8);x.fillStyle="#fff6dc";x.fillRect(-14,-5,20,10);x.strokeStyle="#c0392b";x.lineWidth=1.5;x.beginPath();x.moveTo(-4,-5);x.lineTo(-4,5);x.stroke();x.fillStyle="rgba(255,255,255,.55)";x.fillRect(-16,-7,26,3);x.restore()}),
+ volcano:()=>spr("volcano",460,380,(x,w,h)=>{const b=h-16;shadow(x,w/2+20,b,210,40,.3);x.strokeStyle=INK;x.lineWidth=4;
+  const g=x.createLinearGradient(w/2-200,0,w/2+200,0);g.addColorStop(0,"#4a3a3a");g.addColorStop(.45,"#6e5856");g.addColorStop(1,"#3a2c2c");x.fillStyle=g;x.beginPath();x.moveTo(w/2-210,b);x.bezierCurveTo(w/2-140,b-60,w/2-90,b-220,w/2-62,b-292);x.quadraticCurveTo(w/2,b-306,w/2+62,b-292);x.bezierCurveTo(w/2+90,b-220,w/2+140,b-60,w/2+210,b);x.quadraticCurveTo(w/2,b+20,w/2-210,b);x.closePath();x.fill();x.stroke();
+  // Grate
+  x.strokeStyle="rgba(20,10,10,.35)";x.lineWidth=3;for(const dx of[-120,-60,40,110]){x.beginPath();x.moveTo(w/2+dx*.35,b-270);x.quadraticCurveTo(w/2+dx*.7,b-150,w/2+dx*1.25,b-10);x.stroke()}
+  // Lavaströme
+  for(const[dx,c]of[[-28,1],[34,.8]]){x.strokeStyle=INK;x.lineWidth=16;x.beginPath();x.moveTo(w/2+dx*.4,b-292);x.bezierCurveTo(w/2+dx*1.4,b-220,w/2+dx*.6,b-140,w/2+dx*2.6,b-40);x.stroke();x.strokeStyle="#ff6a1e";x.lineWidth=11;x.stroke();x.strokeStyle="#ffc04a";x.lineWidth=4;x.stroke()}
+  // Krater
+  x.fillStyle="#2a1e1e";x.strokeStyle=INK;x.lineWidth=4;x.beginPath();x.ellipse(w/2,b-294,64,17,0,0,TAU);x.fill();x.stroke();x.fillStyle=lavaGrad(x,w/2,b-292,56);x.beginPath();x.ellipse(w/2,b-292,52,11,0,0,TAU);x.fill();
+  x.fillStyle="rgba(255,255,255,.1)";x.beginPath();x.ellipse(w/2-70,b-200,26,80,.25,0,TAU);x.fill();
+  for(const[dx,r]of[[-180,22],[-150,14],[170,20],[140,12],[-60,10],[80,12]]){x.fillStyle="#3a2c2c";x.strokeStyle=INK;x.lineWidth=2.5;x.beginPath();x.ellipse(w/2+dx,b-r*.4,r,r*.7,0,Math.PI,0);x.closePath();x.fill();x.stroke()}})});
+// ---------- Gebäude der neuen Gebiete ----------
+function kontorSpr(){return spr("kontor",260,250,(x,w,h)=>{const b=h-6;shadow(x,w/2+14,b,120,20,.25);x.strokeStyle=INK;x.lineWidth=3.5;x.lineJoin="round";
+ // Pfähle und Holzwand
+ x.fillStyle="#b88a58";x.fillRect(w/2-96,b-130,192,128);x.strokeRect(w/2-96,b-130,192,128);x.strokeStyle="rgba(90,50,20,.45)";x.lineWidth=2;for(let k=1;k<8;k++){x.beginPath();x.moveTo(w/2-96,b-130+k*16);x.lineTo(w/2+96,b-130+k*16);x.stroke()}x.strokeStyle=INK;x.lineWidth=3.5;
+ // Tresen-Öffnung
+ x.fillStyle="#3a2414";x.fillRect(w/2-60,b-104,120,52);x.strokeRect(w/2-60,b-104,120,52);const lg=x.createLinearGradient(0,b-104,0,b-52);lg.addColorStop(0,"#ffcf7a");lg.addColorStop(1,"#a8622a");x.fillStyle=lg;x.globalAlpha=.55;x.fillRect(w/2-56,b-100,112,44);x.globalAlpha=1;
+ x.fillStyle="#8a5a30";x.fillRect(w/2-70,b-56,140,12);x.strokeRect(w/2-70,b-56,140,12);
+ // Strohdach
+ x.fillStyle="#e2c060";x.beginPath();x.moveTo(w/2-122,b-122);x.lineTo(w/2,b-214);x.lineTo(w/2+122,b-122);x.quadraticCurveTo(w/2,b-108,w/2-122,b-122);x.closePath();x.fill();x.stroke();x.strokeStyle="rgba(140,100,30,.6)";x.lineWidth=2;for(let k=-10;k<=10;k++){x.beginPath();x.moveTo(w/2+k*3,b-208);x.lineTo(w/2+k*11.5,b-122+Math.abs(k)*.6);x.stroke()}
+ x.strokeStyle=INK;x.lineWidth=3.5;x.fillStyle="#f2d478";x.beginPath();for(let k=0;k<=12;k++)x.lineTo(w/2-122+k*20.3,b-121+(k%2?8:0));x.lineTo(w/2+122,b-126);x.lineTo(w/2-122,b-126);x.closePath();x.fill();
+ // Kisten davor
+ const crate=(cx,cy,s,c1,c2)=>{x.fillStyle=c1;x.strokeStyle=INK;x.lineWidth=3;x.fillRect(cx-s,cy-s*1.4,s*2,s*1.4);x.strokeRect(cx-s,cy-s*1.4,s*2,s*1.4);x.fillStyle=c2;x.fillRect(cx-s,cy-s*.9,s*2,s*.3);x.strokeRect(cx-s,cy-s*.9,s*2,s*.3);x.fillStyle="#ffe08a";x.beginPath();x.arc(cx,cy-s*.75,s*.22,0,TAU);x.fill();x.stroke()};
+ crate(w/2-104,b,18,"#a8743f","#6a4428");crate(w/2-74,b,16,"#b8c4d0","#6a7a8a");crate(w/2-92,b-25,14,"#ffd75a","#c08a1a");crate(w/2+98,b,19,"#9ad8f0","#4a8ab0");crate(w/2+80,b-27,13,"#ff8ad0","#a83a7a");
+ // Schild
+ x.fillStyle="#f6e6c0";x.fillRect(w/2-44,b-158,88,26);x.strokeRect(w/2-44,b-158,88,26);x.fillStyle="#6a4428";x.font="700 15px Fredoka, sans-serif";x.textAlign="center";x.fillText("KISTEN",w/2,b-140);
+ // Laterne
+ x.strokeStyle=INK;x.lineWidth=2;x.beginPath();x.moveTo(w/2+70,b-128);x.lineTo(w/2+70,b-112);x.stroke();x.fillStyle="#ffd75a";x.fillRect(w/2+64,b-112,12,14);x.strokeRect(w/2+64,b-112,12,14)})}
+function schmiedeSpr(){return spr("schmiede",250,260,(x,w,h)=>{const b=h-6;shadow(x,w/2+14,b,116,20,.3);x.strokeStyle=INK;x.lineWidth=3.5;x.lineJoin="round";
+ // Steinmauer
+ x.fillStyle="#7a6e6a";x.fillRect(w/2-100,b-140,200,138);x.strokeRect(w/2-100,b-140,200,138);x.lineWidth=1.8;x.strokeStyle="rgba(30,20,20,.4)";for(let r=0;r<7;r++)for(let c=0;c<7;c++){const ox=(r%2)*14;x.strokeRect(w/2-100+c*28+ox-14,b-140+r*20,28,20)}x.strokeStyle=INK;x.lineWidth=3.5;x.strokeRect(w/2-100,b-140,200,138);
+ // Esse mit Glut
+ x.fillStyle="#2a1a16";x.beginPath();x.moveTo(w/2-46,b-2);x.lineTo(w/2-46,b-70);x.quadraticCurveTo(w/2,b-112,w/2+46,b-70);x.lineTo(w/2+46,b-2);x.closePath();x.fill();x.stroke();x.fillStyle=lavaGrad(x,w/2,b-30,50);x.beginPath();x.moveTo(w/2-36,b-4);x.lineTo(w/2-36,b-62);x.quadraticCurveTo(w/2,b-96,w/2+36,b-62);x.lineTo(w/2+36,b-4);x.closePath();x.fill();
+ x.fillStyle="#2a1a16";for(let k=0;k<5;k++){x.beginPath();x.arc(w/2-24+k*12,b-8,6,0,TAU);x.fill()}
+ // Schieferdach
+ x.fillStyle="#3e3a48";x.beginPath();x.moveTo(w/2-118,b-134);x.lineTo(w/2-70,b-196);x.lineTo(w/2+70,b-196);x.lineTo(w/2+118,b-134);x.closePath();x.fill();x.stroke();x.strokeStyle="rgba(255,255,255,.12)";x.lineWidth=2;for(let k=1;k<4;k++){x.beginPath();x.moveTo(w/2-118+k*12,b-134-k*15.5);x.lineTo(w/2+118-k*12,b-134-k*15.5);x.stroke()}x.strokeStyle=INK;x.lineWidth=3.5;
+ // Schornstein
+ x.fillStyle="#6a5e5a";x.fillRect(w/2+40,b-238,32,52);x.strokeRect(w/2+40,b-238,32,52);x.fillStyle="#4a3e3a";x.fillRect(w/2+36,b-246,40,10);x.strokeRect(w/2+36,b-246,40,10);
+ // Amboss
+ x.fillStyle="#4a4a56";x.beginPath();x.moveTo(w/2+66,b-4);x.lineTo(w/2+72,b-24);x.lineTo(w/2+58,b-30);x.lineTo(w/2+58,b-40);x.lineTo(w/2+112,b-40);x.quadraticCurveTo(w/2+126,b-38,w/2+128,b-32);x.lineTo(w/2+100,b-30);x.lineTo(w/2+96,b-24);x.lineTo(w/2+102,b-4);x.closePath();x.fill();x.stroke();x.fillStyle="rgba(255,255,255,.25)";x.fillRect(w/2+62,b-39,40,3);
+ // Schild mit Flamme
+ x.fillStyle="#2a1a16";x.beginPath();x.arc(w/2-80,b-160,20,0,TAU);x.fill();x.stroke();x.fillStyle="#ff8a2a";x.beginPath();x.moveTo(w/2-80,b-174);x.quadraticCurveTo(w/2-66,b-158,w/2-74,b-148);x.quadraticCurveTo(w/2-80,b-152,w/2-86,b-148);x.quadraticCurveTo(w/2-94,b-160,w/2-80,b-174);x.fill();x.fillStyle="#ffe08a";x.beginPath();x.ellipse(w/2-80,b-154,4,6,0,0,TAU);x.fill()})}
+function orakelSpr(){return spr("orakel",200,290,(x,w,h)=>{const b=h-6;shadow(x,w/2+10,b,80,16,.25);x.strokeStyle=INK;x.lineWidth=3.5;x.lineJoin="round";
+ // Stufen
+ for(let k=0;k<3;k++){x.fillStyle=k%2?"#a8a4b8":"#bcb8cc";x.fillRect(w/2-80+k*12,b-14-k*14,160-k*24,14);x.strokeRect(w/2-80+k*12,b-14-k*14,160-k*24,14)}
+ // Säulen und Bogen
+ x.fillStyle="#d4d0e4";for(const dx of[-46,34]){x.fillRect(w/2+dx,b-150,12,108);x.strokeRect(w/2+dx,b-150,12,108)}x.beginPath();x.moveTo(w/2-54,b-148);x.quadraticCurveTo(w/2,b-196,w/2+54,b-148);x.lineTo(w/2+54,b-140);x.quadraticCurveTo(w/2,b-184,w/2-54,b-140);x.closePath();x.fill();x.stroke();
+ // schwebender Kristall
+ const g=x.createRadialGradient(w/2,b-104,4,w/2,b-104,70);g.addColorStop(0,"rgba(200,170,255,.75)");g.addColorStop(1,"rgba(200,170,255,0)");x.fillStyle=g;x.fillRect(0,b-180,w,150);
+ x.fillStyle="#b48cff";x.beginPath();x.moveTo(w/2,b-150);x.lineTo(w/2+22,b-108);x.lineTo(w/2,b-62);x.lineTo(w/2-22,b-108);x.closePath();x.fill();x.stroke();x.fillStyle="#7a54d8";x.beginPath();x.moveTo(w/2,b-150);x.lineTo(w/2+22,b-108);x.lineTo(w/2,b-62);x.closePath();x.fill();x.stroke();x.fillStyle="#efe4ff";x.beginPath();x.moveTo(w/2-4,b-138);x.lineTo(w/2-14,b-108);x.lineTo(w/2-8,b-106);x.closePath();x.fill();
+ // Spitze
+ x.fillStyle="#9a6ae0";x.beginPath();x.moveTo(w/2,b-262);x.lineTo(w/2+16,b-190);x.lineTo(w/2-16,b-190);x.closePath();x.fill();x.stroke();x.fillStyle="#6adcff";for(const[dx,dy]of[[-40,-176],[42,-172]]){x.beginPath();x.moveTo(w/2+dx,b+dy-22);x.lineTo(w/2+dx+7,b+dy);x.lineTo(w/2+dx-7,b+dy);x.closePath();x.fill();x.stroke()}})}
 
 function hutSpr(kind){return spr("hut"+kind,240,250,(x,w,h)=>{x.strokeStyle=INK;x.lineWidth=3.5;x.lineJoin="round";const wood="#a8743f";
  // Stelzen
@@ -311,6 +428,11 @@ function genChunk(cx,cy){const c=document.createElement("canvas");c.width=c.heig
   if(!l.bog){x.strokeStyle="rgba(255,255,255,.13)";x.lineWidth=2;for(let k=0;k<14;k++){const px=x0+h2(k*1.7+cx,cy*2.1)*CH,py=y0+h2(cy+k*2.3,cx*1.3)*CH;if(waterAt(px,py)!==1&&waterAt(px,py)!==2)continue;x.beginPath();x.moveTo(px-12,py);x.quadraticCurveTo(px-6,py-4,px,py);x.quadraticCurveTo(px+6,py+4,px+12,py);x.stroke()}}
   x.restore();
   for(let i=0;i<l.pts.length;i+=3){const q=l.pts[i];if(q[0]<x0-20||q[0]>x0+CH+20||q[1]<y0-20||q[1]>y0+CH+20)continue;const t=h2(i,l.cx);if(t<.55)continue;const dx=q[0]-l.cx,dy=q[1]-l.cy,d=Math.hypot(dx,dy)||1,px=q[0]+dx/d*10,py=q[1]+dy/d*10;x.fillStyle=t>.8?"#8e877a":"#a8a090";x.beginPath();x.ellipse(px,py,4+t*4,3+t*2,t*4,0,TAU);x.fill();x.strokeStyle="rgba(42,26,14,.6)";x.lineWidth=1.5;x.stroke();x.fillStyle="rgba(255,255,255,.25)";x.beginPath();x.ellipse(px-1.5,py-1.2,1.8,1,0,0,TAU);x.fill()}}
+ for(const l of LAVA){if(l.x1+60<x0||l.x0-60>x0+CH||l.y1+60<y0||l.y0-60>y0+CH)continue;blobPath(l,26);x.fillStyle="#3a2c2c";x.fill();blobPath(l,12);x.fillStyle="#241a1a";x.fill();blobPath(l,3);x.fillStyle=INK;x.fill();
+  blobPath(l,0);x.fillStyle=lavaGrad(x,l.cx,l.cy,l.R*1.05);x.fill();x.save();blobPath(l,0);x.clip();x.fillStyle="rgba(60,20,10,.55)";x.strokeStyle="rgba(255,230,140,.8)";x.lineWidth=2;
+  for(let k=0;k<7;k++){const a=hash(k+l.cx)*TAU,d=hash(k*3+l.cy)*l.R*.75,px=l.cx+Math.cos(a)*d,py=l.cy+Math.sin(a)*d,r=8+hash(k*7)*14;x.beginPath();for(let q=0;q<6;q++){const aa=q/6*TAU+k;x.lineTo(px+Math.cos(aa)*r*(.8+hash(q+k)*.4),py+Math.sin(aa)*r*.7)}x.closePath();x.fill();x.stroke()}
+  blobPath(l,-6);x.strokeStyle="rgba(255,250,200,.6)";x.lineWidth=3;x.stroke();x.restore();
+  for(let k=0;k<10;k++){const a=k/10*TAU+hash(k+l.cy),rr=blobR(l,l.cx+Math.cos(a)*10,l.cy+Math.sin(a)*10)+18;const px=l.cx+Math.cos(a)*rr,py=l.cy+Math.sin(a)*rr;x.fillStyle="#2c2226";x.strokeStyle=INK;x.lineWidth=2;x.beginPath();x.ellipse(px,py,7+hash(k)*6,5+hash(k*2)*4,0,0,TAU);x.fill();x.stroke()}}
  for(const i of ISLE){if(i.x1+40<x0||i.x0-40>x0+CH||i.y1+40<y0||i.y0-40>y0+CH)continue;blobPath(i,6);x.fillStyle=INK;x.fill();blobPath(i,3);x.fillStyle="#d9c78e";x.fill();blobPath(i,-8);x.fillStyle="#7cc04a";x.fill()}
  for(const L of[CREEK,RIVER])if(inC(L)){strokeLine(L,L.w+24,"#d9c78e");strokeLine(L,L.w+6,INK);strokeLine(L,L.w,L===RIVER?"#3f92cc":"#5aaee0");strokeLine(L,L.w*.45,"rgba(150,215,240,.45)");if(L===RIVER){x.setLineDash([16,40]);strokeLine(L,L.w*.7,"rgba(255,255,255,.25)");x.setLineDash([])}}
  // Riesenseerose
@@ -320,7 +442,7 @@ function chunk(cx,cy,force){const k=cx+","+cy;let e=CHUNK.get(k);if(e){e.u=chGen
  if(CHUNK.size>56){let old=null;for(const[kk,v]of CHUNK)if(!old||v.u<old[1].u)old=[kk,v];CHUNK.delete(old[0])}return e.c}
 
 // ================= Spielzustand =================
-const U=k=>S.up[k]|0,maxHp=()=>3+U("hp")+(S.it.kherz?1:0),RUN=230,JV=()=>(440+U("jump")*45)*(S.it.wolke?1.12:1),TR=()=>(170+U("tng")*45)*wpTR();
+const U=k=>S.up[k]|0,maxHp=()=>3+U("hp")+(S.it.kherz?1:0)+(S.it.glutherz?1:0),RUN=230,JV=()=>(440+U("jump")*45)*(S.it.wolke?1.12:1),TR=()=>(170+U("tng")*45)*wpTR();
 let VW=800,VH=600,SC=1,DPR=1,camX=0,camY=0,shake=0,T=0,scene="world";
 const F={x:S.x,y:S.y,vx:0,vy:0,z:0,vz:0,air:false,dir:"d",face:1,hp:3,inv:0,swim:false,tng:null,blink:2,hop:0,land:0,sac:0,idleT:0,stepT:0,jumps:0,stretch:0};
 const IN={ax:0,ay:0,l:0,r:0,u:0,d:0,j:0,jp:0,t:0};
@@ -342,7 +464,9 @@ let combo=0,comboT=0;
 const FLY=[];
 function flyType(x,y){const b=biomeAt(x,y),n=nightK(),r=Math.random();if(r<.025)return"regenbogen";
  if(b==="wiese")return r<.4?"libelle":"fliege";if(b==="teich")return r<.45?"libelle":"fliege";if(b==="wald"||b==="sumpf"){if(n>.5&&b==="wald"&&r<.16)return"mondmotte";return r<.4+n*.4?"gluehw":"fliege"}
- if(b==="klippen")return r<.25?"libelle":"fliege";if(b==="gipfel"){if(r<.12)return"wolkenfalter";return r<.6?"stern":"fliege"}return n>.5&&r<.5?"gluehw":"fliege"}
+ if(b==="klippen")return r<.25?"libelle":"fliege";if(b==="gipfel"){if(r<.12)return"wolkenfalter";return r<.6?"stern":"fliege"}
+ if(b==="glut")return r<.45?"funke":"fliege";if(b==="kristall"){if(r<.3)return"kristall";return r<.5?"stern":"fliege"}if(b==="herbst"){if(n>.5&&r<.4)return"gluehw";return r<.3?"libelle":"fliege"}
+ if(b==="pilzhain"){if(n>.5&&r<.1)return"mondmotte";return r<.45+n*.3?"gluehw":"fliege"}if(b==="strand"){if(r<.06)return"regenbogen";return r<.4?"libelle":"fliege"}return n>.5&&r<.5?"gluehw":"fliege"}
 function spawnFly(near){for(let k=0;k<8;k++){const a=Math.random()*TAU,d=near?60+Math.random()*300:380+Math.random()*420;const x=F.x+Math.cos(a)*d,y=F.y+Math.sin(a)*d;if(x<120||y<120||x>W-120||y>H-120)continue;const c=lineNear(x,y,"cliff");if(c&&c.e<40)continue;
   const t=flyType(x,y);FLY.push({x,y,hx:x,hy:y,t,ph:Math.random()*9,dead:0});return}}
 function flyStep(dt){if(scene!=="world")return;for(let i=FLY.length-1;i>=0;i--){const f=FLY[i];if(f.gone||Math.hypot(f.hx-F.x,f.hy-F.y)>1150&&!f.tmp){if(!(F.tng&&F.tng.carry===f))FLY.splice(i,1);continue}}
@@ -372,13 +496,13 @@ function tongueStep(dt){const t=F.tng;if(!t)return;const m=mouth();
   if(t.len>=t.max)t.st=2}
  else{t.len-=dt*1900;if(t.carry){t.carry.x=m.x+t.dx*t.len;t.carry.y=m.y+t.dy*t.len}if(t.len<=0){if(t.carry)eat(t.carry);F.tng=null}}}
 function eat(f){f.gone=1;if(f.tmp){EV.left--;if(EV.on&&EV.left<=0){const bon=60+decoN()*5;S.coins+=bon;toast("Ganzer Schwarm gefangen! Bonus +"+bon+" Münzen");sfx("treasure");pop(F.x,F.y-40,"#ffd75a",40);evEnd()}}
- const ft=FT[f.t];combo=comboT>0?combo+1:1;comboT=2.8;const mult=(1+Math.min(4,Math.floor(combo/5))*.5)*(BUF.gold>0?2:1)*(S.it.klee?1.25:1);const v=Math.round(ft.v*mult*(WE()==="stern"?2:1));S.coins+=v;S.flies++;const neu=!S.cnt[f.t];S.cnt[f.t]=(S.cnt[f.t]|0)+1;
+ const ft=FT[f.t];combo=comboT>0?combo+1:1;comboT=2.8;const mult=(1+Math.min(4,Math.floor(combo/5))*.5)*(BUF.gold>0?2:1)*(S.it.klee?1.25:1)*(S.it.eichel?1.1:1);const v=Math.round(ft.v*mult*(WE()==="stern"?2:1));S.coins+=v;S.flies++;const neu=!S.cnt[f.t];S.cnt[f.t]=(S.cnt[f.t]|0)+1;
  floatTxt(F.x,F.y-F.z-64,"+"+v,mult>1?"#ff9a3c":"#ffd75a");if(combo>=2)sfx("combo",Math.min(14,combo-1));if(combo>=5&&combo%5===0){floatTxt(F.x,F.y-F.z-96,"Combo "+combo+"!  ×"+(1+Math.min(4,Math.floor(combo/5))*.5).toString().replace(".",","),"#ff86a8");sfx("coin")}
  for(const m of misActive())if(m.k==="combo"&&combo>(S.mp[m.id]|0))S.mp[m.id]=combo;if(neu&&ft.rare){toast("Neu im Fliegen-Album: "+ft.n+"!");sfx("treasure");pop(F.x,F.y-30,ft.c,26)}
  sfx("eat",ft.v>2?2:0);misAdd(f.t,1);misCheck();coinDraw();saveT=1}
 // ---------- Bewegung ----------
 function setDir(dx,dy){if(Math.abs(dx)>Math.abs(dy)*1.1){F.dir=dx<0?"l":"r";F.face=dx<0?-1:1}else if(Math.abs(dy)>Math.abs(dx)*.9)F.dir=dy<0?"u":"d"}
-let blockMsgT=0;function blockMsg(why){if(T<blockMsgT)return;blockMsgT=T+3.5;const m={river:"Der Fluss ist zu reißend! Mit Schwimmflossen (Sprungschule) oder über eine Brücke kommst du rüber.",dark:"Viel zu dunkel da drin! Ohne Laterne traut sich Quaxi nicht in den Dunkelwald. (Pilz-Händler)",chasm:"Die Schlucht ist zu breit! Mit Sprungkraft 2 (Sprungschule) schaffst du den Sprung.",arena:"Die Dornen lassen dich nicht raus – erst der Storch!"}[why];if(m)toast(m)}
+let blockMsgT=0;function blockMsg(why){if(T<blockMsgT)return;blockMsgT=T+3.5;const m={river:"Der Fluss ist zu reißend! Mit Schwimmflossen (Sprungschule) oder über eine Brücke kommst du rüber.",dark:"Viel zu dunkel da drin! Ohne Laterne traut sich Quaxi nicht in den Dunkelwald. (Pilz-Händler)",chasm:"Die Schlucht ist zu breit! Mit Sprungkraft 2 (Sprungschule) schaffst du den Sprung.",arena:"Die Dornen lassen dich nicht raus – erst der Storch!",lava:"Autsch, viel zu heiß! Um die Lava musst du herumgehen."}[why];if(m)toast(m)}
 function hurt(dx,dy){if(F.inv>0)return;F.hp--;F.inv=1.4;const L=Math.hypot(dx,dy)||1;F.vx=dx/L*340;F.vy=dy/L*340;F.tng=null;sfx("hurt");shake=8;hpDraw();
  if(F.hp<=0){if((S.inv.tee|0)>0){S.inv.tee--;F.hp=maxHp();F.inv=2;hpDraw();toast("Der Rettungstee wirkt – alle Herzen zurück!");pop(F.x,F.y-30,"#8be06a",24);sfx("level");save();bufDraw();return}toast("Uff! Zurück zum letzten Portal.");setTimeout(respawn,700)}}
 function respawn(){if(BOSS.on)bossEnd(false);if(RACE.on)raceStop("Rennen vorbei – versuch's nochmal!");scene="world";F.x=S.cpx;F.y=S.cpy;F.vx=F.vy=F.z=F.vz=0;F.air=false;F.hp=maxHp();F.inv=1.5;F.tng=null;hpDraw();camX=F.x-VW/2;camY=F.y-VH/2}
@@ -403,7 +527,7 @@ function moveFrog(dt){const ax=IN.ax||((IN.r?1:0)-(IN.l?1:0)),ay=IN.ay||((IN.d?1
  if(v>60&&!F.air){F.stepT-=dt*v/RUN;if(F.stepT<=0){F.stepT=.28;if(F.swim)sfx("swimst");else{const p=pathAt(F.x,F.y),b2=scene==="cave"?"klippen":biomeAt(F.x,F.y);sfx("step",onBridge(F.x,F.y)?"wood":p===2?"stone":b2==="klippen"||b2==="gipfel"?"stone":"grass")}}}}
 
 // ================= Gegner =================
-const WASP=[];for(const[x,y]of[[3700,3150],[4150,2780],[4500,3000],[4750,3600],[3900,3550],[4650,2550],[1300,4500],[800,4250],[3300,2650]])WASP.push({hx:x,hy:y,x,y,z:30,ph:Math.random()*9,st:"pat",t:0,stun:0,face:1});
+const WASP=[];for(const[x,y]of[[3700,3150],[4150,2780],[4500,3000],[4750,3600],[3900,3550],[4650,2550],[1300,4500],[800,4250],[3300,2650],[6100,3100],[6500,3600],[5600,3350],[6000,5800],[6500,6500],[1300,6350],[800,6600],[4300,6200],[6450,700],[5600,1050]])WASP.push({hx:x,hy:y,x,y,z:30,ph:Math.random()*9,st:"pat",t:0,stun:0,face:1});
 const PIKE=[0,1].map(i=>({x:LAKES[0].cx+(i?200:-200),y:LAKES[0].cy,z:0,vz:0,st:"lurk",t:2+i*2,face:1,ang:0}));
 function enemyStep(dt){if(scene!=="world")return;
  for(const w of WASP){if(Math.abs(w.x-F.x)>1100||Math.abs(w.y-F.y)>900)continue;w.ph+=dt;if(w.stun>0){w.stun-=dt;w.z=Math.max(0,w.z-dt*80);if(w.stun<=0)w.z=30;continue}
@@ -495,15 +619,15 @@ function medSvg(m,sz){return`<svg viewBox="0 0 40 48" width="${sz||34}" height="
 
 // ================= Daten: Fliegen, Läden, Missionen =================
 const FT={fliege:{n:"Fliege",c:"#2b2b2b",v:1,sp:1},libelle:{n:"Libelle",c:"#3fb8e8",v:3,sp:1.8},gluehw:{n:"Glühwürmchen",c:"#e8ff6a",v:2,sp:.9,glow:1},stern:{n:"Sternfliege",c:"#ffe14a",v:5,sp:1.3,glow:1},
- regenbogen:{n:"Regenbogenfliege",c:"#ff5ad0",v:15,sp:1.7,rare:1},mondmotte:{n:"Mondmotte",c:"#c8b8ff",v:8,sp:.8,glow:1,rare:1},wolkenfalter:{n:"Wolkenfalter",c:"#9fe8ff",v:10,sp:1.1,glow:1,rare:1},schwarm:{n:"Goldschwarm-Fliege",c:"#ffc93c",v:6,sp:2.2,glow:1,ev:1}};
+ regenbogen:{n:"Regenbogenfliege",c:"#ff5ad0",v:15,sp:1.7,rare:1},mondmotte:{n:"Mondmotte",c:"#c8b8ff",v:8,sp:.8,glow:1,rare:1},wolkenfalter:{n:"Wolkenfalter",c:"#9fe8ff",v:10,sp:1.1,glow:1,rare:1},funke:{n:"Glutfunke",c:"#ff7a2a",v:6,sp:1.5,glow:1},kristall:{n:"Kristallfalter",c:"#d49aff",v:7,sp:1.1,glow:1,rare:1},schwarm:{n:"Goldschwarm-Fliege",c:"#ffc93c",v:6,sp:2.2,glow:1,ev:1}};
 function hsl2hex(h){const sa=.9,l=.6,a=sa*Math.min(l,1-l);const f=n=>{const k=(n+h/30)%12;const c=l-a*Math.max(-1,Math.min(k-3,9-k,1));return Math.round(c*255).toString(16).padStart(2,"0")};return"#"+f(0)+f(8)+f(4)}
 const decoN=()=>DECO.filter(d=>S.deco[d.id]).length;
 const SHOP2=[{id:"lamp",n:"Glühpilz-Laterne",d:"Leuchtet dir den Weg – ohne sie traut sich Quaxi nicht in den Dunkelwald.",c:150,ic:"candle",once:1},{id:"gold",n:"Glückspilz",d:"60 Sekunden doppelte Münzen",c:60,ic:"shroom"},{id:"feder",n:"Federpilz",d:"60 Sekunden schneller laufen und länger schweben",c:45,ic:"wing"},{id:"tee",n:"Rettungstee",d:"Rettet dich einmal, wenn alle Herzen weg sind (höchstens 3)",c:35,ic:"rheart"}];
 const BUF={gold:0,feder:0};
 const UPS=[{id:"jump",ic:"leg",n:"Sprungkraft",d:"Höher und weiter springen. Ab Stufe 2 schaffst du den Sprung über die Schlucht.",max:3,c:[40,120,300]},{id:"dbl",ic:"wing",n:"Doppelsprung",d:"Ein zweiter Sprung in der Luft",max:1,c:[220]},{id:"tng",ic:"tongue",n:"Lange Zunge",d:"Zunge reicht weiter",max:3,c:[50,150,320]},{id:"swim",ic:"wave",n:"Schwimmflossen",d:"Schneller schwimmen – und stark genug für den reißenden Fluss",max:1,c:[80]},{id:"hp",ic:"rheart",n:"Extra-Herz",d:"Ein Herz mehr",max:2,c:[100,260]}];
 const HATS=[{id:"stroh",n:"Strohhut",c:60},{id:"blume",n:"Blütenkranz",c:90},{id:"pirat",n:"Piratenhut",c:180},{id:"zylinder",n:"Zylinder",c:260},{id:"krone",n:"Froschkönig-Krone",c:0,only:1,how:"Ein Geheimnis auf dem Wolkengipfel"},{id:"mond",n:"Mondschleier",c:0,only:1,how:"Ein Geheimnis im Dunkelwald – nachts"},{id:"schatz",n:"Schatzsucher-Hut",c:0,only:1,how:"Der Kronschatz"},{id:"gaertner",n:"Gärtnerhut",c:0,only:1,how:"Mission „Prachtvolles Heim“"},{id:"feder",n:"Storchenfeder",c:0,only:1,how:"Mission „Storchenschreck“"},{id:"helm",n:"Rennhelm",c:0,only:1,how:"Mission „Goldläufer“"},{id:"sonne",n:"Sonnenkrone",c:0,only:1,how:"7 Tage Tagesaufgaben in Folge"}];
-const ITEMS={perle:{n:"Perlenflossen",d:"Du schwimmst viel schneller.",ic:"drops"},kherz:{n:"Kristallherz",d:"Ein zusätzliches Herz – für immer.",ic:"rheart"},kompass:{n:"Eulen-Kompass",d:"Die Karte zeigt unentdeckte Geheimnisse als Fragezeichen.",ic:"pin"},wolke:{n:"Wolkenschuhe",d:"Du springst höher und weiter.",ic:"cloud"},klee:{n:"Glücksklee",d:"Jede Fliege bringt ein Viertel mehr Münzen.",ic:"blossom"}};
-const CHEST_R={c1:{c:150,it:"perle"},c2:{c:120,it:"kherz"},c3:{c:150,it:"kompass"},c4:{c:200,it:"wolke"},c5:{c:150,it:"klee"},c6:{c:1000,hat:"schatz"}};
+const ITEMS={perle:{n:"Perlenflossen",d:"Du schwimmst viel schneller.",ic:"drops"},kherz:{n:"Kristallherz",d:"Ein zusätzliches Herz – für immer.",ic:"rheart"},glutherz:{n:"Glutherz",d:"Noch ein zusätzliches Herz – für immer.",ic:"rheart"},eichel:{n:"Glückseichel",d:"Gefangene Fliegen bringen 10 % mehr Münzen.",ic:"coin"},kompass:{n:"Eulen-Kompass",d:"Die Karte zeigt unentdeckte Geheimnisse als Fragezeichen.",ic:"pin"},wolke:{n:"Wolkenschuhe",d:"Du springst höher und weiter.",ic:"cloud"},klee:{n:"Glücksklee",d:"Jede Fliege bringt ein Viertel mehr Münzen.",ic:"blossom"}};
+const CHEST_R={c1:{c:150,it:"perle"},c2:{c:120,it:"kherz"},c3:{c:150,it:"kompass"},c4:{c:200,it:"wolke"},c5:{c:150,it:"klee"},c6:{c:1000,hat:"schatz"},c7:{c:250,it:"eichel"},c8:{c:300,sp:["frost",2]},c9:{c:400,sp:["blitz",1]},c10:{c:500,it:"glutherz"}};
 const DIG_R=[30,"tee",45,60,"gold",35,"tee",80,50,100];
 const MIS=[
  {id:"q1",ic:"fly",n:"Erste Happen",d:"Fang 10 Fliegen mit der Zunge.",g:10,k:"any",r:30},
@@ -522,27 +646,32 @@ const MIS=[
  {id:"q14",ic:"map",n:"Kartenleser",d:"Finde die 4 Stücke der Schatzkarte.",g:4,k:"frag",r:150},
  {id:"q15",ic:"star",n:"Sternenstaub",d:"Fang 6 Sternfliegen am Wolkengipfel.",g:6,k:"stern",r:150},
  {id:"q16",ic:"key",n:"Geheimniskrämer",d:"Entdecke 8 Geheimnisse. Der Molch kennt Tipps …",g:8,k:"sec",r:200},
+ {id:"q28",ic:"globe",n:"Neue Horizonte",d:"Die Welt ist groß! Entdecke 9 verschiedene Gebiete – im Osten und Süden warten neue.",g:9,k:"zones",r:250},
  {id:"q17",ic:"rainbow",n:"Ein seltener Fang",d:"Fang eine schillernde Regenbogenfliege – sie taucht überall ganz selten auf.",g:1,k:"regenbogen",r:200},
  {id:"q18",ic:"moon",n:"Nachtfalter",d:"Fang 3 Mondmotten. Sie fliegen nur nachts im Dunkelwald.",g:3,k:"mondmotte",r:180},
  {id:"q19",ic:"cloud",n:"Wolkenfänger",d:"Fang 3 Wolkenfalter am Wolkengipfel.",g:3,k:"wolkenfalter",r:220},
+ {id:"q29",ic:"fire",n:"Glutfänger",d:"Fang 8 Glutfunken am Glutberg im Südosten. Vorsicht vor der Lava!",g:8,k:"funke",r:260},
+ {id:"q30",ic:"diam",n:"Kristallklar",d:"Fang 5 Kristallfalter in den Kristallhöhen ganz im Nordosten.",g:5,k:"kristall",r:320},
  {id:"q20",ic:"trophy",n:"Teichmeister",d:"Fang insgesamt 150 Fliegen.",g:150,k:"total",r:250},
  {id:"q21",ic:"medal",n:"Goldläufer",d:"Hol Gold in beiden Ringrennen.",g:2,k:"gold3",r:400,hat:"helm"},
- {id:"q22",ic:"planet",n:"Fliegen-Forscher",d:"Fang jede der 7 Fliegenarten mindestens einmal. Das Album liegt in der Sternwarte.",g:7,k:"album",r:400},
+ {id:"q22",ic:"planet",n:"Fliegen-Forscher",d:"Fang 7 verschiedene Fliegenarten. Das Album liegt in der Sternwarte.",g:7,k:"album",r:400},
+ {id:"q31",ic:"chest",n:"Schätze der Fremde",d:"Öffne die 4 Truhen der neuen Gebiete: Herbstwald, Kristallhöhen, Sonneninsel und Glutberg.",g:4,k:"newchest",r:500},
+ {id:"q32",ic:"fire",n:"Meisterschmied",d:"Lass in der Glut-Schmiede einen Waffen-Splitter schmieden.",g:1,k:"forge",r:300},
  {id:"q23",ic:"crown",n:"Der Kronschatz",d:"Die vollständige Schatzkarte zeigt ein X. Grab dort!",g:1,k:"c6",r:300},
  {id:"q24",ic:"bolt",n:"Combo-Meister",d:"Schaff eine Combo von 40.",g:40,k:"combo",r:300},
  {id:"q25",ic:"trophy",n:"Fliegen-Legende",d:"Fang insgesamt 600 Fliegen.",g:600,k:"total",r:600},
  {id:"q26",ic:"crown",n:"Prachtvolles Heim",d:"Stell alle 8 Deko-Stücke ins Dorf.",g:8,k:"deco",r:800,hat:"gaertner"},
- {id:"q27",ic:"key",n:"Hüter aller Geheimnisse",d:"Entdecke alle 20 Geheimnisse der Welt.",g:20,k:"sec",r:1000}];
+ {id:"q27",ic:"key",n:"Hüter aller Geheimnisse",d:"Entdecke alle "+SECRETS.length+" Geheimnisse der Welt.",g:SECRETS.length,k:"sec",r:1500}];
 const misActive=()=>{const out=[];for(const m of MIS){if(S.mis[m.id])continue;out.push(m);if(out.length>=3)break}return out};
 function misProg(m){switch(m.k){case"total":return S.flies;case"gold":return Object.keys(S.gold).length;case"tad":return Object.keys(S.tad).length;case"deco":return decoN();case"medal":return Object.values(S.tt).reduce((a,o)=>a+(o.m|0),0);
  case"gold3":return Object.values(S.tt).filter(o=>o.m>=3).length;case"boss":return S.bw|0;case"album":return Object.keys(FT).filter(k=>!FT[k].ev&&S.cnt[k]).length;case"por":return Object.keys(S.por).length;case"chest":return Object.keys(S.chest).length;
- case"dig":return Object.keys(S.dig).length;case"frag":return Object.keys(S.frag).length;case"sec":return secCount();case"north":return S.br.nord||U("swim")?1:0;case"c6":return S.chest.c6?1:0}return S.mp[m.id]|0}
+ case"dig":return Object.keys(S.dig).length;case"frag":return Object.keys(S.frag).length;case"sec":return secCount();case"north":return S.br.nord||U("swim")?1:0;case"c6":return S.chest.c6?1:0;case"zones":return Object.keys(S.zones).length;case"newchest":return["c7","c8","c9","c10"].filter(k=>S.chest[k]).length}return S.mp[m.id]|0}
 function misAdd(k,n){let ch=0;for(const m of misActive()){if(m.k===k||(m.k==="any"&&FT[k])){S.mp[m.id]=(S.mp[m.id]|0)+(n||1);ch=1}}if(ch)misCheck()}
 let misBusy=0;function misCheck(){if(misBusy)return;misBusy=1;for(let g=0;g<5;g++){let any=0;for(const m of misActive()){if(misProg(m)>=m.g&&!S.mis[m.id]){S.mis[m.id]=1;any=1;S.coins+=m.r;if(m.hat)S.hats[m.hat]=1;banner("Mission geschafft",m.n+" · +"+m.r+" Münzen"+(m.hat?" · neuer Hut!":""),m.ic);sfx("level");pop(F.x,F.y,"#ffd75a",30);save()}}if(!any)break}misBusy=0;trkDraw()}
 // ================= Geheimnisse, Schätze =================
 function secFound(label){const n=secCount();banner("Geheimnis entdeckt!",label+" · "+n+" von "+SECRETS.length,"key");misCheck()}
 function specGet(id,coins,extra){if(S.sec[id])return;S.sec[id]=1;const s=SPEC.find(o=>o.id===id);S.coins+=coins;floatTxt(F.x,F.y-F.z-90,"+"+coins,"#ffd75a");sfx("treasure");pop(F.x,F.y,"#ffd75a",30);if(extra)extra();secFound(s.n);coinDraw();save()}
-function openChest(c){if(S.chest[c.id])return;const r=CHEST_R[c.id];S.chest[c.id]=1;S.coins+=r.c;let txt="+"+r.c+" Münzen";if(r.it){S.it[r.it]=1;txt+=" · "+ITEMS[r.it].n+"!";if(r.it==="kherz"){F.hp=maxHp();hpDraw()}}if(r.hat){S.hats[r.hat]=1;S.hat=r.hat;txt+=" · Schatzsucher-Hut!"}
+function openChest(c){if(S.chest[c.id])return;const r=CHEST_R[c.id];S.chest[c.id]=1;S.coins+=r.c;let txt="+"+r.c+" Münzen";if(r.it){S.it[r.it]=1;txt+=" · "+ITEMS[r.it].n+"!";if(r.it==="kherz"||r.it==="glutherz"){F.hp=maxHp();hpDraw()}}if(r.sp){S.wp=S.wp||{};S.wp[r.sp[0]]=(S.wp[r.sp[0]]|0)+r.sp[1];txt+=" · "+r.sp[1]+"× "+WPN.find(w=>w.id===r.sp[0]).n.replace("zunge","-Splitter")+"!";setTimeout(wpCheck,900)}if(r.hat){S.hats[r.hat]=1;S.hat=r.hat;txt+=" · Schatzsucher-Hut!"}
  sfx("treasure");setTimeout(()=>sfx("fanfare"),350);shake=6;for(let i=0;i<46;i++){const a=Math.random()*TAU;PT.push({x:c.x||F.x,y:(c.y||F.y)+2,z:20,vx:Math.cos(a)*160,vy:Math.sin(a)*90,vz:260+Math.random()*220,t:1.1+Math.random()*.6,c:i%3?"#ffd75a":i%2?"#fff":"#8cdcff",r:2.5+Math.random()*3})}
  floatTxt(F.x,F.y-110,c.n+"!","#fff2d2");banner(c.n,txt,"chest");secFound(c.n);coinDraw();save();
  if(r.it)setTimeout(()=>openOv(`<h2>${IC("chest")} ${c.n}</h2><div class="sub">In der Truhe glänzt etwas …</div><div class="card"><div class="ic">${IC(ITEMS[r.it].ic)}</div><div class="b"><div class="t">${ITEMS[r.it].n}</div><div class="d">${ITEMS[r.it].d}</div></div></div><div class="card"><div class="ic">${IC("coin")}</div><div class="b"><div class="t">+${r.c} Münzen</div></div></div>`),700)}
@@ -575,12 +704,13 @@ function doAct(){const o=nearB;if(!o)return;const k=o.key;
 // ================= Spielschleife =================
 let last=performance.now(),started=false,ovOpen=false;const paused=()=>ovOpen||!started;
 let zoneShown="",zoneT=0,actT=0,fogDirty=0,rainT=200+Math.random()*200,rain=0,rainOn=false;
-const FOGN=52,FOG=new Uint8Array(FOGN*FOGN);if(S.fog&&S.fog.length===FOGN*FOGN)for(let i=0;i<FOG.length;i++)FOG[i]=S.fog.charCodeAt(i)===49?1:0;
+const FOGN=72,FOG=new Uint8Array(FOGN*FOGN);if(S.fog&&S.fog.length===FOGN*FOGN)for(let i=0;i<FOG.length;i++)FOG[i]=S.fog.charCodeAt(i)===49?1:0;else if(S.fog&&S.fog.length===52*52)for(let j=0;j<52;j++)for(let i=0;i<52;i++)FOG[j*FOGN+i]=S.fog.charCodeAt(j*52+i)===49?1:0;
 let fogCell=-1;function fogReveal(){const cx=Math.floor(F.x/100),cy=Math.floor(F.y/100),c=cy*FOGN+cx;if(c===fogCell)return;fogCell=c;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){if(i*i+j*j>18)continue;const x=cx+i,y=cy+j;if(x<0||y<0||x>=FOGN||y>=FOGN)continue;if(!FOG[y*FOGN+x]){FOG[y*FOGN+x]=1;fogDirty=1}}}
 function fogPack(){let s="";for(let i=0;i<FOG.length;i++)s+=FOG[i]?"1":"0";S.fog=s}
-const ZMUS={dorf:[0,2],wiese:[3,1],wald:[4],teich:[2,0],klippen:[6,1],gipfel:[5],sumpf:[4,2],cave:[4]};
+const ZMUS={dorf:[0,2],wiese:[3,1],wald:[4],teich:[2,0],klippen:[6,1],gipfel:[5],sumpf:[4,2],cave:[4],herbst:[3,0],kristall:[5,6],pilzhain:[4,2],strand:[1,3],glut:[6,7]};
 const ZAMB={dorf:{pond:.2,wind:.3,night:0,birds:1,frogs:1,bees:.2,drip:0,chime:0},teich:{pond:.6,wind:.3,night:0,birds:.6,frogs:1.8,bees:0,drip:0,chime:0},wiese:{pond:0,wind:.45,night:0,birds:1.4,frogs:.3,bees:1,drip:0,chime:0},
- wald:{pond:0,wind:.15,night:.9,birds:.1,frogs:.6,bees:0,drip:1,chime:0},klippen:{pond:0,wind:.9,night:0,birds:.5,frogs:0,bees:0,drip:.3,chime:0},gipfel:{pond:0,wind:1.3,night:0,birds:.15,frogs:0,bees:0,drip:0,chime:1},sumpf:{pond:.35,wind:.1,night:.8,birds:0,frogs:1.6,bees:0,drip:.6,chime:0},cave:{pond:.2,wind:0,night:0,birds:0,frogs:0,bees:0,drip:1.4,chime:.5}};
+ wald:{pond:0,wind:.15,night:.9,birds:.1,frogs:.6,bees:0,drip:1,chime:0},klippen:{pond:0,wind:.9,night:0,birds:.5,frogs:0,bees:0,drip:.3,chime:0},gipfel:{pond:0,wind:1.3,night:0,birds:.15,frogs:0,bees:0,drip:0,chime:1},sumpf:{pond:.35,wind:.1,night:.8,birds:0,frogs:1.6,bees:0,drip:.6,chime:0},cave:{pond:.2,wind:0,night:0,birds:0,frogs:0,bees:0,drip:1.4,chime:.5},
+ herbst:{pond:.1,wind:.7,night:.2,birds:.9,frogs:.3,bees:.1,drip:0,chime:0},kristall:{pond:0,wind:.7,night:0,birds:0,frogs:0,bees:0,drip:.2,chime:1.6},pilzhain:{pond:.2,wind:.1,night:.9,birds:0,frogs:1,bees:0,drip:.8,chime:.3},strand:{pond:1.2,wind:.8,night:0,birds:.7,frogs:0,bees:0,drip:0,chime:0},glut:{pond:0,wind:1.1,night:.2,birds:0,frogs:0,bees:0,drip:0,chime:0}};
 let curPool="";function musicPool(p){const k=p.join(",");if(k===curPool)return;curPool=k;if(window.QXA&&QXA.pool)QXA.pool(p)}
 function musicZone(force){if(force)curPool="";if(BOSS.on){musicPool([7]);return}if(RACE.on||EV.on){musicPool([1]);return}const z=scene==="cave"?"cave":biomeAt(F.x,F.y);musicPool(nightK()>.6&&z!=="cave"?[4,5]:ZMUS[z])}
 function enterCave(){scene="cave";F.x=CAVE.exit.x;F.y=CAVE.exit.y-60;F.vx=F.vy=0;F.z=0;F.air=false;F.dir="u";camX=F.x-VW/2;camY=F.y-VH/2;sfx("splash");musicZone(true);toast("Eine Höhle hinter dem Wasserfall!");if(!S.sec.hoehle)setTimeout(()=>specGet("hoehle",60),500)}
@@ -612,6 +742,7 @@ function step(dt){T+=dt;
   if(!S.sec.mond&&nightK()>.6&&Math.hypot(F.x-SPEC[1].x,(F.y-SPEC[1].y)*1.3)<70)specGet("mond",80,()=>{S.hats.mond=1;toast("Mondlicht fällt in den Steinkreis … ein Mondschleier für dich!")});
   if(!S.sec.lily&&!F.air&&Math.hypot(F.x-LILYBIG.x,F.y-LILYBIG.y)<LILYBIG.r-6)specGet("lily",40,()=>{F.hp=maxHp();hpDraw();toast("Ein herrlicher Platz zum Sonnen. Alle Herzen voll!")});
   if(F.swim&&inBlob(LAKES[2],F.x,F.y)&&F.y<LAKES[2].cy-10)enterCave();
+  newAreaStep(dt,still);
   // Gebiete
   const b=biomeAt(F.x,F.y);if(b!==zoneShown){zoneShown=b;const e=$("zone");e.textContent=BIO[b].n;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2600);if(!S.zones[b]){S.zones[b]=1;if(Object.keys(S.zones).length>1){S.coins+=20;banner("Neues Gebiet!",BIO[b].n+" · +20 Münzen","globe");sfx("treasure");coinDraw()}save()}musicZone()}
   fogReveal()}
@@ -650,9 +781,39 @@ function dqStep(dt){if(!S.dq||S.dq.d!==today()){dqInit();trkDraw()}
   setTimeout(()=>banner("Alle Tagesaufgaben!","Serie "+S.dqs+(S.dqs>1?" Tage":" Tag")+" · +"+bonus+" Münzen"+extra,"glowstar"),2700);bufDraw&&bufDraw()}
  if(ch){coinDraw();trkDraw();save()}else if(S.dq.l.some(q=>!q.done))trkDraw()}
 
+// ================= Neue Gebiete: Logik =================
+let glockeT=0,kraterMsg=0,volSmk=0;
+function newAreaStep(dt,still){
+ const gl=SPEC.find(s=>s.id==="glocke");if(!S.sec.glocke&&still&&Math.hypot(F.x-gl.x,(F.y-gl.y)*1.3)<70){glockeT+=dt;if(glockeT>3){glockeT=-99;[0,250,500,750].forEach((d,i)=>setTimeout(()=>sfx("beep"),d));
+   specGet("glocke",120,()=>{S.wp=S.wp||{};S.wp.frost=(S.wp.frost|0)+1;toast("Die Kristalle singen … ein Frost-Splitter löst sich!");wpCheck();for(let i=0;i<30;i++){const a=Math.random()*TAU;PT.push({x:gl.x,y:gl.y,z:10,vx:Math.cos(a)*120,vy:Math.sin(a)*70,vz:200+Math.random()*200,t:1.2,c:i%2?"#d2f6ff":"#b48cff",r:2.5})}})}}else glockeT=Math.max(0,glockeT);
+ const fe=SPEC.find(s=>s.id==="feen");if(!S.sec.feen&&nightK()>.6&&Math.hypot(F.x-fe.x,(F.y-fe.y)*1.3)<70)specGet("feen",100,()=>{S.hats.pilzkappe=1;toast("Die Pilze leuchten auf und tanzen … die Feen schenken dir eine Pilzkappe!")});
+ const fl=SPEC.find(s=>s.id==="flasche");if(!S.sec.flasche&&Math.hypot(F.x-fl.x,F.y-fl.y)<56)specGet("flasche",60,()=>{for(let j=52;j<FOGN;j++)for(let i=0;i<FOGN;i++)FOG[j*FOGN+i]=1;fogDirty=1;toast("In der Flasche steckt eine alte Seekarte – der ganze Süden ist jetzt auf deiner Karte!")});
+ const kr=SPEC.find(s=>s.id==="krater");if(!S.sec.krater&&Math.hypot(F.x-kr.x,F.y-kr.y)<110){if((S.cnt.funke|0)>=5)specGet("krater",200,()=>{S.wp=S.wp||{};S.wp.drache=(S.wp.drache|0)+1;shake=12;sfx("bossHit");toast("Der Vulkan grollt und spuckt einen glühenden Drachen-Splitter aus!");wpCheck()});else if(T>kraterMsg){kraterMsg=T+8;toast("Der Vulkan grollt … Bring ihm erst 5 Glutfunken.")}}
+ if(inView(VOLC.x,VOLC.y-300,300)){volSmk-=dt;if(volSmk<=0){volSmk=.32;SMK.push({x:VOLC.x+(Math.random()-.5)*50,y:VOLC.y-300,t:0})}}}
+// Lava: pulsierendes Glühen und Blasen
+const LBUB=[];
+function drawLavaFx(){let any=0;for(const l of LAVA){if(!inView(l.cx,l.cy,l.R+120))continue;any=1;const p=.5+.5*Math.sin(T*1.6+l.cx);X.save();X.globalCompositeOperation="lighter";X.globalAlpha=.35+.25*p;const r=l.R*1.9;X.drawImage(glowSpr("#ff8a3a"),l.cx-r,l.cy-r,r*2,r*2);X.restore();
+  if(Math.random()<.12)LBUB.push({x:l.cx+(Math.random()-.5)*l.R*1.1,y:l.cy+(Math.random()-.5)*l.R*.8,t:0})}
+ for(let i=LBUB.length-1;i>=0;i--){const b=LBUB[i];b.t+=1/60;if(b.t>.9||!lavaAt(b.x,b.y)){LBUB.splice(i,1);continue}const k=b.t/.9;X.strokeStyle=`rgba(255,240,170,${1-k})`;X.lineWidth=2;X.beginPath();X.arc(b.x,b.y,3+k*9,0,TAU);X.stroke();if(k>.7){X.fillStyle="#ffd060";X.beginPath();X.arc(b.x,b.y-(k-.7)*60,2,0,TAU);X.fill()}}
+ if(any&&inView(VOLC.x,VOLC.y-300,200)){X.save();X.globalCompositeOperation="lighter";X.globalAlpha=.4+.2*Math.sin(T*2);X.drawImage(glowSpr("#ff8a3a"),VOLC.x-110,VOLC.y-410,220,220);X.restore()}}
+// Glut-Schmiede
+const funkeN=()=>Math.max(0,(S.cnt.funke|0)-(S.fkU|0));
+function showSchmiede(){const done=S.smD===today();let h=`<h2>${IC("fire")} Glut-Schmiede</h2><div class="sub">Meisterin Funkenkröte schmiedet aus Glutfunken und Münzen echte Waffen-Splitter – aber nur einen am Tag. Glutfunken fängst du am Glutberg.</div>
+ <div class="card"><div class="ic">${IC("fire")}</div><div class="b"><div class="t">Deine Glutfunken: ${funkeN()}</div><div class="d">Jeder Splitter kostet 8 Glutfunken und 700 Münzen.</div></div></div>`;
+ for(const w of WPN){if(w.id==="stern")continue;const lock=w.cond&&!w.cond(),own=wpOwn(w.id),n=(S.wp||{})[w.id]|0,ok=!done&&!lock&&!own&&funkeN()>=8&&S.coins>=700;
+  h+=`<div class="card ${own?"done":""}"><div class="ic">${IC(w.ic)}</div><div class="b"><div class="t">${w.n.replace("zunge","-Splitter")}</div><div class="d">${own?"Waffe gehört dir schon":lock?"Die Meisterin traut sich noch nicht – "+(w.how||"erst mehr Erfahrung"):n+" / "+w.need+" Splitter"}</div></div>${own?IC("okbox"):`<button class="buy ${ok?"":"dis"}" data-sm="${w.id}">${done?"Morgen":"Schmieden"}</button>`}</div>`}
+ openOv(h);$("ovB").querySelectorAll("[data-sm]").forEach(b=>b.onclick=()=>{if(S.smD===today()||funkeN()<8||S.coins<700)return;const w=WPN.find(o=>o.id===b.dataset.sm);if(w.cond&&!w.cond())return;S.coins-=700;S.fkU=(S.fkU|0)+8;S.smD=today();S.wp=S.wp||{};S.wp[w.id]=(S.wp[w.id]|0)+1;sfx("bossHit");setTimeout(()=>sfx("fanfare"),300);shake=6;misAdd("forge",1);wpCheck();coinDraw();save();showSchmiede();banner("Geschmiedet!",w.n.replace("zunge","-Splitter")+" · "+S.wp[w.id]+"/"+w.need,"fire")})}
+// Kristall-Orakel: ein Hinweis pro Tag gratis
+function showOrakel(){const open=SECRETS.filter(s=>!(s.k==="gold"?S.gold[s.id]:s.k==="chest"?S.chest[s.id]:S.sec[s.id])&&HINTS[s.id]);const free=S.orD!==today();
+ let h=`<h2>${IC("diam")} Kristall-Orakel</h2><div class="sub">Der schwebende Kristall weiß, wo sich die Geheimnisse der Welt verstecken. Einmal am Tag flüstert er dir einen Hinweis zu.</div>
+ <div class="card"><div class="ic">${IC("key")}</div><div class="b"><div class="t">Geheimnisse: ${secCount()} / ${SECRETS.length}</div><div class="prog"><i style="width:${secCount()/SECRETS.length*100}%"></i></div></div></div>`;
+ if(S.orH&&HINTS[S.orH])h+=`<div class="card"><div class="ic">${IC("eyes")}</div><div class="b"><div class="t">Das Orakel flüstert …</div><div class="d">${HINTS[S.orH]}</div></div></div>`;
+ h+=open.length?`<button class="buy ${free||S.coins>=80?"":"dis"}" id="orB" style="width:100%;margin-top:8px">${free?"Neuen Hinweis hören (gratis)":"Noch ein Hinweis · 80 "+IC("coin")}</button>`:`<div class="sub">Du hast alle Geheimnisse gefunden!</div>`;
+ openOv(h);const b=$("orB");if(b)b.onclick=()=>{if(!free){if(S.coins<80)return;S.coins-=80}S.orD=today();const c=open.filter(s=>s.id!==S.orH),p=(c.length?c:open)[Math.floor(Math.random()*(c.length||open.length))];S.orH=p.id;sfx("beep");coinDraw();save();showOrakel()}}
+
 // ================= Zeichnen: Hilfen =================
-const SBASE={oak:10,birch:10,dark:10,pine:10,snowpine:10,willow:10,bush:6,thorn:6,rock:6,flowers:4,reed:4,mush:4,stump:6,lantern:4,stone:4,bigrock:8,throne:6,nesttree:8,lodge:8};
-const SWAY={reed:.06,flowers:.05,bush:.02,willow:.025,oak:.012,birch:.018,dark:.008,pine:.01,snowpine:.01,thorn:.02,mush:.02};
+const SBASE={oak:10,birch:10,dark:10,pine:10,snowpine:10,willow:10,bush:6,thorn:6,rock:6,flowers:4,reed:4,mush:4,stump:6,lantern:4,stone:4,bigrock:8,throne:6,nesttree:8,lodge:8,autumn:10,leafpile:3,crystal:6,glowcry:5,gmush:10,palm:10,shell:2,dune:3,deadtree:8,lavarock:6,ember:3,bottle:3,volcano:16};
+const SWAY={reed:.06,flowers:.05,bush:.02,willow:.025,oak:.012,birch:.018,dark:.008,pine:.01,snowpine:.01,thorn:.02,mush:.02,autumn:.012,palm:.02,gmush:.006,dune:.04};
 function objSpr(o){const f=TREES[o.t];if(o.t==="rock")return f(o.s,o.big,biomeAt(o.x,o.y)==="gipfel");return f(o.s||0)}
 function star(x,y,R,r){X.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r:R;X.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}X.closePath()}
 function flyDraw(x,y,c,s,glow){if(glow){X.fillStyle=hexA(c,.25+.15*Math.sin(T*6+x));X.beginPath();X.arc(x,y,12*s,0,TAU);X.fill()}const fl=Math.sin(T*50+x)*.5+.5;X.fillStyle="rgba(230,245,255,.75)";X.beginPath();X.ellipse(x-3*s,y-5*s-fl*2,6*s,3*s,-.5,0,TAU);X.ellipse(x+3*s,y-5*s-fl*2,6*s,3*s,.5,0,TAU);X.fill();X.fillStyle=c;X.beginPath();X.ellipse(x,y,6*s,4.2*s,0,0,TAU);X.fill();X.strokeStyle=INK;X.lineWidth=1.5;X.stroke();X.fillStyle="#b02a2a";X.beginPath();X.arc(x+5*s,y-1*s,2*s,0,TAU);X.fill()}
@@ -918,10 +1079,10 @@ function waspMark(w){const y=w.y-w.z-30;if(w.stun<=0)w.frz=0;if(w.stun>0&&w.frz)
 // ================= Stimmung: Teilchen, Wolken, Regen, Licht =================
 const ATM=[];for(let i=0;i<40;i++)ATM.push({x:0,y:0,vx:0,vy:0,ph:Math.random()*9,s:.6+Math.random()*.8,k:""});
 const SMK=[];let smkT=0,glintT=0;
-const atmKind=()=>{if(scene==="cave")return"drip";const b=biomeAt(camX+VW/2,camY+VH/2);return b==="wiese"?"petal":b==="wald"?"leaf":b==="klippen"?"mist":b==="gipfel"?"snow":b==="sumpf"?"spore":"pollen"};
+const atmKind=()=>{if(scene==="cave")return"drip";const b=biomeAt(camX+VW/2,camY+VH/2);return b==="glut"?"ember":b==="kristall"?"glint":b==="herbst"?"aleaf":b==="pilzhain"?"spore":b==="wiese"?"petal":b==="wald"?"leaf":b==="klippen"?"mist":b==="gipfel"?"snow":b==="sumpf"?"spore":"pollen"};
 function atmStep(dt){const kind=atmKind();
  for(const a of ATM){if(a.k!==kind||a.x<camX-80||a.x>camX+VW+80||a.y<camY-80||a.y>camY+VH+80){a.k=kind;a.x=camX+Math.random()*VW;a.y=camY+Math.random()*VH;
-   a.vx=kind==="petal"?40+Math.random()*30:kind==="leaf"?18+Math.random()*20:kind==="mist"?22:kind==="snow"?10+Math.random()*10:(Math.random()-.5)*16;a.vy=kind==="petal"?18+Math.random()*16:kind==="leaf"?26+Math.random()*20:kind==="snow"?34+Math.random()*20:kind==="spore"?-8-Math.random()*8:kind==="mist"?-4:(Math.random()-.5)*8}
+   a.vx=kind==="ember"?(Math.random()-.5)*20:kind==="aleaf"?24+Math.random()*24:kind==="glint"?0:kind==="petal"?40+Math.random()*30:kind==="leaf"?18+Math.random()*20:kind==="mist"?22:kind==="snow"?10+Math.random()*10:(Math.random()-.5)*16;a.vy=kind==="ember"?-40-Math.random()*40:kind==="aleaf"?30+Math.random()*20:kind==="glint"?0:kind==="petal"?18+Math.random()*16:kind==="leaf"?26+Math.random()*20:kind==="snow"?34+Math.random()*20:kind==="spore"?-8-Math.random()*8:kind==="mist"?-4:(Math.random()-.5)*8}
   a.ph+=dt;a.x+=(a.vx+Math.sin(a.ph*1.7)*18)*dt;a.y+=a.vy*dt}
  if(scene!=="world")return;
  const hb=bld("heim");if(inView(hb.x,hb.y,300)){smkT-=dt;if(smkT<=0){smkT=.45;SMK.push({x:hb.x+68,y:hb.y+6-262,t:0})}}
@@ -931,6 +1092,9 @@ function drawAtm(){for(const s of SMK){X.fillStyle=`rgba(235,235,240,${.5*(1-s.t
  for(const a of ATM){const x=a.x,y=a.y;switch(a.k){
   case"petal":X.save();X.translate(x,y);X.rotate(a.ph*2);X.fillStyle="rgba(255,150,190,.85)";X.beginPath();X.ellipse(0,0,5*a.s,3*a.s,0,0,TAU);X.fill();X.restore();break;
   case"leaf":X.save();X.translate(x,y);X.rotate(Math.sin(a.ph*2)*1.2);X.fillStyle=a.s>1?"rgba(190,120,50,.85)":"rgba(120,160,60,.8)";X.beginPath();X.ellipse(0,0,7*a.s,3.5*a.s,0,0,TAU);X.fill();X.restore();break;
+  case"aleaf":X.save();X.translate(x,y);X.rotate(Math.sin(a.ph*2)*1.4);X.fillStyle=["rgba(230,120,40,.9)","rgba(210,70,46,.85)","rgba(232,184,48,.9)"][Math.floor(a.s*3)%3];X.beginPath();X.ellipse(0,0,7*a.s,3.5*a.s,0,0,TAU);X.fill();X.restore();break;
+  case"ember":{const tw=.5+.5*Math.sin(a.ph*6);X.fillStyle=`rgba(255,${140+tw*80|0},60,${.5+tw*.4})`;X.beginPath();X.arc(x,y,1.8*a.s,0,TAU);X.fill();break}
+  case"glint":{const tw=Math.max(0,Math.sin(a.ph*2.2));if(tw>.1){X.fillStyle=`rgba(240,230,255,${tw*.9})`;star(x,y,4*a.s*tw+1,1.3);X.fill()}break}
   case"mist":X.fillStyle="rgba(255,255,255,.06)";X.beginPath();X.arc(x,y,50*a.s,0,TAU);X.fill();break;
   case"snow":X.fillStyle="rgba(255,255,255,.9)";X.beginPath();X.arc(x,y,2.2*a.s,0,TAU);X.fill();break;
   case"spore":{const tw=.5+.5*Math.sin(a.ph*4);X.fillStyle=`rgba(200,255,170,${.25+tw*.45})`;X.beginPath();X.arc(x,y,2*a.s,0,TAU);X.fill();break}
@@ -938,6 +1102,8 @@ function drawAtm(){for(const s of SMK){X.fillStyle=`rgba(235,235,240,${.5*(1-s.t
   default:X.fillStyle="rgba(255,250,210,.6)";X.beginPath();X.arc(x,y,1.6*a.s,0,TAU);X.fill()}}
  if(scene==="world"&&nightK()<.7){// Wolkenschatten
   X.fillStyle=`rgba(20,40,30,${.07*(1-nightK())*(1-rain*.5)})`;for(let i=0;i<5;i++){const span=VW+900,x=camX-450+((i*733+T*16-camX*.0)%span+span)%span,y=camY-200+((i*517+T*6)%(VH+400)+VH+400)%(VH+400);X.beginPath();X.ellipse(x,y,170+i*30,90+i*14,.3,0,TAU);X.ellipse(x+120,y+30,120,70,0,0,TAU);X.fill()}}
+ // Hitze am Glutberg
+ if(scene==="world"){const[b1,b2,t]=biomeW(camX+VW/2,camY+VH/2);const gk=b1==="glut"?1-t:b2==="glut"?t:0;if(gk>.05){X.fillStyle=`rgba(255,90,30,${.07*gk})`;X.fillRect(camX,camY,VW,VH)}}
  // Nebel im Sumpf
  if(scene==="world"){const[b1,b2,t]=biomeW(camX+VW/2,camY+VH/2);const sk=b1==="sumpf"?1-t:b2==="sumpf"?t:0;if(sk>.05){const fs=fogSpr();X.globalAlpha=.22*sk;for(let i=0;i<7;i++){const x=camX+((i*311+T*12)%(VW+400))-200,y=camY+((i*197)%VH);X.drawImage(fs,x-220,y-220,440,440)}X.globalAlpha=1}}}
 function drawRain(){if(rain<.02)return;X.strokeStyle=`rgba(200,225,255,${.45*rain})`;X.lineWidth=1.4;X.beginPath();const n=Math.floor(90*rain);for(let i=0;i<n;i++){const x=(hash(i*3.3)*innerWidth+T*120*(1+hash(i)))%innerWidth,y=(hash(i*7.1)*innerHeight+T*900*(.8+hash(i*2)*.4))%innerHeight;X.moveTo(x,y);X.lineTo(x-5,y+16)}X.stroke();X.fillStyle=`rgba(40,60,90,${.12*rain})`;X.fillRect(0,0,innerWidth,innerHeight)}
@@ -955,7 +1121,8 @@ function collectLights(n){LIGHTS.length=0;const m=300;
  LIGHTS.push([F.x,F.y-30,S.lamp?(scene==="cave"?320:260):110,1,S.lamp?"#ffd27a":null]);
  if(scene==="cave"){LIGHTS.push([CAVE.exit.x,CAVE.exit.y,240,1,"#bfe8ff"]);for(const c of CAVE.cry)LIGHTS.push([c.x,c.y-20,130,.9,c.c]);return}
  for(const o of LAMPS)if(inView(o.x,o.y,m))LIGHTS.push([o.x,o.y-75,100,.75,"#ffd27a"]);
- for(const o of objsNear(camX+VW/2,camY+VH/2,Math.max(VW,VH)/2+m))if(o.t==="mush"&&inView(o.x,o.y,m))LIGHTS.push([o.x,o.y-10,90,.8,"#7ae8ff"]);
+ for(const o of objsNear(camX+VW/2,camY+VH/2,Math.max(VW,VH)/2+m))if(o.t==="mush"&&inView(o.x,o.y,m))LIGHTS.push([o.x,o.y-10,90,.8,"#7ae8ff"]);else if((o.t==="gmush"||o.t==="glowcry"||o.t==="ember"||o.t==="crystal")&&inView(o.x,o.y,m))LIGHTS.push([o.x,o.y-(o.t==="gmush"?110:20),o.t==="gmush"?170:90,.85,o.t==="gmush"?"#7ae8d8":o.t==="ember"?"#ff8a3a":"#c8b0ff"]);
+ for(const l of LAVA)if(inView(l.cx,l.cy,m+l.R))LIGHTS.push([l.cx,l.cy,l.R*2.6,1,"#ff8a3a"]);if(inView(VOLC.x,VOLC.y-300,m))LIGHTS.push([VOLC.x,VOLC.y-300,260,1,"#ff8a3a"]);
  for(const b of BLD)if(inView(b.x,b.y,m))LIGHTS.push([b.x,b.y-60,150,.75,"#ffc46a"]);
  for(const p of PORT)if(S.por[p.id]&&inView(p.x,p.y,m))LIGHTS.push([p.x,p.y-50,150,.9,"#8cdcff"]);
  for(const d of DECO)if(S.deco[d.id]&&(d.id==="laterne"||d.id==="pilzl")&&inView(d.x,d.y,m))LIGHTS.push([d.x,d.y-50,150,1,d.id==="pilzl"?"#7ae8ff":"#ffd27a"]);
@@ -981,7 +1148,7 @@ function draw(){const sh=shake?(Math.random()-.5)*shake:0,sh2=shake?(Math.random
  X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);X.imageSmoothingEnabled=true;
  if(scene==="cave"){drawCave();drawTop();drawAtm();collectLights(0);lightPass(.62,"8,6,20",LIGHTS);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);warmGlow(LIGHTS,1);vignette();return}
  const P=window.__prof;let t0=P?performance.now():0;const pm=k=>{if(P){const t=performance.now();P[k]=(P[k]||0)+t-t0;t0=t}};
- drawGround();pm("ground");drawWaterFx();pm("water");drawGroundFx();pm("gfx");drawSorted();pm("sorted");drawSigns();drawTop();pm("top");drawAtm();pm("atm");
+ drawGround();pm("ground");drawWaterFx();pm("water");drawGroundFx();drawLavaFx();pm("gfx");drawSorted();pm("sorted");drawSigns();drawTop();pm("top");drawAtm();pm("atm");
  // Licht: Nacht und Dunkelwald
  const n=nightK();const[b1,b2,t]=biomeW(F.x,F.y);let fk=(b1==="wald"?1-t:b2==="wald"?t:0);const dark=1-(1-n*.76)*(1-fk*.5);
  if(dark>.02){collectLights(n);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);lightPass(dark,n>fk?"14,20,52":"10,28,24",LIGHTS);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);warmGlow(LIGHTS,Math.max(n,fk*.6))}
@@ -1047,7 +1214,7 @@ function buildMap(){if(MAPC)return MAPC;const c=document.createElement("canvas")
  x.fillStyle="#d2bc94";x.beginPath();x.arc(PLAZA.x,PLAZA.y,PLAZA.r,0,TAU);x.fill();x.fillStyle="rgba(160,120,70,.6)";x.beginPath();x.ellipse(ARENA.x,ARENA.y,ARENA.r,ARENA.r*.8,0,0,TAU);x.fill();
  x.fillStyle="rgba(30,70,30,.35)";for(const o of OBJ)if(o.r>12&&o.t!=="rock"){x.beginPath();x.arc(o.x,o.y-20,26,0,TAU);x.fill()}x.restore();MAPC=c;return c}
 function misTarget(m){const near=list=>{let b=null,bd=1e18;for(const o of list){const d=Math.hypot(o.x-F.x,o.y-F.y);if(d<bd){bd=d;b=o}}return b};switch(m.k){
- case"tad":{const t=TAD.find(t=>!S.tad[t.id]&&!t.fol);return t||bld("kinder")}case"libelle":return{x:3950,y:2950};case"gluehw":case"mondmotte":return S.lamp?{x:1100,y:2450}:bld("pilz");case"stern":case"wolkenfalter":return{x:4350,y:750};
+ case"tad":{const t=TAD.find(t=>!S.tad[t.id]&&!t.fol);return t||bld("kinder")}case"libelle":return{x:3950,y:2950};case"gluehw":case"mondmotte":return S.lamp?{x:1100,y:2450}:bld("pilz");case"stern":case"wolkenfalter":return{x:4350,y:750};case"funke":return{x:6100,y:6000};case"kristall":return{x:6400,y:800};case"forge":return bld("schmiede");
  case"medal":case"gold3":return{x:RACES[0].sx,y:RACES[0].sy};case"boss":return ARENA_SPOT;case"north":return bld("biber");case"chest":return CHESTS[0];case"dig":return near(DIGS.filter(d=>!S.dig[d.id]));case"frag":return near(FRAGS.filter(f=>!S.frag[f.id]));
  case"por":return near(PORT.filter(p=>!S.por[p.id]));case"deco":return bld("schreiner");case"c6":return Object.keys(S.frag).length>=4?CHESTS[5]:near(FRAGS.filter(f=>!S.frag[f.id]))}return null}
 function curTarget(){for(const m of misActive()){const t=misTarget(m);if(t)return t}return null}
@@ -1079,7 +1246,7 @@ const RAR=[["Gewöhnlich","#cfcfcf"],["Selten","#5aa8ff"],["Episch","#b06aff"],[
 // Waffen für die Zunge – extrem schwer zu bekommen
 const WPN=[{id:"blitz",n:"Blitzzunge",ic:"bolt",col:"#ffe14a",col2:"#fff6b0",need:8,d:"Ein Treffer springt als Blitz auf bis zu 3 Gegner über und schnappt Fliegen in der Nähe mit."},
  {id:"frost",n:"Frostzunge",ic:"snow",col:"#8fe0ff",col2:"#e6fbff",need:8,d:"Gegner frieren 15 Sekunden ein. Die Zunge reicht 20 % weiter."},
- {id:"stern",n:"Sternenzunge",ic:"comet",col:"#ff9af0",col2:"#fff0ff",need:10,d:"50 % mehr Reichweite und jede Fliege bringt doppelt Münzen.",cond:()=>Object.keys(S.sec||{}).length>=20,how:"Zusätzlich: alle 20 Geheimnisse gefunden"},
+ {id:"stern",n:"Sternenzunge",ic:"comet",col:"#ff9af0",col2:"#fff0ff",need:10,d:"50 % mehr Reichweite und jede Fliege bringt doppelt Münzen.",cond:()=>Object.keys(S.sec||{}).length>=20,how:"Zusätzlich: 20 Geheimnisse gefunden"},
  {id:"drache",n:"Drachenzunge",ic:"dragon",col:"#ff7a3c",col2:"#ffd27a",need:3,d:"Doppelter Schaden am Storch, Wespen bleiben 20 Sekunden betäubt.",cond:()=>(S.bw|0)>=10,how:"Zusätzlich: Storch 10-mal besiegt"}];
 // Kisten: Gewichte der Beute [Gewicht, Art, Wert...]
 const CRATES={
@@ -1149,7 +1316,7 @@ function drawZap(dt){for(let i=ZAP.length-1;i>=0;i--){const z=ZAP[i];z.t-=dt;if(
 
 // ================= Läden und Menüs =================
 const hatIc=id=>({zauber:"galaxy",pilzkappe:"shroom",wikinger:"horn",kristall:"diam",heilig:"sun",sonne:"sun",feder:"wing",helm:"medal",krone:"crown",gaertner:"blossom",zylinder:"tophat",blume:"blossom",pirat:"tophat",mond:"moon",schatz:"chest"})[id]||"sun";
-function openBld(id){if(id==="brett")showMis();else if(id==="schule")showUps();else if(id==="laden")showHats();else if(id==="heim")showHeim();else if(id==="schreiner")showSchreiner();else if(id==="pilz")showPilz();else if(id==="stern")showAlbum();else if(id==="biber")showBiber();
+function openBld(id){if(id==="brett")showMis();else if(id==="schule")showUps();else if(id==="laden")showHats();else if(id==="heim")showHeim();else if(id==="schreiner")showSchreiner();else if(id==="pilz")showPilz();else if(id==="stern")showAlbum();else if(id==="biber")showBiber();else if(id==="kontor")showShop();else if(id==="schmiede")showSchmiede();else if(id==="orakel")showOrakel();
  else if(id==="kinder")openOv(`<h2>${IC("rheart")} Kinderstube</h2><div class="sub">Hier wachsen die Kaulquappen auf. Drei sind ausgebüxt – eine im Nebelsumpf, eine auf der Blumenwiese und eine am Ufer des Großen Teichs. Lauf zu ihnen, dann folgen sie dir hierher.</div><div class="card"><div class="ic">${IC("rheart")}</div><div class="b"><div class="t">Zu Hause: ${Object.keys(S.tad).length} / 3</div><div class="prog"><i style="width:${Object.keys(S.tad).length/3*100}%"></i></div></div></div>`)}
 function showMis(){let h=`<h2>${IC("scroll")} Missionsbrett</h2><div class="sub">Drei Missionen sind gleichzeitig aktiv. Der gelbe Punkt auf der Minikarte zeigt dir den Weg.</div>`;const act=misActive();
  if(S.dq){h+=`<div class="sub" style="margin-top:4px"><b>${IC("glowstar")} Tagesaufgaben</b> · Serie: ${S.dqLast===today()||(S.dqs|0)&&S.dqLast===(()=>{const y=new Date(Date.now()-864e5);return y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate()})()?S.dqs|0:0} ${(S.dqs|0)===1?"Tag":"Tage"} – alle drei schaffen bringt einen Bonus, nach 7 Tagen in Folge gibt es die Sonnenkrone!</div>`;
@@ -1177,7 +1344,7 @@ function showPilz(){let h=`<h2>${IC("shroom")} Pilz-Händler</h2><div class="sub
  for(const it of SHOP2){const full=it.id==="tee"&&(S.inv.tee|0)>=3||it.id==="lamp"&&S.lamp;h+=`<div class="card ${it.id==="lamp"&&S.lamp?"done":""}"><div class="ic">${IC(it.ic)}</div><div class="b"><div class="t">${it.n}${it.id==="tee"?` <span style="opacity:.7">${S.inv.tee|0}/3</span>`:""}</div><div class="d">${it.d}</div></div>${full?IC("okbox"):`<button class="buy ${S.coins>=it.c?"":"dis"}" data-p="${it.id}">${it.c} ${IC("coin")}</button>`}</div>`}
  openOv(h);$("ovB").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const it=SHOP2.find(o=>o.id===b.dataset.p);if(S.coins<it.c)return;if(it.id==="lamp"){if(S.lamp)return;S.lamp=1;toast("Die Laterne leuchtet! Jetzt traut sich Quaxi in den Dunkelwald.")}else if(it.id==="tee"){if((S.inv.tee|0)>=3)return;S.inv.tee=(S.inv.tee|0)+1}else BUF[it.id]=(BUF[it.id]>0?BUF[it.id]:0)+60;S.coins-=it.c;sfx("coin");coinDraw();bufDraw();misCheck();save();showPilz()})}
 function showAlbum(){const ks=Object.keys(FT).filter(k=>!FT[k].ev),got=ks.filter(k=>S.cnt[k]).length;let h=`<h2>${IC("planet")} Sternwarte · Fliegen-Album</h2><div class="sub">Professor Uhu sammelt jede Fliegenart. Seltene Arten leuchten und glitzern – halt die Augen offen! (${got}/${ks.length})</div>`;
- for(const k of ks){const f=FT[k],n=S.cnt[k]|0;const where=k==="regenbogen"?"überall, sehr selten":k==="mondmotte"?"Dunkelwald, nur nachts":k==="wolkenfalter"?"Wolkengipfel, selten":k==="libelle"?"Teich, Wiese, Klippen":k==="gluehw"?"Wald und Sumpf, nachts überall":k==="stern"?"Wolkengipfel":"überall";
+ for(const k of ks){const f=FT[k],n=S.cnt[k]|0;const where=k==="funke"?"Glutberg im Südosten":k==="kristall"?"Kristallhöhen, selten":k==="regenbogen"?"überall, sehr selten":k==="mondmotte"?"Dunkelwald, nur nachts":k==="wolkenfalter"?"Wolkengipfel, selten":k==="libelle"?"Teich, Wiese, Klippen":k==="gluehw"?"Wald und Sumpf, nachts überall":k==="stern"?"Wolkengipfel":"überall";
   h+=`<div class="card ${n?"":"lock"}"><div class="ic"><svg viewBox="0 0 32 32" width="34" height="34"><ellipse cx="11" cy="11" rx="6" ry="3" fill="#e6f5ff" stroke="#2a1a0e" stroke-width="1.5" transform="rotate(-25 11 11)"/><ellipse cx="17" cy="17" rx="9" ry="6" fill="${n?f.c:"#555"}" stroke="#2a1a0e" stroke-width="2"/><circle cx="25" cy="16" r="3" fill="#b02a2a"/></svg></div><div class="b"><div class="t">${n||!f.rare?f.n:"???"}${f.rare?" ✨":""}</div><div class="d">${n?"Gefangen: "+n+" · Wert "+f.v:"Noch nicht gefangen"} · ${where}</div></div></div>`}
  openOv(h)}
 function showBiber(){const ok=S.br.nord;openOv(`<h2>${IC("tools")} Biberbau</h2><div class="sub">Baumeister Bruno nagt den ganzen Tag. Die alte Nordbrücke über den Fluss ist kaputt – für ein paar Münzen repariert er sie.</div>
