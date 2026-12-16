@@ -117,15 +117,18 @@ function ambInit(){
  for(const f of[188,203,231,176]){const o=ctx.createOscillator();o.type="sawtooth";o.frequency.value=f;const am=G(.5,bf);const lf=ctx.createOscillator(),lg=G(.5);lf.frequency.value=5+Math.random()*9;lf.connect(lg);lg.connect(am.gain);o.connect(am);o.start();lf.start();const dr=ctx.createOscillator(),dg=G(f*.03);dr.frequency.value=.3+Math.random()*.5;dr.connect(dg);dg.connect(o.frequency);dr.start()}
  // Wasser
  const wa=ctx.createBiquadFilter();wa.type="lowpass";wa.frequency.value=900;AMB.wa=wa;AMB.wag=G(.0001,ambBus);wa.connect(AMB.wag);loopNoise(wa);
- AMB.birdT=2;AMB.frogT=6;AMB.ps={heap:0,pond:0,wind:.5}}
+ AMB.birdT=2;AMB.frogT=6;AMB.crT=1;AMB.ps={heap:0,pond:0,wind:.5,night:0}}
 function bird(t){const kind=(Math.random()*4)|0,p=pan(ambBus,(Math.random()-.5)*1.6),v=.04+Math.random()*.05;const n=kind===0?3+(Math.random()*4|0):kind===1?2:kind===2?6:4;let tt=t;
  for(let i=0;i<n;i++){const g=G(0,p);const f0=kind===0?2600+Math.random()*600:kind===1?1900:kind===2?3800:3000,f1=kind===1?2900:f0*(1.2+Math.random()*.4),d=kind===2?.05:kind===1?.22:.09;
   g.gain.setValueAtTime(.0001,tt);g.gain.exponentialRampToValueAtTime(v,tt+.015);g.gain.exponentialRampToValueAtTime(.0001,tt+d);const o=osc("sine",f0,tt,tt+d+.02,g);o.frequency.exponentialRampToValueAtTime(f1,tt+d*.8);tt+=d+(kind===2?.03:.06+Math.random()*.08)}}
+function cricket(t,n){const p=pan(ambBus,(Math.random()-.5)*1.8),f=4200+Math.random()*900,v=.012*n;for(let k=0;k<3+(Math.random()*3|0);k++){const tt=t+k*.07,g=G(0,p);env(g,tt,.004,v,.035);osc("sine",f,tt,tt+.05,g)}}
+function owl(t){const p=pan(ambBus,(Math.random()-.5)*1.4);[[0,.35],[.5,.6]].forEach(([d,l])=>{const tt=t+d,g=G(0,p);g.gain.setValueAtTime(.0001,tt);g.gain.exponentialRampToValueAtTime(.035,tt+.06);g.gain.exponentialRampToValueAtTime(.0001,tt+l);const o=osc("sine",380,tt,tt+l+.05,g);o.frequency.exponentialRampToValueAtTime(330,tt+l)})}
 function farFrog(t){const p=pan(ambBus,(Math.random()-.5)*1.8);for(let k=0;k<2+(Math.random()*2|0);k++){const tt=t+k*.32,g=G(0,p),fl=ctx.createBiquadFilter();fl.type="lowpass";fl.frequency.value=700;fl.connect(g);env(g,tt,.02,.035,.16);const o=osc("sawtooth",130+Math.random()*30,tt,tt+.2,fl);o.frequency.exponentialRampToValueAtTime(95,tt+.15)}}
 function ambTick(){if(!ctx||ctx.state!=="running")return;const T=ctx.currentTime,P=AMB.ps;
  AMB.wg.gain.setTargetAtTime(.035+.03*Math.sin(T*.13)*Math.sin(T*.07)+.02*P.wind,T,1.2);AMB.wf.frequency.setTargetAtTime(380+160*Math.sin(T*.11),T,1.5);
  AMB.fg.gain.setTargetAtTime(.0001+.05*P.heap,T,.4);AMB.wag.gain.setTargetAtTime(.0001+.05*P.pond,T,.5);AMB.wa.frequency.setTargetAtTime(700+Math.random()*700,T,.1);
- AMB.birdT-=.25;if(AMB.birdT<=0){AMB.birdT=2+Math.random()*7;bird(T+.05)}
+ AMB.birdT-=.25;if(AMB.birdT<=0){AMB.birdT=2+Math.random()*7;if(Math.random()>P.night)bird(T+.05);else if(Math.random()<.18)owl(T+.05)}
+ if(P.night>.3){AMB.crT-=.25;if(AMB.crT<=0){AMB.crT=.5+Math.random()*1.5;cricket(T+.02,P.night)}}
  AMB.frogT-=.25;if(AMB.frogT<=0){AMB.frogT=6+Math.random()*12;farFrog(T+.05)}}
 // ---------- Effekte (passen zur Tonart des laufenden Songs) ----------
 function key(){return SONGS[M.song].root}
