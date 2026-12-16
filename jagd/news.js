@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+ {id:30,d:"16.12.2026",g:"jagd",t:"Talent-Pfade",p:["Bei den Upgrades gibt es jetzt 4 Pfade mit 235 Stufen","Waage, Nest, Glück und – nach dem ersten Berg – die Meister-Zunge","Neue Talente schalten sich frei, wenn du die vorherigen ausbaust","Die Talente bleiben auch bei einer Wiedergeburt"]},
  {id:29,d:"16.12.2026",g:"beide",t:"Spielauswahl im Startmenü",p:["Quaxis Abenteuer steht jetzt gut sichtbar direkt unter „Spielen“","Die Karte zeigt deine Froschstufe, entdeckte Gebiete und Münzen","Im Querformat ist das Startmenü nicht mehr oben abgeschnitten"]},
  {id:28,d:"16.12.2026",g:"welt",t:"Joystick und obere Leiste",p:["Der Joystick kann nicht mehr hängen bleiben – auch nicht bei verlorenen Fingern oder Wechsel der App","Laden-, Karten- und Menü-Knopf verdecken keine Herzen mehr","Die Uhr steht jetzt unter der Minikarte","Meldungen und Banner rutschen automatisch unter die Leiste"]},
  {id:27,d:"16.12.2026",g:"welt",t:"Froschstufen und Talent-Pfade",p:["Quaxi sammelt jetzt Erfahrung und steigt bis Stufe 60 auf – tipp oben links auf die Stufe","Jede Stufe bringt einen Talentpunkt für drei Pfade: Jäger, Springer und Sammler","18 Talente, z. B. Fliegen-Magnet, Glückstreffer, Dreifachsprung, Doppelzunge und Schwarmruf","Bisherige Fänge zählen schon als Erfahrung"]},

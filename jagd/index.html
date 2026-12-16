@@ -197,6 +197,21 @@ const UPS=[
  ["auto","🤖","Auto-Zunge","Schnappt von selbst – auch wenn du weg bist (halb so schnell)",5000,2.3,10],
  ["belly","🧠","Schlauer Frosch","+8 % Erfahrung pro Stufe",300,1.9,15],
  ["bag","🎒","Großer Sack","+40 % mehr Fliegen pro Gang zur Spinnen-Waage",150,1.85,25]];
+const TAL=[
+ ["wg","⚖️","Waage-Pfad","w1","Schwere Waage","+3 % Münzen beim Wiegen pro Stufe",2000,1.35,40,null],
+ ["wg","✨","Waage-Pfad","w2","Glitzer-Auge","+4 % Chance auf Splitter pro Stufe",5000,1.45,25,["w1",5]],
+ ["ns","🪺","Nest-Pfad","n1","Warmes Nest","Eier schlüpfen 2 % früher pro Stufe",3000,1.4,30,null],
+ ["ns","🥚","Nest-Pfad","n2","Ei-Spürnase","+5 % Chance auf ein Ei pro Stufe",4000,1.45,20,["n1",5]],
+ ["gl","🎉","Glücks-Pfad","l1","Ereignis-Riecher","Überraschungen kommen 2 % öfter pro Stufe",2500,1.4,30,null],
+ ["gl","🧠","Glücks-Pfad","l2","Weiser Frosch","+2 % Erfahrung pro Stufe",3500,1.38,40,["l1",5]],
+ ["ms","👑","Meister-Pfad","m1","Meister-Zunge","+2 % Fliegen pro Bissen pro Stufe",1e6,1.3,50,["berg",1]]];
+const TL=k=>((G.tal||{})[k])|0;
+const talCost=t=>Math.round(t[6]*Math.pow(t[7],TL(t[3])));
+function talLock(t){const r=t[9];if(!r)return"";if(r[0]==="berg")return(G.mbest|0)>=r[1]?"":"Erst nach dem ersten ganzen Berg";const o=TAL.find(x=>x[3]===r[0]);return TL(r[0])>=r[1]?"":"Erst "+o[4]+" auf Stufe "+r[1]}
+function drawTal(){let h=`<div style="margin:14px 0 6px;font-weight:900;font-size:15px">🌳 Talent-Pfade <small style="font-weight:600;opacity:.75">– ${TAL.reduce((a,t)=>a+TL(t[3]),0)} / ${TAL.reduce((a,t)=>a+t[8],0)} Stufen</small></div>`;let last="";
+ for(const t of TAL){if(t[0]!==last){last=t[0];h+=`<div style="margin:10px 0 4px;font-weight:800;font-size:13px;opacity:.85">${t[1]} ${t[2]}</div>`}const l=TL(t[3]),mx=l>=t[8],c=talCost(t),lk=talLock(t);
+  h+=`<div class="up"${lk?' style="opacity:.55"':""}><div class="ic">${lk?"🔒":t[1]}</div><div class="t"><b>${t[4]} · Stufe ${l}/${t[8]}</b><small>${lk||t[5]}</small></div><button class="buy" data-tal="${t[3]}" ${mx||lk||G.coins<c?"disabled":""}>${mx?"MAX":"🪙 "+fmt(c)}</button></div>`}
+ return h}
 const upFx=(k,l)=>{const f=(v,d)=>v.toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d});switch(k){
  case"tspeed":return f(.5/(1+l*.05),2)+" s Pause";case"count":return"×"+f(1+l*.05,2)+" Fliegen";case"bag":{let F=0;try{F=toolNow().F}catch(e){}return Math.max(Math.round(40*Math.pow(1.4,l)),Math.ceil(F*25))+" Fliegen"}
  case"move":return f(4.2+l*.45,1)+" m/s";case"magnet":return"+"+(l*10)+" % Münzen";case"auto":return l?"alle "+f(Math.max(2.5,8.5-l*.6),1)+" s":"aus";
@@ -476,7 +491,7 @@ function eatFly(f){const W=WORLDS[G.world];const mult=W.mult*(1+(G.lvl-1)*.05)*(
  killFly(f);hud();save()}
 let comboN=0,comboT=0;function combo(){comboN=comboT>0?comboN+1:1;comboT=2.6;const el=$("combo");if(comboN>1){el.textContent="Combo x"+comboMul().toFixed(1);el.style.opacity=1}}
 const comboMul=()=>Math.min(3,1+(comboN-1)*.1);
-function addXp(x){if(evOn("xp"))x*=2;G.xp+=x;let up=false;while(G.xp>=need(G.lvl)){G.xp-=need(G.lvl);G.lvl++;up=true}if(up){sLevel();toast("⭐ Level "+G.lvl+"!");if(typeof lvGrant==="function")lvGrant();burst(frog.position.clone().setY(2),0xffe066,30)}}
+function addXp(x){if(evOn("xp"))x*=2;x*=1+.02*TL("l2");G.xp+=x;let up=false;while(G.xp>=need(G.lvl)){G.xp-=need(G.lvl);G.lvl++;up=true}if(up){sLevel();toast("⭐ Level "+G.lvl+"!");if(typeof lvGrant==="function")lvGrant();burst(frog.position.clone().setY(2),0xffe066,30)}}
 /* ================= Effekte & HUD ================= */
 const fmt=n=>n>=1e9?(n/1e9).toFixed(1)+" Mrd":n>=1e6?(n/1e6).toFixed(1)+" Mio":n>=1e4?Math.round(n/1e3)+"k":String(Math.round(n));
 function floatTxt(p,t,c){const v=p.clone().project(cam);const d=document.createElement("div");d.className="ft";d.textContent=t;d.style.color=c||"#fff";d.style.left=((v.x+1)/2*innerWidth)+"px";d.style.top=((1-v.y)/2*innerHeight)+"px";$("fx").appendChild(d);setTimeout(()=>d.remove(),1150)}
@@ -491,8 +506,9 @@ function hud(){const W=WORLDS[G.world];$("coins").innerHTML='<i class="cn"></i>'
 function openDlg(id){document.querySelectorAll(".dlg").forEach(d=>d.classList.remove("on"));$(id).classList.add("on");paused=true}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{b.closest(".dlg").classList.remove("on");paused=false});
 document.querySelectorAll(".dlg").forEach(d=>d.addEventListener("pointerdown",e=>{if(e.target===d){d.classList.remove("on");paused=false}}));
-function drawUps(){$("upList").innerHTML=UPS.map(u=>{const l=U(u[0]),mx=l>=u[6],c=upCost(u);return`<div class="up"><div class="ic">${u[1]}</div><div class="t"><b>${u[2]} · Stufe ${l}/${u[6]}</b><small>${u[3]}</small><span class="uv">${mx?upFx(u[0],l)+" · ganz ausgebaut":upFx(u[0],l)+"  →  "+upFx(u[0],l+1)}</span></div><button class="buy" data-u="${u[0]}" ${mx||G.coins<c?"disabled":""}>${mx?"MAX":"🪙 "+fmt(c)}</button></div>`}).join("");
- $("upList").querySelectorAll(".buy").forEach(b=>b.onclick=()=>{const u=UPS.find(x=>x[0]===b.dataset.u),c=upCost(u);if(G.coins<c||U(u[0])>=u[6])return;G.coins-=c;G.up[u[0]]=U(u[0])+1;beep(660,.12,"triangle",.12);setTimeout(()=>beep(990,.16,"triangle",.1),90);burst(frog.position.clone().setY(2),0x7be36b,16);hud();save();drawUps();if(G.tut<3){G.tut=3;coach()}})}
+function drawUps(){$("upList").innerHTML=UPS.map(u=>{const l=U(u[0]),mx=l>=u[6],c=upCost(u);return`<div class="up"><div class="ic">${u[1]}</div><div class="t"><b>${u[2]} · Stufe ${l}/${u[6]}</b><small>${u[3]}</small><span class="uv">${mx?upFx(u[0],l)+" · ganz ausgebaut":upFx(u[0],l)+"  →  "+upFx(u[0],l+1)}</span></div><button class="buy" data-u="${u[0]}" ${mx||G.coins<c?"disabled":""}>${mx?"MAX":"🪙 "+fmt(c)}</button></div>`}).join("")+drawTal();
+ $("upList").querySelectorAll(".buy[data-tal]").forEach(b=>b.onclick=()=>{const t=TAL.find(x=>x[3]===b.dataset.tal);if(!t)return;const c=talCost(t);if(G.coins<c||TL(t[3])>=t[8]||talLock(t))return;G.coins-=c;G.tal=G.tal||{};G.tal[t[3]]=TL(t[3])+1;beep(660,.12,"triangle",.12);setTimeout(()=>beep(1180,.16,"triangle",.1),90);burst(frog.position.clone().setY(2),0xffd54a,16);hud();save();drawUps()});
+ $("upList").querySelectorAll(".buy[data-u]").forEach(b=>b.onclick=()=>{const u=UPS.find(x=>x[0]===b.dataset.u),c=upCost(u);if(G.coins<c||U(u[0])>=u[6])return;G.coins-=c;G.up[u[0]]=U(u[0])+1;beep(660,.12,"triangle",.12);setTimeout(()=>beep(990,.16,"triangle",.1),90);burst(frog.position.clone().setY(2),0x7be36b,16);hud();save();drawUps();if(G.tut<3){G.tut=3;coach()}})}
 $("bUp").onclick=()=>{drawUps();openDlg("dUp")};
 function drawWorlds(){$("wList").innerHTML=WORLDS.map((w,i)=>{const lock=i>=G.unl;return`<div class="wd ${i===G.world?"cur":""} ${lock?"lock":""}" data-w="${i}" style="background:linear-gradient(90deg,#${new T.Color(w.gr[0]).getHexString()}cc,#${new T.Color(w.sky[0]).getHexString()}99)"><div class="ic">${lock?"🔒":w.ic}</div><div class="t"><b>Welt ${i+1}: ${w.n}</b><small>${lock?"Besiege den Boss von Welt "+i:"Fliegen x"+fmt(w.mult)+" wert · "+(G.boss[i]?"✅ gemeistert":(G.wprog[i]|0)+"/"+w.goal+" gefangen")}</small></div></div>`}).join("");
  $("wList").querySelectorAll(".wd").forEach(d=>d.onclick=()=>{const i=+d.dataset.w;if(i>=G.unl)return;$("dWorld").classList.remove("on");paused=false;travel(i)})}
@@ -886,7 +902,7 @@ function needleReset(){needle.visible=false;G.hp.rev=0}
 const nArrow=new T.Mesh(new T.ConeGeometry(.35,1,16),new T.MeshBasicMaterial({color:0xffd54a,transparent:true,opacity:.85,depthTest:false}));nArrow.geometry.rotateX(Math.PI/2);nArrow.renderOrder=5;nArrow.visible=false;scene.add(nArrow);
 // Werkzeug & Schlag
 function toolBest(){let b=null;for(const r of ITEMS){if(G.items[r[0]]&&r[5]==="werkzeug")b=IT[r[0]]}return b}
-function toolNow(){const t=toolBest();return{t,R:t?t.ef.tr:.9,F:(t&&t.ef.fp?t.ef.fp:1)*(1+U("count")*.05)*(1+secN()*.02)*(1+.1*(G.rbp|0))}}
+function toolNow(){const t=toolBest();return{t,R:t?t.ef.tr:.9,F:(t&&t.ef.fp?t.ef.fp:1)*(1+U("count")*.05)*(1+secN()*.02)*(1+.1*(G.rbp|0))*(1+.02*TL("m1"))}}
 function toolNext(){let i=0;for(let k=0;k<ITEMS.length;k++){if(G.items[ITEMS[k][0]])i=k+1}return ITEMS[i]?ITEMS[i][0]:null}
 const mtBase=n=>mtInfo(n).fl*Math.pow(1.6,n);
 const cpf=()=>((G.rush||0)>Date.now()?2:1)*Math.pow(1.6,G.hp?G.hp.n:0)*(1+(G.lvl-1)*.01)*(1+IS("coin")+U("magnet")*.1)*(1+petB());
@@ -1101,7 +1117,7 @@ function pkMake(fl,coin,f){const g=new T.Group();const n=Math.min(14,3+Math.roun
  for(let i=0;i<n;i++){const s=new T.Mesh(new T.SphereGeometry(.09+Math.random()*.05,8,6),m);s.position.set((Math.random()-.5)*.45,Math.random()*.25,(Math.random()-.5)*.45);g.add(s)}
  const p=new T.Vector3(-2.6,.85,0);STN.localToWorld(p);g.position.copy(p);scene.add(g);PK.push({g,fl,coin,f,t:0,st:0})}
 function fmtG(fl){const g=fl*.012;return g>=1000?(g/1000).toFixed(2).replace(".",",")+" kg":g.toFixed(2).replace(".",",")+" g"}
-function bagDrop(){if(!G.bag)return;const fl=G.bag;G.bag=0;const f=.9+Math.random()*.2;const coin=Math.max(1,Math.round(fl*cpf()*f*(evOn("waage")?1.5:1)));G.wq.push([fl,coin,+f.toFixed(3)]);pkMake(fl,coin,f);beep(300,.12,"triangle",.1);save();hud()}
+function bagDrop(){if(!G.bag)return;const fl=G.bag;G.bag=0;const f=.9+Math.random()*.2;const coin=Math.max(1,Math.round(fl*cpf()*f*(evOn("waage")?1.5:1)*(1+.03*TL("w1"))));G.wq.push([fl,coin,+f.toFixed(3)]);pkMake(fl,coin,f);beep(300,.12,"triangle",.1);save();hud()}
 function wqPay(i){const q=G.wq[i];if(!q)return;G.wq.splice(i,1);G.coins+=q[1];G.caught+=0;save();hud()}
 // Pakete aus einem alten Spielstand (Seite zu, bevor gewogen wurde) sofort auszahlen
 setTimeout(()=>{if(G.wq.length){let c=0;for(const q of G.wq)c+=q[1];G.coins+=c;G.wq=[];toast("⚖️ Offene Ladung gewogen: +"+fmt(c)+" 🪙");save();hud()}},1500);
@@ -1181,8 +1197,8 @@ for(const m of MACH)if(G.mach[m[0]])machBuild(m[0]);
 const PETS=[["kaefer","🐞","Punkt-Käfer",0,.0025],["schnecke","🐌","Schleich-Schnecke",0,.0025],["grille","🦗","Zirp-Grille",0,.0025],["libelle","🪽","Flitz-Libelle",1,.005],["gluehw","✨","Glüh-Würmchen",1,.005],["goldk","🪲","Gold-Käfer",2,.01]];
 const PRAR=["gewöhnlich","selten","legendär"],PW=[30,8,2];
 function petB(){const o=G.pets;if(!o)return 0;let b=0;for(const q of PETS)if(o[q[0]])b+=q[4];return Math.min(.02,b)}
-function eggNeed(){let n=0;for(const k in (G.pets||{}))n+=G.pets[k]|0;return Math.round(5000*(1+.5*Math.min(n,20)))}
-function eggStep(fl,pos){const e=G.egg=G.egg||{has:0,p:0};if(e.has&&evOn("ei"))e.p+=Math.round(eggNeed()*.25);if(!e.has){if(evOn("ei")||Math.random()<1/40){e.has=1;e.p=0;toast("🥚 Ein Ei lag in der Waagschale! Wiege noch "+fmt(eggNeed())+" Fliegen, dann schlüpft es.");try{floatTxt(pos.clone().setY(pos.y+3),"🥚 Ei!","#fff2d2")}catch(_){}}return}
+function eggNeed(){let n=0;for(const k in (G.pets||{}))n+=G.pets[k]|0;return Math.round(5000*(1+.5*Math.min(n,20))/(1+.02*TL("n1")))}
+function eggStep(fl,pos){const e=G.egg=G.egg||{has:0,p:0};if(e.has&&evOn("ei"))e.p+=Math.round(eggNeed()*.25);if(!e.has){if(evOn("ei")||Math.random()<(1+.05*TL("n2"))/40){e.has=1;e.p=0;toast("🥚 Ein Ei lag in der Waagschale! Wiege noch "+fmt(eggNeed())+" Fliegen, dann schlüpft es.");try{floatTxt(pos.clone().setY(pos.y+3),"🥚 Ei!","#fff2d2")}catch(_){}}return}
  e.p+=fl;if(e.p<eggNeed())return;e.has=0;e.p=0;let r=Math.random()*PETS.reduce((t,q)=>t+PW[q[3]],0),pk=PETS[0];for(const q of PETS){r-=PW[q[3]];if(r<0){pk=q;break}}
  G.pets=G.pets||{};const neu=!G.pets[pk[0]];G.pets[pk[0]]=(G.pets[pk[0]]|0)+1;
  if(neu){toast(pk[1]+" Geschlüpft: "+pk[2]+" ("+PRAR[pk[3]]+")! Begleiter-Bonus jetzt +"+(petB()*100).toFixed(2).replace(".",",")+" %")}
@@ -1199,12 +1215,12 @@ function evOn(id){const e=G.ev;return !!(e&&e.id===id&&(G.st.play|0)<e.end)}
 function evBar(){let b=$("evBar");const e=G.ev,pl=G.st.play|0;if(!e||!e.id||pl>=e.end){if(b)b.style.display="none";return}
  if(!b){b=document.createElement("div");b.id="evBar";b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 160px);z-index:30;pointer-events:none;background:rgba(40,25,70,.82);color:#fff2d2;border:1px solid #ffd54a;border-radius:14px;padding:4px 12px;font:800 13px Nunito,sans-serif;white-space:nowrap";document.body.appendChild(b)}
  const d=EV[e.id],r=e.end-pl;b.style.display=document.body.classList.contains("inmenu")?"none":"block";b.innerHTML=d[0]+" "+d[1]+" · "+Math.floor(r/60)+":"+String(r%60).padStart(2,"0");try{QXI.deco&&QXI.deco(b)}catch(_){}}
-function evStart(id){const d=EV[id];if(!d)return;const pl=G.st.play|0;G.ev={id,end:pl+d[3],nxt:pl+d[3]+600+Math.floor(Math.random()*360),n:((G.ev&&G.ev.n)|0)+1};G.evc=G.evc||{};G.evc[id]=(G.evc[id]|0)+1;toast(d[0]+" "+d[1]+"! "+d[2]);try{beep(880,.12,"triangle",.1);setTimeout(()=>beep(1320,.16,"triangle",.09),120)}catch(_){}try{dispatchEvent(new CustomEvent("qxev",{detail:{id,on:true}}))}catch(_){}save();evBar()}
+function evStart(id){const d=EV[id];if(!d)return;const pl=G.st.play|0;G.ev={id,end:pl+d[3],nxt:pl+d[3]+Math.round((600+Math.floor(Math.random()*360))/(1+.02*TL("l1"))),n:((G.ev&&G.ev.n)|0)+1};G.evc=G.evc||{};G.evc[id]=(G.evc[id]|0)+1;toast(d[0]+" "+d[1]+"! "+d[2]);try{beep(880,.12,"triangle",.1);setTimeout(()=>beep(1320,.16,"triangle",.09),120)}catch(_){}try{dispatchEvent(new CustomEvent("qxev",{detail:{id,on:true}}))}catch(_){}save();evBar()}
 function evTick(){const pl=G.st.play|0;let e=G.ev;if(!e){e=G.ev={id:"",end:0,nxt:pl+300}}
  if(e.id&&pl>=e.end){const id=e.id;e.id="";try{dispatchEvent(new CustomEvent("qxev",{detail:{id,on:false}}))}catch(_){}toast(EV[id][0]+" "+EV[id][1]+" ist vorbei.")}
  if(!e.id&&pl>=e.nxt&&G.hp&&!G.hp.done){const ks=Object.keys(EV);evStart(ks[Math.floor(Math.random()*ks.length)])}evBar()}
 // --- Waage-Rekorde ---
-function wRec(fl,pos){const w=G.wrec=G.wrec||{max:0,n:0,tot:0};w.n++;w.tot+=fl;{const ev=(typeof evOn==="function"&&evOn("waage"))?2:1;if(Math.random()<ev/1500){G.shg=(G.shg|0)+1;toast("🏅 Ein GOLD-Splitter lag in der Waage! Ganz selten!");try{floatTxt(pos.clone().setY(pos.y+2.8),"🏅 Gold-Splitter!","#ffd54a")}catch(e){}}else if(Math.random()<ev/80){G.shd=(G.shd|0)+1;toast("✨ Glitzer-Splitter gefunden! ("+G.shd+")");try{floatTxt(pos.clone().setY(pos.y+2.8),"✨ Splitter","#bfe8ff")}catch(e){}}}if(fl>w.max){const first=!w.max;w.max=fl;if(!first&&w.n>3){toast("🏆 Neuer Waage-Rekord: "+fmtG(fl)+"!");try{floatTxt(pos.clone().setY(pos.y+2.4),"🏆 Rekord!","#ffd54a")}catch(e){}}}}
+function wRec(fl,pos){const w=G.wrec=G.wrec||{max:0,n:0,tot:0};w.n++;w.tot+=fl;{const ev=(typeof evOn==="function"&&evOn("waage"))?2:1;if(Math.random()<ev*(1+.04*TL("w2"))/1500){G.shg=(G.shg|0)+1;toast("🏅 Ein GOLD-Splitter lag in der Waage! Ganz selten!");try{floatTxt(pos.clone().setY(pos.y+2.8),"🏅 Gold-Splitter!","#ffd54a")}catch(e){}}else if(Math.random()<ev*(1+.04*TL("w2"))/80){G.shd=(G.shd|0)+1;toast("✨ Glitzer-Splitter gefunden! ("+G.shd+")");try{floatTxt(pos.clone().setY(pos.y+2.8),"✨ Splitter","#bfe8ff")}catch(e){}}}if(fl>w.max){const first=!w.max;w.max=fl;if(!first&&w.n>3){toast("🏆 Neuer Waage-Rekord: "+fmtG(fl)+"!");try{floatTxt(pos.clone().setY(pos.y+2.4),"🏆 Rekord!","#ffd54a")}catch(e){}}}}
 // --- Geheim-Waffe finden ---
 function secGive(why){const free=SECRET.filter(s=>!G.sec[s[0]]);if(!free.length){const c=Math.round(mtVal()*.02);G.coins+=c;toast("🗝️ "+why+": +"+fmt(c)+" 🪙");return}
  const s=free[(Math.random()*free.length)|0];G.sec[s[0]]=1;burst(frog.position.clone().setY(frog.position.y+2),0xb47bff,70);beep(523,.2,"triangle",.12);setTimeout(()=>beep(784,.2,"triangle",.12),150);setTimeout(()=>beep(1046,.35,"triangle",.12),300);
@@ -1311,7 +1327,7 @@ function spiderAnim(dt){const sp=STN&&STN.userData.spider;if(!sp||!sp.userData.l
 // Menüknopf für die Grafik
 {const s2=$("dMenu").querySelector(".sheet");const b=document.createElement("button");b.className="mb s";b.style.cssText="width:100%;margin-bottom:8px";const nm=["Auto","Niedrig","Mittel","Hoch"];
  const lab=()=>{b.textContent="🎨 Grafik: "+nm[G.gfx|0]+((G.gfx|0)?"":" ("+nm[gfxLvl()]+")")};lab();b.onclick=()=>{G.gfx=((G.gfx|0)+1)%4;if(!G.gfx)G.gfxA=0;gfxApply();lab();save()};s2.insertBefore(b,$("mSnd"));$("bMenu").addEventListener("click",lab)}
-window.QXJ={R,wRec,tdAdd,tdKey,rbGain,rbDo,toolNow,GLS,goalCheck,EV,evOn,evStart,evTick,svGuard,needleCheck,petB,eggStep,eggNeed,PETS,scene,STN:typeof STN!=="undefined"?STN:null,bagDrop,bagCap,heapTake,machStep,secGive,SECRET,MACH,STN,PK,dropPt,achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
+window.QXJ={R,TAL,TL,talCost,talLock,drawTal,drawUps,wRec,tdAdd,tdKey,rbGain,rbDo,toolNow,GLS,goalCheck,EV,evOn,evStart,evTick,svGuard,needleCheck,petB,eggStep,eggNeed,PETS,scene,STN:typeof STN!=="undefined"?STN:null,bagDrop,bagCap,heapTake,machStep,secGive,SECRET,MACH,STN,PK,dropPt,achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
 </script>
 <script src="places.js"></script>
 <script src="places2.js"></script>
