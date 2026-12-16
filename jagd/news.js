@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:49,d:"16.12.",g:"jagd",t:"Ereignis-Relikte",p:["3 neue Relikte, die man nur während eines Überraschungs-Ereignisses finden kann","Goldener Spinnfaden beim Waage-Glückstag, Wunder-Nest beim Ei-Fieber, Blitz-Feder beim Zungen-Rausch","Läuft ein Ereignis, steht in der Sammlung „jetzt findbar!“"]},
 {id:48,d:"16.12.",g:"welt",t:"Die Welt ist viel größer",x:"Fünf neue Gebiete: Frostfjord, Blütental mit Koi-Teich, Sonnenwüste mit Oase, Korallenküste und Alte Ruinen. Überall streifen jetzt Gegner umher – Käfer, Spinnen, Schnecken, Krabben und Skorpione. Dazu neue Portale und fünf neue goldene Fliegen."},
 {id:47,d:"16.12.",g:"jagd",t:"Neu: Relikt-Sammlung 💠",p:["Beim Fliegen-Fressen findest du ganz selten Relikte: Selten, Episch, Legendär und Mythisch","Jedes Relikt gibt dir für immer einen kleinen Bonus, auch nach der Wiedergeburt","12 Monats-Relikte gibt es nur in ihrem Monat – im Dezember das Schneeflocken-Amulett","Zu sehen unter Erfolge, mit 3 neuen Erfolgen"]},
  {id:46,d:"16.12.2026",g:"welt",t:"Fische und ein Hai!",p:["In allen Teichen, Seen, Sümpfen und im Meer schwimmen jetzt Fische – sie flüchten, wenn du kommst","Springende Fische kannst du mit der Zunge schnappen – das gibt Münzen","Im Meer am Sonnenstrand lauert ein Hai: raus aus dem Wasser oder triff ihn, wenn er springt!"]},
