@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+ {id:21,d:"16.12.2026",g:"welt",t:"Zunge trifft Gegner und Tagesaufgaben",p:["Die Zunge zielt jetzt automatisch auf angreifende Wespen und springende Hechte","Rotes ! und Zielring zeigen, wann du zuschlagen kannst","Jeden Tag 3 neue Tagesaufgaben – alle geschafft gibt Bonus-Münzen","7 Tage in Folge: die neue Sonnenkrone"]},
  {id:20,d:"16.12.2026",g:"jagd",t:"Funkel-Feuerwerk",p:["Glitzer-Splitter gefunden? Es funkelt und klingelt","Gold-Splitter: großes Gold-Feuerwerk mit Fanfare","Nach der Wiedergeburt begrüßt dich ein Blätterregen"]},
  {id:19,d:"16.12.2026",g:"jagd",t:"Glitzer-Splitter an der Waage",p:["Beim Wiegen liegt manchmal ein Glitzer-Splitter in der Waage","Ganz selten ist es sogar ein Gold-Splitter","Wer genug sammelt, bekommt neue Frosch-Farben: Spiegel, Sterne und Glanz","Deine Splitter siehst du im Laden bei den Waage-Rekorden"]},
  {id:18,d:"16.12.2026",g:"welt",t:"Schönerer Boden und schlanke Missionsleiste",p:["Dichteres Gras mit geschwungenen Halmen und Farbflecken","Wege mit Grasrändern und Kieseln, Teiche mit nassem Sand, Ufersteinen und Lichtspiegelungen","Missionsleiste zeigt nur noch die wichtigste Mission – antippen klappt alle auf"]},
