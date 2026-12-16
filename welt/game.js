@@ -13,8 +13,17 @@ const INK="#2a1a0e";
 // ================= Spielstand =================
 const KEY="quaxiabenteuer1";
 const DEF={v:1,x:520,y:560,coins:0,flies:0,cnt:{},up:{},hats:{},hat:"",mis:{},mp:{},gold:{},tad:{},por:{dorf:1},cp:520,deco:{},day:"",streak:0,inv:{},snd:1,mus:1,t0:Date.now()};
-let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||"null")||{})}catch(e){S=Object.assign({},DEF)}
-let saveT=0;function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+// Speichern doppelt abgesichert: Hauptplatz + Sicherungsplatz, beim Laden wird der neuere gültige genommen.
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,"+").replace(/_/g,"/")))));
+function okSave(o){return o&&typeof o==="object"&&typeof o.coins==="number"&&isFinite(o.coins)&&typeof o.flies==="number"}
+function readKey(k){try{const o=JSON.parse(localStorage.getItem(k)||"null");return okSave(o)?o:null}catch(e){return null}}
+let S;{const a=readKey(KEY),b=readKey(KEY+"_b");let best=a&&b?((b.ts||0)>(a.ts||0)?b:a):(a||b);S=Object.assign({},DEF,best||{});
+ for(const k of["cnt","up","hats","mis","mp","gold","tad","por","deco","inv"])if(!S[k]||typeof S[k]!=="object")S[k]={}}
+let saveT=0,bakT=0;function save(){S.ts=Date.now();try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);if(Date.now()-bakT>20000){bakT=Date.now();localStorage.setItem(KEY+"_b",j)}}catch(e){}}
+// Spielstand aus einem Link (#qw=...) übernehmen
+(function(){const m=/[#&]qw=([A-Za-z0-9_-]+)/.exec(location.hash);if(!m)return;try{const o=dec(m[1]);if(okSave(o)){const cur=S.flies|0;if(cur<=(o.flies|0)||confirm("Dieser Spielstand-Link hat weniger Fortschritt als dein jetziger Spielstand. Trotzdem übernehmen?")){S=Object.assign({},DEF,o);save();localStorage.setItem(KEY+"_b",JSON.stringify(S))}}}catch(e){}history.replaceState(null,"",location.pathname+location.search)})();
+function saveLink(){save();return location.origin+location.pathname+"#qw="+enc(S)}
 // ================= Welt =================
 const WL=13600,STEP=8,N=Math.ceil(WL/STEP)+2,GH=new Float32Array(N);
 const ZONES=[
@@ -232,9 +241,19 @@ const PT=[];function pop(x,y,c,n,sp){for(let i=0;i<(n||10);i++){const a=Math.ran
 function splash(x,y){for(let i=0;i<14;i++){PT.push({x:x+(Math.random()-.5)*30,y,vx:(Math.random()-.5)*160,vy:-150-Math.random()*250,t:.7,c:"#cfefff",r:2+Math.random()*3})}sfx("splash")}
 const FTX=[];function floatTxt(x,y,t,c){FTX.push({x,y,t,c:c||"#ffd75a",life:1.1})}
 // ================= Eingabe =================
-function bindBtn(id,k){const b=$(id);const on=e=>{e.preventDefault();e.stopPropagation();IN[k]=1;if(k==="j")IN.jp=1;if(k==="t")tongueAuto();b.classList.add("on");ac()};const off=e=>{e&&e.preventDefault();IN[k]=0;b.classList.remove("on")};
- b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointercancel",off);b.addEventListener("pointerleave",off)}
-bindBtn("bL","l");bindBtn("bR","r");bindBtn("bJ","j");bindBtn("bT","t");
+// Tasten: Zeiger wird festgehalten, damit ein leicht verrutschter Finger nicht mehr loslässt
+function bindBtn(id,k){const b=$(id);let pid=null;const on=e=>{e.preventDefault();e.stopPropagation();ac();if(pid!==null)return;pid=e.pointerId;try{b.setPointerCapture(pid)}catch(_){}if(!IN[k]&&k==="j")IN.jp=1;if(k==="t")tongueAuto();IN[k]=1;b.classList.add("on")};
+ const off=e=>{if(e.pointerId!==pid)return;pid=null;IN[k]=0;b.classList.remove("on")};
+ b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointercancel",off);b.addEventListener("lostpointercapture",off)}
+bindBtn("bJ","j");bindBtn("bT","t");
+// Laufen: links/rechts-Tasten UND ein unsichtbares Wisch-Feld links unten. Man kann zwischen den Tasten rutschen.
+let mvP=null;const touchDev=matchMedia("(pointer:coarse)").matches||("ontouchstart" in window);
+function mvSet(d){IN.l=d<0?1:0;IN.r=d>0?1:0;$("bL").classList.toggle("on",d<0);$("bR").classList.toggle("on",d>0)}
+function mvMove(e){if(!mvP||e.pointerId!==mvP.id)return;let d=0;if(mvP.btn){const a=$("bL").getBoundingClientRect(),b=$("bR").getBoundingClientRect();d=e.clientX<(a.right+b.left)/2?-1:1}else{const dx=e.clientX-mvP.x0;d=Math.abs(dx)>12?Math.sign(dx):0;if(Math.abs(dx)>60)mvP.x0=e.clientX-Math.sign(dx)*60}mvSet(d)}
+function mvDown(e,el,btn){e.preventDefault();e.stopPropagation();ac();if(mvP)return;mvP={id:e.pointerId,x0:e.clientX,btn};try{el.setPointerCapture(e.pointerId)}catch(_){}mvMove(e)}
+function mvUp(e){if(!mvP||e.pointerId!==mvP.id)return;mvP=null;mvSet(0)}
+{const els=[[$("bL"),1],[$("bR"),1]];if(touchDev){const pad=document.createElement("div");pad.id="pad";pad.style.cssText="position:fixed;left:0;bottom:0;width:44vw;height:52vh;z-index:3;touch-action:none";document.body.appendChild(pad);els.push([pad,0])}
+ for(const[el,btn]of els){el.addEventListener("pointerdown",e=>mvDown(e,el,btn));el.addEventListener("pointermove",mvMove);el.addEventListener("pointerup",mvUp);el.addEventListener("pointercancel",mvUp);el.addEventListener("lostpointercapture",mvUp)}}
 const KM={arrowleft:"l",a:"l",arrowright:"r",d:"r"," ":"j",w:"j",arrowup:"j",f:"t",e:"t"};
 addEventListener("keydown",e=>{const k=KM[e.key.toLowerCase()];if(!k)return;if(!IN[k]&&k==="j")IN.jp=1;if(k==="t"&&!IN.t)tongueAuto();IN[k]=1;ac();e.preventDefault()});
 addEventListener("keyup",e=>{const k=KM[e.key.toLowerCase()];if(k)IN[k]=0});
@@ -263,7 +282,7 @@ function eat(f){const ft=FT[f.t];combo=comboT>0?combo+1:1;comboT=2.6;const mult=
 function bufDraw(){let e=$("buf");if(!e){e=document.createElement("div");e.className="pan";e.id="buf";$("hud").appendChild(e)}let h="";if(BUF.gold>0)h+=IC("shroom")+"<span>×2 "+Math.ceil(BUF.gold)+"s</span>";if(BUF.feder>0)h+=IC("wing")+"<span>"+Math.ceil(BUF.feder)+"s</span>";if((S.inv.tee|0)>0)h+=IC("rheart")+"<span>Tee "+S.inv.tee+"</span>";e.style.display=h?"flex":"none";if(e._h!==h){e._h=h;e.innerHTML=h}}
 // ================= Spiel-Schleife =================
 let last=performance.now(),started=false,ovOpen=false;const paused=()=>ovOpen||!started;
-let ringT=0,ringOn=false,zoneShown="",nearB=null;
+let jBuf=0,jDbl=0,ringT=0,ringOn=false,zoneShown="",nearB=null;
 function step(dt){T+=dt;
  // Steuerung
  const mv=(IN.r?1:0)-(IN.l?1:0);
@@ -271,10 +290,10 @@ function step(dt){T+=dt;
   F.x=s.a.x+Math.sin(s.ang)*s.L;F.y=s.a.y+Math.cos(s.ang)*s.L+14;F.vx=Math.cos(s.ang)*s.av*s.L;F.vy=-Math.sin(s.ang)*s.av*s.L;F.face=F.vx>=0?1:-1;
   if(IN.jp){IN.jp=0;F.swing=null;F.vy=Math.min(F.vy,0)-420;F.vx*=1.15;F.jumps=1;sfx("jump")}
   if(gy(F.x)<F.y){F.swing=null}}
- else{const acc=F.on?2600:1400,mx=RUN*(F.swim?(U("swim")?1:.6):1);F.vx+=(mv*mx-F.vx)*clamp(acc/mx*dt,0,1);if(mv)F.face=mv;
+ else{const mx=RUN*(F.swim?(U("swim")?1:.6):1),kk=F.on?(mv?15:22):(mv?7:2.5);F.vx+=(mv*mx-F.vx)*clamp(kk*dt,0,1);if(mv)F.face=mv;
   F.coyote=F.on?.1:Math.max(0,F.coyote-dt);
-  if(IN.jp){IN.jp=0;if(F.on||F.coyote>0||F.swim){F.vy=F.swim?-560:JV();F.on=false;F.coyote=0;F.jumps=1;F.hold=.18;F.land=-1;sfx("jump");pop(F.x,F.y,"#d8c8a0",6,80)}else if(U("dbl")&&F.jumps<2){F.vy=JV()*.9;F.jumps=2;F.hold=.12;sfx("jump");pop(F.x,F.y,"#ffffff",10,120)}}
-  if(F.hold>0){F.hold-=dt;if(IN.j)F.vy-=1500*dt}
+  if(IN.jp){IN.jp=0;jBuf=.14;jDbl=1}if(jBuf>0){jBuf-=dt;if(F.on||F.coyote>0||F.swim){jBuf=0;jDbl=0;F.vy=F.swim?-560:JV();F.on=false;F.coyote=0;F.jumps=1;F.hold=.2;F.land=-1;F.stretch=.25;sfx("jump");pop(F.x,F.y,"#d8c8a0",6,80)}else if(jDbl&&U("dbl")&&F.jumps<2){jBuf=0;jDbl=0;F.vy=JV()*.9;F.jumps=2;F.hold=.12;F.flip=.45;sfx("dbl");pop(F.x,F.y,"#ffffff",10,120)}else jDbl=0}
+  if(F.hold>0){F.hold-=dt;if(IN.j)F.vy-=1500*dt;else{F.hold=0;if(F.vy<-220)F.vy*=.6}}
   const w=waterAt(F.x);const inW=w&&F.y>w.y+6;if(inW&&!F.swim){splash(F.x,w.y);F.vy*=.3}F.swim=inW;
   if(F.swim){F.vy+=(-(F.y-w.y-14)*8-F.vy*2.2)*dt;F.vy+=GRAV*.15*dt}else F.vy+=GRAV*dt;
   F.vy=Math.min(F.vy,1300);
@@ -458,7 +477,7 @@ function coinDraw(){const e=$("coins");const t=IC("coin")+"<span>"+S.coins+"</sp
 function hpDraw(){let h="";for(let i=0;i<maxHp();i++)h+=i<F.hp?IC("rheart"):'<span style="opacity:.3">'+IC("rheart")+"</span>";$("hearts").innerHTML=h}
 function trkDraw(){let h="";for(const m of misActive()){const p=Math.min(m.g,misProg(m));h+=`<div class="pan m">${IC(m.ic)}<div style="flex:1"><div>${m.n} <b>${p}/${m.g}</b></div><div class="bar"><i style="width:${p/m.g*100}%"></i></div></div></div>`}$("trk").innerHTML=h;coinDraw()}
 let toastTO=0;function toast(t){const e=$("toast");e.textContent=t;e.style.opacity=1;clearTimeout(toastTO);toastTO=setTimeout(()=>e.style.opacity=0,2600)}
-function openOv(html){$("ovB").innerHTML=html;$("ov").classList.add("on");ovOpen=true;for(const k in IN)IN[k]=0}
+function openOv(html){mvP=null;mvSet(0);$("ovB").innerHTML=html;$("ov").classList.add("on");ovOpen=true;for(const k in IN)IN[k]=0}
 function closeOv(){$("ov").classList.remove("on");ovOpen=false;last=performance.now()}
 $("ovX").onclick=closeOv;$("ov").addEventListener("pointerdown",e=>{if(e.target===$("ov"))closeOv()});
 $("act").addEventListener("pointerdown",e=>e.stopPropagation());
@@ -503,8 +522,11 @@ function showMenu(){openOv(`<h2>${IC("menu")} Menü</h2><div class="sub">Fliegen
  <div class="card"><div class="ic">${IC("sound")}</div><div class="b"><div class="t">Töne</div></div><button class="buy" id="oS">${S.snd?"An":"Aus"}</button></div>
  <div class="card"><div class="ic">${IC("bell")}</div><div class="b"><div class="t">Musik</div></div><button class="buy" id="oM">${S.mus?"An":"Aus"}</button></div>
  <div class="card"><div class="ic">${IC("fly")}</div><div class="b"><div class="t">Zur Fliegenjagd</div><div class="d">Das große Berg-Spiel</div></div><button class="buy" id="oJ">Los</button></div>
- <div class="card"><div class="ic">${IC("save")}</div><div class="b"><div class="t">Zum letzten Kontrollpunkt</div><div class="d">Falls du feststeckst</div></div><button class="buy" id="oR">Zurück</button></div>`);
- $("oS").onclick=()=>{S.snd=S.snd?0:1;ac();window.QXA&&QXA.setSfx(!!S.snd);save();showMenu()};$("oM").onclick=()=>{S.mus=S.mus?0:1;ac();if(window.QXA){QXA.setMusic(!!S.mus);if(S.mus)QXA.play()}save();showMenu()};$("oJ").onclick=()=>{save();location.href="../jagd/"};$("oR").onclick=()=>{closeOv();respawn()}}
+ <div class="card"><div class="ic">${IC("save")}</div><div class="b"><div class="t">Spielstand-Link</div><div class="d">Kopieren und gut aufheben (z. B. als Notiz). Damit holst du deinen Fortschritt auf jedem Gerät zurück.</div></div><button class="buy" id="oL">Kopieren</button></div>
+ <div class="card"><div class="ic">${IC("key")}</div><div class="b"><div class="t">Link einfügen</div><div class="d">Einen gesicherten Spielstand wiederherstellen</div></div><button class="buy" id="oI">Einfügen</button></div>
+ <div class="card"><div class="ic">${IC("pin")}</div><div class="b"><div class="t">Zum letzten Kontrollpunkt</div><div class="d">Falls du feststeckst</div></div><button class="buy" id="oR">Zurück</button></div>`);
+ $("oS").onclick=()=>{S.snd=S.snd?0:1;ac();window.QXA&&QXA.setSfx(!!S.snd);save();showMenu()};$("oM").onclick=()=>{S.mus=S.mus?0:1;ac();if(window.QXA){QXA.setMusic(!!S.mus);if(S.mus)QXA.play()}save();showMenu()};$("oJ").onclick=()=>{save();location.href="../jagd/"};$("oR").onclick=()=>{closeOv();respawn()};$("oL").onclick=async()=>{const l=saveLink();S.lsv=Date.now();save();try{await navigator.clipboard.writeText(l);toast("Spielstand-Link kopiert – gut aufheben!")}catch(e){prompt("Diesen Link kopieren und aufheben:",l)}};
+ $("oI").onclick=()=>{const t=prompt("Spielstand-Link hier einfügen:");if(!t)return;const m=/qw=([A-Za-z0-9_-]+)/.exec(t);try{const o=m&&dec(m[1]);if(!okSave(o))throw 0;if(!confirm("Spielstand mit "+o.flies+" Fliegen und "+o.coins+" Münzen übernehmen? Der jetzige wird ersetzt."))return;localStorage.setItem(KEY,JSON.stringify(o));localStorage.setItem(KEY+"_b",JSON.stringify(o));location.reload()}catch(e){toast("Dieser Link ist leider kein gültiger Spielstand.")}}}
 $("bMap").onclick=showMap;$("bMenu").onclick=showMenu;
 $("bMap").innerHTML=IC("globe");$("bMenu").innerHTML=IC("menu");$("bL").innerHTML='<svg viewBox="0 0 32 32" width="40" height="40"><path d="M20 6 9 16l11 10" fill="none" stroke="#2a1a0e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';$("bR").innerHTML='<svg viewBox="0 0 32 32" width="40" height="40"><path d="M12 6l11 10-11 10" fill="none" stroke="#2a1a0e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $("bJ").innerHTML=IC("leg");$("bT").innerHTML=IC("tongue");
@@ -512,7 +534,8 @@ $("bJ").innerHTML=IC("leg");$("bT").innerHTML=IC("tongue");
 $("tPlay").onclick=()=>{ac();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}$("title").style.display="none";document.body.classList.remove("intro");started=true;last=performance.now();if(window.QXA&&S.mus)QXA.play();if(!S.seen){S.seen=1;setTimeout(()=>toast("Geh zum Missionsbrett im Dorf – dort warten deine ersten Aufgaben!"),900);save()}};
 $("tJagd").onclick=()=>{location.href="../jagd/"};
 camX=F.x-VW/2;camY=F.y-VH*.6;coinDraw();hpDraw();trkDraw();
-addEventListener("pagehide",save);
+addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});setInterval(()=>{if(started)save()},10000);
+if(started===false&&Date.now()-(S.lsvR||0)>7*864e5&&(S.flies|0)>30){S.lsvR=Date.now();setTimeout(()=>toast("Tipp: Sichere deinen Fortschritt im Menü mit „Spielstand-Link“."),4000)}
 requestAnimationFrame(loop);
 window.QW={S,F,step,PLAT,FLY,MIS,misCheck,gy,respawn,showMap};
 })();
