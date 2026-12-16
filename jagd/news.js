@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+ {id:31,d:"16.12.2026",g:"welt",t:"Neue Truhen mit Öffnungs-Show",p:["Alle Truhen sind neu gezeichnet – Holz, königlich, Kristall, Schiffbruch und Glut","Geschlossene Truhen glänzen und leuchten in ihrer Farbe","Beim Öffnen: Rütteln, Deckel klappt auf, Lichtstrahlen und ein Münzregen, der zu Quaxi fliegt"]},
  {id:30,d:"16.12.2026",g:"jagd",t:"Talent-Pfade",p:["Bei den Upgrades gibt es jetzt 4 Pfade mit 235 Stufen","Waage, Nest, Glück und – nach dem ersten Berg – die Meister-Zunge","Neue Talente schalten sich frei, wenn du die vorherigen ausbaust","Die Talente bleiben auch bei einer Wiedergeburt"]},
  {id:29,d:"16.12.2026",g:"beide",t:"Spielauswahl im Startmenü",p:["Quaxis Abenteuer steht jetzt gut sichtbar direkt unter „Spielen“","Die Karte zeigt deine Froschstufe, entdeckte Gebiete und Münzen","Im Querformat ist das Startmenü nicht mehr oben abgeschnitten"]},
  {id:28,d:"16.12.2026",g:"welt",t:"Joystick und obere Leiste",p:["Der Joystick kann nicht mehr hängen bleiben – auch nicht bei verlorenen Fingern oder Wechsel der App","Laden-, Karten- und Menü-Knopf verdecken keine Herzen mehr","Die Uhr steht jetzt unter der Minikarte","Meldungen und Banner rutschen automatisch unter die Leiste"]},
