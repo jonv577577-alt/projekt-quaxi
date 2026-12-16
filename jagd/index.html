@@ -463,6 +463,11 @@ function inReset(){joyId=null;rotId=null;IN.x=IN.z=0;for(const k in KEYS)KEYS[k]
 addEventListener("blur",inReset);document.addEventListener("visibilitychange",()=>{if(document.hidden)inReset()});addEventListener("pagehide",inReset);
 addEventListener("touchend",e=>{if(e.touches.length===0&&(joyId!==null||rotId!==null)){setTimeout(()=>{if(joyId!==null||rotId!==null)inReset()},60)}},{passive:true});
 addEventListener("touchcancel",inReset,{passive:true});
+/* Zusatz-Schutz gegen hängenden Stick: Loslassen auch dann erkennen, wenn ein Fenster oder Knopf das Ereignis abfängt */
+addEventListener("touchend",e=>{if(e.touches.length===0&&(joyId!==null||rotId!==null))setTimeout(()=>{if(joyId!==null||rotId!==null)inReset()},80)},{passive:true,capture:true});
+addEventListener("pointerup",e=>{if(e.pointerId===joyId||e.pointerId===rotId)setTimeout(()=>{if(e.pointerId===joyId){joyId=null;IN.x=IN.z=0;joyIdle()}if(e.pointerId===rotId)rotId=null},0)},{capture:true});
+addEventListener("pointermove",e=>{if(e.pointerId===joyId&&e.pointerType==="mouse"&&e.buttons===0)inReset()},{passive:true,capture:true});
+{let tc=0,pt="";addEventListener("pointerdown",e=>{pt=e.pointerType},{passive:true,capture:true});addEventListener("touchstart",e=>{tc=e.touches.length},{passive:true,capture:true});addEventListener("touchend",e=>{tc=e.touches.length},{passive:true,capture:true});setInterval(()=>{if(joyId!==null&&tc===0&&pt==="touch"){const n=performance.now();if(!window._qxJW)window._qxJW=n;else if(n-window._qxJW>400){window._qxJW=0;inReset()}}else window._qxJW=0},200)}
 document.addEventListener("contextmenu",e=>e.preventDefault());
 $("tongue").addEventListener("pointerdown",e=>{e.preventDefault();ac();digHold(true)});["pointerup","pointercancel","pointerleave"].forEach(ev=>$("tongue").addEventListener(ev,()=>digHold(false)));
 /* ================= Zunge ================= */
@@ -503,7 +508,7 @@ function hud(){const W=WORLDS[G.world];$("coins").innerHTML='<i class="cn"></i>'
  $("world").textContent=W.ic+" Welt "+(G.world+1)+": "+W.n+(G.boss[G.world]?(G.world<WORLDS.length-1?" · 🌀 Portal offen":" · 🏆 Gemeistert"):pr>=W.goal?" · 👑 Boss ist da!":" · Fang "+(W.goal-pr)+" Fliegen");
  {const sd=$("shopDot");if(sd)sd.style.display=ITEMS.some(i=>i[3]<G.unl&&!G.items[i[0]]&&G.coins>=i[4])?"block":"none"}$("upDot").style.display=UPS.some(u=>U(u[0])<u[6]&&G.coins>=upCost(u))?"block":"none"}
 /* ================= Upgrades & Welten ================= */
-function openDlg(id){document.querySelectorAll(".dlg").forEach(d=>d.classList.remove("on"));$(id).classList.add("on");paused=true}
+function openDlg(id){try{inReset()}catch(e){}document.querySelectorAll(".dlg").forEach(d=>d.classList.remove("on"));$(id).classList.add("on");paused=true}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{b.closest(".dlg").classList.remove("on");paused=false});
 document.querySelectorAll(".dlg").forEach(d=>d.addEventListener("pointerdown",e=>{if(e.target===d){d.classList.remove("on");paused=false}}));
 function drawUps(){$("upList").innerHTML=UPS.map(u=>{const l=U(u[0]),mx=l>=u[6],c=upCost(u);return`<div class="up"><div class="ic">${u[1]}</div><div class="t"><b>${u[2]} · Stufe ${l}/${u[6]}</b><small>${u[3]}</small><span class="uv">${mx?upFx(u[0],l)+" · ganz ausgebaut":upFx(u[0],l)+"  →  "+upFx(u[0],l+1)}</span></div><button class="buy" data-u="${u[0]}" ${mx||G.coins<c?"disabled":""}>${mx?"MAX":"🪙 "+fmt(c)}</button></div>`}).join("")+drawTal();
