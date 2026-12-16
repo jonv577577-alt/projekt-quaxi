@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+ {id:45,d:"16.12.2026",g:"welt",t:"Neu: Die Arena!",p:["Arena-Tor nördlich vom Seerosendorf: endlose Wellen aus Käfern, Wespen, Spinnen, Schnecken und Hornissen","Jede Welle stärker – alle 5 Wellen kommt der Käferkönig","Kisten für Welle 10, 20, 30 und 40","LIMITIERTE Relikte: Waffen und Amulette, die es nur heute oder nur diese Woche gibt – extrem selten, danach nie wieder"]},
 {id:44,d:"16.12.",g:"jagd",t:"Neues Tagesziel",p:["Berg 1 ist jetzt in etwa einem Arbeitstag zu schaffen","Das Tagesziel für den Morgenrot-Frosch ist jetzt 2 Millionen Fliegen an einem Tag","Speichern mit dem neuen Tempo geprüft – nichts geht verloren"]},
  {id:43,d:"16.12.2026",g:"jagd",t:"Erster Berg flotter",p:["Werkzeuge bringen deutlich mehr Fliegen pro Bissen – der erste Berg ist an einem Spieltag machbar","Am Anfang weiter 1 Fliege pro Bissen, das erste Werkzeug kostet nur 100 Münzen","Alle paar Minuten ein neues Upgrade, der Fortschritt in Prozent steigt sichtbar"]},
  {id:42,d:"16.12.2026",g:"jagd",t:"Quaxi hüpft wie ein echter Frosch",p:["Neue Sprung-Animation: ducken, abstoßen, flach durch die Luft, auf den Vorderbeinen landen","Hinterbeine strecken sich beim Absprung nach hinten, der Körper staucht sich bei der Landung","Beim Anhalten wird der Sprung sauber zu Ende gebracht – kein Ruckeln mehr"]},
