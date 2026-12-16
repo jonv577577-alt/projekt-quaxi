@@ -3,6 +3,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0d2a1c">
 <title>Quaxi: Fliegenjagd</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-512.png">
+<meta name="apple-mobile-web-app-title" content="Quaxi">
+<meta name="theme-color" content="#1d5a6e">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#0d2a1c;font-family:-apple-system,"Nunito","Segoe UI",sans-serif;color:#fff;touch-action:none}
@@ -36,7 +40,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d2a1c;font-family:-a
 .sheet h2{margin:2px 0 4px;font-size:21px}.sheet .sub{opacity:.75;font-size:13px;margin-bottom:12px}
 .x{float:right;background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:12px;width:36px;height:36px;font-size:18px}
 .up{display:flex;align-items:center;gap:12px;padding:11px;border-radius:14px;background:rgba(255,255,255,.07);margin-bottom:8px}
-.up .ic{font-size:30px;width:40px;text-align:center}.up .t{flex:1}.up .t b{display:block;font-size:15px}.up .t small{opacity:.75;font-size:12px}
+.up .ic{font-size:30px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:0 0 44px}
+.qi{display:inline-block;vertical-align:-.24em;object-fit:contain;pointer-events:none}.up .ic .qi{width:44px!important;height:44px!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}.up .uv{display:block;margin-top:3px;font-size:11.5px;color:#bff5a8;font-weight:700}.up .t{flex:1}.up .t b{display:block;font-size:15px}.up .t small{opacity:.75;font-size:12px}
 .buy{border:0;border-radius:12px;padding:10px 12px;font-weight:900;font-size:14px;background:#ffd54a;color:#3a2a00;min-width:84px}
 .buy[disabled]{background:#5a6a62;color:#cfd8d3}
 .wd{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;margin-bottom:8px;color:#fff;border:2px solid transparent}
@@ -92,6 +97,131 @@ body.inmenu #top,body.inmenu #world,body.inmenu #tongue,body.inmenu #joy,body.in
 <script>
 "use strict";
 const T=THREE,$=id=>document.getElementById(id);
+/* ================= Quaxi-Symbole (eigene Zeichnungen) ================= */
+const QI=(()=>{
+const O='stroke="#2a1608" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const o2='stroke="#2a1608" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"';
+const lg=(id,a,b,x2=0,y2=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const rg=(id,a,b)=>`<radialGradient id="${id}" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+const HL=(x,y,rx,ry,r=-30)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".55" transform="rotate(${r} ${x} ${y})"/>`;
+const SH='<ellipse cx="32" cy="58" rx="17" ry="3.2" fill="#000" opacity=".18"/>';
+const gold=lg("g","#fff1a0","#e09a18"),goldD=lg("gd","#ffd34a","#b8700c");
+const D={
+coin:`<defs>${gold}${goldD}</defs>${SH}<circle cx="32" cy="31" r="24" fill="url(#gd)" ${O}/><circle cx="32" cy="29.5" r="20" fill="url(#g)"/><circle cx="32" cy="29.5" r="14.5" fill="none" stroke="#c07d10" stroke-width="2.4"/><path d="M26 33c0-6 3-9 6-9s6 3 6 8c0 3-2 5-4 5.5M33.5 32l5 6" fill="none" stroke="#a5650a" stroke-width="3.2" stroke-linecap="round"/>${HL(23,19,7,3.5)}`,
+fly:`<defs>${lg("w","#f4fbff","#a9d4ef")}${lg("b","#5a6270","#1b1f27")}</defs>${SH}<ellipse cx="19" cy="25" rx="13" ry="7.5" fill="url(#w)" opacity=".92" transform="rotate(-28 19 25)" ${o2}/><ellipse cx="45" cy="25" rx="13" ry="7.5" fill="url(#w)" opacity=".92" transform="rotate(28 45 25)" ${o2}/><path d="M22 52l-5 4M42 52l5 4M21 44l-7 1M43 44l7 1" ${O} fill="none"/><ellipse cx="32" cy="40" rx="10.5" ry="14" fill="url(#b)" ${O}/><path d="M23 38h18M23.5 44h17" stroke="#7d8796" stroke-width="2"/><circle cx="32" cy="22" r="8.5" fill="url(#b)" ${O}/><circle cx="27.5" cy="21" r="4.2" fill="#e2412c" ${o2}/><circle cx="36.5" cy="21" r="4.2" fill="#e2412c" ${o2}/>${HL(26.5,19.5,1.6,1)}${HL(35.5,19.5,1.6,1)}${HL(28,33,3,6,15)}`,
+bag:`<defs>${lg("s","#e8c58a","#9a6630")}</defs>${SH}<path d="M20 20c-9 8-12 18-10 27 2 8 10 10 22 10s20-2 22-10c2-9-1-19-10-27z" fill="url(#s)" ${O}/><path d="M20 20c3-4 21-4 24 0" fill="#b9874a" ${O}/><path d="M21 17c3-6 19-6 22 0" fill="none" ${O}/><path d="M23 13l3 5M41 13l-3 5" ${O}/><path d="M18 34c6 2 22 2 28 0" fill="none" stroke="#8a5a28" stroke-width="2" stroke-dasharray="3 3"/><ellipse cx="32" cy="45" rx="7" ry="4.5" fill="#3a3f4a" ${o2}/><ellipse cx="27" cy="41" rx="4" ry="2.4" fill="#d8eefc" opacity=".9"/><ellipse cx="37" cy="41" rx="4" ry="2.4" fill="#d8eefc" opacity=".9"/>${HL(22,30,3,7,20)}`,
+scale:`<defs>${gold}</defs>${SH}<path d="M24 56h16l-3-6H27z" fill="url(#g)" ${O}/><path d="M32 50V14" ${O} stroke-width="4"/><path d="M32 14V50" stroke="#ffe48a" stroke-width="1.4"/><path d="M11 20h42" ${O} stroke-width="4"/><circle cx="32" cy="13" r="4" fill="url(#g)" ${O}/><path d="M13 21L6 37M13 21l7 16M51 21l-7 16M51 21l7 16" stroke="#2a1608" stroke-width="1.8"/><path d="M4 37h18c-1 5-5 8-9 8s-8-3-9-8z" fill="url(#g)" ${O}/><path d="M42 37h18c-1 5-5 8-9 8s-8-3-9-8z" fill="url(#g)" ${O}/>`,
+gem:`<defs>${lg("c","#e8ffff","#33b6e8")}</defs>${SH}<path d="M18 12h28l10 14-24 30L8 26z" fill="url(#c)" ${O}/><path d="M8 26h48M24 12l-5 14 13 30 13-30-5-14" fill="none" stroke="#1f7fae" stroke-width="2"/><path d="M19 26l5-14M45 26l-5-14" stroke="#1f7fae" stroke-width="1.5"/><path d="M14 22l6-8h6z" fill="#fff" opacity=".7"/>`,
+mountain:`<defs>${lg("m","#9aa9b8","#4f5d6c")}${lg("m2","#7d8b9a","#3a4654")}</defs>${SH}<path d="M4 54L24 16l11 16 7-9 18 31z" fill="url(#m)" ${O}/><path d="M24 16l-7 13 5-2 3 4 3-5 3 3z" fill="#fff" ${o2}/><path d="M42 23l-5 7 3-1 2 2 3-2 2 1z" fill="#fff" ${o2}/><path d="M24 16L14 54M42 23l-6 31" stroke="#3a4654" stroke-width="1.6" opacity=".6"/>`,
+heap:`<defs>${lg("h","#5d6470","#262a31")}</defs>${SH}<path d="M4 54c4-14 12-34 28-38 16 4 24 24 28 38z" fill="url(#h)" ${O}/>${[[20,40],[30,30],[40,42],[26,49],[36,22],[46,50],[16,51]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="3" ry="2" fill="#cfe7f7" opacity=".8"/><circle cx="${x}" cy="${y+1.5}" r="1.6" fill="#111"/>`).join("")}${HL(26,24,3,6,30)}`,
+lock:`<defs>${gold}</defs>${SH}<path d="M20 28V20a12 12 0 0 1 24 0v8" fill="none" stroke="#2a1608" stroke-width="9"/><path d="M20 28V20a12 12 0 0 1 24 0v8" fill="none" stroke="#c9d1da" stroke-width="4.5"/><rect x="12" y="27" width="40" height="29" rx="7" fill="url(#g)" ${O}/><circle cx="32" cy="39" r="4.2" fill="#5a3508"/><path d="M32 41v8" stroke="#5a3508" stroke-width="4" stroke-linecap="round"/>${HL(19,32,3,1.6,0)}`,
+crown:`<defs>${gold}</defs>${SH}<path d="M8 22l11 11 13-19 13 19 11-11-4 30H12z" fill="url(#g)" ${O}/><path d="M12 46h40" ${O}/><circle cx="8" cy="21" r="4" fill="url(#g)" ${o2}/><circle cx="56" cy="21" r="4" fill="url(#g)" ${o2}/><circle cx="32" cy="12" r="4" fill="url(#g)" ${o2}/><circle cx="32" cy="38" r="4.5" fill="#e2412c" ${o2}/><circle cx="20" cy="40" r="3" fill="#2fa8ff" ${o2}/><circle cx="44" cy="40" r="3" fill="#2fa8ff" ${o2}/>`,
+spark:`<defs>${gold}</defs><path d="M28 6c2 14 6 18 20 20-14 2-18 6-20 20-2-14-6-18-20-20 14-2 18-6 20-20z" fill="url(#g)" ${O}/><path d="M49 36c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z" fill="url(#g)" ${o2}/><path d="M14 44c.6 4 2 5 6 6-4 .6-5.4 2-6 6-.6-4-2-5.4-6-6 4-1 5.4-2 6-6z" fill="#fff6c0" ${o2}/>`,
+star:`<defs>${gold}</defs>${SH}<path d="M32 5l8 17 18.5 2.5-13.5 13 3.5 18.5L32 47l-16.5 9 3.5-18.5-13.5-13L24 22z" fill="url(#g)" ${O}/><path d="M32 14l5 11 11 1.5" fill="none" stroke="#fff" stroke-width="2.4" opacity=".7" stroke-linecap="round"/>`,
+bolt:`<defs>${lg("y","#fff6a0","#f2a20c")}</defs>${SH}<path d="M37 4L12 36h15l-5 24 26-34H33z" fill="url(#y)" ${O}/><path d="M33 10L19 31" stroke="#fff" stroke-width="2.5" opacity=".75" stroke-linecap="round"/>`,
+trophy:`<defs>${gold}</defs>${SH}<path d="M18 10h28v12c0 10-6 17-14 17s-14-7-14-17z" fill="url(#g)" ${O}/><path d="M18 14H9c0 9 5 13 11 13M46 14h9c0 9-5 13-11 13" fill="none" ${O}/><path d="M28 39h8v7h-8z" fill="url(#g)" ${O}/><path d="M20 46h24l2 9H18z" fill="#8a4e1a" ${O}/><path d="M26 50h12" stroke="#ffd34a" stroke-width="2.5"/>${HL(25,18,2.6,6,0)}`,
+medal:`<defs>${gold}</defs>${SH}<path d="M20 4h9l7 20h-9zM44 4h-9l-7 20h9z" fill="#e2412c" ${O}/><path d="M39 4h5l-7 20h-5z" fill="#2f7fe0" ${o2}/><circle cx="32" cy="40" r="15" fill="url(#g)" ${O}/><path d="M32 31l2.8 5.8 6.2.9-4.5 4.4 1 6.2-5.5-3-5.5 3 1-6.2-4.5-4.4 6.2-.9z" fill="#d98a10"/>`,
+shop:`<defs>${lg("wd","#fff3d8","#e8c890")}</defs>${SH}<rect x="10" y="26" width="44" height="30" rx="3" fill="url(#wd)" ${O}/><path d="M6 14h52l-3 14H9z" fill="#fff" ${O}/><path d="M13 14l-2 14h8l1-14zM28 14l-1 14h10l-1-14zM44 14l1 14h8l-2-14z" fill="#e2412c"/><path d="M6 14h52l-3 14H9z" fill="none" ${O}/><path d="M9 28c3 5 8 5 10 0 2 5 8 5 10 0 2 5 8 5 10 0 2 5 8 5 10 0 2 5 6 4 6 0" fill="none" ${o2}/><rect x="16" y="36" width="12" height="20" rx="2" fill="#7a4a1e" ${o2}/><rect x="33" y="36" width="15" height="11" rx="2" fill="#9fe0ff" ${o2}/>`,
+fire:`<defs>${lg("f","#ffe36a","#ff3d0c")}</defs>${SH}<path d="M32 4c4 10 16 16 16 32a16 16 0 0 1-32 0c0-8 4-13 8-17 0 6 2 9 5 10-2-10 0-18 3-25z" fill="url(#f)" ${O}/><path d="M32 30c4 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 4 3 5-1-5 0-9 1-12z" fill="#fff3a0"/>`,
+key:`<defs>${gold}</defs>${SH}<circle cx="20" cy="22" r="12" fill="url(#g)" ${O}/><circle cx="20" cy="22" r="5" fill="#5a2a8a" ${o2}/><path d="M29 30l23 23M41 42l5-5M47 48l5-5" fill="none" stroke="#2a1608" stroke-width="8" stroke-linecap="round"/><path d="M29 30l23 23M41 42l5-5M47 48l5-5" fill="none" stroke="#ffd34a" stroke-width="3.6" stroke-linecap="round"/>${HL(15,16,3,1.8)}`,
+sound:`${SH}<path d="M8 24h10l14-12v40L18 40H8z" fill="#7fd8ff" ${O}/><path d="M40 22c4 6 4 14 0 20M47 16c8 10 8 22 0 32" fill="none" ${O} stroke-width="3.6"/>`,
+mute:`${SH}<path d="M8 24h10l14-12v40L18 40H8z" fill="#9aa4ae" ${O}/><path d="M41 24l14 16M55 24L41 40" ${O} stroke-width="4"/>`,
+shirt:`<defs>${lg("t","#8fe27a","#3c9a2c")}</defs>${SH}<path d="M22 8l-15 8 5 13 7-3v30h26V26l7 3 5-13-15-8c-2 5-6 7-10 7s-8-2-10-7z" fill="url(#t)" ${O}/><path d="M22 8c2 5 6 7 10 7s8-2 10-7" fill="none" ${O}/><circle cx="32" cy="34" r="5" fill="#fff" opacity=".85" ${o2}/>`,
+save:`<defs>${lg("sv","#7fc8ff","#2a6fd0")}</defs>${SH}<path d="M10 10h36l8 8v36a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2z" fill="url(#sv)" ${O}/><rect x="19" y="10" width="22" height="14" rx="1.5" fill="#e8f2ff" ${o2}/><rect x="33" y="13" width="5" height="8" fill="#2a6fd0"/><rect x="16" y="34" width="32" height="22" rx="2" fill="#fff" ${o2}/><path d="M21 41h22M21 47h16" stroke="#9ab" stroke-width="2"/>`,
+gear:`<defs>${lg("gr","#e6ecf2","#7b8794")}</defs>${SH}<path d="M28 4h8l1.5 7 5 2 6-4 5.5 5.5-4 6 2 5 7 1.5v8l-7 1.5-2 5 4 6-5.5 5.5-6-4-5 2L36 60h-8l-1.5-7-5-2-6 4L10 49.5l4-6-2-5L5 37v-8l7-1.5 2-5-4-6L15.5 9l6 4 5-2z" fill="url(#gr)" ${O}/><circle cx="32" cy="32" r="9" fill="#4a5562" ${O}/>`,
+auto:`<defs>${lg("r","#eef3f7","#8a98a6")}</defs>${SH}<path d="M32 4v8" ${O}/><circle cx="32" cy="5" r="3.5" fill="#ff5a3a" ${o2}/><rect x="10" y="12" width="44" height="34" rx="12" fill="url(#r)" ${O}/><rect x="16" y="19" width="32" height="18" rx="8" fill="#1d3b2a" ${o2}/><circle cx="25" cy="28" r="4" fill="#7dff6a"/><circle cx="39" cy="28" r="4" fill="#7dff6a"/><path d="M24 46v6h16v-6" fill="#8a98a6" ${O}/><path d="M4 26h6M54 26h6" ${O}/><path d="M28 41c2 3 6 3 8 0" fill="#ff8aa6" ${o2}/>`,
+magnet:`${SH}<path d="M12 10h14v22a6 6 0 0 0 12 0V10h14v22a20 20 0 0 1-40 0z" fill="#e2412c" ${O}/><path d="M12 10h14v8H12zM38 10h14v8H38z" fill="#dfe6ec" ${O}/><path d="M18 30a14 14 0 0 0 7 12" fill="none" stroke="#fff" stroke-width="2.5" opacity=".6" stroke-linecap="round"/><path d="M4 4l4 3M60 4l-4 3M32 60v-4" ${o2}/>`,
+mouth:`<defs>${lg("fr","#9ce868","#3e9a2c")}</defs>${SH}<ellipse cx="32" cy="36" rx="26" ry="19" fill="url(#fr)" ${O}/><circle cx="18" cy="17" r="8.5" fill="url(#fr)" ${O}/><circle cx="46" cy="17" r="8.5" fill="url(#fr)" ${O}/><circle cx="18" cy="17" r="4.5" fill="#fff" ${o2}/><circle cx="46" cy="17" r="4.5" fill="#fff" ${o2}/><circle cx="19" cy="18" r="2.2" fill="#1a1a1a"/><circle cx="47" cy="18" r="2.2" fill="#1a1a1a"/><path d="M12 34c6 14 34 14 40 0z" fill="#7a1e2e" ${O}/><path d="M24 44c4-4 12-4 16 0-4 3-12 3-16 0z" fill="#ff7c98"/>`,
+legs:`<defs>${lg("fr","#9ce868","#3e9a2c")}</defs>${SH}<path d="M14 12c10-4 20 4 20 14 6 2 10 8 8 16l10 8c4 1 6 4 4 6H40l2-6-10-8c-8 0-14-6-12-14-6-4-8-10-6-16z" fill="url(#fr)" ${O}/><path d="M44 56l-2 2M50 56l1 2M56 56l3 1" ${o2}/><path d="M17 16c4-2 9 0 11 4" fill="none" stroke="#fff" stroke-width="2.4" opacity=".6" stroke-linecap="round"/><path d="M8 40h8M6 46h8M10 52h6" stroke="#7fd8ff" stroke-width="3" stroke-linecap="round"/>`,
+brain:`<defs>${lg("br","#ffd0de","#e8789a")}</defs>${SH}<path d="M32 12c-4-6-14-6-16 1-7 0-10 7-7 12-5 4-4 12 2 15 0 7 7 11 13 8 3 4 8 4 8 0zM32 12c4-6 14-6 16 1 7 0 10 7 7 12 5 4 4 12-2 15 0 7-7 11-13 8-3 4-8 4-8 0z" fill="url(#br)" ${O}/><path d="M32 12v36M20 22c3 2 4 5 3 8M44 22c-3 2-4 5-3 8M16 38c4 0 6-2 7-4M48 38c-4 0-6-2-7-4" fill="none" stroke="#b84a6a" stroke-width="2.2" stroke-linecap="round"/>`,
+tongue:`<defs>${lg("tg","#ffb3c4","#e2456c")}</defs>${SH}<path d="M10 14c8 4 14 14 14 24 0 10 6 16 14 16 9 0 14-8 12-16-2-6-8-8-12-6" fill="none" stroke="#2a1608" stroke-width="13" stroke-linecap="round"/><path d="M10 14c8 4 14 14 14 24 0 10 6 16 14 16 9 0 14-8 12-16-2-6-8-8-12-6" fill="none" stroke="url(#tg)" stroke-width="7.5" stroke-linecap="round"/><path d="M13 16c4 3 7 6 9 11" stroke="#fff" stroke-width="2" opacity=".6" stroke-linecap="round"/>`,
+gift:`<defs>${lg("gf","#ff7a6a","#c8202a")}</defs>${SH}<rect x="8" y="26" width="48" height="12" rx="2" fill="url(#gf)" ${O}/><rect x="12" y="38" width="40" height="18" rx="2" fill="url(#gf)" ${O}/><path d="M28 26h8v30h-8z" fill="#ffd34a" ${O}/><path d="M32 26c-4-10-16-12-14-4 1 4 8 4 14 4zM32 26c4-10 16-12 14-4-1 4-8 4-14 4z" fill="#ffd34a" ${O}/>`,
+tools:`${SH}<path d="M14 54L44 18M50 54L20 18" ${O} stroke-width="7"/><path d="M14 54L44 18M50 54L20 18" stroke="#b07a3a" stroke-width="3.5" stroke-linecap="round"/><path d="M36 10l16 4 4 8-8 4-6-8z" fill="#c9d1da" ${O}/><path d="M10 20c6-10 14-12 22-8l-6 6c-4-1-8 0-12 4z" fill="#c9d1da" ${O}/>`,
+help:`<defs>${lg("hp","#8fd2ff","#2a7fd0")}</defs>${SH}<circle cx="32" cy="31" r="24" fill="url(#hp)" ${O}/><path d="M24 24c0-6 4-9 8-9s8 3 8 8c0 6-8 6-8 12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="44" r="3.2" fill="#fff"/>`,
+globe:`<defs>${rg("gl","#9fe0ff","#1f78c8")}</defs>${SH}<circle cx="32" cy="31" r="24" fill="url(#gl)" ${O}/><path d="M18 16c6 2 6 8 12 8 4 0 2 8 8 8 4 0 4 6 0 10-4 4-2 10-2 12M44 12c-2 4 2 6 6 6M10 36c4 0 6 4 10 4 3 0 2 6 4 10" fill="#5ec84a" ${o2}/>${HL(22,18,4,2)}`,
+check:`<defs>${lg("ck","#8fe27a","#2f9a24")}</defs>${SH}<rect x="8" y="7" width="48" height="48" rx="13" fill="url(#ck)" ${O}/><path d="M19 31l9 9 17-18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+cross:`<defs>${lg("cr","#ff8a7a","#d0202a")}</defs>${SH}<circle cx="32" cy="31" r="24" fill="url(#cr)" ${O}/><path d="M23 22l18 18M41 22L23 40" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
+clock:`${SH}<circle cx="32" cy="31" r="24" fill="#fff8e8" ${O}/><circle cx="32" cy="31" r="19" fill="none" stroke="#e0c8a0" stroke-width="2"/><path d="M32 16v15l-9 6" fill="none" ${O} stroke-width="3.6"/><circle cx="32" cy="31" r="2.6" fill="#2a1608"/>`,
+money:`<defs>${lg("mb","#ffe08a","#c9861a")}</defs>${SH}<path d="M24 16c-12 8-16 20-14 28 2 8 10 12 22 12s20-4 22-12c2-8-2-20-14-28z" fill="url(#mb)" ${O}/><path d="M24 16l-4-8c6 2 18 2 24 0l-4 8z" fill="url(#mb)" ${O}/><path d="M23 16h18" ${O}/><circle cx="32" cy="38" r="9" fill="#fff1a0" ${o2}/><path d="M29 41c0-3 1.5-6 3-6s3 2 3 4.5" fill="none" stroke="#a5650a" stroke-width="2.4" stroke-linecap="round"/>`,
+tnt:`${SH}<path d="M38 10c4-6 10-6 14-2" fill="none" ${O}/><path d="M50 2l2 6 6-2-4 5 4 4-6-1-1 6-3-5-5 2 3-5-4-4h5z" fill="#ffd34a" ${o2}/>${[14,26,38].map(x=>`<rect x="${x-1}" y="18" width="13" height="38" rx="4" fill="#e2412c" ${O}/>`).join("")}<path d="M10 30h44v10H10z" fill="#3a2a1a" ${O}/><text x="32" y="38.5" font-family="Arial Black,Arial" font-weight="900" font-size="9" text-anchor="middle" fill="#ffd34a">TNT</text>`,
+frog:`<defs>${lg("fr","#9ce868","#3e9a2c")}</defs>${SH}<ellipse cx="32" cy="38" rx="25" ry="17" fill="url(#fr)" ${O}/><circle cx="18" cy="20" r="9" fill="url(#fr)" ${O}/><circle cx="46" cy="20" r="9" fill="url(#fr)" ${O}/><circle cx="18" cy="20" r="5" fill="#fff" ${o2}/><circle cx="46" cy="20" r="5" fill="#fff" ${o2}/><circle cx="19" cy="21" r="2.6" fill="#1a1a1a"/><circle cx="47" cy="21" r="2.6" fill="#1a1a1a"/><path d="M16 38c8 8 24 8 32 0" fill="none" ${O}/><ellipse cx="16" cy="44" rx="3" ry="2" fill="#ff9aa8" opacity=".7"/><ellipse cx="48" cy="44" rx="3" ry="2" fill="#ff9aa8" opacity=".7"/>${HL(24,30,6,2.5,0)}`,
+party:`${SH}<path d="M8 56L22 16l26 26z" fill="#ffd34a" ${O}/><path d="M12 45l8 6M16 33l15 11M20 22l16 12" stroke="#e2412c" stroke-width="4"/><path d="M8 56L22 16l26 26z" fill="none" ${O}/><circle cx="44" cy="12" r="3" fill="#2fa8ff"/><circle cx="54" cy="24" r="3" fill="#e2412c"/><path d="M34 6l2 6M50 34l6 2M40 20l6-6" stroke="#7dd65a" stroke-width="3.4" stroke-linecap="round"/>`,
+cart:`${SH}<path d="M4 10h9l7 30h30l6-22H16" fill="none" ${O} stroke-width="4"/><path d="M17 18h39l-6 22H20z" fill="#7fd8ff" ${O}/><circle cx="24" cy="50" r="5" fill="#4a5562" ${O}/><circle cx="46" cy="50" r="5" fill="#4a5562" ${O}/>`,
+up:`<defs>${lg("ck","#8fe27a","#2f9a24")}</defs>${SH}<path d="M32 4L8 30h14v24h20V30h14z" fill="url(#ck)" ${O}/><path d="M32 10L16 27" stroke="#fff" stroke-width="2.4" opacity=".6" stroke-linecap="round"/>`,
+egg:`<defs>${rg("eg","#ffffff","#e8d8b8")}</defs>${SH}<path d="M32 4c12 0 22 20 22 33a22 20 0 0 1-44 0C10 24 20 4 32 4z" fill="url(#eg)" ${O}/><circle cx="24" cy="30" r="4" fill="#7dd65a"/><circle cx="40" cy="38" r="5" fill="#2fa8ff"/><circle cx="30" cy="46" r="3" fill="#ff9a3a"/>`,
+chest:`<defs>${lg("ch","#c98a4a","#7a4a1e")}${gold}</defs>${SH}<path d="M8 28c0-12 10-18 24-18s24 6 24 18z" fill="url(#ch)" ${O}/><rect x="8" y="28" width="48" height="28" rx="3" fill="url(#ch)" ${O}/><path d="M8 28h48M18 12v44M46 12v44" stroke="#2a1608" stroke-width="2.4"/><path d="M14 13v43M50 13v43" stroke="url(#g)" stroke-width="5"/><rect x="27" y="24" width="10" height="13" rx="2" fill="url(#g)" ${o2}/><circle cx="32" cy="30" r="2" fill="#3a2008"/>`,
+};
+/* Werkzeug-Medaillons: Stufen-Farben + helle Glyphe */
+const TIER=[["#e0a86a","#8a5228"],["#eef2f6","#8d99a6"],["#fff1a0","#d0900e"],["#c8f4ff","#2c9fd8"],["#f0c8ff","#8a3ad0"],["#ffd6f0","#2a1a6a"]];
+const W='fill="#fff8ea" stroke="#2a1608" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const w2='fill="none" stroke="#2a1608" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const GL={
+paper:`<rect x="18" y="20" width="28" height="24" rx="3" ${W} transform="rotate(-20 32 32)"/><path d="M22 28h16M22 34h12M22 40h14" stroke="#9a8a7a" stroke-width="2" transform="rotate(-20 32 32)"/>`,
+swatter:`<path d="M42 44l12 12" ${w2} stroke-width="5"/><rect x="12" y="12" width="28" height="28" rx="6" ${W} transform="rotate(45 26 26)"/><path d="M18 26h16M26 18v16" stroke="#9a8a7a" stroke-width="2"/>`,
+spoon:`<path d="M30 34L50 54" ${w2} stroke-width="6"/><path d="M30 34L50 54" stroke="#fff8ea" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="22" cy="22" rx="11" ry="14" ${W} transform="rotate(-45 22 22)"/>`,
+hammer:`<path d="M28 30l22 22" ${w2} stroke-width="7"/><path d="M28 30l22 22" stroke="#d8a868" stroke-width="3" stroke-linecap="round"/><rect x="8" y="14" width="30" height="16" rx="4" ${W} transform="rotate(45 23 22)"/>`,
+broom:`<path d="M48 8L30 30" ${w2} stroke-width="6"/><path d="M48 8L30 30" stroke="#d8a868" stroke-width="2.4" stroke-linecap="round"/><path d="M26 26l12 12-10 16c-8 2-16-2-20-6s-8-12-6-20z" ${W}/><path d="M12 44l10-8M18 50l8-10" stroke="#9a8a7a" stroke-width="2"/>`,
+pick:`<path d="M20 50L44 18" ${w2} stroke-width="6"/><path d="M20 50L44 18" stroke="#d8a868" stroke-width="2.4" stroke-linecap="round"/><path d="M14 16c10-8 26-8 38 2-10-2-24-2-38-2z" ${W}/>`,
+net:`<path d="M40 40l16 16" ${w2} stroke-width="5"/><circle cx="26" cy="26" r="17" ${W}/><path d="M14 20l24 0M12 28h28M14 36h22M20 12v28M28 10v32M36 14v24" stroke="#9a8a7a" stroke-width="1.6"/>`,
+wind:`<path d="M8 22h30a7 7 0 1 0-7-7M8 34h40a7 7 0 1 1-7 7M8 46h22" ${w2} stroke-width="8"/><path d="M8 22h30a7 7 0 1 0-7-7M8 34h40a7 7 0 1 1-7 7M8 46h22" fill="none" stroke="#fff8ea" stroke-width="3.6" stroke-linecap="round"/>`,
+drops:`<path d="M22 8c6 10 10 15 10 21a10 10 0 0 1-20 0c0-6 4-11 10-21z" ${W}/><path d="M44 26c4 7 7 10 7 15a7 7 0 0 1-14 0c0-5 3-8 7-15z" ${W}/><path d="M26 42c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11z" ${W}/>`,
+boomerang:`<path d="M10 16c14-6 30-2 38 12 4 8 6 18 4 24-4-14-14-24-28-26-6-1-10-4-14-10z" ${W}/>`,
+swirl:`<path d="M32 32c0-3 4-4 6-1 3 4-1 10-7 10-8 0-12-8-10-15 3-9 14-12 22-7 10 6 10 22 0 29-10 7-26 4-32-8" ${w2} stroke-width="8"/><path d="M32 32c0-3 4-4 6-1 3 4-1 10-7 10-8 0-12-8-10-15 3-9 14-12 22-7 10 6 10 22 0 29-10 7-26 4-32-8" fill="none" stroke="#fff8ea" stroke-width="3.6" stroke-linecap="round"/>`,
+bubbles:`<circle cx="24" cy="36" r="14" ${W}/><circle cx="44" cy="20" r="9" ${W}/><circle cx="48" cy="44" r="6" ${W}/>${HL(19,30,4,2.4)}${HL(41,16,2.6,1.6)}`,
+wave:`<path d="M6 44c6-14 16-22 28-22 6 0 10 4 10 10-4-4-10-2-10 4 0 6 8 10 16 6l8-4v16H6z" ${W}/>`,
+tornado:`<path d="M8 10h48M12 20h40M18 30h28M24 40h18M28 50h10" ${w2} stroke-width="7"/><path d="M8 10h48M12 20h40M18 30h28M24 40h18M28 50h10" stroke="#fff8ea" stroke-width="3" stroke-linecap="round"/>`,
+confetti:`<path d="M10 54L24 18l22 22z" ${W}/><circle cx="46" cy="12" r="3.4" fill="#fff8ea" ${o2}/><circle cx="54" cy="26" r="3" fill="#fff8ea" ${o2}/><path d="M36 8l2 6M50 36l6 2" ${w2}/>`,
+frog:`<ellipse cx="32" cy="38" rx="22" ry="15" ${W}/><circle cx="20" cy="22" r="8" ${W}/><circle cx="44" cy="22" r="8" ${W}/><circle cx="21" cy="23" r="3" fill="#2a1608"/><circle cx="45" cy="23" r="3" fill="#2a1608"/><path d="M20 40c6 6 18 6 24 0" ${w2}/>`,
+bolt:`<path d="M36 4L12 36h14l-4 24 24-34H32z" ${W}/>`,
+magnet:`<path d="M12 10h12v22a8 8 0 0 0 16 0V10h12v22a20 20 0 0 1-40 0z" ${W}/><path d="M12 18h12M40 18h12" stroke="#2a1608" stroke-width="3"/>`,
+snow:`<path d="M32 6v52M10 19l44 26M10 45l44-26" ${w2} stroke-width="7"/><path d="M32 6v52M10 19l44 26M10 45l44-26" stroke="#fff8ea" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="32" r="5" ${W}/>`,
+star:`<path d="M32 6l7.5 16 17.5 2.5-12.7 12.3 3 17.4L32 46l-15.6 8.2 3-17.4L6.8 24.5 24.5 22z" ${W}/>`,
+boot:`<path d="M18 8h18v24l16 8c4 2 6 6 6 10v6H10V44l8-6z" ${W}/><path d="M10 50h48" stroke="#2a1608" stroke-width="3"/><path d="M22 18h12M22 26h12" stroke="#9a8a7a" stroke-width="2"/>`,
+firework:`<circle cx="32" cy="30" r="5" ${W}/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M32 30l${(Math.cos(a*Math.PI/180)*22).toFixed(1)} ${(Math.sin(a*Math.PI/180)*22).toFixed(1)}" stroke="#2a1608" stroke-width="7" stroke-linecap="round"/><path d="M32 30l${(Math.cos(a*Math.PI/180)*22).toFixed(1)} ${(Math.sin(a*Math.PI/180)*22).toFixed(1)}" stroke="#fff8ea" stroke-width="3" stroke-linecap="round"/>`).join("")}`,
+wand:`<path d="M12 52L38 26" ${w2} stroke-width="7"/><path d="M12 52L38 26" stroke="#fff8ea" stroke-width="3" stroke-linecap="round"/><path d="M44 6l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" ${W}/>`,
+volcano:`<path d="M6 56l14-30h24l14 30z" ${W}/><path d="M20 26c4 4 20 4 24 0" ${w2}/><path d="M26 20c0-6 2-10 6-14 2 4 6 6 6 14" ${W}/>`,
+burst:`<path d="M32 4l6 16 16-6-8 14 14 8-16 4 4 16-14-10-10 14-2-16-16 2 10-12L4 22l16 0z" ${W}/>`,
+gem:`<path d="M18 12h28l10 14-24 30L8 26z" ${W}/><path d="M8 26h48M24 12l-5 14 13 30 13-30-5-14" fill="none" stroke="#9a8a7a" stroke-width="2"/>`,
+bell:`<path d="M32 6c-10 0-16 8-16 18v12l-6 8h44l-6-8V24c0-10-6-18-16-18z" ${W}/><circle cx="32" cy="50" r="5" ${W}/>`,
+meteor:`<path d="M8 8l22 22M16 6l18 18M6 16l18 18" ${w2} stroke-width="6"/><path d="M8 8l22 22M16 6l18 18M6 16l18 18" stroke="#fff8ea" stroke-width="2.4" stroke-linecap="round"/><circle cx="40" cy="40" r="14" ${W}/>`,
+rainbow:`<path d="M6 48a26 26 0 0 1 52 0" ${w2} stroke-width="16"/><path d="M6 48a26 26 0 0 1 52 0" fill="none" stroke="#fff8ea" stroke-width="10"/><path d="M14 48a18 18 0 0 1 36 0" fill="none" stroke="#2a1608" stroke-width="2"/>`,
+moon:`<path d="M40 6a24 24 0 1 0 16 38A20 20 0 0 1 40 6z" ${W}/>`,
+sun:`<circle cx="32" cy="32" r="11" ${W}/>${[0,45,90,135,180,225,270,315].map(a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);return`<path d="M${(32+c*17).toFixed(1)} ${(32+s*17).toFixed(1)}L${(32+c*26).toFixed(1)} ${(32+s*26).toFixed(1)}" stroke="#2a1608" stroke-width="7" stroke-linecap="round"/><path d="M${(32+c*17).toFixed(1)} ${(32+s*17).toFixed(1)}L${(32+c*26).toFixed(1)} ${(32+s*26).toFixed(1)}" stroke="#fff8ea" stroke-width="3" stroke-linecap="round"/>`}).join("")}`,
+aurora:`<path d="M6 40c8-20 14-20 18-4s10 16 14-2 12-18 20 2" ${w2} stroke-width="10"/><path d="M6 40c8-20 14-20 18-4s10 16 14-2 12-18 20 2" fill="none" stroke="#fff8ea" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="14" r="2" fill="#fff8ea"/><circle cx="48" cy="12" r="2" fill="#fff8ea"/>`,
+dragon:`<path d="M10 40c4-14 14-24 26-24l8-8 2 10 10 4-8 4c0 12-10 22-24 22-6 0-12-2-14-8z" ${W}/><circle cx="40" cy="22" r="2.6" fill="#2a1608"/><path d="M50 30c4 2 8 2 10 0" ${w2}/>`,
+fist:`<path d="M14 26c0-4 3-6 6-6h24c4 0 8 3 8 8v14c0 8-6 14-14 14H24c-6 0-10-4-10-10z" ${W}/><path d="M24 20v10M32 20v10M40 20v10M14 34h14" stroke="#2a1608" stroke-width="2.6" stroke-linecap="round"/>`,
+cloud:`<path d="M16 38a10 10 0 0 1 2-20 14 14 0 0 1 26-2 10 10 0 0 1 4 20z" ${W}/><path d="M32 38l-6 10h8l-4 10" ${w2} stroke-width="6"/><path d="M32 38l-6 10h8l-4 10" fill="none" stroke="#fff8ea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+sparkle:`<path d="M28 6c2 14 6 18 20 20-14 2-18 6-20 20-2-14-6-18-20-20 14-2 18-6 20-20z" ${W}/><path d="M48 38c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z" ${W}/>`,
+orb:`<circle cx="32" cy="28" r="18" ${W}/>${HL(25,21,5,3)}<path d="M18 50h28l-4 8H22z" ${W}/>`,
+comet:`<path d="M6 30l24-4M10 46l22-14M28 8l8 18" ${w2} stroke-width="6"/><path d="M6 30l24-4M10 46l22-14M28 8l8 18" stroke="#fff8ea" stroke-width="2.4" stroke-linecap="round"/><path d="M44 18l4 9 9 2-7 6 2 9-8-5-8 5 2-9-7-6 9-2z" ${W}/>`,
+hole:`<ellipse cx="32" cy="32" rx="26" ry="14" ${W}/><ellipse cx="32" cy="32" rx="16" ry="8" fill="#2a1608"/><path d="M8 26c8 4 40 4 48 0" fill="none" stroke="#9a8a7a" stroke-width="2"/>`,
+hourglass:`<path d="M14 6h36M14 58h36" ${w2} stroke-width="5"/><path d="M18 8h28c0 12-10 16-10 24s10 12 10 24H18c0-12 10-16 10-24S18 20 18 8z" ${W}/><path d="M24 50h16l-8-8z" fill="#d8a868"/>`,
+planet:`<circle cx="32" cy="32" r="15" ${W}/><ellipse cx="32" cy="34" rx="28" ry="8" ${w2} stroke-width="6" transform="rotate(-18 32 34)"/><ellipse cx="32" cy="34" rx="28" ry="8" fill="none" stroke="#fff8ea" stroke-width="2.4" transform="rotate(-18 32 34)"/>`,
+crown:`<path d="M8 22l11 11 13-19 13 19 11-11-4 30H12z" ${W}/><path d="M12 44h40" stroke="#2a1608" stroke-width="3"/>`,
+};
+const KG={k1:"paper",k2:"swatter",k3:"spoon",k4:"hammer",k5:"broom",k6:"pick",k7:"net",k8:"wind",k9:"hammer",k10:"drops",k11:"hammer",k12:"boomerang",k13:"swirl",k14:"bubbles",k15:"wave",k16:"tornado",k17:"confetti",k18:"frog",k19:"bolt",k20:"magnet",k21:"net",k22:"snow",k23:"star",k24:"boot",k25:"wind",k26:"firework",k27:"wand",k28:"volcano",k29:"burst",k30:"gem",k31:"bell",k32:"wave",k33:"meteor",k34:"rainbow",k35:"moon",k36:"sun",k37:"aurora",k38:"dragon",k39:"fist",k40:"cloud",k41:"sparkle",k42:"orb",k43:"comet",k44:"hole",k45:"burst",k46:"hourglass",k47:"planet",k48:"star",k49:"fist",k50:"crown"};
+const dd=tag=>{const seen={};const at=[];tag.replace(/\s([a-zA-Z:-]+)="([^"]*)"/g,(m,k,v)=>{if(k in seen)at[seen[k]]=[k,v];else{seen[k]=at.length;at.push([k,v])}});const nm=tag.match(/^<\/?([a-zA-Z]+)/);if(!nm||tag[1]==="/")return tag;return "<"+nm[1]+at.map(([k,v])=>" "+k+'="'+v+'"').join("")+(/\/>$/.test(tag)?"/>":">")};
+const wrap=(inner)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+inner.replace(/<[a-zA-Z][^>]*>/g,dd)+'</svg>';
+const uri=s=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
+const cache={};
+function medal(glyph,tier){const t=TIER[Math.max(0,Math.min(5,tier|0))];return `<defs>${lg("md",t[0],t[1])}</defs>${SH}<circle cx="32" cy="31" r="27" fill="url(#md)" stroke="#2a1608" stroke-width="3"/><circle cx="32" cy="31" r="22.5" fill="none" stroke="#fff" stroke-width="1.6" opacity=".55"/><g transform="translate(32 31) scale(.66) translate(-32 -32)">${GL[glyph]||GL.star}</g>${HL(21,16,6,2.6)}`}
+function src(name,tier){const k=name+"|"+(tier==null?"":tier);if(cache[k])return cache[k];let inner;if(tier!=null)inner=medal(name,tier);else inner=D[name]||D.star;return cache[k]=uri(wrap(inner))}
+function img(name,size,tier,cls){return `<img class="qi${cls?" "+cls:""}" src="${src(name,tier)}" alt="" draggable="false" style="width:${size||"1.25em"};height:${size||"1.25em"}">`}
+/* Emoji -> Symbol */
+const EM={"🪙":"coin","🪰":"fly","🦟":"fly","💎":"gem","🏔️":"mountain","🏔":"mountain","🔒":"lock","👑":"crown","✨":"spark","⚡":"bolt","🏆":"trophy","🏅":"medal","🏪":"shop","🔥":"fire","⭐":"star","🌟":"star","🎒":"bag","🗝️":"key","🗝":"key","🔊":"sound","🔇":"mute","👕":"shirt","💾":"save","⚖️":"scale","⚖":"scale","⚙️":"gear","⚙":"gear","🤖":"auto","🧲":"magnet","😮":"mouth","🦵":"legs","🧠":"brain","👅":"tongue","🎁":"gift","⚒️":"tools","⚒":"tools","❓":"help","🌍":"globe","✅":"check","❌":"cross","🕘":"clock","⏱️":"clock","⏱":"clock","💰":"money","🧨":"tnt","🐸":"frog","🎉":"party","🛒":"cart","🥚":"egg","📦":"chest","⬆️":"up"};
+const RE=new RegExp("("+Object.keys(EM).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","gu");
+function html(s){return String(s).replace(RE,m=>img(EM[m]))}
+function itemImg(it,size){if(it&&it.k==="werkzeug"&&KG[it.id])return img(KG[it.id],size,it.w<0?5:it.w);return null}
+const TM={};let TRE=null;function tools(list){for(const i of list){if(i[5]==="werkzeug"&&KG[i[0]])TM[i[1]]=[KG[i[0]],i[3]]}TRE=new RegExp("("+Object.keys(TM).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","gu");fixNode(document.body)}
+const SKIP=new Set(["SCRIPT","STYLE","TEXTAREA","INPUT","CANVAS"]);
+function fixNode(root){if(!root||SKIP.has(root.nodeName))return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||SKIP.has(p.nodeName)||(p.closest&&p.closest("[data-noqi]")))return NodeFilter.FILTER_REJECT;const ic=TRE&&p.classList&&p.classList.contains("ic");const r=ic?TRE:RE;r.lastIndex=0;if(r.test(n.nodeValue))return NodeFilter.FILTER_ACCEPT;RE.lastIndex=0;return RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});const list=[];while(tw.nextNode())list.push(tw.currentNode);for(const n of list){const p=n.parentNode,ic=TRE&&p.classList&&p.classList.contains("ic");const span=document.createElement("span");span.className="qiw";const t=n.nodeValue;let last=0,m;const parts=[];const R2=ic?new RegExp(TRE.source+"|"+RE.source,"gu"):RE;R2.lastIndex=0;while((m=R2.exec(t))){parts.push(esc(t.slice(last,m.index)));parts.push(ic&&TM[m[0]]?img(TM[m[0]][0],null,TM[m[0]][1]):img(EM[m[0]]));last=m.index+m[0].length}parts.push(esc(t.slice(last)));span.innerHTML=parts.join("");n.parentNode.replaceChild(span,n)}}
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+let pend=new Set(),raf=0;
+function watch(){fixNode(document.body);const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")pend.add(m.target.parentNode);else m.addedNodes.forEach(n=>pend.add(n.nodeType===3?n.parentNode:n))}if(!raf)raf=requestAnimationFrame(()=>{raf=0;const a=[...pend];pend.clear();for(const n of a)if(n&&n.isConnected)fixNode(n)})});mo.observe(document.body,{childList:true,subtree:true,characterData:true})}
+return {src,img,html,itemImg,fixNode,watch,tools,D,GL,KG,EM};
+})();
+
+try{QI.watch()}catch(e){}
 if(!window.THREE){document.body.innerHTML='<p style="padding:30px;font-size:18px">Das Spiel konnte nicht laden. Bitte Internet prüfen und neu laden.</p>'}
 /* ================= Daten ================= */
 const WORLDS=[
@@ -109,14 +239,18 @@ const WORLDS=[
   flies:[["Wolkenfliege","☁️",0xdde8ff,.16,2,1,1,52],["Sternkäfer","⭐",0xffe14a,.2,2.2,2,2,28],["Kometenfalter","☄️",0x8ad1ff,.3,2.6,6,5,14],["Himmelslibelle","🌠",0xffffff,.36,3.2,25,16,4]],boss:["Sturm-Drache",0x6a8aff,30],props:{tree:10,rock:0,reed:0,lily:0,flower:30,cloud:40}}
 ];
 const UPS=[
- ["tspeed","⚡","Schnelle Zunge","+5 % schneller schnappen pro Stufe",200,1.9,20],
- ["count","😮","Großes Maul","+5 % mehr Fliegen pro Bissen",300,1.95,30],
- ["move","🦵","Sprungkraft","Quaxi hüpft schneller",80,1.7,12],
- ["luck","💎","Schatz-Spürsinn","Stufe 1: Anzahl Schätze · 2: Funkeln in der Nähe · ab 4: Pfeil",3000,2.4,12],
- ["magnet","🧲","Münz-Magnet","+10 % Münzen pro Stufe",600,2.0,30],
- ["auto","🤖","Auto-Zunge","Schnappt von selbst – auch wenn du weg bist (halb so schnell)",5000,2.3,10],
- ["belly","🧠","Schlauer Frosch","+8 % Erfahrung pro Stufe",300,1.9,15],
- ["bag","🎒","Großer Sack","+40 % mehr Fliegen pro Gang zur Spinnen-Waage",150,1.85,25]];
+ ["tspeed","bolt","Schnelle Zunge","Kürzere Pause zwischen zwei Bissen",200,1.9,20],
+ ["count","mouth","Großes Maul","Mehr Fliegen in jedem Bissen",300,1.95,30],
+ ["bag","bag","Großer Sack","Mehr Fliegen pro Gang zur Spinnen-Waage",150,1.85,25],
+ ["move","legs","Flinke Beine","Schneller laufen – kürzere Wege zur Waage und zurück",80,1.7,12],
+ ["magnet","scale","Spinnen-Handel","Die Spinne zahlt mehr Münzen für jede gewogene Fliege",600,2.0,30],
+ ["auto","auto","Auto-Zunge","Frisst von selbst – auch wenn du weg bist",5000,2.3,10],
+ ["luck","gem","Schatz-Spürsinn","Findet Schätze im Berg: 1 = Anzahl · 2 = Funkeln · ab 4 = Pfeil",3000,2.4,12],
+ ["belly","brain","Schlauer Frosch","Mehr Erfahrung – jedes Level gibt +1 % Münzen",300,1.9,15]];
+const upFx=(k,l)=>{const f=(v,d)=>v.toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d});switch(k){
+ case"tspeed":return f(.5/(1+l*.05),2)+" s Pause";case"count":return"×"+f(1+l*.05,2)+" Fliegen";case"bag":{let F=0;try{F=toolNow().F}catch(e){}return Math.max(Math.round(40*Math.pow(1.4,l)),Math.ceil(F*25))+" Fliegen"}
+ case"move":return f(4.2+l*.45,1)+" m/s";case"magnet":return"+"+(l*10)+" % Münzen";case"auto":return l?"alle "+f(Math.max(2.5,8.5-l*.6),1)+" s":"aus";
+ case"luck":return l?"Stufe "+l:"aus";case"belly":return"+"+(l*8)+" % Erfahrung"}return""};
 /* ================= Spielstand ================= */
 const KEY="quaxijagd1";
 const DEF={v:1,coins:0,xp:0,lvl:1,hunger:100,world:0,unl:1,wprog:[0,0,0,0,0,0],boss:[0,0,0,0,0,0],up:{},caught:0,best:{},snd:1,tut:0,items:{},eq:{},last:Date.now()};
@@ -212,7 +346,7 @@ const frog=new T.Group(),F={};
  for(let i=0;i<26;i++){const px=R()*512,py=18+R()*100,r=7+R()*13;const rg=x.createRadialGradient(px,py,0,px,py,r);rg.addColorStop(0,"rgba(70,70,70,.34)");rg.addColorStop(.7,"rgba(70,70,70,.24)");rg.addColorStop(1,"rgba(60,60,60,0)");x.fillStyle=rg;x.beginPath();x.ellipse(px,py,r,r*.8,R()*3,0,7);x.fill()}
  for(let i=0;i<2600;i++){const v=R()<.5?0:255;x.fillStyle="rgba("+v+","+v+","+v+","+(.04+R()*.07)+")";x.fillRect(R()*512,R()*256,1+R()*2,1+R()*2)}
  const tex=new T.CanvasTexture(c);tex.wrapS=T.RepeatWrapping;
- frog.traverse(o=>{const m=o.material;if(m&&m.clearcoat===1&&m.bumpMap&&!m.map){m.map=tex;m.color.setHex(0x62c444);m.clearcoatRoughness=.08;m.needsUpdate=true}});
+ frog.traverse(o=>{const m=o.material;if(m&&m.clearcoat===1&&m.bumpMap&&!m.map){m.map=tex;m.color.setHex(0x2f9a1c);m.clearcoatRoughness=.3;m.roughness=.55;m.needsUpdate=true}});
  const skinM=(()=>{let r=null;frog.traverse(o=>{if(!r&&o.material&&o.material.map===tex)r=o.material});return r})();
  const darkM=new T.MeshPhysicalMaterial({color:0x2f7a22,roughness:.45,clearcoat:.7});
  const bellyM=new T.MeshPhysicalMaterial({color:0xf3f6d0,roughness:.55,clearcoat:.4});
@@ -320,7 +454,7 @@ function hud(){const W=WORLDS[G.world];$("coins").innerHTML='<i class="cn"></i>'
 function openDlg(id){document.querySelectorAll(".dlg").forEach(d=>d.classList.remove("on"));$(id).classList.add("on");paused=true}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{b.closest(".dlg").classList.remove("on");paused=false});
 document.querySelectorAll(".dlg").forEach(d=>d.addEventListener("pointerdown",e=>{if(e.target===d){d.classList.remove("on");paused=false}}));
-function drawUps(){$("upList").innerHTML=UPS.map(u=>{const l=U(u[0]),mx=l>=u[6],c=upCost(u);return`<div class="up"><div class="ic">${u[1]}</div><div class="t"><b>${u[2]} · Stufe ${l}/${u[6]}</b><small>${u[3]}</small></div><button class="buy" data-u="${u[0]}" ${mx||G.coins<c?"disabled":""}>${mx?"MAX":"🪙 "+fmt(c)}</button></div>`}).join("");
+function drawUps(){$("upList").innerHTML=UPS.map(u=>{const l=U(u[0]),mx=l>=u[6],c=upCost(u);return`<div class="up"><div class="ic">${QI.img(u[1],"44px")}</div><div class="t"><b>${u[2]} · Stufe ${l}/${u[6]}</b><small>${u[3]}</small><span class="uv">${mx?upFx(u[0],l)+" · ganz ausgebaut":upFx(u[0],l)+"  →  "+upFx(u[0],l+1)}</span></div><button class="buy" data-u="${u[0]}" ${mx||G.coins<c?"disabled":""}>${mx?"MAX":"🪙 "+fmt(c)}</button></div>`}).join("");
  $("upList").querySelectorAll(".buy").forEach(b=>b.onclick=()=>{const u=UPS.find(x=>x[0]===b.dataset.u),c=upCost(u);if(G.coins<c||U(u[0])>=u[6])return;G.coins-=c;G.up[u[0]]=U(u[0])+1;beep(660,.12,"triangle",.12);setTimeout(()=>beep(990,.16,"triangle",.1),90);burst(frog.position.clone().setY(2),0x7be36b,16);hud();save();drawUps();if(G.tut<3){G.tut=3;coach()}})}
 $("bUp").onclick=()=>{drawUps();openDlg("dUp")};
 function drawWorlds(){$("wList").innerHTML=WORLDS.map((w,i)=>{const lock=i>=G.unl;return`<div class="wd ${i===G.world?"cur":""} ${lock?"lock":""}" data-w="${i}" style="background:linear-gradient(90deg,#${new T.Color(w.gr[0]).getHexString()}cc,#${new T.Color(w.sky[0]).getHexString()}99)"><div class="ic">${lock?"🔒":w.ic}</div><div class="t"><b>Welt ${i+1}: ${w.n}</b><small>${lock?"Besiege den Boss von Welt "+i:"Fliegen x"+fmt(w.mult)+" wert · "+(G.boss[i]?"✅ gemeistert":(G.wprog[i]|0)+"/"+w.goal+" gefangen")}</small></div></div>`}).join("");
@@ -555,7 +689,7 @@ let lookG=null;function itApplyLook(){if(lookG){lookG.parent&&lookG.parent.remov
   else if(hat==="x7"){const c=new T.Mesh(new T.ConeGeometry(.3,.5,20),M(0xd8232a));c.position.y=.2;c.rotation.z=.35;g.add(c);const r=new T.Mesh(new T.TorusGeometry(.29,.06,8,20),M(0xffffff));r.rotation.x=Math.PI/2;g.add(r);const p=new T.Mesh(new T.SphereGeometry(.08,10,8),M(0xffffff));p.position.set(-.18,.4,0);g.add(p)}}
  if(br){const col=br==="k8"?0x3ad1ff:br==="k21"?0xff4d6d:0x101010;const gm=new T.MeshStandardMaterial({color:col,roughness:.15,metalness:.3,transparent:true,opacity:br==="k8"?.6:.92});for(const sd of[-1,1]){const l=new T.Mesh(new T.CylinderGeometry(.15,.15,.04,20),gm);l.rotation.x=Math.PI/2;l.position.set(sd*.28,.29,.33);lookG.add(l)}const bar=new T.Mesh(new T.BoxGeometry(.2,.03,.03),M(0x222222));bar.position.set(0,.31,.34);lookG.add(bar)}
  if(rk){const wing=rk==="k45"?0xffffff:0xffb0e0;for(const sd of[-1,1]){const w=new T.Mesh(new T.SphereGeometry(.45,16,10),new T.MeshStandardMaterial({color:wing,transparent:true,opacity:.8,roughness:.4}));w.scale.set(.15,.7,1);w.position.set(sd*.4,.95,-.25);w.rotation.z=sd*.6;back.add(w);(back.userData.w=back.userData.w||[]).push(w)}}
- const sk=skin&&IT[skin]?IT[skin].col:0x4fae38;frog.traverse(o=>{if(o.material&&o.material.clearcoat===1&&o.material.color&&o.material.bumpMap)o.material.color.setHex(sk)})}
+ const sk=skin&&IT[skin]?IT[skin].col:0x2f9a1c;frog.traverse(o=>{if(o.material&&o.material.clearcoat===1&&o.material.color&&o.material.bumpMap)o.material.color.setHex(sk)})}
 setTimeout(itApplyLook,0);
 function buyItem(id,price){const i=IT[id];if(!i||G.items[id]||G.coins<price)return;if(i.k==="werkzeug"&&id!==toolNext()){toast("Erst das Werkzeug davor kaufen");return}G.coins-=price;G.items[id]=1;if(["hut","brille","ruecken","skin"].includes(i.k))G.eq[i.k]=id;itApplyLook();beep(660,.12,"triangle",.12);setTimeout(()=>beep(990,.2,"triangle",.1),100);burst(frog.position.clone().setY(2.2),0xffe066,24);toast(i.ic+" "+i.n+" gekauft!"+(i.k==="werkzeug"?" Wird ab jetzt benutzt.":""));hud();save();drawShop()}
 let shopTab=0;
@@ -627,16 +761,16 @@ function hpSaveMap(now){hpDirty=true;if(!now&&Date.now()-hpSaveT<2000)return;hpS
 function hpLoadMap(){try{let s=localStorage.getItem(KEY+"_heap")||"";let sc=HMAX;if(s.slice(0,3)==="v2:"){s=s.slice(3);sc=16}const i=s.indexOf(":");if(i<0||+s.slice(0,i)!==G.hp.seed)return false;const b=atob(s.slice(i+1));if(b.length!==HM.length)return false;for(let k=0;k<HM.length;k++)HM[k]=b.charCodeAt(k)/255*sc;return true}catch(e){return false}}
 function hpFit(){/* Höhenkarte an die übrigen Fliegen anpassen (z. B. nach Offline-Fortschritt oder auf neuem Gerät) */const v=hpVolume(),want=G.hp.v0*G.hp.left/G.hp.total;if(v>1e-6&&Math.abs(v-want)/G.hp.v0>.002){const f=want/v;for(let i=0;i<HM.length;i++)HM[i]*=f}}
 // Darstellung
-const flyTex=(()=>{const c=document.createElement("canvas");c.width=c.height=512;const x=c.getContext("2d");x.fillStyle="#1f1e1a";x.fillRect(0,0,512,512);
- for(let i=0;i<2600;i++){const px=Math.random()*512,py=Math.random()*512,a=Math.random()*6.28,s=.8+Math.random()*.6;x.save();x.translate(px,py);x.rotate(a);x.scale(s,s);
+const flyTex=(()=>{const c=document.createElement("canvas");c.width=c.height=512;const x=c.getContext("2d");x.fillStyle="#16150f";x.fillRect(0,0,512,512);
+ for(let i=0;i<1500;i++){const px=Math.random()*512,py=Math.random()*512,a=Math.random()*6.28,s=1.6+Math.random()*1.1;x.save();x.translate(px,py);x.rotate(a);x.scale(s,s);
   x.fillStyle="rgba(0,0,0,.35)";x.beginPath();x.ellipse(.8,.8,6,3.6,0,0,6.28);x.fill();
   const gb=x.createLinearGradient(-6,0,6,0);gb.addColorStop(0,"#0e0e0c");gb.addColorStop(.6,"#2c2a24");gb.addColorStop(1,"#3b372e");x.fillStyle=gb;x.beginPath();x.ellipse(-1.5,0,4.6,3,0,0,6.28);x.fill();
   x.fillStyle="#3a352b";x.beginPath();x.ellipse(2.6,0,2.4,2.4,0,0,6.28);x.fill();x.fillStyle="#4a120c";x.beginPath();x.arc(4.6,-1.4,1.1,0,6.28);x.arc(4.6,1.4,1.3,0,6.28);x.fill();
-  x.fillStyle="rgba(150,165,185,"+(.12+Math.random()*.16)+")";x.strokeStyle="rgba(60,70,90,.5)";x.lineWidth=.4;for(const sd of[-1,1]){x.beginPath();x.ellipse(-2.5,sd*3.2,5,1.8,sd*.35,0,6.28);x.fill();x.stroke()}
+  x.fillStyle="rgba(110,135,160,"+(.05+Math.random()*.08)+")";x.strokeStyle="rgba(60,70,90,.5)";x.lineWidth=.4;for(const sd of[-1,1]){x.beginPath();x.ellipse(-2.5,sd*3.2,5,1.8,sd*.35,0,6.28);x.fill();x.stroke()}
   x.fillStyle="rgba(255,255,255,.35)";x.beginPath();x.arc(1.5,-1,.8,0,6.28);x.fill();x.restore()}
  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(16,16);t.anisotropy=8;return t})();
 const hpGeoObj=new T.PlaneGeometry(HE*2,HE*2,HN,HN);hpGeoObj.rotateX(-Math.PI/2);
-const hpMesh=new T.Mesh(hpGeoObj,new T.MeshStandardMaterial({map:flyTex,bumpMap:flyTex,bumpScale:.05,roughness:.55,metalness:.15,color:0xffffff}));hpMesh.receiveShadow=true;hpMesh.castShadow=true;scene.add(hpMesh);
+const hpMesh=new T.Mesh(hpGeoObj,new T.MeshStandardMaterial({map:flyTex,bumpMap:flyTex,bumpScale:.06,roughness:.5,metalness:.2,color:0x8a8070}));hpMesh.receiveShadow=true;hpMesh.castShadow=true;scene.add(hpMesh);
 function hpGeo(){const p=hpGeoObj.attributes.position;for(let k=0;k<HV*HV;k++){const x=p.getX(k),z=p.getZ(k);const h=HM[k];p.setY(k,h>.02?_gh0(x,z)+h:_gh0(x,z)-.25)}p.needsUpdate=true;hpGeoObj.computeVertexNormals()}
 // krabbelnde Fliegen auf dem Haufen
 // echte 3D-Fliegen: ein zusammengesetztes Modell für viele Instanzen
@@ -648,7 +782,7 @@ const FLYG=(()=>{const M=(x,y,z,sx,sy,sz,rx,ry,rz)=>new T.Matrix4().compose(new 
   [sp(6,4),0x34302a,M(0,.06,.03,.05,.045,.05)],     // Brust
   [sp(6,4),0x1e1d1a,M(0,.06,.085,.038,.035,.033)],  // Kopf
   [sp(5,4),0x6e1610,M(-.028,.07,.1,.022,.024,.02)],[sp(5,4),0x6e1610,M(.028,.07,.1,.022,.024,.02)], // Augen
-  [new T.PlaneGeometry(1,1),0x55606b,M(-.05,.095,-.035,.085,.036,1,-Math.PI/2+.12,0,.35)],[new T.PlaneGeometry(1,1),0x55606b,M(.05,.095,-.035,.085,.036,1,-Math.PI/2+.12,0,-.35)], // Flügel
+  [new T.PlaneGeometry(1,1),0x3a434c,M(-.05,.095,-.035,.085,.036,1,-Math.PI/2+.12,0,.35)],[new T.PlaneGeometry(1,1),0x3a434c,M(.05,.095,-.035,.085,.036,1,-Math.PI/2+.12,0,-.35)], // Flügel
   [sp(4,3),0x121210,M(-.04,.02,.03,.008,.008,.05,0,.9,0)],[sp(4,3),0x121210,M(.04,.02,.03,.008,.008,.05,0,-.9,0)] // Beine
  ];return mergeParts(parts)})();
 const FLYM=new T.MeshStandardMaterial({vertexColors:true,roughness:.38,metalness:.25,side:T.DoubleSide});
@@ -946,5 +1080,79 @@ function secGive(why){const free=SECRET.filter(s=>!G.sec[s[0]]);if(!free.length)
  const s=free[(Math.random()*free.length)|0];G.sec[s[0]]=1;burst(frog.position.clone().setY(frog.position.y+2),0xb47bff,70);beep(523,.2,"triangle",.12);setTimeout(()=>beep(784,.2,"triangle",.12),150);setTimeout(()=>beep(1046,.35,"triangle",.12),300);
  toast("🗝️ GEHEIM-WAFFE! "+s[1]+" "+s[2]+" – das hat fast keiner!");save();hud()}
 
+/* ================= Umgebung 2.0: Grasboden, wehendes Gras, Blumen, Schmetterlinge, Wolken, Horizont ================= */
+const ENV=(()=>{
+const WT={value:0};const gyy=(x,z)=>{const d=Math.hypot(x,z);return groundH(x,z)+(d>RAD?(d-RAD)*.35:0)};const E={bf:[],cl:[],water:[],built:-1};
+function cvs(w,h,f){const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);return c}
+const R1=rnd(777);
+/* Bodentextur: feine Grashalme, Erdflecken, Kleeblätter */
+const groundTex=new T.CanvasTexture(cvs(512,512,(x,w,h)=>{x.fillStyle="#b8c8a0";x.fillRect(0,0,w,h);
+ for(let i=0;i<70;i++){const g=x.createRadialGradient(0,0,0,0,0,1);const px=R1()*w,py=R1()*h,r=20+R1()*70;x.save();x.translate(px,py);x.scale(r,r*(.6+R1()*.6));const d=R1();g.addColorStop(0,d<.25?"rgba(150,120,80,.35)":d<.6?"rgba(90,120,60,.35)":"rgba(230,240,200,.3)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore()}
+ for(let i=0;i<9000;i++){const px=R1()*w,py=R1()*h,l=3+R1()*7,a=-Math.PI/2+(R1()-.5)*1.1;const v=R1();x.strokeStyle=v<.5?`rgba(${70+R1()*40|0},${110+R1()*50|0},${40+R1()*30|0},.55)`:v<.85?`rgba(${150+R1()*50|0},${190+R1()*40|0},${110+R1()*40|0},.45)`:`rgba(60,80,40,.5)`;x.lineWidth=.8+R1()*.9;x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}
+ for(let i=0;i<60;i++){const px=R1()*w,py=R1()*h;x.fillStyle=R1()<.5?"rgba(255,255,255,.75)":"rgba(255,230,90,.75)";x.beginPath();x.arc(px,py,1.3,0,7);x.fill()}}));
+groundTex.wrapS=groundTex.wrapT=T.RepeatWrapping;groundTex.repeat.set(52,52);groundTex.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());
+/* Grasbüschel-Textur */
+const tuftTex=new T.CanvasTexture(cvs(128,128,(x,w,h)=>{for(let i=0;i<22;i++){const bx=10+R1()*108,lean=(R1()-.5)*40,tall=55+R1()*68,wd=2.5+R1()*3.5;const g=x.createLinearGradient(0,h,0,h-tall);g.addColorStop(0,"#2c5a1c");g.addColorStop(.55,"#5f9a36");g.addColorStop(1,R1()<.3?"#d6e88a":"#a9d460");x.fillStyle=g;x.beginPath();x.moveTo(bx-wd,h);x.quadraticCurveTo(bx+lean*.3,h-tall*.6,bx+lean,h-tall);x.quadraticCurveTo(bx+lean*.3+wd*.4,h-tall*.55,bx+wd,h);x.closePath();x.fill()}}));
+const flowTex=new T.CanvasTexture(cvs(128,128,(x,w,h)=>{const cols=[["#fff","#ffd23a"],["#ffd23a","#c8780a"],["#ff8ab8","#fff0a0"],["#b98aff","#fff0a0"]];
+ for(let q=0;q<4;q++){const ox=(q%2)*64,oy=(q>>1)*64;const g=x.createLinearGradient(0,oy+64,0,oy+20);g.addColorStop(0,"#2c5a1c");g.addColorStop(1,"#6fae3c");x.strokeStyle=g;x.lineWidth=2.4;x.beginPath();x.moveTo(ox+32,oy+64);x.quadraticCurveTo(ox+30,oy+40,ox+32,oy+22);x.stroke();x.fillStyle="#4f8f2c";x.beginPath();x.ellipse(ox+26,oy+46,7,2.6,-.5,0,7);x.fill();
+  const [pc,cc]=cols[q];x.fillStyle=pc;for(let k=0;k<6;k++){const a=k/6*6.283;x.beginPath();x.ellipse(ox+32+Math.cos(a)*7,oy+18+Math.sin(a)*7,6,3.6,a,0,7);x.fill()}x.fillStyle=cc;x.beginPath();x.arc(ox+32,oy+18,4.2,0,7);x.fill()}}));
+function windMat(tex,opt){const m=new T.MeshStandardMaterial(Object.assign({map:tex,alphaTest:.45,side:T.DoubleSide,roughness:.9},opt||{}));
+ m.onBeforeCompile=s=>{s.uniforms.uT=WT;s.vertexShader="uniform float uT;\n"+s.vertexShader.replace("#include <begin_vertex>","vec3 transformed=vec3(position);\n#ifdef USE_INSTANCING\nvec4 wp0=instanceMatrix*vec4(0.,0.,0.,1.);\n#else\nvec4 wp0=vec4(0.);\n#endif\nfloat hh=clamp(position.y/0.75,0.,1.);float ww=sin(uT*1.6+wp0.x*.33+wp0.z*.21)*.6+sin(uT*3.1+wp0.x*.9-wp0.z*.5)*.2;transformed.x+=ww*hh*hh*.22;transformed.z+=ww*hh*hh*.12;");s.fragmentShader=s.fragmentShader.replace("#include <normal_fragment_begin>","vec3 normal=normalize(vNormal);vec3 geometryNormal=normal;")};return m}
+function tuftGeo(wd,ht,n){const gs=[];for(let k=0;k<n;k++){const g=new T.PlaneGeometry(wd,ht);g.translate(0,ht/2,0);g.rotateY(k*Math.PI/n);gs.push(g)}const pos=[],uv=[],nor=[],idx=[];let o=0;for(const g of gs){const p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++){pos.push(p.getX(i),p.getY(i),p.getZ(i));uv.push(u.getX(i),u.getY(i));nor.push(0,1,0)}for(let i=0;i<g.index.count;i++)idx.push(g.index.getX(i)+o);o+=p.count}const G2=new T.BufferGeometry();G2.setAttribute("position",new T.Float32BufferAttribute(pos,3));G2.setAttribute("uv",new T.Float32BufferAttribute(uv,2));G2.setAttribute("normal",new T.Float32BufferAttribute(nor,3));G2.setIndex(idx);return G2}
+/* Wolken-Sprite */
+const cloudTex=new T.CanvasTexture(cvs(256,128,(x,w,h)=>{for(let i=0;i<16;i++){const px=40+R1()*176,py=58+R1()*30-Math.abs(px-128)*.12,r=18+R1()*26;const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,"rgba(255,255,255,.95)");g.addColorStop(.6,"rgba(250,252,255,.6)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill()}}));
+const wingTex=cols=>new T.CanvasTexture(cvs(64,64,(x,w,h)=>{const g=x.createRadialGradient(10,32,2,10,32,50);g.addColorStop(0,cols[0]);g.addColorStop(.7,cols[1]);g.addColorStop(1,"#2a1608");x.fillStyle=g;x.beginPath();x.moveTo(4,32);x.bezierCurveTo(20,0,62,2,58,24);x.bezierCurveTo(56,34,40,34,34,33);x.bezierCurveTo(52,40,52,62,30,58);x.bezierCurveTo(16,56,8,44,4,32);x.fill();x.fillStyle="rgba(255,255,255,.85)";x.beginPath();x.arc(44,16,4,0,7);x.arc(38,48,3,0,7);x.fill()}));
+function build(i){if(!WG)return;const W=WORLDS[i]||WORLDS[0];E.bf.length=0;E.cl.length=0;E.water.length=0;
+ const green=!(i===3||i===4);
+ // Boden: Textur auf den bestehenden Hügel-Boden, Grasstacheln entfernen
+ for(const o of [...WG.children]){if(o.isMesh&&o.geometry&&o.geometry.type==="PlaneGeometry"&&o.geometry.parameters.width===260){o.material.map=green?groundTex:null;o.material.roughness=1;o.material.needsUpdate=true;if(green){const c=o.geometry.attributes.color;for(let k=0;k<c.count;k++){c.setXYZ(k,c.getX(k)*.82,c.getY(k)*.86,c.getZ(k)*.7)}c.needsUpdate=true}}
+  if(o.isInstancedMesh&&o.geometry.type==="ConeGeometry")WG.remove(o);
+  if(o.isMesh&&o.geometry&&o.geometry.type==="CircleGeometry"&&o.geometry.parameters.radius>5){E.water.push(o)}}
+ if(!green)return;
+ const r=rnd(4242+i);const inHeap=(x,z)=>Math.hypot(x,z)<(typeof HR!=="undefined"?HR+1.5:26);const inPond=(x,z)=>E.water.some(w=>Math.hypot(x-w.position.x,z-w.position.z)<w.geometry.parameters.radius+.8);
+ const st=(typeof ST_POS!=="undefined")?ST_POS:{x:1e9,z:1e9};const free=(x,z)=>!inHeap(x,z)&&!inPond(x,z)&&Math.hypot(x-st.x,z-st.z)>6;
+ // Gras-Büschel
+ const N=9000,tg=tuftGeo(.8,.7,3),tm=windMat(tuftTex),im=new T.InstancedMesh(tg,tm,N);const M=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(),v=new T.Vector3(),s=new T.Vector3(),c=new T.Color();let n=0;
+ for(let k=0;k<N*4&&n<N;k++){const a=r()*6.283,d=(HR+1.5)+Math.pow(r(),1.6)*62;const x=Math.cos(a)*d,z=Math.sin(a)*d;if(!free(x,z))continue;const y=gyy(x,z);e.set(0,r()*6,0);q.setFromEuler(e);const sc=.45+r()*.6;v.set(x,y-.03,z);s.set(sc,sc*(.8+r()*.5),sc);M.compose(v,q,s);im.setMatrixAt(n,M);c.setHSL(.23+r()*.06,.42+r()*.18,.5+r()*.2);im.setColorAt(n,c);n++}
+ im.count=n;im.receiveShadow=true;WG.add(im);
+ // Blumen
+ const FN=420,fg=tuftGeo(.42,.5,2),fm=windMat(flowTex),fi=new T.InstancedMesh(fg,fm,FN);const uv=fg.attributes.uv;
+ // 4 Blumensorten über UV-Versatz je Instanz: einfache Lösung = 4 Meshes
+ WG.add(fi);fi.visible=false;
+ for(let q2=0;q2<4;q2++){const g2=tuftGeo(.42,.5,2);const u=g2.attributes.uv;for(let k=0;k<u.count;k++){u.setXY(k,u.getX(k)*.5+(q2%2)*.5,u.getY(k)*.5+(q2>>1?0:.5))}const fm2=windMat(flowTex),f2=new T.InstancedMesh(g2,fm2,FN/4|0);let m2=0;
+  for(let k=0;k<4000&&m2<(FN/4|0);k++){const a=r()*6.283,d=8+Math.sqrt(r())*70;const cx=Math.cos(a)*d,cz=Math.sin(a)*d;if(!free(cx,cz))continue;const cl=3+r()*5|0;for(let j=0;j<cl&&m2<(FN/4|0);j++){const x=cx+(r()-.5)*2.4,z=cz+(r()-.5)*2.4;if(!free(x,z))continue;e.set(0,r()*6,0);q.setFromEuler(e);const sc=.8+r()*.6;v.set(x,(gyy(x,z))-.02,z);s.set(sc,sc,sc);M.compose(v,q,s);f2.setMatrixAt(m2++,M)}}f2.count=m2;WG.add(f2)}
+ // Horizont-Berge
+ const hg=new T.CylinderGeometry(170,170,1,96,1,true);const hp=hg.attributes.position;for(let k=0;k<hp.count;k++){if(hp.getY(k)>0){const a=Math.atan2(hp.getZ(k),hp.getX(k));hp.setY(k,14+Math.sin(a*3)*7+Math.sin(a*7+1)*5+Math.sin(a*13)*2.5)}else hp.setY(k,-2)}hg.computeVertexNormals();
+ const hm=new T.Mesh(hg,new T.MeshBasicMaterial({color:new T.Color(W.fog).lerp(new T.Color(0x4a7a8a),.35),side:T.BackSide,fog:false}));WG.add(hm);
+ const hg2=hg.clone();const hp2=hg2.attributes.position;for(let k=0;k<hp2.count;k++){if(hp2.getY(k)>0){const a=Math.atan2(hp2.getZ(k),hp2.getX(k));hp2.setY(k,8+Math.sin(a*5+2)*4+Math.sin(a*11)*2)}}hg2.scale(.82,1,.82);
+ WG.add(new T.Mesh(hg2,new T.MeshBasicMaterial({color:new T.Color(W.fog).lerp(new T.Color(0x3a6a4a),.5),side:T.BackSide,fog:false})));
+ // Wolken
+ for(let k=0;k<9;k++){const sp=new T.Sprite(new T.SpriteMaterial({map:cloudTex,transparent:true,depthWrite:false,fog:false,opacity:.9}));const a=r()*6.283,d=90+r()*110;sp.position.set(Math.cos(a)*d,45+r()*35,Math.sin(a)*d);const sc=40+r()*40;sp.scale.set(sc,sc*.5,1);sp.userData.v=.6+r()*.8;WG.add(sp);E.cl.push(sp)}
+ // Schmetterlinge
+ const pals=[["#fff6a0","#ff9a1a"],["#bfe8ff","#2f7fe0"],["#ffd0f0","#e0459a"],["#ffffff","#c8d0e0"]];
+ for(let k=0;k<10;k++){const bg=new T.Group();const mt=new T.MeshBasicMaterial({map:wingTex(pals[k%4]),transparent:true,side:T.DoubleSide,depthWrite:false});const wg=new T.PlaneGeometry(.34,.34);wg.translate(.17,0,0);wg.rotateX(-Math.PI/2);
+  const l=new T.Mesh(wg,mt),rr=new T.Mesh(wg,mt);rr.scale.x=-1;const body=new T.Mesh(new T.CylinderGeometry(.018,.012,.2,5),new T.MeshBasicMaterial({color:0x2a1608}));body.rotation.x=Math.PI/2;bg.add(l,rr,body);
+  let a=r()*6.283,d=HR+6+r()*30;bg.position.set(Math.cos(a)*d,.8+r(),Math.sin(a)*d);bg.userData={l,r:rr,h:r()*6,ph:r()*6,sp:.9+r()*.8,tx:0,tz:0,t:0};WG.add(bg);E.bf.push(bg)}
+ E.built=i}
+function step(dt,t){WT.value=t;for(const c of E.cl){c.position.x+=c.userData.v*dt;if(c.position.x>220)c.position.x=-220}
+ for(const b of E.bf){const u=b.userData;u.t-=dt;if(u.t<=0){const a=Math.random()*6.283,d=HR+5+Math.random()*32;u.tx=Math.cos(a)*d;u.tz=Math.sin(a)*d;u.t=4+Math.random()*6}
+  u.h+=dt*u.sp;const dx=u.tx-b.position.x,dz=u.tz-b.position.z,L=Math.hypot(dx,dz)||1;const yaw=Math.atan2(dx,dz);b.rotation.y+=((yaw-b.rotation.y+Math.PI*3)%(Math.PI*2)-Math.PI)*Math.min(1,dt*2);
+  b.position.x+=Math.sin(b.rotation.y)*dt*1.3;b.position.z+=Math.cos(b.rotation.y)*dt*1.3;b.position.y=.7+Math.sin(u.h*1.3)*.35+Math.sin(u.h*3.1)*.12;
+  const f=Math.sin(t*16+u.ph)*1.1;u.l.rotation.z=f;u.r.rotation.z=-f}
+ for(const w of E.water){if(w.material.map){w.material.map.offset.x=t*.012;w.material.map.offset.y=t*.008}}}
+const waterTex=new T.CanvasTexture(cvs(256,256,(x,w,h)=>{x.fillStyle="#fff";x.fillRect(0,0,w,h);for(let i=0;i<260;i++){const px=R1()*w,py=R1()*h,rr=6+R1()*22;x.strokeStyle=`rgba(${150+R1()*60|0},${200+R1()*40|0},255,.5)`;x.lineWidth=1+R1()*1.5;x.beginPath();x.ellipse(px,py,rr,rr*.35,0,R1()*3,R1()*3+2.5);x.stroke()}}));waterTex.wrapS=waterTex.wrapT=T.RepeatWrapping;waterTex.repeat.set(2,2);
+function waterUp(){for(const w of E.water){w.material.map=waterTex;w.material.color.offsetHSL(0,0,-.02);w.material.roughness=.08;w.material.metalness=.25;w.material.needsUpdate=true}}
+return {build(i){build(i);waterUp()},step,E,WT};
+})();
+try{R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;hemi.color.setHex(0xdfefff);hemi.intensity=.72;sun.color.setHex(0xfff0d8);sun.intensity=1.25;scene.fog.color&&0;}catch(e){}
+try{ENV.build(0)}catch(e){console.warn(e)}
+{const _bw=buildWorld;buildWorld=function(i){_bw(i);try{ENV.build(i)}catch(e){console.warn(e)}}}
+/* Flüssig-Automatik: passt die Bildschärfe an, damit das Spiel ruckelfrei läuft */
+const PERF={pr:Math.min(2,devicePixelRatio||1),acc:0,n:0,t:0};
+{let lt=performance.now();const envLoop=now=>{const raw=(now-lt)/1000,dt=Math.min(.05,raw);lt=now;try{ENV.step(dt,now/1000)}catch(e){}
+ if(!document.hidden&&raw<.5){PERF.acc+=raw;PERF.n++;PERF.t+=raw;if(PERF.t>2.5){const avg=PERF.acc/PERF.n;const mx=Math.min(2,devicePixelRatio||1);let pr=PERF.pr;if(avg>.024&&pr>1)pr=Math.max(1,pr-.25);else if(avg<.0145&&pr<mx)pr=Math.min(mx,pr+.25);if(pr!==PERF.pr){PERF.pr=pr;R.setPixelRatio(pr);resize()}PERF.acc=PERF.n=PERF.t=0}}
+ requestAnimationFrame(envLoop)};requestAnimationFrame(envLoop)}
+
+try{QI.tools(ITEMS)}catch(e){}
 window.QXJ={bagDrop,bagCap,heapTake,machStep,secGive,SECRET,MACH,STN,PK,dropPt,achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
 </script></body></html>
