@@ -155,12 +155,12 @@ body{font-family:Nunito,-apple-system,"Segoe UI",sans-serif}
 <button class="mb s" id="mMus" style="width:100%;margin-bottom:8px">🎵 Musik: an</button>
 <button class="mb s" id="mAch" style="width:100%;margin-bottom:8px">🏅 Erfolge &amp; Statistik</button>
 <button class="mb s" id="mHelp" style="width:100%;margin-bottom:8px">❓ So geht's</button>
-<button class="mb s" id="mFree" style="width:100%">🌍 Freie Welt (alter Modus) öffnen</button></div></div>
+<button class="mb s" id="mFree" style="width:100%">🌍 Quaxis Abenteuer (offene Welt)</button></div></div>
 <div id="menu"><div class="mt"><h1>QUAXI<span>FLIEGENJAGD</span></h1><div id="mInfo" class="glass"></div></div>
 <div class="mbox"><p id="mIntro">Ein Berg aus 10 Millionen Fliegen! Am Anfang schafft Quaxi nur eine Fliege pro Bissen – friss ihn trotzdem ab, grab Schätze aus, kauf stärkere Werkzeuge – und schalte immer größere Berge frei.</p>
 <button class="mb" id="mStart">▶ Spielen</button>
 <div class="mrow"><button class="mb s" id="mWard">👕 Garderobe</button><button class="mb s" id="mMore">☰ Mehr</button></div>
-<div id="mMoreBox"><button class="mb s" id="mAch2">🏅 Erfolge</button><button class="mb s" id="mSave2">💾 Spielstand sichern</button><button class="mb s" id="mHelp2">❓ So geht's</button><button class="mb s" id="mFree2">🌍 Freie Welt (alter Modus)</button></div></div></div>
+<div id="mMoreBox"><button class="mb s" id="mAch2">🏅 Erfolge</button><button class="mb s" id="mSave2">💾 Spielstand sichern</button><button class="mb s" id="mHelp2">❓ So geht's</button><button class="mb s" id="mFree2">🌍 Quaxis Abenteuer</button></div></div></div>
 <div class="dlg" id="dAch"><div class="sheet"><button class="x" data-closea>✕</button><h2>🏅 Erfolge</h2><div id="achList"></div></div></div>
 <div class="dlg" id="dWard"><div class="sheet"><button class="x" data-closew>✕</button><h2>👕 Garderobe</h2><div class="sub">Tipp auf ein Teil zum An- oder Ablegen. Neue Teile gibt es im 🏪 Laden – Exklusiv-Teile nur im Tagesangebot.</div><div id="wardList"></div></div></div>
 <script src="icons.js"></script>
@@ -492,7 +492,7 @@ $("mSnd").onclick=()=>{G.snd=G.snd?0:1;$("mSnd").textContent="🔊 Ton: "+(G.snd
 function musLbl(){$("mMus").textContent="🎵 Musik: "+(G.mus===0?"aus":"an")+(window.QXA&&QXA.ready&&G.mus!==0?" · „"+QXA.song+"“":"")}
 $("mMus").onclick=()=>{if(G.mus===0){G.mus=1;ac();if(window.QXA){QXA.setMusic(true);QXA.play()}}else if(window.QXA&&QXA.ready&&!$("mMus").dataset.n){$("mMus").dataset.n=1;QXA.next();setTimeout(()=>{delete $("mMus").dataset.n},4000)}else{G.mus=0;if(window.QXA)QXA.setMusic(false)}musLbl();save()};
 $("mHelp").onclick=()=>{$("dMenu").classList.remove("on");paused=false;G.tut=0;coach()};
-const goFree=()=>{save();location.href="../?welt=1"};$("mFree").onclick=goFree;$("mFree2").onclick=goFree;
+const goFree=()=>{save();location.href="../welt/"};$("mFree").onclick=goFree;$("mFree2").onclick=goFree;
 let bossFly=null;function bossUi(){if(!bossFly)return;$("bossN").textContent="👑 "+bossFly.d[0];$("bossH").style.width=(bossFly.hp/bossFly.maxhp*100)+"%"}
 function travel(i){FL.slice().forEach(killFly);dropPortal();bossFly=null;$("boss").style.display="none";G.world=i;buildWorld(i);frog.position.set(0,0,6);frog.rotation.y=Math.PI;camYaw=0;camPos.set(0,8.2,16.5);if(G.boss[i]&&i<WORLDS.length-1&&G.unl>i+1)makePortal();hud();save();toast(WORLDS[i].ic+" Willkommen in: "+WORLDS[i].n)}
 /* ================= Anleitung ================= */
