@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+ {id:33,d:"16.12.2026",g:"jagd",t:"5 neue Erfolge",p:["Erfolge für 10, 60 und 150 ausgebaute Talent-Stufen","Erfolge für den ersten und den 25. Glitzer-Splitter","Jetzt gibt es 52 Erfolge zu sammeln"]},
  {id:32,d:"16.12.2026",g:"jagd",t:"Stick bleibt nicht mehr hängen",p:["Wenn du den Finger loslässt, springt der Stick jetzt sicher zurück","Auch beim Öffnen eines Fensters bleibt Quaxi stehen","Gedrückt halten funktioniert wie immer"]},
  {id:31,d:"16.12.2026",g:"welt",t:"Neue Truhen mit Öffnungs-Show",p:["Alle Truhen sind neu gezeichnet – Holz, königlich, Kristall, Schiffbruch und Glut","Geschlossene Truhen glänzen und leuchten in ihrer Farbe","Beim Öffnen: Rütteln, Deckel klappt auf, Lichtstrahlen und ein Münzregen, der zu Quaxi fliegt"]},
  {id:30,d:"16.12.2026",g:"jagd",t:"Talent-Pfade",p:["Bei den Upgrades gibt es jetzt 4 Pfade mit 235 Stufen","Waage, Nest, Glück und – nach dem ersten Berg – die Meister-Zunge","Neue Talente schalten sich frei, wenn du die vorherigen ausbaust","Die Talente bleiben auch bei einer Wiedergeburt"]},
