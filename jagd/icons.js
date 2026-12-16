@@ -149,7 +149,7 @@ fish:P("M3 16c4-6 10-8 16-6l8-5-1 11 1 11-8-5c-6 2-12 0-16-6Z","org")+P("M14 11c
 pearl:P("M3 20c2-7 7-10 13-10s11 3 13 10c-3 3-8 5-13 5S6 23 3 20Z","#d9b6a0")+L("M8 15l3 8M16 12v12M24 15l-3 8")+Ci(16,12,4.6,"cream")+H("M13.5 10.5a3 3 0 0 1 2-1.5"),
 plant:P("M8 20h16l-2 8H10Z","brown")+P("M16 20c0-6 1-10 4-12","none")+L("M16 20c0-5 1-9 3-12")+P("M19 8c-4-4-1-7 2-6 4 1 5 5 1 8Z","leaf")+P("M19 8c-1-3-4-3-6-1","none")+P("M9 14c4-3 7-1 7 6-4 0-7-2-7-6Z","leaf")+P("M23 13c-3-2-6 0-6 7 4 0 7-3 6-7Z","leaf2")+L("M20 3l1 2M23 4l-1 2M24 7l-2 0")+Dot(20.5,6,1,"red"),
 museum:P("M3 12 16 4l13 8Z","cream")+P("M4 12h24v2H4Z","#d8c8a0")+P("M6 15h3v10H6ZM12 15h3v10h-3ZM17 15h3v10h-3ZM23 15h3v10h-3Z","cream")+P("M3 25h26v3H3Z","#d8c8a0")+Ci(16,9,1.6,"gold")+H("M8 11l6-4")});
-Object.assign(M,{"⛲":"well","📜":"scroll","📅":"cal","🍄":"shroom","📍":"pin","🎲":"dice","🥚":"egg","🐞":"ladybug","🦗":"cricket","🪽":"dragonfly","🐌":"snail","🪲":"beetle","🪧":"sign","🧰":"chest","🐟":"fish","🦪":"pearl","🪴":"plant","🏛️":"museum","🏛":"museum"});
+Object.assign(M,{"⛲":"well","📜":"scroll","📅":"cal","🍄":"shroom","📍":"pin","🎲":"dice","🚩":"flag","🥚":"egg","🐞":"ladybug","🦗":"cricket","🪽":"dragonfly","🐌":"snail","🪲":"beetle","🪧":"sign","🧰":"chest","🐟":"fish","🦪":"pearl","🪴":"plant","🏛️":"museum","🏛":"museum"});
 const keys=Object.keys(M).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
 const RX=new RegExp("("+keys.join("|")+")\\uFE0F?","gu");
 function ic(n,cls){const b=I[n]||I[M[n]];if(!b)return n;return `<svg class="qi${cls?" "+cls:""}" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#qink)">${b}</g></svg>`}
