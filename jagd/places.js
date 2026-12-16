@@ -185,9 +185,10 @@ function buildSchrein(q){const g=base(q),P=PL.schrein;
  // Zaun
  for(const side of[-1,1]){const as=[];for(let i=0;i<6;i++)as.push(side*(.42+i*.2));as.forEach((a,i)=>{const r=3.1;mesh(new T.BoxGeometry(.13,.75,.07),mWood2,Math.sin(a)*r,.37,Math.cos(a)*r,g).rotation.y=a;mesh(new T.ConeGeometry(.09,.12,4),mWood2,Math.sin(a)*r,.8,Math.cos(a)*r,g).rotation.y=a+Math.PI/4;if(i){const b=as[i-1],m=(a+b)/2,len=Math.abs(a-b)*r+.05;for(const h of[.25,.55]){mesh(new T.BoxGeometry(len,.07,.04),mDWood,Math.sin(m)*(r-.05),h,Math.cos(m)*(r-.05),g).rotation.y=m}}})}
  // Truhe
- const ch=new T.Group();ch.userData.dyn=1;ch.position.set(0,0,2.1);g.add(ch);P.chest=ch;mesh(new T.BoxGeometry(1,.55,.65),mWood,0,.3,0,ch);for(const s of[-1,1])mesh(new T.BoxGeometry(.08,.57,.67),mGold,s*.35,.3,0,ch);
+ const ch=new T.Group();ch.userData.dyn=1;ch.position.set(0,0,2.1);g.add(ch);P.chest=ch;
+ if(window.QXC){const cb=QXC.build("w");cb.g.traverse(o=>{if(o.isMesh)o.castShadow=true});ch.add(cb.g);P.lid=cb.lid}else{mesh(new T.BoxGeometry(1,.55,.65),mWood,0,.3,0,ch);for(const s of[-1,1])mesh(new T.BoxGeometry(.08,.57,.67),mGold,s*.35,.3,0,ch);
  const lid=new T.Group();lid.position.set(0,.57,-.32);ch.add(lid);P.lid=lid;const lg=new T.CylinderGeometry(.33,.33,1,16,1,false,0,Math.PI);lg.rotateZ(Math.PI/2);lg.rotateX(Math.PI/2);mesh(lg,mWood,0,0,.32,lid).rotation.x=-Math.PI/2;
- mesh(new T.BoxGeometry(.18,.2,.06),mGold,0,.18,.34,ch);P.cglow=glow(ch,0,.7,0,2.5,0xffd84a,.0);
+ mesh(new T.BoxGeometry(.18,.2,.06),mGold,0,.18,.34,ch)}P.cglow=glow(ch,0,.7,0,2.5,0xffd84a,.0);
  // Glühwürmchen
  P.ff=[];for(let i=0;i<10;i++){const s=glow(g,0,0,0,.25,0xdfff6a,.9);P.ff.push({s,a:Math.random()*TAU,r:1.5+Math.random()*2.5,h:.6+Math.random()*2.6,sp:.2+Math.random()*.5})}
  P.lidA=0;

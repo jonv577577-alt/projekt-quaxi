@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+ {id:37,d:"16.12.2026",g:"jagd",t:"Neue Schatztruhen",p:["Truhen im Fliegenberg sind jetzt echte 3D-Truhen mit Beschlägen, Schloss und Edelstein","Jede Fundart hat ihre eigene Farbe","Beim Fund springt der Deckel auf, mit Lichtsäule, Funken und Münzregen","Auch die Tagestruhe am Pilz-Schrein ist neu"]},
  {id:36,d:"16.12.2026",g:"welt",t:"Neue Kisten im Kistenladen",p:["Jede Kiste ist neu gezeichnet, mit Metallbeschlägen, Glanz und Edelstein","Beim Öffnen leuchtet die Kiste auf und Lichtstrahlen und Funken sprühen","Je seltener der Fund, desto größer das Feuerwerk"]},
  {id:35,d:"16.12.2026",g:"jagd",t:"Spielstand als Datei sichern",p:["Im Menü gibt es jetzt „Spielstand als Datei sichern“","Leg die Datei in „Dateien“ oder iCloud ab – dann ist dein Fortschritt doppelt sicher","Mit „Spielstand aus Datei laden“ holst du ihn jederzeit zurück, auch auf einem neuen Handy"]},
  {id:34,d:"16.12.2026",g:"welt",t:"Neue Effekte im Abenteuer",p:["Fliegen fangen sprüht jetzt Funken, seltene Fliegen ziehen Glitzer hinter sich her","Neues Combo-Abzeichen mit Flamme ab 5er-Combo","Level-Aufstieg mit Lichtsäule, Treffer mit rotem Rand","Schönere Wasserspritzer und Portal-Wirbel"]},
