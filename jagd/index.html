@@ -163,7 +163,7 @@ body{font-family:Nunito,-apple-system,"Segoe UI",sans-serif}
 <div id="mMoreBox"><button class="mb s" id="mAch2">🏅 Erfolge</button><button class="mb s" id="mSave2">💾 Spielstand sichern</button><button class="mb s" id="mHelp2">❓ So geht's</button><button class="mb s" id="mFree2">🌍 Quaxis Abenteuer</button></div></div></div>
 <div class="dlg" id="dAch"><div class="sheet"><button class="x" data-closea>✕</button><h2>🏅 Erfolge</h2><div id="achList"></div></div></div>
 <div class="dlg" id="dWard"><div class="sheet"><button class="x" data-closew>✕</button><h2>👕 Garderobe</h2><div class="sub">Tipp auf ein Teil zum An- oder Ablegen. Neue Teile gibt es im 🏪 Laden – Exklusiv-Teile nur im Tagesangebot.</div><div id="wardList"></div></div></div>
-<script src="icons.js"></script>
+<script src="perf.js"></script><script src="icons.js"></script>
 <script src="audio.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -1186,7 +1186,7 @@ const waterN=(()=>{const S=128,c=document.createElement("canvas");c.width=c.heig
  for(let j=0;j<S;j++)for(let i=0;i<S;i++){const dx=(H(i+1,j)-H(i-1,j))*6,dz=(H(i,j+1)-H(i,j-1))*6,L=Math.hypot(dx,dz,1),o=(j*S+i)*4;im.data[o]=(-dx/L*.5+.5)*255;im.data[o+1]=(-dz/L*.5+.5)*255;im.data[o+2]=(1/L*.5+.5)*255;im.data[o+3]=255}
  x.putImageData(im,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(3,3);return t})();
 function waterSetup(){const w=WG&&WG.userData.water;if(w&&!w.material.normalMap){w.material.normalMap=waterN;w.material.normalScale.set(.22,.22);w.material.needsUpdate=true}}
-let fxLast=performance.now(),fpsN=0,fpsT=0,shF=false,slowN=0;
+let fxLast=performance.now(),fpsN=0,fpsT=0,shF=false,slowN=0,upT=0,fastN=0;const _bfd=new T.Vector3();
 function fxTick(now){const dt=Math.min(.05,(now-fxLast)/1000);fxLast=now;const t=now/1000;
  grassUni.tm.value=t;skyMat.uniforms.tm.value=t;waterN.offset.set(t*.02,t*.013);waterSetup();
  // Schwarm
@@ -1197,14 +1197,14 @@ function fxTick(now){const dt=Math.min(.05,(now-fxLast)/1000);fxLast=now;const t
  if(MOTES.visible){const P=MOTES.geometry.attributes.position,B=MOTES.userData.base;const cx=camLook.x,cz=camLook.z;for(let i=0;i<P.count;i++){let x=B[i*3]+Math.sin(t*.3+i)*.8+t*.25,z=B[i*3+2]+Math.cos(t*.27+i*1.3)*.8;x=((x-cx)%44+66)%44-22+cx;z=((z-cz)%44+66)%44-22+cz;P.setXYZ(i,x,_ghW(x,z)+B[i*3+1]+Math.sin(t*.6+i)*.3,z)}P.needsUpdate=true}
  // Schmetterlinge
  for(const b of BF){const g=b.g;if(g.position.distanceTo(b.tg)<.6){const a=Math.random()*6.283,d=HR+4+Math.random()*(RAD-HR-9);b.tg.set(Math.cos(a)*d,0,Math.sin(a)*d);if(Math.hypot(b.tg.x-POND[0],b.tg.z-POND[1])<POND[2])b.tg.x+=12}
-  const gy=_ghW(g.position.x,g.position.z)+.7+Math.sin(t*1.7+b.ph)*.4+.4;const dir=b.tg.clone().sub(g.position);dir.y=0;dir.normalize();g.position.x+=dir.x*dt*1.6+Math.sin(t*5+b.ph)*dt*.6;g.position.z+=dir.z*dt*1.6+Math.cos(t*4+b.ph)*dt*.6;g.position.y+=(gy-g.position.y)*Math.min(1,dt*3);
+  const gy=_ghW(g.position.x,g.position.z)+.7+Math.sin(t*1.7+b.ph)*.4+.4;const dir=_bfd.copy(b.tg).sub(g.position);dir.y=0;dir.normalize();g.position.x+=dir.x*dt*1.6+Math.sin(t*5+b.ph)*dt*.6;g.position.z+=dir.z*dt*1.6+Math.cos(t*4+b.ph)*dt*.6;g.position.y+=(gy-g.position.y)*Math.min(1,dt*3);
   g.rotation.y=Math.atan2(dir.x,dir.z)-Math.PI/2;const fl=Math.sin(t*16+b.ph)*1.1;b.l.rotation.x=0;b.l.rotation.z=fl;b.r.rotation.z=-fl}
  // Qualität automatisch anpassen
  // Schatten nur jedes zweite Bild neu zeichnen
  R.shadowMap.autoUpdate=false;shF=!shF;if(shF||!started||started.no)R.shadowMap.needsUpdate=true;
  // Flüssig halten: Auflösung laufend an die Bildrate anpassen, notfalls Qualitätsstufe senken
  if(!paused&&!document.hidden){fpsN++;fpsT+=dt;if(fpsT>=1){const fps=fpsN/fpsT;fpsN=0;fpsT=0;
-  if(fps<50&&DYN>.6){DYN=Math.max(.6,DYN-(fps<35?.15:.08));gfxPR()}else if(fps>57&&DYN<1){DYN=Math.min(1,DYN+.05);gfxPR()}
+  if(fps<48&&DYN>.6){DYN=Math.max(.6,DYN-(fps<35?.15:.1));gfxPR();upT=now+15000;fastN=0}else if(fps>57){if(++fastN>=4&&DYN<1&&now>upT){fastN=0;DYN=Math.min(1,DYN+.05);gfxPR();upT=now+8000}}else fastN=0
   if(fps<38&&DYN<=.6)slowN++;else slowN=0;if(slowN>=4&&!(G.gfx|0)&&gfxLvl()>1){slowN=0;G.gfxA=gfxLvl()-1;DYN=.85;gfxApply();toast("🎨 Grafik für flüssiges Spielen angepasst");save()}}}else{fpsN=0;fpsT=0}
  try{spiderAnim(dt)}catch(e){}
  // Musik & Soundkulisse folgen dem Spiel
