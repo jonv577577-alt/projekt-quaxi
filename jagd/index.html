@@ -743,7 +743,7 @@ const GLS=[["g1","🪰","Minz-Frosch","skin",0x7fe0c0,"1 Million Fliegen gefress
 ["g9","✨","Spiegel-Frosch","skin",0xbfe8ff,"10 Glitzer-Splitter an der Waage gefunden",()=>G.shd|0,10],
 ["g10","🌟","Sternen-Frosch","skin",0x3a3f8f,"40 Glitzer-Splitter an der Waage gefunden",()=>G.shd|0,40],
 ["g11","🏅","Glanz-Frosch","skin",0xfff1a8,"Einen seltenen Gold-Splitter gefunden",()=>G.shg|0,1],
-["g12","📅","Morgenrot-Frosch","skin",0xff9a8a,"An einem Tag 25.000 Fliegen selbst gefressen",()=>(G.td&&G.td.best)|0,25000]];
+["g12","📅","Morgenrot-Frosch","skin",0xff9a8a,"An einem Tag 2 Millionen Fliegen selbst gefressen",()=>(G.td&&G.td.best)|0,2e6]];
 function tdKey(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function tdAdd(fl){const k=tdKey();let t=G.td;if(!t||typeof t!=="object")t=G.td={d:k,n:0,best:0,rt:""};if(t.d!==k){t.d=k;t.n=0}const old=t.best|0;t.n+=fl;if(t.n>old){t.best=Math.floor(t.n);if(old>=500&&t.rt!==k){t.rt=k;toast("📅 Neuer Tagesrekord! Heute schon "+fmt(Math.floor(t.n))+" Fliegen gefressen")}}}
 GLS.forEach(g=>{if(typeof g[4]==="string")LVA[g[0]]=g[4]});

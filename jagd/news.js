@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:44,d:"16.12.",g:"jagd",t:"Neues Tagesziel",p:["Berg 1 ist jetzt in etwa einem Arbeitstag zu schaffen","Das Tagesziel für den Morgenrot-Frosch ist jetzt 2 Millionen Fliegen an einem Tag","Speichern mit dem neuen Tempo geprüft – nichts geht verloren"]},
  {id:43,d:"16.12.2026",g:"jagd",t:"Erster Berg flotter",p:["Werkzeuge bringen deutlich mehr Fliegen pro Bissen – der erste Berg ist an einem Spieltag machbar","Am Anfang weiter 1 Fliege pro Bissen, das erste Werkzeug kostet nur 100 Münzen","Alle paar Minuten ein neues Upgrade, der Fortschritt in Prozent steigt sichtbar"]},
  {id:42,d:"16.12.2026",g:"jagd",t:"Quaxi hüpft wie ein echter Frosch",p:["Neue Sprung-Animation: ducken, abstoßen, flach durch die Luft, auf den Vorderbeinen landen","Hinterbeine strecken sich beim Absprung nach hinten, der Körper staucht sich bei der Landung","Beim Anhalten wird der Sprung sauber zu Ende gebracht – kein Ruckeln mehr"]},
  {id:41,d:"16.12.2026",g:"jagd",t:"Schneller zum ersten Berg + Werkzeug in der Hand",p:["Jeder Bissen bringt jetzt ein Vielfaches an Fliegen – der erste Berg ist an einem langen Spieltag machbar","Alle 50 Werkzeuge sind schon ab Berg 1 kaufbar, eins nach dem anderen","Quaxi trägt sein bestes Werkzeug sichtbar in der Hand und schlägt bei jedem Bissen damit zu","Truhen geben Münzen passend zu deinem Fortschritt – kein Riesen-Batzen mehr ganz am Anfang"]},
