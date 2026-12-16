@@ -442,7 +442,7 @@ function chunk(cx,cy,force){const k=cx+","+cy;let e=CHUNK.get(k);if(e){e.u=chGen
  if(CHUNK.size>56){let old=null;for(const[kk,v]of CHUNK)if(!old||v.u<old[1].u)old=[kk,v];CHUNK.delete(old[0])}return e.c}
 
 // ================= Spielzustand =================
-const U=k=>S.up[k]|0,maxHp=()=>3+U("hp")+(S.it.kherz?1:0)+(S.it.glutherz?1:0),RUN=230,JV=()=>(440+U("jump")*45)*(S.it.wolke?1.12:1),TR=()=>(170+U("tng")*45)*wpTR();
+const U=k=>S.up[k]|0,maxHp=()=>3+U("hp")+(S.it.kherz?1:0)+(S.it.glutherz?1:0)+TL("herz"),RUN=230,JV=()=>(440+U("jump")*45)*(S.it.wolke?1.12:1)*(1+TL("feder")*.05),TR=()=>(170+U("tng")*45)*wpTR();
 let VW=800,VH=600,SC=1,DPR=1,camX=0,camY=0,shake=0,T=0,scene="world";
 const F={x:S.x,y:S.y,vx:0,vy:0,z:0,vz:0,air:false,dir:"d",face:1,hp:3,inv:0,swim:false,tng:null,blink:2,hop:0,land:0,sac:0,idleT:0,stepT:0,jumps:0,stretch:0};
 const IN={ax:0,ay:0,l:0,r:0,u:0,d:0,j:0,jp:0,t:0};
@@ -462,7 +462,7 @@ const RIP=[];const FTX=[];function floatTxt(x,y,t,c){FTX.push({x,y,t,c:c||"#ffd7
 let combo=0,comboT=0;
 // ---------- Fliegen ----------
 const FLY=[];
-function flyType(x,y){const b=biomeAt(x,y),n=nightK(),r=Math.random();if(r<.025)return"regenbogen";
+function flyType(x,y){const b=biomeAt(x,y),n=nightK(),r=Math.random();if(r<.025*(1+TL("selten")*.4))return"regenbogen";
  if(b==="wiese")return r<.4?"libelle":"fliege";if(b==="teich")return r<.45?"libelle":"fliege";if(b==="wald"||b==="sumpf"){if(n>.5&&b==="wald"&&r<.16)return"mondmotte";return r<.4+n*.4?"gluehw":"fliege"}
  if(b==="klippen")return r<.25?"libelle":"fliege";if(b==="gipfel"){if(r<.12)return"wolkenfalter";return r<.6?"stern":"fliege"}
  if(b==="glut")return r<.45?"funke":"fliege";if(b==="kristall"){if(r<.3)return"kristall";return r<.5?"stern":"fliege"}if(b==="herbst"){if(n>.5&&r<.4)return"gluehw";return r<.3?"libelle":"fliege"}
@@ -471,12 +471,13 @@ function spawnFly(near){for(let k=0;k<8;k++){const a=Math.random()*TAU,d=near?60
   const t=flyType(x,y);FLY.push({x,y,hx:x,hy:y,t,ph:Math.random()*9,dead:0});return}}
 function flyStep(dt){if(scene!=="world")return;for(let i=FLY.length-1;i>=0;i--){const f=FLY[i];if(f.gone||Math.hypot(f.hx-F.x,f.hy-F.y)>1150&&!f.tmp){if(!(F.tng&&F.tng.carry===f))FLY.splice(i,1);continue}}
  let n=0;for(const f of FLY)if(!f.tmp)n++;const want=BIO&&biomeAt(F.x,F.y)==="dorf"?16:24;if(n<want&&Math.random()<.5)spawnFly(n<6);
- for(const f of FLY){if(F.tng&&F.tng.carry===f)continue;if(f.tmp){f.hx+=f.vx*dt;f.hy+=f.vy*dt}const ft=FT[f.t];f.ph+=dt*ft.sp;f.x=f.hx+Math.sin(f.ph*1.3)*40*ft.sp+Math.sin(f.ph*3.1)*8;f.y=f.hy+Math.cos(f.ph*1.1)*30*ft.sp+Math.sin(f.ph*4.3)*5}}
+ for(const f of FLY){if(F.tng&&F.tng.carry===f)continue;if(f.tmp){f.hx+=f.vx*dt;f.hy+=f.vy*dt}const ft=FT[f.t];f.ph+=dt*ft.sp;f.x=f.hx+Math.sin(f.ph*1.3)*40*ft.sp+Math.sin(f.ph*3.1)*8;f.y=f.hy+Math.cos(f.ph*1.1)*30*ft.sp+Math.sin(f.ph*4.3)*5}
+ const mg=TL("magnet");if(mg){const R=70+mg*25,sp=60+mg*20;for(const f of FLY){if(f.dead>0||f.gone||F.tng&&F.tng.carry===f)continue;const dx=F.x-f.x,dy=F.y-30-f.y,d=Math.hypot(dx,dy);if(d<R&&d>24){f.hx+=dx/d*sp*dt;f.hy+=dy/d*sp*dt}}}}
 // ---------- Golden Schwarm (Ereignis) ----------
 const EV={on:false,t:0,next:80,left:0,n:0};
 function evStart(){EV.on=true;EV.t=30;EV.n=14;EV.left=EV.n;const a0=Math.random()*TAU;for(let i=0;i<EV.n;i++){const a=a0+(Math.random()-.5)*1.2,d=240+Math.random()*260;const x=clamp(F.x+Math.cos(a)*d,150,W-150),y=clamp(F.y+Math.sin(a)*d,150,H-150);FLY.push({x,y,hx:x,hy:y,t:"schwarm",ph:Math.random()*9,dead:0,tmp:1,vx:(Math.random()-.5)*50,vy:(Math.random()-.5)*50})}
  toast("Ein goldener Schwarm zieht vorbei! Fang so viele du kannst!");sfx("treasure");if(window.QXA&&QXA.pool)QXA.pool([1]);bufDraw()}
-function evEnd(){EV.on=false;EV.next=170+Math.random()*130;for(const f of FLY)if(f.tmp)f.gone=1;musicZone(true);bufDraw()}
+function evEnd(){EV.on=false;EV.next=(170+Math.random()*130)*(TL("schwarm")?.6:1);for(const f of FLY)if(f.tmp)f.gone=1;musicZone(true);bufDraw()}
 // ---------- Zunge ----------
 function mouth(){const z=F.z+(F.swim?-12:0);if(F.dir==="l"||F.dir==="r")return{x:F.x+F.face*22,y:F.y-z-31};if(F.dir==="u")return{x:F.x,y:F.y-z-39};return{x:F.x,y:F.y-z-28}}
 function tTargets(){const out=[];for(const f of FLY)if(f.dead<=0&&!f.gone)out.push({x:f.x,y:f.y,fly:f});if(scene==="world"||scene==="cave")for(const g of GOLD)if(!S.gold[g.id]&&(scene==="cave")===!!g.cave)out.push({x:g.x,y:g.y-20,gold:g});if(bossVuln()){const h=sHead();out.push({x:h.x,y:h.y,boss:1})}
@@ -487,35 +488,35 @@ function tongueAuto(){const m=mouth();let best=null,bd=1e9;for(const o of tTarge
  if(best)tongueAt(best.x,best.y);else{const v={r:[1,0],l:[-1,0],u:[0,-1],d:[0,1]}[F.dir];tongueAt(m.x+v[0]*TR(),m.y+v[1]*TR())}}
 function tongueStep(dt){const t=F.tng;if(!t)return;const m=mouth();
  if(t.st===1){const tf=t.tgt&&t.tgt.fly;if(tf&&tf.dead<=0){const ddx=tf.x-m.x,ddy=tf.y-m.y,dd=Math.hypot(ddx,ddy)||1;if(dd<TR()+50){t.dx=ddx/dd;t.dy=ddy/dd;t.max=dd}}
-  const tw=t.tgt&&(t.tgt.wasp||t.tgt.pike);if(tw&&!(tw.stun>0)){const ddx=tw.x-m.x,ddy=tw.y-tw.z-m.y,dd=Math.hypot(ddx,ddy)||1;if(dd<TR()+90){t.dx=ddx/dd;t.dy=ddy/dd;t.max=dd+6}}t.len=Math.min(t.len+dt*1600,t.max);const tx=m.x+t.dx*t.len,ty=m.y+t.dy*t.len;
-  for(const f of FLY){if(f.dead>0||f.gone)continue;if(Math.hypot(f.x-tx,f.y-ty)<24){t.carry=f;f.dead=1;t.st=2;break}}
+  const tw=t.tgt&&(t.tgt.wasp||t.tgt.pike);if(tw&&!(tw.stun>0)){const ddx=tw.x-m.x,ddy=tw.y-tw.z-m.y,dd=Math.hypot(ddx,ddy)||1;if(dd<TR()+90){t.dx=ddx/dd;t.dy=ddy/dd;t.max=dd+6}}t.len=Math.min(t.len+dt*1600*(1+TL("zspeed")*.1),t.max);const tx=m.x+t.dx*t.len,ty=m.y+t.dy*t.len;
+  for(const f of FLY){if(f.dead>0||f.gone)continue;if(Math.hypot(f.x-tx,f.y-ty)<24){t.carry=f;f.dead=1;t.st=2;if(TL("doppel")){let b2=null,bd=120;for(const g of FLY){if(g===f||g.dead>0||g.gone)continue;const d=Math.hypot(g.x-tx,g.y-ty);if(d<bd){bd=d;b2=g}}if(b2){b2.dead=1;pop(b2.x,b2.y,"#ffffff",8,90);setTimeout(()=>{if(!b2.gone)eat(b2)},140)}}break}}
   for(const g of GOLD){if(S.gold[g.id]||(scene==="cave")!==!!g.cave)continue;if(Math.hypot(g.x-tx,g.y-20-ty)<28){S.gold[g.id]=1;t.st=2;S.coins+=30;floatTxt(g.x,g.y-40,"+30 Goldfliege!");sfx("treasure");pop(g.x,g.y-20,"#ffd75a",24);secFound("Goldene Fliege");misCheck();save()}}
-  if(t.st===1&&scene==="world")for(const w of WASP){if(w.stun>0)continue;if(Math.hypot(w.x-tx,w.y-w.z-ty)<36){w.stun=6;S.wk=(S.wk|0)+1;wpHit(w);w.st="pat";t.st=2;S.coins+=3;floatTxt(w.x,w.y-w.z-30,"+3","#ffd75a");sfx("bossHit");pop(w.x,w.y,"#ffc93c",10);coinDraw();break}}
+  if(t.st===1&&scene==="world")for(const w of WASP){if(w.stun>0)continue;if(Math.hypot(w.x-tx,w.y-w.z-ty)<36){w.stun=6+TL("wespen")*2;S.wk=(S.wk|0)+1;wpHit(w);w.st="pat";t.st=2;xpAdd(2);S.coins+=3+TL("wespen")*2;floatTxt(w.x,w.y-w.z-30,"+"+(3+TL("wespen")*2),"#ffd75a");sfx("bossHit");pop(w.x,w.y,"#ffc93c",10);coinDraw();break}}
   if(t.st===1&&scene==="world")for(const p of PIKE){if(p.st!=="jump")continue;if(Math.hypot(p.x-tx,p.y-p.z-ty)<40){p.vz=Math.min(p.vz,-300);p.jx*=-.4;p.jy*=-.4;p.t=4;t.st=2;S.coins+=5;S.pk=(S.pk|0)+1;floatTxt(p.x,p.y-p.z-30,"+5","#ffd75a");sfx("bossHit");splash(p.x,p.y);coinDraw();break}}
   if(bossVuln()){const h=sHead();if(Math.hypot(h.x-tx,h.y-ty)<38){t.st=2;bossHitIt()}}
   if(t.len>=t.max)t.st=2}
- else{t.len-=dt*1900;if(t.carry){t.carry.x=m.x+t.dx*t.len;t.carry.y=m.y+t.dy*t.len}if(t.len<=0){if(t.carry)eat(t.carry);F.tng=null}}}
-function eat(f){f.gone=1;if(f.tmp){EV.left--;if(EV.on&&EV.left<=0){const bon=60+decoN()*5;S.coins+=bon;toast("Ganzer Schwarm gefangen! Bonus +"+bon+" Münzen");sfx("treasure");pop(F.x,F.y-40,"#ffd75a",40);evEnd()}}
- const ft=FT[f.t];combo=comboT>0?combo+1:1;comboT=2.8;const mult=(1+Math.min(4,Math.floor(combo/5))*.5)*(BUF.gold>0?2:1)*(S.it.klee?1.25:1)*(S.it.eichel?1.1:1);const v=Math.round(ft.v*mult*(WE()==="stern"?2:1));S.coins+=v;S.flies++;const neu=!S.cnt[f.t];S.cnt[f.t]=(S.cnt[f.t]|0)+1;
+ else{t.len-=dt*1900*(1+TL("zspeed")*.1);if(t.carry){t.carry.x=m.x+t.dx*t.len;t.carry.y=m.y+t.dy*t.len}if(t.len<=0){if(t.carry)eat(t.carry);F.tng=null}}}
+function eat(f){f.gone=1;if(f.tmp){EV.left--;if(EV.on&&EV.left<=0){const bon=Math.round((60+decoN()*5)*(TL("schwarm")?1.5:1));S.coins+=bon;toast("Ganzer Schwarm gefangen! Bonus +"+bon+" Münzen");sfx("treasure");pop(F.x,F.y-40,"#ffd75a",40);evEnd()}}
+ const ft=FT[f.t];combo=comboT>0?combo+1:1;comboT=2.8+TL("combo")*.6;const mult=(1+Math.min(4,Math.floor(combo/5))*.5)*(BUF.gold>0?2:1)*(S.it.klee?1.25:1)*(S.it.eichel?1.1:1);let v=Math.round(ft.v*mult*(WE()==="stern"?2:1)*(1+TL("gluck")*.05));if(Math.random()<TL("krit")*.04){v*=3;floatTxt(F.x,F.y-F.z-120,"Glückstreffer!","#ff6a5a");pop(F.x,F.y-F.z-40,"#ff6a5a",14)}S.coins+=v;S.flies++;const neu=!S.cnt[f.t];S.cnt[f.t]=(S.cnt[f.t]|0)+1;
  floatTxt(F.x,F.y-F.z-64,"+"+v,mult>1?"#ff9a3c":"#ffd75a");if(combo>=2)sfx("combo",Math.min(14,combo-1));if(combo>=5&&combo%5===0){floatTxt(F.x,F.y-F.z-96,"Combo "+combo+"!  ×"+(1+Math.min(4,Math.floor(combo/5))*.5).toString().replace(".",","),"#ff86a8");sfx("coin")}
  for(const m of misActive())if(m.k==="combo"&&combo>(S.mp[m.id]|0))S.mp[m.id]=combo;if(neu&&ft.rare){toast("Neu im Fliegen-Album: "+ft.n+"!");sfx("treasure");pop(F.x,F.y-30,ft.c,26)}
- sfx("eat",ft.v>2?2:0);misAdd(f.t,1);misCheck();coinDraw();saveT=1}
+ sfx("eat",ft.v>2?2:0);xpAdd(ft.v);misAdd(f.t,1);misCheck();coinDraw();saveT=1}
 // ---------- Bewegung ----------
 function setDir(dx,dy){if(Math.abs(dx)>Math.abs(dy)*1.1){F.dir=dx<0?"l":"r";F.face=dx<0?-1:1}else if(Math.abs(dy)>Math.abs(dx)*.9)F.dir=dy<0?"u":"d"}
 let blockMsgT=0;function blockMsg(why){if(T<blockMsgT)return;blockMsgT=T+3.5;const m={river:"Der Fluss ist zu reißend! Mit Schwimmflossen (Sprungschule) oder über eine Brücke kommst du rüber.",dark:"Viel zu dunkel da drin! Ohne Laterne traut sich Quaxi nicht in den Dunkelwald. (Pilz-Händler)",chasm:"Die Schlucht ist zu breit! Mit Sprungkraft 2 (Sprungschule) schaffst du den Sprung.",arena:"Die Dornen lassen dich nicht raus – erst der Storch!",lava:"Autsch, viel zu heiß! Um die Lava musst du herumgehen."}[why];if(m)toast(m)}
-function hurt(dx,dy){if(F.inv>0)return;F.hp--;F.inv=1.4;const L=Math.hypot(dx,dy)||1;F.vx=dx/L*340;F.vy=dy/L*340;F.tng=null;sfx("hurt");shake=8;hpDraw();
+function hurt(dx,dy){if(F.inv>0)return;F.hp--;F.inv=1.4+TL("zaeh")*.4;const L=Math.hypot(dx,dy)||1;F.vx=dx/L*340;F.vy=dy/L*340;F.tng=null;sfx("hurt");shake=8;hpDraw();
  if(F.hp<=0){if((S.inv.tee|0)>0){S.inv.tee--;F.hp=maxHp();F.inv=2;hpDraw();toast("Der Rettungstee wirkt – alle Herzen zurück!");pop(F.x,F.y-30,"#8be06a",24);sfx("level");save();bufDraw();return}toast("Uff! Zurück zum letzten Portal.");setTimeout(respawn,700)}}
 function respawn(){if(BOSS.on)bossEnd(false);if(RACE.on)raceStop("Rennen vorbei – versuch's nochmal!");scene="world";F.x=S.cpx;F.y=S.cpy;F.vx=F.vy=F.z=F.vz=0;F.air=false;F.hp=maxHp();F.inv=1.5;F.tng=null;hpDraw();camX=F.x-VW/2;camY=F.y-VH/2}
 function onLily(){if(Math.hypot(F.x-LILYBIG.x,F.y-LILYBIG.y)<LILYBIG.r)return true;for(const l of LILY)if(Math.hypot(F.x-l.x,(F.y-l.y)*1.3)<l.r)return true;return false}
 function moveFrog(dt){const ax=IN.ax||((IN.r?1:0)-(IN.l?1:0)),ay=IN.ay||((IN.d?1:0)-(IN.u?1:0));const mag=Math.min(1,Math.hypot(ax,ay));const nx=mag?ax/Math.hypot(ax,ay)*mag:0,ny=mag?ay/Math.hypot(ax,ay)*mag:0;
  const w=scene==="world"?waterAt(F.x,F.y):0;const lily=w&&onLily();F.swim=!!w&&!F.air&&!lily;
- const sp=F.swim?(U("swim")?205:130)*(S.it.perle?1.3:1):RUN*(BUF.feder>0?1.15:1);const k=F.air?3:F.swim?5:mag?14:18;
+ const sp=F.swim?(U("swim")?205:130)*(S.it.perle?1.3:1)*(1+TL("schwimm")*.1):RUN*(1+TL("tempo")*.04)*(BUF.feder>0?1.15:1);const k=F.air?3:F.swim?5:mag?14:18;
  F.vx+=(nx*sp-F.vx)*clamp(k*dt,0,1);F.vy+=(ny*sp-F.vy)*clamp(k*dt,0,1);if(mag>.15&&!F.tng)setDir(nx,ny);
  if(w===2&&F.swim){const r=lineNear(F.x,F.y,"river");if(r){const l=Math.hypot(r.dx,r.dy)||1;F.x+=r.dx/l*110*dt;F.y+=r.dy/l*110*dt}}
  // Sprung
  if(IN.jp){IN.jp=0;if(!F.air){F.air=true;F.vz=JV()*(F.swim?.85:1);F.jumps=1;F.stretch=.25;S.jmp=(S.jmp|0)+1;const v=Math.hypot(F.vx,F.vy);if(v>40){const b=Math.max(v*1.3,300)/v;F.vx*=b;F.vy*=b}if(F.swim)splash(F.x,F.y);else pop(F.x,F.y,"#d8c8a0",6,80);sfx("jump")}
-  else if(U("dbl")&&F.jumps<2){F.vz=JV()*.85;F.jumps=2;F.flip=.45;sfx("dbl");pop(F.x,F.y-F.z,"#ffffff",10,120)}}
- if(F.air){F.vz-=(BUF.feder>0&&F.vz<0?700:1500)*dt;F.z+=F.vz*dt;if(F.z<=0){F.z=0;F.air=false;F.vz=0;F.land=.18;const ww=scene==="world"?waterAt(F.x,F.y):0;if(ww&&!onLily())splash(F.x,F.y);else{sfx("land",.8);pop(F.x,F.y,"#c8b48c",5,70)}
+  else if(U("dbl")&&F.jumps<(TL("triple")?3:2)){F.vz=JV()*.85;F.jumps++;F.flip=.45;sfx("dbl");pop(F.x,F.y-F.z,"#ffffff",10,120)}}
+ if(F.air){F.vz-=(BUF.feder>0&&F.vz<0?700:1500)*dt;F.z+=F.vz*dt;if(F.z<=0){F.z=0;F.air=false;F.vz=0;F.land=.18;if(TL("welle")&&scene==="world"&&F.jumps>=1){for(const w of WASP)if(w.stun<=0&&Math.hypot(w.x-F.x,w.y-F.y)<160){w.stun=4;w.st="pat";pop(w.x,w.y-w.z,"#ffffff",8)}RIP.push({x:F.x,y:F.y,t:0});RIP.push({x:F.x,y:F.y,t:.15})}const ww=scene==="world"?waterAt(F.x,F.y):0;if(ww&&!onLily())splash(F.x,F.y);else{sfx("land",.8);pop(F.x,F.y,"#c8b48c",5,70)}
    const ch=scene==="world"&&lineNear(F.x,F.y,"chasm");if(ch&&ch.e<-10){toast("Hui – in die Schlucht gefallen!");F.inv=0;hurt(0,1);if(F.hp>0){F.x=S.cpx;F.y=S.cpy}}}}
  // Kollision getrennt nach Achsen (Gleiten an Wänden)
  const air=F.air&&F.z>14;let nx2=F.x+F.vx*dt,ny2=F.y+F.vy*dt;
@@ -667,17 +668,17 @@ function misProg(m){switch(m.k){case"total":return S.flies;case"gold":return Obj
  case"gold3":return Object.values(S.tt).filter(o=>o.m>=3).length;case"boss":return S.bw|0;case"album":return Object.keys(FT).filter(k=>!FT[k].ev&&S.cnt[k]).length;case"por":return Object.keys(S.por).length;case"chest":return Object.keys(S.chest).length;
  case"dig":return Object.keys(S.dig).length;case"frag":return Object.keys(S.frag).length;case"sec":return secCount();case"north":return S.br.nord||U("swim")?1:0;case"c6":return S.chest.c6?1:0;case"zones":return Object.keys(S.zones).length;case"newchest":return["c7","c8","c9","c10"].filter(k=>S.chest[k]).length}return S.mp[m.id]|0}
 function misAdd(k,n){let ch=0;for(const m of misActive()){if(m.k===k||(m.k==="any"&&FT[k])){S.mp[m.id]=(S.mp[m.id]|0)+(n||1);ch=1}}if(ch)misCheck()}
-let misBusy=0;function misCheck(){if(misBusy)return;misBusy=1;for(let g=0;g<5;g++){let any=0;for(const m of misActive()){if(misProg(m)>=m.g&&!S.mis[m.id]){S.mis[m.id]=1;any=1;S.coins+=m.r;if(m.hat)S.hats[m.hat]=1;banner("Mission geschafft",m.n+" · +"+m.r+" Münzen"+(m.hat?" · neuer Hut!":""),m.ic);sfx("level");pop(F.x,F.y,"#ffd75a",30);save()}}if(!any)break}misBusy=0;trkDraw()}
+let misBusy=0;function misCheck(){if(misBusy)return;misBusy=1;for(let g=0;g<5;g++){let any=0;for(const m of misActive()){if(misProg(m)>=m.g&&!S.mis[m.id]){S.mis[m.id]=1;any=1;S.coins+=m.r;xpAdd(m.r/4);if(m.hat)S.hats[m.hat]=1;banner("Mission geschafft",m.n+" · +"+m.r+" Münzen"+(m.hat?" · neuer Hut!":""),m.ic);sfx("level");pop(F.x,F.y,"#ffd75a",30);save()}}if(!any)break}misBusy=0;trkDraw()}
 // ================= Geheimnisse, Schätze =================
-function secFound(label){const n=secCount();banner("Geheimnis entdeckt!",label+" · "+n+" von "+SECRETS.length,"key");misCheck()}
+function secFound(label){xpAdd(40);const n=secCount();banner("Geheimnis entdeckt!",label+" · "+n+" von "+SECRETS.length,"key");misCheck()}
 function specGet(id,coins,extra){if(S.sec[id])return;S.sec[id]=1;const s=SPEC.find(o=>o.id===id);S.coins+=coins;floatTxt(F.x,F.y-F.z-90,"+"+coins,"#ffd75a");sfx("treasure");pop(F.x,F.y,"#ffd75a",30);if(extra)extra();secFound(s.n);coinDraw();save()}
-function openChest(c){if(S.chest[c.id])return;const r=CHEST_R[c.id];S.chest[c.id]=1;S.coins+=r.c;let txt="+"+r.c+" Münzen";if(r.it){S.it[r.it]=1;txt+=" · "+ITEMS[r.it].n+"!";if(r.it==="kherz"||r.it==="glutherz"){F.hp=maxHp();hpDraw()}}if(r.sp){S.wp=S.wp||{};S.wp[r.sp[0]]=(S.wp[r.sp[0]]|0)+r.sp[1];txt+=" · "+r.sp[1]+"× "+WPN.find(w=>w.id===r.sp[0]).n.replace("zunge","-Splitter")+"!";setTimeout(wpCheck,900)}if(r.hat){S.hats[r.hat]=1;S.hat=r.hat;txt+=" · Schatzsucher-Hut!"}
+function openChest(c){if(S.chest[c.id])return;const r=CHEST_R[c.id];S.chest[c.id]=1;S.coins+=r.c;xpAdd(60);let txt="+"+r.c+" Münzen";if(r.it){S.it[r.it]=1;txt+=" · "+ITEMS[r.it].n+"!";if(r.it==="kherz"||r.it==="glutherz"){F.hp=maxHp();hpDraw()}}if(r.sp){S.wp=S.wp||{};S.wp[r.sp[0]]=(S.wp[r.sp[0]]|0)+r.sp[1];txt+=" · "+r.sp[1]+"× "+WPN.find(w=>w.id===r.sp[0]).n.replace("zunge","-Splitter")+"!";setTimeout(wpCheck,900)}if(r.hat){S.hats[r.hat]=1;S.hat=r.hat;txt+=" · Schatzsucher-Hut!"}
  sfx("treasure");setTimeout(()=>sfx("fanfare"),350);shake=6;for(let i=0;i<46;i++){const a=Math.random()*TAU;PT.push({x:c.x||F.x,y:(c.y||F.y)+2,z:20,vx:Math.cos(a)*160,vy:Math.sin(a)*90,vz:260+Math.random()*220,t:1.1+Math.random()*.6,c:i%3?"#ffd75a":i%2?"#fff":"#8cdcff",r:2.5+Math.random()*3})}
  floatTxt(F.x,F.y-110,c.n+"!","#fff2d2");banner(c.n,txt,"chest");secFound(c.n);coinDraw();save();
  if(r.it)setTimeout(()=>openOv(`<h2>${IC("chest")} ${c.n}</h2><div class="sub">In der Truhe glänzt etwas …</div><div class="card"><div class="ic">${IC(ITEMS[r.it].ic)}</div><div class="b"><div class="t">${ITEMS[r.it].n}</div><div class="d">${ITEMS[r.it].d}</div></div></div><div class="card"><div class="ic">${IC("coin")}</div><div class="b"><div class="t">+${r.c} Münzen</div></div></div>`),700)}
 function doDig(d){if(S.dig[d.id])return;S.dig[d.id]=1;const i=DIGS.indexOf(d),r=DIG_R[i%DIG_R.length];sfx("thud");pop(d.x,d.y,"#8a6a42",16,140);shake=3;
  if(r==="tee"){if((S.inv.tee|0)<3){S.inv.tee=(S.inv.tee|0)+1;banner("Ausgegraben!","Ein Rettungstee! ("+S.inv.tee+"/3)","rheart")}else{S.coins+=40;banner("Ausgegraben!","+40 Münzen","coin")}}
- else if(r==="gold"){BUF.gold=Math.max(BUF.gold,0)+60;banner("Ausgegraben!","Ein Glückspilz – 60 Sekunden doppelte Münzen!","shroom")}else{S.coins+=r;floatTxt(d.x,d.y-60,"+"+r);banner("Ausgegraben!","+"+r+" Münzen","coin")}
+ else if(r==="gold"){BUF.gold=Math.max(BUF.gold,0)+60;banner("Ausgegraben!","Ein Glückspilz – 60 Sekunden doppelte Münzen!","shroom")}else{const r2=Math.round(r*(1+TL("nase")*.3));S.coins+=r2;floatTxt(d.x,d.y-60,"+"+r2);banner("Ausgegraben!","+"+r2+" Münzen","coin")}xpAdd(25);
  sfx("coin");misCheck();coinDraw();bufDraw();save()}
 let echoT=0,wishCd=0;
 function wishToss(){if(S.coins<5){toast("Du brauchst 5 Münzen für einen Wunsch.");return}if(wishCd>0)return;wishCd=1.2;S.coins-=5;S.wish=(S.wish|0)+1;sfx("coin");PT.push({x:F.x,y:F.y,z:40,vx:(WELL.x-F.x)*1.6,vy:(WELL.y-F.y)*1.6,vz:300,t:.65,c:"#ffd75a",r:4});
@@ -1294,13 +1295,13 @@ function offerTxt(o){if(o.k==="crate")return[CRATES[o.id].n,o.star?"Ganz selten 
  if(o.k==="hat"){const h=CHATS.find(x=>x.id===o.id);return["Hut: "+h.n,S.hats[o.id]?"Gehört dir schon":"Nur heute zu kaufen",RAR[h.r]]}if(o.k==="split"){const w=WPN.find(x=>x.id===o.w);return[w.n.replace("zunge","-Splitter"),"Ein Splitter für die "+w.n,RAR[2]]}}
 function offerIc(o){return o.k==="crate"?"chest":o.k==="tee"?"rheart":o.k==="buff"?"shroom":o.k==="hat"?"tophat":WPN.find(w=>w.id===o.w).ic}
 function showShop(){const D=shopDay(),fr=D.free!==today();let h=`<h2>${IC("shop")} Kistenladen</h2><div class="sub">Jeden Tag neue Angebote. Je seltener die Kiste, desto größer die Chance auf Geheimwaffen-Splitter!</div>`;
- h+=`<div class="crgrid">`;for(const id in CRATES){if(id==="mythisch")continue;const cr=CRATES[id],rc=RAR[cr.r];const free=id==="holz"&&fr;h+=`<div class="crc" style="--rc:${rc[1]}"><div class="crimg">${crateSvg(cr,false)}</div><div class="t">${cr.n}</div><div class="rr" style="color:${rc[1]}">${rc[0]}</div><button class="buy ${free||S.coins>=cr.c?"":"dis"}" data-cr="${id}">${free?"Gratis!":cr.c+" "+IC("coin")}</button></div>`}h+=`</div>`;
+ h+=`<div class="crgrid">`;for(const id in CRATES){if(id==="mythisch")continue;const cr=CRATES[id],rc=RAR[cr.r];const free=id==="holz"&&fr;h+=`<div class="crc" style="--rc:${rc[1]}"><div class="crimg">${crateSvg(cr,false)}</div><div class="t">${cr.n}</div><div class="rr" style="color:${rc[1]}">${rc[0]}</div><button class="buy ${free||S.coins>=crP(id)?"":"dis"}" data-cr="${id}">${free?"Gratis!":crP(id)+" "+IC("coin")}</button></div>`}h+=`</div>`;
  h+=`<div class="sub" style="margin-top:12px"><b>${IC("clock")} Tagesangebote</b> – morgen gibt es neue</div>`;
  D.O.forEach((o,i)=>{const[t,d,rc]=offerTxt(o),bought=D.b[i]||o.k==="hat"&&S.hats[o.id];h+=`<div class="card ${bought?"done":""}" style="border-color:${rc[1]}55${o.star?";box-shadow:0 0 18px rgba(255,106,213,.45)":""}"><div class="ic">${IC(offerIc(o))}</div><div class="b"><div class="t">${t} <span style="color:${rc[1]};font-size:12px">${rc[0]}</span></div><div class="d">${d}</div></div>${bought?IC("okbox"):`<button class="buy ${S.coins>=o.c?"":"dis"}" data-of="${i}">${o.c} ${IC("coin")}</button>`}</div>`});
  h+=`<div class="sub" style="margin-top:12px"><b>${IC("fire")} Geheimwaffen</b> – sammle Splitter aus Kisten. Extrem selten!</div>`;
  for(const w of WPN){const own=wpOwn(w.id),on=WE()===w.id;h+=`<div class="card wpc" style="border-color:${w.col}66"><div class="ic">${IC(own?w.ic:"lock")}</div><div class="b"><div class="t" style="color:${own?w.col:"inherit"}">${own||((S.wp||{})[w.id])?w.n:"???"}</div><div class="d">${own||((S.wp||{})[w.id])?w.d:"Noch völlig unbekannt …"}${w.how?`<br><i>${w.how}</i>`:""}</div>${own?"":wpBar(w)}</div>${own?`<button class="buy" data-we="${w.id}">${on?"Ablegen":"Ausrüsten"}</button>`:""}</div>`}
  openOv(h);const B=$("ovB");
- B.querySelectorAll("[data-cr]").forEach(b=>b.onclick=()=>{const id=b.dataset.cr,cr=CRATES[id];if(id==="holz"&&D.free!==today()){D.free=today();save();shopDot();openCrate(id);return}if(S.coins<cr.c)return;S.coins-=cr.c;openCrate(id)});
+ B.querySelectorAll("[data-cr]").forEach(b=>b.onclick=()=>{const id=b.dataset.cr,cr=CRATES[id];if(id==="holz"&&D.free!==today()){D.free=today();save();shopDot();openCrate(id);return}if(S.coins<crP(id))return;S.coins-=crP(id);openCrate(id)});
  B.querySelectorAll("[data-of]").forEach(b=>b.onclick=()=>{const i=+b.dataset.of,o=D.O[i];if(S.coins<o.c||D.b[i])return;S.coins-=o.c;D.b[i]=1;
   if(o.k==="crate"){openCrate(o.id);return}if(o.k==="tee")S.inv.tee=(S.inv.tee|0)+3;if(o.k==="buff")BUF.gold+=o.s;if(o.k==="hat"){S.hats[o.id]=1;S.hat=o.id}if(o.k==="split"){S.wp=S.wp||{};S.wp[o.w]=(S.wp[o.w]|0)+1;wpCheck()}
   sfx("coin");bufDraw();coinDraw();save();showShop()});
@@ -1314,6 +1315,62 @@ function wpHit(w){const e=WE();if(!e)return;
 const ZAP=[];
 function drawZap(dt){for(let i=ZAP.length-1;i>=0;i--){const z=ZAP[i];z.t-=dt;if(z.t<=0){ZAP.splice(i,1);continue}X.strokeStyle=`rgba(255,240,120,${z.t*2.6})`;X.lineWidth=3;X.beginPath();X.moveTo(z.a[0],z.a[1]);for(let k=1;k<6;k++){const t=k/6;X.lineTo(lerp(z.a[0],z.b[0],t)+(Math.random()-.5)*24,lerp(z.a[1],z.b[1],t)+(Math.random()-.5)*24)}X.lineTo(z.b[0],z.b[1]);X.stroke()}}
 
+// ================= Froschstufen und Talent-Pfade =================
+function TL(id){return (S.tal&&S.tal[id])|0}
+const PATHS3=[{id:"j",n:"Jäger",ic:"tongue",col:"#ff6a5a",d:"Zunge, Combos und Treffer"},{id:"s",n:"Springer",ic:"leg",col:"#4fc86a",d:"Tempo, Sprünge und Schwimmen"},{id:"g",n:"Sammler",ic:"coin",col:"#ffc23c",d:"Münzen, Schätze und Glück"}];
+const TAL=[
+ {id:"zspeed",p:"j",ic:"tongue",n:"Flinke Zunge",max:5,lv:1,c:40,f:r=>"Zunge "+(r*10)+" % schneller"},
+ {id:"combo",p:"j",ic:"bolt",n:"Combo-Meister",max:3,lv:4,c:90,req:"zspeed",f:r=>"Combos halten "+(r*.6).toFixed(1).replace(".",",")+" s länger"},
+ {id:"magnet",p:"j",ic:"magnet",n:"Fliegen-Magnet",max:5,lv:7,c:120,req:"zspeed",f:r=>"Fliegen in "+(70+r*25)+" px Nähe kommen zu dir"},
+ {id:"wespen",p:"j",ic:"fist",n:"Wespenschreck",max:3,lv:10,c:160,req:"combo",f:r=>"Wespen "+(r*2)+" s länger betäubt, +"+(r*2)+" Münzen"},
+ {id:"krit",p:"j",ic:"boom",n:"Glückstreffer",max:5,lv:13,c:220,req:"magnet",f:r=>(r*4)+" % Chance auf dreifache Münzen"},
+ {id:"doppel",p:"j",ic:"sparkles",n:"Doppelzunge",max:1,lv:22,c:900,req:"krit",f:r=>r?"Jeder Fang schnappt eine zweite Fliege mit":"Jeder Fang schnappt eine zweite Fliege mit"},
+ {id:"tempo",p:"s",ic:"leg",n:"Flinke Füße",max:5,lv:1,c:40,f:r=>"Laufen "+(r*4)+" % schneller"},
+ {id:"schwimm",p:"s",ic:"wave",n:"Froschbeine",max:3,lv:4,c:90,req:"tempo",f:r=>"Schwimmen "+(r*10)+" % schneller"},
+ {id:"feder",p:"s",ic:"wing",n:"Sprungfedern",max:3,lv:6,c:120,req:"tempo",f:r=>"Sprünge "+(r*5)+" % höher und weiter"},
+ {id:"zaeh",p:"s",ic:"rheart",n:"Dickes Fell",max:3,lv:11,c:160,req:"schwimm",f:r=>"Nach Treffern "+(r*.4).toFixed(1).replace(".",",")+" s länger unverwundbar"},
+ {id:"welle",p:"s",ic:"wind",n:"Landungswelle",max:1,lv:16,c:500,req:"feder",f:r=>"Landen betäubt Wespen in der Nähe"},
+ {id:"triple",p:"s",ic:"comet",n:"Dreifachsprung",max:1,lv:28,c:1200,req:"welle",need:()=>U("dbl"),how:"braucht den Doppelsprung",f:r=>"Ein dritter Sprung in der Luft"},
+ {id:"gluck",p:"g",ic:"coin",n:"Münzglück",max:5,lv:2,c:50,f:r=>"Fliegen bringen "+(r*5)+" % mehr Münzen"},
+ {id:"nase",p:"g",ic:"pick",n:"Schatznase",max:3,lv:5,c:100,req:"gluck",f:r=>"Ausgegrabenes ist "+(r*30)+" % mehr wert"},
+ {id:"herz",p:"g",ic:"gheart",n:"Herzensfrosch",max:2,lv:9,c:300,req:"gluck",f:r=>"+"+r+" Herz"+(r===1?"":"en")},
+ {id:"kiste",p:"g",ic:"chest",n:"Kistenhändler",max:3,lv:14,c:250,req:"nase",f:r=>"Kisten "+(r*5)+" % billiger"},
+ {id:"selten",p:"g",ic:"rainbow",n:"Seltene Fänge",max:3,lv:18,c:300,req:"herz",f:r=>"Regenbogenfliegen "+(1+r*.4).toFixed(1).replace(".",",")+"× so häufig"},
+ {id:"schwarm",p:"g",ic:"glowstar",n:"Schwarmruf",max:1,lv:25,c:1000,req:"kiste",f:r=>"Goldschwärme kommen öfter und zahlen 50 % mehr"}];
+const TAL_MAX=TAL.reduce((a,t)=>a+t.max,0),LV_MAX=60;
+const xpNeed=L=>Math.round(14*Math.pow(L,1.45));
+function lvlOf(xp){let L=1;while(L<LV_MAX&&xp>=xpNeed(L)){xp-=xpNeed(L);L++}return[L,xp]}
+function talSpent(){let n=0;for(const k in S.tal||{})n+=S.tal[k]|0;return n}
+const talFree=()=>Math.max(0,Math.min(TAL_MAX,lvlOf(S.xp|0)[0]-1)-talSpent());
+let lvShown=0;
+function xpAdd(n){if(!(n>0))return;if(S.xp==null)S.xp=0;const L0=lvlOf(S.xp)[0];S.xp+=Math.round(n);const L1=lvlOf(S.xp)[0];if(L1>L0)levelUp(L1,L0);lvlDraw()}
+function levelUp(L,L0){F.hp=maxHp();hpDraw();sfx("level");setTimeout(()=>sfx("fanfare"),250);shake=5;
+ for(let i=0;i<60;i++){const a=i/60*TAU;PT.push({x:F.x,y:F.y,z:10,vx:Math.cos(a)*260,vy:Math.sin(a)*150,vz:120+Math.random()*120,t:1.1,c:i%3?"#ffe14a":i%2?"#fff":"#8cf0a0",r:3})}RIP.push({x:F.x,y:F.y,t:0,big:1});
+ let extra="";if(L>TAL_MAX+1){const c=100*(L-L0);S.coins+=c;coinDraw();extra=" · +"+c+" Münzen"}else extra=" · Neuer Talentpunkt!";
+ banner("Froschstufe "+L+"!",(L>TAL_MAX+1?"Meisterfrosch":"Tipp auf die Stufe oben")+extra,"glowstar");save()}
+function lvlDraw(){const e=$("lvl");if(!e)return;const[L,x]=lvlOf(S.xp|0),need=xpNeed(L),p=L>=LV_MAX?1:x/need,fr=talFree();const k=L+"|"+Math.round(p*40)+"|"+fr;if(e._k===k)return;e._k=k;
+ e.innerHTML=`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="5"/><circle cx="20" cy="20" r="16" fill="none" stroke="#8cf06a" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(p*100.5).toFixed(1)} 200" transform="rotate(-90 20 20)"/></svg><b>${L}</b>${fr?`<i>${fr}</i>`:""}`;e.classList.toggle("pts",fr>0)}
+function talCan(t){const r=TL(t.id),L=lvlOf(S.xp|0)[0];if(r>=t.max)return"max";if(L<t.lv)return"lv";if(t.req&&!TL(t.req))return"req";if(t.need&&!t.need())return"need";if(talFree()<1)return"pts";if(S.coins<t.c*(r+1))return"coin";return"ok"}
+let talTab="j";
+function showTalents(){const[L,x]=lvlOf(S.xp|0),need=xpNeed(L),fr=talFree();
+ let h=`<h2>${IC("glowstar")} Froschstufe ${L}</h2><div class="sub">Fang Fliegen, finde Geheimnisse und schaff Missionen – so sammelt Quaxi Erfahrung. Jede neue Stufe bringt einen Talentpunkt.</div>
+ <div class="card"><div class="ic">${IC("star")}</div><div class="b"><div class="t">${L>=LV_MAX?"Höchste Stufe erreicht!":"Erfahrung: "+x+" / "+need}</div><div class="prog"><i style="width:${L>=LV_MAX?100:x/need*100}%"></i></div></div><div class="tpt">${fr}<small>Punkte</small></div></div>
+ <div class="ttabs">${PATHS3.map(p=>{const sp=TAL.filter(t=>t.p===p.id).reduce((a,t)=>a+TL(t.id),0),mx=TAL.filter(t=>t.p===p.id).reduce((a,t)=>a+t.max,0);return`<button class="ttab ${talTab===p.id?"on":""}" data-tt="${p.id}" style="--pc:${p.col}">${IC(p.ic)}<span>${p.n}<small>${sp}/${mx}</small></span></button>`}).join("")}</div><div class="tpath">`;
+ const P=PATHS3.find(p=>p.id===talTab);
+ for(const t of TAL.filter(t=>t.p===talTab)){const r=TL(t.id),st=talCan(t),cost=t.c*(r+1);const lock=st==="lv"||st==="req"||st==="need";
+  const why=st==="lv"?"Ab Stufe "+t.lv:st==="req"?"Erst "+TAL.find(o=>o.id===t.req).n+" lernen":st==="need"?"Erst "+t.how:"";
+  h+=`<div class="tnode ${lock?"lock":""} ${r>=t.max?"full":""}" style="--pc:${P.col}"><div class="tic">${lock?IC("lock"):IC(t.ic)}</div><div class="b"><div class="t">${t.n}</div><div class="pips">${Array.from({length:t.max},(_,i)=>`<i class="${i<r?"on":""}"></i>`).join("")}</div>
+  <div class="d">${r?"Jetzt: "+t.f(r):""}${r&&r<t.max?"<br>":""}${r<t.max?(r?"Danach: ":"")+t.f(r+1):""}</div>${why?`<div class="d why">${why}</div>`:""}</div>
+  ${r>=t.max?IC("okbox"):`<button class="buy ${st==="ok"?"":"dis"}" data-tl="${t.id}">1${IC("star")} ${cost}${IC("coin")}</button>`}</div>`}
+ h+=`</div><button class="buy ${talSpent()&&S.coins>=300?"":"dis"}" id="tReset" style="width:100%;margin-top:10px">Talente neu verteilen · 300 ${IC("coin")}</button>`;
+ openOv(h);const B=$("ovB");B.querySelectorAll("[data-tt]").forEach(b=>b.onclick=()=>{talTab=b.dataset.tt;sfx("beep");showTalents()});
+ B.querySelectorAll("[data-tl]").forEach(b=>b.onclick=()=>{const t=TAL.find(o=>o.id===b.dataset.tl);if(talCan(t)!=="ok")return;S.coins-=t.c*(TL(t.id)+1);S.tal=S.tal||{};S.tal[t.id]=TL(t.id)+1;if(t.id==="herz"){F.hp=maxHp();hpDraw()}sfx("level");coinDraw();lvlDraw();save();showTalents();const n=B.querySelector(`[data-tl="${t.id}"]`);const nd=(n||B).closest?(n?n.closest(".tnode"):null):null;if(nd)nd.classList.add("pop")});
+ const rb=$("tReset");rb.onclick=()=>{if(!talSpent()||S.coins<300)return;if(!confirm("Alle Talentpunkte zurückholen und neu verteilen? Die Münzen für die Talente gibt es nicht zurück."))return;S.coins-=300;S.tal={};F.hp=Math.min(F.hp,maxHp());hpDraw();coinDraw();lvlDraw();save();showTalents()}}
+const crP=id=>Math.round(CRATES[id].c*(1-TL("kiste")*.05));
+// Alter Spielstand: Erfahrung aus bisherigen Fängen nachtragen
+if(S.xp==null){S.xp=Math.round((S.flies|0)*1.6+secCount()*40+Object.keys(S.mis||{}).length*30)}
+{const e=$("lvl");if(e){e.onclick=()=>{if(started&&!ovOpen){sfx("beep");showTalents()}};lvlDraw()}}
+
 // ================= Läden und Menüs =================
 const hatIc=id=>({zauber:"galaxy",pilzkappe:"shroom",wikinger:"horn",kristall:"diam",heilig:"sun",sonne:"sun",feder:"wing",helm:"medal",krone:"crown",gaertner:"blossom",zylinder:"tophat",blume:"blossom",pirat:"tophat",mond:"moon",schatz:"chest"})[id]||"sun";
 function openBld(id){if(id==="brett")showMis();else if(id==="schule")showUps();else if(id==="laden")showHats();else if(id==="heim")showHeim();else if(id==="schreiner")showSchreiner();else if(id==="pilz")showPilz();else if(id==="stern")showAlbum();else if(id==="biber")showBiber();else if(id==="kontor")showShop();else if(id==="schmiede")showSchmiede();else if(id==="orakel")showOrakel();
@@ -1323,9 +1380,9 @@ function showMis(){let h=`<h2>${IC("scroll")} Missionsbrett</h2><div class="sub"
   for(const q of S.dq.l){const t=DQP.find(o=>o.k===q.k),p=dqProg(q);h+=`<div class="card ${q.done?"done":""}"><div class="ic">${q.done?IC("okbox"):IC(t.ic)}</div><div class="b"><div class="t">${t.n}</div><div class="d">${p}/${q.g}${t.u?" "+t.u:""}</div><div class="prog"><i style="width:${p/q.g*100}%"></i></div></div><div style="font-size:13px;white-space:nowrap">${q.r} ${IC("coin")}</div></div>`}
   h+=`<div class="sub" style="margin-top:8px"><b>${IC("scroll")} Missionen</b></div>`}
  for(const m of MIS){const done=S.mis[m.id],on=act.includes(m),p=Math.min(m.g,misProg(m));h+=`<div class="card ${done?"done":on?"":"lock"}"><div class="ic">${done?IC("okbox"):on?IC(m.ic):IC("lock")}</div><div class="b"><div class="t">${m.n}</div><div class="d">${on||done?m.d:"Noch gesperrt"}</div>${on?`<div class="prog"><i style="width:${p/m.g*100}%"></i></div>`:""}</div><div style="font-size:13px;white-space:nowrap">${m.r} ${IC("coin")}</div></div>`}openOv(h)}
-function showUps(){let h=`<h2>${IC("leg")} Sprungschule</h2><div class="sub">Der alte Sprungmeister trainiert dich. Manche Wege öffnen sich erst mit den richtigen Fähigkeiten!</div>`;
+function showUps(){let h=`<h2>${IC("leg")} Sprungschule</h2><div class="sub">Der alte Sprungmeister trainiert dich. Manche Wege öffnen sich erst mit den richtigen Fähigkeiten!</div><button class="buy" id="uTal" style="width:100%;margin:4px 0 10px">${IC("glowstar")} Talent-Pfade öffnen · Stufe ${lvlOf(S.xp|0)[0]}${talFree()?" · "+talFree()+" Punkte frei":""}</button>`;
  for(const u of UPS){const l=U(u.id),mx=l>=u.max,c=mx?0:u.c[l];h+=`<div class="card"><div class="ic">${IC(u.ic)}</div><div class="b"><div class="t">${u.n} ${u.max>1?`<span style="opacity:.7">${l}/${u.max}</span>`:""}</div><div class="d">${u.d}</div></div>${mx?IC("okbox"):`<button class="buy ${S.coins>=c?"":"dis"}" data-u="${u.id}">${c} ${IC("coin")}</button>`}</div>`}
- openOv(h);$("ovB").querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const u=UPS.find(o=>o.id===b.dataset.u),l=U(u.id),c=u.c[l];if(l>=u.max||S.coins<c)return;S.coins-=c;S.up[u.id]=l+1;if(u.id==="hp"){F.hp=maxHp();hpDraw()}sfx("level");misCheck();save();coinDraw();showUps()})}
+ openOv(h);$("uTal").onclick=showTalents;$("ovB").querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const u=UPS.find(o=>o.id===b.dataset.u),l=U(u.id),c=u.c[l];if(l>=u.max||S.coins<c)return;S.coins-=c;S.up[u.id]=l+1;if(u.id==="hp"){F.hp=maxHp();hpDraw()}sfx("level");misCheck();save();coinDraw();showUps()})}
 function showHats(){let h=`<h2>${IC("tophat")} Hutmacher</h2><div class="sub">Ein Frosch mit Stil! Manche Hüte gibt es nicht zu kaufen – die verstecken sich in der Welt.</div>`;
  for(const t of HATS){const own=S.hats[t.id],on=S.hat===t.id;h+=`<div class="card"><div class="ic">${IC(hatIc(t.id))}</div><div class="b"><div class="t">${t.n}</div><div class="d">${t.only&&!own?"Versteckt: "+t.how:own?"Gehört dir":""}</div></div>${own?`<button class="buy" data-w="${t.id}">${on?"Absetzen":"Aufsetzen"}</button>`:t.only?IC("lock"):`<button class="buy ${S.coins>=t.c?"":"dis"}" data-h="${t.id}">${t.c} ${IC("coin")}</button>`}</div>`}
  openOv(h);const B=$("ovB");B.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{const t=HATS.find(o=>o.id===b.dataset.h);if(S.coins<t.c)return;S.coins-=t.c;S.hats[t.id]=1;S.hat=t.id;sfx("coin");save();coinDraw();showHats()});
@@ -1389,5 +1446,5 @@ if(Date.now()-(S.lsvR||0)>7*864e5&&(S.flies|0)>30){S.lsvR=Date.now();setTimeout(
 // Boden vorab zeichnen, damit der Start flüssig ist
 for(let cy=Math.floor(camY/CH)-1;cy<=Math.floor((camY+VH)/CH)+1;cy++)for(let cx=Math.floor(camX/CH)-1;cx<=Math.floor((camX+VW)/CH)+1;cx++)if(cx>=0&&cy>=0&&cx*CH<W&&cy*CH<H)chunk(cx,cy,true);
 requestAnimationFrame(loop);
-window.QW={S,F,step,draw,showMis,dqInit,DQP,WASP,PIKE,FLY,MIS,misCheck,respawn,showMap,EV,evStart,BOSS,bossStart,RACE,RACES,raceStart,ARENA,ARENA_SPOT,IN,PORT,BLD,DIGS,CHESTS,GOLD,FRAGS,SPEC,TAD,LAKES,LILYBIG,WELL,CAVE,blocked,waterAt,biomeAt,travel,doAct,findAct,get nearB(){return nearB},get scene(){return scene},set scene(v){scene=v},enterCave,chunk,CHUNK,openChest,save,secCount,nightK,tongueAt,tongueAuto,get cam(){return[camX,camY,VW,VH,SC]},WASP,PIKE,FOG};
+window.QW={showTalents,xpAdd,TL,lvlOf,TAL,talFree,crP,S,F,step,draw,showMis,dqInit,DQP,WASP,PIKE,FLY,MIS,misCheck,respawn,showMap,EV,evStart,BOSS,bossStart,RACE,RACES,raceStart,ARENA,ARENA_SPOT,IN,PORT,BLD,DIGS,CHESTS,GOLD,FRAGS,SPEC,TAD,LAKES,LILYBIG,WELL,CAVE,blocked,waterAt,biomeAt,travel,doAct,findAct,get nearB(){return nearB},get scene(){return scene},set scene(v){scene=v},enterCave,chunk,CHUNK,openChest,save,secCount,nightK,tongueAt,tongueAuto,get cam(){return[camX,camY,VW,VH,SC]},WASP,PIKE,FOG};
 })();
