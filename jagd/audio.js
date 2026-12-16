@@ -56,8 +56,12 @@ const SONGS=[
  {n:"Wolkenflug",bpm:96,root:64,sc:"maj",seed:79,mel:"bell",arp:"kalimba",chd:"pad",drums:"soft",swing:.06,
   A:[0,4,5,3],B:[1,4,0,4],form:["A","A","B","A"],rh:[[0,4,8,12],[0,6,8,10,14],[0,8,10],[2,4,8,12]]},
  {n:"Klippensprung",bpm:124,root:55,sc:"dor",seed:91,mel:"whistle",arp:"pluck",chd:"epiano",drums:"groove",swing:0,
-  A:[0,6,3,4],B:[3,0,6,4],form:["A","A","B","A"],rh:[[0,2,4,8,10,12],[0,3,6,8,12,14],[0,4,6,10],[0,2,8,10,12]]}
+  A:[0,6,3,4],B:[3,0,6,4],form:["A","A","B","A"],rh:[[0,2,4,8,10,12],[0,3,6,8,12,14],[0,4,6,10],[0,2,8,10,12]]},
+ // nur auf Anforderung (Boss-Kampf): wird beim normalen Weiterschalten übersprungen
+ {n:"Storchenalarm",bpm:142,root:52,sc:"min",seed:113,mel:"pluck",arp:"pluck",chd:"epiano",drums:"groove",swing:0,solo:1,
+  A:[0,5,6,0],B:[3,4,5,6],form:["A","A","B","A"],rh:[[0,2,3,6,8,10,11,14],[0,3,6,8,12],[0,2,4,6,8,12,14],[0,3,6,10,12]]}
 ];
+function nextSong(i){const n=SONGS.length;i=((i%n)+n)%n;for(let k=0;k<n&&SONGS[i].solo;k++)i=(i+1)%n;return i}
 function chordNotes(S,deg,seventh){const sc=SC[S.sc],n=[];for(const k of seventh?[0,2,4,6]:[0,2,4]){const d=deg+k,oct=Math.floor(d/7);n.push(S.root+sc[((d%7)+7)%7]+12*oct)}return n}
 function scaleNote(S,step){const sc=SC[S.sc],oct=Math.floor(step/7);return S.root+12+sc[((step%7)+7)%7]+12*oct}
 // Melodie eines Teils fest aus dem Samen bauen (Motiv – Antwort – Motiv – Kadenz)
@@ -110,7 +114,7 @@ function tick(){if(!ctx||!M.running||ctx.state!=="running")return;const S=SONGS[
  if(M.next<ctx.currentTime-.5)M.next=ctx.currentTime+.05; // nach Hänger/Hintergrund nicht nachholen
  while(M.next<ctx.currentTime+.14){
   // Songwechsel nach zwei Durchläufen, immer am Taktanfang
-  if(M.step===0&&M.bar===0&&M.part===0&&M.cycles>=2){M.fade=0;layers();const nt=M.next+.6;startSong(M.pool?M.pool[(M.pool.indexOf(M.song)+1)%M.pool.length]:M.song+1,nt);setTimeout(()=>{M.fade=1;layers()},700);continue}
+  if(M.step===0&&M.bar===0&&M.part===0&&M.cycles>=2){M.fade=0;layers();const nt=M.next+.6;startSong(M.pool?M.pool[(M.pool.indexOf(M.song)+1)%M.pool.length]:nextSong(M.song+1),nt);setTimeout(()=>{M.fade=1;layers()},700);continue}
   schedStep(M.next);M.next+=sp}}
 // ---------- Soundkulisse ----------
 const AMB={};
@@ -167,6 +171,10 @@ const FX={
  swing(){if(!ctx)return;const t=ctx.currentTime,bp=ctx.createBiquadFilter();bp.type="bandpass";bp.Q.value=2;bp.frequency.setValueAtTime(500,t);bp.frequency.exponentialRampToValueAtTime(1600,t+.18);bp.frequency.exponentialRampToValueAtTime(400,t+.36);const g=G(0,sfxBus);bp.connect(g);env(g,t,.06,.16,.3);noise(t,.4,bp)},
  combo(n){if(!ctx)return;const t=ctx.currentTime,k=key()+12,sc=[0,2,4,5,7,9,11,12,14,16,17,19,21,23,24];const m=k+sc[Math.min(sc.length-1,n)];INS.marimba(t,m,.8,.3,sfxBus);INS.bell(t+.02,m+12,.35,.3,sfxBus)},
  hurt(){if(!ctx)return;const t=ctx.currentTime,g=G(0,sfxBus);env(g,t,.004,.16,.22);const o=osc("square",330,t,t+.26,g);o.frequency.exponentialRampToValueAtTime(110,t+.22);const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=900;const g2=G(0,sfxBus);lp.connect(g2);env(g2,t,.002,.2,.12);noise(t,.14,lp)},
+ clack(){if(!ctx)return;const t=ctx.currentTime;for(let i=0;i<9;i++){const bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=1400+(i%2)*600;bp.Q.value=5;const g=G(0,sfxBus);bp.connect(g);const tt=t+i*.055;g.gain.setValueAtTime(.0001,tt);g.gain.exponentialRampToValueAtTime(.45,tt+.004);g.gain.exponentialRampToValueAtTime(.0001,tt+.045);noise(tt,.05,bp)}},
+ beep(hi){if(!ctx)return;const t=ctx.currentTime,g=G(0,sfxBus);env(g,t,.004,hi?.12:.09,hi?.45:.16);osc("triangle",hi?1046:659,t,t+(hi?.5:.2),g);if(hi){const g2=G(0,sfxBus);env(g2,t,.004,.06,.45);osc("triangle",1318,t,t+.5,g2)}},
+ bossHit(){if(!ctx)return;const t=ctx.currentTime;INS.kick(t,.9,sfxBus);const g=G(0,sfxBus);env(g,t,.004,.13,.32);const o=osc("triangle",760,t,t+.36,g);o.frequency.exponentialRampToValueAtTime(230,t+.32)},
+ fanfare(){if(!ctx)return;const t=ctx.currentTime,k=key()+12;[[0,0],[.14,4],[.28,7],[.46,12]].forEach(([d,s])=>{INS.marimba(t+d,k+s,1,.4,sfxBus);INS.bell(t+d,k+s+12,.5,.4,sfxBus)});[0,4,7,12].forEach(s=>INS.kalimba(t+.7,k+s,.8,.8,sfxBus))},
  croak(){if(!ctx)return;const t=ctx.currentTime;for(const [d,f] of[[0,170],[.16,150]]){const fl=ctx.createBiquadFilter();fl.type="lowpass";fl.frequency.value=900;const g=G(0,sfxBus);fl.connect(g);env(g,t+d,.02,.12,.13);const o=osc("sawtooth",f,t+d,t+d+.17,fl);o.frequency.exponentialRampToValueAtTime(f*.7,t+d+.14)}}
 };
 window.QXA={init,FX,SONGS,M,_step:t=>schedStep(t),_start:(i,t)=>startSong(i,t),_layers:()=>layers(),
@@ -175,7 +183,7 @@ window.QXA={init,FX,SONGS,M,_step:t=>schedStep(t),_start:(i,t)=>startSong(i,t),_
  setMusic(b){on.mus=!!b;if(musBus)musBus.gain.setTargetAtTime(b?.5:0,ctx.currentTime,.3)},
  setSfx(b){on.sfx=!!b;if(sfxBus){sfxBus.gain.setTargetAtTime(b?.85:0,ctx.currentTime,.1);ambBus.gain.setTargetAtTime(b?.6:0,ctx.currentTime,.3)}},
  amb(o){if(AMB.ps)Object.assign(AMB.ps,o)},
- next(){if(!ctx)return;startSong(M.song+1,ctx.currentTime+.2)},
+ next(){if(!ctx)return;startSong(nextSong(M.song+1),ctx.currentTime+.2)},
  // Song-Auswahl für ein Gebiet: wechselt weich, wenn der laufende Song nicht in der Auswahl ist
  pool(arr){M.pool=arr&&arr.length?arr.slice():null;if(!ctx||!M.running||!M.pool||M.pool.includes(M.song))return;M.fade=0;layers();const nt=ctx.currentTime+.9;setTimeout(()=>{startSong(M.pool[0],Math.max(nt,ctx.currentTime+.05));M.fade=1;layers()},850)},
  get song(){return SONGS[M.song].n},get ready(){return !!ctx}};
