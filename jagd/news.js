@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+ {id:14,d:"16.12.2026",g:"jagd",t:"Die Ziel-Tafel ist da",p:["8 große Ziele für echte Profis – du findest sie unter Erfolge","Jedes Ziel schenkt Quaxi ein besonderes Aussehen, z. B. Minz-Frosch oder Gipfel-Krone","Ein Balken zeigt dir immer, wie weit du schon bist"]},
  {id:13,d:"16.12.2026",g:"welt",t:"Neue Steuerung im Abenteuer",p:["Moderner Joystick: Daumen links irgendwo aufsetzen und ziehen – er wandert mit","Langsam schleichen oder voll rennen, je nachdem wie weit du ziehst","Neue Glas-Knöpfe für Sprung und Zunge, mit Vibration auf Android"]},
  {id:12,d:"16.12.2026",g:"welt",t:"Boss: Storch Klapperschnabel",p:["Am Ende der Blumenwiese wartet der Storch – 8 Treffer, 3 Stufen, eigener Kampf-Song","Triff ihn, wenn sein Schnabel im Boden steckt","Belohnung: Münzen und der Hut „Storchenfeder“"]},
  {id:11,d:"16.12.2026",g:"welt",t:"Zeitrennen mit Medaillen",p:["Wiesen-Sprint, Klippen-Rennen und Wolken-Hüpfer","Bronze, Silber, Gold – und ein Geister-Quaxi läuft deine Bestzeit mit","Gold in allen drei Rennen bringt den „Rennhelm“"]},

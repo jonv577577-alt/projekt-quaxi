@@ -687,8 +687,19 @@ const LVR=[[5,"l1","💚","Smaragd-Frosch","skin",{coin:.05},"Level 5: smaragdgr
 [75,"l8","💎","Diamant-Frosch","skin",{luck:.25},"Level 75: Diamant-Haut, +25 % Glück",0x9fe8ff],
 [100,"l9","👑","Legenden-Krone","hut",{coin:.5},"Level 100: +50 % Münzen",0,"k50"]];
 const LVA={};LVR.forEach(r=>{if(r[8])LVA[r[1]]=r[8]});
+// Ziel-Tafel: lange Ziele, Belohnung nur zum Angeben (keine Boni → Berg wird nicht schneller)
+const GLS=[["g1","🪰","Minz-Frosch","skin",0x7fe0c0,"1 Million Fliegen gefressen",()=>G.caught,1e6],
+["g2","⚖️","Seiden-Frosch","skin",0xe9e6f2,"2.000 Ladungen gewogen",()=>(G.wrec&&G.wrec.n)|0,2000],
+["g3","🎉","Bonbon-Frosch","skin",0xff8fb8,"25 Überraschungs-Ereignisse erlebt",()=>Object.values(G.evc||{}).reduce((t,v)=>t+(v|0),0),25],
+["g4","🥚","Nesthüter-Hut","hut","x2","Alle 6 Begleiter ausgebrütet",()=>Object.keys(G.pets||{}).filter(k=>G.pets[k]).length,6],
+["g5","💎","Bernstein-Frosch","skin",0xd8902c,"25 Schätze gefunden",()=>G.st.tr|0,25],
+["g6","⏱️","Moor-Frosch","skin",0x55702e,"50 Stunden gespielt",()=>Math.floor((G.st.play|0)/3600),50],
+["g7","🚩","Abendrot-Frosch","skin",0xff7a3c,"Die Hälfte eines Berges gefressen",()=>(G.mbest|0)>0?50:Math.min(50,(G.hp&&G.hp.pc)|0),50],
+["g8","🏔️","Gipfel-Krone","hut","k33","Den ersten Berg ganz abgefressen",()=>G.mbest|0,1]];
+GLS.forEach(g=>{if(typeof g[4]==="string")LVA[g[0]]=g[4]});
+function goalCheck(){let n=0;for(const g of GLS){if(G.items[g[0]])continue;if(g[6]()>=g[7]){G.items[g[0]]=1;n++;setTimeout(()=>toast("🎯 Ziel erreicht: "+g[5]+" – "+g[1]+" "+g[2]+" ist neu in der Garderobe!"),600)}}if(n)save();return n}
 function lvGrant(quiet){for(const r of LVR){if(G.lvl>=r[0]&&!G.items[r[1]]){G.items[r[1]]=1;if(!quiet){setTimeout(()=>toast("🎁 Level "+r[0]+": "+r[2]+" "+r[3]+" freigeschaltet!"),900)}}}}
-const allIt=()=>ITEMS.map(i=>({id:i[0],ic:i[1],n:i[2],w:i[3],p:i[4],k:i[5],ef:i[6],t:i[7]})).concat(EXCL.map(x=>({id:x[0],ic:x[1],n:x[2],w:-1,p:0,k:x[3],ef:x[4],t:x[5],col:x[6],ex:1}))).concat(LVR.map(r=>({id:r[1],ic:r[2],n:r[3],w:-1,p:0,k:r[4],ef:r[5],t:r[6],col:r[7]||undefined,lv:r[0]})));
+const allIt=()=>ITEMS.map(i=>({id:i[0],ic:i[1],n:i[2],w:i[3],p:i[4],k:i[5],ef:i[6],t:i[7]})).concat(EXCL.map(x=>({id:x[0],ic:x[1],n:x[2],w:-1,p:0,k:x[3],ef:x[4],t:x[5],col:x[6],ex:1}))).concat(LVR.map(r=>({id:r[1],ic:r[2],n:r[3],w:-1,p:0,k:r[4],ef:r[5],t:r[6],col:r[7]||undefined,lv:r[0]}))).concat(GLS.map(g=>({id:g[0],ic:g[1],n:g[2],w:-1,p:0,k:g[3],ef:{},t:"Ziel-Belohnung: "+g[5]+" (nur zum Angeben)",col:typeof g[4]==="number"?g[4]:undefined,gl:1})));
 setTimeout(()=>{lvGrant(true);save()},0);
 const IT={};allIt().forEach(i=>IT[i.id]=i);
 function IS(k){let s=0;for(const id in G.items){const i=IT[id];if(i&&i.ef[k])s+=i.ef[k]}return s}
@@ -961,12 +972,14 @@ const TITLES=[[0,"Kaulquappe"],[4,"Fliegen-Schnapper"],[8,"Zungen-Profi"],[13,"B
 function achN(){return ACH.filter(a=>G.ach[a.id]).length}
 function titleNow(){let t=TITLES[0][1];const n=achN();for(const [k,x] of TITLES)if(n>=k)t=x;return t}
 let achInit=false;
-function achCheck(){let neu=0;for(const a of ACH){if(G.ach[a.id])continue;if(a.f()>=a.goal){G.ach[a.id]=Date.now();neu++;if(achInit){addXp(Math.max(1,Math.round(need(G.lvl)*.1)));toast("🏅 Erfolg: "+a.n+"!");beep(784,.12,"triangle",.1);setTimeout(()=>beep(1175,.18,"triangle",.09),120)}}}
+function achCheck(){try{goalCheck()}catch(e){}let neu=0;for(const a of ACH){if(G.ach[a.id])continue;if(a.f()>=a.goal){G.ach[a.id]=Date.now();neu++;if(achInit){addXp(Math.max(1,Math.round(need(G.lvl)*.1)));toast("🏅 Erfolg: "+a.n+"!");beep(784,.12,"triangle",.1);setTimeout(()=>beep(1175,.18,"triangle",.09),120)}}}
  if(neu)save();achInit=true}
 const fmtT=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+" Std. "+m+" Min.":m+" Min."};
 function drawAch(){const n=achN(),next=TITLES.find(t=>t[0]>n);
  let h=`<div class="up" style="border:2px solid #ffd54a;background:rgba(90,60,10,.45)"><div class="ic">🏆</div><div class="t"><b>Titel: ${titleNow()}</b><small>${n}/${ACH.length} Erfolge${next?" · nächster Titel „"+next[1]+"“ ab "+next[0]+" Erfolgen":""}</small></div></div>`;
  h+=`<div class="sub" style="line-height:1.6">🪰 ${G.caught.toLocaleString("de-DE")} Fliegen gefressen · 👅 ${(G.st.bites|0).toLocaleString("de-DE")} Bissen<br>⏱️ ${fmtT(G.st.play|0)} gespielt · 💎 ${G.st.tr|0} Schätze · 🏔️ ${G.mbest|0} Berge</div>`;
+ {const gd=GLS.filter(g=>G.items[g[0]]).length;h+=`<div class="up" style="border:2px solid #9fe07a;background:rgba(30,70,30,.45)"><div class="ic">🎯</div><div class="t"><b>Ziel-Tafel · ${gd}/${GLS.length}</b><small>Große Ziele für echte Profis – jedes schenkt ein besonderes Aussehen für Quaxi.</small></div></div>`;
+ h+=GLS.map(g=>{const ok=G.items[g[0]],v=Math.min(g[7],g[6]()),pc=Math.floor(v/g[7]*100);return`<div class="up" style="border:1px solid ${ok?"#9fe07a":"rgba(159,224,122,.35)"}"><div class="ic" style="${ok?"":"filter:grayscale(.6);opacity:.7"}">${g[1]}</div><div class="t"><b>${g[5]}${ok?" ✔":""}</b><small>Belohnung: ${g[2]}${ok?" – in der Garderobe":" · "+fmt(v)+" / "+fmt(g[7])}</small>${ok?"":`<div style="height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:5px"><div style="height:100%;width:${pc}%;border-radius:3px;background:#9fe07a"></div></div>`}</div></div>`}).join("")}
  const so=[...ACH].sort((a,b)=>(!!G.ach[a.id])-(!!G.ach[b.id])||(b.f()/b.goal)-(a.f()/a.goal));
  h+=so.map(a=>{const ok=G.ach[a.id],v=Math.min(a.goal,a.f()),pc=Math.floor(v/a.goal*100);return`<div class="up"><div class="ic" style="${ok?"":"filter:grayscale(1);opacity:.5"}">${a.ic}</div><div class="t"><b>${a.n}${ok?" ✔":""}</b><small>${a.d}${ok?"":" · "+pc+" %"}</small>${ok?"":`<div style="height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:5px"><div style="height:100%;width:${pc}%;border-radius:3px;background:#ffd54a"></div></div>`}</div></div>`}).join("");
  $("achList").innerHTML=h}
@@ -1273,7 +1286,7 @@ function spiderAnim(dt){const sp=STN&&STN.userData.spider;if(!sp||!sp.userData.l
 // Menüknopf für die Grafik
 {const s2=$("dMenu").querySelector(".sheet");const b=document.createElement("button");b.className="mb s";b.style.cssText="width:100%;margin-bottom:8px";const nm=["Auto","Niedrig","Mittel","Hoch"];
  const lab=()=>{b.textContent="🎨 Grafik: "+nm[G.gfx|0]+((G.gfx|0)?"":" ("+nm[gfxLvl()]+")")};lab();b.onclick=()=>{G.gfx=((G.gfx|0)+1)%4;if(!G.gfx)G.gfxA=0;gfxApply();lab();save()};s2.insertBefore(b,$("mSnd"));$("bMenu").addEventListener("click",lab)}
-window.QXJ={R,EV,evOn,evStart,evTick,svGuard,needleCheck,petB,eggStep,eggNeed,PETS,scene,STN:typeof STN!=="undefined"?STN:null,bagDrop,bagCap,heapTake,machStep,secGive,SECRET,MACH,STN,PK,dropPt,achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
+window.QXJ={R,GLS,goalCheck,EV,evOn,evStart,evTick,svGuard,needleCheck,petB,eggStep,eggNeed,PETS,scene,STN:typeof STN!=="undefined"?STN:null,bagDrop,bagCap,heapTake,machStep,secGive,SECRET,MACH,STN,PK,dropPt,achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
 </script>
 <script src="places.js"></script>
 <script src="places2.js"></script>
