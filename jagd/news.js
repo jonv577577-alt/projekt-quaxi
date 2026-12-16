@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:47,d:"16.12.",g:"jagd",t:"Neu: Relikt-Sammlung 💠",p:["Beim Fliegen-Fressen findest du ganz selten Relikte: Selten, Episch, Legendär und Mythisch","Jedes Relikt gibt dir für immer einen kleinen Bonus, auch nach der Wiedergeburt","12 Monats-Relikte gibt es nur in ihrem Monat – im Dezember das Schneeflocken-Amulett","Zu sehen unter Erfolge, mit 3 neuen Erfolgen"]},
  {id:46,d:"16.12.2026",g:"welt",t:"Fische und ein Hai!",p:["In allen Teichen, Seen, Sümpfen und im Meer schwimmen jetzt Fische – sie flüchten, wenn du kommst","Springende Fische kannst du mit der Zunge schnappen – das gibt Münzen","Im Meer am Sonnenstrand lauert ein Hai: raus aus dem Wasser oder triff ihn, wenn er springt!"]},
  {id:45,d:"16.12.2026",g:"welt",t:"Neu: Die Arena!",p:["Arena-Tor nördlich vom Seerosendorf: endlose Wellen aus Käfern, Wespen, Spinnen, Schnecken und Hornissen","Jede Welle stärker – alle 5 Wellen kommt der Käferkönig","Kisten für Welle 10, 20, 30 und 40","LIMITIERTE Relikte: Waffen und Amulette, die es nur heute oder nur diese Woche gibt – extrem selten, danach nie wieder"]},
 {id:44,d:"16.12.",g:"jagd",t:"Neues Tagesziel",p:["Berg 1 ist jetzt in etwa einem Arbeitstag zu schaffen","Das Tagesziel für den Morgenrot-Frosch ist jetzt 2 Millionen Fliegen an einem Tag","Speichern mit dem neuen Tempo geprüft – nichts geht verloren"]},
