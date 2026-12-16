@@ -545,15 +545,13 @@ function step(dt){const W=WORLDS[G.world];
  if(moving)frog.userData.goal=null;
  if(!moving&&frog.userData.goal&&FL.includes(frog.userData.goal)){const v=frog.userData.goal.g.position.clone().sub(frog.position);v.y=0;if(canReach(frog.userData.goal)){shoot(frog.userData.goal);frog.userData.goal=null}else{v.normalize();wx=v.x;wz=v.z;moving=true}}
  const sp=ST.move();
- if(moving){const L=Math.min(1,Math.hypot(wx,wz));const a=Math.atan2(wx,wz);frog.userData.face=a;frog.userData.hop=(frog.userData.hop||0)+dt*(5+sp*.6);const nx=frog.position.x+Math.sin(a)*sp*L*dt,nz=frog.position.z+Math.cos(a)*sp*L*dt;frog.position.x=nx;frog.position.z=nz;if(G.tut===0&&!frog.userData.goal){G.tut=1;coach()}}
- else frog.userData.hop=0;
+ if(moving){const L=Math.min(1,Math.hypot(wx,wz));const a=Math.atan2(wx,wz);frog.userData.face=a;frog.userData.mv=1;frog.userData.hop=(frog.userData.hop||0)+dt*(1.9+sp*.1);const hw=hopW(frog.userData.hop%1),nx=frog.position.x+Math.sin(a)*sp*L*dt*hw,nz=frog.position.z+Math.cos(a)*sp*L*dt*hw;frog.position.x=nx;frog.position.z=nz;if(G.tut===0&&!frog.userData.goal){G.tut=1;coach()}}
+ else{frog.userData.mv=0;const h0=frog.userData.hop||0,u0=h0%1;if(h0>0&&u0>HG){const h1=h0+dt*2.6;frog.userData.hop=Math.floor(h1)>Math.floor(h0)?0:h1}else frog.userData.hop=0}
  for(const [x,z,r] of COLL){const dx=frog.position.x-x,dz=frog.position.z-z,d=Math.hypot(dx,dz),rr=r+.8;if(d<rr&&d>1e-4){frog.position.x=x+dx/d*rr;frog.position.z=z+dz/d*rr}}
  const L=Math.hypot(frog.position.x,frog.position.z);if(L>RAD-1){frog.position.x*=(RAD-1)/L;frog.position.z*=(RAD-1)/L}
  let dr=frog.userData.face-frog.rotation.y;dr=Math.atan2(Math.sin(dr),Math.cos(dr));frog.rotation.y+=dr*Math.min(1,dt*14);
- const hp=frog.userData.hop,hy=moving?Math.abs(Math.sin(hp))*.55:0;frog.position.y=groundH(frog.position.x,frog.position.z)+hy;
- const t=performance.now()/1000;F.B.scale.set(1+Math.sin(t*2.2)*.015,1-Math.sin(t*2.2)*.02+(moving?Math.cos(hp*2)*.05:0),1);
- F.legs.forEach((l,i)=>{l.rotation.x=moving?Math.sin(hp)*.7*(i?1:1):0});F.arms.forEach((a,i)=>{a.rotation.x=moving?-Math.sin(hp)*.5:Math.sin(t*1.3+i)*.05});
- F.eyes.forEach(e=>{e.scale.y=(Math.sin(t*.7)>.985)?.15:1});
+ const hp=frog.userData.hop||0,hy=hp>0?hopY(hp%1):0;frog.position.y=groundH(frog.position.x,frog.position.z)+hy;
+ const t=performance.now()/1000; F.eyes.forEach(e=>{e.scale.y=(Math.sin(t*.7)>.985)?.15:1});
  shadowBlob.position.set(frog.position.x,groundH(frog.position.x,frog.position.z)+.03,frog.position.z);shadowBlob.scale.setScalar(1.6*(1-hy*.4));
  // Hunger
 
@@ -1325,7 +1323,14 @@ const dustTex=(()=>{const c=document.createElement("canvas");c.width=c.height=64
 const DUST=[];for(let i=0;i<24;i++){const sp=new T.Sprite(new T.SpriteMaterial({map:dustTex,color:0xc8b48c,transparent:true,opacity:0,depthWrite:false}));sp.visible=false;scene.add(sp);DUST.push({sp,t:0,v:new T.Vector3()})}
 function dust(p,n,col){for(let k=0;k<n;k++){const d=DUST.find(o=>o.t<=0);if(!d)return;const a=Math.random()*6.283;d.sp.position.set(p.x+Math.cos(a)*.5,p.y+.15,p.z+Math.sin(a)*.5);d.v.set(Math.cos(a)*(1+Math.random()),.4+Math.random()*.6,Math.sin(a)*(1+Math.random()));d.t=.7+Math.random()*.3;d.T=d.t;d.sp.material.color.setHex(col||0xc8b48c);d.sp.visible=true}}
 function dustStep(dt){for(const d of DUST){if(d.t<=0)continue;d.t-=dt;const k=1-d.t/d.T;d.sp.position.addScaledVector(d.v,dt);d.v.multiplyScalar(1-dt*3);d.sp.scale.setScalar(.5+k*1.4);d.sp.material.opacity=.55*(1-k);if(d.t<=0)d.sp.visible=false}}
-const fA={bt:2,b:0,dbl:0,st:6,sac:0,hopN:0,lt:new T.Vector3(),lk:[{x:0,y:0},{x:0,y:0}],croak:0};
+const fA={bt:2,b:0,dbl:0,st:6,sac:0,hopN:0,lt:new T.Vector3(),lk:[{x:0,y:0},{x:0,y:0}],croak:0,amp:0};
+// Froschsprung (16.12.): Ducken – Absprung – Flug – Landung statt gleichmäßigem Hüpfen
+const HG=.24,sstep=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+function hopW(u){return u<HG?.3:(1-HG*.3)/(1-HG)}
+function hopY(u){if(u<HG)return 0;const s=(u-HG)/(1-HG);return 4*s*(1-s)*.62}
+function hopPose(u){let q=0,st=0,pit,e,arm;if(u<HG){const g=u/HG;q=Math.sin(Math.min(1,g*1.15)*Math.PI)*(g<.5?1:.75);e=sstep(.55,1,g);pit=g<.6?.26-.2*sstep(0,.6,g):.06+.26*sstep(.6,1,g);arm=g<.7?-.45+.45*sstep(0,.7,g):.3*sstep(.7,1,g)}
+ else{const s=(u-HG)/(1-HG);st=Math.sin(Math.min(1,s/.45)*Math.PI)*.85;e=1-sstep(.45,.9,s);pit=.32+.1*Math.sin(Math.PI*s)-.06*sstep(.6,1,s);arm=.3-.75*sstep(.25,.85,s)}
+ const leg=-.62*e,shin=1.85*e,foot=.85*e;return{q,st,pit,leg,shin,arm,foot}}
 function croakSnd(){if(!G.snd)return;const a=ac();if(!a)return;if(window.QXA){QXA.FX.croak();return}const t0=a.currentTime;for(const [d,f] of [[0,170],[.16,150]]){const o=a.createOscillator(),g=a.createGain(),fl=a.createBiquadFilter();o.type="sawtooth";fl.type="lowpass";fl.frequency.value=900;o.frequency.setValueAtTime(f,t0+d);o.frequency.exponentialRampToValueAtTime(f*.7,t0+d+.14);g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.07,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.15);o.connect(fl);fl.connect(g);g.connect(a.destination);o.start(t0+d);o.stop(t0+d+.17)}}
 function frogAnim(dt,menu){const t=performance.now()/1000;dustStep(dt);
  // Blinzeln
@@ -1337,18 +1342,20 @@ function frogAnim(dt,menu){const t=performance.now()/1000;dustStep(dt);
  F.eyeR.forEach((e,i)=>{e.lid.rotation.x=open+(1.42-open)*cl;let yaw=0,pit=0;if(tg){const v=e.eg.worldToLocal(fA.lt.clone());yaw=Math.max(-.5,Math.min(.5,Math.atan2(v.x,v.z)));pit=Math.max(-.35,Math.min(.35,-Math.atan2(v.y,Math.hypot(v.x,v.z))))}else{yaw=Math.sin(t*.37+i)*.25;pit=Math.sin(t*.23)*.1}
   const L=fA.lk[i];L.x+=(yaw-L.x)*Math.min(1,dt*10);L.y+=(pit-L.y)*Math.min(1,dt*10);e.look.rotation.set(L.y,L.x,0)});
  // Kehlsack / Quaken im Stand
- const moving=!menu&&frog.userData.hop>0;
+ const moving=!menu&&frog.userData.hop>0;fA.amp+=((moving?1:0)-fA.amp)*Math.min(1,dt*(moving?12:7));
  if(!moving&&!busy){fA.st-=dt;if(fA.st<=0){fA.st=7+Math.random()*9;fA.croak=1.25;if(!menu&&started&&!started.no)croakSnd()}}
  if(fA.croak>0){fA.croak-=dt;const k=1.25-fA.croak;const pulse=Math.max(0,Math.sin(k*Math.PI*2/.62))*(k<1.24?1:0);F.sac.scale.set(1+pulse*.25,.8+pulse*.55,1+pulse*.35).multiplyScalar(.15+pulse*.95)}else F.sac.scale.setScalar(.01);
  // Maul
  F.jaw.position.y=-.03-(busy?.07:0)-(fA.croak>0?.015:0);
  if(menu)return;
- // Hüpfen: strecken beim Absprung, stauchen bei der Landung
- const hp=frog.userData.hop||0;
- if(moving){const sn=Math.sin(hp),h=Math.abs(sn),sq=Math.pow(1-h,6);F.B.scale.set(1-.05*h+.12*sq,1+.13*h-.2*sq,1-.04*h+.08*sq);F.B.rotation.x=-.22*Math.sin(2*hp);
-  F.legs.forEach(l=>{l.rotation.x=-.15-h*1.05;l.children[1].rotation.x=h*.9});F.arms.forEach(a=>a.rotation.x=-.2-h*.9);
-  const n=Math.floor(hp/Math.PI);if(n!==fA.hopN){fA.hopN=n;dust(frog.position,3+(Math.random()*3|0),heapAt(frog.position.x,frog.position.z)>.1?0x4a4038:0xc8b48c)}}
- else{F.B.rotation.x*=.85;F.legs.forEach(l=>{l.children[1].rotation.x*=.8});const tw=Math.sin(t*1.1)*.03;let hy=0;if(tg){const v=frog.worldToLocal(fA.lt.clone());hy=Math.max(-.4,Math.min(.4,Math.atan2(v.x,v.z)))}F.head.rotation.y+=(hy-F.head.rotation.y)*Math.min(1,dt*3);F.head.rotation.z=tw}
+ // Hüpfen: echter Froschsprung, weich ein- und ausgeblendet
+ const hp=frog.userData.hop||0,A=fA.amp,P=hopPose(hp>0?hp%1:0),br=Math.sin(t*2.2);
+ F.B.scale.set(1+br*.012+A*(.1*P.q-.045*P.st),1-br*.018+A*(-.17*P.q+.13*P.st),1+A*(.07*P.q-.03*P.st));
+ F.B.rotation.x+=(A*P.pit-F.B.rotation.x)*Math.min(1,dt*20);
+ F.legs.forEach(l=>{l.rotation.x=A*P.leg;l.children[1].rotation.x=A*P.shin});F.feet.forEach(f=>{f.rotation.x=A*P.foot});
+ F.arms.forEach((a,i)=>{a.rotation.x=A*P.arm+(1-A)*Math.sin(t*1.3+i)*.05});
+ if(moving){const n=Math.floor(hp);if(n!==fA.hopN){fA.hopN=n;dust(frog.position,3+(Math.random()*3|0),heapAt(frog.position.x,frog.position.z)>.1?0x4a4038:0xc8b48c)}}
+ else{F.legs.forEach(l=>{l.children[1].rotation.x*=.8});const tw=Math.sin(t*1.1)*.03;let hy=0;if(tg){const v=frog.worldToLocal(fA.lt.clone());hy=Math.max(-.4,Math.min(.4,Math.atan2(v.x,v.z)))}F.head.rotation.y+=(hy-F.head.rotation.y)*Math.min(1,dt*3);F.head.rotation.z=tw}
  if(moving)F.head.rotation.y*=.85}
 {const _st=step;step=function(dt){_st(dt);frogAnim(dt,false)};const _sc=showcase;showcase=function(dt){_sc(dt);frogAnim(dt,true)}}
 // ---- Spinne: Beine krabbeln, Augen blinzeln ----

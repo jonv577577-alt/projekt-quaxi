@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+ {id:42,d:"16.12.2026",g:"jagd",t:"Quaxi hüpft wie ein echter Frosch",p:["Neue Sprung-Animation: ducken, abstoßen, flach durch die Luft, auf den Vorderbeinen landen","Hinterbeine strecken sich beim Absprung nach hinten, der Körper staucht sich bei der Landung","Beim Anhalten wird der Sprung sauber zu Ende gebracht – kein Ruckeln mehr"]},
  {id:41,d:"16.12.2026",g:"jagd",t:"Schneller zum ersten Berg + Werkzeug in der Hand",p:["Jeder Bissen bringt jetzt ein Vielfaches an Fliegen – der erste Berg ist an einem langen Spieltag machbar","Alle 50 Werkzeuge sind schon ab Berg 1 kaufbar, eins nach dem anderen","Quaxi trägt sein bestes Werkzeug sichtbar in der Hand und schlägt bei jedem Bissen damit zu","Truhen geben Münzen passend zu deinem Fortschritt – kein Riesen-Batzen mehr ganz am Anfang"]},
  {id:40,d:"16.12.2026",g:"jagd",t:"Online-Speicher zeigt, wann gesichert wurde",p:["Im Menü steht jetzt, wann dein Spielstand zuletzt online gesichert wurde","Ist der Speicher mal nicht erreichbar, siehst du das sofort"]},
  {id:39,d:"16.12.2026",g:"jagd",t:"Online-Speicher mit Spieler-Code",p:["Im Menü: „Online-Speicher einschalten“ – dein Spielstand wird automatisch online gesichert","Du bekommst einen Spieler-Code: aufschreiben oder Bildschirmfoto machen","Auf einem neuen Handy: „Mit Spieler-Code laden“ – und weiter geht's"]},
