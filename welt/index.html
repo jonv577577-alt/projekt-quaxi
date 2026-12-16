@@ -89,6 +89,7 @@ body.intro #bossb,body.intro #raceb{visibility:hidden}
 @keyframes ban{0%{opacity:0;transform:translate(-50%,-30px) scale(.9)}10%{opacity:1;transform:translate(-50%,0) scale(1.04)}16%{transform:translate(-50%,0) scale(1)}85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-14px)}}
 @media (orientation:landscape) and (max-height:520px){#mini{width:84px;height:84px;top:calc(env(safe-area-inset-top) + 60px)}#ban{top:calc(env(safe-area-inset-top) + 8px)}#ban .bt{font-size:15px}}
 body.intro #mini,body.intro #ban{visibility:hidden}
+#trk{pointer-events:auto;cursor:pointer}#trk .m{transition:transform .15s}#trk .m:active{transform:scale(.97)}#trk .mt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#trk .more{font:700 11px Fredoka,sans-serif;background:rgba(255,255,255,.16);border-radius:999px;padding:1px 7px;margin-left:2px}#trk .m.ok{border-color:#ffd75a;box-shadow:0 0 0 2px rgba(255,215,90,.35)}#trk .m.ok b{color:#9be86a}
 body.ban #toast{top:calc(env(safe-area-inset-top) + 140px)}@media (orientation:landscape) and (max-height:520px){body.ban #toast{top:calc(env(safe-area-inset-top) + 86px)}}
 </style>
 </head>

@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+ {id:18,d:"16.12.2026",g:"welt",t:"Schönerer Boden und schlanke Missionsleiste",p:["Dichteres Gras mit geschwungenen Halmen und Farbflecken","Wege mit Grasrändern und Kieseln, Teiche mit nassem Sand, Ufersteinen und Lichtspiegelungen","Missionsleiste zeigt nur noch die wichtigste Mission – antippen klappt alle auf"]},
  {id:17,d:"16.12.2026",g:"jagd",t:"Wiedergeburt für Profis",p:["Wenn du den ersten Berg geschafft hast, kannst du Quaxi neu beginnen lassen","Dafür gibt es Froschperlen: jede macht Quaxis Bissen für immer 10 % stärker","Level, Aussehen, Erfolge und Begleiter behältst du","Du findest sie im Berge-Menü – ganz freiwillig"]},
  {id:16,d:"16.12.2026",g:"welt",t:"Quaxi ist jetzt gut zu sehen",p:["Größer, kräftigere Farben und ein heller Rand – auf jedem Untergrund sichtbar","Leuchtender Ring unter den Füßen, hinter Bäumen scheint Quaxi durch","Treffer-Blinken leuchtet jetzt hell auf statt durchsichtig zu werden"]},
  {id:15,d:"16.12.2026",g:"welt",t:"Abenteuer komplett neu: echte offene Welt",p:["Lauf, schwimm und spring in alle Richtungen – riesige Karte mit 7 Gebieten und Höhle","20 Geheimnisse, Schatztruhen, Grabstellen, Goldfliegen und seltene Gegenstände wie Glücksklee oder Wolkenfeder","Tag und Nacht, Regen, Laternenlicht, Minikarte mit Nebel und Portale zum Reisen","Läuft flüssiger: Bildqualität passt sich automatisch dem Handy an – dein Spielstand bleibt erhalten"]},
