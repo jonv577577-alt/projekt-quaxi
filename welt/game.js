@@ -81,7 +81,11 @@ const DECO=[{id:"laterne",n:"Laternenpfahl",c:60,x:515},{id:"beet",n:"Blumenbeet
 const decoN=()=>DECO.filter(d=>S.deco[d.id]).length;
 // Pilz-Händler
 const SHOP2=[{id:"gold",n:"Glückspilz",d:"60 Sekunden doppelte Münzen",c:60,ic:"shroom"},{id:"feder",n:"Federpilz",d:"60 Sekunden sanft gleiten statt fallen",c:45,ic:"wing"},{id:"tee",n:"Rettungstee",d:"Rettet dich einmal, wenn alle Herzen weg sind (höchstens 3)",c:35,ic:"rheart"}];
-const BUF={gold:0,feder:0};let combo=0,comboT=0;
+const BUF={gold:0,feder:0};
+// Musik und Geräusche je Gebiet
+const ZMUS={dorf:[0,2],teich:[2,0],wiese:[3,1],wald:[4],klippen:[6,1],gipfel:[5]};
+const ZAMB={dorf:{pond:.2,wind:.3,night:0,birds:1,frogs:1,bees:.2,drip:0,chime:0},teich:{pond:.5,wind:.3,night:0,birds:.6,frogs:1.8,bees:0,drip:0,chime:0},wiese:{pond:0,wind:.45,night:0,birds:1.4,frogs:.3,bees:1,drip:0,chime:0},
+ wald:{pond:0,wind:.15,night:.9,birds:0,frogs:.6,bees:0,drip:1,chime:0},klippen:{pond:0,wind:.9,night:0,birds:.5,frogs:0,bees:0,drip:.3,chime:0},gipfel:{pond:0,wind:1.3,night:0,birds:.15,frogs:0,bees:0,drip:0,chime:1}};let combo=0,comboT=0;
 
 const PORT=[{id:"dorf",x:1360,n:"Seerosendorf"},{id:"wiese",x:3300,n:"Blumenwiese"},{id:"wald",x:6350,n:"Dunkelwald"},{id:"klippen",x:9180,n:"Klippen-Fuß"},{id:"gipfel",x:11150,n:"Wolkengipfel"}];
 const CHECK=[520,1360,3300,4700,6350,7300,8600,9180,9900,10500,11150,12200];
@@ -131,7 +135,8 @@ const U=k=>S.up[k]|0;
 const maxHp=()=>3+U("hp");
 // ================= Ton =================
 let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();if(window.QXA){QXA.init(AC);QXA.setSfx(!!S.snd);QXA.setMusic(!!S.mus)}}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
-function sfx(k,a){if(!S.snd||!window.QXA||!QXA.ready)return;const f=QXA.FX;try{if(k==="jump")f.tone(340,.09,"sine",.07);else if(k==="tongue")f.slurp();else if(k==="eat"){f.chomp();f.gulp(a||0)}else if(k==="coin")f.coins(3);else if(k==="level")f.level();else if(k==="treasure")f.treasure();else if(k==="hurt")f.tone(160,.2,"sawtooth",.1);else if(k==="splash")f.whoosh();else if(k==="boing")f.tone(260,.18,"triangle",.1);else if(k==="croak")f.croak()}catch(e){}}
+function sfx(k,a){if(!S.snd||!window.QXA||!QXA.ready)return;const f=QXA.FX;try{switch(k){case"jump":f.tone(340+Math.random()*30,.09,"sine",.07);break;case"dbl":f.dbl?f.dbl():f.tone(520,.1,"triangle",.08);break;case"tongue":f.slurp();break;case"eat":f.chomp();f.gulp(a||0);break;case"coin":f.coins(3);break;case"level":f.level();break;case"treasure":f.treasure();break;
+ case"hurt":f.hurt?f.hurt():f.tone(160,.2,"sawtooth",.1);break;case"splash":f.splash?f.splash():f.whoosh();break;case"boing":f.tone(260,.18,"triangle",.1);break;case"croak":f.croak();break;case"land":f.land&&f.land(a||1);break;case"step":f.step&&f.step(a);break;case"swing":f.swing&&f.swing();break;case"combo":f.combo&&f.combo(a);break}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(AC){if(document.hidden)AC.suspend();else AC.resume()}});
 // ================= Quaxi =================
 const F={x:S.x,y:S.y,vx:0,vy:0,on:false,face:1,hp:3,inv:0,crouch:0,air:0,jumps:0,swim:false,tng:null,swing:null,blink:2,land:0,stepT:0,hold:0,coyote:0};
@@ -278,7 +283,7 @@ function tongueStep(dt){const t=F.tng;if(!t)return;const m=mouth();
   if(t.tgt&&t.tgt.anc&&t.len>=t.max-4){const a=t.tgt.anc;F.swing={a,L:Math.max(60,Math.hypot(F.x-a.x,F.y-14-a.y)),ang:Math.atan2(F.x-a.x,(F.y-14)-a.y),av:(F.vx*Math.cos(Math.atan2(F.x-a.x,(F.y-14)-a.y)))/Math.max(60,Math.hypot(F.x-a.x,F.y-14-a.y))};F.tng=null;sfx("boing");return}
   if(t.len>=t.max)t.st=2}
  else{t.len-=dt*1800;if(t.carry){t.carry.x=m.x+t.dx*t.len;t.carry.y=m.y+t.dy*t.len}if(t.len<=0){if(t.carry)eat(t.carry);F.tng=null}}}
-function eat(f){const ft=FT[f.t];combo=comboT>0?combo+1:1;comboT=2.6;const mult=(1+Math.min(4,Math.floor(combo/5))*.5)*(BUF.gold>0?2:1);const v=Math.round(ft.v*mult);S.coins+=v;S.flies++;const neu=!S.cnt[f.t];S.cnt[f.t]=(S.cnt[f.t]|0)+1;floatTxt(F.x,F.y-60,"+"+v,mult>1?"#ff9a3c":"#ffd75a");if(combo>=5&&combo%5===0){floatTxt(F.x,F.y-95,"Combo "+combo+"!  ×"+(1+Math.min(4,Math.floor(combo/5))*.5).toString().replace(".",","),"#ff86a8");sfx("coin")}for(const m of misActive())if(m.k==="combo"&&combo>(S.mp[m.id]|0))S.mp[m.id]=combo;if(neu&&ft.rare){toast("Neu im Fliegen-Album: "+ft.n+"!");sfx("treasure");pop(f.x,f.y,ft.c,26)}sfx("eat",ft.v>2?2:0);misAdd(f.t,1);misCheck();coinDraw();saveT=1}
+function eat(f){const ft=FT[f.t];combo=comboT>0?combo+1:1;comboT=2.6;const mult=(1+Math.min(4,Math.floor(combo/5))*.5)*(BUF.gold>0?2:1);const v=Math.round(ft.v*mult);S.coins+=v;S.flies++;const neu=!S.cnt[f.t];S.cnt[f.t]=(S.cnt[f.t]|0)+1;floatTxt(F.x,F.y-60,"+"+v,mult>1?"#ff9a3c":"#ffd75a");if(combo>=2)sfx("combo",Math.min(14,combo-1));if(combo>=5&&combo%5===0){floatTxt(F.x,F.y-95,"Combo "+combo+"!  ×"+(1+Math.min(4,Math.floor(combo/5))*.5).toString().replace(".",","),"#ff86a8");sfx("coin")}for(const m of misActive())if(m.k==="combo"&&combo>(S.mp[m.id]|0))S.mp[m.id]=combo;if(neu&&ft.rare){toast("Neu im Fliegen-Album: "+ft.n+"!");sfx("treasure");pop(f.x,f.y,ft.c,26)}sfx("eat",ft.v>2?2:0);misAdd(f.t,1);misCheck();coinDraw();saveT=1}
 function bufDraw(){let e=$("buf");if(!e){e=document.createElement("div");e.className="pan";e.id="buf";$("hud").appendChild(e)}let h="";if(BUF.gold>0)h+=IC("shroom")+"<span>×2 "+Math.ceil(BUF.gold)+"s</span>";if(BUF.feder>0)h+=IC("wing")+"<span>"+Math.ceil(BUF.feder)+"s</span>";if((S.inv.tee|0)>0)h+=IC("rheart")+"<span>Tee "+S.inv.tee+"</span>";e.style.display=h?"flex":"none";if(e._h!==h){e._h=h;e.innerHTML=h}}
 // ================= Spiel-Schleife =================
 let last=performance.now(),started=false,ovOpen=false;const paused=()=>ovOpen||!started;
@@ -288,7 +293,7 @@ function step(dt){T+=dt;
  const mv=(IN.r?1:0)-(IN.l?1:0);
  if(F.swing){const s=F.swing,g=GRAV/ s.L;s.av+=(-g*Math.sin(s.ang)+mv*2.2)*dt;s.av*=.998;s.ang+=s.av*dt;s.ang=clamp(s.ang,-1.45,1.45);
   F.x=s.a.x+Math.sin(s.ang)*s.L;F.y=s.a.y+Math.cos(s.ang)*s.L+14;F.vx=Math.cos(s.ang)*s.av*s.L;F.vy=-Math.sin(s.ang)*s.av*s.L;F.face=F.vx>=0?1:-1;
-  if(IN.jp){IN.jp=0;F.swing=null;F.vy=Math.min(F.vy,0)-420;F.vx*=1.15;F.jumps=1;sfx("jump")}
+  if(IN.jp){IN.jp=0;F.swing=null;F.vy=Math.min(F.vy,0)-420;F.vx*=1.15;F.jumps=1;F.flip=.5;sfx("swing")}
   if(gy(F.x)<F.y){F.swing=null}}
  else{const mx=RUN*(F.swim?(U("swim")?1:.6):1),kk=F.on?(mv?15:22):(mv?7:2.5);F.vx+=(mv*mx-F.vx)*clamp(kk*dt,0,1);if(mv)F.face=mv;
   F.coyote=F.on?.1:Math.max(0,F.coyote-dt);
@@ -300,12 +305,13 @@ function step(dt){T+=dt;
   // waagerecht mit Wänden
   const nx=clamp(F.x+F.vx*dt,40,WL-40);const gNow=gy(F.x),gN=gy(nx);if(gN<F.y-30&&gN<gNow-8&&!F.swim){F.vx=0}else F.x=nx;
   const py=F.y;F.y+=F.vy*dt;
-  const fs=feetSolid(F.x,F.y,py);if(F.y>=fs.y&&F.vy>=0){if(!F.on&&F.vy>500){pop(F.x,fs.y,"#c8b48c",8,90);F.land=.25}F.y=fs.y;
+  const fs=feetSolid(F.x,F.y,py);if(F.y>=fs.y&&F.vy>=0){if(!F.on&&F.vy>200){if(F.vy>500){pop(F.x,fs.y,"#c8b48c",8,90);F.land=.25}else F.land=.12;sfx("land",Math.min(1.2,F.vy/900))}F.y=fs.y;
    if(fs.p&&fs.p.bounce){F.vy=JV()*1.45;F.on=false;F.jumps=1;sfx("boing");fs.p.sq=.3}else{F.vy=0;F.on=true;F.jumps=0}if(fs.p&&fs.p.t==="lily")fs.p.sink=4}else F.on=false;
   for(const p of PLAT)if(p.sink)p.sink=Math.max(0,p.sink-dt*10);
   if(F.y>gy(F.x)+2&&!F.swim){F.y=gy(F.x);F.vy=Math.min(F.vy,0);F.on=true}}
  if(F.y>1400)respawn();
  tongueStep(dt);
+ if(F.on&&Math.abs(F.vx)>60){F.stepT-=dt*Math.abs(F.vx)/RUN;if(F.stepT<=0){F.stepT=.24;const fs2=feetSolid(F.x,F.y,F.y-2);const z2=zoneAt(F.x).id;sfx("step",fs2.p?(fs2.p.t==="cloud"?"cloud":fs2.p.t==="ledge"?"stone":"wood"):z2==="klippen"||z2==="gipfel"?"stone":"grass");if(Math.random()<.5)PT.push({x:F.x-F.face*10,y:F.y-2,vx:-F.face*30,vy:-40,t:.35,c:"rgba(200,180,140,.8)",r:2.5})}}
  if(comboT>0){comboT-=dt;if(comboT<=0)combo=0}
  for(const k in BUF)if(BUF[k]>0){BUF[k]-=dt;if(BUF[k]<=0){BUF[k]=0;bufDraw()}}if(Math.floor(T)!==Math.floor(T-dt))bufDraw();
  if(BUF.feder>0&&!F.on&&!F.swim&&!F.swing&&F.vy>170)F.vy=170;
@@ -332,7 +338,7 @@ function step(dt){T+=dt;
  let nb=null;for(const b of BLD)if(Math.abs(F.x-b.x)<70&&Math.abs(F.y-gy(b.x))<80)nb=b;for(const p of PORT)if(!nb&&Math.abs(F.x-p.x)<50&&S.por[p.id])nb={id:"portal",n:"Portal",ic:"swirl",p};
  if(nb!==nearB){nearB=nb;const a=$("act");if(nb){a.innerHTML=IC(nb.ic)+"<span>"+nb.n+"</span>";a.style.display="flex"}else a.style.display="none"}
  // Gebiet anzeigen
- const z=zoneAt(F.x);if(z.id!==zoneShown){zoneShown=z.id;const e=$("zone");e.textContent=z.n;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2600);if(window.QXA&&QXA.ready&&started&&T>2)QXA.next()}
+ const z=zoneAt(F.x);if(z.id!==zoneShown){zoneShown=z.id;const e=$("zone");e.textContent=z.n;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2600);if(window.QXA&&QXA.pool)QXA.pool(ZMUS[z.id])}
  // Partikel
  for(let i=PT.length-1;i>=0;i--){const p=PT[i];p.t-=dt;p.vy+=600*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.t<=0)PT.splice(i,1)}
  for(let i=FTX.length-1;i>=0;i--){const t=FTX[i];t.life-=dt;t.y-=40*dt;if(t.life<=0)FTX.splice(i,1)}
@@ -340,7 +346,7 @@ function step(dt){T+=dt;
  const look=F.face*VW*.12+F.vx*.15;camX+=((F.x-VW/2+look)-camX)*Math.min(1,dt*4);camY+=((F.y-VH*.66)-camY)*Math.min(1,dt*5);camX=clamp(camX,150,WL-VW-150);
  shake=Math.max(0,shake-dt*30);
  S.x=F.x;S.y=F.y;if(saveT>0){saveT-=dt;if(saveT<=0)save()}
- if(window.QXA&&QXA.ready){QXA.intensity(F.tng||F.swing||Math.abs(F.vx)>100?2:1);const w=waterAt(F.x);QXA.amb({heap:0,pond:w?.8:0,wind:z.id==="gipfel"||z.id==="klippen"?1:.3,night:z.id==="wald"?.8:0})}}
+ if(window.QXA&&QXA.ready){QXA.intensity(F.tng||F.swing||Math.abs(F.vx)>100?2:1);const w=waterAt(F.x),A=ZAMB[z.id];const fallD=Math.abs(F.x-9375);QXA.amb({heap:0,pond:(w?.9:0)+A.pond,wind:A.wind,night:A.night,birds:A.birds,frogs:A.frogs,bees:A.bees,drip:A.drip,chime:A.chime,fall:Math.max(0,1-fallD/900)})}}
 // ================= Zeichnen =================
 
 function drawSky(pal){const g=X.createLinearGradient(0,0,0,innerHeight);g.addColorStop(0,pal.st);g.addColorStop(1,pal.sb);X.fillStyle=g;X.fillRect(0,0,innerWidth,innerHeight)}
@@ -531,7 +537,7 @@ $("bMap").onclick=showMap;$("bMenu").onclick=showMenu;
 $("bMap").innerHTML=IC("globe");$("bMenu").innerHTML=IC("menu");$("bL").innerHTML='<svg viewBox="0 0 32 32" width="40" height="40"><path d="M20 6 9 16l11 10" fill="none" stroke="#2a1a0e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';$("bR").innerHTML='<svg viewBox="0 0 32 32" width="40" height="40"><path d="M12 6l11 10-11 10" fill="none" stroke="#2a1a0e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $("bJ").innerHTML=IC("leg");$("bT").innerHTML=IC("tongue");
 // Start
-$("tPlay").onclick=()=>{ac();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}$("title").style.display="none";document.body.classList.remove("intro");started=true;last=performance.now();if(window.QXA&&S.mus)QXA.play();if(!S.seen){S.seen=1;setTimeout(()=>toast("Geh zum Missionsbrett im Dorf – dort warten deine ersten Aufgaben!"),900);save()}};
+$("tPlay").onclick=()=>{ac();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}$("title").style.display="none";document.body.classList.remove("intro");started=true;last=performance.now();if(window.QXA){QXA.pool&&QXA.pool(ZMUS[zoneAt(F.x).id]);if(S.mus)QXA.play()}if(!S.seen){S.seen=1;setTimeout(()=>toast("Geh zum Missionsbrett im Dorf – dort warten deine ersten Aufgaben!"),900);save()}};
 $("tJagd").onclick=()=>{location.href="../jagd/"};
 camX=F.x-VW/2;camY=F.y-VH*.6;coinDraw();hpDraw();trkDraw();
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});setInterval(()=>{if(started)save()},10000);
