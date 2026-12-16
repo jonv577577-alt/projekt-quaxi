@@ -482,18 +482,19 @@ function evEnd(){EV.on=false;EV.next=(170+Math.random()*130)*(TL("schwarm")?.6:1
 function mouth(){const z=F.z+(F.swim?-12:0);if(F.dir==="l"||F.dir==="r")return{x:F.x+F.face*22,y:F.y-z-31};if(F.dir==="u")return{x:F.x,y:F.y-z-39};return{x:F.x,y:F.y-z-28}}
 function tTargets(){const out=[];for(const f of FLY)if(f.dead<=0&&!f.gone)out.push({x:f.x,y:f.y,fly:f});if(scene==="world"||scene==="cave")for(const g of GOLD)if(!S.gold[g.id]&&(scene==="cave")===!!g.cave)out.push({x:g.x,y:g.y-20,gold:g});if(bossVuln()){const h=sHead();out.push({x:h.x,y:h.y,boss:1})}
  if(scene==="arena")for(const m of AR.mobs)if(m.hp>0&&m.ent<=0)out.push({x:m.x,y:m.y-m.z-m.r*.3,mob:m});
- if(scene==="world"){for(const w of WASP)if(w.stun<=0&&Math.abs(w.x-F.x)<500&&Math.abs(w.y-F.y)<500)out.push({x:w.x,y:w.y-w.z,wasp:w});for(const p of PIKE)if(p.st==="jump"&&p.z>20)out.push({x:p.x,y:p.y-p.z,pike:p})}return out}
-function tongueAt(tx,ty,pre){if(F.tng)return;const m=mouth();let best=pre||null,bd=80;if(!best)for(const o of tTargets()){const d=Math.hypot(o.x-tx,o.y-ty);if(d<bd&&Math.hypot(o.x-m.x,o.y-m.y)<(o.wasp||o.pike||o.mob?ENR():TR()+40)){bd=d;best=o}}
- if(best&&!pre){tx=best.x;ty=best.y}let dx=tx-m.x,dy=ty-m.y;const L=Math.hypot(dx,dy)||1;setDir(dx,dy);F.tng={dx:dx/L,dy:dy/L,len:0,max:Math.min(TR()+(best?(best.wasp||best.pike||best.mob?150:40):0),best?L+(best.wasp||best.mob?20:0):TR()),st:1,tgt:best,carry:null};sfx("tongue")}
-const ENR=()=>TR()+150;function autoBest(){const m=mouth();let best=null,bd=1e9;for(const o of tTargets()){const d=Math.hypot(o.x-m.x,o.y-m.y);const fd=o.mob?d*(o.mob.d.boss?.6:.8):o.boss?d*.4:o.wasp?(o.wasp.st==="chase"?d-1e6:d*1.3):o.pike?d*.3:d;if(d<(o.wasp||o.pike||o.mob?ENR():o.boss?TR()+70:TR()+30)&&fd<bd){bd=fd;best=o}}return best}
+ if(scene==="world"){waterTargets(out);for(const w of WASP)if(w.stun<=0&&Math.abs(w.x-F.x)<500&&Math.abs(w.y-F.y)<500)out.push({x:w.x,y:w.y-w.z,wasp:w});for(const p of PIKE)if(p.st==="jump"&&p.z>20)out.push({x:p.x,y:p.y-p.z,pike:p})}return out}
+function tongueAt(tx,ty,pre){if(F.tng)return;const m=mouth();let best=pre||null,bd=80;if(!best)for(const o of tTargets()){const d=Math.hypot(o.x-tx,o.y-ty);if(d<bd&&Math.hypot(o.x-m.x,o.y-m.y)<(o.wasp||o.pike||o.mob||o.shark||o.fish?ENR():TR()+40)){bd=d;best=o}}
+ if(best&&!pre){tx=best.x;ty=best.y}let dx=tx-m.x,dy=ty-m.y;const L=Math.hypot(dx,dy)||1;setDir(dx,dy);F.tng={dx:dx/L,dy:dy/L,len:0,max:Math.min(TR()+(best?(best.wasp||best.pike||best.mob||best.shark||best.fish?150:40):0),best?L+(best.wasp||best.mob||best.shark?20:0):TR()),st:1,tgt:best,carry:null};sfx("tongue")}
+const ENR=()=>TR()+150;function autoBest(){const m=mouth();let best=null,bd=1e9;for(const o of tTargets()){const d=Math.hypot(o.x-m.x,o.y-m.y);const fd=o.shark?d*.25:o.fish?d*.7:o.mob?d*(o.mob.d.boss?.6:.8):o.boss?d*.4:o.wasp?(o.wasp.st==="chase"?d-1e6:d*1.3):o.pike?d*.3:d;if(d<(o.wasp||o.pike||o.mob||o.shark||o.fish?ENR():o.boss?TR()+70:TR()+30)&&fd<bd){bd=fd;best=o}}return best}
 function tongueAuto(hold){if(F.tng)return false;const m=mouth(),best=autoBest();if(hold&&!best)return false;
  if(best){const w=best.wasp;let ax=best.x,ay=best.y;if(w&&w.st==="chase"){const dx=F.x-w.x,dy=F.y-w.y,dd=Math.hypot(dx,dy)||1,lead=Math.min(40,dd*.15);ax+=dx/dd*lead;ay+=dy/dd*lead}tongueAt(ax,ay,best)}else{const v={r:[1,0],l:[-1,0],u:[0,-1],d:[0,1]}[F.dir];tongueAt(m.x+v[0]*TR(),m.y+v[1]*TR())}return true}
 function tongueStep(dt){const t=F.tng;if(!t)return;const m=mouth();
  if(t.st===1){const tf=t.tgt&&t.tgt.fly;if(tf&&tf.dead<=0){const ddx=tf.x-m.x,ddy=tf.y-m.y,dd=Math.hypot(ddx,ddy)||1;if(dd<TR()+50){t.dx=ddx/dd;t.dy=ddy/dd;t.max=dd}}
-  const tw=t.tgt&&(t.tgt.wasp||t.tgt.pike||t.tgt.mob);if(tw&&!(tw.stun>0)&&!(tw.hp<=0)){const ddx=tw.x-m.x,ddy=tw.y-tw.z-(tw.r?tw.r*.3:0)-m.y,dd=Math.hypot(ddx,ddy)||1;if(dd<ENR()+20){t.dx=ddx/dd;t.dy=ddy/dd;t.max=dd+6}}t.len=Math.min(t.len+dt*1600*(1+TL("zspeed")*.1),t.max);const tx=m.x+t.dx*t.len,ty=m.y+t.dy*t.len;
-  const foe=t.tgt&&(t.tgt.wasp||t.tgt.pike||t.tgt.boss||t.tgt.mob);if(!foe)for(const f of FLY){if(f.dead>0||f.gone)continue;if(Math.hypot(f.x-tx,f.y-ty)<24){t.carry=f;f.dead=1;t.st=2;if(TL("doppel")){let b2=null,bd=120;for(const g of FLY){if(g===f||g.dead>0||g.gone)continue;const d=Math.hypot(g.x-tx,g.y-ty);if(d<bd){bd=d;b2=g}}if(b2){b2.dead=1;pop(b2.x,b2.y,"#ffffff",8,90);setTimeout(()=>{if(!b2.gone)eat(b2)},140)}}break}}
+  const tw=t.tgt&&(t.tgt.wasp||t.tgt.pike||t.tgt.mob||t.tgt.shark||t.tgt.fish);if(tw&&!(tw.stun>0)&&!(tw.hp<=0)){const ddx=tw.x-m.x,ddy=tw.y-tw.z-(tw.r?tw.r*.3:0)-m.y,dd=Math.hypot(ddx,ddy)||1;if(dd<ENR()+20){t.dx=ddx/dd;t.dy=ddy/dd;t.max=dd+6}}t.len=Math.min(t.len+dt*1600*(1+TL("zspeed")*.1),t.max);const tx=m.x+t.dx*t.len,ty=m.y+t.dy*t.len;
+  const foe=t.tgt&&(t.tgt.wasp||t.tgt.pike||t.tgt.boss||t.tgt.mob||t.tgt.shark||t.tgt.fish);if(!foe)for(const f of FLY){if(f.dead>0||f.gone)continue;if(Math.hypot(f.x-tx,f.y-ty)<24){t.carry=f;f.dead=1;t.st=2;if(TL("doppel")){let b2=null,bd=120;for(const g of FLY){if(g===f||g.dead>0||g.gone)continue;const d=Math.hypot(g.x-tx,g.y-ty);if(d<bd){bd=d;b2=g}}if(b2){b2.dead=1;pop(b2.x,b2.y,"#ffffff",8,90);setTimeout(()=>{if(!b2.gone)eat(b2)},140)}}break}}
   for(const g of GOLD){if(S.gold[g.id]||(scene==="cave")!==!!g.cave)continue;if(Math.hypot(g.x-tx,g.y-20-ty)<28){S.gold[g.id]=1;t.st=2;S.coins+=30;floatTxt(g.x,g.y-40,"+30 Goldfliege!");sfx("treasure");pop(g.x,g.y-20,"#ffd75a",24);secFound("Goldene Fliege");misCheck();save()}}
   if(t.st===1&&scene==="arena")arHit(t,tx,ty);
+  if(t.st===1&&scene==="world")waterHit(t,tx,ty);
   if(t.st===1&&scene==="world")for(const w of WASP){if(w.stun>0)continue;if(Math.hypot(w.x-tx,w.y-w.z-ty)<36){w.stun=6+TL("wespen")*2;S.wk=(S.wk|0)+1;wpHit(w);w.st="pat";t.st=2;xpAdd(2);S.coins+=3+TL("wespen")*2;floatTxt(w.x,w.y-w.z-30,"+"+(3+TL("wespen")*2),"#ffd75a");sfx("bossHit");pop(w.x,w.y,"#ffc93c",10);coinDraw();break}}
   if(t.st===1&&scene==="world")for(const p of PIKE){if(p.st!=="jump")continue;if(Math.hypot(p.x-tx,p.y-p.z-ty)<40){p.vz=Math.min(p.vz,-300);p.jx*=-.4;p.jy*=-.4;p.t=4;t.st=2;S.coins+=5;S.pk=(S.pk|0)+1;floatTxt(p.x,p.y-p.z-30,"+5","#ffd75a");sfx("bossHit");splash(p.x,p.y);coinDraw();break}}
   if(bossVuln()){const h=sHead();if(Math.hypot(h.x-tx,h.y-ty)<38){t.st=2;bossHitIt()}}
@@ -534,7 +535,7 @@ function moveFrog(dt){const ax=IN.ax||((IN.r?1:0)-(IN.l?1:0)),ay=IN.ay||((IN.d?1
 // ================= Gegner =================
 const WASP=[];for(const[x,y]of[[3700,3150],[4150,2780],[4500,3000],[4750,3600],[3900,3550],[4650,2550],[1300,4500],[800,4250],[3300,2650],[6100,3100],[6500,3600],[5600,3350],[6000,5800],[6500,6500],[1300,6350],[800,6600],[4300,6200],[6450,700],[5600,1050]])WASP.push({hx:x,hy:y,x,y,z:30,ph:Math.random()*9,st:"pat",t:0,stun:0,face:1});
 const PIKE=[0,1].map(i=>({x:LAKES[0].cx+(i?200:-200),y:LAKES[0].cy,z:0,vz:0,st:"lurk",t:2+i*2,face:1,ang:0}));
-function enemyStep(dt){if(scene!=="world")return;
+function enemyStep(dt){if(scene!=="world")return;waterLifeStep(dt);
  for(const w of WASP){if(Math.abs(w.x-F.x)>1100||Math.abs(w.y-F.y)>900)continue;w.ph+=dt;if(w.stun>0){w.stun-=dt;w.z=Math.max(0,w.z-dt*80);if(w.stun<=0)w.z=30;continue}
   const d=Math.hypot(F.x-w.x,F.y-w.y);if(w.st==="pat"){const a=w.ph*.7;const tx=w.hx+Math.cos(a)*110,ty=w.hy+Math.sin(a*1.3)*70;w.x+=(tx-w.x)*dt*1.5;w.y+=(ty-w.y)*dt*1.5;w.face=Math.cos(a)<0?1:-1;if(d<210&&F.inv<=0&&!F.swim){w.st="chase";w.t=4;sfx("beep",0)}}
   else{w.t-=dt;const sp=150;w.x+=(F.x-w.x)/(d||1)*sp*dt;w.y+=(F.y-w.y)/(d||1)*sp*dt;w.face=F.x<w.x?-1:1;if(w.t<=0||d>420||F.swim)w.st="pat"}
@@ -1155,7 +1156,7 @@ function draw(){const sh=shake?(Math.random()-.5)*shake:0,sh2=shake?(Math.random
  if(scene==="arena"){drawArena();drawVFX(1);drawTop();arLights();lightPass(.42,"20,10,30",LIGHTS);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);warmGlow(LIGHTS,1);vignette();vfxScreen();return}
  if(scene==="cave"){drawCave();drawTop();drawAtm();collectLights(0);lightPass(.62,"8,6,20",LIGHTS);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);warmGlow(LIGHTS,1);vignette();vfxScreen();return}
  const P=window.__prof;let t0=P?performance.now():0;const pm=k=>{if(P){const t=performance.now();P[k]=(P[k]||0)+t-t0;t0=t}};
- drawGround();pm("ground");drawWaterFx();pm("water");drawGroundFx();drawLavaFx();drawVFX(1);pm("gfx");drawSorted();pm("sorted");drawSigns();drawTop();pm("top");drawAtm();pm("atm");
+ drawGround();pm("ground");drawFishUnder();drawSharkUnder();drawWaterFx();pm("water");drawGroundFx();drawLavaFx();drawVFX(1);pm("gfx");drawSorted();drawSharkTop();pm("sorted");drawSigns();drawTop();pm("top");drawAtm();pm("atm");
  // Licht: Nacht und Dunkelwald
  const n=nightK();const[b1,b2,t]=biomeW(F.x,F.y);let fk=(b1==="wald"?1-t:b2==="wald"?t:0);const dark=1-(1-n*.76)*(1-fk*.5);
  if(dark>.02){collectLights(n);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);lightPass(dark,n>fk?"14,20,52":"10,28,24",LIGHTS);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);warmGlow(LIGHTS,Math.max(n,fk*.6))}
@@ -1700,6 +1701,69 @@ function showArena(){const d=relDay(),wk=relWeek(),hd=S.rel&&S.rel[d.id],hw=S.re
   for(const r of own){const on=S.relW===r.id||S.relA===r.id;h+=`<div class="card ${on?"done":""}"><div class="ic">${relSvg(r,40)}</div><div class="b"><div class="t" style="color:${r.c}">${r.n}</div><div class="d">${r.d}</div><div class="d">${r.wk?"Wochen-Relikt "+r.key:"Tages-Relikt vom "+r.key.split("-").reverse().join(".")}</div></div><button class="buy" data-rel="${r.id}">${on?"Ablegen":"Anlegen"}</button></div>`}}
  openOv(h);$("arGo").onclick=arenaStart;$("ovB").querySelectorAll("[data-rel]").forEach(b=>b.onclick=()=>{const r=S.rel[b.dataset.rel];if(!r)return;if(r.t==="w")S.relW=S.relW===r.id?"":r.id;else S.relA=S.relA===r.id?"":r.id;if(F.hp>maxHp())F.hp=maxHp();hpDraw();sfx("beep");save();showArena()})}
 window.QA={AR,ARN,arenaStart,arEnd,showArena,relDay,relWeek,relGen,arWaveClear,arSpawn,mobHurt,relSvg,get scene(){return scene},get hp(){return F.hp},findAct:()=>findAct(),doAct:()=>doAct()};
+
+// ================= Leben im Wasser: Fische in allen Gewässern + Hai im Meer =================
+const FISHK={teich:{c:["#ff9a4a","#ffd06a","#e8e8f0"],sz:[15,22],n:9,v:4},sea:{c:["#3ad0ff","#ffcf3a","#ff6ad5","#7be36b","#ff7a5a"],sz:[14,24],n:16,v:6},
+ bog:{c:["#7a8a4a","#9aa060"],sz:[12,17],n:3,v:3},see:{c:["#c0c8d8","#ffb04a","#8ac0ff"],sz:[14,20],n:5,v:4},river:{c:["#b0c0d0","#d8a070"],sz:[10,14],n:0,v:4}};
+const FISH=new Map();let fishT=0;
+function lakeKind(l){return l.sea?"sea":l.bog?"bog":l.big?"teich":"see"}
+function fishSpawn(l,near){const K=FISHK[lakeKind(l)];for(let tries=0;tries<30;tries++){let x,y;if(near){x=camX+VW/2+(Math.random()-.5)*(VW+500);y=camY+VH/2+(Math.random()-.5)*(VH+500)}else{const a=Math.random()*TAU,r=Math.sqrt(Math.random())*l.R*.85;x=l.cx+Math.cos(a)*r;y=l.cy+Math.sin(a)*r}
+  if(y>H-30||!inBlob(l,x,y,-22)||waterAt(x,y)!==1&&!l.basin)continue;let isl=false;for(const i of ISLE)if(inBlob(i,x,y,20))isl=true;if(isl)continue;
+  return{l,x,y,a:Math.random()*TAU,sp:25+Math.random()*25,t:Math.random()*3,c:K.c[Math.floor(Math.random()*K.c.length)],sz:K.sz[0]+Math.random()*(K.sz[1]-K.sz[0]),z:0,vz:0,ph:Math.random()*9,jT:8+Math.random()*30,v:K.v}}return null}
+function waterLifeStep(dt){fishT-=dt;const cx=camX+VW/2,cy=camY+VH/2;
+ if(fishT<=0){fishT=.5;for(const l of LAKES){const near=l.x1>camX-500&&l.x0<camX+VW+500&&l.y1>camY-500&&l.y0<camY+VH+500;if(!near){FISH.delete(l);continue}
+   let a=FISH.get(l);if(!a){a=[];FISH.set(l,a)}const K=FISHK[lakeKind(l)],want=l.sea?K.n:Math.max(2,Math.round(K.n*Math.min(1.6,l.R/200)));
+   if(l.sea||l.R>400)for(let i=a.length-1;i>=0;i--){const f=a[i];if(Math.abs(f.x-cx)>VW+700||Math.abs(f.y-cy)>VH+700)a.splice(i,1)}
+   while(a.length<want){const f=fishSpawn(l,l.sea||l.R>400);if(!f)break;a.push(f)}}}
+ for(const [l,a] of FISH)for(const f of a){f.ph+=dt*6;f.t-=dt;f.jT-=dt;
+  if(f.z>0||f.vz>0){f.vz-=900*dt;f.z+=f.vz*dt;f.x+=Math.cos(f.a)*70*dt;f.y+=Math.sin(f.a)*70*dt;if(f.z<=0){f.z=0;f.vz=0;splash(f.x,f.y);f.caught=0}continue}
+  const dx=f.x-F.x,dy=f.y-F.y,d=Math.hypot(dx,dy);let sp=f.sp;if(d<130&&(F.swim||F.z<30)){f.a=Math.atan2(dy,dx)+(Math.random()-.5)*.6;sp=f.sp*3.2}else if(f.t<=0){f.t=1.5+Math.random()*3;f.a+=(Math.random()-.5)*2.2}
+  const nx=f.x+Math.cos(f.a)*sp*dt,ny=f.y+Math.sin(f.a)*sp*dt;if(inBlob(l,nx,ny,-18)&&ny<H-24&&!ISLE.some(i=>inBlob(i,nx,ny,14))){f.x=nx;f.y=ny}else{f.a+=Math.PI*(.6+Math.random()*.6);f.t=1}
+  if(f.jT<=0&&inView(f.x,f.y,40)){f.jT=12+Math.random()*30;f.vz=300+Math.random()*80;f.z=1;splash(f.x,f.y);if(Math.random()<.5)sfx("splash")}}
+ sharkStep(dt)}
+function drawFishUnder(){for(const [l,a] of FISH)for(const f of a){if(f.z>0||!inView(f.x,f.y,30))continue;const s=f.sz,w=Math.sin(f.ph)*.35;X.save();X.translate(f.x,f.y);X.rotate(f.a);X.globalAlpha=.6;X.fillStyle=mixHex(f.c,"#103040",.3);
+  X.beginPath();X.ellipse(0,0,s,s*.42,0,0,TAU);X.fill();X.beginPath();X.moveTo(-s*.8,0);X.lineTo(-s*1.5,-s*.45+w*s*.3);X.lineTo(-s*1.5,s*.45+w*s*.3);X.closePath();X.fill();X.globalAlpha=.25;X.fillStyle="#ffffff";X.beginPath();X.ellipse(s*.2,-s*.12,s*.4,s*.1,0,0,TAU);X.fill();X.restore()}}
+function fishBody(f,s){const w=Math.sin(f.ph*2)*.4;X.fillStyle=f.c;ink(2);X.beginPath();X.moveTo(-s*.8,0);X.lineTo(-s*1.55,-s*.55+w*s*.3);X.lineTo(-s*1.45,0);X.lineTo(-s*1.55,s*.55+w*s*.3);X.closePath();X.fill();X.stroke();
+ const g=X.createLinearGradient(0,-s*.5,0,s*.5);g.addColorStop(0,mixHex(f.c,"#ffffff",.35));g.addColorStop(1,mixHex(f.c,"#000000",.25));X.fillStyle=g;X.beginPath();X.ellipse(0,0,s,s*.5,0,0,TAU);X.fill();X.stroke();
+ X.fillStyle=mixHex(f.c,"#000000",.2);X.beginPath();X.moveTo(-s*.2,-s*.45);X.quadraticCurveTo(s*.1,-s*.95,s*.35,-s*.42);X.fill();X.stroke();X.fillStyle="#fff";X.beginPath();X.arc(s*.55,-s*.1,s*.17,0,TAU);X.fill();X.fillStyle=INK;X.beginPath();X.arc(s*.6,-s*.1,s*.09,0,TAU);X.fill()}
+function drawFishJump(){for(const [l,a] of FISH)for(const f of a){if(f.z<=0||!inView(f.x,f.y,60))continue;X.fillStyle="rgba(20,60,90,.25)";X.beginPath();X.ellipse(f.x,f.y,f.sz,f.sz*.3,0,0,TAU);X.fill();
+  X.save();X.translate(f.x,f.y-f.z);X.scale(Math.cos(f.a)<0?-1:1,1);X.rotate(-f.vz/900);fishBody(f,f.sz*1.15);X.restore()}}
+// ---------- Hai ----------
+const SEA_=LAKES.find(l=>l.sea);
+const SHARK={x:3400,y:6950,a:0,st:"roam",t:0,z:0,vz:0,tx:3400,ty:6950,stun:0,warn:0,sp:0};
+function sharkOk(x,y,m){return inBlob(SEA_,x,y,-(m||60))&&y<H-40&&!ISLE.some(i=>inBlob(i,x,y,60))}
+function sharkStep(dt){const s=SHARK;if(Math.abs(s.x-F.x)>1500||Math.abs(s.y-F.y)>1200){if(s.st!=="roam")s.st="roam";return}s.t-=dt;
+ const inSea=F.swim&&inBlob(SEA_,F.x,F.y),dx=F.x-s.x,dy=F.y-s.y,d=Math.hypot(dx,dy)||1;
+ if(s.st==="stun"){s.stun-=dt;s.z=0;if(s.stun<=0){s.st="roam";s.t=0}return}
+ if(s.st==="lunge"){s.vz-=1300*dt;s.z+=s.vz*dt;const nx=s.x+s.jx*dt,ny=s.y+s.jy*dt;if(sharkOk(nx,ny,10)){s.x=nx;s.y=ny}
+  if(Math.hypot(F.x-s.x,F.y-s.y)<60&&Math.abs(F.z-s.z)<60)hurt(F.x-s.x,F.y-s.y);if(s.z<=0&&s.vz<0){s.z=0;s.st=inSea?"chase":"roam";s.t=1.8;splash(s.x,s.y);splash(s.x+20,s.y)}return}
+ if(inSea&&d<560){if(s.st==="roam"){s.st="chase";if(s.warn<=0){toast("Vorsicht – ein Hai! Schnell raus aus dem Wasser oder triff ihn, wenn er springt!");s.warn=30}}}else if(s.st==="chase"&&(!inSea||d>760))s.st="roam";s.warn-=dt;
+ let tx,ty,sp;if(s.st==="chase"){tx=F.x;ty=F.y;sp=165;if(d<120&&s.t<=0){s.st="lunge";s.vz=480;s.z=1;s.jx=dx/d*300;s.jy=dy/d*300;s.t=2.4;splash(s.x,s.y);sfx("splash");shake=5;return}}
+ else{if(s.t<=0||Math.hypot(s.tx-s.x,s.ty-s.y)<40){s.t=4+Math.random()*4;for(let k=0;k<20;k++){const x=SEA_.cx+(Math.random()-.5)*2000,y=6500+Math.random()*650;if(sharkOk(x,y)){s.tx=x;s.ty=y;break}}}tx=s.tx;ty=s.ty;sp=70}
+ const ta=Math.atan2(ty-s.y,tx-s.x);let da=ta-s.a;da=Math.atan2(Math.sin(da),Math.cos(da));s.a+=da*Math.min(1,dt*2.5);s.sp+=(sp-s.sp)*Math.min(1,dt*2);
+ const nx=s.x+Math.cos(s.a)*s.sp*dt,ny=s.y+Math.sin(s.a)*s.sp*dt;if(sharkOk(nx,ny)){s.x=nx;s.y=ny}else{s.a+=dt*3;s.t=0}
+ if(Math.random()<dt*6&&inView(s.x,s.y,60))RIP.push({x:s.x-Math.cos(s.a)*30,y:s.y-Math.sin(s.a)*30,t:.4})}
+function drawSharkUnder(){const s=SHARK;if(s.st==="lunge"||!inView(s.x,s.y,200))return;X.save();X.translate(s.x,s.y);X.rotate(s.a);X.scale(1.5,1.5);
+ X.globalAlpha=.35;X.fillStyle="#10303e";X.beginPath();X.ellipse(-10,0,62,19,0,0,TAU);X.fill();X.beginPath();X.moveTo(-60,0);X.lineTo(-98,-22);X.lineTo(-90,0);X.lineTo(-98,22);X.closePath();X.fill();X.beginPath();X.moveTo(0,8);X.lineTo(-18,40);X.lineTo(-30,12);X.fill();X.beginPath();X.moveTo(0,-8);X.lineTo(-18,-40);X.lineTo(-30,-12);X.fill();X.restore();X.globalAlpha=1;
+ if(s.st==="stun"){X.save();X.translate(s.x,s.y);X.rotate(s.a);X.scale(1.5,1.5);X.fillStyle="#e8f0f4";ink(2.5);X.beginPath();X.ellipse(-6,0,44,15,0,0,TAU);X.fill();X.stroke();X.restore();for(let k=0;k<3;k++){const a=T*3+k*2.1;X.fillStyle="#ffe14a";star(s.x+Math.cos(a)*26,s.y-30+Math.sin(a)*8,6,2.4);X.fill()}return}
+ // Rückenflosse über Wasser
+ X.save();X.translate(s.x,s.y);X.scale(1.6,1.6);const fx=0,fy=0,bob=Math.sin(T*4)*2,side=Math.cos(s.a)<0?-1:1;X.fillStyle="rgba(255,255,255,.55)";X.beginPath();X.ellipse(fx,fy+2,26,6,0,0,TAU);X.fill();
+ X.fillStyle="#5a6e7a";ink(3);X.beginPath();X.moveTo(fx-16*side,fy+bob);X.quadraticCurveTo(fx-6*side,fy-34+bob,fx+12*side,fy-40+bob);X.quadraticCurveTo(fx+6*side,fy-18+bob,fx+18*side,fy+bob);X.closePath();X.fill();X.stroke();
+ X.fillStyle="rgba(255,255,255,.35)";X.beginPath();X.moveTo(fx-8*side,fy-4+bob);X.quadraticCurveTo(fx-2*side,fy-24+bob,fx+8*side,fy-32+bob);X.lineTo(fx+2*side,fy-6+bob);X.fill();X.restore()}
+function drawSharkTop(){drawFishJump();const s=SHARK;if(s.st!=="lunge"||!inView(s.x,s.y,160))return;X.fillStyle="rgba(10,40,60,.3)";X.beginPath();X.ellipse(s.x,s.y,86,22,0,0,TAU);X.fill();
+ X.save();X.translate(s.x,s.y-s.z);const side=s.jx<0?-1:1;X.scale(side*1.45,1.45);X.rotate(-s.vz/1400);
+ X.fillStyle="#6a808c";ink(3.5);X.beginPath();X.moveTo(-60,-2);X.lineTo(-96,-30);X.lineTo(-86,0);X.lineTo(-96,26);X.closePath();X.fill();X.stroke();
+ const g=X.createLinearGradient(0,-26,0,24);g.addColorStop(0,"#8aa0ac");g.addColorStop(.55,"#5a707c");g.addColorStop(.56,"#f0f4f6");g.addColorStop(1,"#dce6ea");X.fillStyle=g;X.beginPath();X.moveTo(-66,0);X.quadraticCurveTo(-30,-30,30,-20);X.quadraticCurveTo(64,-14,70,2);X.quadraticCurveTo(50,22,0,22);X.quadraticCurveTo(-40,20,-66,0);X.closePath();X.fill();X.stroke();
+ X.fillStyle="#6a808c";X.beginPath();X.moveTo(-6,-24);X.quadraticCurveTo(4,-54,22,-58);X.quadraticCurveTo(16,-36,22,-20);X.closePath();X.fill();X.stroke();X.beginPath();X.moveTo(6,16);X.lineTo(-14,40);X.lineTo(-18,18);X.fill();X.stroke();
+ X.fillStyle="#3a1a1a";X.beginPath();X.moveTo(64,4);X.quadraticCurveTo(48,18,28,12);X.quadraticCurveTo(46,8,64,4);X.fill();X.fillStyle="#fff";for(let k=0;k<5;k++){X.beginPath();X.moveTo(32+k*6,12-k*1.4);X.lineTo(35+k*6,6-k*1.4);X.lineTo(38+k*6,11-k*1.4);X.fill()}
+ X.fillStyle=INK;X.beginPath();X.arc(46,-8,3.6,0,TAU);X.fill();X.fillStyle="#fff";X.beginPath();X.arc(47,-9,1.2,0,TAU);X.fill();X.strokeStyle="rgba(30,40,50,.6)";X.lineWidth=2;for(let k=0;k<3;k++){X.beginPath();X.moveTo(22-k*6,-6);X.lineTo(18-k*6,8);X.stroke()}X.restore()}
+// ---------- Zunge: springende Fische und Hai ----------
+function waterTargets(out){for(const [l,a] of FISH)for(const f of a)if(f.z>14&&!f.caught&&Math.abs(f.x-F.x)<500&&Math.abs(f.y-F.y)<500)out.push({x:f.x,y:f.y-f.z,fish:f});if(SHARK.st==="lunge"&&SHARK.z>20)out.push({x:SHARK.x,y:SHARK.y-SHARK.z,shark:SHARK})}
+function waterHit(t,tx,ty){for(const [l,a] of FISH)for(const f of a){if(f.z<=8||f.caught)continue;if(Math.hypot(f.x-tx,f.y-f.z-ty)<f.sz+16){f.caught=1;t.st=2;const v=Math.round(f.v*(1+TL("gluck")*.05)*relCoin());S.coins+=v;S.fishN=(S.fishN|0)+1;floatTxt(f.x,f.y-f.z-24,"+"+v+" Fisch!","#8fe0ff");sfx("eat",1);pop(f.x,f.y-f.z,f.c,12);xpAdd(2);
+  a.splice(a.indexOf(f),1);if(S.fishN===1)banner("Fisch geschnappt!","Springende Fische bringen Münzen","fish");coinDraw();saveT=1;return true}}
+ const s=SHARK;if(s.st==="lunge"&&s.z>10&&Math.hypot(s.x-tx,s.y-s.z-ty)<80){t.st=2;s.st="stun";s.stun=5;s.z=0;splash(s.x,s.y);shake=8;const v=Math.round(20*relCoin());S.coins+=v;S.shk=(S.shk|0)+1;floatTxt(s.x,s.y-60,"Hai betäubt! +"+v,"#ffd75a");sfx("bossHit");pop(s.x,s.y-30,"#bfefff",20);xpAdd(8);
+  if(S.shk===1)banner("Hai bezwungen!","Der Hai schwimmt benommen im Kreis","fish");coinDraw();saveT=1;return true}return false}
+window.QF={FISH,SHARK,SEA_,waterHit};
 
 // ================= Läden und Menüs =================
 const hatIc=id=>({zauber:"galaxy",pilzkappe:"shroom",wikinger:"horn",kristall:"diam",heilig:"sun",sonne:"sun",feder:"wing",helm:"medal",krone:"crown",gaertner:"blossom",zylinder:"tophat",blume:"blossom",pirat:"tophat",mond:"moon",schatz:"chest"})[id]||"sun";
