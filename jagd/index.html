@@ -1064,7 +1064,7 @@ setTimeout(()=>{if(G.wq.length){let c=0;for(const q of G.wq)c+=q[1];G.coins+=c;G
 let spT=0,spBusy=null;
 function pkStep(dt){STN.userData.btex.offset.x-=dt*.6;
  for(let i=PK.length-1;i>=0;i--){const k=PK[i];k.t+=dt;
-  if(k.st===0){const a=Math.min(1,k.t/2.4);const p=new T.Vector3(-2.6+a*6.6,.85+(a>.9?.1:0),0);STN.localToWorld(p);k.g.position.copy(p);if(a>=1){k.st=1;k.t=0;const kg=fmtG(k.fl);wDisp(kg,"+"+fmt(k.coin)+" 🪙");
+  if(k.st===0){const a=Math.min(1,k.t/2.4);const p=new T.Vector3(-2.6+a*6.6,.85+(a>.9?.1:0),0);STN.localToWorld(p);k.g.position.copy(p);if(a>=1){k.st=1;k.t=0;const kg=fmtG(k.fl);wDisp(kg,"+"+fmt(k.coin)+" 🪙");wRec(k.fl,k.g.position);
     const pct=Math.round((k.f-1)*100);floatTxt(k.g.position.clone().setY(k.g.position.y+1.6),"⚖️ "+kg+" → +"+fmt(k.coin)+" 🪙"+(pct?" ("+(pct>0?"+":"")+pct+" %)":""),pct>=0?"#fff2b0":"#ffd0c0");
     const qi=G.wq.findIndex(q=>q[0]===k.fl&&q[1]===k.coin);wqPay(qi>=0?qi:0);beep(660,.1,"sine",.1);setTimeout(()=>beep(990,.14,"sine",.09),90)}}
   else if(k.st===1){if(k.t>.5&&!spBusy){spBusy=k;k.st=2;k.t=0}}
@@ -1116,7 +1116,7 @@ function machStep(dt){if(!G.hp||G.hp.done)return;const {F}=toolNow();const rate=
   if(id==="band"&&g.userData.mo)g.userData.mo.material.color.setHSL(.06,1,.45+Math.sin(performance.now()/90)*.08);
   if(MT[id]>0)continue;MT[id]=m[6];
   G.mcar[id]=(G.mcar[id]||0)+rate*m[5]*m[6];const want=Math.floor(G.mcar[id]);const tg=machTarget(MANG[id]);if(!tg)continue;
-  const R=id==="tnt"?2.4:id==="flamme"?1.4:1;const fl=heapTake(tg[0],tg[1],R,want);G.mcar[id]-=fl;if(G.mcar[id]>want*3+50)G.mcar[id]=want;
+  const R=id==="tnt"?2.4:id==="flamme"?1.4:1;const fl=heapTake(tg[0],tg[1],R,want);G.mcar[id]-=fl;G.mst=G.mst||{};G.mst[id]=(G.mst[id]||0)+fl;if(G.mcar[id]>want*3+50)G.mcar[id]=want;
   const tp=new T.Vector3(tg[0],_gh0(tg[0],tg[1])+heapAt(tg[0],tg[1])+.2,tg[1]);const tip=g.userData.tip.clone();g.localToWorld(tip);
   if(g.userData.arm){g.userData.arm.lookAt(tp.x,g.position.y+1.4,tp.z);g.userData.arm.rotation.x=0}
   if(id==="feuer")fireFx(tip,tp,0xff9a2a,5);else if(id==="flamme")fireFx(tip,tp,0xff6a1a,14);else if(id==="band")fireFx(tp,tip,0x333333,6);
@@ -1128,10 +1128,13 @@ for(const m of MACH)if(G.mach[m[0]])machBuild(m[0]);
 // --- Laden: Sack-Upgrade, Maschinen, Geheim-Sammlung ---
 {const _ds=drawShop;drawShop=function(){_ds();const el=$("shopList");if(!el)return;
  let h=`<div style="margin:14px 0 6px;font-weight:900;font-size:15px">⚙️ Maschinen-Pfad <small style="font-weight:600;opacity:.75">– arbeiten automatisch, solange du spielst</small></div>`;
- let prev=true;for(const m of MACH){const own=G.mach[m[0]];const lk=!prev&&!own;h+=`<div class="up" style="${own?"opacity:.8":""}"><div class="ic">${m[1]}</div><div class="t"><b>${m[2]}</b><small>${m[3]} · ${Math.round(m[5]*100)} % deines Tempos${lk?" · 🔒 erst die Maschine davor":""}</small></div><button class="buy" data-mach="${m[0]}" ${own||lk||G.coins<m[4]?"disabled":""}>${own?"✔ Läuft":"🪙 "+fmt(m[4])}</button></div>`;prev=!!own}
+ let prev=true;for(const m of MACH){const own=G.mach[m[0]];const lk=!prev&&!own;h+=`<div class="up" style="${own?"opacity:.8":""}"><div class="ic">${m[1]}</div><div class="t"><b>${m[2]}</b><small>${m[3]} · ${Math.round(m[5]*100)} % deines Tempos${lk?" · 🔒 erst die Maschine davor":""}${own?"<br>Hat schon "+fmt((G.mst&&G.mst[m[0]])|0)+" Fliegen gefressen":""}</small></div><button class="buy" data-mach="${m[0]}" ${own||lk||G.coins<m[4]?"disabled":""}>${own?"✔ Läuft":"🪙 "+fmt(m[4])}</button></div>`;prev=!!own}
  h+=`<div class="up" style="background:linear-gradient(90deg,#1a1030,#3a1d5a);border:1px solid #b47bff"><div class="ic">🗝️</div><div class="t"><b>Geheim-Waffen ${secN()}/${SECRET.length}</b><small>${SECRET.map(s=>G.sec[s[0]]?s[1]+" "+s[2]:"❔ ???").join(" · ")}<br>Nur aus Geheim-Truhen tief im Berg oder ganz selten beim Schnappen · je +2 % Fliegen pro Bissen</small></div></div>`;
+ {const w=G.wrec||{max:0,n:0,tot:0};h+=`<div class="up" style="border:1px solid #ffd54a"><div class="ic">⚖️</div><div class="t"><b>Spinnen-Waage · Rekorde</b><small>Schwerste Ladung: ${w.max?fmtG(w.max):"–"} · ${fmt(w.n|0)} Ladungen gewogen · zusammen ${w.tot?fmtG(w.tot):"0 mg"}</small></div></div>`}
  const box=document.createElement("div");box.innerHTML=h;el.appendChild(box);
  box.querySelectorAll("[data-mach]").forEach(b=>b.onclick=()=>{const m=MACH.find(x=>x[0]===b.dataset.mach);if(!m||G.mach[m[0]]||G.coins<m[4])return;G.coins-=m[4];G.mach[m[0]]=1;machBuild(m[0]);toast(m[1]+" "+m[2]+" gebaut! Schau am Bergrand 👀");sLevel&&sLevel();save();hud();drawShop()})}}
+// --- Waage-Rekorde ---
+function wRec(fl,pos){const w=G.wrec=G.wrec||{max:0,n:0,tot:0};w.n++;w.tot+=fl;if(fl>w.max){const first=!w.max;w.max=fl;if(!first&&w.n>3){toast("🏆 Neuer Waage-Rekord: "+fmtG(fl)+"!");try{floatTxt(pos.clone().setY(pos.y+2.4),"🏆 Rekord!","#ffd54a")}catch(e){}}}}
 // --- Geheim-Waffe finden ---
 function secGive(why){const free=SECRET.filter(s=>!G.sec[s[0]]);if(!free.length){const c=Math.round(mtVal()*.02);G.coins+=c;toast("🗝️ "+why+": +"+fmt(c)+" 🪙");return}
  const s=free[(Math.random()*free.length)|0];G.sec[s[0]]=1;burst(frog.position.clone().setY(frog.position.y+2),0xb47bff,70);beep(523,.2,"triangle",.12);setTimeout(()=>beep(784,.2,"triangle",.12),150);setTimeout(()=>beep(1046,.35,"triangle",.12),300);
