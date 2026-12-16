@@ -482,14 +482,15 @@ function evEnd(){EV.on=false;EV.next=(170+Math.random()*130)*(TL("schwarm")?.6:1
 function mouth(){const z=F.z+(F.swim?-12:0);if(F.dir==="l"||F.dir==="r")return{x:F.x+F.face*22,y:F.y-z-31};if(F.dir==="u")return{x:F.x,y:F.y-z-39};return{x:F.x,y:F.y-z-28}}
 function tTargets(){const out=[];for(const f of FLY)if(f.dead<=0&&!f.gone)out.push({x:f.x,y:f.y,fly:f});if(scene==="world"||scene==="cave")for(const g of GOLD)if(!S.gold[g.id]&&(scene==="cave")===!!g.cave)out.push({x:g.x,y:g.y-20,gold:g});if(bossVuln()){const h=sHead();out.push({x:h.x,y:h.y,boss:1})}
  if(scene==="world"){for(const w of WASP)if(w.stun<=0&&Math.abs(w.x-F.x)<500&&Math.abs(w.y-F.y)<500)out.push({x:w.x,y:w.y-w.z,wasp:w});for(const p of PIKE)if(p.st==="jump"&&p.z>20)out.push({x:p.x,y:p.y-p.z,pike:p})}return out}
-function tongueAt(tx,ty){if(F.tng)return;const m=mouth();let best=null,bd=80;for(const o of tTargets()){const d=Math.hypot(o.x-tx,o.y-ty);if(d<bd&&Math.hypot(o.x-m.x,o.y-m.y)<TR()+40){bd=d;best=o}}
- if(best){tx=best.x;ty=best.y}let dx=tx-m.x,dy=ty-m.y;const L=Math.hypot(dx,dy)||1;setDir(dx,dy);F.tng={dx:dx/L,dy:dy/L,len:0,max:Math.min(TR()+(best?40:0),best?L:TR()),st:1,tgt:best,carry:null};sfx("tongue")}
-function tongueAuto(){const m=mouth();let best=null,bd=1e9;for(const o of tTargets()){const d=Math.hypot(o.x-m.x,o.y-m.y);const fd=o.boss?d*.4:o.wasp?(o.wasp.st==="chase"?d*.2:d*1.3):o.pike?d*.3:d;if(d<TR()+(o.wasp||o.pike?70:30)&&fd<bd){bd=fd;best=o}}
- if(best)tongueAt(best.x,best.y);else{const v={r:[1,0],l:[-1,0],u:[0,-1],d:[0,1]}[F.dir];tongueAt(m.x+v[0]*TR(),m.y+v[1]*TR())}}
+function tongueAt(tx,ty,pre){if(F.tng)return;const m=mouth();let best=pre||null,bd=80;if(!best)for(const o of tTargets()){const d=Math.hypot(o.x-tx,o.y-ty);if(d<bd&&Math.hypot(o.x-m.x,o.y-m.y)<(o.wasp||o.pike?ENR():TR()+40)){bd=d;best=o}}
+ if(best&&!pre){tx=best.x;ty=best.y}let dx=tx-m.x,dy=ty-m.y;const L=Math.hypot(dx,dy)||1;setDir(dx,dy);F.tng={dx:dx/L,dy:dy/L,len:0,max:Math.min(TR()+(best?(best.wasp||best.pike?150:40):0),best?L+(best.wasp?20:0):TR()),st:1,tgt:best,carry:null};sfx("tongue")}
+const ENR=()=>TR()+150;function autoBest(){const m=mouth();let best=null,bd=1e9;for(const o of tTargets()){const d=Math.hypot(o.x-m.x,o.y-m.y);const fd=o.boss?d*.4:o.wasp?(o.wasp.st==="chase"?d-1e6:d*1.3):o.pike?d*.3:d;if(d<(o.wasp||o.pike?ENR():o.boss?TR()+70:TR()+30)&&fd<bd){bd=fd;best=o}}return best}
+function tongueAuto(hold){if(F.tng)return false;const m=mouth(),best=autoBest();if(hold&&!best)return false;
+ if(best){const w=best.wasp;let ax=best.x,ay=best.y;if(w&&w.st==="chase"){const dx=F.x-w.x,dy=F.y-w.y,dd=Math.hypot(dx,dy)||1,lead=Math.min(40,dd*.15);ax+=dx/dd*lead;ay+=dy/dd*lead}tongueAt(ax,ay,best)}else{const v={r:[1,0],l:[-1,0],u:[0,-1],d:[0,1]}[F.dir];tongueAt(m.x+v[0]*TR(),m.y+v[1]*TR())}return true}
 function tongueStep(dt){const t=F.tng;if(!t)return;const m=mouth();
  if(t.st===1){const tf=t.tgt&&t.tgt.fly;if(tf&&tf.dead<=0){const ddx=tf.x-m.x,ddy=tf.y-m.y,dd=Math.hypot(ddx,ddy)||1;if(dd<TR()+50){t.dx=ddx/dd;t.dy=ddy/dd;t.max=dd}}
-  const tw=t.tgt&&(t.tgt.wasp||t.tgt.pike);if(tw&&!(tw.stun>0)){const ddx=tw.x-m.x,ddy=tw.y-tw.z-m.y,dd=Math.hypot(ddx,ddy)||1;if(dd<TR()+90){t.dx=ddx/dd;t.dy=ddy/dd;t.max=dd+6}}t.len=Math.min(t.len+dt*1600*(1+TL("zspeed")*.1),t.max);const tx=m.x+t.dx*t.len,ty=m.y+t.dy*t.len;
-  for(const f of FLY){if(f.dead>0||f.gone)continue;if(Math.hypot(f.x-tx,f.y-ty)<24){t.carry=f;f.dead=1;t.st=2;if(TL("doppel")){let b2=null,bd=120;for(const g of FLY){if(g===f||g.dead>0||g.gone)continue;const d=Math.hypot(g.x-tx,g.y-ty);if(d<bd){bd=d;b2=g}}if(b2){b2.dead=1;pop(b2.x,b2.y,"#ffffff",8,90);setTimeout(()=>{if(!b2.gone)eat(b2)},140)}}break}}
+  const tw=t.tgt&&(t.tgt.wasp||t.tgt.pike);if(tw&&!(tw.stun>0)){const ddx=tw.x-m.x,ddy=tw.y-tw.z-m.y,dd=Math.hypot(ddx,ddy)||1;if(dd<ENR()+20){t.dx=ddx/dd;t.dy=ddy/dd;t.max=dd+6}}t.len=Math.min(t.len+dt*1600*(1+TL("zspeed")*.1),t.max);const tx=m.x+t.dx*t.len,ty=m.y+t.dy*t.len;
+  const foe=t.tgt&&(t.tgt.wasp||t.tgt.pike||t.tgt.boss);if(!foe)for(const f of FLY){if(f.dead>0||f.gone)continue;if(Math.hypot(f.x-tx,f.y-ty)<24){t.carry=f;f.dead=1;t.st=2;if(TL("doppel")){let b2=null,bd=120;for(const g of FLY){if(g===f||g.dead>0||g.gone)continue;const d=Math.hypot(g.x-tx,g.y-ty);if(d<bd){bd=d;b2=g}}if(b2){b2.dead=1;pop(b2.x,b2.y,"#ffffff",8,90);setTimeout(()=>{if(!b2.gone)eat(b2)},140)}}break}}
   for(const g of GOLD){if(S.gold[g.id]||(scene==="cave")!==!!g.cave)continue;if(Math.hypot(g.x-tx,g.y-20-ty)<28){S.gold[g.id]=1;t.st=2;S.coins+=30;floatTxt(g.x,g.y-40,"+30 Goldfliege!");sfx("treasure");pop(g.x,g.y-20,"#ffd75a",24);secFound("Goldene Fliege");misCheck();save()}}
   if(t.st===1&&scene==="world")for(const w of WASP){if(w.stun>0)continue;if(Math.hypot(w.x-tx,w.y-w.z-ty)<36){w.stun=6+TL("wespen")*2;S.wk=(S.wk|0)+1;wpHit(w);w.st="pat";t.st=2;xpAdd(2);S.coins+=3+TL("wespen")*2;floatTxt(w.x,w.y-w.z-30,"+"+(3+TL("wespen")*2),"#ffd75a");sfx("bossHit");pop(w.x,w.y,"#ffc93c",10);coinDraw();break}}
   if(t.st===1&&scene==="world")for(const p of PIKE){if(p.st!=="jump")continue;if(Math.hypot(p.x-tx,p.y-p.z-ty)<40){p.vz=Math.min(p.vz,-300);p.jx*=-.4;p.jy*=-.4;p.t=4;t.st=2;S.coins+=5;S.pk=(S.pk|0)+1;floatTxt(p.x,p.y-p.z-30,"+5","#ffd75a");sfx("bossHit");splash(p.x,p.y);coinDraw();break}}
@@ -716,7 +717,7 @@ let curPool="";function musicPool(p){const k=p.join(",");if(k===curPool)return;c
 function musicZone(force){if(force)curPool="";if(BOSS.on){musicPool([7]);return}if(RACE.on||EV.on){musicPool([1]);return}const z=scene==="cave"?"cave":biomeAt(F.x,F.y);musicPool(nightK()>.6&&z!=="cave"?[4,5]:ZMUS[z])}
 function enterCave(){scene="cave";F.x=CAVE.exit.x;F.y=CAVE.exit.y-60;F.vx=F.vy=0;F.z=0;F.air=false;F.dir="u";camX=F.x-VW/2;camY=F.y-VH/2;sfx("splash");musicZone(true);toast("Eine Höhle hinter dem Wasserfall!");if(!S.sec.hoehle)setTimeout(()=>specGet("hoehle",60),500)}
 function leaveCave(){scene="world";F.x=2215;F.y=1175;F.vx=F.vy=0;F.dir="d";camX=F.x-VW/2;camY=F.y-VH/2;musicZone(true)}
-function step(dt){T+=dt;chestFxStep(dt);
+let holdT=0;function step(dt){T+=dt;chestFxStep(dt);
  if(!BOSS.on&&!RACE.on&&scene==="world")S.tod=(S.tod+dt/480)%1;
  if(F.sit>0){F.sit-=dt;IN.jp=0}else moveFrog(dt);
  dqStep(dt);bossStep(dt);raceStep(dt);tongueStep(dt);flyStep(dt);enemyStep(dt);atmStep(dt);
@@ -724,6 +725,7 @@ function step(dt){T+=dt;chestFxStep(dt);
  // Regen kommt und geht
  rainT-=dt;if(rainT<=0){rainOn=!rainOn;rainT=rainOn?50+Math.random()*40:240+Math.random()*260;if(rainOn&&scene==="world")toast("Es fängt an zu regnen – jetzt schwirren mehr Fliegen herum!")}rain+=((rainOn&&scene==="world"?1:0)-rain)*dt*.4;
  if(comboT>0){comboT-=dt;if(comboT<=0)combo=0}
+ holdT-=dt;if(IN.t&&!F.tng&&holdT<=0){if(tongueAuto(true))holdT=.12;else holdT=.05}
  for(const k in BUF)if(BUF[k]>0){BUF[k]-=dt;if(BUF[k]<=0){BUF[k]=0;bufDraw()}}if(Math.floor(T)!==Math.floor(T-dt))bufDraw();
  F.inv=Math.max(0,F.inv-dt);F.land=Math.max(0,F.land-dt);F.stretch=Math.max(0,F.stretch-dt*1.6);F.flip=Math.max(0,(F.flip||0)-dt);F.sac=Math.max(0,F.sac-dt);wishCd=Math.max(0,wishCd-dt);
  F.blink-=dt;if(F.blink<-.12)F.blink=2+Math.random()*3;
@@ -1075,7 +1077,7 @@ function drawMolch(x,y){const bl=((T+3)%4)<.12;X.save();X.translate(x,y);X.scale
 // Hinweis über angreifenden Wespen und Zielring, wenn die Zunge sie erreicht
 function waspMark(w){const y=w.y-w.z-30;if(w.stun<=0)w.frz=0;if(w.stun>0&&w.frz){X.fillStyle="rgba(170,230,255,.55)";X.strokeStyle="#e6fbff";X.lineWidth=2;X.beginPath();for(let k=0;k<6;k++){const a=k/6*TAU,r=k%2?16:24;X.lineTo(w.x+Math.cos(a)*r,w.y-w.z+Math.sin(a)*r)}X.closePath();X.fill();X.stroke()}if(w.stun>0){for(let k=0;k<3;k++){const a=T*4+k*TAU/3;X.fillStyle="#ffe27a";star(w.x+Math.cos(a)*14,y+6+Math.sin(a)*5,4,1.8);X.fill()}return}
  if(w.st!=="chase")return;const b=Math.sin(T*10)*2;X.fillStyle="#e84a4a";X.strokeStyle=INK;X.lineWidth=2.5;X.beginPath();X.arc(w.x,y-6+b,10,0,TAU);X.fill();X.stroke();X.fillStyle="#fff";X.font="700 15px Fredoka, sans-serif";X.textAlign="center";X.fillText("!",w.x,y-1+b);
- const m=mouth();if(Math.hypot(w.x-m.x,w.y-w.z-m.y)<TR()+70){const r=22+Math.sin(T*8)*3;X.strokeStyle="rgba(255,90,90,.85)";X.lineWidth=2.5;X.beginPath();X.arc(w.x,w.y-w.z,r,0,TAU);X.stroke();for(let k=0;k<4;k++){const a=k*Math.PI/2+T;X.beginPath();X.moveTo(w.x+Math.cos(a)*(r-6),w.y-w.z+Math.sin(a)*(r-6));X.lineTo(w.x+Math.cos(a)*(r+6),w.y-w.z+Math.sin(a)*(r+6));X.stroke()}}}
+ const m=mouth();if(Math.hypot(w.x-m.x,w.y-w.z-m.y)<ENR()){const r=22+Math.sin(T*8)*3;X.strokeStyle="rgba(255,90,90,.85)";X.lineWidth=2.5;X.beginPath();X.arc(w.x,w.y-w.z,r,0,TAU);X.stroke();for(let k=0;k<4;k++){const a=k*Math.PI/2+T;X.beginPath();X.moveTo(w.x+Math.cos(a)*(r-6),w.y-w.z+Math.sin(a)*(r-6));X.lineTo(w.x+Math.cos(a)*(r+6),w.y-w.z+Math.sin(a)*(r+6));X.stroke()}}}
 
 // ================= Stimmung: Teilchen, Wolken, Regen, Licht =================
 const ATM=[];for(let i=0;i<40;i++)ATM.push({x:0,y:0,vx:0,vy:0,ph:Math.random()*9,s:.6+Math.random()*.8,k:""});
@@ -1310,7 +1312,7 @@ setInterval(()=>{if(mvP&&mvP.pt==="touch"&&touchN===0&&performance.now()-mvP.t>3
 const KM={arrowleft:"l",a:"l",arrowright:"r",d:"r",arrowup:"u",w:"u",arrowdown:"d",s:"d"," ":"j",f:"t",e:"t",enter:"x",q:"x"};
 addEventListener("keydown",e=>{const k=KM[e.key.toLowerCase()];if(!k)return;ac();e.preventDefault();if(e.repeat)return;if(k==="j")IN.jp=1;if(k==="t")tongueAuto();if(k==="x"){if(!paused())doAct();return}IN[k]=1});
 addEventListener("keyup",e=>{const k=KM[e.key.toLowerCase()];if(k&&k!=="x")IN[k]=0});
-cvs.addEventListener("pointerdown",e=>{ac();if(paused())return;tongueAt(camX+e.clientX/SC,camY+e.clientY/SC)});
+cvs.addEventListener("pointerdown",e=>{ac();if(paused())return;const x=camX+e.clientX/SC,y=camY+e.clientY/SC;if(tTargets().some(o=>Math.hypot(o.x-x,o.y-y)<110))tongueAt(x,y);else if(autoBest())tongueAuto();else tongueAt(x,y)});
 $("act").addEventListener("pointerdown",e=>{e.stopPropagation();e.preventDefault();ac();doAct()});
 // ================= Anzeige =================
 function coinDraw(){const e=$("coins");const t=IC("coin")+"<span>"+S.coins+"</span>";if(e._t!==t){e._t=t;e.innerHTML=t}}
@@ -1583,7 +1585,7 @@ let fEma=16,qT=0,qUp=0;function autoQ(ms){if(document.hidden||!started)return;fE
  if(fEma>23&&QMAX>1){QMAX=Math.max(1,+(QMAX-.25).toFixed(2));qT=0;fEma=16;resize()}else if(fEma<13.5&&qT>8&&qUp<2&&QMAX<Math.min(2,devicePixelRatio||1)){QMAX=+(QMAX+.25).toFixed(2);qUp++;qT=0;resize()}else if(qT>8)qT=0}
 function loop(now){autoQ(now-last);const dt=Math.min(.033,(now-last)/1000);last=now;if(!paused())step(dt);else T+=dt*.3;draw();miniT-=dt;if(miniT<=0&&started){miniT=.2;miniDraw();clockDraw()}requestAnimationFrame(loop)}
 $("tPlay").onclick=()=>{ac();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}$("title").style.display="none";document.body.classList.remove("intro");started=true;last=performance.now();buildMap();musicZone(true);if(window.QXA&&S.mus)QXA.play();
- if(!S.seen2){S.seen2=1;setTimeout(()=>banner("Willkommen im Seerosendorf!","Lauf in alle Richtungen – das Missionsbrett hat deine ersten Aufgaben","frog"),700);save()}else if(S.mig&&!S.migSeen){S.migSeen=1;setTimeout(()=>banner("Alles neu!","Deine Münzen, Hüte und Fähigkeiten sind noch da – die Welt ist jetzt riesig","globe"),700);save()}};
+ if(!S.seen2){S.seen2=1;setTimeout(()=>banner("Willkommen im Seerosendorf!","Lauf in alle Richtungen – das Missionsbrett hat deine ersten Aufgaben","frog"),700);save()}else if(S.mig&&!S.migSeen){S.migSeen=1;setTimeout(()=>banner("Alles neu!","Deine Münzen, Hüte und Fähigkeiten sind noch da – die Welt ist jetzt riesig","globe"),700);save()}else if(!S.tipHold){S.tipHold=1;setTimeout(()=>banner("Neu: Dauer-Zunge","Halte den Zungen-Knopf gedrückt – Quaxi schnappt automatisch nach allem in Reichweite","tongue"),900);save()}};
 $("tJagd").onclick=()=>{location.href="../jagd/"};
 resize();if(S.mig||blockedSpawn(F.x,F.y)){F.x=S.cpx;F.y=S.cpy;delete S.mig}
 F.hp=maxHp();camX=F.x-VW/2;camY=F.y-VH/2;coinDraw();hpDraw();trkDraw();bufDraw();if(window.QXNEWS)QXNEWS.mount($("tNews"));
