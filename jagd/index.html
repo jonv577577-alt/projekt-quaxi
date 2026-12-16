@@ -862,7 +862,7 @@ function toolBest(){let b=null;for(const r of ITEMS){if(G.items[r[0]]&&r[5]==="w
 function toolNow(){const t=toolBest();return{t,R:t?t.ef.tr:.9,F:(t&&t.ef.fp?t.ef.fp:1)*(1+U("count")*.05)*(1+secN()*.02)}}
 function toolNext(){let i=0;for(let k=0;k<ITEMS.length;k++){if(G.items[ITEMS[k][0]])i=k+1}return ITEMS[i]?ITEMS[i][0]:null}
 const mtBase=n=>mtInfo(n).fl*Math.pow(1.6,n);
-const cpf=()=>((G.rush||0)>Date.now()?2:1)*Math.pow(1.6,G.hp?G.hp.n:0)*(1+(G.lvl-1)*.01)*(1+IS("coin")+U("magnet")*.1);
+const cpf=()=>((G.rush||0)>Date.now()?2:1)*Math.pow(1.6,G.hp?G.hp.n:0)*(1+(G.lvl-1)*.01)*(1+IS("coin")+U("magnet")*.1)*(1+petB());
 const digCd=()=>.5/(1+U("tspeed")*.05);
 let digT=0,digHeld=false,ftT=0,ftSum=0,ftCoin=0;
 function digHold(on){digHeld=on;if(on&&digT<=0)digOnce()}
@@ -1066,7 +1066,7 @@ setTimeout(()=>{if(G.wq.length){let c=0;for(const q of G.wq)c+=q[1];G.coins+=c;G
 let spT=0,spBusy=null;
 function pkStep(dt){STN.userData.btex.offset.x-=dt*.6;
  for(let i=PK.length-1;i>=0;i--){const k=PK[i];k.t+=dt;
-  if(k.st===0){const a=Math.min(1,k.t/2.4);const p=new T.Vector3(-2.6+a*6.6,.85+(a>.9?.1:0),0);STN.localToWorld(p);k.g.position.copy(p);if(a>=1){k.st=1;k.t=0;const kg=fmtG(k.fl);wDisp(kg,"+"+fmt(k.coin)+" 🪙");wRec(k.fl,k.g.position);
+  if(k.st===0){const a=Math.min(1,k.t/2.4);const p=new T.Vector3(-2.6+a*6.6,.85+(a>.9?.1:0),0);STN.localToWorld(p);k.g.position.copy(p);if(a>=1){k.st=1;k.t=0;const kg=fmtG(k.fl);wDisp(kg,"+"+fmt(k.coin)+" 🪙");wRec(k.fl,k.g.position);eggStep(k.fl,k.g.position);
     const pct=Math.round((k.f-1)*100);floatTxt(k.g.position.clone().setY(k.g.position.y+1.6),"⚖️ "+kg+" → +"+fmt(k.coin)+" 🪙"+(pct?" ("+(pct>0?"+":"")+pct+" %)":""),pct>=0?"#fff2b0":"#ffd0c0");
     const qi=G.wq.findIndex(q=>q[0]===k.fl&&q[1]===k.coin);wqPay(qi>=0?qi:0);beep(660,.1,"sine",.1);setTimeout(()=>beep(990,.14,"sine",.09),90)}}
   else if(k.st===1){if(k.t>.5&&!spBusy){spBusy=k;k.st=2;k.t=0}}
@@ -1132,9 +1132,20 @@ for(const m of MACH)if(G.mach[m[0]])machBuild(m[0]);
  let h=`<div style="margin:14px 0 6px;font-weight:900;font-size:15px">⚙️ Maschinen-Pfad <small style="font-weight:600;opacity:.75">– arbeiten automatisch, solange du spielst</small></div>`;
  let prev=true;for(const m of MACH){const own=G.mach[m[0]];const lk=!prev&&!own;h+=`<div class="up" style="${own?"opacity:.8":""}"><div class="ic">${m[1]}</div><div class="t"><b>${m[2]}</b><small>${m[3]} · ${Math.round(m[5]*100)} % deines Tempos${lk?" · 🔒 erst die Maschine davor":""}${own?"<br>Hat schon "+fmt((G.mst&&G.mst[m[0]])|0)+" Fliegen gefressen":""}</small></div><button class="buy" data-mach="${m[0]}" ${own||lk||G.coins<m[4]?"disabled":""}>${own?"✔ Läuft":"🪙 "+fmt(m[4])}</button></div>`;prev=!!own}
  h+=`<div class="up" style="background:linear-gradient(90deg,#1a1030,#3a1d5a);border:1px solid #b47bff"><div class="ic">🗝️</div><div class="t"><b>Geheim-Waffen ${secN()}/${SECRET.length}</b><small>${SECRET.map(s=>G.sec[s[0]]?s[1]+" "+s[2]:"❔ ???").join(" · ")}<br>Nur aus Geheim-Truhen tief im Berg oder ganz selten beim Schnappen · je +2 % Fliegen pro Bissen</small></div></div>`;
- {const w=G.wrec||{max:0,n:0,tot:0};h+=`<div class="up" style="border:1px solid #ffd54a"><div class="ic">⚖️</div><div class="t"><b>Spinnen-Waage · Rekorde</b><small>Schwerste Ladung: ${w.max?fmtG(w.max):"–"} · ${fmt(w.n|0)} Ladungen gewogen · zusammen ${w.tot?fmtG(w.tot):"0 mg"}</small></div></div>`}
+ {const w=G.wrec||{max:0,n:0,tot:0};h+=`<div class="up" style="border:1px solid #ffd54a"><div class="ic">⚖️</div><div class="t"><b>Spinnen-Waage · Rekorde</b><small>Schwerste Ladung: ${w.max?fmtG(w.max):"–"} · ${fmt(w.n|0)} Ladungen gewogen · zusammen ${w.tot?fmtG(w.tot):"0 mg"}</small></div></div>`}{const e=G.egg||{has:0,p:0},o=G.pets||{},nd=eggNeed();let li=PETS.map(q=>o[q[0]]?`${q[1]} ${q[2]}${o[q[0]]>1?" ×"+o[q[0]]:""}`:`❔ ${PRAR[q[3]]}`).join(" · ");h+=`<div class="up" style="border:1px solid #9fe07a"><div class="ic">🥚</div><div class="t"><b>Begleiter-Nest · ${PETS.filter(q=>o[q[0]]).length}/${PETS.length}</b><small>${e.has?"Ei brütet: "+fmt(Math.min(e.p,nd))+" / "+fmt(nd)+" Fliegen gewogen":"Kein Ei – manchmal liegt eins in der Waagschale"}<br>${li}<br>Bonus: +${(petB()*100).toFixed(2).replace(".",",")} % Münzen (höchstens +2 %)</small></div></div>`}
  const box=document.createElement("div");box.innerHTML=h;el.appendChild(box);
  box.querySelectorAll("[data-mach]").forEach(b=>b.onclick=()=>{const m=MACH.find(x=>x[0]===b.dataset.mach);if(!m||G.mach[m[0]]||G.coins<m[4])return;G.coins-=m[4];G.mach[m[0]]=1;machBuild(m[0]);toast(m[1]+" "+m[2]+" gebaut! Schau am Bergrand 👀");sLevel&&sLevel();save();hud();drawShop()})}}
+// --- Begleiter aus Eiern (zusammen höchstens +2 % Münzen) ---
+const PETS=[["kaefer","🐞","Punkt-Käfer",0,.0025],["schnecke","🐌","Schleich-Schnecke",0,.0025],["grille","🦗","Zirp-Grille",0,.0025],["libelle","🪽","Flitz-Libelle",1,.005],["gluehw","✨","Glüh-Würmchen",1,.005],["goldk","🪲","Gold-Käfer",2,.01]];
+const PRAR=["gewöhnlich","selten","legendär"],PW=[30,8,2];
+function petB(){const o=G.pets;if(!o)return 0;let b=0;for(const q of PETS)if(o[q[0]])b+=q[4];return Math.min(.02,b)}
+function eggNeed(){let n=0;for(const k in (G.pets||{}))n+=G.pets[k]|0;return Math.round(5000*(1+.5*Math.min(n,20)))}
+function eggStep(fl,pos){const e=G.egg=G.egg||{has:0,p:0};if(!e.has){if(Math.random()<1/40){e.has=1;e.p=0;toast("🥚 Ein Ei lag in der Waagschale! Wiege noch "+fmt(eggNeed())+" Fliegen, dann schlüpft es.");try{floatTxt(pos.clone().setY(pos.y+3),"🥚 Ei!","#fff2d2")}catch(_){}}return}
+ e.p+=fl;if(e.p<eggNeed())return;e.has=0;e.p=0;let r=Math.random()*PETS.reduce((t,q)=>t+PW[q[3]],0),pk=PETS[0];for(const q of PETS){r-=PW[q[3]];if(r<0){pk=q;break}}
+ G.pets=G.pets||{};const neu=!G.pets[pk[0]];G.pets[pk[0]]=(G.pets[pk[0]]|0)+1;
+ if(neu){toast(pk[1]+" Geschlüpft: "+pk[2]+" ("+PRAR[pk[3]]+")! Begleiter-Bonus jetzt +"+(petB()*100).toFixed(2).replace(".",",")+" %")}
+ else{const c=Math.round(cpf()*bagCap()*(2+pk[3]*3));G.coins+=c;toast(pk[1]+" Noch ein "+pk[2]+" – er schenkt dir "+fmt(c)+" 🪙")}
+ try{floatTxt(pos.clone().setY(pos.y+3),pk[1]+" Geschlüpft!","#ffd54a")}catch(_){}save()}
 // --- Waage-Rekorde ---
 function wRec(fl,pos){const w=G.wrec=G.wrec||{max:0,n:0,tot:0};w.n++;w.tot+=fl;if(fl>w.max){const first=!w.max;w.max=fl;if(!first&&w.n>3){toast("🏆 Neuer Waage-Rekord: "+fmtG(fl)+"!");try{floatTxt(pos.clone().setY(pos.y+2.4),"🏆 Rekord!","#ffd54a")}catch(e){}}}}
 // --- Geheim-Waffe finden ---
@@ -1243,7 +1254,7 @@ function spiderAnim(dt){const sp=STN&&STN.userData.spider;if(!sp||!sp.userData.l
 // Menüknopf für die Grafik
 {const s2=$("dMenu").querySelector(".sheet");const b=document.createElement("button");b.className="mb s";b.style.cssText="width:100%;margin-bottom:8px";const nm=["Auto","Niedrig","Mittel","Hoch"];
  const lab=()=>{b.textContent="🎨 Grafik: "+nm[G.gfx|0]+((G.gfx|0)?"":" ("+nm[gfxLvl()]+")")};lab();b.onclick=()=>{G.gfx=((G.gfx|0)+1)%4;if(!G.gfx)G.gfxA=0;gfxApply();lab();save()};s2.insertBefore(b,$("mSnd"));$("bMenu").addEventListener("click",lab)}
-window.QXJ={R,scene,STN:typeof STN!=="undefined"?STN:null,bagDrop,bagCap,heapTake,machStep,secGive,SECRET,MACH,STN,PK,dropPt,achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
+window.QXJ={R,petB,eggStep,eggNeed,PETS,scene,STN:typeof STN!=="undefined"?STN:null,bagDrop,bagCap,heapTake,machStep,secGive,SECRET,MACH,STN,PK,dropPt,achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
 </script>
 <script src="places.js"></script>
 <script src="places2.js"></script>
