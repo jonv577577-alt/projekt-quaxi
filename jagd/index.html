@@ -889,6 +889,7 @@ function trPop(x,y,z,col){const g=new T.Group();const box=new T.Mesh(new T.BoxGe
  (function an(){const k=(performance.now()-t0)/1300;g.position.y=y+Math.sin(Math.min(1,k)*Math.PI)*2.2+k*.6;g.rotation.y+=.12;gl.material.opacity=Math.max(0,.9-k*.7);if(k<1)requestAnimationFrame(an);else{scene.remove(g);g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})}})()}
 function needleCheck(){if(!G.hp||!G.hp.tr)return;for(const t of G.hp.tr){if(t[4])continue;if(heapAt(t[0],t[1])<=t[2]){t[4]=1;trGet(t)}}
  const pct=1-G.hp.left/G.hp.total;for(const [i,p] of [[1,.25],[2,.5],[4,.75]]){if(!(G.hp.ms&i)&&pct>=p){G.hp.ms|=i;const c=Math.round(mtVal()*.005);G.coins+=c;toast("🏁 "+Math.round(p*100)+" % geschafft! +"+fmt(c)+" 🪙");sLevel()}}
+ {const pc=Math.floor(pct*100+1e-9);if(G.hp.pc===undefined)G.hp.pc=pc;else if(pc>G.hp.pc&&pc<100){G.hp.pc=pc;if(pc%25){const x=Math.max(1,Math.round(need(G.lvl)*.08));addXp(x);toast("🚩 "+pc+" % vom Berg gefressen! +"+fmt(x)+" XP")}}}
  if(G.hp.left<=0&&!G.hp.done){G.hp.done=1;mtDone()}}
 function trGet(t){const y=_gh0(t[0],t[1])+heapAt(t[0],t[1])+.3;const ty=TRT[t[3]];let msg="";
  if(t[3]==="m"){const c=Math.round(mtVal()*(.002+Math.random()*.003));G.coins+=c;msg="+"+fmt(c)+" 🪙";trPop(t[0],y,t[1],0xffc928)}
@@ -1257,7 +1258,7 @@ function spiderAnim(dt){const sp=STN&&STN.userData.spider;if(!sp||!sp.userData.l
 // Menüknopf für die Grafik
 {const s2=$("dMenu").querySelector(".sheet");const b=document.createElement("button");b.className="mb s";b.style.cssText="width:100%;margin-bottom:8px";const nm=["Auto","Niedrig","Mittel","Hoch"];
  const lab=()=>{b.textContent="🎨 Grafik: "+nm[G.gfx|0]+((G.gfx|0)?"":" ("+nm[gfxLvl()]+")")};lab();b.onclick=()=>{G.gfx=((G.gfx|0)+1)%4;if(!G.gfx)G.gfxA=0;gfxApply();lab();save()};s2.insertBefore(b,$("mSnd"));$("bMenu").addEventListener("click",lab)}
-window.QXJ={R,petB,eggStep,eggNeed,PETS,scene,STN:typeof STN!=="undefined"?STN:null,bagDrop,bagCap,heapTake,machStep,secGive,SECRET,MACH,STN,PK,dropPt,achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
+window.QXJ={R,needleCheck,petB,eggStep,eggNeed,PETS,scene,STN:typeof STN!=="undefined"?STN:null,bagDrop,bagCap,heapTake,machStep,secGive,SECRET,MACH,STN,PK,dropPt,achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
 </script>
 <script src="places.js"></script>
 <script src="places2.js"></script>
