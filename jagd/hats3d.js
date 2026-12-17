@@ -154,9 +154,27 @@ function angel(bk){
  ANIM.push(t=>{const f=Math.sin(t*2.2);wings.forEach(([w,inner,sd])=>{inner.rotation.y=sd*(.35+f*.22);inner.rotation.z=sd*f*.06});glow.material.opacity=.35+Math.sin(t*1.7)*.15;glow.rotation.z=t*.4;
   motes.forEach((m,i)=>{const k=(t*.3+i/6)%1,sd=i%2?1:-1;m.position.set(sd*(.3+k*.25),1.1-k*.6,-.35);m.material.opacity=Math.sin(k*Math.PI)*.9})});
 }
+// Coole Sonnenbrille: Rahmen mit Tiefe, getönte Gläser mit wanderndem Glanz, Bügel
+function rr(w,h,r){const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r*1.6);s.quadraticCurveTo(x+w,y+h,x+w-r*1.6,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+function shades(lg){const fr=std(0x111216,{roughness:.22,metalness:.35}),gold=std(0xe8c25a,{roughness:.25,metalness:.85});
+ const lens=new T.MeshStandardMaterial({color:0x1a2236,roughness:.05,metalness:.9,emissive:0x0a1430,emissiveIntensity:.5,transparent:true,opacity:.95});
+ const g=new T.Group();g.position.set(0,.32,.47);lg.add(g);const W=.36,H=.3;
+ for(const sd of[-1,1]){const side=new T.Group();side.position.set(sd*.29,0,0);side.rotation.y=sd*.32;g.add(side);
+  const outer=rr(W,H,.06),hole=rr(W-.05,H-.05,.04);outer.holes.push(hole);
+  const f=new T.Mesh(new T.ExtrudeGeometry(outer,{depth:.035,bevelEnabled:true,bevelThickness:.01,bevelSize:.008,bevelSegments:2,curveSegments:6}),fr);f.position.z=-.02;side.add(f);
+  const l=new T.Mesh(new T.ShapeGeometry(rr(W-.04,H-.04,.04),6),lens);l.position.z=.0;side.add(l);
+  const shM=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.0,depthWrite:false,blending:T.AdditiveBlending});const sh=new T.Mesh(new T.PlaneGeometry(.055,.26),shM);sh.rotation.z=-.6;sh.position.z=.004;
+  const clip=new T.Group();clip.add(sh);side.add(clip);
+  const sh2=new T.Mesh(new T.PlaneGeometry(.022,.2),new T.MeshBasicMaterial({color:0xbfe0ff,transparent:true,opacity:.35,depthWrite:false}));sh2.position.set(-sd*.09,.05,.003);sh2.rotation.z=-.6;side.add(sh2);
+  const rv=new T.Mesh(new T.SphereGeometry(.012,8,6),gold);rv.position.set(sd*(W/2-.01),H/2-.04,.02);side.add(rv);
+  const tm=new T.Mesh(new T.BoxGeometry(.02,.035,.5),fr);tm.position.set(sd*(W/2+.005),H/2-.06,-.25);tm.rotation.y=-sd*.12;side.add(tm);
+  ANIM.push(t=>{const c=(t*.45+(sd>0?.08:0))%2.2;sh.position.x=-.22+c*.22;shM.opacity=c<1.9?Math.max(0,.6-Math.abs(sh.position.x)*4):0})}
+ const br=new T.Mesh(new T.TorusGeometry(.075,.016,6,12,Math.PI),fr);br.position.set(0,.04,-.01);g.add(br);
+ g.traverse(o=>{if(o.isMesh)o.castShadow=true})}
 const orig=itApplyLook;
 function wrapped(){orig.apply(this,arguments);ANIM.length=0;
  try{if(G&&G.eq&&G.eq.ruecken==="l7"){const lg=QXJ.lookGet(),bk=lg&&lg.userData.back;if(bk){for(let i=bk.children.length-1;i>=0;i--){const c=bk.children[i];bk.remove(c);c.geometry&&c.geometry.dispose()}bk.userData.w=[];angel(bk)}}}catch(e){console.warn("hats3d wings",e)}
+ try{if(G&&G.eq&&G.eq.brille==="x3"){const lg=QXJ.lookGet();if(lg){for(let i=lg.children.length-1;i>=0;i--){const c=lg.children[i];if(c.isMesh){lg.remove(c);c.geometry&&c.geometry.dispose()}}shades(lg)}}}catch(e){console.warn("hats3d shades",e)}
  try{const id=G&&G.eq&&G.eq.hut,fn=BUILD[id];if(!fn)return;const lg=QXJ.lookGet();if(!lg||!lg.children.length)return;
   const hg=lg.children[0];for(let i=hg.children.length-1;i>=0;i--){const c=hg.children[i];hg.remove(c);c.geometry&&c.geometry.dispose()}
   fn(hg);hg.traverse(o=>{if(o.isMesh)o.castShadow=true})}catch(e){console.warn("hats3d",e)}}

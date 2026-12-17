@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:85,d:"17.12.",g:"jagd",t:"🕶️ Neue Sonnenbrille",p:["Die coole Sonnenbrille hat jetzt einen echten Rahmen, Bügel und goldene Nieten","Über die getönten Gläser wandert ein Lichtglanz","Sie sitzt jetzt richtig vor Quaxis Augen"]},
 {id:84,d:"17.12.",g:"jagd",t:"🛒 Erste Schritte: Teil 4",p:["Neue Spieler werden jetzt auch zum ersten Werkzeug geführt","Die Anzeige zeigt, wie viele Münzen noch fehlen","Danach frisst Quaxi mehr Fliegen pro Bissen"]},
 {id:83,d:"17.12.",g:"welt",t:"🌈 Überraschungen am Weg",p:["Nach dem Einstieg taucht eine seltene Regenbogenfliege auf – fang sie für einen Glücksfang","14 Funkelstellen rund ums Dorf: jeden Tag neue Münzen, manchmal ein Schatz","Alle gefunden? +50 Münzen Bonus","Glockentöne klingen sauberer"]},
 {id:82,d:"17.12.",g:"jagd",t:"🐸 Erste Schritte für neue Spieler",p:["Neue Spieler werden in 3 kurzen Schritten mit grünem Pfeil durch den Anfang geführt","Belohnung am Ende: ein echtes Relikt und ein Level-Aufstieg","Das Startmenü ist für Neue aufgeräumter"]},
