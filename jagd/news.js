@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:82,d:"17.12.",g:"jagd",t:"🐸 Erste Schritte für neue Spieler",p:["Neue Spieler werden in 3 kurzen Schritten mit grünem Pfeil durch den Anfang geführt","Belohnung am Ende: ein echtes Relikt und ein Level-Aufstieg","Das Startmenü ist für Neue aufgeräumter"]},
 {id:81,d:"17.12.",g:"welt",t:"🏮 Das Dorf bei Nacht",p:["Fenster leuchten abends warm","Licht fällt vor die Türen","Laternen flackern wie echte Flammen"]},
 {id:80,d:"17.12.",g:"jagd",t:"✨ Effekte für seltene Funde",p:["Kosmische Relikte: der Bildschirm wird zum Sternenhimmel mit Galaxie und Sternschnuppen","Glanz-Relikte: goldenes Funkeln"]},
 {id:79,d:"17.12.",g:"jagd",t:"🌌 Neue seltene Relikte",p:["2 KOSMISCHE Relikte: noch viel seltener als Mythisch","3 Nacht-Relikte: nur abends und nachts (20 bis 6 Uhr) findbar","Doppelte Relikte können zum 🌟 Glanz-Relikt werden: +1 % Erfahrung","2 neue Sets und 2 neue Erfolge"]},
