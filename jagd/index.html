@@ -839,7 +839,7 @@ let wCd=0;function fireWeapon(){const w=weap();if(!w||wCd>0||paused)return;wCd=w
 function weapStep(dt){const w=weap(),b=$("weap");if(!w){b.style.display="none";return}b.style.display="block";$("weapI").textContent=w.ic;if(wCd>0)wCd=Math.max(0,wCd-dt);$("weapC").style.height=(wCd/w.ef.wc*100)+"%"}
 addEventListener("keydown",e=>{if(e.key.toLowerCase()==="f")fireWeapon()});
 // Aussehen: Hut, Brille, Flügel, Haut
-let lookG=null;function itApplyLook(){if(lookG){lookG.parent&&lookG.parent.remove(lookG)}lookG=new T.Group();F.head.add(lookG);const back=new T.Group();lookG.userData.back=back;F.B.add(back);
+let lookG=null;function itApplyLook(){if(lookG){lookG.parent&&lookG.parent.remove(lookG);const ob=lookG.userData.back;if(ob&&ob.parent)ob.parent.remove(ob)}lookG=new T.Group();F.head.add(lookG);const back=new T.Group();lookG.userData.back=back;F.B.add(back);
  const M=c=>new T.MeshStandardMaterial({color:c,roughness:.5,metalness:c===0xffd54a||c===0xffc928?.6:0});
  const hat=LVA[G.eq.hut]||G.eq.hut,br=G.eq.brille,rk=LVA[G.eq.ruecken]||G.eq.ruecken,skin=G.eq.skin;
  if(hat){const g=new T.Group();g.position.set(0,.33,-.02);lookG.add(g);
