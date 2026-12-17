@@ -1115,6 +1115,9 @@ const ACH=[];
  [[1,"Wochen-Held"],[4,"Monats-Held"],[12,"Jahreszeiten-Held"]].forEach(([g,n],i)=>A("h"+i,"🗓️",n,g+" Wochen-Ziel"+(g>1?"e":"")+" geschafft",()=>(G.wk&&G.wk.n)|0,g));
  [[1,"Fleißiger Frosch"],[7,"Treue Woche"],[30,"Monats-Treue"]].forEach(([g,n],i)=>A("d"+i,"📋",n,g===1?"Einen Tag alle Tagesaufgaben geschafft":g+" Tage Serie bei den Tagesaufgaben",()=>i?((G.dq&&G.dq.best)|0):((G.dq&&G.dq.tot)|0),g));
  [[1,"Relikt-Finder"],[5,"Relikt-Sammler"],[12,"Museums-Frosch"]].forEach(([g,n],i)=>A("y"+i,"💠",n,g+" Relikt"+(g>1?"e":"")+" gefunden",()=>relN(),g));
+ [[1,"Set-Sammler"],[3,"Set-Jäger"],[5,"Relikt-Kurator"]].forEach(([g,n],i)=>A("a"+i,"🏆",n,g===1?"Ein Relikt-Set komplett":g+" Relikt-Sets komplett",()=>RSET.filter(rsDone).length,g));
+ [[1,"Voll ausgebaut"],[5,"Talent-Profi"]].forEach(([g,n],i)=>A("u"+i,"🌟",n,g===1?"Ein Talent auf höchster Stufe":g+" Talente auf höchster Stufe",()=>TAL.filter(t=>TL(t[3])>=t[8]).length,g));
+ [[1,"Pfad-Vollender"]].forEach(([g,n],i)=>A("o"+i,"🛤️",n,"Einen ganzen Talent-Pfad voll ausgebaut",()=>[...new Set(TAL.map(t=>t[0]))].filter(k=>TAL.filter(t=>t[0]===k).every(t=>TL(t[3])>=t[8])).length,g));
  [[1,"Glitzer-Fund"],[25,"Splitter-Sammler"]].forEach(([g,n],i)=>A("z"+i,"✨",n,g+" Glitzer-Splitter gefunden",()=>G.shd|0,g))}
 const TITLES=[[0,"Kaulquappe"],[4,"Fliegen-Schnapper"],[8,"Zungen-Profi"],[13,"Berg-Fresser"],[18,"Fliegen-Meister"],[24,"Sumpf-König"],[30,"Legende vom Teich"],[ACH.length,"Unersättlich"]];
 function achN(){return ACH.filter(a=>G.ach[a.id]).length}
