@@ -30,6 +30,11 @@ var heap_lbl: Label
 var heap_bar: ProgressBar
 var toast_lbl: Label
 var snd_btn: Button
+var menu_btn: Button
+var menu_panel: PanelContainer
+var _code_edit: LineEdit
+var _sfx_btn: Button
+var _mus_btn: Button
 var shop_btn: Button
 var shop_panel: PanelContainer
 var shop_list: VBoxContainer
@@ -178,7 +183,19 @@ func _ready() -> void:
 	snd_btn.custom_minimum_size = Vector2(64, 60)
 	snd_btn.pressed.connect(_toggle_music)
 	root.add_child(snd_btn)
+
+	menu_btn = _button("", PAN, 20)
+	menu_btn.icon = icon_tex("menu")
+	menu_btn.expand_icon = true
+	menu_btn.add_theme_constant_override("icon_max_width", 36)
+	menu_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	menu_btn.position = Vector2(-338, 14)
+	menu_btn.custom_minimum_size = Vector2(64, 60)
+	menu_btn.pressed.connect(open_menu)
+	root.add_child(menu_btn)
+	_build_menu()
 	_apply_sound()
+	G.imported.connect(func(m): toast(m, 4.0); refresh())
 
 	# Hinweis unten
 	toast_lbl = _label("", 22)
@@ -236,6 +253,7 @@ func _build_shop() -> void:
 
 func open_shop() -> void:
 	S.play("tap")
+	menu_panel.visible = false
 	_fill_shop()
 	shop_panel.visible = true
 	_release_all()
@@ -293,6 +311,121 @@ func _fill_shop() -> void:
 				func(): _buy(G.buy_upgrade(u)))
 
 
+# ---------------------------------------------------------------- Menü
+
+func _dialog(title_txt: String, w := 600.0, h := 560.0) -> Array:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", _box(PAN2, 24, INK, 4))
+	p.set_anchors_preset(Control.PRESET_CENTER)
+	p.custom_minimum_size = Vector2(w, h)
+	p.position = Vector2(-w / 2, -h / 2)
+	p.visible = false
+	root.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	p.add_child(v)
+	var head := HBoxContainer.new()
+	v.add_child(head)
+	var title := _label(title_txt, 30, GOLD)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	var x := _button("X", Color("7a2b2b"), 24)
+	x.custom_minimum_size = Vector2(56, 52)
+	x.pressed.connect(func(): S.play("tap", 0.8); p.visible = false)
+	head.add_child(x)
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(sc)
+	var body := VBoxContainer.new()
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 10)
+	sc.add_child(body)
+	return [p, body]
+
+
+func _menu_btn(txt: String, icon_n: String, col: Color, cb: Callable) -> Button:
+	var b := _button(txt, col, 20)
+	b.icon = icon_tex(icon_n)
+	b.expand_icon = true
+	b.add_theme_constant_override("icon_max_width", 34)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.custom_minimum_size = Vector2(0, 60)
+	b.pressed.connect(cb)
+	return b
+
+
+func _build_menu() -> void:
+	var d := _dialog("Menü")
+	menu_panel = d[0]
+	var body: VBoxContainer = d[1]
+	body.add_child(_label("Ton", 20, GOLD))
+	_mus_btn = _menu_btn("", "sound", PAN, _toggle_music)
+	body.add_child(_mus_btn)
+	_sfx_btn = _menu_btn("", "sound", PAN, _toggle_sfx)
+	body.add_child(_sfx_btn)
+	body.add_child(_label("Spielstand", 20, GOLD))
+	var hint := _label("Spielstand aus der Web-Version holen: Im Web-Spiel Menü öffnen, „Spielstand-Link kopieren“ tippen, dann hier auf den grünen Knopf.", 16, CREAM.darkened(0.15))
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(hint)
+	body.add_child(_menu_btn("Web-Spielstand übernehmen", "folder", Color("2f7d3f"), func():
+		_import_result(G.import_from_clipboard())))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	body.add_child(row)
+	_code_edit = LineEdit.new()
+	_code_edit.placeholder_text = "oder Code hier einfügen …"
+	_code_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_code_edit.custom_minimum_size = Vector2(0, 56)
+	_code_edit.add_theme_font_size_override("font_size", 18)
+	_code_edit.add_theme_stylebox_override("normal", _box(Color(1, 1, 1, 0.08), 14, Color(CREAM, 0.3), 2))
+	_code_edit.add_theme_stylebox_override("focus", _box(Color(1, 1, 1, 0.12), 14, GOLD, 2))
+	_code_edit.add_theme_color_override("font_color", CREAM)
+	row.add_child(_code_edit)
+	var ok := _button("Übernehmen", Color("2f7d3f"), 18)
+	ok.custom_minimum_size = Vector2(150, 56)
+	ok.pressed.connect(func():
+		_import_result(G.import_code(_code_edit.text))
+		_code_edit.text = "")
+	row.add_child(ok)
+	body.add_child(_menu_btn("Spielstand-Code kopieren", "save", PAN, func():
+		DisplayServer.clipboard_set(G.export_code())
+		S.play("coin")
+		toast("Code kopiert – gut aufheben!", 2.4)))
+	body.add_child(_menu_btn("Letzte Übernahme rückgängig", "x", Color("5a3a2a"), func():
+		if G.undo_import():
+			S.play("buy")
+			toast("Alter Spielstand ist zurück.", 2.6)
+			refresh()
+		else:
+			S.play("bonk")
+			toast("Es gibt nichts rückgängig zu machen.", 2.4)))
+
+
+func _import_result(r: Dictionary) -> void:
+	if r.get("ok", false):
+		S.play("fanfare")
+		menu_panel.visible = false
+	else:
+		S.play("bonk")
+		toast(str(r.get("msg", "Das hat nicht geklappt.")), 3.5)
+
+
+func open_menu() -> void:
+	S.play("tap")
+	_apply_sound()
+	shop_panel.visible = false
+	menu_panel.visible = true
+	_release_all()
+
+
+func _toggle_sfx() -> void:
+	G.sfx_on = not G.sfx_on
+	_apply_sound()
+	S.play("tap")
+	G.touch()
+
+
 func _toggle_music() -> void:
 	G.music_on = not G.music_on
 	_apply_sound()
@@ -305,6 +438,9 @@ func _apply_sound() -> void:
 	S.set_music(G.music_on)
 	S.sfx_on = G.sfx_on
 	snd_btn.modulate = Color.WHITE if G.music_on else Color(1, 1, 1, 0.45)
+	if _mus_btn:
+		_mus_btn.text = "Musik: an" if G.music_on else "Musik: aus"
+		_sfx_btn.text = "Geräusche: an" if G.sfx_on else "Geräusche: aus"
 
 
 func _buy(ok: bool) -> void:
@@ -374,9 +510,12 @@ func _release_all() -> void:
 
 
 func _over_ui(p: Vector2) -> bool:
-	if shop_panel.visible:
+	if shop_panel.visible or menu_panel.visible:
 		return true
-	return shop_btn.get_global_rect().has_point(p) or snd_btn.get_global_rect().has_point(p)
+	for b in [shop_btn, snd_btn, menu_btn]:
+		if b.get_global_rect().has_point(p):
+			return true
+	return false
 
 
 func _input(event: InputEvent) -> void:
@@ -423,7 +562,7 @@ func _notification(what: int) -> void:
 
 
 func _draw_controls() -> void:
-	if shop_panel.visible:
+	if shop_panel.visible or menu_panel.visible:
 		return
 	var c := _joy_home() if _joy_id == -1 else _joy_center
 	var a := 0.45 if _joy_id == -1 else 0.85

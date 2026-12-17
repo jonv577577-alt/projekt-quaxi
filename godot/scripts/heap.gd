@@ -23,10 +23,24 @@ func _ready() -> void:
 	for v in full:
 		vol += v
 	flies_per_unit = G.HEAP_TOTAL / maxf(vol, 0.001)
+	load_from_state()
+	G.imported.connect(func(_m): load_from_state())
+
+
+## Höhen aus dem Spielstand holen. Fehlen sie (z. B. nach einer Übernahme aus der Web-Version),
+## wird der volle Berg passend zum Rest-Anteil G.heap_left / G.HEAP_TOTAL kleiner gemacht.
+func load_from_state() -> void:
+	var full := _initial_heights()
 	if G.heap_cells.size() == full.size():
 		h = G.heap_cells
 	else:
+		var f := clampf(G.heap_left / G.HEAP_TOTAL, 0.0, 1.0)
+		if f < 0.999:
+			for i in full.size():
+				full[i] *= f
 		h = full
+		G.heap_cells = h
+	_dirty = true
 	_rebuild()
 
 
