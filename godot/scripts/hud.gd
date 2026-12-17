@@ -33,6 +33,12 @@ var snd_btn: Button
 var menu_btn: Button
 var menu_panel: PanelContainer
 var lvl_lbl: Label
+var pearl_lbl: Label
+var _pearl_box: HBoxContainer
+var _rb_btn: Button
+var confirm_panel: PanelContainer
+var _confirm_lbl: Label
+var _confirm_cb: Callable
 var lvl_bar: ProgressBar
 var ach_panel: PanelContainer
 var _ach_body: VBoxContainer
@@ -170,7 +176,12 @@ func _ready() -> void:
 	heap_bar = _bar(Color("7dff8a"))
 	v.add_child(heap_bar)
 	lvl_lbl = _label("Level 1", 18, GOLD)
-	v.add_child(_icon_line("star", lvl_lbl, 26))
+	var lrow := _icon_line("star", lvl_lbl, 26)
+	lvl_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pearl_lbl = _label("0", 18, Color("c8f7ff"))
+	_pearl_box = _icon_line("pearl", pearl_lbl, 24)
+	lrow.add_child(_pearl_box)
+	v.add_child(lrow)
 	lvl_bar = _bar(GOLD)
 	lvl_bar.custom_minimum_size.y = 8
 	lvl_bar.max_value = 1.0
@@ -428,6 +439,8 @@ func _build_menu() -> void:
 	body.add_child(_sfx_btn)
 	body.add_child(_label("Fortschritt", 20, GOLD))
 	body.add_child(_menu_btn("Erfolge & Bestzeiten", "trophy", Color("6b4f1d"), open_ach))
+	_rb_btn = _menu_btn("Wiedergeburt", "herb", Color("2f6d5a"), _rebirth_ask)
+	body.add_child(_rb_btn)
 	body.add_child(_label("Spielstand", 20, GOLD))
 	var hint := _label("Spielstand aus der Web-Version holen: Im Web-Spiel Menü öffnen, „Spielstand-Link kopieren“ tippen, dann hier auf den grünen Knopf.", 16, CREAM.darkened(0.15))
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -567,6 +580,67 @@ func _fill_ach() -> void:
 		h.add_child(_icon("check" if done else "lock", 36))
 
 
+# ---------------------------------------------------------------- Rückfrage & Wiedergeburt
+
+func _build_confirm() -> void:
+	confirm_panel = PanelContainer.new()
+	confirm_panel.add_theme_stylebox_override("panel", _box(PAN2, 24, GOLD, 4))
+	confirm_panel.set_anchors_preset(Control.PRESET_CENTER)
+	confirm_panel.custom_minimum_size = Vector2(560, 300)
+	confirm_panel.position = Vector2(-280, -150)
+	confirm_panel.visible = false
+	root.add_child(confirm_panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 16)
+	confirm_panel.add_child(v)
+	_confirm_lbl = _label("", 20)
+	_confirm_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_confirm_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(_confirm_lbl)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	v.add_child(h)
+	var no := _button("Abbrechen", Color("7a2b2b"), 20)
+	no.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	no.custom_minimum_size.y = 60
+	no.pressed.connect(func(): S.play("tap", 0.8); confirm_panel.visible = false)
+	h.add_child(no)
+	var yes := _button("Ja", Color("2f7d3f"), 20)
+	yes.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	yes.custom_minimum_size.y = 60
+	yes.pressed.connect(func():
+		confirm_panel.visible = false
+		S.play("tap")
+		if _confirm_cb.is_valid():
+			_confirm_cb.call())
+	h.add_child(yes)
+
+
+func ask(txt: String, cb: Callable) -> void:
+	if confirm_panel == null:
+		_build_confirm()
+	_confirm_lbl.text = txt
+	_confirm_cb = cb
+	menu_panel.visible = false
+	shop_panel.visible = false
+	confirm_panel.visible = true
+	_release_all()
+
+
+func _rebirth_ask() -> void:
+	if G.rb_gain() < 1:
+		S.play("bonk")
+		return
+	ask(G.rb_info(), func():
+		ask("Ganz sicher? Das kann man nicht rückgängig machen.", func():
+			if G.rebirth():
+				S.play("fanfare", 0.9)
+				toast("Wiedergeburt! Jetzt %d Froschperlen." % G.rbp, 4.0)
+				refresh()
+			else:
+				S.play("bonk")))
+
+
 func _import_result(r: Dictionary) -> void:
 	if r.get("ok", false):
 		S.play("fanfare")
@@ -579,6 +653,9 @@ func _import_result(r: Dictionary) -> void:
 func open_menu() -> void:
 	S.play("tap")
 	_apply_sound()
+	var g: int = G.rb_gain() if G.has_method("rb_gain") else 0
+	_rb_btn.visible = g >= 1
+	_rb_btn.text = "Wiedergeburt (+%d Perlen)" % g
 	shop_panel.visible = false
 	ach_panel.visible = false
 	menu_panel.visible = true
@@ -629,6 +706,10 @@ static func fmt(n: float) -> String:
 
 func refresh() -> void:
 	coins_lbl.text = fmt(G.coins)
+	var rbp = G.get("rbp")
+	_pearl_box.visible = rbp != null and rbp > 0
+	if rbp != null:
+		pearl_lbl.text = str(rbp)
 	if G.get("lv"):
 		lvl_lbl.text = "Level %d" % G.lvl
 		lvl_bar.value = G.lv.frac()
@@ -679,7 +760,7 @@ func _release_all() -> void:
 
 
 func _over_ui(p: Vector2) -> bool:
-	if shop_panel.visible or menu_panel.visible or ach_panel.visible:
+	if shop_panel.visible or menu_panel.visible or ach_panel.visible or (confirm_panel and confirm_panel.visible):
 		return true
 	for b in [shop_btn, snd_btn, menu_btn]:
 		if b.get_global_rect().has_point(p):
@@ -731,7 +812,7 @@ func _notification(what: int) -> void:
 
 
 func _draw_controls() -> void:
-	if shop_panel.visible or menu_panel.visible or ach_panel.visible:
+	if shop_panel.visible or menu_panel.visible or ach_panel.visible or (confirm_panel and confirm_panel.visible):
 		return
 	var c := _joy_home() if _joy_id == -1 else _joy_center
 	var a := 0.45 if _joy_id == -1 else 0.85

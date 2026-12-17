@@ -61,3 +61,4 @@ Legende: [x] fertig · [~] angefangen · [ ] offen
 - [x] Erfolge-Fenster: Titel, Fortschritt, Bestzeit/Letzter Berg/Restzeit, Liste mit Balken; Toasts bei neuem Erfolg und Bestzeit
 - [x] Level-Anzeige mit Erfahrungsbalken; Meldungen bei Level-Aufstieg und Berg-Viertel
 - [x] Laden-Reiter „Talente“ nach Pfad gruppiert, Stufen-Balken, Sperrgrund; aktiver Reiter hervorgehoben; Symbol für „Schlauer Frosch“
+- [x] Wiedergeburt: Knopf im Menü (nur wenn Perlen möglich), zwei Rückfragen, Perlen-Anzeige neben dem Level, Berg baut sich neu auf

@@ -25,6 +25,7 @@ func _ready() -> void:
 	flies_per_unit = G.HEAP_TOTAL / maxf(vol, 0.001)
 	load_from_state()
 	G.imported.connect(func(_m): load_from_state())
+	G.reborn.connect(func(_g): load_from_state())
 
 
 ## Höhen aus dem Spielstand holen. Fehlen sie (z. B. nach einer Übernahme aus der Web-Version),
