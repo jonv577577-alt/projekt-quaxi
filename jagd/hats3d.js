@@ -72,7 +72,70 @@ function peaks(g){
   fl.forEach((s,i)=>{const k=(t*.35+i/6)%1,a=i*1.7+t*.4;s.position.set(Math.cos(a)*.33,.05+k*.55,Math.sin(a)*.33);s.scale.setScalar(Math.sin(k*Math.PI)+.01)})});
 }
 
-const BUILD={g4:nest,g8:peaks};
+// ---------- Meisterhut: edler Zylinder mit Goldband, Schnalle und Feder ----------
+function master(g){
+ const felt=std(0x1c1a2a,{roughness:.55}),satin=std(0x2a2640,{roughness:.3,metalness:.15}),gold=std(0xffcf4a,{metalness:.8,roughness:.25,emissive:0x3a2600});
+ const brim=new T.Mesh(new T.CylinderGeometry(.4,.4,.035,32),felt);brim.scale.z=.9;g.add(brim);
+ const curl=new T.Mesh(new T.TorusGeometry(.39,.025,8,40),felt);curl.rotation.x=Math.PI/2;curl.scale.y=.9;curl.position.y=.01;g.add(curl);
+ const crown=new T.Mesh(new T.CylinderGeometry(.235,.215,.46,28),satin);crown.position.y=.25;g.add(crown);
+ const top=new T.Mesh(new T.CylinderGeometry(.237,.237,.02,28),felt);top.position.y=.485;g.add(top);
+ const band=new T.Mesh(new T.CylinderGeometry(.222,.222,.085,28),gold);band.position.y=.08;g.add(band);
+ for(const y of[.04,.12]){const r=new T.Mesh(new T.TorusGeometry(.223,.008,6,32),std(0xfff1a8,{metalness:.9,roughness:.2}));r.rotation.x=Math.PI/2;r.position.y=y;g.add(r)}
+ const buck=new T.Group();buck.position.set(0,.08,.225);g.add(buck);
+ const fr=new T.Mesh(new T.TorusGeometry(.045,.012,6,4),gold);fr.rotation.z=Math.PI/4;buck.add(fr);
+ const gem=new T.Mesh(new T.OctahedronGeometry(.03,0),new T.MeshStandardMaterial({color:0xff3a5a,roughness:.1,metalness:.2,emissive:0x6a0012,emissiveIntensity:.6}));gem.position.z=.012;buck.add(gem);
+ const fe=new T.Group();fe.position.set(.17,.14,.1);fe.rotation.set(-.2,0,-.45);g.add(fe);
+ const vane=new T.Mesh(new T.SphereGeometry(.06,12,8),std(0xf4f0ff,{roughness:.7,side:T.DoubleSide}));vane.scale.set(.4,3.2,.1);vane.position.y=.19;fe.add(vane);
+ const tip=new T.Mesh(new T.SphereGeometry(.04,10,8),std(0xb47bff));tip.scale.set(.5,1.3,.15);tip.position.y=.36;fe.add(tip);
+ const shine=new T.Mesh(new T.PlaneGeometry(.04,.38),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.18}));shine.position.set(-.12,.27,.19);shine.rotation.y=-.5;g.add(shine);
+ ANIM.push(t=>{fe.rotation.z=-.45+Math.sin(t*2.4)*.07;gem.rotation.y=t*1.2});
+}
+// ---------- Feuerkrone: dunkler Eisenreif mit lodernden Flammenzacken ----------
+function fire(g){
+ const iron=std(0x2a1c18,{metalness:.6,roughness:.45}),ember=std(0xff6a1a,{emissive:0xff3a00,emissiveIntensity:.8,roughness:.4});
+ const ring=new T.Mesh(new T.CylinderGeometry(.27,.29,.12,28,1,true),Object.assign(iron.clone(),{side:T.DoubleSide}));ring.position.y=.06;g.add(ring);
+ const glowR=new T.Mesh(new T.TorusGeometry(.285,.018,6,40),ember);glowR.rotation.x=Math.PI/2;glowR.position.y=.005;g.add(glowR);
+ const fl=[],cols=[0xff3a1a,0xff8a1a,0xffd84a];
+ for(let i=0;i<7;i++){const a=i/7*TAU,big=i%2===0;const grp=new T.Group();grp.position.set(Math.cos(a)*.27,.11,Math.sin(a)*.27);g.add(grp);
+  for(let l=0;l<3;l++){const h=(big?.3:.2)*(1-l*.28),m=new T.Mesh(new T.ConeGeometry((big?.07:.05)*(1-l*.25),h,7),new T.MeshStandardMaterial({color:cols[l],emissive:cols[l],emissiveIntensity:.9-l*.15,transparent:true,opacity:.92-l*.1,roughness:.6}));m.position.y=h/2+l*.015;grp.add(m)}
+  fl.push([grp,a,big])}
+ const gem=new T.Mesh(new T.OctahedronGeometry(.045,0),new T.MeshStandardMaterial({color:0xffe14a,emissive:0xff7a00,emissiveIntensity:.9,roughness:.1}));gem.scale.y=1.3;gem.position.set(0,.06,.29);g.add(gem);
+ const light=new T.PointLight(0xff7a2a,.7,1.6);light.position.y=.3;g.add(light);
+ const sp=[];for(let i=0;i<8;i++){const s=new T.Mesh(new T.SphereGeometry(.014,6,4),new T.MeshBasicMaterial({color:0xffc04a}));g.add(s);sp.push(s)}
+ ANIM.push(t=>{fl.forEach(([grp,a,big],i)=>{const k=Math.sin(t*9+i*2.1)*.5+Math.sin(t*14.3+i)*.3;grp.scale.set(1-k*.08,1+k*.22,1-k*.08);grp.rotation.z=Math.sin(t*5+i)*.12});light.intensity=.6+Math.sin(t*13)*.15+Math.sin(t*7.7)*.1;gem.rotation.y=t;
+  sp.forEach((s,i)=>{const k=(t*.8+i/8)%1,a=i*2.4;s.position.set(Math.cos(a)*(.2+k*.08),.15+k*.55,Math.sin(a)*(.2+k*.08));s.scale.setScalar((1-k)*1.2+.01)})});
+}
+// ---------- Legenden-Krone: prächtige Krone mit Bögen, Hermelin, Edelsteinen und Strahlenkranz ----------
+function legend(g){
+ const gold=std(0xffd24a,{metalness:.85,roughness:.2,emissive:0x4a3000,emissiveIntensity:.5});
+ const velvet=std(0x8a1030,{roughness:.9});
+ const ermine=std(0xfaf7f0,{roughness:1});
+ const fur=new T.Mesh(new T.TorusGeometry(.29,.055,10,40),ermine);fur.rotation.x=Math.PI/2;fur.position.y=.03;g.add(fur);
+ for(let i=0;i<12;i++){const a=i/12*TAU;const d=new T.Mesh(new T.SphereGeometry(.014,6,4),std(0x111111));d.position.set(Math.cos(a)*.31,.06,Math.sin(a)*.31);g.add(d)}
+ const band=new T.Mesh(new T.CylinderGeometry(.27,.28,.12,32,1,true),Object.assign(gold.clone(),{side:T.DoubleSide}));band.position.y=.13;g.add(band);
+ const cap=new T.Mesh(new T.SphereGeometry(.25,24,12,0,TAU,0,Math.PI/2),velvet);cap.position.y=.17;cap.scale.y=.85;g.add(cap);
+ const gemC=[0xff2a4a,0x2a8aff,0x2ad46a,0xb04aff];
+ for(let i=0;i<8;i++){const a=i/8*TAU;
+  const gm=new T.Mesh(new T.OctahedronGeometry(.028,0),new T.MeshStandardMaterial({color:gemC[i%4],roughness:.05,metalness:.2,emissive:gemC[i%4],emissiveIntensity:.35}));gm.position.set(Math.cos(a)*.283,.13,Math.sin(a)*.283);g.add(gm);
+  const fleur=new T.Group();fleur.position.set(Math.cos(a)*.27,.2,Math.sin(a)*.27);fleur.rotation.y=-a+Math.PI/2;g.add(fleur);
+  const mid=new T.Mesh(new T.ConeGeometry(.035,.12,6),gold);mid.position.y=.06;fleur.add(mid);
+  for(const sd of[-1,1]){const pet=new T.Mesh(new T.SphereGeometry(.03,8,6),gold);pet.scale.set(1,.6,.5);pet.position.set(sd*.035,.035,0);fleur.add(pet)}
+  const pearl=new T.Mesh(new T.SphereGeometry(.018,8,6),std(0xffffff,{roughness:.15}));pearl.position.y=.135;fleur.add(pearl)}
+ // Bögen über der Haube
+ for(let i=0;i<4;i++){const arc=new T.Mesh(new T.TorusGeometry(.25,.016,6,24,Math.PI),gold);arc.position.y=.2;arc.rotation.y=i*Math.PI/4;arc.scale.y=1.05;g.add(arc)}
+ const orb=new T.Mesh(new T.SphereGeometry(.05,16,12),gold);orb.position.y=.48;g.add(orb);
+ const cross=new T.Group();cross.position.y=.55;g.add(cross);
+ const cv=new T.Mesh(new T.BoxGeometry(.022,.1,.022),gold);cross.add(cv);const ch=new T.Mesh(new T.BoxGeometry(.07,.022,.022),gold);ch.position.y=.015;cross.add(ch);
+ const big=new T.Mesh(new T.OctahedronGeometry(.045,0),new T.MeshStandardMaterial({color:0xfff0a0,roughness:.05,emissive:0xffc020,emissiveIntensity:.8}));big.scale.y=1.4;big.position.set(0,.16,.3);g.add(big);
+ // Strahlenkranz hinter der Krone
+ const halo=new T.Group();halo.position.set(0,.32,-.05);g.add(halo);
+ const rayM=new T.MeshBasicMaterial({color:0xffe68a,transparent:true,opacity:.35,depthWrite:false,side:T.DoubleSide});
+ for(let i=0;i<14;i++){const r=new T.Mesh(new T.PlaneGeometry(.03,.22),rayM);const a=i/14*TAU;r.position.set(Math.cos(a)*.42,Math.sin(a)*.42,0);r.rotation.z=a-Math.PI/2;halo.add(r)}
+ const light=new T.PointLight(0xffd86a,.5,1.5);light.position.y=.5;g.add(light);
+ ANIM.push(t=>{halo.rotation.z=t*.25;rayM.opacity=.25+Math.sin(t*2)*.1;big.rotation.y=t*.9;cross.rotation.y=Math.sin(t*.8)*.3;light.intensity=.4+Math.sin(t*2.5)*.15});
+}
+
+const BUILD={g4:nest,g8:peaks,l3:master,l5:fire,l9:legend};
 const orig=itApplyLook;
 function wrapped(){orig.apply(this,arguments);ANIM.length=0;
  try{const id=G&&G.eq&&G.eq.hut,fn=BUILD[id];if(!fn)return;const lg=QXJ.lookGet();if(!lg||!lg.children.length)return;
