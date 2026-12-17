@@ -43,7 +43,8 @@ Legende: [x] fertig · [~] angefangen · [ ] offen
 - [ ] Hüte, Brillen, Häute (Garderobe)
 - [ ] Begehbare Orte: Laden, Schmiede, Auftragsbrett, Glücksbrunnen, Pilz-Schrein, Angelsteg, Fallen-Garten, Museum
 - [ ] Tagesaufträge, Tagesbelohnung, Wochen-Ziel, Quaxis Pfad (100 Stationen)
-- [ ] Relikte, Geheim-Sammlung, Schätze im Berg, Goldener Schwarm, Ereignisse
+- [x] Ereignisse am Berg (sys/events.gd, G.evs): Waage-Glückstag ×1,5 Münzen, Zungen-Rausch ×2 Erfahrung; Talent Ereignis-Riecher (l1) – Leiste und Toasts fehlen noch
+- [ ] Relikte, Geheim-Sammlung, Schätze im Berg, Goldener Schwarm, weitere Ereignisse (Ei-Fieber, Relikt-Regen, Glitzer-Stunde)
 - [x] Erfolge (31, gleiche IDs wie Web, werden übernommen), Titel, Statistik, Bestzeiten pro Berg, Restzeit-Schätzung: Logik in scripts/sys/achievements.gd (G.ach) – Oberfläche fehlt noch
 - [x] Wiedergeburt (Froschperlen, +10 % Fliegen pro Bissen je Perle, wie im Web) in game_state.gd: G.rb_gain(), G.rebirth(), signal reborn – Knopf und Berg-Neuaufbau fehlen noch
 - [ ] Erste Schritte (Anleitung), Neuigkeiten

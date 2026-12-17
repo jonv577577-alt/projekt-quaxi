@@ -57,6 +57,7 @@ const UPGRADES := [
 ## Oberfläche: G.TALENTS, G.tal_level(id), G.tal_cost(t), G.tal_lock(t) -> "" oder Grund, G.buy_talent(t) -> bool
 const TALENTS := [
 	["wg", "Waage-Pfad", "w1", "Schwere Waage", "+3 % Münzen beim Wiegen pro Stufe", 2000, 1.35, 40, null],
+	["gl", "Glücks-Pfad", "l1", "Ereignis-Riecher", "Überraschungen kommen 2 % öfter pro Stufe", 2500, 1.4, 30, null],
 	["gl", "Glücks-Pfad", "l2", "Weiser Frosch", "+2 % Erfahrung pro Stufe", 3500, 1.38, 40, null],
 	["ms", "Meister-Pfad", "m1", "Meister-Zunge", "+2 % Fliegen pro Bissen pro Stufe", 1000000, 1.3, 50, null],
 ]
@@ -97,6 +98,10 @@ var lvl := 1
 var xp := 0
 var mt_q := 0
 var lv: Node
+## Ereignisse (Logik in scripts/sys/events.gd, erreichbar als G.evs)
+var ev: Dictionary = {}
+var evc: Dictionary = {}
+var evs: Node
 ## Roh-Spielstand aus der Web-Version (für spätere Systeme: Talente, Haustiere …)
 var web: Dictionary = {}
 
@@ -115,6 +120,10 @@ func _ready() -> void:
 	lv.name = "Lv"
 	lv.setup(self)
 	add_child(lv)
+	evs = preload("res://scripts/sys/events.gd").new()
+	evs.name = "Evs"
+	evs.setup(self)
+	add_child(evs)
 
 
 func _process(dt: float) -> void:
@@ -204,7 +213,7 @@ func xp_bite_mult() -> float:
 
 
 func xp_mult() -> float:
-	return 1.0 + 0.02 * tal_level("l2")
+	return (1.0 + 0.02 * tal_level("l2")) * (2.0 if evs and evs.is_on("xp") else 1.0)
 
 
 func tal_level(id: String) -> int:
@@ -248,7 +257,7 @@ func bag_cap() -> int:
 
 
 func coins_per_fly() -> float:
-	return 1.0 * (1.0 + 0.1 * up_level("magnet")) * (1.0 + 0.5 * mountains_done) * (1.0 + 0.03 * tal_level("w1"))
+	return 1.0 * (1.0 + 0.1 * up_level("magnet")) * (1.0 + 0.5 * mountains_done) * (1.0 + 0.03 * tal_level("w1")) * (1.5 if evs and evs.is_on("waage") else 1.0)
 
 
 func move_speed() -> float:
@@ -296,7 +305,7 @@ func to_dict() -> Dictionary:
 		"music_on": music_on, "sfx_on": sfx_on,
 		"ach_done": ach_done, "stats": stats,
 		"mt_best": mt_best, "mt_last": mt_last, "mt_run": mt_run,
-		"lvl": lvl, "xp": xp, "mt_q": mt_q,
+		"lvl": lvl, "xp": xp, "mt_q": mt_q, "ev": ev, "evc": evc,
 		"rbp": rbp, "rb": rb, "rb_cash": rb_cash, "mbest": mbest, "mountains_total": mountains_total,
 		"web": web,
 		"saved_at": Time.get_unix_time_from_system(),
@@ -368,6 +377,10 @@ func from_dict(d: Dictionary) -> void:
 	lvl = maxi(1, int(_num(d.get("lvl"), 1)))
 	xp = maxi(0, int(_num(d.get("xp"), 0)))
 	mt_q = clampi(int(_num(d.get("mt_q"), int(floor(heap_progress() * 4.0)))), 0, 3)
+	ev = _dict(d.get("ev"))
+	if not ev.is_empty():
+		ev = {"id": String(ev.get("id", "")), "end": _num(ev.get("end"), 0.0), "nxt": _num(ev.get("nxt"), play_time + 300.0), "n": int(_num(ev.get("n"), 0))}
+	evc = _dict(d.get("evc"))
 	rbp = maxi(0, int(_num(d.get("rbp"), 0)))
 	rb = maxi(0, int(_num(d.get("rb"), 0)))
 	mountains_total = maxi(mountains_done, int(_num(d.get("mountains_total"), mountains_done)))
