@@ -100,7 +100,7 @@ func progress(id: String) -> int:
 		"f": return g.caught
 		"b": return int(g.stats.get("bites", 0))
 		"t": return g.owned.size() - 1
-		"m": return g.mountains_done
+		"m": return g.mountains_total
 		"p": return int(g.play_time)
 		"w": return int(g.stats.get("loads", 0))
 		"u":

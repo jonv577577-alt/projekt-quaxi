@@ -45,7 +45,7 @@ Legende: [x] fertig · [~] angefangen · [ ] offen
 - [ ] Tagesaufträge, Tagesbelohnung, Wochen-Ziel, Quaxis Pfad (100 Stationen)
 - [ ] Relikte, Geheim-Sammlung, Schätze im Berg, Goldener Schwarm, Ereignisse
 - [x] Erfolge (31, gleiche IDs wie Web, werden übernommen), Titel, Statistik, Bestzeiten pro Berg, Restzeit-Schätzung: Logik in scripts/sys/achievements.gd (G.ach) – Oberfläche fehlt noch
-- [ ] Wiedergeburt (Froschperlen)
+- [x] Wiedergeburt (Froschperlen, +10 % Fliegen pro Bissen je Perle, wie im Web) in game_state.gd: G.rb_gain(), G.rebirth(), signal reborn – Knopf und Berg-Neuaufbau fehlen noch
 - [ ] Erste Schritte (Anleitung), Neuigkeiten
 - [x] Spielstand aus der Web-Version übernehmen: Logik fertig (G.import_code / G.import_from_clipboard, Code „QJ1.…“ oder Link mit #qj=), Knopf in der Oberfläche fehlt noch
 - [x] Speichern abgesichert: 5 ältere Stände (alle 5 Min.), Stand mit dem meisten Fortschritt gewinnt, Versionsnummer + Umwandlung alter Stände, kaputte Werte werden repariert, eigener Code „QG1.…“ zum Sichern

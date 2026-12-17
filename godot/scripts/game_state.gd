@@ -14,6 +14,8 @@ extends Node
 
 signal changed
 signal imported(msg: String)
+## Wiedergeburt: gain = neue Froschperlen. Danach Berg neu aufbauen (wie nach imported).
+signal reborn(gain: int)
 
 const SAVE_PATH := "user://quaxi_jagd.json"
 const BACKUP_PATH := "user://quaxi_jagd_backup.json"
@@ -68,6 +70,15 @@ var tool_idx: int = 0
 var owned: Dictionary = {"k0": true}
 var ups: Dictionary = {}
 var tal: Dictionary = {}
+## Wiedergeburt (wie im Web): Froschperlen = +10 % Fliegen pro Bissen, für immer.
+## Neue Perlen gibt es für jeden Berg über der bisherigen Bestmarke (mbest) hinaus.
+## Oberfläche: G.rb_gain() -> int, G.rebirth() -> bool, G.rbp, G.rb, G.rb_info() -> String
+var rbp := 0
+var rb := 0
+var rb_cash := 0
+var mbest := 0
+var mountains_total := 0
+var _last_md := -1
 var heap_left: float = HEAP_TOTAL
 var heap_cells: PackedFloat32Array = PackedFloat32Array()
 var mountains_done: int = 0
@@ -110,6 +121,11 @@ func _process(dt: float) -> void:
 	play_time += dt
 	_save_t += dt
 	_snap_t += dt
+	if _last_md >= 0 and mountains_done > _last_md:
+		mountains_total += mountains_done - _last_md
+		mbest = maxi(mbest, mountains_done)
+		touch()
+	_last_md = mountains_done
 	if _dirty and _save_t > 3.0:
 		save_game()
 
@@ -138,7 +154,48 @@ func tool_now() -> Array:
 
 
 func flies_per_bite() -> float:
-	return tool_now()[3] * (1.0 + 0.05 * up_level("count")) * (1.0 + 0.02 * tal_level("m1"))
+	return tool_now()[3] * (1.0 + 0.05 * up_level("count")) * (1.0 + 0.02 * tal_level("m1")) * (1.0 + 0.1 * rbp)
+
+
+func rb_gain() -> int:
+	return maxi(0, mbest - rb_cash)
+
+
+func rb_info() -> String:
+	return "Münzen, Werkzeuge und Upgrades starten neu, der Berg auch. Level, Erfolge, Talente und Bestzeiten bleiben. Du bekommst +%d Froschperle(n) = +%d %% Fliegen pro Bissen – für immer." % [rb_gain(), rb_gain() * 10]
+
+
+func rebirth() -> bool:
+	var gn := rb_gain()
+	if gn < 1:
+		return false
+	# Stand davor aufheben (wie im Web KEY_rb)
+	var f := FileAccess.open("user://quaxi_vor_wiedergeburt.json", FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(to_dict()))
+		f.close()
+	rbp += gn
+	rb += 1
+	rb_cash = mbest
+	coins = 0.0
+	owned = {"k0": true}
+	tool_idx = 0
+	ups = {}
+	bag = 0
+	mountains_done = 0
+	_last_md = 0
+	heap_left = HEAP_TOTAL
+	heap_cells = PackedFloat32Array()
+	mt_run = {}
+	mt_q = 0
+	if ach:
+		ach.resync()
+	if lv:
+		lv.resync()
+	touch()
+	save_game()
+	reborn.emit(gn)
+	return true
 
 
 ## Erfahrungs-Faktor für Bissen (Upgrade) und für alles (Talent)
@@ -240,6 +297,7 @@ func to_dict() -> Dictionary:
 		"ach_done": ach_done, "stats": stats,
 		"mt_best": mt_best, "mt_last": mt_last, "mt_run": mt_run,
 		"lvl": lvl, "xp": xp, "mt_q": mt_q,
+		"rbp": rbp, "rb": rb, "rb_cash": rb_cash, "mbest": mbest, "mountains_total": mountains_total,
 		"web": web,
 		"saved_at": Time.get_unix_time_from_system(),
 	}
@@ -310,6 +368,12 @@ func from_dict(d: Dictionary) -> void:
 	lvl = maxi(1, int(_num(d.get("lvl"), 1)))
 	xp = maxi(0, int(_num(d.get("xp"), 0)))
 	mt_q = clampi(int(_num(d.get("mt_q"), int(floor(heap_progress() * 4.0)))), 0, 3)
+	rbp = maxi(0, int(_num(d.get("rbp"), 0)))
+	rb = maxi(0, int(_num(d.get("rb"), 0)))
+	mountains_total = maxi(mountains_done, int(_num(d.get("mountains_total"), mountains_done)))
+	mbest = maxi(mountains_done, int(_num(d.get("mbest"), mountains_done)))
+	rb_cash = clampi(int(_num(d.get("rb_cash"), 0)), 0, mbest)
+	_last_md = mountains_done
 	# Beobachter neu ansetzen, sonst zählt ein geladener Stand als riesiger Bissen
 	if ach:
 		ach.resync()
@@ -370,8 +434,10 @@ static func _parse(txt: String) -> Dictionary:
 
 
 static func progress_of(d: Dictionary) -> float:
-	# Fortschritt wächst nur: Berge zählen am meisten, dann gefangene Fliegen
-	return float(d.get("mountains_done", 0)) * 1.0e12 + float(d.get("caught", 0))
+	# Fortschritt wächst nur: Wiedergeburten, dann Berge insgesamt, dann gefangene Fliegen
+	var md := float(d.get("mountains_done", 0))
+	var mt := maxf(md, float(d.get("mountains_total", md)))
+	return float(d.get("rb", 0)) * 1.0e15 + mt * 1.0e11 + float(d.get("caught", 0))
 
 
 func load_game() -> void:
@@ -518,7 +584,14 @@ func from_web(w: Dictionary) -> void:
 		u[k] = _num(wu.get(names[k]), 0.0)
 	d["ups"] = u
 	d["tal"] = _dict(w.get("tal"))
-	d["mountains_done"] = _num(w.get("mdone"), 0.0)
+	# Web: hp.n = Berg in diesem Leben, mdone = alle Berge, mbest = Bestmarke
+	var whp := _dict(w.get("hp"))
+	d["mountains_done"] = _num(whp.get("n"), 0.0)
+	d["mountains_total"] = _num(w.get("mdone"), 0.0)
+	d["mbest"] = _num(w.get("mbest"), 0.0)
+	d["rbp"] = _num(w.get("rbp"), 0.0)
+	d["rb"] = _num(w.get("rb"), 0.0)
+	d["rb_cash"] = _num(w.get("rbCash"), 0.0)
 	# Berg-Fortschritt anteilig übernehmen
 	var hp := _dict(w.get("hp"))
 	var tot := _num(hp.get("total"), 0.0)
