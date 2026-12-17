@@ -1032,6 +1032,15 @@ function drawGround(){chGen++;chBudget=3;const cx0=Math.floor(camX/CH),cx1=Math.
 function inView(x,y,m){return x>camX-m&&x<camX+VW+m&&y>camY-m&&y<camY+VH+m}
 function drawWaterFx(){// Strömung im Fluss
  X.save();X.setLineDash([18,46]);X.lineDashOffset=-T*70;X.strokeStyle="rgba(255,255,255,.32)";X.lineWidth=3;for(const L of[RIVER,CREEK]){if(L.x1<camX||L.x0>camX+VW||L.y1<camY||L.y0>camY+VH)continue;for(const off of[-.22,.18]){X.beginPath();let on=false;for(let i=0;i<L.p.length-1;i++){const a=L.p[i],b=L.p[i+1];if(!inView(a[0],a[1],120)){on=false;continue}const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l*L.w*off,ny=dx/l*L.w*off;if(!on){X.moveTo(a[0]+nx,a[1]+ny);on=true}X.lineTo(b[0]+nx,b[1]+ny)}X.stroke()}}X.restore();
+ // Uferwellen: zwei weiche Linien, die zum Ufer hin und zurück laufen
+ X.save();X.lineCap="round";for(const L of LAKES){if(L.bog||L.x1<camX||L.x0>camX+VW||L.y1<camY||L.y0>camY+VH)continue;const sp=L.sea?.9:1.3;
+  for(let w=0;w<2;w++){const ph=(T*sp*.25+w*.5)%1,ins=(L.sea?46:18)*(1-ph)+4,al=Math.sin(ph*Math.PI)*(L.sea?.55:.42);X.strokeStyle=`rgba(255,255,255,${al})`;X.lineWidth=L.sea?3:2.2;X.setLineDash(L.sea?[26,18]:[14,12]);X.lineDashOffset=-T*(L.sea?12:8)+w*20;X.beginPath();let on=false;
+   for(let i=0;i<=L.n;i++){const k=i%L.n,pt=L.pts[k];if(!inView(pt[0],pt[1],80)){on=false;continue}const a=k/L.n*TAU,r=L.rs[k]-ins-Math.sin(a*6+T*1.2+w)*3;const x=L.cx+Math.cos(a)*r,y=L.cy+Math.sin(a)*r;if(!on){X.moveTo(x,y);on=true}else X.lineTo(x,y)}X.stroke()}
+  // heller Uferrand
+  X.setLineDash([]);X.strokeStyle=`rgba(255,255,255,${L.sea?.35:.22})`;X.lineWidth=L.sea?5:3;X.beginPath();let on=false;for(let i=0;i<=L.n;i++){const k=i%L.n,pt=L.pts[k];if(!inView(pt[0],pt[1],80)){on=false;continue}const a=k/L.n*TAU,r=L.rs[k]-3;const x=L.cx+Math.cos(a)*r,y=L.cy+Math.sin(a)*r;if(!on){X.moveTo(x,y);on=true}else X.lineTo(x,y)}X.stroke()}
+ X.restore();
+ // Sonnenglanz auf großen Wasserflächen (tagsüber)
+ {const dk=1-nightK();if(dk>.2)for(const L of LAKES){if(L.bog||L.R<140||L.x1<camX||L.x0>camX+VW||L.y1<camY||L.y0>camY+VH)continue;const gx=L.cx-L.R*.25,gy=L.cy-L.R*.3;if(!inView(gx,gy,120))continue;X.save();X.globalAlpha=.5*dk;for(let j=0;j<7;j++){const ox=Math.sin(T*.7+j*1.9)*L.R*.18,oy=j*7-20,w=(18+hash(j+L.R)*30)*(0.6+.4*Math.sin(T*2.3+j));X.fillStyle="rgba(255,255,240,.55)";X.beginPath();X.ellipse(gx+ox,gy+oy,w,1.6,0,0,TAU);X.fill()}X.restore()}}
  for(const r of RIP){if(!inView(r.x,r.y,40))continue;const k=r.t/1.4;if(r.g){X.globalAlpha=Math.sin(k*Math.PI);X.fillStyle="#fff";star(r.x,r.y,4+k*3,1.2);X.fill();X.globalAlpha=1;continue}X.strokeStyle=`rgba(255,255,255,${.6*(1-k)})`;X.lineWidth=2;X.beginPath();X.ellipse(r.x,r.y,6+k*30,3+k*12,0,0,TAU);X.stroke()}
  for(const l of LILY){if(!inView(l.x,l.y,40))continue;const b=Math.sin(T*1.6+l.x)*1.5;bigLeaf(l.x,l.y+b,l.r,l.rot+Math.sin(T*.4+l.y)*.06,l.fl)}
  // Wasserfall
