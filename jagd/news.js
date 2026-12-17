@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:64,d:"17.12.",g:"jagd",t:"Willkommen zurück 👋",p:["Kommst du nach ein paar Stunden wieder, zeigt Quaxi dir kurz deine Serie, offene Tagesaufgaben und das Wochen-Ziel"]},
 {id:63,d:"17.12.",g:"jagd",t:"Zwei Hüte mit eigenem Look",p:["Nesthüter-Hut: echtes Vogelnest mit gesprenkelten Eiern, blauer Feder und einem neugierigen Küken","Gipfel-Krone: goldener Reif mit fünf Schneegipfeln, Eiskristallen, Edelweiß und leuchtendem Gipfelkristall"]},
 {id:62,d:"17.12.",g:"welt",t:"Funkelnde Effekte",p:["Level-Aufstieg mit goldener Lichtsäule und weichen Strahlen","Portale leuchten mit blauer Säule und Doppelspirale","Beim Platschen springt eine Wasserkrone hoch, Treffer knallen deutlicher","Gefangene Fliegen ploppen mit einem kleinen Stern"]},
 {id:61,d:"17.12.",g:"jagd",t:"Kleine Helfer",p:["Am „Mehr“-Knopf im Startmenü siehst du jetzt, wie viele Tagesaufgaben noch offen sind","Startet ein Ereignis und dir fehlt sein Relikt, sagt dir das Spiel Bescheid"]},

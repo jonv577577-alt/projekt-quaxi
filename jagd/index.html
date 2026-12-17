@@ -585,7 +585,7 @@ let hudT=0;
 let WARD=false;function showcase(dt){const a=frog.rotation.y,gy=groundH(frog.position.x,frog.position.z);const d=WARD?6.4:7,h=WARD?3.2:2.8;const want=new T.Vector3(frog.position.x+Math.sin(a+.35)*d,gy+h,frog.position.z+Math.cos(a+.35)*d);cam.position.lerp(want,Math.min(1,dt*4));camLook.lerp(new T.Vector3(frog.position.x,gy+(WARD?-.9:1.5),frog.position.z),Math.min(1,dt*5));cam.lookAt(camLook);const t=performance.now()/1000;F.B.scale.set(1+Math.sin(t*2.2)*.015,1-Math.sin(t*2.2)*.02,1);F.eyes.forEach(e=>{e.scale.y=(Math.sin(t*.7)>.985)?.15:1});shadowBlob.position.set(frog.position.x,gy+.03,frog.position.z);shadowBlob.scale.setScalar(1.6)}
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(started.no||WARD)showcase(dt);else if(!paused)step(dt);R.render(scene,cam);requestAnimationFrame(loop)}
 const started={no:true};
-$("mStart").onclick=()=>{ac();document.body.classList.remove("inmenu");$("menu").style.display="none";started.no=false;camPos.copy(cam.position);coach();offline();svGuard()};
+$("mStart").onclick=()=>{const _aw=WB_AW;WB_AW=0;ac();document.body.classList.remove("inmenu");$("menu").style.display="none";started.no=false;camPos.copy(cam.position);coach();offline();svGuard();setTimeout(()=>{try{wbToast(_aw)}catch(e){}},4500)};
 $("mMore").onclick=()=>$("mMoreBox").classList.toggle("on");
 $("mHelp2").onclick=()=>{G.tut=0;$("mStart").click()};
 function menuInfo(){$("mInfo").textContent="Level "+G.lvl+" · 🪙 "+fmt(G.coins)+" · 🏔️ Berg "+((G.hp?G.hp.n:0)+1);$("mIntro").style.display=G.caught>0?"none":"block";$("mStart").textContent=G.caught>0?"▶ Weiterspielen":"▶ Spielen"}
@@ -752,6 +752,12 @@ function dqHtml(){if(!G.dq)return"";const q=G.dq,st=dqStr();
  h+=q.t.map(t=>{const p=DQP.find(x=>x[0]===t.id);if(!p)return"";const v=Math.max(0,Math.min(t.g,p[3]()-t.b)),pc=Math.floor(v/t.g*100);
   return`<div class="up" style="border:1px solid ${t.ok?"#ffb35a":"rgba(255,179,90,.3)"}"><div class="ic">${p[1]}</div><div class="t"><b>${p[2].replace("{n}",fmt(t.g))}${t.ok?" ✔":""}</b><small>${t.ok?"Geschafft!":fmt(v)+" / "+fmt(t.g)}</small>${t.ok?"":`<div style="height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:5px"><div style="height:100%;width:${pc}%;border-radius:3px;background:#ffb35a"></div></div>`}</div></div>`}).join("");
  return h}
+/* Willkommen zurück: kurzer Überblick nach längerer Pause (Pause wird beim Laden gemessen, bevor das Auto-Speichern G.last erneuert) */
+let WB_AW=(Date.now()-(G.last||Date.now()))/1000;
+function wbToast(aw){if(!(aw>=4*3600)||G.caught<50)return;try{achCheck()}catch(e){}const p=[];const st=dqStr();if(st)p.push("🔥 Serie "+st+" Tag"+(st>1?"e":""));
+ if(G.dq){const o=G.dq.t.filter(t=>!t.ok).length;if(o)p.push("📋 "+o+" Tagesaufgabe"+(o>1?"n":"")+" offen")}
+ if(G.wk&&!G.wk.ok)p.push("🗓️ Wochen-Ziel "+Math.floor(Math.max(0,Math.min(1,(G.caught-G.wk.b)/G.wk.g))*100)+" %");
+ toast("👋 Willkommen zurück!"+(p.length?" "+p.join(" · "):""))}
 /* Wochen-Ziel (Belohnung: ein Relikt oder Erfahrung) + Hinweis auf offene Tagesaufgaben */
 function wkKey(){const d=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);return Math.floor((d+3)/7)}
 function wkCheck(){const k=wkKey();if(!G.wk||G.wk.w!==k){let F=1;try{F=toolNow().F}catch(e){}const v=Math.max(20000,F*15000)*(1-pab("wk"));const m=Math.pow(10,Math.max(3,Math.floor(Math.log10(v))-1));G.wk={w:k,b:G.caught,g:Math.round(v/m)*m,ok:0,n:(G.wk&&G.wk.n)|0};save()}
@@ -1436,7 +1442,7 @@ function spiderAnim(dt){const sp=STN&&STN.userData.spider;if(!sp||!sp.userData.l
 // Menüknopf für die Grafik
 {const s2=$("dMenu").querySelector(".sheet");const b=document.createElement("button");b.className="mb s";b.style.cssText="width:100%;margin-bottom:8px";const nm=["Auto","Niedrig","Mittel","Hoch"];
  const lab=()=>{b.textContent="🎨 Grafik: "+nm[G.gfx|0]+((G.gfx|0)?"":" ("+nm[gfxLvl()]+")")};lab();b.onclick=()=>{G.gfx=((G.gfx|0)+1)%4;if(!G.gfx)G.gfxA=0;gfxApply();lab();save()};s2.insertBefore(b,$("mSnd"));$("bMenu").addEventListener("click",lab)}
-window.QXJ={R,lookGet:()=>lookG,PAB,pab,petStar,pabTxt,wkCheck,wkKey,achBadge,dqCheck,dqNew,dqStr,dqY,DQP,REL,RELM,RELE,relRoll,relGive,relN,relSum,cldPush,cldPull,cldOn,cldCode,cldNew,svLinkF:()=>svLink(),TAL,TL,talCost,talLock,drawTal,drawUps,wRec,tdAdd,tdKey,rbGain,rbDo,toolNow,GLS,goalCheck,EV,evOn,evStart,evTick,svGuard,needleCheck,petB,eggStep,eggNeed,PETS,scene,STN:typeof STN!=="undefined"?STN:null,bagDrop,bagCap,heapTake,machStep,secGive,SECRET,MACH,STN,PK,dropPt,achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
+window.QXJ={R,wbToast,lookGet:()=>lookG,PAB,pab,petStar,pabTxt,wkCheck,wkKey,achBadge,dqCheck,dqNew,dqStr,dqY,DQP,REL,RELM,RELE,relRoll,relGive,relN,relSum,cldPush,cldPull,cldOn,cldCode,cldNew,svLinkF:()=>svLink(),TAL,TL,talCost,talLock,drawTal,drawUps,wRec,tdAdd,tdKey,rbGain,rbDo,toolNow,GLS,goalCheck,EV,evOn,evStart,evTick,svGuard,needleCheck,petB,eggStep,eggNeed,PETS,scene,STN:typeof STN!=="undefined"?STN:null,bagDrop,bagCap,heapTake,machStep,secGive,SECRET,MACH,STN,PK,dropPt,achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
 </script>
 <script src="chest3d.js"></script><script src="tools3d.js"></script><script src="places.js"></script>
 <script src="places2.js"></script><script src="qsync.js"></script><script src="hats3d.js"></script>
