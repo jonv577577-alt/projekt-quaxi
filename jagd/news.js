@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:102,d:"17.12.2026",g:"jagd",t:"🩺 Fehler-Melder",p:["Wenn im Spiel etwas abstürzt, erscheint oben ein roter Hinweis","Mach davon ein Foto – so können Fehler schnell behoben werden"]},
 {id:101,d:"17.12.2026",g:"jagd",t:"🛠️ Läden, Brunnen und Karte gehen wieder",p:["Fehler behoben: Nach der Garderobe blieben Karte, Steuerung und Orte manchmal versteckt","Ein Wächter passt jetzt auf, dass das nie wieder hängen bleibt","Im Begleiter-Nest siehst du jetzt das Talent deines Begleiters"]},
 {id:100,d:"17.12.2026",g:"jagd",t:"🎣 Angeln in 3D",p:["Wenn etwas anbeißt, springt der Fang in 3D aus dem Teich – mit Spritzern und Wellenringen","Jeder Fang hat ein eigenes Modell: Goldfisch, Riesen-Karpfen, Perle, Stiefel, Flaschenpost, Krone …","Er schwebt kurz groß vor dir mit Namensschild, seltene Fänge leuchten","Dann landet er bei Quaxi"]},
 {id:99,d:"17.12.2026",g:"jagd",t:"🛠️ Bestzeiten und Turbo vertragen sich",p:["Ein kleiner Fehler ist behoben: Maschinen-Turbo und Berg-Bestzeiten stören sich nicht mehr","Beides wird jetzt sicher getrennt gespeichert"]},
