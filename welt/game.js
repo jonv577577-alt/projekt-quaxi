@@ -26,7 +26,7 @@ function migrate(o){if(!o||(o.v|0)>=2)return o;try{if(!localStorage.getItem(KEY+
 let S;{const a=readKey(KEY),b=readKey(KEY+"_b");let best=a&&b?((b.ts||0)>(a.ts||0)?b:a):(a||b);
  const m=/[#&]qw=([A-Za-z0-9_-]+)/.exec(location.hash);if(m){try{const o=dec(m[1]);if(okSave(o)&&(!best||o.flies>=(best.flies|0)||confirm("Der Link hat weniger Fortschritt als dieses Gerät. Trotzdem übernehmen?")))best=o}catch(e){}history.replaceState(null,"",location.pathname)}
  best=migrate(best);S=Object.assign(JSON.parse(JSON.stringify(DEF)),best||{});for(const k in DEF)if(DEF[k]&&typeof DEF[k]==="object"&&(!S[k]||typeof S[k]!=="object"))S[k]=JSON.parse(JSON.stringify(DEF[k]))}
-let saveT=0,bakT=0;function save(){S.ts=Date.now();try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);if(Date.now()-bakT>20000){bakT=Date.now();localStorage.setItem(KEY+"_b",j)}}catch(e){}}
+let saveT=0,bakT=0;function save(){if(window.QSYNC_LOCK)return;S.ts=Date.now();try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);if(Date.now()-bakT>20000){bakT=Date.now();localStorage.setItem(KEY+"_b",j)}}catch(e){}}
 save();
 function saveLink(){save();return location.origin+location.pathname+"#qw="+enc(S)}
 
@@ -2197,6 +2197,28 @@ function showVerlies(){const d=limDay(),w=limWeek(),hd=limOwn(d),hw=limOwn(w);co
 {const tb=$("tbtns");if(tb&&!$("bArm")){const b=document.createElement("button");b.className="ib";b.id="bArm";b.setAttribute("aria-label","Ausrüstung");b.innerHTML=shieldSvg;tb.insertBefore(b,tb.firstChild);b.onclick=showArmor}}
 window.QR={S:()=>S,armRoll,armAdd,armCalc,armLooks,armPrev,showArmor,showRunen,showForge,showVerlies,limDay,limWeek,limGive,bookRoll,dgLoot,ASET,ENC,get AR(){return AR},setDirty:()=>{armDirty=1}};
 
+// ================= Online-Speicher (gleicher Code wie die Fliegenjagd) =================
+function cloudFmt(c){return String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/(.{5})(?=.)/g,"$1-")}
+function cloudAsk(x){return confirm("Im Online-Speicher liegt ein weiter fortgeschrittener Abenteuer-Spielstand ("+x.o.flies+" Fliegen, "+x.o.coins+" Münzen). Statt dem auf diesem Gerät ("+S.flies+" Fliegen) laden?")}
+function cloudStart(){if(!window.QSYNC)return;fogPack();save();QSYNC.check(cloudAsk)}
+setTimeout(cloudStart,1600);
+try{if(localStorage.getItem(KEY+"_rst")){localStorage.removeItem(KEY+"_rst");setTimeout(()=>banner("Spielstand geladen","Dein Abenteuer aus dem Online-Speicher ist da!","save"),1200)}}catch(e){}
+function showCloud(){if(!window.QSYNC){toast("Online-Speicher gerade nicht verfügbar.");return}const c=QSYNC.code();
+ let h=`<h2>${IC("save")} Online-Speicher</h2><div class="sub">Ein Code für <b>beide Spiele</b>: Fliegenjagd und Abenteuer. Auf einem neuen Gerät oder in der App auf dem Home-Bildschirm einfach diesen Code eingeben – dann ziehen beide Spielstände mit um.</div>`;
+ if(c){const t=QSYNC.lastOk?new Date(QSYNC.lastOk).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}):"";
+  h+=`<div class="card"><div class="ic">${IC("key")}</div><div class="b"><div class="t" style="font-size:20px;letter-spacing:1px;user-select:all;-webkit-user-select:all">${cloudFmt(c)}</div><div class="d">Dein Speicher-Code. Gut aufheben, z. B. als Foto oder Notiz.${t?" Zuletzt gesichert: "+t+" Uhr.":""}</div></div></div>
+  <button class="buy" id="clCp" style="width:100%;margin-top:6px">Code kopieren</button><button class="buy" id="clUp" style="width:100%;margin-top:6px">Jetzt sichern</button><button class="buy ghost" id="clIn" style="width:100%;margin-top:6px">Anderen Code eingeben</button>`}
+ else h+=`<button class="buy" id="clOn" style="width:100%;margin-top:6px">Online-Speicher einschalten</button><button class="buy ghost" id="clIn" style="width:100%;margin-top:6px">Ich habe schon einen Code</button>`;
+ openOv(h);
+ const b=id=>$(id);if(b("clCp"))b("clCp").onclick=async()=>{try{await navigator.clipboard.writeText(cloudFmt(c));toast("Code kopiert – gut aufheben!")}catch(e){prompt("Diesen Code aufheben:",cloudFmt(c))}};
+ if(b("clUp"))b("clUp").onclick=async()=>{fogPack();save();toast("Sichere …");const r=await QSYNC.check(cloudAsk);if(r==="pushed")toast(QSYNC.state==="ok"?"Gesichert!":"Gerade keine Verbindung – ich versuche es später nochmal.")};
+ if(b("clOn"))b("clOn").onclick=async()=>{QSYNC.setCode(QSYNC.newCode());fogPack();save();await QSYNC.check(cloudAsk);showCloud();toast("Online-Speicher ist an!")};
+ b("clIn").onclick=async()=>{const t=prompt("Speicher-Code eingeben (wie in der Fliegenjagd):");if(!t)return;const old=QSYNC.code();if(!QSYNC.setCode(t)){toast("Das ist kein gültiger Code.");return}
+  const x=await QSYNC.pull();if(!x){toast("Zu diesem Code ist noch kein Abenteuer gesichert. Die Fliegenjagd nutzt ihn ab jetzt auch.");fogPack();save();await QSYNC.check(cloudAsk);showCloud();return}
+  if(QSYNC.score(S)>=x.sc&&!confirm("Der gesicherte Stand hat weniger Fortschritt als dieses Gerät. Trotzdem laden?")){if(old)QSYNC.setCode(old);return}
+  if(QSYNC.score(S)<x.sc&&QSYNC.score(S)>=60&&!confirm("Spielstand mit "+x.o.flies+" Fliegen laden? Der jetzige wird ersetzt.")){if(old)QSYNC.setCode(old);return}
+  try{localStorage.setItem(KEY+"_rst","1")}catch(e){}QSYNC.apply(x.o)}}
+
 // ================= Läden und Menüs =================
 const hatIc=id=>({zauber:"galaxy",pilzkappe:"shroom",wikinger:"horn",kristall:"diam",heilig:"sun",sonne:"sun",feder:"wing",helm:"medal",krone:"crown",gaertner:"blossom",zylinder:"tophat",blume:"blossom",pirat:"tophat",mond:"moon",schatz:"chest"})[id]||"sun";
 function openBld(id){if(id==="brett")showMis();else if(id==="schule")showUps();else if(id==="laden")showHats();else if(id==="heim")showHeim();else if(id==="schreiner")showSchreiner();else if(id==="pilz")showPilz();else if(id==="stern")showAlbum();else if(id==="biber")showBiber();else if(id==="kontor")showShop();else if(id==="schmiede")showSchmiede();else if(id==="orakel")showOrakel();else if(id==="arena")showArena();else if(id==="runen")showRunen();else if(id==="verlies")showVerlies();
@@ -2244,6 +2266,7 @@ function showSecrets(){const has=s=>s.k==="gold"?S.gold[s.id]:s.k==="chest"?S.ch
  const its=Object.keys(ITEMS).filter(k=>S.it[k]);if(its.length)h+=its.map(k=>`<div class="card"><div class="ic">${IC(ITEMS[k].ic)}</div><div class="b"><div class="t">${ITEMS[k].n}</div><div class="d">${ITEMS[k].d}</div></div></div>`).join("");
  for(const s of SECRETS){const ok=has(s);h+=`<div class="card ${ok?"":"lock"}"><div class="ic">${ok?IC("okbox"):IC("qmark")}</div><div class="b"><div class="t">${ok?nm(s):"???"}</div><div class="d">${ok?"Gefunden!":S.hint[s.id]?HINTS[s.id]:"Noch nicht entdeckt"}</div></div></div>`}openOv(h)}
 function showMenu(){openOv(`<h2>${IC("menu")} Menü</h2><div class="sub">Fliegen: <b>${S.flies}</b> · Missionen: <b>${Object.keys(S.mis).length}/${MIS.length}</b> · Geheimnisse: <b>${secCount()}/${SECRETS.length}</b></div>
+ <div class="card" style="border-color:#8cdcff"><div class="ic">${IC("save")}</div><div class="b"><div class="t">Online-Speicher</div><div class="d">${window.QSYNC&&QSYNC.code()?"An · Code: "+cloudFmt(QSYNC.code()):"Aus – einschalten, damit nichts verloren geht"}</div></div><button class="buy" id="oC">${window.QSYNC&&QSYNC.code()?"Code":"Einschalten"}</button></div>
  <div class="card"><div class="ic">${IC("key")}</div><div class="b"><div class="t">Geheimnisse & Schätze</div><div class="d">Was du schon gefunden hast</div></div><button class="buy" id="oG">Ansehen</button></div>
  <div class="card"><div class="ic">${shieldSvg}</div><div class="b"><div class="t">Ausrüstung</div><div class="d">Rüstung anlegen, Zauberbücher ansehen</div></div><button class="buy" id="oA">Öffnen</button></div>
  <div class="card"><div class="ic">${IC("news")}</div><div class="b"><div class="t">Neuigkeiten</div><div class="d">Was ist neu im Spiel?</div></div><button class="buy" id="oN">Ansehen${window.QXNEWS&&QXNEWS.unseen()?" ("+QXNEWS.unseen()+")":""}</button></div>
@@ -2253,7 +2276,7 @@ function showMenu(){openOv(`<h2>${IC("menu")} Menü</h2><div class="sub">Fliegen
  <div class="card"><div class="ic">${IC("save")}</div><div class="b"><div class="t">Spielstand-Link</div><div class="d">Kopieren und gut aufheben (z. B. als Notiz). Damit holst du deinen Fortschritt auf jedem Gerät zurück.</div></div><button class="buy" id="oL">Kopieren</button></div>
  <div class="card"><div class="ic">${IC("key")}</div><div class="b"><div class="t">Link einfügen</div><div class="d">Einen gesicherten Spielstand wiederherstellen</div></div><button class="buy" id="oI">Einfügen</button></div>
  <div class="card"><div class="ic">${IC("pin")}</div><div class="b"><div class="t">Zum letzten Portal</div><div class="d">Falls du feststeckst</div></div><button class="buy" id="oR">Zurück</button></div>`);
- $("oG").onclick=showSecrets;const oA=$("oA");if(oA)oA.onclick=showArmor;$("oN").onclick=()=>{closeOv();if(window.QXNEWS){ovOpen=true;mvSet();QXNEWS.open(()=>{ovOpen=false;last=performance.now()})}};$("oS").onclick=()=>{S.snd=S.snd?0:1;ac();window.QXA&&QXA.setSfx(!!S.snd);save();showMenu()};$("oM").onclick=()=>{S.mus=S.mus?0:1;ac();if(window.QXA){QXA.setMusic(!!S.mus);if(S.mus)QXA.play()}save();showMenu()};$("oJ").onclick=()=>{fogPack();save();location.href="../jagd/"};$("oR").onclick=()=>{closeOv();respawn()};
+ $("oG").onclick=showSecrets;$("oC").onclick=showCloud;const oA=$("oA");if(oA)oA.onclick=showArmor;$("oN").onclick=()=>{closeOv();if(window.QXNEWS){ovOpen=true;mvSet();QXNEWS.open(()=>{ovOpen=false;last=performance.now()})}};$("oS").onclick=()=>{S.snd=S.snd?0:1;ac();window.QXA&&QXA.setSfx(!!S.snd);save();showMenu()};$("oM").onclick=()=>{S.mus=S.mus?0:1;ac();if(window.QXA){QXA.setMusic(!!S.mus);if(S.mus)QXA.play()}save();showMenu()};$("oJ").onclick=()=>{fogPack();save();location.href="../jagd/"};$("oR").onclick=()=>{closeOv();respawn()};
  $("oL").onclick=async()=>{fogPack();const l=saveLink();S.lsv=Date.now();save();try{await navigator.clipboard.writeText(l);toast("Spielstand-Link kopiert – gut aufheben!")}catch(e){prompt("Diesen Link kopieren und aufheben:",l)}};
  $("oI").onclick=()=>{const t=prompt("Spielstand-Link hier einfügen:");if(!t)return;const m=/qw=([A-Za-z0-9_-]+)/.exec(t);try{const o=m&&dec(m[1]);if(!okSave(o))throw 0;if(!confirm("Spielstand mit "+o.flies+" Fliegen und "+o.coins+" Münzen übernehmen? Der jetzige wird ersetzt."))return;const j=JSON.stringify(o);localStorage.setItem(KEY,j);localStorage.setItem(KEY+"_b",j);location.reload()}catch(e){toast("Dieser Link ist leider kein gültiger Spielstand.")}}}
 $("bMap").onclick=showMap;$("bShop").onclick=showShop;$("bShop").innerHTML=IC("shop");shopDot();$("bMenu").onclick=showMenu;
@@ -2268,7 +2291,7 @@ $("tPlay").onclick=()=>{ac();try{navigator.storage&&navigator.storage.persist&&n
 $("tJagd").onclick=()=>{location.href="../jagd/"};
 resize();if(S.mig||blockedSpawn(F.x,F.y)){F.x=S.cpx;F.y=S.cpy;delete S.mig}
 F.hp=maxHp();camX=F.x-VW/2;camY=F.y-VH/2;coinDraw();hpDraw();trkDraw();bufDraw();if(window.QXNEWS)QXNEWS.mount($("tNews"));
-addEventListener("pagehide",()=>{fogPack();save()});document.addEventListener("visibilitychange",()=>{if(document.hidden){fogPack();save()}});setInterval(()=>{if(started){if(fogDirty){fogDirty=0;fogPack()}save()}},10000);
+addEventListener("pagehide",()=>{fogPack();save();window.QSYNC&&QSYNC.push(false,true)});document.addEventListener("visibilitychange",()=>{if(document.hidden){fogPack();save();window.QSYNC&&QSYNC.push(false,true)}});setInterval(()=>{if(started){if(fogDirty){fogDirty=0;fogPack()}save()}},10000);
 if(Date.now()-(S.lsvR||0)>7*864e5&&(S.flies|0)>30){S.lsvR=Date.now();setTimeout(()=>toast("Tipp: Sichere deinen Fortschritt im Menü mit „Spielstand-Link“."),4000)}
 // Boden vorab zeichnen, damit der Start flüssig ist
 for(let cy=Math.floor(camY/CH)-1;cy<=Math.floor((camY+VH)/CH)+1;cy++)for(let cx=Math.floor(camX/CH)-1;cx<=Math.floor((camX+VW)/CH)+1;cx++)if(cx>=0&&cy>=0&&cx*CH<W&&cy*CH<H)chunk(cx,cy,true);
