@@ -82,6 +82,14 @@ static func fmt_time(sec: float) -> String:
 	return ("%d Std. %d Min." % [h, mi]) if h > 0 else ("%d Min." % mi)
 
 
+## nach Laden/Übernahme: Vergleichswerte neu setzen
+func resync() -> void:
+	_last_caught = -1
+	_last_mt = -1
+	_last_bag = 0
+	_eta.clear()
+
+
 func setup(g: Node) -> void:
 	_g = g
 

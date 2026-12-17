@@ -70,6 +70,11 @@ var mt_best := 0.0
 var mt_last := 0.0
 var mt_run: Dictionary = {}
 var ach: Node
+## Level & Erfahrung (Logik in scripts/sys/level.gd, erreichbar als G.lv)
+var lvl := 1
+var xp := 0
+var mt_q := 0
+var lv: Node
 ## Roh-Spielstand aus der Web-Version (für spätere Systeme: Talente, Haustiere …)
 var web: Dictionary = {}
 
@@ -84,6 +89,10 @@ func _ready() -> void:
 	ach.name = "Ach"
 	ach.setup(self)
 	add_child(ach)
+	lv = preload("res://scripts/sys/level.gd").new()
+	lv.name = "Lv"
+	lv.setup(self)
+	add_child(lv)
 
 
 func _process(dt: float) -> void:
@@ -178,6 +187,7 @@ func to_dict() -> Dictionary:
 		"music_on": music_on, "sfx_on": sfx_on,
 		"ach_done": ach_done, "stats": stats,
 		"mt_best": mt_best, "mt_last": mt_last, "mt_run": mt_run,
+		"lvl": lvl, "xp": xp, "mt_q": mt_q,
 		"web": web,
 		"saved_at": Time.get_unix_time_from_system(),
 	}
@@ -239,6 +249,14 @@ func from_dict(d: Dictionary) -> void:
 	mt_best = maxf(0.0, _num(d.get("mt_best"), 0.0))
 	mt_last = maxf(0.0, _num(d.get("mt_last"), 0.0))
 	mt_run = _dict(d.get("mt_run"))
+	lvl = maxi(1, int(_num(d.get("lvl"), 1)))
+	xp = maxi(0, int(_num(d.get("xp"), 0)))
+	mt_q = clampi(int(_num(d.get("mt_q"), int(floor(heap_progress() * 4.0)))), 0, 3)
+	# Beobachter neu ansetzen, sonst zählt ein geladener Stand als riesiger Bissen
+	if ach:
+		ach.resync()
+	if lv:
+		lv.resync()
 
 
 func save_game() -> void:
@@ -463,6 +481,8 @@ func from_web(w: Dictionary) -> void:
 		"loads": int(stats.get("loads", 0)),
 		"beat": maxi(int(stats.get("beat", 0)), int(_num(w.get("mtbI"), 0))),
 	}
+	d["lvl"] = maxi(lvl, int(_num(w.get("lvl"), 1)))
+	d["xp"] = int(_num(w.get("xp"), 0)) if int(_num(w.get("lvl"), 1)) >= lvl else xp
 	d["mt_best"] = mt_best
 	d["mt_last"] = mt_last
 	d["music_on"] = music_on

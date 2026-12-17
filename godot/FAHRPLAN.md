@@ -34,6 +34,7 @@ Legende: [x] fertig · [~] angefangen · [ ] offen
 
 ## 3. Inhalte aus der Web-Version
 - [ ] 50 Werkzeuge mit sichtbaren 3D-Modellen in Quaxis Hand
+- [x] Level & Erfahrung wie im Web (sys/level.gd, G.lv): Erfahrung für Bissen, Erfolge, Berg-Viertel und ganzen Berg; Web-Level wird übernommen – Anzeige fehlt noch
 - [ ] 8 Verbesserungen und 9 Talent-Pfade
 - [ ] 6 Welten und mehrere Berge (Doppelgipfel, Vulkan …) mit Bossen
 - [ ] 5 Maschinen rund um den Berg und Maschinen-Werkstatt mit Upgrades
