@@ -132,7 +132,13 @@ function ambInit(){
  // Bienen
  const bb=ctx.createBiquadFilter();bb.type="bandpass";bb.frequency.value=1100;bb.Q.value=2;AMB.bee=G(.0001,pan(ambBus,.3));bb.connect(AMB.bee);
  for(const f of[226,241,258]){const o=ctx.createOscillator();o.type="sawtooth";o.frequency.value=f;const am=G(.4,bb);const lf=ctx.createOscillator(),lg=G(.4);lf.frequency.value=3+Math.random()*4;lf.connect(lg);lg.connect(am.gain);o.connect(am);o.start();lf.start()}
- AMB.birdT=2;AMB.frogT=6;AMB.crT=1;AMB.dripT=1;AMB.chimeT=2;AMB.ps={heap:0,pond:0,wind:.5,night:0,birds:1,frogs:1,fall:0,bees:0,drip:0,chime:0}}
+ // Brandung (Meer)
+ const sf=ctx.createBiquadFilter();sf.type="lowpass";sf.frequency.value=600;AMB.sf=sf;AMB.surf=G(.0001,ambBus);sf.connect(AMB.surf);loopNoise(sf);
+ // Lava-Grollen
+ const lf2=ctx.createBiquadFilter();lf2.type="lowpass";lf2.frequency.value=140;AMB.lava=G(.0001,ambBus);lf2.connect(AMB.lava);loopNoise(lf2);
+ // Magisches Summen (Pilzhain, Kristall)
+ AMB.hum=G(.0001,ambBus);const hl=ctx.createBiquadFilter();hl.type="lowpass";hl.frequency.value=900;hl.connect(AMB.hum);for(const f of[220,277.2,329.6,440.5]){const o=ctx.createOscillator();o.type="triangle";o.frequency.value=f;const g=G(.25,hl);const lf=ctx.createOscillator(),lg=G(.2);lf.frequency.value=.1+Math.random()*.2;lf.connect(lg);lg.connect(g.gain);o.connect(g);o.start();lf.start()}
+ AMB.birdT=2;AMB.frogT=6;AMB.crT=1;AMB.dripT=1;AMB.chimeT=2;AMB.ps={heap:0,pond:0,wind:.5,night:0,birds:1,frogs:1,fall:0,bees:0,drip:0,chime:0,surf:0,gull:0,lava:0,rustle:0,hum:0};AMB.gullT=3;AMB.rusT=1;AMB.popT=1}
 function drip(t){const p=pan(ambBus,(Math.random()-.5)*1.6),g=G(0,p);env(g,t,.002,.05,.09);const o=osc("sine",900+Math.random()*500,t,t+.12,g);o.frequency.exponentialRampToValueAtTime(2400+Math.random()*800,t+.06)}
 function chime(t){const k=SONGS[M.song].root+24,sc=[0,2,4,7,9,12,14];for(let i=0;i<2+(Math.random()*3|0);i++)INS.bell(t+i*(.12+Math.random()*.2),k+sc[(Math.random()*sc.length)|0],.25,.4,pan(ambBus,(Math.random()-.5)*1.4))}
 function bird(t){const kind=(Math.random()*4)|0,p=pan(ambBus,(Math.random()-.5)*1.6),v=.04+Math.random()*.05;const n=kind===0?3+(Math.random()*4|0):kind===1?2:kind===2?6:4;let tt=t;
@@ -141,6 +147,9 @@ function bird(t){const kind=(Math.random()*4)|0,p=pan(ambBus,(Math.random()-.5)*
 function cricket(t,n){const p=pan(ambBus,(Math.random()-.5)*1.8),f=4200+Math.random()*900,v=.012*n;for(let k=0;k<3+(Math.random()*3|0);k++){const tt=t+k*.07,g=G(0,p);env(g,tt,.004,v,.035);osc("sine",f,tt,tt+.05,g)}}
 function owl(t){const p=pan(ambBus,(Math.random()-.5)*1.4);[[0,.35],[.5,.6]].forEach(([d,l])=>{const tt=t+d,g=G(0,p);g.gain.setValueAtTime(.0001,tt);g.gain.exponentialRampToValueAtTime(.035,tt+.06);g.gain.exponentialRampToValueAtTime(.0001,tt+l);const o=osc("sine",380,tt,tt+l+.05,g);o.frequency.exponentialRampToValueAtTime(330,tt+l)})}
 function farFrog(t){const p=pan(ambBus,(Math.random()-.5)*1.8);for(let k=0;k<2+(Math.random()*2|0);k++){const tt=t+k*.32,g=G(0,p),fl=ctx.createBiquadFilter();fl.type="lowpass";fl.frequency.value=700;fl.connect(g);env(g,tt,.02,.035,.16);const o=osc("sawtooth",130+Math.random()*30,tt,tt+.2,fl);o.frequency.exponentialRampToValueAtTime(95,tt+.15)}}
+function gull(t){const p=pan(ambBus,(Math.random()-.5)*1.6),n=1+(Math.random()*3|0);for(let i=0;i<n;i++){const tt=t+i*(.28+Math.random()*.15),g=G(0,p),f=1500+Math.random()*350,fl=ctx.createBiquadFilter();fl.type="bandpass";fl.frequency.value=2200;fl.Q.value=1.5;fl.connect(g);g.gain.setValueAtTime(.0001,tt);g.gain.exponentialRampToValueAtTime(.05,tt+.04);g.gain.exponentialRampToValueAtTime(.0001,tt+.32);const o=osc("sawtooth",f,tt,tt+.35,fl);o.frequency.setValueAtTime(f,tt);o.frequency.exponentialRampToValueAtTime(f*1.25,tt+.06);o.frequency.exponentialRampToValueAtTime(f*.62,tt+.3)}}
+function rustle(t,v){const p=pan(ambBus,(Math.random()-.5)*1.8);for(let k=0;k<3+(Math.random()*4|0);k++){const tt=t+k*(.04+Math.random()*.06),hp=ctx.createBiquadFilter();hp.type="bandpass";hp.frequency.value=3000+Math.random()*2500;hp.Q.value=.8;const g=G(0,p);hp.connect(g);env(g,tt,.005,.06*Math.min(1.2,v),.05+Math.random()*.08);noise(tt,.14,hp)}}
+function lavaPop(t){const p=pan(ambBus,(Math.random()-.5)*1.6),g=G(0,p);env(g,t,.004,.06,.18);const o=osc("sine",140+Math.random()*80,t,t+.22,g);o.frequency.exponentialRampToValueAtTime(55,t+.18)}
 function ambTick(){if(!ctx||ctx.state!=="running")return;const T=ctx.currentTime,P=AMB.ps;
  AMB.wg.gain.setTargetAtTime(.035+.03*Math.sin(T*.13)*Math.sin(T*.07)+.02*P.wind,T,1.2);AMB.wf.frequency.setTargetAtTime(380+160*Math.sin(T*.11),T,1.5);
  AMB.fg.gain.setTargetAtTime(.0001+.05*P.heap,T,.4);AMB.wag.gain.setTargetAtTime(.0001+.05*P.pond,T,.5);AMB.wa.frequency.setTargetAtTime(700+Math.random()*700,T,.1);
@@ -149,6 +158,11 @@ function ambTick(){if(!ctx||ctx.state!=="running")return;const T=ctx.currentTime
  if(P.chime>0){AMB.chimeT-=.25;if(AMB.chimeT<=0){AMB.chimeT=(4+Math.random()*7)/P.chime;chime(T+.02)}}
  AMB.birdT-=.25;if(AMB.birdT<=0){const bf=P.birds==null?1:P.birds;AMB.birdT=(2+Math.random()*7)/Math.max(.15,bf);if(Math.random()>P.night){if(bf>.05)bird(T+.05)}else if(Math.random()<.18)owl(T+.05)}
  if(P.night>.3){AMB.crT-=.25;if(AMB.crT<=0){AMB.crT=.5+Math.random()*1.5;cricket(T+.02,P.night)}}
+ {const sw=.5+.5*Math.sin(T*.85)*Math.sin(T*.31+1);AMB.surf.gain.setTargetAtTime(.0001+.09*(P.surf||0)*(.25+.75*sw),T,.6);AMB.sf.frequency.setTargetAtTime(350+500*sw,T,.6);
+  AMB.lava.gain.setTargetAtTime(.0001+.12*(P.lava||0),T,.8);AMB.hum.gain.setTargetAtTime(.0001+.022*(P.hum||0)*(.6+.4*Math.sin(T*.2)),T,1)}
+ if(P.gull>0){AMB.gullT-=.25;if(AMB.gullT<=0){AMB.gullT=(3+Math.random()*8)/P.gull;gull(T+.05)}}
+ if(P.rustle>0){AMB.rusT-=.25;if(AMB.rusT<=0){AMB.rusT=(.8+Math.random()*2.5)/P.rustle;rustle(T+.02,P.rustle)}}
+ if(P.lava>0){AMB.popT-=.25;if(AMB.popT<=0){AMB.popT=(.4+Math.random()*1.6)/P.lava;lavaPop(T+.02)}}
  AMB.frogT-=.25;if(AMB.frogT<=0){const ff=P.frogs==null?1:P.frogs;AMB.frogT=(6+Math.random()*12)/Math.max(.1,ff);if(ff>.05)farFrog(T+.05)}}
 // ---------- Effekte (passen zur Tonart des laufenden Songs) ----------
 function key(){return SONGS[M.song].root}
