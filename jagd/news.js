@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:92,d:"17.12.2026",g:"jagd",t:"⏱️ Neue Bestzeit-Erfolge",p:["Stoppuhr-Frosch: deine erste gemessene Berg-Zeit","Schneller als gestern: schlag deine eigene Bestzeit","Rekordjäger: schaffe das 5-mal"]},
 {id:91,d:"17.12.",g:"beide",t:"🪙 Münzregen & Reparatur",p:["Abenteuer: Bei Missionen, Truhen und anderen Belohnungen fliegen die Münzen sichtbar in deinen Zähler","Der Neuigkeiten-Knopf funktioniert wieder und kann nicht mehr hängen bleiben"]},
 {id:90,d:"17.12.2026",g:"jagd",t:"⏱️ Bestzeiten für jeden Berg",p:["Das Spiel misst jetzt, wie lange du für einen ganzen Berg brauchst","Schaffst du ihn schneller, gibt es eine Bestzeit-Meldung","Deine Bestzeit steht in der Berg-Auswahl","Zählt ab dem nächsten frisch begonnenen Berg"]},
 {id:89,d:"17.12.",g:"jagd",t:"🎩 Drei Hüte neu gestaltet",p:["Zauberhut: hoher, geknickter Spitzhut mit funkelnden Sternen und Mond","Einhorn-Horn: gedrehtes Perlmutt-Horn mit Goldspirale, Blüten und Glitzer","Weihnachtsmütze: weiche Mütze mit Plüschrand, Bommel und Glöckchen – sie wippt beim Laufen"]},
