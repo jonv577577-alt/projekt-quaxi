@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:90,d:"17.12.2026",g:"jagd",t:"⏱️ Bestzeiten für jeden Berg",p:["Das Spiel misst jetzt, wie lange du für einen ganzen Berg brauchst","Schaffst du ihn schneller, gibt es eine Bestzeit-Meldung","Deine Bestzeit steht in der Berg-Auswahl","Zählt ab dem nächsten frisch begonnenen Berg"]},
 {id:89,d:"17.12.",g:"jagd",t:"🎩 Drei Hüte neu gestaltet",p:["Zauberhut: hoher, geknickter Spitzhut mit funkelnden Sternen und Mond","Einhorn-Horn: gedrehtes Perlmutt-Horn mit Goldspirale, Blüten und Glitzer","Weihnachtsmütze: weiche Mütze mit Plüschrand, Bommel und Glöckchen – sie wippt beim Laufen"]},
 {id:88,d:"17.12.",g:"jagd",t:"💞 Begleiter-Freundschaft",p:["Je länger dein Begleiter mit dir unterwegs ist, desto besser wird eure Freundschaft","Jede Freundschafts-Stufe macht seine Fähigkeit 3 % stärker (bis Stufe 10)","2 neue Erfolge: Gute Freunde und Beste Freunde"]},
 {id:87,d:"17.12.",g:"welt",t:"🦋 Mehr Leben im Dorf",p:["Bunte Schmetterlinge flattern um den Dorfplatz und fliegen vor Quaxi davon","Vogelschwärme ziehen am Himmel vorbei, mit Schatten am Boden","Die Glut-Schmiede raucht und sprüht Funken"]},
