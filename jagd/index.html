@@ -1311,19 +1311,21 @@ function machStep(dt){if(!G.hp||G.hp.done)return;const {F}=toolNow();const rate=
 for(const m of MACH)if(G.mach[m[0]])machBuild(m[0]);
 {const _hs=heapStep;heapStep=function(dt){_hs(dt);try{pkStep(dt);bagStep(dt);machStep(dt)}catch(e){console.error(e)}}}
 /* Erste Schritte für neue Spieler: 3 kurze Aufträge mit Pfeil und Belohnung (Relikt + Level-Aufstieg) */
-const TUT=[["🏔️","Lauf zum Fliegenberg"],["👅","Tippe auf die Zunge: friss 10 Fliegen"],["🕸️","Bring deinen Sack zur Spinnen-Waage"]];
+const TUT=[["🏔️","Lauf zum Fliegenberg"],["👅","Tippe auf die Zunge: friss 10 Fliegen"],["🕸️","Bring deinen Sack zur Spinnen-Waage"],["🛒","Kauf dein erstes Werkzeug 🏪 oben rechts"]];
 if(G.tut==null)G.tut=(G.caught>0||G.lvl>1)?9:0;
 const tutArrow=new T.Mesh(new T.ConeGeometry(.3,.8,12),new T.MeshBasicMaterial({color:0x7dff8a}));tutArrow.rotation.x=Math.PI/2;const tutG=new T.Group();tutG.add(tutArrow);scene.add(tutG);tutG.visible=false;
-const tutEl=document.createElement("div");tutEl.id="tutPill";tutEl.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 132px);max-width:64vw;padding:7px 13px;border-radius:14px;background:rgba(20,70,40,.88);border:2px solid #7dff8a;color:#fff;font:800 13px system-ui;line-height:1.3;text-align:center;z-index:6;pointer-events:none;display:none;box-shadow:0 4px 14px rgba(0,0,0,.35)";document.body.appendChild(tutEl);
-function tutDone(){G.tut=9;tutEl.style.display="none";tutG.visible=false;toast("🎉 Erste Schritte geschafft! Hier ist deine Belohnung …");beep(523,.12,"triangle",.1);setTimeout(()=>beep(784,.2,"triangle",.1),140);
+const tutEl=document.createElement("div");tutEl.id="tutPill";tutEl.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 116px);max-width:58vw;padding:7px 13px;border-radius:14px;background:rgba(20,70,40,.88);border:2px solid #7dff8a;color:#fff;font:800 13px system-ui;line-height:1.3;text-align:center;z-index:6;pointer-events:none;display:none;box-shadow:0 4px 14px rgba(0,0,0,.35)";document.body.appendChild(tutEl);
+function tutReward(){toast("🎉 Super! Hier ist deine erste Belohnung …");beep(523,.12,"triangle",.1);setTimeout(()=>beep(784,.2,"triangle",.1),140);
  setTimeout(()=>{try{const r=REL.find(x=>x[0]==="r2");if(r&&!(G.rel||{})[r[0]])relGive(r)}catch(e){}},1600);
  setTimeout(()=>{try{addXp(Math.max(1,need(G.lvl)-(G.xp|0)))}catch(e){}save()},3800)}
+function tutDone(){G.tut=9;tutEl.style.display="none";tutG.visible=false;toast("🎉 Erste Schritte geschafft! Mit dem Werkzeug frisst Quaxi mehr Fliegen pro Bissen. Weiter so!");beep(523,.12,"triangle",.1);setTimeout(()=>beep(784,.2,"triangle",.1),140);try{addXp(Math.max(5,Math.round(need(G.lvl)*.5)))}catch(e){}save()}
 function tutStep(){if(G.tut==null||G.tut>=TUT.length||started.no){tutEl.style.display="none";tutG.visible=false;return}
  const k=G.tut;let tgt=null,ok=false,ex="";
  if(k===0){tgt={x:0,z:0};ok=Math.hypot(frog.position.x,frog.position.z)<HR+3}
  else if(k===1){const n=Math.min(10,G.caught|0);ex=" ("+n+"/10)";ok=n>=10}
  else if(k===2){tgt=G.bag>0?dropPt():null;ok=((G.wrec&&G.wrec.n)|0)>0||(G.wq&&G.wq.length>0)}
- if(ok){G.tut++;save();if(G.tut>=TUT.length){tutDone();return}beep(660,.1,"triangle",.09);toast("✅ Geschafft! Nächster Schritt: "+TUT[G.tut][1])}
+ else if(k===3){const it=ITEMS[0];ex=G.items[it[0]]?"":" ("+fmt(Math.min(it[4],Math.floor(G.coins)))+" / "+fmt(it[4])+" 🪙)";ok=ITEMS.some(r=>G.items[r[0]])}
+ if(ok){G.tut++;save();if(G.tut>=TUT.length){tutDone();return}beep(660,.1,"triangle",.09);if(G.tut===3){tutReward()}else toast("✅ Geschafft! Nächster Schritt: "+TUT[G.tut][1])}
  const t=TUT[G.tut],tx=`<span style="opacity:.75;font-size:11px">Erste Schritte ${G.tut+1}/${TUT.length}</span><br>${t[0]} ${t[1]}${G.tut===k?ex:""}`;if(tutEl.dataset.t!==tx){tutEl.dataset.t=tx;tutEl.innerHTML=tx}tutEl.style.display="";
  const fullArrow=G.bag>=bagCap();tutG.visible=!!tgt&&!fullArrow&&Math.hypot(frog.position.x-tgt.x,frog.position.z-tgt.z)>(k===0?HR+3:3);
  if(tutG.visible){const a=Math.atan2(tgt.x-frog.position.x,tgt.z-frog.position.z);tutG.position.set(frog.position.x+Math.sin(a)*2.2,frog.position.y+1.1+Math.sin(performance.now()/200)*.12,frog.position.z+Math.cos(a)*2.2);tutG.rotation.y=a}}
