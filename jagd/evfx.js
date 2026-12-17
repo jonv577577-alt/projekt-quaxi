@@ -1,7 +1,7 @@
 /* Quaxi – Ereignis-Effekte: Fanfare, große Einblendung, Musikwechsel, leuchtender Bildrand und schönere Ereignis-Leiste.
    Hört auf das Fenster-Ereignis "qxev" ({id,on}) aus der Spiel-Logik. */
 (function(){
-const COL={waage:["#ffd54a","#ff9a3c"],ei:["#fff2d2","#9fe0ff"],xp:["#b088ff","#ff86a8"]};
+const COL={waage:["#ffd54a","#ff9a3c"],ei:["#fff2d2","#9fe0ff"],xp:["#b088ff","#ff86a8"],relikt:["#7ae8ff","#c88aff"],glitzer:["#ffffff","#ff9ae6"]};
 const st=document.createElement("style");st.textContent=`
 #evBar{background:linear-gradient(90deg,#4a2a8a,#8a3a9a)!important;border:2.5px solid #ffd54a!important;border-radius:16px!important;padding:5px 14px!important;font:700 14px Fredoka,Nunito,sans-serif!important;box-shadow:0 3px 0 #2a1a0e,0 0 18px rgba(255,213,74,.55)!important;animation:evPulse 1.6s ease-in-out infinite}
 @keyframes evPulse{0%,100%{box-shadow:0 3px 0 #2a1a0e,0 0 10px rgba(255,213,74,.35)}50%{box-shadow:0 3px 0 #2a1a0e,0 0 26px rgba(255,213,74,.85)}}
