@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:58,d:"17.12.",g:"welt",t:"Tiere in den neuen Gebieten",x:"Im Herbstwald huschen Eichhörnchen, am Sonnenstrand kreisen und landen Möwen, im Leuchtpilz-Hain schweben Irrlichter, in den Kristallhöhen hoppeln Schneehasen und am Glutberg flitzen Feuersalamander. Sie sind scheu – wer sie trotzdem erwischt, entdeckt 5 neue Geheimnisse."},
 {id:57,d:"17.12.",g:"jagd",t:"Wochen-Ziel 🗓️",p:["Jede Woche ein großes Fliegen-Ziel – Belohnung: ein Relikt 💠","Am Erfolge-Knopf siehst du jetzt, wie viele Tagesaufgaben noch offen sind","3 neue Erfolge für Wochen-Helden"]},
 {id:56,d:"17.12.",g:"welt",t:"Schönere Truhen im Abenteuer",x:"Beim Öffnen quillt jetzt ein glitzernder Schatzhaufen aus Münzen und Edelsteinen aus der Truhe (die Königstruhe hat sogar eine Krone). Lichtstrahlen in der Farbe der Truhe, eine Druckwelle, ein heller Blitz und ein Funkenregen. Geschlossene Truhen funkeln leise vor sich hin. Auch die Truhen in der Gruft der Ahnen sind jetzt richtige Schatztruhen – auf Boss-Ebenen die königliche."},
 {id:55,d:"17.12.",g:"jagd",t:"2 neue Überraschungs-Ereignisse",p:["💠 Relikt-Regen: 60 Sekunden lang sind Relikte 5× so leicht zu finden","✨ Glitzer-Stunde: Splitter an der Waage 3× so oft","Jedes neue Ereignis hat sein eigenes Ereignis-Relikt: Regen-Kristall und Glitzer-Spiegel"]},
