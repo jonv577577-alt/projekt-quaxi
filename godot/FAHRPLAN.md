@@ -42,7 +42,8 @@ Legende: [x] fertig · [~] angefangen · [ ] offen
 - [ ] Begehbare Orte: Laden, Schmiede, Auftragsbrett, Glücksbrunnen, Pilz-Schrein, Angelsteg, Fallen-Garten, Museum
 - [ ] Tagesaufträge, Tagesbelohnung, Wochen-Ziel, Quaxis Pfad (100 Stationen)
 - [ ] Relikte, Geheim-Sammlung, Schätze im Berg, Goldener Schwarm, Ereignisse
-- [ ] Erfolge, Bestzeiten, Wiedergeburt (Froschperlen)
+- [x] Erfolge (31, gleiche IDs wie Web, werden übernommen), Titel, Statistik, Bestzeiten pro Berg, Restzeit-Schätzung: Logik in scripts/sys/achievements.gd (G.ach) – Oberfläche fehlt noch
+- [ ] Wiedergeburt (Froschperlen)
 - [ ] Erste Schritte (Anleitung), Neuigkeiten
 - [x] Spielstand aus der Web-Version übernehmen: Logik fertig (G.import_code / G.import_from_clipboard, Code „QJ1.…“ oder Link mit #qj=), Knopf in der Oberfläche fehlt noch
 - [x] Speichern abgesichert: 5 ältere Stände (alle 5 Min.), Stand mit dem meisten Fortschritt gewinnt, Versionsnummer + Umwandlung alter Stände, kaputte Werte werden repariert, eigener Code „QG1.…“ zum Sichern

@@ -63,6 +63,13 @@ var mountains_done: int = 0
 var play_time: float = 0.0
 var music_on := true
 var sfx_on := true
+## Erfolge & Statistik (Logik in scripts/sys/achievements.gd, erreichbar als G.ach)
+var ach_done: Dictionary = {}
+var stats: Dictionary = {}
+var mt_best := 0.0
+var mt_last := 0.0
+var mt_run: Dictionary = {}
+var ach: Node
 ## Roh-Spielstand aus der Web-Version (für spätere Systeme: Talente, Haustiere …)
 var web: Dictionary = {}
 
@@ -73,6 +80,10 @@ var _snap_t := 0.0
 
 func _ready() -> void:
 	load_game()
+	ach = preload("res://scripts/sys/achievements.gd").new()
+	ach.name = "Ach"
+	ach.setup(self)
+	add_child(ach)
 
 
 func _process(dt: float) -> void:
@@ -165,6 +176,9 @@ func to_dict() -> Dictionary:
 		"heap_left": heap_left, "heap_cells": Array(heap_cells),
 		"mountains_done": mountains_done, "play_time": play_time,
 		"music_on": music_on, "sfx_on": sfx_on,
+		"ach_done": ach_done, "stats": stats,
+		"mt_best": mt_best, "mt_last": mt_last, "mt_run": mt_run,
+		"web": web,
 		"saved_at": Time.get_unix_time_from_system(),
 	}
 
@@ -217,6 +231,14 @@ func from_dict(d: Dictionary) -> void:
 	music_on = bool(d.get("music_on", true))
 	sfx_on = bool(d.get("sfx_on", true))
 	web = _dict(d.get("web"))
+	ach_done = _dict(d.get("ach_done"))
+	stats = {}
+	var st := _dict(d.get("stats"))
+	for k in st:
+		stats[k] = maxi(0, int(_num(st[k], 0)))
+	mt_best = maxf(0.0, _num(d.get("mt_best"), 0.0))
+	mt_last = maxf(0.0, _num(d.get("mt_last"), 0.0))
+	mt_run = _dict(d.get("mt_run"))
 
 
 func save_game() -> void:
@@ -362,9 +384,24 @@ func _keep_pre_import() -> void:
 		f.close()
 
 
+## Nach Übernahme/Rückgängig gilt der neue Stand, auch wenn er weniger Fortschritt hat:
+## alte Sicherungen weg (der Stand davor liegt in PRE_IMPORT_PATH).
+func _clear_history() -> void:
+	var dir := DirAccess.open("user://")
+	if dir and dir.file_exists(BACKUP_PATH.get_file()):
+		dir.remove(BACKUP_PATH.get_file())
+	var sd := DirAccess.open(SNAP_DIR)
+	if sd:
+		for i in range(1, SNAP_COUNT + 1):
+			var f := "stand_%d.json" % i
+			if sd.file_exists(f):
+				sd.remove(f)
+
+
 func _after_import(msg: String) -> Dictionary:
 	touch()
 	save_game()
+	_clear_history()
 	imported.emit(msg)
 	return {"ok": true, "msg": msg}
 
@@ -376,6 +413,7 @@ func undo_import() -> bool:
 	from_dict(d)
 	touch()
 	save_game()
+	_clear_history()
 	return true
 
 
@@ -410,7 +448,23 @@ func from_web(w: Dictionary) -> void:
 	if tot > 0.0:
 		d["heap_left"] = HEAP_TOTAL * clampf(_num(hp.get("left"), tot) / tot, 0.0, 1.0)
 	d["heap_cells"] = []
-	d["play_time"] = play_time
+	var wst := _dict(w.get("st"))
+	d["play_time"] = maxf(play_time, _num(wst.get("play"), 0.0))
+	# Erfolge mit gleicher ID und Statistik mitnehmen
+	var wa := _dict(w.get("ach"))
+	var ad := ach_done.duplicate()
+	if ach:
+		for a in ach.LIST:
+			if wa.get(a["id"], false):
+				ad[a["id"]] = true
+	d["ach_done"] = ad
+	d["stats"] = {
+		"bites": maxi(int(stats.get("bites", 0)), int(_num(wst.get("bites"), 0))),
+		"loads": int(stats.get("loads", 0)),
+		"beat": maxi(int(stats.get("beat", 0)), int(_num(w.get("mtbI"), 0))),
+	}
+	d["mt_best"] = mt_best
+	d["mt_last"] = mt_last
 	d["music_on"] = music_on
 	d["sfx_on"] = sfx_on
 	d["web"] = w
