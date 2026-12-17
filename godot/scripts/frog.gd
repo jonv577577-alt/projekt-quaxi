@@ -18,6 +18,7 @@ var _tongue_target := Vector3.ZERO
 const GREEN := Color(0.36, 0.78, 0.35)
 const BELLY := Color(0.93, 0.95, 0.72)
 const INK := Color(0.13, 0.09, 0.06)
+const SKIN := preload("res://shaders/frog_skin.gdshader")
 
 
 func _mat(c: Color, rough := 0.45) -> StandardMaterial3D:
@@ -45,40 +46,104 @@ func _sphere(r: float, c: Color, parent: Node3D, pos := Vector3.ZERO, scl := Vec
 	return mi
 
 
+func _skin(parent: Node3D, r: float, pos: Vector3, scl: Vector3, spots := 1.0) -> MeshInstance3D:
+	var mi := _sphere(r, GREEN, parent, pos, scl)
+	var m := ShaderMaterial.new()
+	m.shader = SKIN
+	m.set_shader_parameter("spots", spots)
+	mi.material_override = m
+	return mi
+
+
+func _part(mesh: Mesh, c: Color, parent: Node3D, pos := Vector3.ZERO, rot := Vector3.ZERO, scl := Vector3.ONE, rough := 0.45) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.material_override = _mat(c, rough)
+	mi.position = pos
+	mi.rotation = rot
+	mi.scale = scl
+	parent.add_child(mi)
+	return mi
+
+
+## Fuß mit drei Zehen und Schwimmhaut
+func _foot(parent: Node3D, pos: Vector3, yaw: float, size := 1.0) -> void:
+	var f := Node3D.new()
+	f.position = pos
+	f.rotation.y = yaw
+	f.scale = Vector3.ONE * size
+	parent.add_child(f)
+	var web := CylinderMesh.new()
+	web.top_radius = 0.2
+	web.bottom_radius = 0.2
+	web.height = 0.03
+	web.radial_segments = 12
+	_part(web, Color(0.42, 0.78, 0.36), f, Vector3(0, 0, 0.1), Vector3.ZERO, Vector3(1.1, 1, 0.9))
+	for k in 3:
+		var a := (k - 1) * 0.55
+		var toe := Node3D.new()
+		toe.rotation.y = a
+		f.add_child(toe)
+		_sphere(0.05, Color(0.42, 0.78, 0.36), toe, Vector3(0, 0, 0.16), Vector3(1, 0.6, 2.2))
+		_sphere(0.055, Color(0.96, 0.85, 0.55), toe, Vector3(0, 0.005, 0.27))
+
+
 func _ready() -> void:
 	body = Node3D.new()
 	add_child(body)
-	# Körper und Bauch
-	_sphere(0.75, GREEN, body, Vector3(0, 0.62, 0), Vector3(1.0, 0.82, 1.1))
+	# Körper (Haut-Shader) und heller Bauch
+	_skin(body, 0.75, Vector3(0, 0.62, 0), Vector3(1.0, 0.82, 1.1))
+	_skin(body, 0.58, Vector3(0, 0.92, 0.3), Vector3(1.12, 0.72, 0.95), 0.6)
 	_sphere(0.6, BELLY, body, Vector3(0, 0.5, 0.28), Vector3(0.92, 0.7, 0.8))
-	# Flecken
-	for p in [Vector3(0.32, 1.0, -0.25), Vector3(-0.28, 0.95, -0.4), Vector3(0.05, 1.08, -0.05)]:
-		_sphere(0.11, Color(0.22, 0.55, 0.24), body, p, Vector3(1, 0.4, 1))
 	# Kehlsack
-	throat = _sphere(0.3, Color(0.98, 0.9, 0.65), body, Vector3(0, 0.38, 0.62), Vector3(1.1, 0.75, 0.7))
-	# Augen
+	throat = _sphere(0.3, Color(0.98, 0.9, 0.65), body, Vector3(0, 0.42, 0.62), Vector3(1.1, 0.75, 0.7))
+	# Lächeln: dunkler Bogen um die Schnauze
+	var smile := TorusMesh.new()
+	smile.inner_radius = 0.52
+	smile.outer_radius = 0.56
+	smile.rings = 32
+	smile.ring_segments = 6
+	_part(smile, INK, body, Vector3(0, 0.76, 0.32), Vector3(0.18, 0, 0), Vector3(0.97, 0.5, 0.97), 0.6)
+	# Nasenlöcher
+	for sx in [-1.0, 1.0]:
+		_sphere(0.035, INK, body, Vector3(0.11 * sx, 1.0, 0.84), Vector3(1, 0.6, 0.6))
+	# Augen mit goldener Iris
 	for sx in [-1.0, 1.0]:
 		var e := Node3D.new()
-		e.position = Vector3(0.33 * sx, 1.12, 0.32)
+		e.position = Vector3(0.36 * sx, 1.2, 0.36)
 		body.add_child(e)
-		_sphere(0.27, GREEN, e)
-		_sphere(0.2, Color.WHITE, e, Vector3(0, 0.04, 0.12))
-		_sphere(0.11, INK, e, Vector3(0, 0.05, 0.27))
-		_sphere(0.035, Color.WHITE, e, Vector3(0.04, 0.1, 0.36))
-		var lid := _sphere(0.285, GREEN, e, Vector3(0, 0.02, 0.0), Vector3(1, 0.05, 1))
+		_skin(e, 0.28, Vector3.ZERO, Vector3.ONE, 0.0)
+		_sphere(0.215, Color(1.0, 0.98, 0.92), e, Vector3(0, 0.04, 0.11))
+		_sphere(0.14, Color(0.95, 0.72, 0.2), e, Vector3(0, 0.05, 0.22), Vector3(1, 1, 0.6))
+		_sphere(0.09, INK, e, Vector3(0, 0.05, 0.29), Vector3(1.25, 0.9, 0.6))
+		var hl := _sphere(0.04, Color.WHITE, e, Vector3(0.05, 0.12, 0.34))
+		var hm: StandardMaterial3D = hl.material_override
+		hm.emission_enabled = true
+		hm.emission = Color(1, 1, 1) * 0.5
+		_sphere(0.018, Color.WHITE, e, Vector3(-0.04, 0.0, 0.34))
+		var lid := _sphere(0.295, GREEN.darkened(0.1), e, Vector3(0, 0.02, 0.0), Vector3(1, 0.05, 1))
 		lid.position.y = 0.2
 		lids.append(lid)
 		eyes.append(e)
 	# Bäckchen
 	for sx in [-1.0, 1.0]:
-		_sphere(0.1, Color(1.0, 0.6, 0.65), body, Vector3(0.48 * sx, 0.78, 0.5), Vector3(1, 0.6, 0.5))
-	# Beine
-	for p in [Vector3(-0.55, 0.2, 0.35), Vector3(0.55, 0.2, 0.35), Vector3(-0.6, 0.25, -0.45), Vector3(0.6, 0.25, -0.45)]:
+		_sphere(0.1, Color(1.0, 0.58, 0.65), body, Vector3(0.44 * sx, 0.84, 0.6), Vector3(1, 0.6, 0.45))
+	# Vorderbeine: Arm und Fuß
+	for sx in [-1.0, 1.0]:
 		var leg := Node3D.new()
-		leg.position = p
+		leg.position = Vector3(0.5 * sx, 0.32, 0.42)
 		body.add_child(leg)
-		_sphere(0.24, GREEN, leg, Vector3.ZERO, Vector3(1, 0.7, 1.3))
-		_sphere(0.16, Color(0.3, 0.68, 0.3), leg, Vector3(0, -0.14, 0.18), Vector3(1.4, 0.35, 1.2))
+		_skin(leg, 0.14, Vector3(0, 0.0, 0), Vector3(0.9, 1.6, 0.9), 0.0)
+		_foot(leg, Vector3(0.04 * sx, -0.26, 0.05), 0.25 * sx, 0.85)
+		legs.append(leg)
+	# Hinterbeine: Oberschenkel, eingeklappter Unterschenkel, großer Fuß
+	for sx in [-1.0, 1.0]:
+		var leg := Node3D.new()
+		leg.position = Vector3(0.62 * sx, 0.32, -0.35)
+		body.add_child(leg)
+		_skin(leg, 0.3, Vector3(0, 0.05, 0), Vector3(0.85, 0.75, 1.35))
+		_skin(leg, 0.13, Vector3(0.1 * sx, -0.15, 0.25), Vector3(1, 0.8, 2.2), 0.0)
+		_foot(leg, Vector3(0.12 * sx, -0.27, 0.42), 0.35 * sx, 1.15)
 		legs.append(leg)
 	# Zunge
 	tongue = MeshInstance3D.new()

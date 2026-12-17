@@ -20,7 +20,7 @@ Legende: [x] fertig · [~] angefangen · [ ] offen
 
 ## 2. Grafik – besser als die Web-Version
 - [x] Shader für den Fliegenberg (glänzende Fliegenkörper, Flügel-Schimmer, rote Augen, Glitzern)
-- [ ] Krater-Effekt beim Fressen
+- [x] Beim Fressen schwirren Fliegen aus dem Krater ins Maul
 - [x] Gras mit Wind (14 000 Halme), Wiesen-Shader mit Erdring um den Berg
 - [x] Blumen (4 Farben)
 - [ ] mehr Steine, Trampelpfade

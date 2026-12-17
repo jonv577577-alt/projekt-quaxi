@@ -462,11 +462,62 @@ func _bite() -> void:
 	G.bag += got
 	G.caught += got
 	_puff(tp)
+	_fly_stream(tp, mini(7, 2 + got / 4))
 	S.play("crunch", randf_range(0.9, 1.2), -3.0)
 	S.pulse(0.12)
 	if G.heap_left <= 0.0:
 		_mountain_done()
 	G.touch()
+
+
+var _fs_mesh: SphereMesh
+var _fs_wing: QuadMesh
+var _fs_mat: StandardMaterial3D
+var _fs_wmat: StandardMaterial3D
+
+
+## Kleine Fliegen schwirren aus dem Biss-Krater in Quaxis Maul
+func _fly_stream(from: Vector3, count: int) -> void:
+	if _fs_mesh == null:
+		_fs_mesh = SphereMesh.new()
+		_fs_mesh.radius = 0.07
+		_fs_mesh.height = 0.1
+		_fs_mesh.radial_segments = 8
+		_fs_mesh.rings = 4
+		_fs_mat = _mat(Color(0.08, 0.08, 0.1), 0.3)
+		_fs_wing = QuadMesh.new()
+		_fs_wing.size = Vector2(0.14, 0.08)
+		_fs_wmat = StandardMaterial3D.new()
+		_fs_wmat.albedo_color = Color(0.85, 0.95, 1.0, 0.6)
+		_fs_wmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_fs_wmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_fs_wmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	for i in count:
+		var f := MeshInstance3D.new()
+		f.mesh = _fs_mesh
+		f.material_override = _fs_mat
+		var w := MeshInstance3D.new()
+		w.mesh = _fs_wing
+		w.material_override = _fs_wmat
+		w.position.y = 0.05
+		w.rotation.x = -PI / 2
+		f.add_child(w)
+		add_child(f)
+		var start := from + Vector3(randf_range(-0.6, 0.6), randf_range(0.0, 0.3), randf_range(-0.6, 0.6))
+		f.position = start
+		var mid := start.lerp(frog.position, 0.5) + Vector3(randf_range(-0.6, 0.6), randf_range(0.8, 1.6), randf_range(-0.6, 0.6))
+		var tw := create_tween()
+		var dur := randf_range(0.28, 0.45)
+		tw.tween_method(func(k: float):
+			if not is_instance_valid(f):
+				return
+			var mouth := frog.global_transform * Vector3(0, 0.6, 0.7)
+			var a := start.lerp(mid, k)
+			var b := mid.lerp(mouth, k)
+			f.position = a.lerp(b, k)
+			w.scale.x = 0.4 + absf(sin(k * 40.0)) * 0.8
+			f.scale = Vector3.ONE * (1.0 - k * 0.6), 0.0, 1.0, dur).set_delay(i * 0.035)
+		tw.tween_callback(f.queue_free)
 
 
 func _puff(p: Vector3) -> void:
