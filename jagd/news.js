@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:76,d:"17.12.",g:"jagd",t:"⏳ Tempo-Anzeige für den Berg",p:["Unter Erfolge → Heute steht jetzt, wie lange der Berg bei deinem Tempo noch dauert","Gemessen wird über die letzten 10 Minuten","Die Tab-Leiste bleibt beim Scrollen sauber oben"]},
 {id:75,d:"17.12.",g:"welt",t:"Neue Klangkulissen",p:["Sonnenstrand und Küste: rauschende Brandung und kreischende Möwen","Glutberg: tiefes Lava-Grollen und blubbernde Blasen","Herbstwald: raschelndes Laub, Leuchtpilz-Hain und Kristallhöhen: leises, magisches Summen"]},
 {id:74,d:"17.12.",g:"jagd",t:"📑 Erfolge mit Tabs",p:["Das Erfolge-Fenster hat jetzt 4 Tabs: Heute, Ziele, Relikte, Erfolge","Viel weniger Scrollen","Unter Heute: Tagesaufgaben, Wochen-Ziel und deine Zahlen"]},
 {id:73,d:"17.12.",g:"jagd",t:"Echte Engelsflügel",p:["Die Engelsflügel (Level-Belohnung) sind jetzt gefiederte Schwingen mit goldenen Spitzen","Sie schlagen sanft, dazu schweben ein Lichtring und kleine Lichtfunken"]},
