@@ -153,6 +153,11 @@ function ambTick(){if(!ctx||ctx.state!=="running")return;const T=ctx.currentTime
 // ---------- Effekte (passen zur Tonart des laufenden Songs) ----------
 function key(){return SONGS[M.song].root}
 const FX={
+ thunder(near){if(!ctx)return;const t=ctx.currentTime,v=near?.5:.28;
+  const bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=near?1800:900;bp.Q.value=.7;const g0=G(0,sfxBus);bp.connect(g0);env(g0,t,.004,v*.7,near?.35:.2);noise(t,.4,bp);
+  const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(near?520:320,t);lp.frequency.exponentialRampToValueAtTime(90,t+2.6);const g=G(0,sfxBus);lp.connect(g);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.12);g.gain.exponentialRampToValueAtTime(v*.55,t+.7);g.gain.exponentialRampToValueAtTime(v*.7,t+1.1);g.gain.exponentialRampToValueAtTime(.0001,t+3);
+  for(let i=0;i<3;i++)noise(t+i*.95,1,lp);const g2=G(0,sfxBus);env(g2,t+.05,.08,v*.6,2.2);const o=osc("sine",52,t+.05,t+2.4,g2);o.frequency.exponentialRampToValueAtTime(34,t+2.3)},
  tone(f,d,type,vol){if(!ctx)return;const t=ctx.currentTime,g=G(0,sfxBus);let dst=g;if(type==="square"||type==="sawtooth"){const fl=ctx.createBiquadFilter();fl.type="lowpass";fl.frequency.value=Math.min(6000,f*4);fl.connect(g);dst=fl}
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.001,(vol||.12)*1.1),t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d+.05);const o=osc(type||"sine",f,t,t+d+.08,dst);o.frequency.exponentialRampToValueAtTime(f*1.18,t+d)},
  slurp(){if(!ctx)return;const t=ctx.currentTime;const bp=ctx.createBiquadFilter();bp.type="bandpass";bp.Q.value=3;bp.frequency.setValueAtTime(700,t);bp.frequency.exponentialRampToValueAtTime(2600,t+.09);const g=G(0,sfxBus);bp.connect(g);env(g,t,.005,.22,.1);noise(t,.14,bp);

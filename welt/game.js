@@ -751,7 +751,7 @@ function doAct(){const o=nearB;if(!o)return;const k=o.key;
  else if(k==="boss")bossStart();else if(o.r)raceStart(o.r);else if(o.id==="portal")showMap();else if(o.id)openBld(o.id)}
 // ================= Spielschleife =================
 let last=performance.now(),started=false,ovOpen=false;const paused=()=>ovOpen||!started;
-let zoneShown="",zoneT=0,actT=0,fogDirty=0,rainT=200+Math.random()*200,rain=0,rainOn=false;
+let zoneShown="",zoneT=0,actT=0,fogDirty=0,rainT=200+Math.random()*200,rain=0,rainOn=false,storm=0,boltT=0,boltAt=-9,boltS=null,rbowT=-999;
 const FOGN=90,FOG=new Uint8Array(FOGN*FOGN);if(S.fog&&S.fog.length===FOGN*FOGN)for(let i=0;i<FOG.length;i++)FOG[i]=S.fog.charCodeAt(i)===49?1:0;else if(S.fog&&S.fog.length===52*52)for(let j=0;j<52;j++)for(let i=0;i<52;i++)FOG[j*FOGN+i]=S.fog.charCodeAt(j*52+i)===49?1:0;else if(S.fog&&S.fog.length===72*72)for(let j=0;j<72;j++)for(let i=0;i<72;i++)FOG[j*FOGN+i]=S.fog.charCodeAt(j*72+i)===49?1:0;
 let fogCell=-1;function fogReveal(){const cx=Math.floor(F.x/100),cy=Math.floor(F.y/100),c=cy*FOGN+cx;if(c===fogCell)return;fogCell=c;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){if(i*i+j*j>18)continue;const x=cx+i,y=cy+j;if(x<0||y<0||x>=FOGN||y>=FOGN)continue;if(!FOG[y*FOGN+x]){FOG[y*FOGN+x]=1;fogDirty=1}}}
 function fogPack(){let s="";for(let i=0;i<FOG.length;i++)s+=FOG[i]?"1":"0";S.fog=s}
@@ -770,7 +770,7 @@ let holdT=0;function step(dt){T+=dt;chestFxStep(dt);critStep(dt);
  dqStep(dt);bossStep(dt);raceStep(dt);arStep(dt);armStep(dt);tongueStep(dt);flyStep(dt);enemyStep(dt);atmStep(dt);
  if(EV.on){EV.t-=dt;if(EV.t<=0){toast("Der Schwarm ist weitergezogen.");evEnd()}}else if(scene==="world"&&!BOSS.on&&!RACE.on){EV.next-=dt;if(EV.next<=0)evStart()}
  // Regen kommt und geht
- rainT-=dt;if(rainT<=0){rainOn=!rainOn;rainT=rainOn?50+Math.random()*40:240+Math.random()*260;if(rainOn&&scene==="world")toast("Es fängt an zu regnen – jetzt schwirren mehr Fliegen herum!")}rain+=((rainOn&&scene==="world"?1:0)-rain)*dt*.4;
+ rainT-=dt;if(rainT<=0){rainOn=!rainOn;rainT=rainOn?50+Math.random()*40:240+Math.random()*260;if(rainOn){storm=Math.random()<.35?1:0;boltT=6+Math.random()*6}else if(rain>.5&&scene==="world")rbowT=T;if(rainOn&&scene==="world")toast(storm?"Ein Gewitter zieht auf – Blitz und Donner!":"Es fängt an zu regnen – jetzt schwirren mehr Fliegen herum!")}weatherStep(dt);rain+=((rainOn&&scene==="world"?1:0)-rain)*dt*.4;
  if(comboT>0){comboT-=dt;if(comboT<=0)combo=0}
  holdT-=dt;if(IN.t&&!F.tng&&holdT<=0){if(tongueAuto(true))holdT=.12;else holdT=.05}
  for(const k in BUF)if(BUF[k]>0){BUF[k]-=dt;if(BUF[k]<=0){BUF[k]=0;bufDraw()}}if(Math.floor(T)!==Math.floor(T-dt))bufDraw();
@@ -1157,7 +1157,31 @@ function drawAtm(){for(const s of SMK){X.fillStyle=`rgba(235,235,240,${.5*(1-s.t
  if(scene==="world"){const[b1,b2,t]=biomeW(camX+VW/2,camY+VH/2);const gk=b1==="glut"?1-t:b2==="glut"?t:0;if(gk>.05){X.fillStyle=`rgba(255,90,30,${.07*gk})`;X.fillRect(camX,camY,VW,VH)}}
  // Nebel im Sumpf
  if(scene==="world"){const[b1,b2,t]=biomeW(camX+VW/2,camY+VH/2);const sk=b1==="sumpf"?1-t:b2==="sumpf"?t:0;if(sk>.05){const fs=fogSpr();X.globalAlpha=.22*sk;for(let i=0;i<7;i++){const x=camX+((i*311+T*12)%(VW+400))-200,y=camY+((i*197)%VH);X.drawImage(fs,x-220,y-220,440,440)}X.globalAlpha=1}}}
-function drawRain(){if(rain<.02)return;X.strokeStyle=`rgba(200,225,255,${.45*rain})`;X.lineWidth=1.4;X.beginPath();const n=Math.floor(90*rain);for(let i=0;i<n;i++){const x=(hash(i*3.3)*innerWidth+T*120*(1+hash(i)))%innerWidth,y=(hash(i*7.1)*innerHeight+T*900*(.8+hash(i*2)*.4))%innerHeight;X.moveTo(x,y);X.lineTo(x-5,y+16)}X.stroke();X.fillStyle=`rgba(40,60,90,${.12*rain})`;X.fillRect(0,0,innerWidth,innerHeight)}
+// Wetter: Gewitter, Blitze, Regenspritzer, Regenbogen
+const RSP=[];
+function weatherStep(dt){
+ if(rain>.3&&scene==="world"){const n=Math.floor(rain*(storm?7:4));for(let i=0;i<n&&RSP.length<90;i++){const x=Math.random()*innerWidth,y=Math.random()*innerHeight,wx=camX+x*VW/innerWidth,wy=camY+y*VH/innerHeight;if(!waterAt(wx,wy))RSP.push({x,y,t:0})}}
+ for(let i=RSP.length-1;i>=0;i--){RSP[i].t+=dt;if(RSP[i].t>.35)RSP.splice(i,1)}
+ if(storm&&rainOn&&rain>.6&&scene==="world"){boltT-=dt;if(boltT<=0){boltT=5+Math.random()*9;boltAt=T;const x0=innerWidth*(.15+Math.random()*.7),y1=innerHeight*(.35+Math.random()*.4);const pts=[[x0,-10]];let x=x0,y=-10;while(y<y1){y+=18+Math.random()*26;x+=(Math.random()-.5)*46;pts.push([x,y])}const br=[];for(let k=2;k<pts.length-2;k+=3)if(Math.random()<.5){let bx=pts[k][0],by=pts[k][1];const b=[[bx,by]],d=Math.random()<.5?-1:1;for(let j=0;j<4;j++){by+=14+Math.random()*16;bx+=d*(8+Math.random()*16);b.push([bx,by])}br.push(b)}boltS={pts,br};const near=Math.random()<.5;setTimeout(()=>{try{if(S.snd&&window.QXA&&QXA.ready&&QXA.FX.thunder)QXA.FX.thunder(near)}catch(e){}},near?150:900+Math.random()*700)}}
+ if(!rainOn)storm=Math.max(0,storm-dt*.1)}
+function boltPath(p){X.beginPath();X.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)X.lineTo(p[i][0],p[i][1])}
+function drawRain(){const W=innerWidth,H=innerHeight;
+ // Regenbogen nach einem kräftigen Schauer
+ const rb=T-rbowT;if(rb>0&&rb<45&&scene==="world"){const a=Math.min(1,rb/4,(45-rb)/8)*.28*(1-nightK()*.8);if(a>.01){X.save();X.globalAlpha=a;const R=Math.min(W*.62,H*1.05),cx=W*.6,cy=H*.18+R;const cols=["#ff4a4a","#ff9a3c","#ffe14a","#6ad86a","#4ab0ff","#6a5aff","#b06aff"];X.lineWidth=R*.022;for(let i=0;i<7;i++){X.strokeStyle=cols[i];X.beginPath();X.arc(cx,cy,R-i*X.lineWidth,Math.PI*1.08,Math.PI*1.92);X.stroke()}X.restore()}}
+ if(rain<.02)return;
+ const ang=storm?.42:.28,dk=storm?1.5:1;
+ // ferne, feine Tropfen
+ X.strokeStyle=`rgba(190,215,245,${.28*rain})`;X.lineWidth=1;X.beginPath();let n=Math.floor(70*rain*dk);for(let i=0;i<n;i++){const sp=700*(.8+hash(i*2.7)*.3),x=((hash(i*5.1)*W+T*sp*ang)%W+W)%W,y=(hash(i*9.3)*H+T*sp)%H;X.moveTo(x,y);X.lineTo(x-10*ang,y+10)}X.stroke();
+ // nahe, kräftige Tropfen mit hellem Kopf
+ X.strokeStyle=`rgba(215,235,255,${.55*rain})`;X.lineWidth=1.8;X.beginPath();n=Math.floor(60*rain*dk);for(let i=0;i<n;i++){const sp=1050*(.85+hash(i*1.9)*.3),x=((hash(i*3.3)*W+T*sp*ang)%W+W)%W,y=(hash(i*7.1)*H+T*sp)%H;X.moveTo(x,y);X.lineTo(x-24*ang,y+24)}X.stroke();
+ // Spritzer am Boden
+ X.strokeStyle=`rgba(225,240,255,${.6*rain})`;X.lineWidth=1.2;for(const s of RSP){const k=s.t/.35,r=2+k*7;X.globalAlpha=1-k;X.beginPath();X.ellipse(s.x,s.y,r,r*.4,0,0,TAU);X.stroke();if(k<.5){X.beginPath();X.moveTo(s.x-3,s.y-1);X.lineTo(s.x-5,s.y-6*(1-k));X.moveTo(s.x+3,s.y-1);X.lineTo(s.x+5,s.y-6*(1-k));X.stroke()}}X.globalAlpha=1;
+ // Abdunkeln, bei Gewitter stärker
+ X.fillStyle=`rgba(30,45,75,${(storm?.24:.12)*rain})`;X.fillRect(0,0,W,H);
+ // Blitz
+ const bt=T-boltAt;if(boltS&&bt<.5){const fl=bt<.08?1:bt<.14?.25:bt<.2?.8:Math.max(0,1-(bt-.2)/.3)*.5;X.fillStyle=`rgba(225,235,255,${.45*fl})`;X.fillRect(0,0,W,H);
+  X.save();X.lineCap="round";X.lineJoin="round";X.globalAlpha=Math.min(1,fl*1.4);X.strokeStyle="rgba(160,190,255,.55)";X.lineWidth=10;boltPath(boltS.pts);X.stroke();for(const b of boltS.br){X.lineWidth=5;boltPath(b);X.stroke()}
+  X.strokeStyle="#ffffff";X.lineWidth=3;boltPath(boltS.pts);X.stroke();X.lineWidth=1.5;for(const b of boltS.br){boltPath(b);X.stroke()}X.restore()}}
 // Licht und Dunkelheit (in kleiner Auflösung gerechnet), mit vorgezeichneten Lichtkreisen
 const GLC={};function glowSpr(col){if(GLC[col])return GLC[col];const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");const g=x.createRadialGradient(64,64,0,64,64,64);if(col==="hole"){g.addColorStop(0,"rgba(0,0,0,1)");g.addColorStop(.35,"rgba(0,0,0,.7)");g.addColorStop(.7,"rgba(0,0,0,.22)");g.addColorStop(1,"rgba(0,0,0,0)")}else{g.addColorStop(0,hexA(col,.2));g.addColorStop(.45,hexA(col,.06));g.addColorStop(1,hexA(col,0))}x.fillStyle=g;x.fillRect(0,0,128,128);GLC[col]=c;return c}
 let FOGS=null;function fogSpr(){if(FOGS)return FOGS;const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");const g=x.createRadialGradient(64,64,4,64,64,64);g.addColorStop(0,"rgba(225,240,230,1)");g.addColorStop(1,"rgba(225,240,230,0)");x.fillStyle=g;x.fillRect(0,0,128,128);FOGS=c;return c}
@@ -2543,5 +2567,5 @@ if(Date.now()-(S.lsvR||0)>7*864e5&&(S.flies|0)>30){S.lsvR=Date.now();setTimeout(
 // Boden vorab zeichnen, damit der Start flüssig ist
 for(let cy=Math.floor(camY/CH)-1;cy<=Math.floor((camY+VH)/CH)+1;cy++)for(let cx=Math.floor(camX/CH)-1;cx<=Math.floor((camX+VW)/CH)+1;cx++)if(cx>=0&&cy>=0&&cx*CH<W&&cy*CH<H)chunk(cx,cy,true);
 requestAnimationFrame(loop);
-window.QW={fxCatch,fxHurt,fxLevel,fxPortal,fxSplash,get combo(){return combo},set combo(v){combo=v},set comboT(v){comboT=v},showTalents,xpAdd,TL,lvlOf,TAL,talFree,crP,S,F,step,draw,showMis,dqInit,DQP,WASP,PIKE,FLY,MIS,misCheck,respawn,showMap,EV,evStart,BOSS,bossStart,RACE,RACES,raceStart,ARENA,ARENA_SPOT,IN,PORT,BLD,DIGS,CHESTS,GOLD,FRAGS,SPEC,TAD,LAKES,LILYBIG,WELL,CAVE,blocked,waterAt,biomeAt,travel,doAct,findAct,get nearB(){return nearB},get scene(){return scene},set scene(v){scene=v},enterCave,chunk,CHUNK,openChest,save,secCount,nightK,tongueAt,tongueAuto,get cam(){return[camX,camY,VW,VH,SC]},WASP,PIKE,FOG};
+window.QW={wx(st){rainOn=true;rain=1;storm=st;boltT=0;rainT=999},rbow(){rainOn=false;rain=0;storm=0;rbowT=T-5},fxCatch,fxHurt,fxLevel,fxPortal,fxSplash,get combo(){return combo},set combo(v){combo=v},set comboT(v){comboT=v},showTalents,xpAdd,TL,lvlOf,TAL,talFree,crP,S,F,step,draw,showMis,dqInit,DQP,WASP,PIKE,FLY,MIS,misCheck,respawn,showMap,EV,evStart,BOSS,bossStart,RACE,RACES,raceStart,ARENA,ARENA_SPOT,IN,PORT,BLD,DIGS,CHESTS,GOLD,FRAGS,SPEC,TAD,LAKES,LILYBIG,WELL,CAVE,blocked,waterAt,biomeAt,travel,doAct,findAct,get nearB(){return nearB},get scene(){return scene},set scene(v){scene=v},enterCave,chunk,CHUNK,openChest,save,secCount,nightK,tongueAt,tongueAuto,get cam(){return[camX,camY,VW,VH,SC]},WASP,PIKE,FOG};
 })();
