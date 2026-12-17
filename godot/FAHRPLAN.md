@@ -1,0 +1,43 @@
+# Fahrplan: Godot-Fassung auf den Stand der Web-Version bringen – und besser machen
+
+Ziel des Nutzers (17.12.2026): „Bau so lange dran, bis wir den gleichen Stand haben wie das jetzige Spiel,
+nur viel, viel besser und detaillierter.“ Die Web-Version (`jagd/`) bleibt so lange online.
+
+Legende: [x] fertig · [~] angefangen · [ ] offen
+
+## 1. Grundlage
+- [x] Projekt für Godot 4.4 / Xogot, Mobile-Renderer, Querformat
+- [x] Sicheres Speichern (Zwischendatei, Sicherungskopie, Speichern beim Wechsel in den Hintergrund)
+- [x] Mehrfinger-Steuerung: Joystick, Kamera drehen, Zunge halten
+- [x] Fliegenberg als Höhenfeld, wird beim Fressen abgetragen
+- [x] Sack, Spinnen-Waage, Münzen, Laden (Werkzeuge, Verbesserungen)
+- [ ] Eigene Symbole (SVG) statt Text, eigene Schrift (Fredoka), Ton und Musik
+
+## 2. Grafik – besser als die Web-Version
+- [ ] Shader für den Fliegenberg (glänzende Fliegenkörper, Flügel-Glitzern, Krater beim Fressen)
+- [ ] Gras-Shader mit Wind, Blumen, Steine, Trampelpfade
+- [ ] Wasser-Shader für den Teich (Wellen, Spiegelung, Seerosen)
+- [ ] Quaxi detaillierter: glatte Haut, Animationen (Hüpfen, Landen, Zunge, Jubeln, Schlafen)
+- [ ] Spinne an der Waage mit Netz und Animation
+- [ ] Tag/Nacht, Wetter, Glühwürmchen, Licht und Schatten
+- [ ] Partikel: Fliegen-Schwärme, Münz-Regen, Staub, Funken
+
+## 3. Inhalte aus der Web-Version
+- [ ] 50 Werkzeuge mit sichtbaren 3D-Modellen in Quaxis Hand
+- [ ] 8 Verbesserungen und 9 Talent-Pfade
+- [ ] 6 Welten und mehrere Berge (Doppelgipfel, Vulkan …) mit Bossen
+- [ ] 5 Maschinen rund um den Berg und Maschinen-Werkstatt mit Upgrades
+- [ ] 6 Begleiter mit Talenten, Nest und Eier, Freundschaft, Leckerli
+- [ ] Hüte, Brillen, Häute (Garderobe)
+- [ ] Begehbare Orte: Laden, Schmiede, Auftragsbrett, Glücksbrunnen, Pilz-Schrein, Angelsteg, Fallen-Garten, Museum
+- [ ] Tagesaufträge, Tagesbelohnung, Wochen-Ziel, Quaxis Pfad (100 Stationen)
+- [ ] Relikte, Geheim-Sammlung, Schätze im Berg, Goldener Schwarm, Ereignisse
+- [ ] Erfolge, Bestzeiten, Wiedergeburt (Froschperlen)
+- [ ] Erste Schritte (Anleitung), Neuigkeiten
+- [ ] Spielstand aus der Web-Version übernehmen (Spieler-Code / Datei)
+
+## 4. Neu und besser als vorher
+- [ ] Kombo und „Fieber“ beim schnellen Fressen
+- [ ] Seltene goldene Nadel im Berg
+- [ ] Meilensteine bei 10/25/50/75 % des Berges
+- [ ] Haptik (Vibration) auf dem Handy
