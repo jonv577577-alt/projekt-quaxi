@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:99,d:"17.12.2026",g:"jagd",t:"🛠️ Bestzeiten und Turbo vertragen sich",p:["Ein kleiner Fehler ist behoben: Maschinen-Turbo und Berg-Bestzeiten stören sich nicht mehr","Beides wird jetzt sicher getrennt gespeichert"]},
 {id:98,d:"17.12.2026",g:"jagd",t:"🐞 Begleiter-Talente & Pfad 2.0",p:["Jeder Begleiter hilft jetzt sichtbar mit: Käfer buddelt, Libelle fängt im Flug, Grille lockt Schwärme aus dem Berg","Schnecke und Gold-Käfer bringen Münzen, das Glühwürmchen findet Erfahrung","Talente werden mit Sternen und Freundschaft stärker","Quaxis Pfad hat jetzt 100 Stationen: Gratis-Maschinen, Maschinen-Turbo, Begleiter-Sterne und ein großes Finale","Jeder Level-Aufstieg gibt ⭐ für den Pfad"]},
 {id:97,d:"17.12.2026",g:"jagd",t:"🛠️ Orte wieder sicher antippbar",p:["Der Knopf für Laden, Schmiede, Brunnen & Co. steht jetzt fest unten in der Mitte und wandert nicht mehr mit Quaxi weg","Reagiert sofort beim Loslassen des Fingers, auch direkt nach dem Laufen","Neu: Du kannst auch einfach das Gebäude selbst antippen, wenn Quaxi davorsteht"]},
 {id:96,d:"17.12.2026",g:"jagd",t:"🍪 Leckerli-Erfolge",p:["Keks-Bote: dein erstes Leckerli für den Begleiter","Leckerli-Freund: an 7 Tagen ein Leckerli gegeben","Keks-Meister: an 30 Tagen – echte Freundschaft!"]},
