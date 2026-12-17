@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:91,d:"17.12.",g:"beide",t:"🪙 Münzregen & Reparatur",p:["Abenteuer: Bei Missionen, Truhen und anderen Belohnungen fliegen die Münzen sichtbar in deinen Zähler","Der Neuigkeiten-Knopf funktioniert wieder und kann nicht mehr hängen bleiben"]},
 {id:90,d:"17.12.2026",g:"jagd",t:"⏱️ Bestzeiten für jeden Berg",p:["Das Spiel misst jetzt, wie lange du für einen ganzen Berg brauchst","Schaffst du ihn schneller, gibt es eine Bestzeit-Meldung","Deine Bestzeit steht in der Berg-Auswahl","Zählt ab dem nächsten frisch begonnenen Berg"]},
 {id:89,d:"17.12.",g:"jagd",t:"🎩 Drei Hüte neu gestaltet",p:["Zauberhut: hoher, geknickter Spitzhut mit funkelnden Sternen und Mond","Einhorn-Horn: gedrehtes Perlmutt-Horn mit Goldspirale, Blüten und Glitzer","Weihnachtsmütze: weiche Mütze mit Plüschrand, Bommel und Glöckchen – sie wippt beim Laufen"]},
 {id:88,d:"17.12.",g:"jagd",t:"💞 Begleiter-Freundschaft",p:["Je länger dein Begleiter mit dir unterwegs ist, desto besser wird eure Freundschaft","Jede Freundschafts-Stufe macht seine Fähigkeit 3 % stärker (bis Stufe 10)","2 neue Erfolge: Gute Freunde und Beste Freunde"]},
@@ -120,7 +121,7 @@ let css=false;function addCss(){if(css)return;css=true;const s=document.createEl
 function refresh(){const n=unseen();document.querySelectorAll(".qxn-btn").forEach(b=>{let d=b.querySelector(".qxn-dot");if(n&&!d){d=document.createElement("span");d.className="qxn-dot";b.appendChild(d)}if(d){if(n)d.textContent=n>9?"9+":n;else d.remove()}})}
 function open(onClose){addCss();const last=seen();const o=document.createElement("div");o.className="qxn-ov";
  let h=`<div class="qxn-box"><button class="qxn-x" aria-label="Schließen">✕</button><h2>${IC("news")} Neuigkeiten</h2><div class="qxn-sub">Die neuesten Updates rund um Quaxi – kurz und knapp.</div>`;
- for(const n of NEWS){const tg=TAG[n.g]||TAG.beide;h+=`<div class="qxn-it ${n.id>last?"new":""}"><div class="qxn-h"><span class="qxn-t">${n.t}</span><span class="qxn-tag" style="background:${tg[1]}">${tg[0]}</span>${n.id>last?'<span class="qxn-new">NEU</span>':""}<span class="qxn-d">${n.d}</span></div><ul>${(Array.isArray(n.p)?n.p:n.x?[n.x]:[]).map(x=>"<li>"+x+"</li>").join("")}</ul></div>`}
+ for(const n of NEWS){try{const tg=TAG[n.g]||TAG.beide;h+=`<div class="qxn-it ${n.id>last?"new":""}"><div class="qxn-h"><span class="qxn-t">${n.t}</span><span class="qxn-tag" style="background:${tg[1]}">${tg[0]}</span>${n.id>last?'<span class="qxn-new">NEU</span>':""}<span class="qxn-d">${n.d}</span></div><ul>${(Array.isArray(n.p)?n.p:n.x?[n.x]:[]).map(x=>"<li>"+x+"</li>").join("")}</ul></div>`}catch(_){}}
  o.innerHTML=h+"</div>";const close=()=>{o.remove();if(typeof onClose==="function")onClose()};o.addEventListener("pointerdown",e=>{e.stopPropagation();if(e.target===o)close()});o.querySelector(".qxn-x").onclick=close;
  ["pointerup","pointermove","touchstart","touchmove"].forEach(ev=>o.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
  document.body.appendChild(o);try{localStorage.setItem(KEY,String(NEWS[0].id))}catch(e){}refresh()}

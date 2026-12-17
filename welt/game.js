@@ -767,7 +767,7 @@ function leaveCave(){scene="world";F.x=2215;F.y=1175;F.vx=F.vy=0;F.dir="d";camX=
 let holdT=0;function step(dt){T+=dt;chestFxStep(dt);critStep(dt);
  if(!BOSS.on&&!RACE.on&&scene==="world")S.tod=(S.tod+dt/480)%1;
  if(F.sit>0){F.sit-=dt;IN.jp=0}else moveFrog(dt);
- dqStep(dt);tutStep(dt);luckStep(dt);spkStep();vilStep(dt);bossStep(dt);raceStep(dt);arStep(dt);armStep(dt);tongueStep(dt);flyStep(dt);enemyStep(dt);atmStep(dt);
+ dqStep(dt);tutStep(dt);luckStep(dt);spkStep();vilStep(dt);rwStep();bossStep(dt);raceStep(dt);arStep(dt);armStep(dt);tongueStep(dt);flyStep(dt);enemyStep(dt);atmStep(dt);
  if(EV.on){EV.t-=dt;if(EV.t<=0){toast("Der Schwarm ist weitergezogen.");evEnd()}}else if(scene==="world"&&!BOSS.on&&!RACE.on){EV.next-=dt;if(EV.next<=0)evStart()}
  // Regen kommt und geht
  rainT-=dt;if(rainT<=0){rainOn=!rainOn;rainT=rainOn?50+Math.random()*40:240+Math.random()*260;if(rainOn){storm=Math.random()<.35?1:0;boltT=6+Math.random()*6}else if(rain>.5&&scene==="world")rbowT=T;if(rainOn&&scene==="world")toast(storm?"Ein Gewitter zieht auf – Blitz und Donner!":"Es fängt an zu regnen – jetzt schwirren mehr Fliegen herum!")}weatherStep(dt);rain+=((rainOn&&scene==="world"?1:0)-rain)*dt*.4;
@@ -2603,6 +2603,17 @@ function earlyDraw(){if(scene!=="world")return;
   X.strokeStyle=`hsla(${(T*200)%360},90%,70%,${1-p})`;X.lineWidth=4;X.beginPath();X.ellipse(x,y+20,20+p*50,(20+p*50)*.4,0,0,TAU);X.stroke();X.restore();
   const dx=x-F.x,dy=y-F.y,d=Math.hypot(dx,dy);if(d>110){const a=Math.atan2(dy,dx),R=70,ax=F.x+Math.cos(a)*R,ay=F.y+Math.sin(a)*R*.6;X.save();X.translate(ax,ay);X.rotate(a);X.fillStyle=`hsl(${(T*200)%360},90%,65%)`;X.strokeStyle="#2a1a0e";X.lineWidth=3;X.beginPath();X.moveTo(16,0);X.lineTo(-6,-12);X.lineTo(-2,0);X.lineTo(-6,12);X.closePath();X.fill();X.stroke();X.restore()}}}
 window.QE={SPK,spkValid,get luckF(){return luckF},setT(v){luckT=v},eat:f=>eat(f)};
+
+// ================= Münzflug: größere Belohnungen fliegen sichtbar in den Münzzähler =================
+let rwLast=-1,rwSnd=0;const RWC=[];
+function rwStep(){if(rwLast<0){rwLast=S.coins|0;return}const c=S.coins|0,d=c-rwLast;rwLast=c;if(d>=10&&!document.hidden)coinFly(F.x,F.y-(F.z||0)-40,d)}
+function coinFly(wx,wy,amt){const tg=$("coins");if(!tg)return;const r=tg.getBoundingClientRect(),tx=r.left+22,ty=r.top+r.height/2;
+ const sx=(wx-camX)*SC,sy=(wy-camY)*SC,n=Math.max(4,Math.min(16,Math.round(Math.sqrt(amt)*1.6)));
+ for(let i=0;i<n;i++){const e=document.createElement("div");e.className="rwCoin";e.innerHTML=IC("coin");const a=Math.random()*TAU,sp=40+Math.random()*70,ox=Math.cos(a)*sp,oy=Math.sin(a)*sp-40,dl=i*45,du=650+Math.random()*250;
+  e.style.cssText=`position:fixed;left:0;top:0;width:26px;height:26px;z-index:60;pointer-events:none;will-change:transform;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));transform:translate(${sx-13}px,${sy-13}px) scale(.4)`;document.body.appendChild(e);
+  const k=e.animate([{transform:`translate(${sx-13}px,${sy-13}px) scale(.4)`,opacity:0},{transform:`translate(${sx+ox-13}px,${sy+oy-13}px) scale(1.15)`,opacity:1,offset:.28},{transform:`translate(${(sx+ox+tx)/2-13}px,${Math.min(sy+oy,ty)-60}px) scale(1)`,opacity:1,offset:.62},{transform:`translate(${tx-13}px,${ty-13}px) scale(.55)`,opacity:.9}],{duration:du,delay:dl,easing:"cubic-bezier(.3,.1,.4,1)",fill:"forwards"});
+  k.onfinish=()=>{e.remove();const now=performance.now();if(now-rwSnd>70){rwSnd=now;try{if(S.snd&&window.QXA&&QXA.ready)QXA.FX.tone(1300+Math.random()*500,.05,"triangle",.035)}catch(_){}}
+   try{tg.animate([{transform:"scale(1)"},{transform:"scale(1.22)"},{transform:"scale(1)"}],{duration:180})}catch(_){}}}}
 
 // ================= Läden und Menüs =================
 const hatIc=id=>({zauber:"galaxy",pilzkappe:"shroom",wikinger:"horn",kristall:"diam",heilig:"sun",sonne:"sun",feder:"wing",helm:"medal",krone:"crown",gaertner:"blossom",zylinder:"tophat",blume:"blossom",pirat:"tophat",mond:"moon",schatz:"chest"})[id]||"sun";
