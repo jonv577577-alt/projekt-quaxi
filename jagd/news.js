@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:83,d:"17.12.",g:"welt",t:"🌈 Überraschungen am Weg",p:["Nach dem Einstieg taucht eine seltene Regenbogenfliege auf – fang sie für einen Glücksfang","14 Funkelstellen rund ums Dorf: jeden Tag neue Münzen, manchmal ein Schatz","Alle gefunden? +50 Münzen Bonus","Glockentöne klingen sauberer"]},
 {id:82,d:"17.12.",g:"jagd",t:"🐸 Erste Schritte für neue Spieler",p:["Neue Spieler werden in 3 kurzen Schritten mit grünem Pfeil durch den Anfang geführt","Belohnung am Ende: ein echtes Relikt und ein Level-Aufstieg","Das Startmenü ist für Neue aufgeräumter"]},
 {id:81,d:"17.12.",g:"welt",t:"🏮 Das Dorf bei Nacht",p:["Fenster leuchten abends warm","Licht fällt vor die Türen","Laternen flackern wie echte Flammen"]},
 {id:80,d:"17.12.",g:"jagd",t:"✨ Effekte für seltene Funde",p:["Kosmische Relikte: der Bildschirm wird zum Sternenhimmel mit Galaxie und Sternschnuppen","Glanz-Relikte: goldenes Funkeln"]},

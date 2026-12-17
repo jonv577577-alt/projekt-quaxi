@@ -540,7 +540,7 @@ function tongueStep(dt){const t=F.tng;if(!t)return;const m=mouth();
   if(bossVuln()){const h=sHead();if(Math.hypot(h.x-tx,h.y-ty)<38){t.st=2;bossHitIt()}}
   if(t.len>=t.max)t.st=2}
  else{t.len-=dt*1900*(1+TL("zspeed")*.1);if(t.carry){t.carry.x=m.x+t.dx*t.len;t.carry.y=m.y+t.dy*t.len}if(t.len<=0){if(t.carry)eat(t.carry);F.tng=null}}}
-function eat(f){f.gone=1;if(f.tmp){EV.left--;if(EV.on&&EV.left<=0){const bon=Math.round((60+decoN()*5)*(TL("schwarm")?1.5:1));S.coins+=bon;toast("Ganzer Schwarm gefangen! Bonus +"+bon+" Münzen");sfx("treasure");pop(F.x,F.y-40,"#ffd75a",40);evEnd()}}
+function eat(f){f.gone=1;if(f.lucky)luckEat(f);if(f.tmp){EV.left--;if(EV.on&&EV.left<=0){const bon=Math.round((60+decoN()*5)*(TL("schwarm")?1.5:1));S.coins+=bon;toast("Ganzer Schwarm gefangen! Bonus +"+bon+" Münzen");sfx("treasure");pop(F.x,F.y-40,"#ffd75a",40);evEnd()}}
  const ft=FT[f.t];combo=comboT>0?combo+1:1;comboT=2.8+TL("combo")*.6;const mult=(1+Math.min(4,Math.floor(combo/5))*.5)*(BUF.gold>0?2:1)*(S.it.klee?1.25:1)*(S.it.eichel?1.1:1)*relCoin();let v=Math.round(ft.v*mult*(WE()==="stern"?2:1)*(1+TL("gluck")*.05));if(Math.random()<TL("krit")*.04){v*=3;floatTxt(F.x,F.y-F.z-120,"Glückstreffer!","#ff6a5a");pop(F.x,F.y-F.z-40,"#ff6a5a",14)}S.coins+=v;S.flies++;const neu=!S.cnt[f.t];S.cnt[f.t]=(S.cnt[f.t]|0)+1;
  floatTxt(F.x,F.y-F.z-64,"+"+v,mult>1?"#ff9a3c":"#ffd75a");fxCatch(f,combo);if(combo>=2)sfx("combo",Math.min(14,combo-1));if(combo>=5&&combo%5===0){floatTxt(F.x,F.y-F.z-96,"Combo "+combo+"!  ×"+(1+Math.min(4,Math.floor(combo/5))*.5).toString().replace(".",","),"#ff86a8");sfx("coin")}
  for(const m of misActive())if(m.k==="combo"&&combo>(S.mp[m.id]|0))S.mp[m.id]=combo;if(neu&&ft.rare){toast("Neu im Fliegen-Album: "+ft.n+"!");sfx("treasure");pop(F.x,F.y-30,ft.c,26)}
@@ -767,7 +767,7 @@ function leaveCave(){scene="world";F.x=2215;F.y=1175;F.vx=F.vy=0;F.dir="d";camX=
 let holdT=0;function step(dt){T+=dt;chestFxStep(dt);critStep(dt);
  if(!BOSS.on&&!RACE.on&&scene==="world")S.tod=(S.tod+dt/480)%1;
  if(F.sit>0){F.sit-=dt;IN.jp=0}else moveFrog(dt);
- dqStep(dt);tutStep(dt);bossStep(dt);raceStep(dt);arStep(dt);armStep(dt);tongueStep(dt);flyStep(dt);enemyStep(dt);atmStep(dt);
+ dqStep(dt);tutStep(dt);luckStep(dt);spkStep();bossStep(dt);raceStep(dt);arStep(dt);armStep(dt);tongueStep(dt);flyStep(dt);enemyStep(dt);atmStep(dt);
  if(EV.on){EV.t-=dt;if(EV.t<=0){toast("Der Schwarm ist weitergezogen.");evEnd()}}else if(scene==="world"&&!BOSS.on&&!RACE.on){EV.next-=dt;if(EV.next<=0)evStart()}
  // Regen kommt und geht
  rainT-=dt;if(rainT<=0){rainOn=!rainOn;rainT=rainOn?50+Math.random()*40:240+Math.random()*260;if(rainOn){storm=Math.random()<.35?1:0;boltT=6+Math.random()*6}else if(rain>.5&&scene==="world")rbowT=T;if(rainOn&&scene==="world")toast(storm?"Ein Gewitter zieht auf – Blitz und Donner!":"Es fängt an zu regnen – jetzt schwirren mehr Fliegen herum!")}weatherStep(dt);rain+=((rainOn&&scene==="world"?1:0)-rain)*dt*.4;
@@ -1241,7 +1241,7 @@ function draw(){const sh=shake?(Math.random()-.5)*shake:0,sh2=shake?(Math.random
  if(scene==="arena"){drawArena();drawVFX(1);drawTop();arLights();lightPass(.42,"20,10,30",LIGHTS);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);warmGlow(LIGHTS,1);vignette();vfxScreen();return}
  if(scene==="cave"){drawCave();drawTop();drawAtm();collectLights(0);lightPass(.62,"8,6,20",LIGHTS);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);warmGlow(LIGHTS,1);vignette();vfxScreen();return}
  const P=window.__prof;let t0=P?performance.now():0;const pm=k=>{if(P){const t=performance.now();P[k]=(P[k]||0)+t-t0;t0=t}};
- drawGround();pm("ground");drawFishUnder();drawSharkUnder();drawWaterFx();pm("water");drawGroundFx();drawLavaFx();drawVFX(1);pm("gfx");drawSorted();drawSharkTop();pm("sorted");drawSigns();tutDraw();drawTop();pm("top");drawAtm();pm("atm");
+ drawGround();pm("ground");drawFishUnder();drawSharkUnder();drawWaterFx();pm("water");drawGroundFx();drawLavaFx();drawVFX(1);pm("gfx");drawSorted();drawSharkTop();pm("sorted");drawSigns();tutDraw();earlyDraw();drawTop();pm("top");drawAtm();pm("atm");
  // Licht: Nacht und Dunkelwald
  const n=nightK();const[b1,b2,t]=biomeW(F.x,F.y);let fk=(b1==="wald"?1-t:b2==="wald"?t:0);const dark=1-(1-n*.76)*(1-fk*.5);
  if(dark>.02){collectLights(n);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);lightPass(dark,n>fk?"14,20,52":"10,28,24",LIGHTS);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);warmGlow(LIGHTS,Math.max(n,fk*.6))}
@@ -2555,6 +2555,35 @@ function vWinDraw(o){const n=nightK();if(n<.15)return;const w=vWins(o.id);if(!w)
   X.globalCompositeOperation="lighter";X.globalAlpha=.55*n*k;X.drawImage(glowSpr("#ffb35a"),x-q[2]*3,y-q[2]*3,q[2]*6,q[2]*6);X.globalAlpha=1;X.globalCompositeOperation="source-over";
   X.strokeStyle=`rgba(90,50,20,${.8*n})`;X.lineWidth=2.5;X.beginPath();X.moveTo(x-q[2],y);X.lineTo(x+q[2],y);X.moveTo(x,y-q[2]);X.lineTo(x,y+q[2]);X.stroke()}
  X.globalCompositeOperation="lighter";X.globalAlpha=.3*n*k;X.fillStyle="#ffb35a";X.beginPath();X.ellipse(o.x,o.y+16,46,13,0,0,TAU);X.fill();X.restore()}
+
+// ================= Frühe Überraschungen: Regenbogenfliege + Funkelstellen =================
+let luckF=null,luckT=-1;
+function luckStep(dt){if(scene!=="world"||S.tut==null||S.tut<9||S.luck1)return;
+ if(luckT<0)luckT=S.tut===9&&(S.flies|0)<60?20:6;
+ if(luckF){if(luckF.gone||FLY.indexOf(luckF)<0){luckF=null;luckT=45}return}
+ luckT-=dt;if(luckT>0)return;
+ for(let k=0;k<12;k++){const a=Math.random()*TAU,d=180+Math.random()*120,x=F.x+Math.cos(a)*d,y=F.y+Math.sin(a)*d;if(x<150||y<150||x>W-150||y>H-150||waterAt(x,y)||blocked(x,y,1))continue;
+  luckF={x,y,hx:x,hy:y,t:"regenbogen",ph:0,dead:0,lucky:1};FLY.push(luckF);sfx("level");banner("Eine Regenbogenfliege!","Ganz selten – schnell, fang sie!","glowstar");return}
+ luckT=3}
+function luckEat(f){S.luck1=1;luckF=null;const v=60;S.coins+=v;setTimeout(()=>{try{fxLevel()}catch(e){}sfx("treasure");floatTxt(F.x,F.y-F.z-120,"Glücksfang! +"+v,"#ff86d8");banner("Glücksfang!","Regenbogenfliege gefangen · +"+v+" Münzen","glowstar");try{coinDraw()}catch(e){}save()},150)}
+// Funkelstellen: täglich neue kleine Schätze rund ums Dorf
+const SPK=[];(function(){let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<40&&SPK.length<14;i++){const a=r()*TAU,d=260+r()*900,x=PLAZA.x+Math.cos(a)*d,y=PLAZA.y+Math.sin(a)*d*.8;SPK.push({x:Math.round(x),y:Math.round(y),i:SPK.length})}})();
+let spkOk=null;
+function spkValid(p){if(spkOk==null){spkOk=SPK.map(p=>{try{return!waterAt(p.x,p.y)&&!blocked(p.x,p.y,1)}catch(e){return false}})}return spkOk[p.i]}
+function spkGot(i){if(!S.spk||S.spk.d!==today())S.spk={d:today(),g:[]};return S.spk.g.includes(i)}
+function spkStep(){if(scene!=="world")return;for(const p of SPK){if(!spkValid(p)||Math.abs(F.x-p.x)>40||Math.abs(F.y-p.y)>40||spkGot(p.i))continue;if(Math.hypot(F.x-p.x,F.y-p.y)>34||F.z>20)continue;
+  S.spk.g.push(p.i);const big=Math.random()<.12,v=big?40:6+Math.floor(Math.random()*10);S.coins+=v;pop(p.x,p.y-10,big?"#ff86d8":"#ffd75a",big?34:18);floatTxt(p.x,p.y-60,(big?"Schatz! +":"+")+v,big?"#ff86d8":"#ffd75a");sfx(big?"treasure":"coin");
+  if(big)try{fxCatch({x:p.x,y:p.y,t:"regenbogen"},1)}catch(e){}
+  const left=SPK.filter(q=>spkValid(q)&&!spkGot(q.i)).length;if(!left){S.coins+=50;banner("Alle Funkelstellen gefunden!","+50 Münzen · morgen gibt es neue","star");sfx("level")}
+  try{coinDraw()}catch(e){}save()}}
+function earlyDraw(){if(scene!=="world")return;
+ for(const p of SPK){if(!inView(p.x,p.y,40)||!spkValid(p)||spkGot(p.i))continue;const k=.5+.5*Math.sin(T*3+p.i*1.7);X.save();X.globalCompositeOperation="lighter";X.globalAlpha=.35+.35*k;X.drawImage(glowSpr("#ffd75a"),p.x-26,p.y-36,52,52);X.globalAlpha=1;X.globalCompositeOperation="source-over";
+  X.fillStyle="#fff6c8";const r=5+4*k,y=p.y-10-2*k;X.beginPath();for(let j=0;j<8;j++){const rr=j%2?r*.35:r,a=j*Math.PI/4+T*.8;X.lineTo(p.x+Math.cos(a)*rr,y+Math.sin(a)*rr)}X.closePath();X.fill();
+  for(let j=0;j<3;j++){const ph=(T*.7+j/3+p.i*.13)%1;X.globalAlpha=1-ph;X.fillStyle="#ffe58a";X.beginPath();X.arc(p.x+Math.sin(j*2.1+p.i)*12,p.y-8-ph*30,2,0,TAU);X.fill()}X.restore()}
+ if(luckF&&!luckF.gone){const x=luckF.x,y=luckF.y,p=(T*1.4)%1;X.save();X.globalCompositeOperation="lighter";const g=X.createLinearGradient(0,y-260,0,y);g.addColorStop(0,"rgba(255,120,220,0)");g.addColorStop(1,"rgba(255,180,240,.35)");X.fillStyle=g;X.fillRect(x-14,y-260,28,260);X.globalCompositeOperation="source-over";
+  X.strokeStyle=`hsla(${(T*200)%360},90%,70%,${1-p})`;X.lineWidth=4;X.beginPath();X.ellipse(x,y+20,20+p*50,(20+p*50)*.4,0,0,TAU);X.stroke();X.restore();
+  const dx=x-F.x,dy=y-F.y,d=Math.hypot(dx,dy);if(d>110){const a=Math.atan2(dy,dx),R=70,ax=F.x+Math.cos(a)*R,ay=F.y+Math.sin(a)*R*.6;X.save();X.translate(ax,ay);X.rotate(a);X.fillStyle=`hsl(${(T*200)%360},90%,65%)`;X.strokeStyle="#2a1a0e";X.lineWidth=3;X.beginPath();X.moveTo(16,0);X.lineTo(-6,-12);X.lineTo(-2,0);X.lineTo(-6,12);X.closePath();X.fill();X.stroke();X.restore()}}}
+window.QE={SPK,spkValid,get luckF(){return luckF},setT(v){luckT=v},eat:f=>eat(f)};
 
 // ================= Läden und Menüs =================
 const hatIc=id=>({zauber:"galaxy",pilzkappe:"shroom",wikinger:"horn",kristall:"diam",heilig:"sun",sonne:"sun",feder:"wing",helm:"medal",krone:"crown",gaertner:"blossom",zylinder:"tophat",blume:"blossom",pirat:"tophat",mond:"moon",schatz:"chest"})[id]||"sun";
