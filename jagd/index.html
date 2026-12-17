@@ -753,7 +753,7 @@ function dqHtml(){if(!G.dq)return"";const q=G.dq,st=dqStr();
   return`<div class="up" style="border:1px solid ${t.ok?"#ffb35a":"rgba(255,179,90,.3)"}"><div class="ic">${p[1]}</div><div class="t"><b>${p[2].replace("{n}",fmt(t.g))}${t.ok?" ✔":""}</b><small>${t.ok?"Geschafft!":fmt(v)+" / "+fmt(t.g)}</small>${t.ok?"":`<div style="height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:5px"><div style="height:100%;width:${pc}%;border-radius:3px;background:#ffb35a"></div></div>`}</div></div>`}).join("");
  return h}
 /* Willkommen zurück: kurzer Überblick nach längerer Pause (Pause wird beim Laden gemessen, bevor das Auto-Speichern G.last erneuert) */
-let WB_AW=(Date.now()-(G.last||Date.now()))/1000;
+let WB_AW=(Date.now()-(G.last||Date.now()))/1000;let OFF_AW=WB_AW;
 function wbToast(aw){if(!(aw>=4*3600)||G.caught<50)return;try{achCheck()}catch(e){}const p=[];const st=dqStr();if(st)p.push("🔥 Serie "+st+" Tag"+(st>1?"e":""));
  if(G.dq){const o=G.dq.t.filter(t=>!t.ok).length;if(o)p.push("📋 "+o+" Tagesaufgabe"+(o>1?"n":"")+" offen")}
  if(G.wk&&!G.wk.ok)p.push("🗓️ Wochen-Ziel "+Math.floor(Math.max(0,Math.min(1,(G.caught-G.wk.b)/G.wk.g))*100)+" %");
@@ -1071,7 +1071,7 @@ function hpHud(){if(!G.hp)return;const m=mtInfo(G.hp.n),tr=G.hp.tr||[],got=tr.fi
 {const _bw=buildWorld;buildWorld=function(){_bw(0);G.world=0;if(WG){WG.children.slice().forEach(o=>{const d=Math.hypot(o.position.x,o.position.z);if(d>.5&&d<HR+3)WG.remove(o)})}
  for(let i=COLL.length-1;i>=0;i--){if(Math.hypot(COLL[i][0],COLL[i][1])<HR+3)COLL.splice(i,1)}for(let i=TREES.length-1;i>=0;i--){if(Math.hypot(TREES[i].position.x,TREES[i].position.z)<HR+3)TREES.splice(i,1)}}}
 travel=function(){};weapStep=function(){const b=$("weap");if(b)b.style.display="none"};fireWeapon=function(){digOnce()};
-offline=function(){const away=Math.min(8*3600,(Date.now()-(G.last||Date.now()))/1000);G.last=Date.now();if(away<60||!G.hp)return;
+offline=function(){const away=Math.min(8*3600,Math.max((Date.now()-(G.last||Date.now()))/1000,typeof OFF_AW==="number"?OFF_AW:0));OFF_AW=0;G.last=Date.now();if(away<60||!G.hp)return;
  const rate=ST.auto()?.5/ST.auto():1/60;const hits=Math.floor(away*rate*(1+IS("off")));if(hits<1)return;const {F}=toolNow();
  const perHit=F;const floor=Math.round(G.hp.total*.05);let flies=Math.max(0,Math.min(G.hp.left-floor,Math.round(hits*perHit)));if(flies<1)return;
  G.hp.left-=flies;hpFit();hpGeo();hpSaveMap(true);needleCheck();const coin=Math.round(flies*cpf());G.coins+=coin;G.caught+=flies;addXp(Math.round(Math.max(1,Math.sqrt(perHit)/4)*hits*(1+IS("xp"))));
