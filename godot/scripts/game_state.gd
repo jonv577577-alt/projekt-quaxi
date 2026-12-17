@@ -311,7 +311,10 @@ static func _b64url_dec(s: String) -> String:
 
 
 func export_code() -> String:
-	return "QG1." + _b64url_enc(JSON.stringify(to_dict()))
+	# ohne heap_cells: der Berg wird beim Laden aus heap_left nachgebaut (hält den Code klein)
+	var d := to_dict()
+	d.erase("heap_cells")
+	return "QG1." + _b64url_enc(JSON.stringify(d))
 
 
 static func _find_code(text: String, prefix: String) -> String:
