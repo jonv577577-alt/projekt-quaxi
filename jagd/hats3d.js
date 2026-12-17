@@ -135,7 +135,35 @@ function legend(g){
  ANIM.push(t=>{halo.rotation.z=t*.25;rayM.opacity=.25+Math.sin(t*2)*.1;big.rotation.y=t*.9;cross.rotation.y=Math.sin(t*.8)*.3;light.intensity=.4+Math.sin(t*2.5)*.15});
 }
 
-const BUILD={g4:nest,g8:peaks,l3:master,l5:fire,l9:legend};
+// Gebogener Kegel aus Segmenten (für Zauberhut und Weihnachtsmütze)
+function bentCone(par,r0,h,n,bend,mat,segs){let p=par,r=r0;const sh=h/n,out=[];for(let i=0;i<n;i++){const r1=r0*(1-(i+1)/n)+.008;const s=new T.Group();s.position.y=i?sh:0;s.rotation.z=i?bend:0;p.add(s);const m=new T.Mesh(new T.CylinderGeometry(r1,r,sh,segs||18,1),mat);m.position.y=sh/2;s.add(m);if(i){const j=new T.Mesh(new T.SphereGeometry(r,segs||18,8),mat);s.add(j)}out.push(s);p=s;r=r1}return out}
+function starShape(R,r){const s=new T.Shape();for(let i=0;i<10;i++){const a=i/10*TAU+Math.PI/2,rr=i%2?r:R;i?s.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):s.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}return s}
+// ---------- Zauberhut: hoher, geknickter Spitzhut mit Sternen und Mond ----------
+function wizard(g){const cl=std(0x2c1d5a,{roughness:.8}),gold=std(0xffcf4a,{roughness:.3,metalness:.8,emissive:0x5a3a00,emissiveIntensity:.4});
+ const brim=new T.Mesh(new T.CylinderGeometry(.46,.48,.035,32),cl);g.add(brim);const rim=new T.Mesh(new T.TorusGeometry(.47,.016,6,40),gold);rim.rotation.x=Math.PI/2;g.add(rim);
+ const seg=bentCone(g,.25,.72,6,.13,cl,20);const band=new T.Mesh(new T.CylinderGeometry(.252,.252,.07,24,1,true),std(0xb47bff,{roughness:.4,emissive:0x3a1a6a,emissiveIntensity:.4}));band.position.y=.05;g.add(band);
+ const buckle=new T.Mesh(new T.BoxGeometry(.08,.07,.02),gold);buckle.position.set(0,.05,.25);g.add(buckle);
+ const sg=new T.ExtrudeGeometry(starShape(.035,.015),{depth:.008,bevelEnabled:false});const stars=[];
+ [[0,.07,.8],[1,.06,-.9],[2,.05,2.2],[3,.04,.2],[1,.07,2.6]].forEach(([si,y,a])=>{const m=new T.Mesh(sg,std(0xfff2a0,{emissive:0xffd54a,emissiveIntensity:.8,metalness:.3}));const r=.22*(1-si/6)+.008;m.position.set(Math.sin(a)*r,y,Math.cos(a)*r);m.rotation.y=a;seg[si].add(m);stars.push(m)});
+ const moon=new T.Shape();moon.absarc(0,0,.05,0,TAU,false);const hole=new T.Path();hole.absarc(.03,.018,.044,0,TAU,true);moon.holes.push(hole);const mm=new T.Mesh(new T.ExtrudeGeometry(moon,{depth:.008,bevelEnabled:false}),std(0xfff6c8,{emissive:0xffe58a,emissiveIntensity:.7}));mm.position.set(.12,.2,.2);mm.rotation.y=.5;g.add(mm);
+ const tip=new T.Mesh(new T.SphereGeometry(.03,10,8),gold);tip.position.y=.13;seg[5].add(tip);
+ ANIM.push(t=>{seg.forEach((s,i)=>{if(i)s.rotation.z=.13+Math.sin(t*1.8-i*.5)*.035*i});stars.forEach((m,i)=>{m.material.emissiveIntensity=.5+.5*Math.max(0,Math.sin(t*3+i*1.7))})})}
+// ---------- Einhorn-Horn: gedrehtes Perlmutt-Horn mit Goldspirale, Blüten und Funkeln ----------
+function unicorn(g){const pearl=new T.MeshStandardMaterial({color:0xfff4ff,roughness:.25,metalness:.15,emissive:0xd08aff,emissiveIntensity:.25});
+ const h=new T.Group();h.position.set(0,.02,.12);h.rotation.x=.28;g.add(h);
+ const pts=[];for(let i=0;i<=24;i++){const y=i/24*.62,r=.1*(1-i/24)+.004;pts.push(new T.Vector2(r*(1+.12*Math.sin(i*1.9)),y))}const horn=new T.Mesh(new T.LatheGeometry(pts,24),pearl);h.add(horn);
+ const hp=[];for(let i=0;i<=80;i++){const k=i/80,a=k*TAU*3.2,r=.1*(1-k)+.006;hp.push(new T.Vector3(Math.cos(a)*r,k*.6,Math.sin(a)*r))}const tube=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(hp),120,.012,6,false),std(0xffcf4a,{metalness:.8,roughness:.25,emissive:0x5a3a00,emissiveIntensity:.5}));h.add(tube);
+ const cols=[0xff9ac8,0xb48cff,0x8fd3ff,0xfff27a];for(let i=0;i<6;i++){const a=i/6*TAU,fl=new T.Group();fl.position.set(Math.cos(a)*.13,0,Math.sin(a)*.13);h.add(fl);for(let j=0;j<5;j++){const pt=new T.Mesh(new T.SphereGeometry(.03,8,6),std(cols[i%4],{roughness:.6}));const b=j/5*TAU;pt.scale.set(1,.5,1);pt.position.set(Math.cos(b)*.028,0,Math.sin(b)*.028);fl.add(pt)}const c=new T.Mesh(new T.SphereGeometry(.016,8,6),std(0xffe14a));c.position.y=.01;fl.add(c)}
+ const glow=new T.Mesh(new T.SphereGeometry(.05,12,10),new T.MeshBasicMaterial({color:0xffd0ff,transparent:true,opacity:.6,blending:T.AdditiveBlending,depthWrite:false}));glow.position.y=.63;h.add(glow);
+ const sp=[];for(let i=0;i<7;i++){const m=new T.Mesh(new T.OctahedronGeometry(.018,0),new T.MeshBasicMaterial({color:[0xffffff,0xffd0ff,0xbfe8ff][i%3],transparent:true,blending:T.AdditiveBlending,depthWrite:false}));h.add(m);sp.push(m)}
+ ANIM.push(t=>{pearl.emissiveIntensity=.2+.15*Math.sin(t*2);pearl.emissive.setHSL((t*.08)%1,.7,.55);glow.scale.setScalar(1+.35*Math.sin(t*4));sp.forEach((m,i)=>{const k=((t*.35+i/7)%1),a=i*2.4+t*1.5,r=.16*(1-k)+.03;m.position.set(Math.cos(a)*r,k*.7,Math.sin(a)*r);m.rotation.y=t*3;m.material.opacity=Math.sin(k*Math.PI)})})}
+// ---------- Weihnachtsmütze: weiche, hängende Mütze mit Plüschrand und Bommel ----------
+function santa(g){const red=std(0xd8232a,{roughness:.85}),fur=std(0xffffff,{roughness:1});
+ const seg=bentCone(g,.31,.66,11,.2,red,20);for(let i=0;i<34;i++){const a=i/34*TAU,b=new T.Mesh(new T.SphereGeometry(.07+Math.random()*.015,8,6),fur);b.position.set(Math.cos(a)*.31,.02+Math.random()*.02,Math.sin(a)*.31);g.add(b)}
+ const pom=new T.Group();pom.position.y=.07;seg[10].add(pom);for(let i=0;i<14;i++){const b=new T.Mesh(new T.SphereGeometry(.045,8,6),fur);b.position.set((Math.random()-.5)*.07,(Math.random()-.5)*.07,(Math.random()-.5)*.07);pom.add(b)}
+ const bell=new T.Mesh(new T.SphereGeometry(.03,10,8),std(0xffcf4a,{metalness:.85,roughness:.25}));bell.position.set(0,-.06,0);pom.add(bell);
+ ANIM.push(t=>{seg.forEach((s,i)=>{if(i)s.rotation.z=.2+Math.sin(t*2.2-i*.4)*.035});pom.rotation.y=t*.6})}
+const BUILD={g4:nest,g8:peaks,l3:master,l5:fire,l9:legend,x2:wizard,x4:unicorn,x7:santa};
 // ---------- Engelsflügel (Rücken l7): gefiederte Schwingen mit Lichtschein ----------
 function angel(bk){
  const white=std(0xffffff,{roughness:.75,emissive:0xfff4d0,emissiveIntensity:.18}),soft=std(0xf2f0ff,{roughness:.8}),tipM=std(0xffe9a8,{roughness:.6,emissive:0xffd060,emissiveIntensity:.3});
