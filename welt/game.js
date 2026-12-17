@@ -587,8 +587,8 @@ function enemyStep(dt){if(scene!=="world")return;waterLifeStep(dt);wmStep(dt);
    if(inL&&d<95&&p.t<=0){p.st="jump";p.vz=520;p.z=0;p.jx=dx/d*260;p.jy=dy/d*260;splash(p.x,p.y)}}
   else{p.vz-=1500*dt;p.z+=p.vz*dt;const nx=p.x+p.jx*dt,ny=p.y+p.jy*dt;if(inBlob(big,nx,ny,-10)){p.x=nx;p.y=ny}if(Math.hypot(F.x-p.x,F.y-p.y)<34&&Math.abs(F.z-p.z)<50)hurt(F.x-p.x,F.y-p.y);if(p.z<=0&&p.vz<0){p.z=0;p.st="lurk";p.t=2.5+Math.random()*2;splash(p.x,p.y)}}}}
 // ================= Storch Klapperschnabel (Draufsicht) =================
-const BOSS={on:false,hp:8,max:8,x:ARENA.nest.x,y:ARENA.nest.y,z:118,face:-1,st:"idle",t:0,bend:0,air:true,inv:0,flyCd:5,tx:0,ty:0,flap:0,waves:[],wall:0,hitFl:0,stabs:0};
-const bossPh=()=>BOSS.hp>5?1:BOSS.hp>2?2:3;
+const BOSS={on:false,hp:10,max:10,x:ARENA.nest.x,y:ARENA.nest.y,z:118,face:-1,st:"idle",t:0,bend:0,air:true,inv:0,flyCd:5,tx:0,ty:0,flap:0,waves:[],wall:0,hitFl:0,stabs:0};
+const bossPh=()=>BOSS.hp>6?1:BOSS.hp>3?2:3;
 function sHeadL(k){if(k>=0)return[lerp(30,98,k),lerp(-160,-46,k)];return[30+k*40,-160+k*14]}
 function sHead(){const b=BOSS,[lx,ly]=sHeadL(b.air?.45:b.bend);return{x:b.x+b.face*lx,y:b.y-b.z+ly,gx:b.x+b.face*lx,gy:b.y}}
 const bossVuln=()=>BOSS.on&&(BOSS.st==="stuck"||BOSS.st==="crash")&&BOSS.inv<=0;
@@ -619,16 +619,16 @@ function bossStep(dt){const b=BOSS;b.flap+=dt*(b.air?14:3);b.inv=Math.max(0,b.in
   case"intro":{const tx=ARENA.x+60,ty=ARENA.y-40;b.x+=(tx-b.x)*dt*1.8;b.y+=(ty-b.y)*dt*1.8;b.z=Math.max(0,b.z-dt*80);b.air=b.z>0;if(b.t<=0){b.z=0;b.air=false;shake=8;sfx("land",1.2);pop(b.x,b.y,"#c8b48c",14,160);b.st="walk";b.t=.6}break}
   case"walk":{turn();const sp=[0,80,105,135][ph];if(d>130){b.x+=dx/d*sp*dt;b.y+=dy/d*sp*dt;clampA()}b.bend+=(0-b.bend)*dt*6;b.flyCd-=dt;
    if(ph>=2&&b.flyCd<=0){b.st="rise";b.t=.8;b.air=true;sfx("swing");break}
-   if(d<230&&b.t<=0){b.st="wind";b.t=[0,.8,.62,.5][ph];b.tx=F.x;b.ty=F.y;sfx("clack")}break}
+   if(d<230&&b.t<=0){b.st="wind";b.t=[0,.75,.55,.42][ph];b.tx=F.x;b.ty=F.y;sfx("clack")}break}
   case"wind":b.bend+=(-.4-b.bend)*dt*8;b.tx+=(F.x-b.tx)*dt*2;b.ty+=(F.y-b.ty)*dt*2;b.face=b.tx<b.x?-1:1;if(b.t<=0){b.st="stab";b.t=.16;b.sx=b.x;b.sy=b.y}break;
   case"stab":{b.bend=Math.min(1,b.bend+dt*9);const k=1-b.t/.16;b.x=lerp(b.sx,b.tx-b.face*112,clamp(k,0,1));b.y=lerp(b.sy,b.ty,clamp(k,0,1));if(b.bend>.55&&Math.hypot(F.x-b.tx,F.y-b.ty)<40&&F.z<30)hurt(F.x-b.tx||b.face,F.y-b.ty);
-   if(b.t<=0){b.x=b.tx-b.face*112;b.y=b.ty;b.bend=1;b.st="stuck";b.t=[0,1.9,1.5,1.25][ph];shake=5;sfx("land",1);pop(b.tx,b.ty,"#a07850",12,140);b.stabs++}break}
+   if(b.t<=0){b.x=b.tx-b.face*112;b.y=b.ty;b.bend=1;b.st="stuck";b.t=[0,1.65,1.3,1.05][ph];shake=5;sfx("land",1);pop(b.tx,b.ty,"#a07850",12,140);b.stabs++}break}
   case"stuck":b.bend=1;if(b.t<=0){b.st="pull";b.t=.35}break;
   case"pull":b.bend=Math.max(0,b.bend-dt*3);if(b.t<=0){b.st="walk";b.t=.5;b.bend=0;clampA()}break;
   case"rise":b.z+=(170-b.z)*dt*3;b.x+=(ARENA.x-b.x)*dt;b.y+=(ARENA.y-60-b.y)*dt;turn();if(b.t<=0){b.st="hover";b.t=[0,0,1,.75][ph];b.tx=F.x;b.ty=F.y;sfx("clack")}break;
   case"hover":b.z=170+Math.sin(T*8)*8;b.tx+=(F.x-b.tx)*dt*3;b.ty+=(F.y-b.ty)*dt*3;b.x+=(b.tx-b.face*112-b.x)*dt*1.2;b.y+=(b.ty-b.y)*dt*1.2;b.face=b.tx<b.x+b.face*112?-1:1;if(b.t<=0){b.st="swoop";b.sx=b.x;b.sy=b.y;b.sz=b.z;b.t=.38;sfx("whoosh")}break;
   case"swoop":{const k=1-b.t/.38;b.x=lerp(b.sx,b.tx-b.face*112,k);b.y=lerp(b.sy,b.ty,k);b.z=lerp(b.sz,0,k*k);if(Math.hypot(F.x-b.tx,F.y-b.ty)<48&&F.z<40&&k>.7)hurt(F.x-b.tx||1,F.y-b.ty);
-   if(b.t<=0){b.z=0;b.air=false;b.st="crash";b.t=[0,0,1.7,1.4][ph];b.bend=1;b.flyCd=[0,0,7,5.5][ph];shake=12;sfx("bossHit");pop(b.tx,b.ty,"#c8b48c",18,200);if(ph>=3)b.waves.push({x:b.tx,y:b.ty,r:10})}break}
+   if(b.t<=0){b.z=0;b.air=false;b.st="crash";b.t=[0,0,1.5,1.2][ph];b.bend=1;b.flyCd=[0,0,7,5.5][ph];shake=12;sfx("bossHit");pop(b.tx,b.ty,"#c8b48c",18,200);if(ph>=2)b.waves.push({x:b.tx,y:b.ty,r:10})}break}
   case"crash":b.bend=1;if(b.t<=0){b.st="pull";b.t=.35}break;
   case"hop":b.vz-=1400*dt;b.z+=b.vz*dt;b.x+=b.hx*dt;b.y+=b.hy*dt;clampA();b.bend=Math.max(0,b.bend-dt*4);if(b.z<=0&&b.vz<0){b.z=0;b.air=false;b.st="walk";b.t=.9;sfx("land",1)}break}
  if(bossVuln()){const h=sHead();if(F.air&&F.vz<0&&F.z>4&&F.z<90&&Math.hypot(F.x-h.gx,F.y-h.gy)<44){F.vz=520;F.jumps=1;bossHitIt();return}}
