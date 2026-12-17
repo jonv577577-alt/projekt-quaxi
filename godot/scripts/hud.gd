@@ -1,0 +1,367 @@
+extends CanvasLayer
+## Bedienoberfläche: Joystick, Zungen-Knopf, Anzeigen, Laden. Mehrfinger-tauglich.
+
+signal shop_closed
+
+const PAN := Color("163f31")
+const PAN2 := Color("0f2f24")
+const CREAM := Color("fff1cf")
+const GOLD := Color("ffd24a")
+const INK := Color("22170e")
+const PINK := Color("ff6f91")
+
+var move_vec := Vector2.ZERO
+var tongue_held := false
+var cam_drag := 0.0
+
+var _joy_id := -1
+var _joy_center := Vector2.ZERO
+var _joy_pos := Vector2.ZERO
+var _rot_id := -1
+var _rot_last := Vector2.ZERO
+var _tongue_id := -1
+
+var root: Control
+var draw_layer: Control
+var coins_lbl: Label
+var bag_lbl: Label
+var bag_bar: ProgressBar
+var heap_lbl: Label
+var heap_bar: ProgressBar
+var toast_lbl: Label
+var shop_btn: Button
+var shop_panel: PanelContainer
+var shop_list: VBoxContainer
+var shop_tab := 0
+var _toast_t := 0.0
+
+
+func _box(bg: Color, radius := 18, border := INK, bw := 3) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg
+	sb.set_corner_radius_all(radius)
+	sb.border_color = border
+	sb.set_border_width_all(bw)
+	sb.shadow_color = Color(0, 0, 0, 0.35)
+	sb.shadow_size = 6
+	sb.shadow_offset = Vector2(0, 4)
+	sb.content_margin_left = 14
+	sb.content_margin_right = 14
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 8
+	return sb
+
+
+func _label(txt: String, size := 22, col := CREAM) -> Label:
+	var l := Label.new()
+	l.text = txt
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", col)
+	l.add_theme_color_override("font_outline_color", INK)
+	l.add_theme_constant_override("outline_size", 6)
+	return l
+
+
+func _bar(col: Color) -> ProgressBar:
+	var b := ProgressBar.new()
+	b.show_percentage = false
+	b.custom_minimum_size = Vector2(220, 14)
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(0, 0, 0, 0.45)
+	bg.set_corner_radius_all(7)
+	var fg := StyleBoxFlat.new()
+	fg.bg_color = col
+	fg.set_corner_radius_all(7)
+	b.add_theme_stylebox_override("background", bg)
+	b.add_theme_stylebox_override("fill", fg)
+	return b
+
+
+func _button(txt: String, bg := PAN, size := 22) -> Button:
+	var b := Button.new()
+	b.text = txt
+	b.add_theme_font_size_override("font_size", size)
+	b.add_theme_color_override("font_color", CREAM)
+	b.add_theme_stylebox_override("normal", _box(bg, 16))
+	b.add_theme_stylebox_override("hover", _box(bg.lightened(0.12), 16))
+	b.add_theme_stylebox_override("pressed", _box(bg.darkened(0.2), 16))
+	b.add_theme_stylebox_override("disabled", _box(bg.darkened(0.35), 16))
+	b.add_theme_color_override("font_disabled_color", CREAM.darkened(0.4))
+	b.focus_mode = Control.FOCUS_NONE
+	return b
+
+
+func _ready() -> void:
+	root = Control.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(root)
+
+	draw_layer = Control.new()
+	draw_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	draw_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	draw_layer.draw.connect(_draw_controls)
+	root.add_child(draw_layer)
+
+	# Anzeige oben links
+	var top := PanelContainer.new()
+	top.add_theme_stylebox_override("panel", _box(PAN))
+	top.position = Vector2(16, 12)
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(top)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	top.add_child(v)
+	coins_lbl = _label("0 Münzen", 30, GOLD)
+	v.add_child(coins_lbl)
+	bag_lbl = _label("Sack 0 / 40", 18)
+	v.add_child(bag_lbl)
+	bag_bar = _bar(Color("c99a5b"))
+	v.add_child(bag_bar)
+	heap_lbl = _label("Fliegenberg 0 %", 18)
+	v.add_child(heap_lbl)
+	heap_bar = _bar(Color("7dff8a"))
+	v.add_child(heap_bar)
+
+	# Laden-Knopf oben rechts
+	shop_btn = _button("Laden", PAN, 24)
+	shop_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	shop_btn.position = Vector2(-170, 14)
+	shop_btn.custom_minimum_size = Vector2(150, 56)
+	shop_btn.pressed.connect(open_shop)
+	root.add_child(shop_btn)
+
+	# Hinweis unten
+	toast_lbl = _label("", 22)
+	toast_lbl.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	toast_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	toast_lbl.position = Vector2(-300, -120)
+	toast_lbl.custom_minimum_size = Vector2(600, 40)
+	toast_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	toast_lbl.add_theme_stylebox_override("normal", _box(Color(PAN2, 0.92), 16, INK, 2))
+	toast_lbl.visible = false
+	root.add_child(toast_lbl)
+
+	_build_shop()
+	G.changed.connect(refresh)
+	refresh()
+
+
+func _build_shop() -> void:
+	shop_panel = PanelContainer.new()
+	shop_panel.add_theme_stylebox_override("panel", _box(PAN2, 24, INK, 4))
+	shop_panel.set_anchors_preset(Control.PRESET_CENTER)
+	shop_panel.custom_minimum_size = Vector2(640, 560)
+	shop_panel.position = Vector2(-320, -280)
+	shop_panel.visible = false
+	root.add_child(shop_panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	shop_panel.add_child(v)
+	var head := HBoxContainer.new()
+	v.add_child(head)
+	var title := _label("Brummers Laden", 30, GOLD)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	var x := _button("X", Color("7a2b2b"), 24)
+	x.custom_minimum_size = Vector2(56, 52)
+	x.pressed.connect(close_shop)
+	head.add_child(x)
+	var tabs := HBoxContainer.new()
+	tabs.add_theme_constant_override("separation", 8)
+	v.add_child(tabs)
+	for i in 2:
+		var tb := _button(["Werkzeuge", "Verbesserungen"][i], PAN, 20)
+		tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tb.pressed.connect(func(): shop_tab = i; _fill_shop())
+		tabs.add_child(tb)
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(sc)
+	shop_list = VBoxContainer.new()
+	shop_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	shop_list.add_theme_constant_override("separation", 8)
+	sc.add_child(shop_list)
+
+
+func open_shop() -> void:
+	_fill_shop()
+	shop_panel.visible = true
+	_release_all()
+
+
+func close_shop() -> void:
+	shop_panel.visible = false
+	shop_closed.emit()
+
+
+func _row(icon_txt: String, name_txt: String, sub: String, btn_txt: String, can: bool, cb: Callable) -> void:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", _box(Color(1, 1, 1, 0.06), 14, Color(CREAM, 0.2), 2))
+	shop_list.add_child(p)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	p.add_child(h)
+	h.add_child(_label(icon_txt, 30))
+	var t := VBoxContainer.new()
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(t)
+	t.add_child(_label(name_txt, 20))
+	var s := _label(sub, 15, CREAM.darkened(0.2))
+	s.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	t.add_child(s)
+	var b := _button(btn_txt, Color("2f7d3f") if can else PAN, 18)
+	b.custom_minimum_size = Vector2(140, 50)
+	b.disabled = not can
+	b.pressed.connect(cb)
+	h.add_child(b)
+
+
+func _fill_shop() -> void:
+	for c in shop_list.get_children():
+		c.queue_free()
+	if shop_tab == 0:
+		for i in G.TOOLS.size():
+			var t: Array = G.TOOLS[i]
+			var own: bool = G.owned.get(t[0], false)
+			var cur: bool = G.tool_idx == i
+			var txt := "Aktiv" if cur else ("Benutzen" if own else fmt(t[2]) + " M.")
+			_row("W", t[1], "%s Fliegen pro Bissen" % str(snappedf(t[3] * 4.0, 0.1)), txt, not cur and (own or G.coins >= t[2]),
+				func(): if G.buy_tool(i): _fill_shop())
+	else:
+		for u in G.UPGRADES:
+			var lv := G.up_level(u[0])
+			var maxed: bool = lv >= u[5]
+			var c := G.up_cost(u)
+			_row("+", "%s  (Stufe %d)" % [u[1], lv], u[2], "Max" if maxed else fmt(c) + " M.", not maxed and G.coins >= c,
+				func(): if G.buy_upgrade(u): _fill_shop())
+
+
+static func fmt(n: float) -> String:
+	if n >= 1e9:
+		return "%.1f Mrd" % (n / 1e9)
+	if n >= 1e6:
+		return "%.1f Mio" % (n / 1e6)
+	if n >= 1e4:
+		return "%dk" % int(n / 1000.0)
+	return str(int(n))
+
+
+func refresh() -> void:
+	coins_lbl.text = fmt(G.coins) + " Münzen"
+	var cap := G.bag_cap()
+	bag_lbl.text = "Sack %s / %s" % [fmt(G.bag), fmt(cap)]
+	bag_bar.max_value = cap
+	bag_bar.value = G.bag
+	heap_lbl.text = "Fliegenberg %.1f %%" % (G.heap_progress() * 100.0)
+	heap_bar.max_value = 1.0
+	heap_bar.value = G.heap_progress()
+
+
+func toast(txt: String, secs := 2.6) -> void:
+	toast_lbl.text = txt
+	toast_lbl.visible = true
+	_toast_t = secs
+
+
+func _process(dt: float) -> void:
+	if _toast_t > 0.0:
+		_toast_t -= dt
+		if _toast_t <= 0.0:
+			toast_lbl.visible = false
+	draw_layer.queue_redraw()
+
+
+# ---------- Steuerung (Mehrfinger) ----------
+func _vp() -> Vector2:
+	return root.get_viewport_rect().size
+
+
+func _joy_home() -> Vector2:
+	var s := _vp()
+	return Vector2(150, s.y - 150)
+
+
+func _tongue_center() -> Vector2:
+	var s := _vp()
+	return Vector2(s.x - 140, s.y - 140)
+
+
+func _release_all() -> void:
+	_joy_id = -1
+	_rot_id = -1
+	_tongue_id = -1
+	move_vec = Vector2.ZERO
+	tongue_held = false
+
+
+func _over_ui(p: Vector2) -> bool:
+	if shop_panel.visible:
+		return true
+	return shop_btn.get_global_rect().has_point(p)
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		var p: Vector2 = event.position
+		if event.pressed:
+			if _over_ui(p):
+				return
+			if p.distance_to(_tongue_center()) < 110.0 and _tongue_id == -1:
+				_tongue_id = event.index
+				tongue_held = true
+			elif p.x < _vp().x * 0.45 and _joy_id == -1:
+				_joy_id = event.index
+				_joy_center = p
+				_joy_pos = p
+			elif _rot_id == -1:
+				_rot_id = event.index
+				_rot_last = p
+		else:
+			if event.index == _joy_id:
+				_joy_id = -1
+				move_vec = Vector2.ZERO
+			elif event.index == _tongue_id:
+				_tongue_id = -1
+				tongue_held = false
+			elif event.index == _rot_id:
+				_rot_id = -1
+	elif event is InputEventScreenDrag:
+		if event.index == _joy_id:
+			_joy_pos = event.position
+			var d: Vector2 = _joy_pos - _joy_center
+			var m := 70.0
+			if d.length() > m:
+				d = d.normalized() * m
+			move_vec = d / m
+		elif event.index == _rot_id:
+			cam_drag += (event.position.x - _rot_last.x) * 0.008
+			_rot_last = event.position
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		_release_all()
+
+
+func _draw_controls() -> void:
+	if shop_panel.visible:
+		return
+	var c := _joy_home() if _joy_id == -1 else _joy_center
+	var a := 0.45 if _joy_id == -1 else 0.85
+	draw_layer.draw_circle(c, 78.0, Color(0, 0, 0, 0.22 * a))
+	draw_layer.draw_arc(c, 78.0, 0.0, TAU, 48, Color(CREAM, 0.55 * a), 4.0, true)
+	var k := c + move_vec * 70.0
+	draw_layer.draw_circle(k, 36.0, Color(CREAM, 0.75 * a))
+	# Zungen-Knopf
+	var tc := _tongue_center()
+	var r := 74.0 if not tongue_held else 68.0
+	draw_layer.draw_circle(tc + Vector2(0, 7), r, Color("9c3352"))
+	draw_layer.draw_circle(tc, r, PINK)
+	draw_layer.draw_arc(tc, r, 0.0, TAU, 48, INK, 5.0, true)
+	draw_layer.draw_circle(tc + Vector2(-22, -24), 14, Color(1, 1, 1, 0.35))
+	# kleine Zunge als Symbol
+	draw_layer.draw_line(tc + Vector2(-30, -6), tc + Vector2(30, -6), INK, 6.0, true)
+	draw_layer.draw_circle(tc + Vector2(0, 16), 15, Color("ff3d6e"))
+	draw_layer.draw_arc(tc + Vector2(0, 16), 15, 0.0, TAU, 24, INK, 4.0, true)
