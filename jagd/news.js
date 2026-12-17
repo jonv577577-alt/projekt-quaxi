@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:97,d:"17.12.2026",g:"jagd",t:"🛠️ Orte wieder sicher antippbar",p:["Der Knopf für Laden, Schmiede, Brunnen & Co. steht jetzt fest unten in der Mitte und wandert nicht mehr mit Quaxi weg","Reagiert sofort beim Loslassen des Fingers, auch direkt nach dem Laufen","Neu: Du kannst auch einfach das Gebäude selbst antippen, wenn Quaxi davorsteht"]},
 {id:96,d:"17.12.2026",g:"jagd",t:"🍪 Leckerli-Erfolge",p:["Keks-Bote: dein erstes Leckerli für den Begleiter","Leckerli-Freund: an 7 Tagen ein Leckerli gegeben","Keks-Meister: an 30 Tagen – echte Freundschaft!"]},
 {id:95,d:"17.12.",g:"welt",t:"⭐ Großer Level-up-Moment",p:["Beim Stufenaufstieg im Abenteuer springt ein goldenes Abzeichen mit deiner neuen Stufe auf","Mit Strahlenkranz und buntem Konfetti"]},
 {id:94,d:"17.12.2026",g:"jagd",t:"🍪 Leckerli für deinen Begleiter",p:["Im Begleiter-Nest kannst du jetzt 1× am Tag ein Leckerli geben","Das bringt eure Freundschaft gleich ein Stück weiter","Morgen gibt es wieder eins – vorbeischauen lohnt sich!"]},

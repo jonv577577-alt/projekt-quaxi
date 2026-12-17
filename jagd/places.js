@@ -246,9 +246,10 @@ function pathRew(k){const v=bagVal(),m=(k+1)%5===0,big=(k+1)%10===0;if(big)retur
 function starAdd(n){G.pf=G.pf||{s:0,k:0};G.pf.s+=n;let got=[];while(G.pf.k<PATHN&&G.pf.s>=(G.pf.k+1)*2){const r=pathRew(G.pf.k);got.push(r.f());G.pf.k++}if(got.length){toast("🐸 Quaxis Pfad: "+got.join(" · "));if(A())A().level()}}
 // ---------------- Dialoge ----------------
 const css=document.createElement("style");css.textContent=`
-#plBtn{position:fixed;z-index:7;transform:translate(-50%,14px);display:none;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:999px;border:2.5px solid var(--ink,#2a1a0e);background:linear-gradient(180deg,#fff6dc,#f2d9a0);color:#2a1a0e;font:600 15px Fredoka,sans-serif;box-shadow:0 4px 0 #2a1a0e,0 8px 18px rgba(0,0,0,.3);white-space:nowrap;animation:plB 1.6s ease-in-out infinite}
+#plBtn{position:fixed;z-index:9;transform:translate(-50%,0);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;display:none;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:999px;border:2.5px solid var(--ink,#2a1a0e);background:linear-gradient(180deg,#fff6dc,#f2d9a0);color:#2a1a0e;font:600 15px Fredoka,sans-serif;box-shadow:0 4px 0 #2a1a0e,0 8px 18px rgba(0,0,0,.3);white-space:nowrap;animation:plB 1.6s ease-in-out infinite}
+#plBtn *{pointer-events:none}#plBtn:active{filter:brightness(.92)}
 #plBtn .qi{width:26px;height:26px}#plBtn small{display:block;font-size:11px;opacity:.7;font-weight:500}
-@keyframes plB{50%{transform:translate(-50%,8px)}}
+@keyframes plB{50%{box-shadow:0 4px 0 #2a1a0e,0 0 0 6px rgba(255,215,90,.45),0 8px 22px rgba(0,0,0,.3)}}
 #mmap{position:fixed;z-index:5;left:calc(env(safe-area-inset-left,0px) + 10px);width:92px;height:92px;border-radius:50%;border:3px solid #2a1a0e;box-shadow:0 3px 0 #2a1a0e,0 6px 14px rgba(0,0,0,.3);background:#5c9a38;pointer-events:auto}
 #qTrk{position:fixed;z-index:5;left:calc(env(safe-area-inset-left,0px) + 108px);font:600 12px Fredoka,sans-serif;color:#fff2d2;text-shadow:0 1px 0 #2a1a0e,0 0 4px rgba(0,0,0,.6);pointer-events:none;line-height:1.35}
 #qTrk div{display:flex;align-items:center;gap:4px}#qTrk .qi{width:15px;height:15px}#qTrk b{color:#ffd75a}
@@ -320,7 +321,10 @@ function drawDaily(){const b=dD.querySelector(".bd");const av=dailyAvail(),s=dai
 // ---------------- Orte betreten ----------------
 const PINFO={laden:{ic:"🏪",n:"Brummers Laden",s:"Ausrüstung & Werkzeug",go:()=>{$("bShop").click()}},werk:{ic:"⚒️",n:"Hämmerles Schmiede",s:"Fähigkeiten verbessern",go:()=>{$("bUp").click()}},brett:{ic:"📜",n:"Auftragsbrett",s:"Tagesaufträge & Pfad",go:()=>{qTab=0;drawQuest();openDlg("dQuest")}},brunnen:{ic:"⛲",n:"Glücksbrunnen",s:"Wünsch dir was",go:()=>{drawWell();openDlg("dWell")}},schrein:{ic:"🍄",n:"Pilz-Schrein",s:"Tagesbelohnung",go:()=>{drawDaily();openDlg("dDaily")}}};
 const btn=document.createElement("button");btn.id="plBtn";document.body.appendChild(btn);let btnFor=null;
-btn.addEventListener("pointerdown",e=>e.stopPropagation());btn.onclick=e=>{e.stopPropagation();if(btnFor){const pi=PINFO[btnFor];if(A())A().whoosh();pi.go();G.pv=G.pv||{};if(!G.pv[btnFor]){G.pv[btnFor]=1;save()}}};
+let plGoT=0;function plGo(id){id=id||btnFor;if(!id)return;const n=performance.now();if(n-plGoT<300)return;plGoT=n;const pi=PINFO[id];if(!pi)return;try{if(A())A().whoosh()}catch(e){}pi.go();G.pv=G.pv||{};if(!G.pv[id]){G.pv[id]=1;save()}}
+let plDn=0;btn.addEventListener("pointerdown",e=>{e.stopPropagation();plDn=btnFor?1:0});btn.addEventListener("pointerup",e=>{e.stopPropagation();if(plDn){plDn=0;plGo()}});btn.addEventListener("pointercancel",()=>{plDn=0});btn.onclick=e=>{e.stopPropagation();plGo()};
+// Ort direkt in der Welt antippen (Gebäude selbst), wenn Quaxi nah genug ist
+{let tp=null;addEventListener("pointerdown",e=>{tp=(e.target&&e.target.id==="cv")?{x:e.clientX,y:e.clientY,t:e.timeStamp}:null},{capture:true,passive:true});addEventListener("pointerup",e=>{const s0=tp;tp=null;if(!s0||e.target&&e.target.id!=="cv"&&e.target!==document.getElementById("cv"))return;if(Math.hypot(e.clientX-s0.x,e.clientY-s0.y)>14||e.timeStamp-s0.t>600)return;if(!btnFor||paused)return;const P=PL[btnFor];if(!P)return;const v=new T.Vector3(P.q.x,(P.q.y||0)+1.6,P.q.z).project(cam);if(v.z>1)return;const sx=(v.x+1)/2*innerWidth,sy=(1-v.y)/2*innerHeight;if(Math.hypot(sx-e.clientX,sy-e.clientY)<Math.max(110,innerHeight*.22))plGo(btnFor)},{capture:true,passive:true})}
 function setBtn(id){if(btnFor===id)return;btnFor=id;if(!id){btn.style.display="none";return}const pi=PINFO[id];btn.innerHTML=QXI.ic(QXI.M[pi.ic]||pi.ic)+`<span>${pi.n}<small>${pi.s}</small></span>`;btn.style.display="flex"}
 // Mini-Karte
 const mm=document.createElement("canvas");mm.id="mmap";mm.width=mm.height=184;document.body.appendChild(mm);const mx=mm.getContext("2d");
@@ -375,11 +379,11 @@ let last=performance.now(),mapT=0,nearId=null,welcome={};
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
  try{
  const fp=frog.position,cp=cam.position;let best=null,bd=1e9;for(const k in PL){const P=PL[k],d=Math.hypot(fp.x-P.q.x,fp.z-P.q.z);const near=d<(P.r||5.2);const cd=Math.hypot(cp.x-P.q.x,cp.z-P.q.z),show=cd<46;
-  if(P.shown!==show){P.shown=show;for(const o of P.det)o.visible=show}if(show)for(const f of P.anim)f(dt,t,near,d);if(near&&d<bd){bd=d;best=k}}
+  if(P.shown!==show){P.shown=show;for(const o of P.det)o.visible=show}if(show)for(const f of P.anim)f(dt,t,near,d);if((near||(k===btnFor&&d<(P.r||5.2)+1.6))&&d<bd){bd=d;best=k}}
  const menu=!started||started.no||paused||document.body.classList.contains("inmenu");
  if(!menu){qEnsure();measure(dt);gsStep(dt,t)}else{if(lastC!==null){lastC=G.caught;lastCoins=G.coins}if(GS.on)gsStep(0,t)}
  setBtn(menu?null:best);
- if(best&&!menu){const top=frog.position.clone();top.y-=.2;const v=top.project(cam);let x=(v.x*.5+.5)*innerWidth,y=(-v.y*.5+.5)*innerHeight;x=Math.max(90,Math.min(innerWidth-90,x));y=Math.max(120,Math.min(innerHeight-130,y));btn.style.left=x+"px";btn.style.top=y+"px";
+ if(best&&!menu){const land=innerWidth>innerHeight,y=Math.round(land?innerHeight-150:innerHeight-300);if(btn._y!==y){btn._y=y;btn.style.left="50%";btn.style.top=y+"px"}
   if(!welcome[best]&&!(G.pv&&G.pv[best])){welcome[best]=1;toast(PINFO[best].ic+" "+PINFO[best].n+" – tipp auf den Knopf!")}}
  mapT-=dt;if(mapT<=0&&!menu){mapT=.1;drawMap()}trkT-=dt;if(trkT<=0){trkT=.5;trkDraw();if(qDirty){qDirty=false;drawNotes()}}
  }catch(e){console.warn(e)}requestAnimationFrame(tick)}
