@@ -64,3 +64,4 @@ Legende: [x] fertig · [~] angefangen · [ ] offen
 - [x] Laden-Reiter „Talente“ nach Pfad gruppiert, Stufen-Balken, Sperrgrund; aktiver Reiter hervorgehoben; Symbol für „Schlauer Frosch“
 - [x] Wiedergeburt: Knopf im Menü (nur wenn Perlen möglich), zwei Rückfragen, Perlen-Anzeige neben dem Level, Berg baut sich neu auf
 - [x] Ereignis-Leiste oben Mitte (Symbol, Name, Restzeit, Balken), Fanfare und Meldung bei Start und Ende; Symbol für Talent „Ereignis-Riecher“
+- [x] Quaxi detaillierter: Haut-Shader mit Flecken, goldene Iris, Lächeln, Nasenlöcher, Vorder- und Hinterbeine mit Schwimmhaut-Füßen
