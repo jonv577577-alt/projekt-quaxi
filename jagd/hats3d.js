@@ -136,8 +136,27 @@ function legend(g){
 }
 
 const BUILD={g4:nest,g8:peaks,l3:master,l5:fire,l9:legend};
+// ---------- Engelsflügel (Rücken l7): gefiederte Schwingen mit Lichtschein ----------
+function angel(bk){
+ const white=std(0xffffff,{roughness:.75,emissive:0xfff4d0,emissiveIntensity:.18}),soft=std(0xf2f0ff,{roughness:.8}),tipM=std(0xffe9a8,{roughness:.6,emissive:0xffd060,emissiveIntensity:.3});
+ const wings=[];
+ for(const sd of[-1,1]){const w=new T.Group();w.position.set(sd*.18,1.05,-.36);w.scale.setScalar(1.75);w.rotation.z=sd*.4;bk.add(w);const inner=new T.Group();w.add(inner);
+  // Schulter-Bogen
+  const arm=new T.Mesh(new T.CylinderGeometry(.045,.055,.5,8),white);arm.rotation.z=sd*(Math.PI/2-.55);arm.position.set(sd*.2,.16,0);inner.add(arm);
+  // drei Reihen Federn
+  const rows=[[7,.34,.2,white,.0],[6,.26,.13,soft,.06],[5,.18,.09,soft,.1]];
+  rows.forEach(([n,len,wd,m,dz],ri)=>{for(let i=0;i<n;i++){const k=i/(n-1),a=-.25-k*1.05;const f=new T.Mesh(new T.SphereGeometry(.5,10,6),ri===0&&i>n-3?tipM:m);f.scale.set(wd*.8,len,.04);
+    const px=sd*(.08+k*.38),py=.28-k*.08-ri*.06;f.position.set(px+sd*Math.cos(a)*len*.45*0,py-len*.45,-dz);f.rotation.z=sd*(a+.25)*.6;inner.add(f)}});
+  wings.push([w,inner,sd])}
+ // Heiligenschein-Schimmer zwischen den Flügeln
+ const glow=new T.Mesh(new T.RingGeometry(.12,.17,28),new T.MeshBasicMaterial({color:0xfff2b0,transparent:true,opacity:.5,side:T.DoubleSide,depthWrite:false}));glow.position.set(0,1.75,-.3);bk.add(glow);
+ const motes=[];for(let i=0;i<6;i++){const m=new T.Mesh(new T.SphereGeometry(.015,6,4),new T.MeshBasicMaterial({color:0xfff6c8,transparent:true}));bk.add(m);motes.push(m)}
+ ANIM.push(t=>{const f=Math.sin(t*2.2);wings.forEach(([w,inner,sd])=>{inner.rotation.y=sd*(.35+f*.22);inner.rotation.z=sd*f*.06});glow.material.opacity=.35+Math.sin(t*1.7)*.15;glow.rotation.z=t*.4;
+  motes.forEach((m,i)=>{const k=(t*.3+i/6)%1,sd=i%2?1:-1;m.position.set(sd*(.3+k*.25),1.1-k*.6,-.35);m.material.opacity=Math.sin(k*Math.PI)*.9})});
+}
 const orig=itApplyLook;
 function wrapped(){orig.apply(this,arguments);ANIM.length=0;
+ try{if(G&&G.eq&&G.eq.ruecken==="l7"){const lg=QXJ.lookGet(),bk=lg&&lg.userData.back;if(bk){for(let i=bk.children.length-1;i>=0;i--){const c=bk.children[i];bk.remove(c);c.geometry&&c.geometry.dispose()}bk.userData.w=[];angel(bk)}}}catch(e){console.warn("hats3d wings",e)}
  try{const id=G&&G.eq&&G.eq.hut,fn=BUILD[id];if(!fn)return;const lg=QXJ.lookGet();if(!lg||!lg.children.length)return;
   const hg=lg.children[0];for(let i=hg.children.length-1;i>=0;i--){const c=hg.children[i];hg.remove(c);c.geometry&&c.geometry.dispose()}
   fn(hg);hg.traverse(o=>{if(o.isMesh)o.castShadow=true})}catch(e){console.warn("hats3d",e)}}

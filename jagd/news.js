@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:73,d:"17.12.",g:"jagd",t:"Echte Engelsflügel",p:["Die Engelsflügel (Level-Belohnung) sind jetzt gefiederte Schwingen mit goldenen Spitzen","Sie schlagen sanft, dazu schweben ein Lichtring und kleine Lichtfunken"]},
 {id:72,d:"17.12.",g:"jagd",t:"Drei Level-Hüte mit eigenem Look",p:["Meisterhut: edler Zylinder mit Goldband, Rubin-Schnalle und wippender Feder","Feuerkrone: Eisenreif mit lodernden Flammenzacken, Glutfunken und Feuerschein","Legenden-Krone: Hermelin, Samthaube, Edelsteine, Kreuz und ein drehender Strahlenkranz"]},
 {id:71,d:"17.12.",g:"jagd",t:"🏅 6 neue Erfolge",p:["Für fertige Relikt-Sets: Set-Sammler, Set-Jäger, Relikt-Kurator","Für voll ausgebaute Talente und ganze Talent-Pfade","Jeder Erfolg gibt Erfahrung"]},
 {id:70,d:"17.12.",g:"welt",t:"Leuchtspuren",p:["Seltene und leuchtende Fliegen ziehen eine farbige Lichtspur hinter sich her","Die Regenbogenfliege hinterlässt eine schillernde Regenbogenspur – so entdeckst du sie schneller"]},
