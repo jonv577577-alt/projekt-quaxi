@@ -731,6 +731,27 @@ const LVR=[[5,"l1","💚","Smaragd-Frosch","skin",{coin:.05},"Level 5: smaragdgr
 [75,"l8","💎","Diamant-Frosch","skin",{luck:.25},"Level 75: Diamant-Haut, +25 % Glück",0x9fe8ff],
 [100,"l9","👑","Legenden-Krone","hut",{coin:.5},"Level 100: +50 % Münzen",0,"k50"]];
 const LVA={};LVR.forEach(r=>{if(r[8])LVA[r[1]]=r[8]});
+/* Tagesaufgaben + Treue-Serie (Belohnung nur Erfahrung, keine Münzen) */
+const DQP=[["fl","🪰","Friss {n} Fliegen",()=>(G.td&&G.td.d===tdKey()&&G.td.n)|0,()=>{let F=1;try{F=toolNow().F}catch(e){}const v=Math.max(300,F*500);const m=Math.pow(10,Math.max(2,Math.floor(Math.log10(v))-1));return Math.round(v/m)*m}],
+["bt","👅","Schnapp {n}-mal zu",()=>(G.st&&G.st.bites)|0,()=>400],
+["wg","⚖️","Bring {n} Ladungen zur Spinnen-Waage",()=>(G.wrec&&G.wrec.n)|0,()=>12],
+["ev","🎉","Erlebe {n} Überraschungs-Ereignis",()=>Object.values(G.evc||{}).reduce((t,v)=>t+(v|0),0),()=>1],
+["pl","⏱️","Spiel {n} Minuten",()=>Math.floor(((G.st&&G.st.play)|0)/60),()=>20]];
+const dqH=x=>{let h=2166136261;for(const c of x){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;return h>>>0};
+function dqY(){const d=new Date(Date.now()-864e5);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function dqStr(){const q=G.dq;if(!q)return 0;return(q.last===tdKey()||q.last===dqY())?(q.str|0):0}
+function dqNew(){const k=tdKey(),o=G.dq||{};const ks=DQP.map(p=>p[0]).sort((a,b)=>dqH(k+a)-dqH(k+b)).slice(0,3);
+ G.dq={d:k,t:ks.map(id=>{const p=DQP.find(x=>x[0]===id);return{id,b:id==="fl"?0:p[3](),g:p[4](),ok:0}}),all:0,str:o.str|0,last:o.last||"",best:o.best|0,tot:o.tot|0}}
+function dqCheck(){if(!G.dq||G.dq.d!==tdKey()){const had=!!G.dq;dqNew();if(had&&achInit)setTimeout(()=>toast("📋 Neue Tagesaufgaben sind da! Schau bei den Erfolgen 🏅"),1200);save()}
+ const q=G.dq;let ch=false;for(const t of q.t){if(t.ok)continue;const p=DQP.find(x=>x[0]===t.id);if(!p)continue;if(p[3]()-t.b>=t.g){t.ok=1;ch=true;addXp(Math.max(5,Math.round(need(G.lvl)*.15)));toast("📋 Tagesaufgabe geschafft: "+p[2].replace("{n}",fmt(t.g))+" ⭐");beep(880,.12,"triangle",.1)}}
+ if(!q.all&&q.t.every(t=>t.ok)){q.all=1;ch=true;q.str=q.last===dqY()?(q.str|0)+1:1;q.last=tdKey();q.best=Math.max(q.best|0,q.str);q.tot=(q.tot|0)+1;addXp(Math.max(10,Math.round(need(G.lvl)*.3)));
+  setTimeout(()=>{toast("🔥 Alle Tagesaufgaben geschafft! Serie: "+q.str+" Tag"+(q.str>1?"e":"")+" am Stück");beep(784,.15,"triangle",.11);setTimeout(()=>beep(1175,.25,"triangle",.11),140)},700)}
+ if(ch)save()}
+function dqHtml(){if(!G.dq)return"";const q=G.dq,st=dqStr();
+ let h=`<div class="up" style="border:2px solid #ffb35a;background:rgba(80,45,10,.45)"><div class="ic">📋</div><div class="t"><b>Tagesaufgaben · ${q.t.filter(t=>t.ok).length}/3</b><small>Jeden Tag neu. Alle 3 geschafft = 🔥 Serie +1. Belohnung: Erfahrung ⭐ · Serie: <b>${st} Tag${st===1?"":"e"}</b> · Rekord: ${q.best|0}</small></div></div>`;
+ h+=q.t.map(t=>{const p=DQP.find(x=>x[0]===t.id);if(!p)return"";const v=Math.max(0,Math.min(t.g,p[3]()-t.b)),pc=Math.floor(v/t.g*100);
+  return`<div class="up" style="border:1px solid ${t.ok?"#ffb35a":"rgba(255,179,90,.3)"}"><div class="ic">${p[1]}</div><div class="t"><b>${p[2].replace("{n}",fmt(t.g))}${t.ok?" ✔":""}</b><small>${t.ok?"Geschafft!":fmt(v)+" / "+fmt(t.g)}</small>${t.ok?"":`<div style="height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:5px"><div style="height:100%;width:${pc}%;border-radius:3px;background:#ffb35a"></div></div>`}</div></div>`}).join("");
+ return h}
 /* Relikt-Sammlung: sehr seltene Fundstücke beim Schnappen (kleine Dauer-Boni) + Monats-Relikte (nur im jeweiligen Monat) */
 const RAR={v:["Ereignis","#3ee0c0",2500,.02],c:["Selten","#5ab8ff",25000,.006],e:["Episch","#c07bff",200000,.03],l:["Legendär","#ffb02e",1500000,.12],m:["Mythisch","#ff5a8a",6000000,.4]};
 const MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
@@ -769,7 +790,8 @@ const GLS=[["g1","🪰","Minz-Frosch","skin",0x7fe0c0,"1 Million Fliegen gefress
 ["g9","✨","Spiegel-Frosch","skin",0xbfe8ff,"10 Glitzer-Splitter an der Waage gefunden",()=>G.shd|0,10],
 ["g10","🌟","Sternen-Frosch","skin",0x3a3f8f,"40 Glitzer-Splitter an der Waage gefunden",()=>G.shd|0,40],
 ["g11","🏅","Glanz-Frosch","skin",0xfff1a8,"Einen seltenen Gold-Splitter gefunden",()=>G.shg|0,1],
-["g12","📅","Morgenrot-Frosch","skin",0xff9a8a,"An einem Tag 2 Millionen Fliegen selbst gefressen",()=>(G.td&&G.td.best)|0,2e6]];
+["g12","📅","Morgenrot-Frosch","skin",0xff9a8a,"An einem Tag 2 Millionen Fliegen selbst gefressen",()=>(G.td&&G.td.best)|0,2e6],
+["g13","🔥","Treue-Frosch","skin",0x48b8d8,"14 Tage am Stück alle Tagesaufgaben geschafft",()=>(G.dq&&G.dq.best)|0,14]];
 function tdKey(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function tdAdd(fl){const k=tdKey();let t=G.td;if(!t||typeof t!=="object")t=G.td={d:k,n:0,best:0,rt:""};if(t.d!==k){t.d=k;t.n=0}const old=t.best|0;t.n+=fl;if(t.n>old){t.best=Math.floor(t.n);if(old>=500&&t.rt!==k){t.rt=k;toast("📅 Neuer Tagesrekord! Heute schon "+fmt(Math.floor(t.n))+" Fliegen gefressen")}}}
 GLS.forEach(g=>{if(typeof g[4]==="string")LVA[g[0]]=g[4]});
@@ -1064,17 +1086,19 @@ const ACH=[];
  [[1,"Erster Begleiter"],[3,"Kleine Familie"],[6,"Volles Nest"]].forEach(([g,n],i)=>A("e"+i,"🥚",n,(g>1?g+" verschiedene Begleiter":"Ersten Begleiter ausgebrütet"),()=>Object.keys(G.pets||{}).filter(k=>G.pets[k]).length,g));
  [[1000,"Maschinen-Fütterer"],[1e5,"Fabrik-Frosch"],[1e7,"Industrie-Quaxi"]].forEach(([g,n],i)=>A("k"+i,"⚙️",n,g.toLocaleString("de-DE")+" Fliegen von Maschinen",()=>Object.values(G.mst||{}).reduce((t,v)=>t+(v|0),0),g));
  [[10,"Talent-Spross"],[60,"Pfad-Finder"],[150,"Talent-Meister"]].forEach(([g,n],i)=>A("q"+i,"🌳",n,g+" Talent-Stufen ausgebaut",()=>Object.values(G.tal||{}).reduce((t,v)=>t+(v|0),0),g));
+ [[1,"Fleißiger Frosch"],[7,"Treue Woche"],[30,"Monats-Treue"]].forEach(([g,n],i)=>A("d"+i,"📋",n,g===1?"Einen Tag alle Tagesaufgaben geschafft":g+" Tage Serie bei den Tagesaufgaben",()=>i?((G.dq&&G.dq.best)|0):((G.dq&&G.dq.tot)|0),g));
  [[1,"Relikt-Finder"],[5,"Relikt-Sammler"],[12,"Museums-Frosch"]].forEach(([g,n],i)=>A("y"+i,"💠",n,g+" Relikt"+(g>1?"e":"")+" gefunden",()=>relN(),g));
  [[1,"Glitzer-Fund"],[25,"Splitter-Sammler"]].forEach(([g,n],i)=>A("z"+i,"✨",n,g+" Glitzer-Splitter gefunden",()=>G.shd|0,g))}
 const TITLES=[[0,"Kaulquappe"],[4,"Fliegen-Schnapper"],[8,"Zungen-Profi"],[13,"Berg-Fresser"],[18,"Fliegen-Meister"],[24,"Sumpf-König"],[30,"Legende vom Teich"],[ACH.length,"Unersättlich"]];
 function achN(){return ACH.filter(a=>G.ach[a.id]).length}
 function titleNow(){let t=TITLES[0][1];const n=achN();for(const [k,x] of TITLES)if(n>=k)t=x;return t}
 let achInit=false;
-function achCheck(){try{goalCheck()}catch(e){}let neu=0;for(const a of ACH){if(G.ach[a.id])continue;if(a.f()>=a.goal){G.ach[a.id]=Date.now();neu++;if(achInit){addXp(Math.max(1,Math.round(need(G.lvl)*.1)));toast("🏅 Erfolg: "+a.n+"!");beep(784,.12,"triangle",.1);setTimeout(()=>beep(1175,.18,"triangle",.09),120)}}}
+function achCheck(){try{dqCheck()}catch(e){}try{goalCheck()}catch(e){}let neu=0;for(const a of ACH){if(G.ach[a.id])continue;if(a.f()>=a.goal){G.ach[a.id]=Date.now();neu++;if(achInit){addXp(Math.max(1,Math.round(need(G.lvl)*.1)));toast("🏅 Erfolg: "+a.n+"!");beep(784,.12,"triangle",.1);setTimeout(()=>beep(1175,.18,"triangle",.09),120)}}}
  if(neu)save();achInit=true}
 const fmtT=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+" Std. "+m+" Min.":m+" Min."};
 function drawAch(){const n=achN(),next=TITLES.find(t=>t[0]>n);
  let h=`<div class="up" style="border:2px solid #ffd54a;background:rgba(90,60,10,.45)"><div class="ic">🏆</div><div class="t"><b>Titel: ${titleNow()}</b><small>${n}/${ACH.length} Erfolge${next?" · nächster Titel „"+next[1]+"“ ab "+next[0]+" Erfolgen":""}</small></div></div>`;
+ h+=dqHtml();
  h+=`<div class="sub" style="line-height:1.6">🪰 ${G.caught.toLocaleString("de-DE")} Fliegen gefressen · 👅 ${(G.st.bites|0).toLocaleString("de-DE")} Bissen<br>⏱️ ${fmtT(G.st.play|0)} gespielt · 💎 ${G.st.tr|0} Schätze · 🏔️ ${G.mbest|0} Berge<br>📅 Heute: ${fmt(Math.floor((G.td&&G.td.d===tdKey()&&G.td.n)||0))} Fliegen · Tagesrekord: ${fmt((G.td&&G.td.best)|0)}</div>`;
  {const gd=GLS.filter(g=>G.items[g[0]]).length;h+=`<div class="up" style="border:2px solid #9fe07a;background:rgba(30,70,30,.45)"><div class="ic">🎯</div><div class="t"><b>Ziel-Tafel · ${gd}/${GLS.length}</b><small>Große Ziele für echte Profis – jedes schenkt ein besonderes Aussehen für Quaxi.</small></div></div>`;
  h+=GLS.map(g=>{const ok=G.items[g[0]],v=Math.min(g[7],g[6]()),pc=Math.floor(v/g[7]*100);return`<div class="up" style="border:1px solid ${ok?"#9fe07a":"rgba(159,224,122,.35)"}"><div class="ic" style="${ok?"":"filter:grayscale(.6);opacity:.7"}">${g[1]}</div><div class="t"><b>${g[5]}${ok?" ✔":""}</b><small>Belohnung: ${g[2]}${ok?" – in der Garderobe":" · "+fmt(v)+" / "+fmt(g[7])}</small>${ok?"":`<div style="height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:5px"><div style="height:100%;width:${pc}%;border-radius:3px;background:#9fe07a"></div></div>`}</div></div>`}).join("")}
@@ -1394,7 +1418,7 @@ function spiderAnim(dt){const sp=STN&&STN.userData.spider;if(!sp||!sp.userData.l
 // Menüknopf für die Grafik
 {const s2=$("dMenu").querySelector(".sheet");const b=document.createElement("button");b.className="mb s";b.style.cssText="width:100%;margin-bottom:8px";const nm=["Auto","Niedrig","Mittel","Hoch"];
  const lab=()=>{b.textContent="🎨 Grafik: "+nm[G.gfx|0]+((G.gfx|0)?"":" ("+nm[gfxLvl()]+")")};lab();b.onclick=()=>{G.gfx=((G.gfx|0)+1)%4;if(!G.gfx)G.gfxA=0;gfxApply();lab();save()};s2.insertBefore(b,$("mSnd"));$("bMenu").addEventListener("click",lab)}
-window.QXJ={R,REL,RELM,RELE,relRoll,relGive,relN,relSum,cldPush,cldPull,cldOn,cldCode,cldNew,svLinkF:()=>svLink(),TAL,TL,talCost,talLock,drawTal,drawUps,wRec,tdAdd,tdKey,rbGain,rbDo,toolNow,GLS,goalCheck,EV,evOn,evStart,evTick,svGuard,needleCheck,petB,eggStep,eggNeed,PETS,scene,STN:typeof STN!=="undefined"?STN:null,bagDrop,bagCap,heapTake,machStep,secGive,SECRET,MACH,STN,PK,dropPt,achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
+window.QXJ={R,dqCheck,dqNew,dqStr,dqY,DQP,REL,RELM,RELE,relRoll,relGive,relN,relSum,cldPush,cldPull,cldOn,cldCode,cldNew,svLinkF:()=>svLink(),TAL,TL,talCost,talLock,drawTal,drawUps,wRec,tdAdd,tdKey,rbGain,rbDo,toolNow,GLS,goalCheck,EV,evOn,evStart,evTick,svGuard,needleCheck,petB,eggStep,eggNeed,PETS,scene,STN:typeof STN!=="undefined"?STN:null,bagDrop,bagCap,heapTake,machStep,secGive,SECRET,MACH,STN,PK,dropPt,achCheck,ACH,openAch,TG,F,digOnce,heapAt,HM,mtDone,hpNew,mtInfo,drawMts,toolNow,addXp,openWard,closeWard,menuInfo,ITEMS,EXCL,IT,IS,buyItem,fireWeapon,weap,svEnc,svDec,svApply,idbGet,offer,itApplyLook,get camYaw(){return camYaw},set camYaw(v){camYaw=v},G,FL,ST,WORLDS,travel,shoot,makeFly,frog,cam,eatFly,hud,offline,get started(){return started}};
 </script>
 <script src="chest3d.js"></script><script src="tools3d.js"></script><script src="places.js"></script>
 <script src="places2.js"></script>
