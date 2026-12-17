@@ -112,9 +112,8 @@ func _build_ground() -> void:
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(WORLD_R * 2.6, WORLD_R * 2.6)
 	g.mesh = pm
-	var m := _mat(Color.WHITE, 0.95)
-	m.albedo_texture = _noise_tex(Color("2f6a26"), Color("5fa33f"), 0.03)
-	m.uv1_scale = Vector3(14, 14, 1)
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://shaders/ground.gdshader")
 	g.material_override = m
 	add_child(g)
 	# Teich
@@ -125,9 +124,9 @@ func _build_ground() -> void:
 	cy.height = 0.1
 	cy.radial_segments = 48
 	pond.mesh = cy
-	var wm := _mat(Color(0.23, 0.6, 0.78, 0.9), 0.08)
-	wm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	wm.metallic = 0.3
+	var wm := ShaderMaterial.new()
+	wm.shader = preload("res://shaders/water.gdshader")
+	wm.set_shader_parameter("center", Vector2(POND.x, POND.z))
 	pond.material_override = wm
 	pond.position = POND + Vector3(0, 0.03, 0)
 	add_child(pond)
@@ -141,6 +140,50 @@ func _build_ground() -> void:
 	rim.position = POND
 	add_child(rim)
 	_scatter_trees()
+	_build_grass()
+
+
+## Tausende Grashalme, die sich im Wind wiegen (ein MultiMesh = ein Zeichenaufruf)
+func _build_grass() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var w := 0.09
+	var pts := [[-w, 0.0, 0.0], [w, 0.0, 0.0], [-w * 0.6, 0.45, 0.45], [w * 0.6, 0.45, 0.45], [0.0, 1.0, 1.0]]
+	for tri in [[0, 1, 2], [1, 3, 2], [2, 3, 4]]:
+		for k in tri:
+			var q = pts[k]
+			st.set_normal(Vector3(0, 0.3, 1).normalized())
+			st.set_uv(Vector2(0.5, q[2]))
+			st.add_vertex(Vector3(q[0], q[1], 0))
+	var blade := st.commit()
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://shaders/grass.gdshader")
+	var xf: Array[Transform3D] = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	while xf.size() < 14000:
+		var a := rng.randf() * TAU
+		var r := sqrt(rng.randf_range(23.5 * 23.5, (WORLD_R - 2.0) * (WORLD_R - 2.0)))
+		var p := Vector3(sin(a) * r, 0, cos(a) * r)
+		if p.distance_to(POND) < 8.6 or p.distance_to(STP) < 4.5:
+			continue
+		# Büschel: dichter, wo das Rauschen hoch ist
+		if sin(p.x * 0.21) * cos(p.z * 0.17) < -0.45 and rng.randf() < 0.7:
+			continue
+		var s := rng.randf_range(0.55, 1.25)
+		var b := Basis.from_euler(Vector3(rng.randf_range(-0.2, 0.2), rng.randf() * TAU, 0)).scaled(Vector3(s, s * rng.randf_range(0.8, 1.5), s))
+		xf.append(Transform3D(b, p))
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = blade
+	mm.instance_count = xf.size()
+	for i in xf.size():
+		mm.set_instance_transform(i, xf[i])
+	var mmi := MultiMeshInstance3D.new()
+	mmi.multimesh = mm
+	mmi.material_override = mat
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mmi)
 
 
 func _scatter_trees() -> void:

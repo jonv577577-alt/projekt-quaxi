@@ -49,26 +49,9 @@ func _initial_heights() -> PackedFloat32Array:
 	return a
 
 
-func _make_material() -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(1, 1, 1)
-	var nt := NoiseTexture2D.new()
-	nt.width = 256
-	nt.height = 256
-	nt.seamless = true
-	var n := FastNoiseLite.new()
-	n.frequency = 0.25
-	n.noise_type = FastNoiseLite.TYPE_CELLULAR
-	nt.noise = n
-	var g := Gradient.new()
-	g.set_color(0, Color(0.03, 0.03, 0.035))
-	g.set_color(1, Color(0.24, 0.2, 0.17))
-	nt.color_ramp = g
-	m.albedo_texture = nt
-	m.uv1_triplanar = true
-	m.uv1_scale = Vector3(0.6, 0.6, 0.6)
-	m.roughness = 0.75
-	m.metallic_specular = 0.6
+func _make_material() -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://shaders/heap.gdshader")
 	return m
 
 
