@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:95,d:"17.12.",g:"welt",t:"⭐ Großer Level-up-Moment",p:["Beim Stufenaufstieg im Abenteuer springt ein goldenes Abzeichen mit deiner neuen Stufe auf","Mit Strahlenkranz und buntem Konfetti"]},
 {id:94,d:"17.12.2026",g:"jagd",t:"🍪 Leckerli für deinen Begleiter",p:["Im Begleiter-Nest kannst du jetzt 1× am Tag ein Leckerli geben","Das bringt eure Freundschaft gleich ein Stück weiter","Morgen gibt es wieder eins – vorbeischauen lohnt sich!"]},
 {id:93,d:"17.12.",g:"jagd",t:"🐞 Begleiter neu gestaltet",p:["Alle 6 Begleiter haben neue, detaillierte Modelle mit Beinchen, Fühlern und blinzelnden Augen","Die Beinchen laufen mit, die Grille federt mit ihren Sprungbeinen","Die Schnecke trägt ein echtes Spiralhaus, das Glühwürmchen pulsiert, und der Gold-Käfer funkelt"]},
 {id:92,d:"17.12.2026",g:"jagd",t:"⏱️ Neue Bestzeit-Erfolge",p:["Stoppuhr-Frosch: deine erste gemessene Berg-Zeit","Schneller als gestern: schlag deine eigene Bestzeit","Rekordjäger: schaffe das 5-mal"]},

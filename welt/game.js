@@ -1609,7 +1609,7 @@ const talFree=()=>Math.max(0,Math.min(TAL_MAX,lvlOf(S.xp|0)[0]-1)-talSpent());
 let lvShown=0;
 function xpAdd(n){if(!(n>0))return;if(S.xp==null)S.xp=0;const L0=lvlOf(S.xp)[0];S.xp+=Math.round(n);const L1=lvlOf(S.xp)[0];if(L1>L0)levelUp(L1,L0);lvlDraw()}
 function levelUp(L,L0){F.hp=maxHp();hpDraw();sfx("level");setTimeout(()=>sfx("fanfare"),250);shake=5;
- fxLevel();RIP.push({x:F.x,y:F.y,t:0,big:1});
+ fxLevel();RIP.push({x:F.x,y:F.y,t:0,big:1});try{lvCard(L)}catch(e){}
  let extra="";if(L>TAL_MAX+1){const c=100*(L-L0);S.coins+=c;coinDraw();extra=" · +"+c+" Münzen"}else extra=" · Neuer Talentpunkt!";
  banner("Froschstufe "+L+"!",(L>TAL_MAX+1?"Meisterfrosch":"Tipp auf die Stufe oben")+extra,"glowstar");save()}
 function lvlDraw(){const e=$("lvl");if(!e)return;const[L,x]=lvlOf(S.xp|0),need=xpNeed(L),p=L>=LV_MAX?1:x/need,fr=talFree();const k=L+"|"+Math.round(p*40)+"|"+fr;if(e._k===k)return;e._k=k;
@@ -2614,6 +2614,21 @@ function coinFly(wx,wy,amt){const tg=$("coins");if(!tg)return;const r=tg.getBoun
   const k=e.animate([{transform:`translate(${sx-13}px,${sy-13}px) scale(.4)`,opacity:0},{transform:`translate(${sx+ox-13}px,${sy+oy-13}px) scale(1.15)`,opacity:1,offset:.28},{transform:`translate(${(sx+ox+tx)/2-13}px,${Math.min(sy+oy,ty)-60}px) scale(1)`,opacity:1,offset:.62},{transform:`translate(${tx-13}px,${ty-13}px) scale(.55)`,opacity:.9}],{duration:du,delay:dl,easing:"cubic-bezier(.3,.1,.4,1)",fill:"forwards"});
   k.onfinish=()=>{e.remove();const now=performance.now();if(now-rwSnd>70){rwSnd=now;try{if(S.snd&&window.QXA&&QXA.ready)QXA.FX.tone(1300+Math.random()*500,.05,"triangle",.035)}catch(_){}}
    try{tg.animate([{transform:"scale(1)"},{transform:"scale(1.22)"},{transform:"scale(1)"}],{duration:180})}catch(_){}}}}
+// Großer Level-up-Moment: Abzeichen mit Strahlenkranz, Zahl springt hoch, Konfetti
+let lvCss=0;
+function lvCard(L){if(!lvCss){lvCss=1;const st=document.createElement("style");st.textContent=`@keyframes lvIn{0%{transform:translate(-50%,-50%) scale(.2) rotate(-12deg);opacity:0}45%{transform:translate(-50%,-50%) scale(1.12) rotate(3deg);opacity:1}62%{transform:translate(-50%,-50%) scale(.96)}75%,82%{transform:translate(-50%,-50%) scale(1)}100%{transform:translate(-50%,-62%) scale(.9);opacity:0}}
+@keyframes lvRay{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(120deg)}}
+@keyframes lvConf{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+#lvCard{position:fixed;left:50%;top:44%;z-index:70;pointer-events:none;animation:lvIn 2.3s cubic-bezier(.2,.9,.3,1) forwards;text-align:center;font-family:Fredoka,Nunito,sans-serif}
+#lvCard .rays{position:absolute;left:50%;top:50%;width:340px;height:340px;border-radius:50%;background:repeating-conic-gradient(rgba(255,225,110,.55) 0 9deg,rgba(255,225,110,0) 9deg 22deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 70%);mask:radial-gradient(circle,#000 25%,transparent 70%);animation:lvRay 2.3s linear forwards}
+#lvCard .bd{position:relative;width:118px;height:118px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,#ffc93c 45%,#e08a1a);border:5px solid #2a1a0e;box-shadow:0 6px 0 #2a1a0e,0 0 40px rgba(255,210,80,.8);display:grid;place-items:center;font-weight:800;font-size:56px;color:#2a1a0e}
+#lvCard .bd small{position:absolute;top:12px;font-size:12px;letter-spacing:2px}
+#lvCard .tx{position:relative;margin-top:10px;font-weight:800;font-size:30px;color:#fff6d8;-webkit-text-stroke:6px #2a1a0e;paint-order:stroke fill;letter-spacing:1px}
+.lvCf{position:fixed;width:9px;height:14px;border-radius:2px;z-index:69;pointer-events:none;animation:lvConf 1.6s cubic-bezier(.2,.7,.4,1) forwards}`;document.head.appendChild(st)}
+ const old=document.getElementById("lvCard");if(old)old.remove();const d=document.createElement("div");d.id="lvCard";d.innerHTML=`<div class="rays"></div><div class="bd"><small>STUFE</small>${L}</div><div class="tx">Level-up!</div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),2400);
+ const cols=["#ff6a5a","#ffc93c","#7ad64a","#3fb8e8","#c88aff","#ff86c8"],cx=innerWidth/2,cy=innerHeight*.44;
+ for(let i=0;i<36;i++){const c=document.createElement("div");c.className="lvCf";const a=Math.random()*TAU,sp=140+Math.random()*220;c.style.cssText=`left:${cx}px;top:${cy}px;background:${cols[i%6]};--dx:${Math.cos(a)*sp}px;--dy:${Math.sin(a)*sp+160}px;--r:${(Math.random()-.5)*900}deg;animation-delay:${Math.random()*120}ms`;document.body.appendChild(c);setTimeout(()=>c.remove(),1900)}}
+window.QRW={xp:n=>xpAdd(n),lv:L=>lvCard(L)};
 
 // ================= Läden und Menüs =================
 const hatIc=id=>({zauber:"galaxy",pilzkappe:"shroom",wikinger:"horn",kristall:"diam",heilig:"sun",sonne:"sun",feder:"wing",helm:"medal",krone:"crown",gaertner:"blossom",zylinder:"tophat",blume:"blossom",pirat:"tophat",mond:"moon",schatz:"chest"})[id]||"sun";
