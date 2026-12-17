@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:67,d:"17.12.",g:"jagd",t:"💠 Neuer Talent-Pfad: Sammler",p:["Spürsinn: Relikte findest du öfter (+3 % pro Stufe)","Fleißiger Sammler: mehr Erfahrung aus Tages- und Wochen-Zielen","Zu finden unter Upgrades bei den Talent-Pfaden"]},
 {id:66,d:"17.12.",g:"welt",t:"Gewitter & Regenbogen",p:["Manchmal wird aus Regen ein Gewitter – mit Blitzen, Donnergrollen und dunklerem Himmel","Regen in zwei Schichten, mit kleinen Spritzern am Boden","Nach einem kräftigen Schauer leuchtet ein Regenbogen über dem Tal"]},
 {id:65,d:"17.12.",g:"jagd",t:"Offline-Fang repariert",p:["Wer nach einer Pause erst kurz im Startmenü bleibt, bekommt jetzt trotzdem die Fliegen und Münzen für die Zeit, in der er weg war"]},
 {id:64,d:"17.12.",g:"jagd",t:"Willkommen zurück 👋",p:["Kommst du nach ein paar Stunden wieder, zeigt Quaxi dir kurz deine Serie, offene Tagesaufgaben und das Wochen-Ziel"]},

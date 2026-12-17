@@ -204,6 +204,8 @@ const TAL=[
  ["ns","🥚","Nest-Pfad","n2","Ei-Spürnase","+5 % Chance auf ein Ei pro Stufe",4000,1.45,20,["n1",5]],
  ["gl","🎉","Glücks-Pfad","l1","Ereignis-Riecher","Überraschungen kommen 2 % öfter pro Stufe",2500,1.4,30,null],
  ["gl","🧠","Glücks-Pfad","l2","Weiser Frosch","+2 % Erfahrung pro Stufe",3500,1.38,40,["l1",5]],
+ ["sm","💠","Sammler-Pfad","s1","Spürsinn","+3 % Relikt-Chance pro Stufe",8000,1.4,20,null],
+ ["sm","📜","Sammler-Pfad","s2","Fleißiger Sammler","+5 % Erfahrung aus Tages- und Wochen-Zielen pro Stufe",12000,1.45,20,["s1",5]],
  ["ms","👑","Meister-Pfad","m1","Meister-Zunge","+2 % Fliegen pro Bissen pro Stufe",1e6,1.3,50,null]];
 const TL=k=>((G.tal||{})[k])|0;
 const talCost=t=>Math.round(t[6]*Math.pow(t[7],TL(t[3])));
@@ -743,8 +745,8 @@ function dqStr(){const q=G.dq;if(!q)return 0;return(q.last===tdKey()||q.last===d
 function dqNew(){const k=tdKey(),o=G.dq||{};const ks=DQP.map(p=>p[0]).sort((a,b)=>dqH(k+a)-dqH(k+b)).slice(0,3);
  G.dq={d:k,t:ks.map(id=>{const p=DQP.find(x=>x[0]===id);return{id,b:id==="fl"?0:p[3](),g:p[4](),ok:0}}),all:0,str:o.str|0,last:o.last||"",best:o.best|0,tot:o.tot|0}}
 function dqCheck(){if(!G.dq||G.dq.d!==tdKey()){const had=!!G.dq;dqNew();if(had&&achInit)setTimeout(()=>toast("📋 Neue Tagesaufgaben sind da! Schau bei den Erfolgen 🏅"),1200);save()}
- const q=G.dq;let ch=false;for(const t of q.t){if(t.ok)continue;const p=DQP.find(x=>x[0]===t.id);if(!p)continue;if(p[3]()-t.b>=t.g){t.ok=1;ch=true;addXp(Math.max(5,Math.round(need(G.lvl)*.15*(1+pab("dq")))));toast("📋 Tagesaufgabe geschafft: "+p[2].replace("{n}",fmt(t.g))+" ⭐");beep(880,.12,"triangle",.1)}}
- if(!q.all&&q.t.every(t=>t.ok)){q.all=1;ch=true;q.str=q.last===dqY()?(q.str|0)+1:1;q.last=tdKey();q.best=Math.max(q.best|0,q.str);q.tot=(q.tot|0)+1;addXp(Math.max(10,Math.round(need(G.lvl)*.3)));
+ const q=G.dq;let ch=false;for(const t of q.t){if(t.ok)continue;const p=DQP.find(x=>x[0]===t.id);if(!p)continue;if(p[3]()-t.b>=t.g){t.ok=1;ch=true;addXp(Math.max(5,Math.round(need(G.lvl)*.15*(1+pab("dq"))*(1+TL("s2")*.05))));toast("📋 Tagesaufgabe geschafft: "+p[2].replace("{n}",fmt(t.g))+" ⭐");beep(880,.12,"triangle",.1)}}
+ if(!q.all&&q.t.every(t=>t.ok)){q.all=1;ch=true;q.str=q.last===dqY()?(q.str|0)+1:1;q.last=tdKey();q.best=Math.max(q.best|0,q.str);q.tot=(q.tot|0)+1;addXp(Math.max(10,Math.round(need(G.lvl)*.3*(1+TL("s2")*.05))));
   setTimeout(()=>{toast("🔥 Alle Tagesaufgaben geschafft! Serie: "+q.str+" Tag"+(q.str>1?"e":"")+" am Stück");beep(784,.15,"triangle",.11);setTimeout(()=>beep(1175,.25,"triangle",.11),140)},700)}
  if(ch)save()}
 function dqHtml(){if(!G.dq)return"";const q=G.dq,st=dqStr();
@@ -763,7 +765,7 @@ function wkKey(){const d=Math.floor((Date.now()-new Date().getTimezoneOffset()*6
 function wkCheck(){const k=wkKey();if(!G.wk||G.wk.w!==k){let F=1;try{F=toolNow().F}catch(e){}const v=Math.max(20000,F*15000)*(1-pab("wk"));const m=Math.pow(10,Math.max(3,Math.floor(Math.log10(v))-1));G.wk={w:k,b:G.caught,g:Math.round(v/m)*m,ok:0,n:(G.wk&&G.wk.n)|0};save()}
  const w=G.wk;if(G.caught<w.b)w.b=G.caught;
  if(!w.ok&&G.caught-w.b>=w.g){w.ok=1;w.n=(w.n|0)+1;const RR=G.rel||{};let r=null;const fc=REL.filter(x=>x[3]==="c"&&!RR[x[0]]);if(fc.length)r=fc[(Math.random()*fc.length)|0];else if(Math.random()<.25){const fe=REL.filter(x=>x[3]==="e"&&!RR[x[0]]);if(fe.length)r=fe[(Math.random()*fe.length)|0]}
-  toast("🗓️ Wochen-Ziel geschafft! "+(r?"Belohnung: ein Relikt!":"Belohnung: viel Erfahrung ⭐"));if(r)setTimeout(()=>relGive(r),1500);else addXp(Math.max(20,Math.round(need(G.lvl)*.6)));save()}}
+  toast("🗓️ Wochen-Ziel geschafft! "+(r?"Belohnung: ein Relikt!":"Belohnung: viel Erfahrung ⭐"));if(r)setTimeout(()=>relGive(r),1500);else addXp(Math.max(20,Math.round(need(G.lvl)*.6*(1+TL("s2")*.05))));save()}}
 function wkHtml(){const w=G.wk;if(!w)return"";const v=Math.max(0,Math.min(w.g,G.caught-w.b)),pc=Math.floor(v/w.g*100);
  return`<div class="up" style="border:2px solid #7ab8ff;background:rgba(20,40,80,.45)"><div class="ic">🗓️</div><div class="t"><b>Wochen-Ziel${w.ok?" ✔":""}</b><small>Friss diese Woche ${fmt(w.g)} Fliegen (Maschinen zählen mit). Belohnung: ein Relikt 💠 · ${w.ok?"Geschafft! Nächste Woche gibt es ein neues Ziel.":fmt(v)+" / "+fmt(w.g)}</small>${w.ok?"":`<div style="height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:5px"><div style="height:100%;width:${pc}%;border-radius:3px;background:#7ab8ff"></div></div>`}</div></div>`}
 function achBadge(){const o=G.dq?G.dq.t.filter(t=>!t.ok).length:0;for(const id of ["mAch","mAch2","mMore"]){const el=$(id);if(!el)continue;let b=el.querySelector(".qbdg");if(!b){b=document.createElement("span");b.className="qbdg";b.style.cssText="margin-left:6px;background:#ff6a3d;color:#fff;border-radius:9px;padding:0 7px;font-size:12px;font-weight:900";el.appendChild(b)}b.textContent=o?"📋 "+o:"";b.style.display=o?"":"none"}}
@@ -784,7 +786,7 @@ function relGive(r){G.rel=G.rel||{};const rr=RAR[r[3]];if(G.rel[r[0]]){const c=M
  G.rel[r[0]]=Date.now();try{burst(frog.position.clone().setY(frog.position.y+2),parseInt(rr[1].slice(1),16),r[3]==="c"?40:r[3]==="e"?70:120)}catch(e){}
  beep(660,.15,"triangle",.11);setTimeout(()=>beep(880,.15,"triangle",.11),130);setTimeout(()=>beep(1320,.3,"triangle",.11),260);
  toast("💠 RELIKT gefunden: "+r[1]+" "+r[2]+" ("+(typeof r[5]==="number"?"Monats-Relikt "+MON[r[5]]:r[3]==="v"?"Ereignis-Relikt "+EV[r[5]][1]:rr[0])+")"+(r[3]==="m"?" – unglaublich!":r[3]==="l"?" – extrem selten!":""));save();try{hud()}catch(e){}}
-function relRoll(){const L=(1+Math.min(1,IS("luck")))*(evOn("relikt")?5:1)*(1+pab("relikt"));const m=new Date().getMonth();
+function relRoll(){const L=(1+Math.min(1,IS("luck")))*(evOn("relikt")?5:1)*(1+pab("relikt"))*(1+TL("s1")*.03);const m=new Date().getMonth();
  for(const k of ["m","l","e","c"]){if(Math.random()<L/RAR[k][2]){const pool=REL.filter(r=>r[3]===k);relGive(pool[(Math.random()*pool.length)|0]);return}}
  for(const r of RELE)if(evOn(r[5])&&Math.random()<L/RAR.v[2]){relGive(r);return}
  if(Math.random()<L/40000)relGive(RELM[m])}
