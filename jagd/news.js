@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:88,d:"17.12.",g:"jagd",t:"💞 Begleiter-Freundschaft",p:["Je länger dein Begleiter mit dir unterwegs ist, desto besser wird eure Freundschaft","Jede Freundschafts-Stufe macht seine Fähigkeit 3 % stärker (bis Stufe 10)","2 neue Erfolge: Gute Freunde und Beste Freunde"]},
 {id:87,d:"17.12.",g:"welt",t:"🦋 Mehr Leben im Dorf",p:["Bunte Schmetterlinge flattern um den Dorfplatz und fliegen vor Quaxi davon","Vogelschwärme ziehen am Himmel vorbei, mit Schatten am Boden","Die Glut-Schmiede raucht und sprüht Funken"]},
 {id:86,d:"17.12.",g:"jagd",t:"🍑 4 neue Exklusiv-Frösche",p:["Pfirsich-, Schatten-, Zitronen- und Kirschblüten-Frosch","Gibt es nur im täglichen Exklusiv-Angebot im Laden","Jeden Tag ein anderes Teil – schnell zugreifen!"]},
 {id:85,d:"17.12.",g:"jagd",t:"🕶️ Neue Sonnenbrille",p:["Die coole Sonnenbrille hat jetzt einen echten Rahmen, Bügel und goldene Nieten","Über die getönten Gläser wandert ein Lichtglanz","Sie sitzt jetzt richtig vor Quaxis Augen"]},
