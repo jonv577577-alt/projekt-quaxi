@@ -719,7 +719,11 @@ const EXCL=[
 ["x4","🦄","Einhorn-Horn","hut",{coin:.2},"Exklusiv: +20 % Münzen"],
 ["x5","💜","Lila Frosch","skin",{luck:.1},"Exklusiv: lila Haut, +10 % Glück",0x9a5ad8],
 ["x6","❄️","Eisblauer Frosch","skin",{xp:.1},"Exklusiv: eisblaue Haut, +10 % Erfahrung",0x5ab8e0],
-["x7","🎅","Weihnachtsmütze","hut",{coin:.12,xp:.12},"Exklusiv: +12 % Münzen und Erfahrung"]];
+["x7","🎅","Weihnachtsmütze","hut",{coin:.12,xp:.12},"Exklusiv: +12 % Münzen und Erfahrung"],
+["x8","🍑","Pfirsich-Frosch","skin",{xp:.08},"Exklusiv: pfirsichfarbene Haut, +8 % Erfahrung",0xffa07a],
+["x9","🌑","Schatten-Frosch","skin",{luck:.1},"Exklusiv: fast schwarze Haut, +10 % Glück",0x24242e],
+["x10","🍋","Zitronen-Frosch","skin",{xp:.1},"Exklusiv: zitronengelbe Haut, +10 % Erfahrung",0xf2e14a],
+["x11","🌸","Kirschblüten-Frosch","skin",{luck:.06,xp:.06},"Exklusiv: rosa Haut, +6 % Glück und Erfahrung",0xf4a6c8]];
 G.items=G.items||{};G.eq=G.eq||{};
 const dayN=()=>Math.floor((Date.now()+36e5)/864e5);
 const offer=()=>{const e=EXCL[dayN()%EXCL.length];const tier=Math.max(0,(G.unl||1)-1);return{e,price:Math.round(mtBase(G.hp?G.hp.n:0)*.05)}};
