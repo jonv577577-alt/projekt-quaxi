@@ -1,13 +1,27 @@
 extends Node
 ## Spielstand von Quaxi (Autoload "G").
 ## Speichert sicher in user://: erst in eine Zwischendatei, dann umbenennen,
-## dazu eine Sicherungskopie des letzten guten Stands.
+## dazu eine Sicherungskopie des letzten guten Stands und 5 ältere Stände
+## (alle 5 Minuten). Beim Laden gewinnt der Stand mit dem meisten Fortschritt.
+##
+## Schnittstelle für die Oberfläche:
+##   G.export_code() -> String            Spielstand als Text "QG1.…" (zum Sichern/Kopieren)
+##   G.import_code(text) -> Dictionary     nimmt "QG1.…" (Godot) oder "QJ1.…"/Link mit #qj= (Web)
+##                                         Rückgabe {ok: bool, msg: String}
+##   G.import_from_clipboard() -> Dictionary   wie import_code, mit Text aus der Zwischenablage
+##   G.undo_import() -> bool               holt den Stand von vor der letzten Übernahme zurück
+##   signal imported(msg)                  nach erfolgreicher Übernahme
 
 signal changed
+signal imported(msg: String)
 
 const SAVE_PATH := "user://quaxi_jagd.json"
 const BACKUP_PATH := "user://quaxi_jagd_backup.json"
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
+const SNAP_DIR := "user://staende"
+const SNAP_COUNT := 5
+const SNAP_EVERY := 300.0
+const PRE_IMPORT_PATH := "user://quaxi_vor_uebernahme.json"
 
 # [id, Name, Preis, Fliegen pro Bissen, Reichweite]
 const TOOLS := [
@@ -49,9 +63,12 @@ var mountains_done: int = 0
 var play_time: float = 0.0
 var music_on := true
 var sfx_on := true
+## Roh-Spielstand aus der Web-Version (für spätere Systeme: Talente, Haustiere …)
+var web: Dictionary = {}
 
 var _dirty := false
 var _save_t := 0.0
+var _snap_t := 0.0
 
 
 func _ready() -> void:
@@ -61,6 +78,7 @@ func _ready() -> void:
 func _process(dt: float) -> void:
 	play_time += dt
 	_save_t += dt
+	_snap_t += dt
 	if _dirty and _save_t > 3.0:
 		save_game()
 
@@ -151,19 +169,54 @@ func to_dict() -> Dictionary:
 	}
 
 
+func _num(v, def: float) -> float:
+	if v is float or v is int:
+		var f := float(v)
+		if is_nan(f) or is_inf(f):
+			return def
+		return f
+	if v is String and v.is_valid_float():
+		return float(v)
+	return def
+
+
+func _dict(v) -> Dictionary:
+	return v if v is Dictionary else {}
+
+
+func migrate(d: Dictionary) -> Dictionary:
+	var v := int(_num(d.get("v", 1), 1))
+	if v < 2:
+		# v1 -> v2: neues Feld "web", sonst gleich
+		d["web"] = {}
+	d["v"] = SAVE_VERSION
+	return d
+
+
 func from_dict(d: Dictionary) -> void:
-	coins = float(d.get("coins", 0.0))
-	bag = int(d.get("bag", 0))
-	caught = int(d.get("caught", 0))
-	tool_idx = clampi(int(d.get("tool_idx", 0)), 0, TOOLS.size() - 1)
-	owned = d.get("owned", {"k0": true})
-	ups = d.get("ups", {})
-	heap_left = float(d.get("heap_left", HEAP_TOTAL))
-	heap_cells = PackedFloat32Array(d.get("heap_cells", []))
-	mountains_done = int(d.get("mountains_done", 0))
-	play_time = float(d.get("play_time", 0.0))
+	d = migrate(d.duplicate())
+	coins = maxf(0.0, _num(d.get("coins"), 0.0))
+	bag = maxi(0, int(_num(d.get("bag"), 0)))
+	caught = maxi(0, int(_num(d.get("caught"), 0)))
+	tool_idx = clampi(int(_num(d.get("tool_idx"), 0)), 0, TOOLS.size() - 1)
+	owned = _dict(d.get("owned"))
+	owned["k0"] = true
+	ups = {}
+	var u := _dict(d.get("ups"))
+	for up in UPGRADES:
+		var lv := clampi(int(_num(u.get(up[0]), 0)), 0, up[5])
+		if lv > 0:
+			ups[up[0]] = lv
+	if not owned.get(TOOLS[tool_idx][0], false):
+		tool_idx = 0
+	heap_left = clampf(_num(d.get("heap_left"), HEAP_TOTAL), 0.0, HEAP_TOTAL)
+	var hc = d.get("heap_cells", [])
+	heap_cells = PackedFloat32Array(hc) if hc is Array else PackedFloat32Array()
+	mountains_done = maxi(0, int(_num(d.get("mountains_done"), 0)))
+	play_time = maxf(0.0, _num(d.get("play_time"), 0.0))
 	music_on = bool(d.get("music_on", true))
 	sfx_on = bool(d.get("sfx_on", true))
+	web = _dict(d.get("web"))
 
 
 func save_game() -> void:
@@ -181,6 +234,25 @@ func save_game() -> void:
 	if dir.file_exists(SAVE_PATH.get_file()):
 		dir.copy(SAVE_PATH, BACKUP_PATH)
 	dir.rename(tmp.get_file(), SAVE_PATH.get_file())
+	if _snap_t >= SNAP_EVERY:
+		_snap_t = 0.0
+		_snapshot(txt)
+
+
+func _snapshot(txt: String) -> void:
+	DirAccess.make_dir_recursive_absolute(SNAP_DIR)
+	var dir := DirAccess.open(SNAP_DIR)
+	if dir == null:
+		return
+	# älteste weg, Rest eins nach hinten
+	for i in range(SNAP_COUNT, 1, -1):
+		var src := "stand_%d.json" % (i - 1)
+		if dir.file_exists(src):
+			dir.rename(src, "stand_%d.json" % i)
+	var f := FileAccess.open(SNAP_DIR + "/stand_1.json", FileAccess.WRITE)
+	if f:
+		f.store_string(txt)
+		f.close()
 
 
 func _read(path: String) -> Dictionary:
@@ -189,13 +261,156 @@ func _read(path: String) -> Dictionary:
 	var f := FileAccess.open(path, FileAccess.READ)
 	if f == null:
 		return {}
-	var data = JSON.parse_string(f.get_as_text())
-	return data if data is Dictionary else {}
+	return _parse(f.get_as_text())
+
+
+static func _parse(txt: String) -> Dictionary:
+	var j := JSON.new()
+	if j.parse(txt) != OK:
+		return {}
+	return j.data if j.data is Dictionary else {}
+
+
+static func progress_of(d: Dictionary) -> float:
+	# Fortschritt wächst nur: Berge zählen am meisten, dann gefangene Fliegen
+	return float(d.get("mountains_done", 0)) * 1.0e12 + float(d.get("caught", 0))
 
 
 func load_game() -> void:
-	var d := _read(SAVE_PATH)
-	if d.is_empty():
-		d = _read(BACKUP_PATH)
-	if not d.is_empty():
+	var paths := [SAVE_PATH, BACKUP_PATH]
+	for i in range(1, SNAP_COUNT + 1):
+		paths.append(SNAP_DIR + "/stand_%d.json" % i)
+	var best := {}
+	var best_p := -1.0
+	for p in paths:
+		var d := _read(p)
+		if d.is_empty() or not d.has("coins"):
+			continue
+		var pr := progress_of(d)
+		# bei Gleichstand gewinnt der zuerst gefundene (= neueste Datei)
+		if pr > best_p:
+			best_p = pr
+			best = d
+	if not best.is_empty():
+		from_dict(best)
+
+
+# ---------- Spielstand als Text (sichern / übernehmen) ----------
+
+static func _b64url_enc(txt: String) -> String:
+	var b := Marshalls.raw_to_base64(txt.to_utf8_buffer())
+	return b.replace("+", "-").replace("/", "_").replace("=", "")
+
+
+static func _b64url_dec(s: String) -> String:
+	var b := s.replace("-", "+").replace("_", "/")
+	while b.length() % 4 != 0:
+		b += "="
+	var raw := Marshalls.base64_to_raw(b)
+	return raw.get_string_from_utf8() if raw.size() > 0 else ""
+
+
+func export_code() -> String:
+	return "QG1." + _b64url_enc(JSON.stringify(to_dict()))
+
+
+static func _find_code(text: String, prefix: String) -> String:
+	var re := RegEx.new()
+	re.compile(prefix + "\\.([A-Za-z0-9_-]+)")
+	var m := re.search(text)
+	return m.get_string(1) if m else ""
+
+
+func import_code(text: String) -> Dictionary:
+	text = text.strip_edges()
+	var g := _find_code(text, "QG1")
+	if g != "":
+		var d := _parse(_b64url_dec(g))
+		if not d.has("coins"):
+			return {"ok": false, "msg": "Der Code ist kaputt oder unvollständig."}
+		_keep_pre_import()
 		from_dict(d)
+		return _after_import("Spielstand übernommen!")
+	var w := _find_code(text, "QJ1")
+	if w == "":
+		var re := RegEx.new()
+		re.compile("#qj=([A-Za-z0-9_.-]+)")
+		var m := re.search(text)
+		if m:
+			w = _find_code(m.get_string(1), "QJ1")
+	if w != "":
+		var d := _parse(_b64url_dec(w))
+		if d.is_empty():
+			return {"ok": false, "msg": "Der Web-Code ist kaputt oder unvollständig."}
+		_keep_pre_import()
+		from_web(d)
+		return _after_import("Web-Spielstand übernommen: %d Münzen, %d Berge." % [int(coins), mountains_done])
+	return {"ok": false, "msg": "Kein Spielstand-Code gefunden (er beginnt mit QJ1. oder QG1.)."}
+
+
+func import_from_clipboard() -> Dictionary:
+	return import_code(DisplayServer.clipboard_get())
+
+
+func _keep_pre_import() -> void:
+	var f := FileAccess.open(PRE_IMPORT_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(to_dict()))
+		f.close()
+
+
+func _after_import(msg: String) -> Dictionary:
+	touch()
+	save_game()
+	imported.emit(msg)
+	return {"ok": true, "msg": msg}
+
+
+func undo_import() -> bool:
+	var d := _read(PRE_IMPORT_PATH)
+	if d.is_empty():
+		return false
+	from_dict(d)
+	touch()
+	save_game()
+	return true
+
+
+## Web-Spielstand (localStorage "quaxijagd1") auf die Godot-Werte abbilden.
+func from_web(w: Dictionary) -> void:
+	var d := {}
+	d["coins"] = _num(w.get("coins"), 0.0)
+	d["caught"] = _num(w.get("caught"), 0.0)
+	d["bag"] = _num(w.get("bag"), 0.0)
+	# Werkzeuge: gleiche IDs k1..k12; das beste gekaufte wird ausgerüstet
+	var items := _dict(w.get("items"))
+	var own := {"k0": true}
+	var best := 0
+	for i in TOOLS.size():
+		var id: String = TOOLS[i][0]
+		if items.get(id, 0):
+			own[id] = true
+			best = i
+	d["owned"] = own
+	d["tool_idx"] = best
+	# Upgrades: Web "tspeed" heißt hier "speed"
+	var wu := _dict(w.get("up"))
+	var names := {"speed": "tspeed", "count": "count", "bag": "bag", "magnet": "magnet", "move": "move"}
+	var u := {}
+	for k in names:
+		u[k] = _num(wu.get(names[k]), 0.0)
+	d["ups"] = u
+	d["mountains_done"] = _num(w.get("mdone"), 0.0)
+	# Berg-Fortschritt anteilig übernehmen
+	var hp := _dict(w.get("hp"))
+	var tot := _num(hp.get("total"), 0.0)
+	if tot > 0.0:
+		d["heap_left"] = HEAP_TOTAL * clampf(_num(hp.get("left"), tot) / tot, 0.0, 1.0)
+	d["heap_cells"] = []
+	d["play_time"] = play_time
+	d["music_on"] = music_on
+	d["sfx_on"] = sfx_on
+	d["web"] = w
+	d["v"] = SAVE_VERSION
+	from_dict(d)
+	bag = mini(bag, bag_cap())

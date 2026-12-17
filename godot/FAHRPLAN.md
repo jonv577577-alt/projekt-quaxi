@@ -44,7 +44,8 @@ Legende: [x] fertig · [~] angefangen · [ ] offen
 - [ ] Relikte, Geheim-Sammlung, Schätze im Berg, Goldener Schwarm, Ereignisse
 - [ ] Erfolge, Bestzeiten, Wiedergeburt (Froschperlen)
 - [ ] Erste Schritte (Anleitung), Neuigkeiten
-- [ ] Spielstand aus der Web-Version übernehmen (Spieler-Code / Datei)
+- [x] Spielstand aus der Web-Version übernehmen: Logik fertig (G.import_code / G.import_from_clipboard, Code „QJ1.…“ oder Link mit #qj=), Knopf in der Oberfläche fehlt noch
+- [x] Speichern abgesichert: 5 ältere Stände (alle 5 Min.), Stand mit dem meisten Fortschritt gewinnt, Versionsnummer + Umwandlung alter Stände, kaputte Werte werden repariert, eigener Code „QG1.…“ zum Sichern
 
 ## 4. Neu und besser als vorher
 - [ ] Kombo und „Fieber“ beim schnellen Fressen
