@@ -389,19 +389,28 @@ let wAcc=0;
 // ---------------- Schleife ----------------
 let last=performance.now(),mapT=0,nearId=null,welcome={};
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+ // Jeder Teil hat einen eigenen Fangbereich: ein Fehler in Aufträgen, Pfad oder Ereignissen darf Knopf und Karte nicht mitreißen
+ let best=null,menu=true;
  try{
- const fp=frog.position,cp=cam.position;let best=null,bd=1e9;for(const k in PL){const P=PL[k],d=Math.hypot(fp.x-P.q.x,fp.z-P.q.z);const near=d<(P.r||5.2);const cd=Math.hypot(cp.x-P.q.x,cp.z-P.q.z),show=cd<46;
-  if(P.shown!==show){P.shown=show;for(const o of P.det)o.visible=show}if(show)for(const f of P.anim)f(dt,t,near,d);if((near||(k===btnFor&&d<(P.r||5.2)+1.6))&&d<bd){bd=d;best=k}}
- const menu=!started||started.no||paused||document.body.classList.contains("inmenu");
- if(!menu){qEnsure();measure(dt);gsStep(dt,t)}else{if(lastC!==null){lastC=G.caught;lastCoins=G.coins}if(GS.on)gsStep(0,t)}
+ const fp=frog.position,cp=cam.position;let bd=1e9;for(const k in PL){const P=PL[k],d=Math.hypot(fp.x-P.q.x,fp.z-P.q.z);const near=d<(P.r||5.2);const cd=Math.hypot(cp.x-P.q.x,cp.z-P.q.z),show=cd<46;
+  if(P.shown!==show){P.shown=show;for(const o of P.det)o.visible=show}if(show)for(const f of P.anim){try{f(dt,t,near,d)}catch(e){plErr(e)}}if((near||(k===btnFor&&d<(P.r||5.2)+1.6))&&d<bd){bd=d;best=k}}
+ menu=!started||started.no||paused||document.body.classList.contains("inmenu");
+ }catch(e){plErr(e)}
+ try{if(!menu){qEnsure();measure(dt)}else if(lastC!==null){lastC=G.caught;lastCoins=G.coins}}catch(e){plErr(e)}
+ try{if(!menu)gsStep(dt,t);else if(GS.on)gsStep(0,t)}catch(e){plErr(e)}
+ try{
  setBtn(menu?null:best);
  if(best&&!menu){const land=innerWidth>innerHeight,y=Math.round(land?innerHeight-150:innerHeight-300);if(btn._y!==y){btn._y=y;btn.style.left="50%";btn.style.top=y+"px"}
   if(!welcome[best]&&!(G.pv&&G.pv[best])){welcome[best]=1;toast(PINFO[best].ic+" "+PINFO[best].n+" – tipp auf den Knopf!")}}
- mapT-=dt;if(mapT<=0&&!menu){mapT=.1;drawMap()}trkT-=dt;if(trkT<=0){trkT=.5;trkDraw();if(qDirty){qDirty=false;drawNotes()}}
- }catch(e){console.warn(e)}requestAnimationFrame(tick)}
+ }catch(e){plErr(e)}
+ try{mapT-=dt;if(mapT<=0&&!menu){mapT=.1;drawMap()}}catch(e){plErr(e);try{mx.restore()}catch(_){}}
+ try{trkT-=dt;if(trkT<=0){trkT=.5;trkDraw();if(qDirty){qDirty=false;drawNotes()}}}catch(e){plErr(e)}
+ requestAnimationFrame(tick)}
+// Fehler nur einmal je Art melden (Konsole + Fehleranzeige des Hauptspiels, falls vorhanden)
+const plSeen={};function plErr(e){const k=String(e&&e.message||e);if(plSeen[k])return;plSeen[k]=1;console.warn("places:",e);try{const l=JSON.parse(localStorage.getItem("quaxijagd1_perr")||"[]");l.push("places: "+k);localStorage.setItem("quaxijagd1_perr",JSON.stringify(l.slice(-10)))}catch(_){}}
 // Start
-buildAll();
-qEnsure();drawNotes();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{drawNotes()});
+try{buildAll()}catch(e){plErr(e)}
+try{qEnsure();drawNotes()}catch(e){plErr(e)}if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{drawNotes()}catch(e){plErr(e)}});
 requestAnimationFrame(tick);
 window.QXP={PL,GS,gsStart,drawQuest,drawWell,drawDaily,qAdd,starAdd,PINFO,QDEF,BLD,finish,addColl,H:{cv,woodTex,barkTex,stoneTex,stripeTex,shingleTex,signTex,M,mesh,glow,lantern,crate,barrel,textPlane,groundY,base,dlg,deco,bagVal,A,pick,dayKey,mWood,mWood2,mDWood,mBark,mStone,mGold,mIron,mGlass,mGlow,V3,TAU}};
 })();
