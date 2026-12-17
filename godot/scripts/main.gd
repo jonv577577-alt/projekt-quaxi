@@ -4,6 +4,7 @@ extends Node3D
 const HeapScript := preload("res://scripts/heap.gd")
 const FrogScript := preload("res://scripts/frog.gd")
 const HudScript := preload("res://scripts/hud.gd")
+const SpiderScript := preload("res://scripts/spider.gd")
 
 const STA := -0.75
 var STP := Vector3(sin(STA) * 33.0, 0.0, cos(STA) * 33.0)   # Spinnen-Waage
@@ -22,6 +23,7 @@ var vel := Vector3.ZERO
 var bite_t := 0.0
 var _full_warned := false
 var _rng := RandomNumberGenerator.new()
+var spider: Node3D
 
 
 func _ready() -> void:
@@ -324,37 +326,11 @@ func _build_station() -> void:
 	plat.material_override = _mat(Color("9a6b3f"))
 	plat.position.y = 0.2
 	st.add_child(plat)
-	# Spinne
-	var sp := Node3D.new()
-	sp.position = Vector3(0, 1.4, -1.2)
-	st.add_child(sp)
-	var b := MeshInstance3D.new()
-	var bs := SphereMesh.new()
-	bs.radius = 0.8
-	bs.height = 1.4
-	b.mesh = bs
-	b.material_override = _mat(Color("2b2230"), 0.5)
-	sp.add_child(b)
-	for sx in [-1.0, 1.0]:
-		var e := MeshInstance3D.new()
-		var es := SphereMesh.new()
-		es.radius = 0.16
-		es.height = 0.32
-		e.mesh = es
-		e.material_override = _mat(Color.WHITE, 0.2)
-		e.position = Vector3(0.25 * sx, 0.3, 0.62)
-		sp.add_child(e)
-		for i in 4:
-			var leg := MeshInstance3D.new()
-			var lc := CylinderMesh.new()
-			lc.top_radius = 0.06
-			lc.bottom_radius = 0.06
-			lc.height = 1.6
-			leg.mesh = lc
-			leg.material_override = _mat(Color("2b2230"), 0.5)
-			leg.position = Vector3(0.9 * sx, -0.3, -0.45 + i * 0.3)
-			leg.rotation = Vector3(0, 0, -0.9 * sx)
-			sp.add_child(leg)
+	# Spinne mit Waage und Netz (eigenes Skript)
+	spider = SpiderScript.new()
+	spider.position = Vector3(0, 0.4, -0.6)
+	spider.scale = Vector3.ONE * 1.25
+	st.add_child(spider)
 	var lbl := Label3D.new()
 	lbl.text = "Spinnen-Waage"
 	lbl.font_size = 96
@@ -362,7 +338,7 @@ func _build_station() -> void:
 	lbl.modulate = Color("fff1cf")
 	lbl.outline_modulate = Color("22170e")
 	lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	lbl.position = Vector3(0, 3.6, 0)
+	lbl.position = Vector3(0, 5.2, -1.0)
 	lbl.pixel_size = 0.01
 	st.add_child(lbl)
 
@@ -414,6 +390,8 @@ func ground_y(x: float, z: float) -> float:
 
 
 func _physics_process(dt: float) -> void:
+	if spider:
+		spider.look_target = frog.global_position + Vector3(0, 0.6, 0)
 	if hud == null:
 		return
 	if hud.shop_panel.visible:
@@ -524,6 +502,7 @@ func _station_check() -> void:
 		G.bag = 0
 		_full_warned = false
 		S.play("cash")
+		spider.cheer()
 		G.touch()
 		G.save_game()
 

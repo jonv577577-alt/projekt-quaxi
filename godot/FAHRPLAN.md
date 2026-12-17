@@ -28,7 +28,7 @@ Legende: [x] fertig · [~] angefangen · [ ] offen
 - [x] Seerosen mit Blüten
 - [ ] Spiegelung
 - [ ] Quaxi detaillierter: glatte Haut, Animationen (Hüpfen, Landen, Zunge, Jubeln, Schlafen)
-- [ ] Spinne an der Waage mit Netz und Animation
+- [x] Spinne an der Waage mit Netz und Animation (Frau Wiegebein: Streifen, 8 Beine mit Knie, Kulleraugen blinzeln und schauen zu Quaxi, Balkenwaage, Netz mit Tau; jubelt beim Verkaufen)
 - [ ] Tag/Nacht, Wetter, Glühwürmchen, Licht und Schatten
 - [ ] Partikel: Fliegen-Schwärme, Münz-Regen, Staub, Funken
 
