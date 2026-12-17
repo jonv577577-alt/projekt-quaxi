@@ -32,6 +32,8 @@ var toast_lbl: Label
 var snd_btn: Button
 var menu_btn: Button
 var menu_panel: PanelContainer
+var lvl_lbl: Label
+var lvl_bar: ProgressBar
 var ach_panel: PanelContainer
 var _ach_body: VBoxContainer
 const ACH_ICONS := {"🪰": "fly", "👅": "tongue", "⚒️": "tools", "🏔️": "mount", "⏱️": "watch", "⚖️": "scale", "💪": "fist"}
@@ -164,6 +166,22 @@ func _ready() -> void:
 	v.add_child(_icon_line("mount", heap_lbl, 26))
 	heap_bar = _bar(Color("7dff8a"))
 	v.add_child(heap_bar)
+	lvl_lbl = _label("Level 1", 18, GOLD)
+	v.add_child(_icon_line("star", lvl_lbl, 26))
+	lvl_bar = _bar(GOLD)
+	lvl_bar.custom_minimum_size.y = 8
+	lvl_bar.max_value = 1.0
+	v.add_child(lvl_bar)
+	var l = G.get("lv")
+	if l:
+		l.level_up.connect(func(n: int):
+			S.play("fanfare", 1.05, -2.0)
+			toast("Level %d erreicht!" % n, 3.0)
+			refresh())
+		l.xp_gain.connect(func(x, why: String):
+			if why == "viertel":
+				S.play("coin")
+				toast("Ein Viertel vom Berg geschafft! +%s Erfahrung" % fmt(x), 3.0))
 
 	# Laden-Knopf oben rechts
 	shop_btn = _button("Laden", PAN, 24)
@@ -571,6 +589,9 @@ static func fmt(n: float) -> String:
 
 func refresh() -> void:
 	coins_lbl.text = fmt(G.coins)
+	if G.get("lv"):
+		lvl_lbl.text = "Level %d" % G.lvl
+		lvl_bar.value = G.lv.frac()
 	var cap := G.bag_cap()
 	bag_lbl.text = "Sack %s / %s" % [fmt(G.bag), fmt(cap)]
 	bag_bar.max_value = cap
