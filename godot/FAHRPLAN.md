@@ -13,7 +13,10 @@ Legende: [x] fertig · [~] angefangen · [ ] offen
 - [x] Sack, Spinnen-Waage, Münzen, Laden (Werkzeuge, Verbesserungen)
 - [x] Eigene Schrift (Fredoka)
 - [x] Eigene Symbole (41 SVG aus dem Web-Symbol-Set) in Anzeige, Laden und Zungen-Knopf
-- [ ] Ton und Musik
+- [x] Ton: Schmatzen, Knuspern, Kasse, Kaufen, Bonk, Fanfare, Tipp – alles selbst erzeugt
+- [x] Teich-Kulisse: Vögel und Quaken zufällig
+- [x] Eigene Musik (Teil A fröhlich / Teil B träumerisch, A A B A), Schlagzeug blendet beim Fressen ein; Musik-Knopf (gespeichert)
+- [ ] Mehr Musikstücke je Welt, Grillen am Abend
 
 ## 2. Grafik – besser als die Web-Version
 - [x] Shader für den Fliegenberg (glänzende Fliegenkörper, Flügel-Schimmer, rote Augen, Glitzern)

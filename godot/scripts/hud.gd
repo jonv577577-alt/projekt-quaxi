@@ -29,6 +29,7 @@ var bag_bar: ProgressBar
 var heap_lbl: Label
 var heap_bar: ProgressBar
 var toast_lbl: Label
+var snd_btn: Button
 var shop_btn: Button
 var shop_panel: PanelContainer
 var shop_list: VBoxContainer
@@ -167,6 +168,18 @@ func _ready() -> void:
 	shop_btn.pressed.connect(open_shop)
 	root.add_child(shop_btn)
 
+	# Musik-Knopf neben dem Laden
+	snd_btn = _button("", PAN, 20)
+	snd_btn.icon = icon_tex("sound")
+	snd_btn.expand_icon = true
+	snd_btn.add_theme_constant_override("icon_max_width", 36)
+	snd_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	snd_btn.position = Vector2(-262, 14)
+	snd_btn.custom_minimum_size = Vector2(64, 60)
+	snd_btn.pressed.connect(_toggle_music)
+	root.add_child(snd_btn)
+	_apply_sound()
+
 	# Hinweis unten
 	toast_lbl = _label("", 22)
 	toast_lbl.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
@@ -222,12 +235,14 @@ func _build_shop() -> void:
 
 
 func open_shop() -> void:
+	S.play("tap")
 	_fill_shop()
 	shop_panel.visible = true
 	_release_all()
 
 
 func close_shop() -> void:
+	S.play("tap", 0.8)
 	shop_panel.visible = false
 	shop_closed.emit()
 
@@ -268,14 +283,36 @@ func _fill_shop() -> void:
 			var cur: bool = G.tool_idx == i
 			var txt := "Aktiv" if cur else ("Benutzen" if own else fmt(t[2]) + " M.")
 			_row(TOOL_ICONS[i] if i < TOOL_ICONS.size() else "tools", t[1], "%s Fliegen pro Bissen" % str(snappedf(t[3] * 4.0, 0.1)), txt, not cur and (own or G.coins >= t[2]),
-				func(): if G.buy_tool(i): _fill_shop())
+				func(): _buy(G.buy_tool(i)))
 	else:
 		for u in G.UPGRADES:
 			var lv := G.up_level(u[0])
 			var maxed: bool = lv >= u[5]
 			var c := G.up_cost(u)
 			_row(UP_ICONS.get(u[0], "star"), "%s  (Stufe %d)" % [u[1], lv], u[2], "Max" if maxed else fmt(c) + " M.", not maxed and G.coins >= c,
-				func(): if G.buy_upgrade(u): _fill_shop())
+				func(): _buy(G.buy_upgrade(u)))
+
+
+func _toggle_music() -> void:
+	G.music_on = not G.music_on
+	_apply_sound()
+	S.play("tap")
+	toast("Musik an" if G.music_on else "Musik aus", 1.4)
+	G.touch()
+
+
+func _apply_sound() -> void:
+	S.set_music(G.music_on)
+	S.sfx_on = G.sfx_on
+	snd_btn.modulate = Color.WHITE if G.music_on else Color(1, 1, 1, 0.45)
+
+
+func _buy(ok: bool) -> void:
+	if ok:
+		S.play("buy")
+		_fill_shop()
+	else:
+		S.play("bonk")
 
 
 static func fmt(n: float) -> String:
@@ -339,7 +376,7 @@ func _release_all() -> void:
 func _over_ui(p: Vector2) -> bool:
 	if shop_panel.visible:
 		return true
-	return shop_btn.get_global_rect().has_point(p)
+	return shop_btn.get_global_rect().has_point(p) or snd_btn.get_global_rect().has_point(p)
 
 
 func _input(event: InputEvent) -> void:

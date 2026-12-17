@@ -47,6 +47,8 @@ var heap_left: float = HEAP_TOTAL
 var heap_cells: PackedFloat32Array = PackedFloat32Array()
 var mountains_done: int = 0
 var play_time: float = 0.0
+var music_on := true
+var sfx_on := true
 
 var _dirty := false
 var _save_t := 0.0
@@ -144,6 +146,7 @@ func to_dict() -> Dictionary:
 		"tool_idx": tool_idx, "owned": owned, "ups": ups,
 		"heap_left": heap_left, "heap_cells": Array(heap_cells),
 		"mountains_done": mountains_done, "play_time": play_time,
+		"music_on": music_on, "sfx_on": sfx_on,
 		"saved_at": Time.get_unix_time_from_system(),
 	}
 
@@ -159,6 +162,8 @@ func from_dict(d: Dictionary) -> void:
 	heap_cells = PackedFloat32Array(d.get("heap_cells", []))
 	mountains_done = int(d.get("mountains_done", 0))
 	play_time = float(d.get("play_time", 0.0))
+	music_on = bool(d.get("music_on", true))
+	sfx_on = bool(d.get("sfx_on", true))
 
 
 func save_game() -> void:

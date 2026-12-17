@@ -467,12 +467,14 @@ func _bite() -> void:
 		if not _full_warned:
 			hud.toast("Dein Sack ist voll! Bring ihn zur Spinnen-Waage (Pfeil folgen).", 3.5)
 			_full_warned = true
+			S.play("bonk")
 		return
 	var reach: float = G.tool_now()[4]
 	var dir := Vector3(sin(frog.rotation.y), 0, cos(frog.rotation.y))
 	var tp := frog.position + dir * reach
 	tp.y = ground_y(tp.x, tp.z) + 0.2
 	frog.shoot(tp)
+	S.play("slurp", 1.0, -6.0)
 	if heap.height_at(tp.x, tp.z) < 0.05:
 		return
 	var want := minf(G.flies_per_bite() * 4.0, float(cap - G.bag))
@@ -482,6 +484,8 @@ func _bite() -> void:
 	G.bag += got
 	G.caught += got
 	_puff(tp)
+	S.play("crunch", randf_range(0.9, 1.2), -3.0)
+	S.pulse(0.12)
 	if G.heap_left <= 0.0:
 		_mountain_done()
 	G.touch()
@@ -519,6 +523,7 @@ func _station_check() -> void:
 		hud.toast("Spinnen-Waage: %s Fliegen = +%s Münzen" % [HudScript.fmt(G.bag), HudScript.fmt(c)])
 		G.bag = 0
 		_full_warned = false
+		S.play("cash")
 		G.touch()
 		G.save_game()
 
@@ -540,5 +545,6 @@ func _arrow_step(dt: float) -> void:
 func _mountain_done() -> void:
 	G.mountains_done += 1
 	hud.toast("Der Fliegenberg ist geschafft! Ab jetzt gibt jede Fliege mehr Münzen.", 6.0)
+	S.play("fanfare")
 	heap.reset_heap()
 	G.save_game()
