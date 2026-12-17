@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:77,d:"17.12.",g:"welt",t:"Goldene Stunde & Glühwürmchen",p:["Abends taucht die Sonne das Tal in warmes Gold und Orange, morgens in zartes Rosa","Nachts tanzen Glühwürmchen-Schwärme durch Wiesen, Wälder und das Dorf – sie weichen Quaxi sanft aus"]},
 {id:76,d:"17.12.",g:"jagd",t:"⏳ Tempo-Anzeige für den Berg",p:["Unter Erfolge → Heute steht jetzt, wie lange der Berg bei deinem Tempo noch dauert","Gemessen wird über die letzten 10 Minuten","Die Tab-Leiste bleibt beim Scrollen sauber oben"]},
 {id:75,d:"17.12.",g:"welt",t:"Neue Klangkulissen",p:["Sonnenstrand und Küste: rauschende Brandung und kreischende Möwen","Glutberg: tiefes Lava-Grollen und blubbernde Blasen","Herbstwald: raschelndes Laub, Leuchtpilz-Hain und Kristallhöhen: leises, magisches Summen"]},
 {id:74,d:"17.12.",g:"jagd",t:"📑 Erfolge mit Tabs",p:["Das Erfolge-Fenster hat jetzt 4 Tabs: Heute, Ziele, Relikte, Erfolge","Viel weniger Scrollen","Unter Heute: Tagesaufgaben, Wochen-Ziel und deine Zahlen"]},
