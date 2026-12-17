@@ -761,7 +761,7 @@ const REL=[["r1","🪲","Bernstein-Käfer","c",{coin:.01}],["r2","💧","Tau-Per
 ["r10","💠","Herz des Teiches","m",{coin:.05,xp:.05,luck:.05}]];
 const RELM=[["j1","⛄","Eis-Kristall"],["j2","💝","Herz-Medaille"],["j3","🌱","Frühlings-Keim"],["j4","🥚","Buntes Glücks-Ei"],["j5","🌼","Löwenzahn-Stern"],["j6","☀️","Sonnen-Stein"],["j7","🍉","Sommer-Muschel"],["j8","🌠","Sternschnuppen-Splitter"],["j9","🍂","Herbst-Blatt"],["j10","🎃","Kürbis-Laterne"],["j11","🌰","Nebel-Eichel"],["j12","❄️","Schneeflocken-Amulett"]];
 RELM.forEach((r,i)=>{r.push("c",{[["coin","xp","luck"][i%3]]:.01},i)});
-const RELE=[["v1","🕸️","Goldener Spinnfaden","v",{coin:.02},"waage"],["v2","🪺","Wunder-Nest","v",{luck:.02},"ei"],["v3","⚡","Blitz-Feder","v",{xp:.02},"xp"]];
+const RELE=[["v1","🕸️","Goldener Spinnfaden","v",{coin:.02},"waage"],["v2","🪺","Wunder-Nest","v",{luck:.02},"ei"],["v3","⚡","Blitz-Feder","v",{xp:.02},"xp"],["v4","🌧️","Regen-Kristall","v",{coin:.02},"relikt"],["v5","🪞","Glitzer-Spiegel","v",{luck:.02},"glitzer"]];
 const RELA=()=>REL.concat(RELE,RELM);
 function relSum(k){const R=G.rel||{};let s=0;for(const r of RELA())if(R[r[0]]&&r[4][k])s+=r[4][k];return s}
 function relN(){const R=G.rel||{};return RELA().filter(r=>R[r[0]]).length}
@@ -769,7 +769,7 @@ function relGive(r){G.rel=G.rel||{};const rr=RAR[r[3]];if(G.rel[r[0]]){const c=M
  G.rel[r[0]]=Date.now();try{burst(frog.position.clone().setY(frog.position.y+2),parseInt(rr[1].slice(1),16),r[3]==="c"?40:r[3]==="e"?70:120)}catch(e){}
  beep(660,.15,"triangle",.11);setTimeout(()=>beep(880,.15,"triangle",.11),130);setTimeout(()=>beep(1320,.3,"triangle",.11),260);
  toast("💠 RELIKT gefunden: "+r[1]+" "+r[2]+" ("+(typeof r[5]==="number"?"Monats-Relikt "+MON[r[5]]:r[3]==="v"?"Ereignis-Relikt "+EV[r[5]][1]:rr[0])+")"+(r[3]==="m"?" – unglaublich!":r[3]==="l"?" – extrem selten!":""));save();try{hud()}catch(e){}}
-function relRoll(){const L=1+Math.min(1,IS("luck"));const m=new Date().getMonth();
+function relRoll(){const L=(1+Math.min(1,IS("luck")))*(evOn("relikt")?5:1);const m=new Date().getMonth();
  for(const k of ["m","l","e","c"]){if(Math.random()<L/RAR[k][2]){const pool=REL.filter(r=>r[3]===k);relGive(pool[(Math.random()*pool.length)|0]);return}}
  for(const r of RELE)if(evOn(r[5])&&Math.random()<L/RAR.v[2]){relGive(r);return}
  if(Math.random()<L/40000)relGive(RELM[m])}
@@ -1292,7 +1292,7 @@ function svGuard(){try{if(navigator.storage&&navigator.storage.persist)navigator
  setTimeout(()=>toast("💾 Tipp: Sichere deinen Spielstand – Menü ☰ › „Spielstand-Link kopieren“ und in Notizen speichern."),6000)}
 // --- Überraschungs-Ereignisse (zählen nur aktive Spielzeit) ---
 // Hook für Grafik/Ton: window "qxev" mit detail {id,on}; QXJ.EV, QXJ.evOn(id)
-const EV={waage:["⚖️","Waage-Glückstag","Die Spinne zahlt ×1,5 Münzen fürs Wiegen!",90],ei:["🥚","Ei-Fieber","Jede Ladung auf der Waage bringt ein Ei oder lässt es schneller schlüpfen!",90],xp:["⭐","Zungen-Rausch","Doppelte XP für alles!",60]};
+const EV={waage:["⚖️","Waage-Glückstag","Die Spinne zahlt ×1,5 Münzen fürs Wiegen!",90],ei:["🥚","Ei-Fieber","Jede Ladung auf der Waage bringt ein Ei oder lässt es schneller schlüpfen!",90],xp:["⭐","Zungen-Rausch","Doppelte XP für alles!",60],relikt:["💠","Relikt-Regen","Relikte sind jetzt 5× so leicht zu finden!",60],glitzer:["✨","Glitzer-Stunde","Glitzer- und Gold-Splitter an der Waage 3× so oft!",90]};
 function evOn(id){const e=G.ev;return !!(e&&e.id===id&&(G.st.play|0)<e.end)}
 function evBar(){let b=$("evBar");const e=G.ev,pl=G.st.play|0;if(!e||!e.id||pl>=e.end){if(b)b.style.display="none";return}
  if(!b){b=document.createElement("div");b.id="evBar";b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 160px);z-index:30;pointer-events:none;background:rgba(40,25,70,.82);color:#fff2d2;border:1px solid #ffd54a;border-radius:14px;padding:4px 12px;font:800 13px Nunito,sans-serif;white-space:nowrap";document.body.appendChild(b)}
@@ -1302,7 +1302,7 @@ function evTick(){const pl=G.st.play|0;let e=G.ev;if(!e){e=G.ev={id:"",end:0,nxt
  if(e.id&&pl>=e.end){const id=e.id;e.id="";try{dispatchEvent(new CustomEvent("qxev",{detail:{id,on:false}}))}catch(_){}toast(EV[id][0]+" "+EV[id][1]+" ist vorbei.")}
  if(!e.id&&pl>=e.nxt&&G.hp&&!G.hp.done){const ks=Object.keys(EV);evStart(ks[Math.floor(Math.random()*ks.length)])}evBar()}
 // --- Waage-Rekorde ---
-function wRec(fl,pos){const w=G.wrec=G.wrec||{max:0,n:0,tot:0};w.n++;w.tot+=fl;{const ev=(typeof evOn==="function"&&evOn("waage"))?2:1;if(Math.random()<ev*(1+.04*TL("w2"))/1500){G.shg=(G.shg|0)+1;toast("🏅 Ein GOLD-Splitter lag in der Waage! Ganz selten!");try{floatTxt(pos.clone().setY(pos.y+2.8),"🏅 Gold-Splitter!","#ffd54a")}catch(e){}}else if(Math.random()<ev*(1+.04*TL("w2"))/80){G.shd=(G.shd|0)+1;toast("✨ Glitzer-Splitter gefunden! ("+G.shd+")");try{floatTxt(pos.clone().setY(pos.y+2.8),"✨ Splitter","#bfe8ff")}catch(e){}}}if(fl>w.max){const first=!w.max;w.max=fl;if(!first&&w.n>3){toast("🏆 Neuer Waage-Rekord: "+fmtG(fl)+"!");try{floatTxt(pos.clone().setY(pos.y+2.4),"🏆 Rekord!","#ffd54a")}catch(e){}}}}
+function wRec(fl,pos){const w=G.wrec=G.wrec||{max:0,n:0,tot:0};w.n++;w.tot+=fl;{const ev=((typeof evOn==="function"&&evOn("waage"))?2:1)*((typeof evOn==="function"&&evOn("glitzer"))?3:1);if(Math.random()<ev*(1+.04*TL("w2"))/1500){G.shg=(G.shg|0)+1;toast("🏅 Ein GOLD-Splitter lag in der Waage! Ganz selten!");try{floatTxt(pos.clone().setY(pos.y+2.8),"🏅 Gold-Splitter!","#ffd54a")}catch(e){}}else if(Math.random()<ev*(1+.04*TL("w2"))/80){G.shd=(G.shd|0)+1;toast("✨ Glitzer-Splitter gefunden! ("+G.shd+")");try{floatTxt(pos.clone().setY(pos.y+2.8),"✨ Splitter","#bfe8ff")}catch(e){}}}if(fl>w.max){const first=!w.max;w.max=fl;if(!first&&w.n>3){toast("🏆 Neuer Waage-Rekord: "+fmtG(fl)+"!");try{floatTxt(pos.clone().setY(pos.y+2.4),"🏆 Rekord!","#ffd54a")}catch(e){}}}}
 // --- Geheim-Waffe finden ---
 function secGive(why){const free=SECRET.filter(s=>!G.sec[s[0]]);if(!free.length){const c=Math.round(mtVal()*.02);G.coins+=c;toast("🗝️ "+why+": +"+fmt(c)+" 🪙");return}
  const s=free[(Math.random()*free.length)|0];G.sec[s[0]]=1;burst(frog.position.clone().setY(frog.position.y+2),0xb47bff,70);beep(523,.2,"triangle",.12);setTimeout(()=>beep(784,.2,"triangle",.12),150);setTimeout(()=>beep(1046,.35,"triangle",.12),300);
