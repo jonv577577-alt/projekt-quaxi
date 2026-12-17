@@ -47,6 +47,16 @@ const UPGRADES := [
 	["bag", "Großer Sack", "+40 % Platz im Sack", 150, 1.85, 25],
 	["magnet", "Münz-Magnet", "+10 % Münzen", 600, 2.0, 30],
 	["move", "Sprungkraft", "Quaxi hüpft schneller", 80, 1.7, 12],
+	["belly", "Schlauer Frosch", "+8 % Erfahrung", 300, 1.9, 15],
+]
+
+## Talent-Pfade (wie im Web, nur die Talente, deren Wirkung es hier schon gibt)
+## [Pfad-ID, Pfad-Name, id, Name, Beschreibung, Grundpreis, Faktor, max. Stufe, Voraussetzung [id, Stufe] oder null]
+## Oberfläche: G.TALENTS, G.tal_level(id), G.tal_cost(t), G.tal_lock(t) -> "" oder Grund, G.buy_talent(t) -> bool
+const TALENTS := [
+	["wg", "Waage-Pfad", "w1", "Schwere Waage", "+3 % Münzen beim Wiegen pro Stufe", 2000, 1.35, 40, null],
+	["gl", "Glücks-Pfad", "l2", "Weiser Frosch", "+2 % Erfahrung pro Stufe", 3500, 1.38, 40, null],
+	["ms", "Meister-Pfad", "m1", "Meister-Zunge", "+2 % Fliegen pro Bissen pro Stufe", 1000000, 1.3, 50, null],
 ]
 
 const HEAP_TOTAL := 250000.0
@@ -57,6 +67,7 @@ var caught: int = 0
 var tool_idx: int = 0
 var owned: Dictionary = {"k0": true}
 var ups: Dictionary = {}
+var tal: Dictionary = {}
 var heap_left: float = HEAP_TOTAL
 var heap_cells: PackedFloat32Array = PackedFloat32Array()
 var mountains_done: int = 0
@@ -127,7 +138,48 @@ func tool_now() -> Array:
 
 
 func flies_per_bite() -> float:
-	return tool_now()[3] * (1.0 + 0.05 * up_level("count"))
+	return tool_now()[3] * (1.0 + 0.05 * up_level("count")) * (1.0 + 0.02 * tal_level("m1"))
+
+
+## Erfahrungs-Faktor für Bissen (Upgrade) und für alles (Talent)
+func xp_bite_mult() -> float:
+	return 1.0 + 0.08 * up_level("belly")
+
+
+func xp_mult() -> float:
+	return 1.0 + 0.02 * tal_level("l2")
+
+
+func tal_level(id: String) -> int:
+	return int(tal.get(id, 0))
+
+
+func tal_cost(t: Array) -> int:
+	return int(round(t[5] * pow(t[6], tal_level(t[2]))))
+
+
+func tal_lock(t: Array) -> String:
+	var r = t[8]
+	if r == null:
+		return ""
+	if tal_level(r[0]) >= r[1]:
+		return ""
+	for o in TALENTS:
+		if o[2] == r[0]:
+			return "Erst %s auf Stufe %d" % [o[3], r[1]]
+	return "Gesperrt"
+
+
+func buy_talent(t: Array) -> bool:
+	if tal_level(t[2]) >= t[7] or tal_lock(t) != "":
+		return false
+	var c := tal_cost(t)
+	if coins < c:
+		return false
+	coins -= c
+	tal[t[2]] = tal_level(t[2]) + 1
+	touch()
+	return true
 
 
 func bite_cooldown() -> float:
@@ -139,7 +191,7 @@ func bag_cap() -> int:
 
 
 func coins_per_fly() -> float:
-	return 1.0 * (1.0 + 0.1 * up_level("magnet")) * (1.0 + 0.5 * mountains_done)
+	return 1.0 * (1.0 + 0.1 * up_level("magnet")) * (1.0 + 0.5 * mountains_done) * (1.0 + 0.03 * tal_level("w1"))
 
 
 func move_speed() -> float:
@@ -181,7 +233,7 @@ func to_dict() -> Dictionary:
 	return {
 		"v": SAVE_VERSION,
 		"coins": coins, "bag": bag, "caught": caught,
-		"tool_idx": tool_idx, "owned": owned, "ups": ups,
+		"tool_idx": tool_idx, "owned": owned, "ups": ups, "tal": tal,
 		"heap_left": heap_left, "heap_cells": Array(heap_cells),
 		"mountains_done": mountains_done, "play_time": play_time,
 		"music_on": music_on, "sfx_on": sfx_on,
@@ -231,6 +283,12 @@ func from_dict(d: Dictionary) -> void:
 		var lv := clampi(int(_num(u.get(up[0]), 0)), 0, up[5])
 		if lv > 0:
 			ups[up[0]] = lv
+	tal = {}
+	var tl := _dict(d.get("tal"))
+	for t in TALENTS:
+		var lv := clampi(int(_num(tl.get(t[2]), 0)), 0, t[7])
+		if lv > 0:
+			tal[t[2]] = lv
 	if not owned.get(TOOLS[tool_idx][0], false):
 		tool_idx = 0
 	heap_left = clampf(_num(d.get("heap_left"), HEAP_TOTAL), 0.0, HEAP_TOTAL)
@@ -454,11 +512,12 @@ func from_web(w: Dictionary) -> void:
 	d["tool_idx"] = best
 	# Upgrades: Web "tspeed" heißt hier "speed"
 	var wu := _dict(w.get("up"))
-	var names := {"speed": "tspeed", "count": "count", "bag": "bag", "magnet": "magnet", "move": "move"}
+	var names := {"speed": "tspeed", "count": "count", "bag": "bag", "magnet": "magnet", "move": "move", "belly": "belly"}
 	var u := {}
 	for k in names:
 		u[k] = _num(wu.get(names[k]), 0.0)
 	d["ups"] = u
+	d["tal"] = _dict(w.get("tal"))
 	d["mountains_done"] = _num(w.get("mdone"), 0.0)
 	# Berg-Fortschritt anteilig übernehmen
 	var hp := _dict(w.get("hp"))

@@ -42,7 +42,7 @@ func frac() -> float:
 
 
 func add_xp(x: float, why := "") -> void:
-	var n := int(round(x))
+	var n := int(round(x * _g.xp_mult()))
 	if n <= 0:
 		return
 	_g.xp += n
@@ -67,7 +67,7 @@ func _process(_dt: float) -> void:
 	var g := _g
 	if _last_caught >= 0 and g.caught > _last_caught:
 		var flies := float(g.caught - _last_caught)
-		add_xp(maxf(1.0, round(sqrt(flies / BM) / 4.0)), "bite")
+		add_xp(maxf(1.0, round(sqrt(flies / BM) / 4.0 * _g.xp_bite_mult())), "bite")
 	_last_caught = g.caught
 	# ganzer Berg
 	if _last_mt >= 0 and g.mountains_done > _last_mt:

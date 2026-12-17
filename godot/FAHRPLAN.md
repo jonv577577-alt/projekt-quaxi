@@ -35,7 +35,8 @@ Legende: [x] fertig · [~] angefangen · [ ] offen
 ## 3. Inhalte aus der Web-Version
 - [ ] 50 Werkzeuge mit sichtbaren 3D-Modellen in Quaxis Hand
 - [x] Level & Erfahrung wie im Web (sys/level.gd, G.lv): Erfahrung für Bissen, Erfolge, Berg-Viertel und ganzen Berg; Web-Level wird übernommen – Anzeige fehlt noch
-- [ ] 8 Verbesserungen und 9 Talent-Pfade
+- [x] Upgrade „Schlauer Frosch“ (+8 % Erfahrung) und 3 Talente (Schwere Waage, Weiser Frosch, Meister-Zunge) in game_state.gd (G.TALENTS, buy_talent …), Web-Stufen werden übernommen – Talent-Fenster fehlt noch
+- [ ] restliche Verbesserungen (Auto-Zunge, Schatz-Spürsinn) und Talente (Splitter, Nest, Ereignisse, Relikte) – brauchen erst diese Systeme
 - [ ] 6 Welten und mehrere Berge (Doppelgipfel, Vulkan …) mit Bossen
 - [ ] 5 Maschinen rund um den Berg und Maschinen-Werkstatt mit Upgrades
 - [ ] 6 Begleiter mit Talenten, Nest und Eier, Freundschaft, Leckerli
