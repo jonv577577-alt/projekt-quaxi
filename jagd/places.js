@@ -239,11 +239,23 @@ const DREW=[{ic:"🪙",n:"Münzen",f:()=>{const c=bagVal()*3;G.coins+=c;return"+
 function dailyAvail(){return !G.dly||G.dly.d!==dayKey()}
 function dailyStreak(){if(!G.dly)return 0;if(G.dly.d===dayKey()||G.dly.d===dayKey(-1))return G.dly.s;return 0}
 // Quaxis Pfad: Sterne aus Aufträgen und Tagesbelohnung schalten Stationen frei
-const PATHN=40;
-function pathRew(k){const v=bagVal(),m=(k+1)%5===0,big=(k+1)%10===0;if(big)return{ic:"🎁",n:"Exklusiv",f:()=>{const free=EXCL.filter(x=>!G.items[x[0]]);if(free.length){const e=free[0];G.items[e[0]]=1;try{itApplyLook()}catch(er){}return e[1]+" "+e[2]}const c=v*25;G.coins+=c;return"+"+fmt(c)+" 🪙"}};
+const PATHN=100;
+// Pfad 2.0: Stationen 41–100 kosten 3 ⭐; Meilensteine schenken Maschinen
+const pathNeed=k=>k<40?(k+1)*2:80+(k-39)*3;
+const PMACH={11:"feuer",24:"flamme",39:"band",59:"tnt",79:"zap"};
+const MNAME={feuer:"🕯️ Feuerzeug-Pfahl",flamme:"🔥 Flammenwerfer-Arm",band:"⚙️ Förderband",tnt:"🧨 TNT-Kiste",zap:"⚡ Blitz-Pfahl"};
+function turboAdd(ms){G.mtb=Math.max(Date.now(),G.mtb||0)+ms}
+{if(typeof machStep==="function"){const _ms=machStep;machStep=function(dt){_ms((G.mtb||0)>Date.now()?dt*2:dt)}}}
+function pathRew(k){const v=bagVal(),m=(k+1)%5===0,big=(k+1)%10===0;
+ if(PMACH[k]){const id=PMACH[k];return{ic:"⚙️",n:"Maschine",f:()=>{G.mach=G.mach||{};if(!G.mach[id]){G.mach[id]=1;try{machBuild(id)}catch(e){}return "Gratis-Maschine: "+MNAME[id]+"!"}turboAdd(15*60000);return"15 Min. Maschinen-Turbo"}}}
+ if(k===99)return{ic:"👑",n:"Finale",f:()=>{turboAdd(60*60000);G.coins+=v*60;secGive("Pfad-Finale");return"+"+fmt(v*60)+" 🪙 · 1 Std. Maschinen-Turbo"}};if(big)return{ic:"🎁",n:"Exklusiv",f:()=>{const free=EXCL.filter(x=>!G.items[x[0]]);if(free.length){const e=free[0];G.items[e[0]]=1;try{itApplyLook()}catch(er){}return e[1]+" "+e[2]}const c=v*25;G.coins+=c;return"+"+fmt(c)+" 🪙"}};
  if(m)return{ic:"🗝️",n:"Geheim",f:()=>{secGive("Quaxis Pfad");return"Geheim-Fund!"}};
+ if(k>=40&&!m)return[{ic:"🪙",n:fmt(v*3),f:()=>{G.coins+=v*3;return"+"+fmt(v*3)+" 🪙"}},{ic:"⚙️",n:"Turbo",f:()=>{turboAdd(5*60000);return"5 Min. Maschinen-Turbo (doppelt so schnell)"}},{ic:"🔷",n:"XP",f:()=>{const x=Math.round(need(G.lvl)*.45);addXp(x);return"+"+fmt(x)+" XP"}},
+  {ic:"⭐",n:"Begleiter",f:()=>{const pk=G.petSel;if(pk&&G.pets&&G.pets[pk]){if((G.pets[pk]|0)<5){G.pets[pk]=(G.pets[pk]|0)+1;return"Begleiter-Stern für dein Tier! (★"+G.pets[pk]+")"}}const c=v*5;G.coins+=c;return"+"+fmt(c)+" 🪙"}},
+  {ic:"⚡",n:"Rausch",f:()=>{G.rush=Math.max(Date.now(),G.rush||0)+120000;return"2 Min. doppelte Münzen"}},{ic:"💰",n:fmt(v*6),f:()=>{G.coins+=v*6;return"+"+fmt(v*6)+" 🪙"}}][k%6];
  return[{ic:"🪙",n:fmt(v*2),f:()=>{G.coins+=v*2;return"+"+fmt(v*2)+" 🪙"}},{ic:"🔷",n:"XP",f:()=>{const x=Math.round(need(G.lvl)*.3);addXp(x);return"+"+fmt(x)+" XP"}},{ic:"⚡",n:"Rausch",f:()=>{G.rush=Math.max(Date.now(),G.rush||0)+60000;return"1 Min. doppelte Münzen"}},{ic:"💰",n:fmt(v*4),f:()=>{G.coins+=v*4;return"+"+fmt(v*4)+" 🪙"}}][k%4]}
-function starAdd(n){G.pf=G.pf||{s:0,k:0};G.pf.s+=n;let got=[];while(G.pf.k<PATHN&&G.pf.s>=(G.pf.k+1)*2){const r=pathRew(G.pf.k);got.push(r.f());G.pf.k++}if(got.length){toast("🐸 Quaxis Pfad: "+got.join(" · "));if(A())A().level()}}
+{if(typeof addXp==="function"){const _ax=addXp;addXp=function(x){const l0=G.lvl;_ax(x);if(G.lvl>l0)setTimeout(()=>{try{starAdd(G.lvl-l0)}catch(e){}},900)}}}
+function starAdd(n){G.pf=G.pf||{s:0,k:0};G.pf.s+=n;let got=[];while(G.pf.k<PATHN&&G.pf.s>=pathNeed(G.pf.k)){const r=pathRew(G.pf.k);got.push(r.f());G.pf.k++}if(got.length){toast("🐸 Quaxis Pfad: "+got.join(" · "));if(A())A().level()}}
 // ---------------- Dialoge ----------------
 const css=document.createElement("style");css.textContent=`
 #plBtn{position:fixed;z-index:9;transform:translate(-50%,0);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;display:none;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:999px;border:2.5px solid var(--ink,#2a1a0e);background:linear-gradient(180deg,#fff6dc,#f2d9a0);color:#2a1a0e;font:600 15px Fredoka,sans-serif;box-shadow:0 4px 0 #2a1a0e,0 8px 18px rgba(0,0,0,.3);white-space:nowrap;animation:plB 1.6s ease-in-out infinite}
@@ -283,8 +295,8 @@ function drawQuest(){qEnsure();const b=dQ.querySelector(".bd");const qs=G.qs;con
   qs.list.forEach((q,i)=>{const d=QDEF[q.t],r=qReward(i),ok=q.n>=q.g;h+=`<div class="qrow ${q.c?"done":""}"><div class="qic">${d.ic}</div><div class="qb"><div class="qt">${d.txt(q.g)}</div><div class="qp"><i style="width:${Math.min(100,q.n/q.g*100)}%"></i></div><div class="qr">${fmt(Math.min(q.n,q.g))} / ${fmt(q.g)} · Belohnung: ${fmt(r.c)} 🪙 · ${fmt(r.x)} XP · ⭐</div></div>${q.c?'<span style="font-size:24px">✅</span>':`<button class="buy ${ok?"":"dis"}" data-q="${i}">${ok?"Holen":"…"}</button>`}</div>`});
   const all=qs.list.every(q=>q.c);h+=`<div class="qrow" style="border-color:${all&&!qs.b?"#ffd75a":"rgba(255,241,207,.12)"}"><div class="qic">🧰</div><div class="qb"><div class="qt">Auftrags-Truhe</div><div class="qr">Alle drei erledigt: Geheim-Fund, Exklusiv-Stück oder Münzberg · ⭐⭐</div></div>${qs.b?'<span style="font-size:24px">✅</span>':`<button class="buy ${all?"":"dis"}" data-qb>Öffnen</button>`}</div>`;
   if(!qs.rr&&qs.list.some(q=>!q.c&&q.n<q.g))h+=`<button class="mb s" data-rr style="width:100%;margin-top:4px">🎲 Offene Aufträge neu würfeln (1× pro Tag)</button>`}
- else{const pf=G.pf||{s:0,k:0};h+=`<div class="sub">Sammle ⭐ aus Aufträgen und dem Pilz-Schrein. Alle 2 ⭐ erreichst du die nächste Station – jede 10. hat ein Exklusiv-Stück! Du hast <b>${pf.s} ⭐</b>.</div><div class="ppath">`;
-  for(let k=0;k<PATHN;k++){const r=pathRew(k),got=k<pf.k;h+=`<div class="pn ${got?"got":""} ${k===pf.k?"nx":""} ${(k+1)%10===0?"big":""}"><div class="c">${got?"✔":r.ic}</div><small>${k+1}<br>${r.n}</small></div>`}h+="</div>"}
+ else{const pf=G.pf||{s:0,k:0};h+=`<div class="sub">Sammle ⭐ aus Aufträgen, dem Pilz-Schrein und mit jedem Level-Aufstieg. Station 1–40 kostet 2 ⭐, ab Station 41 je 3 ⭐. Jede 10. hat ein Exklusiv-Stück, bei ⚙️ gibt es eine Gratis-Maschine! Du hast <b>${pf.s} ⭐</b>${pf.k<PATHN?" · nächste Station bei "+pathNeed(pf.k)+" ⭐":" · Pfad geschafft! 👑"}.${(G.mtb||0)>Date.now()?" <b>⚙️ Turbo aktiv: "+Math.ceil((G.mtb-Date.now())/60000)+" Min.</b>":""}</div><div class="ppath">`;
+  for(let k=0;k<PATHN;k++){const r=pathRew(k),got=k<pf.k;h+=`<div class="pn ${got?"got":""} ${k===pf.k?"nx":""} ${(k+1)%10===0||PMACH[k]||k===99?"big":""}"><div class="c">${got?"✔":r.ic}</div><small>${k+1}<br>${r.n}</small></div>`}h+="</div>"}
  b.innerHTML=h;b.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{qTab=+x.dataset.t;drawQuest();if(qTab){const n=b.querySelector(".pn.nx");n&&n.scrollIntoView({inline:"center",block:"nearest"})}});
  b.querySelectorAll("[data-q]").forEach(x=>x.onclick=()=>{const i=+x.dataset.q,q=qs.list[i];if(!q||q.c||q.n<q.g)return;q.c=1;const r=qReward(i);G.coins+=r.c;addXp(r.x);if(A()){A().coins(5)}burst(frog.position.clone().setY(frog.position.y+2),0xffd54a,30);toast("📜 +"+fmt(r.c)+" 🪙 · +"+fmt(r.x)+" XP · +1 ⭐");starAdd(1);save();hud();drawNotes();drawQuest()});
  const qb=b.querySelector("[data-qb]");if(qb)qb.onclick=()=>{if(qs.b||!qs.list.every(q=>q.c))return;qs.b=1;const roll=Math.random();let m;if(roll<.3){secGive("Auftrags-Truhe");m="Geheim-Fund!"}else if(roll<.55){const free=EXCL.filter(x=>!G.items[x[0]]);if(free.length){const e=pick(Math.random,free);G.items[e[0]]=1;try{itApplyLook()}catch(er){}m=e[1]+" "+e[2]+" – exklusiv!"}}if(!m){const c=bagVal()*10;G.coins+=c;m="+"+fmt(c)+" 🪙"}toast("🧰 Auftrags-Truhe: "+m);if(A())A().level();starAdd(2);save();hud();drawQuest()};
@@ -351,7 +363,7 @@ function drawMap(){const W=184,S=W/2/(RAD+4);mx.save();mx.clearRect(0,0,W,W);mx.
  mx.restore();mx.strokeStyle="rgba(255,255,255,.25)";mx.lineWidth=4;mx.beginPath();mx.arc(W/2,W/2,W/2-3,Math.PI*1.1,Math.PI*1.6);mx.stroke()}
 mm.addEventListener("pointerdown",e=>e.stopPropagation());mm.onclick=()=>{qTab=0;drawQuest();openDlg("dQuest")};
 let trkT=0;function trkDraw(){if(!G.qs){trk.innerHTML="";return}const open=G.qs.list.filter(q=>!q.c);let h="";for(const q of open){const d=QDEF[q.t];h+=`<div>${QXI.ic(QXI.M[d.ic]||"star")} ${d.short} <b>${fmt(Math.min(q.n,q.g))}/${fmt(q.g)}</b>${q.n>=q.g?" ✔":""}</div>`}
- if(!open.length&&!G.qs.b)h=`<div>${QXI.ic("chest")} <b>Truhe wartet!</b></div>`;if(dailyAvail())h+=`<div>${QXI.ic("shroom")} <b>Tagesbelohnung!</b></div>`;if(trk.dataset.h!==h){trk.dataset.h=h;trk.innerHTML=h}}
+ if(!open.length&&!G.qs.b)h=`<div>${QXI.ic("chest")} <b>Truhe wartet!</b></div>`;if(dailyAvail())h+=`<div>${QXI.ic("shroom")} <b>Tagesbelohnung!</b></div>`;if((G.mtb||0)>Date.now()){const r=Math.ceil((G.mtb-Date.now())/1000);h+=`<div>⚙️ <b>Turbo ${Math.floor(r/60)}:${String(r%60).padStart(2,"0")}</b></div>`}if(trk.dataset.h!==h){trk.dataset.h=h;trk.innerHTML=h}}
 // ---------------- Goldener Schwarm (Ereignis) ----------------
 const GS={on:false,t:0,next:150+Math.random()*120,x:0,z:0,fl:[]};const GG=new T.Group();scene.add(GG);
 const gfm=new T.MeshStandardMaterial({color:0xffd23a,emissive:0xffb000,emissiveIntensity:.9,metalness:.6,roughness:.3});const gwg=new T.PlaneGeometry(.34,.16);gwg.translate(.17,0,0);const gwm=new T.MeshBasicMaterial({color:0xfff6c0,transparent:true,opacity:.7,side:T.DoubleSide});

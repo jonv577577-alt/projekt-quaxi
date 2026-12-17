@@ -57,7 +57,7 @@ const _s=step;
 step=function(dt){_s(dt);t+=dt;chk-=dt;if(chk<=0){chk=1;const id=choose();if(id!==cur)make(id)}
  if(!pet)return;const g=pet.g,fr=frog.position,ry=frog.rotation.y;
  // Platz schräg hinter Quaxi
- const side=.9+Math.sin(t*.7)*.5;tgt.set(fr.x-Math.sin(ry)*2.3+Math.cos(ry)*side,fr.y,fr.z-Math.cos(ry)*2.3-Math.sin(ry)*side);
+ const side=.9+Math.sin(t*.7)*.5;tgt.set(fr.x-Math.sin(ry)*2.3+Math.cos(ry)*side,fr.y,fr.z-Math.cos(ry)*2.3-Math.sin(ry)*side);if(typeof act!=="undefined"&&act&&act.spot)tgt.set(act.spot.x,fr.y,act.spot.z);
  const d=tgt.distanceTo(g.position);if(d>14)g.position.copy(tgt);
  const k=Math.min(1,dt*(pet.mode==="crawl"?1.6:3.2));g.position.x+=(tgt.x-g.position.x)*k;g.position.z+=(tgt.z-g.position.z)*k;
  let gy=fr.y;try{if(typeof groundH==="function")gy=groundH(g.position.x,g.position.z)}catch(e){}
@@ -66,5 +66,32 @@ step=function(dt){_s(dt);t+=dt;chk-=dt;if(chk<=0){chk=1;const id=choose();if(id!
  else{g.position.y+=(Math.max(gy,fr.y-.3)-g.position.y)*Math.min(1,dt*6);g.scale.z=1.25*(1+Math.sin(t*5)*.06)}
  try{petAnim(g,t,Math.min(1,d*2))}catch(e){}
  const dx=tgt.x-g.position.x,dz=tgt.z-g.position.z;if(dx*dx+dz*dz>.01){const a=Math.atan2(dx,dz);let da=a-g.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));g.rotation.y+=da*Math.min(1,dt*6)}};
-window.QXPET={make,choose,get pet(){return pet}};
+/* ---------- Begleiter-Talente: jeder Begleiter hilft sichtbar mit ----------
+   dig: läuft/fliegt zum Berg und holt Fliegen (in den Sack, sonst direkt Münzen)
+   coin/gold: bringt Münzen · xp: Leuchtfund mit Erfahrung
+   Stärke wächst mit Sternen (Exemplaren) und Freundschaft. */
+const PACT={kaefer:{ic:"🐞",n:"Buddeln",d:"buddelt alle 12 s Fliegen aus dem Berg",cd:12,dig:1.6,R:1},
+ schnecke:{ic:"🐌",n:"Schleim-Schatz",d:"findet alle 16 s ein paar Münzen",cd:16,coin:3},
+ grille:{ic:"🦗",n:"Zirp-Lockruf",d:"lockt alle 18 s einen Schwarm aus dem Berg",cd:18,dig:2.8,R:1.6},
+ libelle:{ic:"🪽",n:"Flitz-Fang",d:"fliegt alle 14 s zum Berg und fängt Fliegen",cd:14,dig:2.6,R:1.2},
+ gluehw:{ic:"✨",n:"Leuchtfund",d:"entdeckt alle 30 s Erfahrung und Münzen",cd:30,xp:.04,coin:4},
+ goldk:{ic:"🪲",n:"Goldrausch",d:"bringt alle 25 s einen Haufen Gold",cd:25,coin:12}};
+function pMult(k){const st=Math.max(1,Math.min(5,((G.pets||{})[k])|0));let fr=0;try{fr=Math.min(10,Math.floor(Math.sqrt((((G.pfr||{})[k])|0)/600)))}catch(e){}return(1+.25*(st-1))*(1+.03*fr)}
+let actT=6,act=null;G.pst=G.pst||{};
+function rateNow(){try{const {F}=toolNow();return F/digCd()}catch(e){return 1}}
+function heapSpot(){const fp=frog.position,d0=Math.hypot(fp.x,fp.z);if(!G.hp||G.hp.done||d0>(typeof HR0==="number"?HR0:24)+14)return null;
+ const ux=-fp.x/(d0||1),uz=-fp.z/(d0||1);for(let r=1.5;r<12;r+=.5){const x=fp.x+ux*r+(Math.random()-.5)*2,z=fp.z+uz*r+(Math.random()-.5)*2;if(heapAt(x,z)>.35)return{x,z}}return null}
+function pFloat(txt,col){try{const v=pet.g.position.clone();v.y+=1.4;floatTxt(v,txt,col)}catch(e){}}
+function pDone(k,A,spot){const m=pMult(k),r=rateNow();let msg="";
+ if(A.dig&&spot){const want=Math.max(1,Math.round(r*A.dig*m));const fl=heapTake(spot.x,spot.z,A.R,want);if(fl>0){const cap=bagCap(),room=Math.max(0,cap-(G.bag|0)),inb=Math.min(room,fl),rest=fl-inb;G.bag=(G.bag|0)+inb;G.caught+=fl;let c=0;if(rest>0){c=Math.max(1,Math.round(rest*cpf()));G.coins+=c}
+   msg="+"+fmt(fl)+" 🪰"+(c?" +"+fmt(c)+" 🪙":"");G.pst[k]=(G.pst[k]||0)+fl;try{flyCloud(spot.x,_gh0(spot.x,spot.z)+heapAt(spot.x,spot.z)+.3,spot.z,Math.min(10,3+fl),A.R*.6)}catch(e){}try{hpGeo();needleCheck()}catch(e){}}}
+ else if(A.coin&&!A.xp){const c=Math.max(1,Math.round(r*cpf()*A.coin*m));G.coins+=c;msg="+"+fmt(c)+" 🪙";G.pst[k]=(G.pst[k]||0)+c;try{burst(pet.g.position.clone().setY(pet.g.position.y+.6),k==="goldk"?0xffd23a:0x9cf08a,k==="goldk"?26:12)}catch(e){}}
+ else if(A.xp){const x=Math.max(1,Math.round(need(G.lvl)*A.xp*m)),c=Math.max(1,Math.round(r*cpf()*A.coin*m));addXp(x);G.coins+=c;msg="+"+fmt(x)+" XP +"+fmt(c)+" 🪙";try{burst(pet.g.position.clone().setY(pet.g.position.y+.8),0xd8ff5a,18)}catch(e){}}
+ if(msg){pFloat(A.ic+" "+msg,"#fff2a0");try{beep(k==="grille"?2400:880,.07,"triangle",.05)}catch(e){}try{hud()}catch(e){}}}
+function actStep(dt){if(!pet||!cur||!PACT[cur])return;if(typeof paused!=="undefined"&&paused)return;if(typeof started!=="undefined"&&(!started||started.no))return;
+ const A=PACT[cur];if(!G.pIntro||!G.pIntro[cur]){G.pIntro=G.pIntro||{};G.pIntro[cur]=1;try{toast(A.ic+" Begleiter-Talent „"+A.n+"“: dein Begleiter "+A.d+"!")}catch(e){}}
+ if(act){act.t-=dt;if(act.t<=0||(act.spot&&Math.hypot(pet.g.position.x-act.spot.x,pet.g.position.z-act.spot.z)<1.1)){pDone(cur,A,act.spot);act=null;actT=A.cd}return}
+ actT-=dt;if(actT>0)return;if(A.dig){const sp=heapSpot();if(!sp){actT=2;return}act={spot:sp,t:3.5}}else{pDone(cur,A,null);actT=A.cd}}
+const _s2=step;step=function(dt){_s2(dt);try{actStep(dt)}catch(e){actT=5;act=null}};
+window.QXPET={make,choose,get pet(){return pet},PACT,pMult,get act(){return act}};
 })();
