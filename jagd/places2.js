@@ -88,8 +88,64 @@ function fishTap(){const P=PL.steg;if(FS.st==="idle"||FS.st==="done"){if(bait()<
  if(FS.st==="wait"){FS.st="done";FS.res="Zu früh! Der Fisch ist weg.";FS.icon=null;if(A())A().tone(300,.12,"sine",.06);return}
  if(FS.st==="bite"){const tot=FISH.reduce((s,f)=>s+f.w,0);let r=Math.random()*tot,f=FISH[0];for(const x of FISH){r-=x.w;if(r<=0){f=x;break}}
   G.fish=G.fish||{};const first=!G.fish[f.id];G.fish[f.id]=(G.fish[f.id]|0)+1;let m=f.f(bagVal());if(first){const c=bagVal();G.coins+=c;m+=" · Neu im Museum! +"+fmt(c)+" 🪙"}
-  FS.st="done";FS.res=f.n+"! "+m;FS.icon=f.ic;FS.t=0;if(A()){A().slurp();setTimeout(()=>A()&&A().treasure(),150)}
+  FS.st="done";FS.res=f.n+"! "+m;FS.icon=f.ic;FS.t=0;catch3d(f);if(A()){A().slurp();setTimeout(()=>A()&&A().treasure(),150)}
   try{QXP.qAdd("angeln",1)}catch(e){}if(P){P.dip=.6}save();hud();drawFishInfo();const el=document.getElementById("fInfo");return}}
+// ---------- 3D-Fang: der Fang springt sichtbar aus dem Teich ----------
+const C3={};
+function c3mat(c,o){return new T.MeshStandardMaterial(Object.assign({color:c,roughness:.45,metalness:.05},o||{}))}
+function c3fish(body,belly,fin,len){const g=new T.Group();const b=new T.Mesh(new T.SphereGeometry(.5,20,14),c3mat(body,{roughness:.3,metalness:.25}));b.scale.set(len,.62,.36);g.add(b);
+ const be=new T.Mesh(new T.SphereGeometry(.47,16,10),c3mat(belly,{roughness:.4}));be.scale.set(len*.85,.42,.3);be.position.y=-.1;g.add(be);
+ const tail=new T.Mesh(new T.ConeGeometry(.34,.5,4),c3mat(fin,{side:T.DoubleSide,transparent:true,opacity:.92}));tail.rotation.z=Math.PI/2;tail.scale.set(1,1,.18);tail.position.x=-len*.5-.15;g.add(tail);g.userData.tail=tail;
+ const df=new T.Mesh(new T.ConeGeometry(.2,.34,3),c3mat(fin,{transparent:true,opacity:.9}));df.scale.set(1.4,1,.15);df.position.set(-.05,.33,0);g.add(df);
+ for(const s of[-1,1]){const pf=new T.Mesh(new T.ConeGeometry(.1,.26,3),c3mat(fin,{transparent:true,opacity:.85}));pf.rotation.set(Math.PI/2*s,0,-.9);pf.scale.set(1,1,.3);pf.position.set(len*.18,-.12,.17*s);g.add(pf);
+  const e=new T.Mesh(new T.SphereGeometry(.075,10,8),c3mat(0xffffff,{roughness:.2}));e.position.set(len*.36,.08,.15*s);g.add(e);const pu=new T.Mesh(new T.SphereGeometry(.042,8,6),c3mat(0x111111,{roughness:.1}));pu.position.set(len*.39,.09,.19*s);g.add(pu)}
+ for(let i=0;i<5;i++){const sc=new T.Mesh(new T.SphereGeometry(.05,6,4),c3mat(body,{metalness:.6,roughness:.2,emissive:body,emissiveIntensity:.15}));sc.position.set(len*(.2-i*.12),.12+Math.sin(i)*.05,.17);sc.scale.set(1,1,.4);g.add(sc)}
+ return g}
+function c3build(id){const g=new T.Group();
+ if(id==="goldfisch")g.add(c3fish(0xff8a1f,0xffd27a,0xffb347,1.3));
+ else if(id==="karpfen"){const f=c3fish(0x8a6a3a,0xd9c08a,0x6b5030,1.9);f.scale.setScalar(1.35);g.add(f)}
+ else if(id==="stiefel"){const m=c3mat(0x5a3a22,{roughness:.9});const a=new T.Mesh(new T.CylinderGeometry(.22,.26,.7,12),m);a.position.y=.25;g.add(a);const f=new T.Mesh(new T.BoxGeometry(.55,.22,.3),m);f.position.set(.16,-.1,0);g.add(f);const s=new T.Mesh(new T.BoxGeometry(.6,.06,.32),c3mat(0x222222));s.position.set(.16,-.22,0);g.add(s)}
+ else if(id==="blatt"){const l=new T.Mesh(new T.CircleGeometry(.6,24,.3,TAU-.5),c3mat(0x3f8f2e,{side:T.DoubleSide}));l.rotation.x=-Math.PI/2;g.add(l);const fl=new T.Mesh(new T.SphereGeometry(.14,10,8),c3mat(0xff86a8));fl.position.set(.2,.1,.1);g.add(fl)}
+ else if(id==="quappen"){for(let i=0;i<7;i++){const q=new T.Group();const h=new T.Mesh(new T.SphereGeometry(.12,10,8),c3mat(0x2b2b2b,{roughness:.3}));q.add(h);const t=new T.Mesh(new T.ConeGeometry(.06,.3,6),c3mat(0x3a3a3a));t.rotation.z=Math.PI/2;t.position.x=-.18;q.add(t);q.position.set(Math.cos(i*.9)*.35,Math.sin(i*1.7)*.2,Math.sin(i*.9)*.35);q.rotation.y=i;g.add(q)}}
+ else if(id==="perle"){const sh=c3mat(0xd9c3b0,{roughness:.5,side:T.DoubleSide});const lo=new T.Mesh(new T.SphereGeometry(.45,16,8,0,TAU,0,Math.PI/2),sh);lo.scale.y=.4;lo.rotation.x=Math.PI;g.add(lo);const up=new T.Mesh(new T.SphereGeometry(.45,16,8,0,TAU,0,Math.PI/2),sh);up.scale.y=.4;up.position.set(0,.05,-.38);up.rotation.x=-1.1;g.add(up);const pr=new T.Mesh(new T.SphereGeometry(.16,16,12),c3mat(0xfff8f0,{roughness:.08,metalness:.3,emissive:0xfff0e0,emissiveIntensity:.35}));pr.position.y=.08;g.add(pr)}
+ else if(id==="post"){const b=new T.Mesh(new T.CylinderGeometry(.16,.18,.7,14),c3mat(0x7fd0b0,{transparent:true,opacity:.55,roughness:.05,metalness:.2}));b.rotation.z=Math.PI/2;g.add(b);const n=new T.Mesh(new T.CylinderGeometry(.07,.1,.22,10),c3mat(0x7fd0b0,{transparent:true,opacity:.55}));n.rotation.z=Math.PI/2;n.position.x=.45;g.add(n);const k=new T.Mesh(new T.CylinderGeometry(.075,.075,.1,8),c3mat(0x9a6b3f));k.rotation.z=Math.PI/2;k.position.x=.58;g.add(k);const sc=new T.Mesh(new T.CylinderGeometry(.09,.09,.5,10),c3mat(0xf2e2b8));sc.rotation.z=Math.PI/2;g.add(sc)}
+ else if(id==="krone"){const gm=c3mat(0xffc928,{metalness:.85,roughness:.25,emissive:0x8a5a00,emissiveIntensity:.3});const r=new T.Mesh(new T.CylinderGeometry(.36,.32,.28,18,1,true),gm);r.material.side=T.DoubleSide;g.add(r);for(let i=0;i<6;i++){const a=i/6*TAU;const sp=new T.Mesh(new T.ConeGeometry(.08,.3,6),gm);sp.position.set(Math.cos(a)*.33,.27,Math.sin(a)*.33);g.add(sp);const j=new T.Mesh(new T.SphereGeometry(.055,8,6),c3mat([0xff3355,0x33aaff,0x44dd66][i%3],{roughness:.1,metalness:.3,emissive:[0xaa1133,0x1166aa,0x22aa44][i%3],emissiveIntensity:.4}));j.position.set(Math.cos(a)*.35,0,Math.sin(a)*.35);g.add(j)}}
+ else g.add(c3fish(0x7aa0c8,0xdde8f0,0x5a7aa0,1.3));
+ return g}
+function c3label(txt,rare){const c=document.createElement("canvas");c.width=512;c.height=128;const x=c.getContext("2d");let fs=58;do{x.font="800 "+fs+"px Fredoka,system-ui,sans-serif";fs-=2}while(x.measureText(txt).width>470&&fs>20);x.textAlign="center";x.textBaseline="middle";
+ x.lineWidth=12;x.strokeStyle="#22170e";x.strokeText(txt,256,64);x.fillStyle=rare?"#ffd24a":"#fff1cf";x.fillText(txt,256,64);
+ const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthTest:false}));sp.scale.set(3.4,.85,1);sp.renderOrder=999;return sp}
+function c3splash(pos,n){const grp=new T.Group();scene.add(grp);const drops=[];const dm=new T.MeshBasicMaterial({color:0xdff6ff,transparent:true,opacity:.9});
+ for(let i=0;i<n;i++){const d=new T.Mesh(new T.SphereGeometry(.05+Math.random()*.05,6,4),dm);d.position.copy(pos);const a=Math.random()*TAU,sp=1+Math.random()*2.4;drops.push({m:d,v:V3(Math.cos(a)*sp,3+Math.random()*3.5,Math.sin(a)*sp)});grp.add(d)}
+ const rings=[];for(let i=0;i<3;i++){const r=new T.Mesh(new T.RingGeometry(.2,.28,32).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.8,depthWrite:false}));r.position.set(pos.x,pos.y+.03,pos.z);r.userData.d=i*.18;grp.add(r);rings.push(r)}
+ let t=0,last=performance.now();(function an(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+  for(const d of drops){d.v.y-=12*dt;d.m.position.addScaledVector(d.v,dt);if(d.m.position.y<pos.y)d.m.visible=false}
+  dm.opacity=Math.max(0,.9-t*.6);for(const r of rings){const k=Math.max(0,t-r.userData.d);r.scale.setScalar(1+k*5);r.material.opacity=Math.max(0,.8-k*.7)}
+  if(t<1.6)requestAnimationFrame(an);else{scene.remove(grp);grp.traverse(o=>{if(o.geometry)o.geometry.dispose()})}})(last)}
+function catch3d(f){const P=PL.steg;if(!P||!P.bob)return;try{
+ const from=new T.Vector3();P.bob.getWorldPosition(from);const to=frog.position.clone();to.y+=1.6;const rare=f.w<=9;
+ const g=c3build(f.id);g.position.copy(from);scene.add(g);const lbl=c3label(f.n,rare);lbl.position.copy(from);lbl.material.opacity=0;scene.add(lbl);
+ let gl=null;if(rare){gl=new T.Sprite(new T.SpriteMaterial({color:f.id==="krone"?0xffd24a:0xfff2c0,transparent:true,opacity:.0,depthWrite:false,blending:T.AdditiveBlending,map:(()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d");const gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=gr;x.fillRect(0,0,64,64);return new T.CanvasTexture(c)})()}));gl.scale.set(3,3,1);scene.add(gl)}
+ c3splash(from,26);if(A())try{A().whoosh()}catch(e){}
+ // Fenster kurz ausblenden, damit man den Fang sieht
+ dF.style.visibility="hidden";dF.style.pointerEvents="none";
+ const T0=performance.now(),DUR=3600;let landed=false;const cd=new T.Vector3();
+ (function an(now){const k=Math.min(1,(now-T0)/DUR);
+  // Schaupunkt vor der Kamera (Nahaufnahme)
+  cam.getWorldDirection(cd);const S=cam.position.clone().addScaledVector(cd,4.2);S.y-=.25;
+  const top=from.clone();top.y+=3.2;const ease=u=>u*u*(3-2*u);let p,sc;
+  if(k<.22){const u=k/.22;p=from.clone();p.y+=Math.sin(u*Math.PI*.5)*3.2;sc=.7+u*.3}
+  else if(k<.42){const u=ease((k-.22)/.2);p=top.clone().lerp(S,u);p.y+=Math.sin(u*Math.PI)*.8;sc=1+u*.15}
+  else if(k<.8){p=S.clone();p.y+=Math.sin(now/260)*.06;sc=1.15}
+  else{const u=ease((k-.8)/.2);p=S.clone().lerp(to,u);p.y+=Math.sin(u*Math.PI)*.8;sc=1.15-u*.75}
+  g.position.copy(p);g.rotation.y=k>.42&&k<.8?(now/700):now/250;g.rotation.z=Math.sin(now/90)*.3*(k<.42?1:.25);const tl=g.children[0]&&g.children[0].userData.tail;if(tl)tl.rotation.y=Math.sin(now/60)*.6;
+  g.scale.setScalar(sc);
+  const lk=k>.42&&k<.8?1:0;lbl.position.set(p.x,p.y+.85,p.z);lbl.scale.set(2.2,.55,1);lbl.material.opacity+=((lk)-lbl.material.opacity)*.15;
+  if(gl){gl.position.copy(p);gl.material.opacity=(k>.3&&k<.85?.75:0)*(0.85+Math.sin(now/120)*.15);gl.scale.setScalar(2.2+Math.sin(now/150)*.3)}
+  if(!landed&&k>.97){landed=true;try{burst(to.clone(),rare?0xffd24a:0x9fe8ff,rare?40:18)}catch(e){}}
+  if(k<1)requestAnimationFrame(an);else{scene.remove(g);scene.remove(lbl);if(gl)scene.remove(gl);dF.style.visibility="";dF.style.pointerEvents=""}})(T0);
+ }catch(e){console.warn(e);dF.style.visibility="";dF.style.pointerEvents=""}}
+window.QXFS=FS;window.QXC3={catch3d,FISH};
 let fRaf=0;
 function fishLoop(){cancelAnimationFrame(fRaf);let last=performance.now();const cvs=document.getElementById("fishCv");if(!cvs)return;const x=cvs.getContext("2d"),W=cvs.width,H=cvs.height;
  const draw=now=>{if(!dF.classList.contains("on")||!document.getElementById("fishCv")){FS.st="idle";return}const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;FS.t+=dt;const P=PL.steg;

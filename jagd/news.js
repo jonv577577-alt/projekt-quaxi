@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:100,d:"17.12.2026",g:"jagd",t:"🎣 Angeln in 3D",p:["Wenn etwas anbeißt, springt der Fang in 3D aus dem Teich – mit Spritzern und Wellenringen","Jeder Fang hat ein eigenes Modell: Goldfisch, Riesen-Karpfen, Perle, Stiefel, Flaschenpost, Krone …","Er schwebt kurz groß vor dir mit Namensschild, seltene Fänge leuchten","Dann landet er bei Quaxi"]},
 {id:99,d:"17.12.2026",g:"jagd",t:"🛠️ Bestzeiten und Turbo vertragen sich",p:["Ein kleiner Fehler ist behoben: Maschinen-Turbo und Berg-Bestzeiten stören sich nicht mehr","Beides wird jetzt sicher getrennt gespeichert"]},
 {id:98,d:"17.12.2026",g:"jagd",t:"🐞 Begleiter-Talente & Pfad 2.0",p:["Jeder Begleiter hilft jetzt sichtbar mit: Käfer buddelt, Libelle fängt im Flug, Grille lockt Schwärme aus dem Berg","Schnecke und Gold-Käfer bringen Münzen, das Glühwürmchen findet Erfahrung","Talente werden mit Sternen und Freundschaft stärker","Quaxis Pfad hat jetzt 100 Stationen: Gratis-Maschinen, Maschinen-Turbo, Begleiter-Sterne und ein großes Finale","Jeder Level-Aufstieg gibt ⭐ für den Pfad"]},
 {id:97,d:"17.12.2026",g:"jagd",t:"🛠️ Orte wieder sicher antippbar",p:["Der Knopf für Laden, Schmiede, Brunnen & Co. steht jetzt fest unten in der Mitte und wandert nicht mehr mit Quaxi weg","Reagiert sofort beim Loslassen des Fingers, auch direkt nach dem Laufen","Neu: Du kannst auch einfach das Gebäude selbst antippen, wenn Quaxi davorsteht"]},
