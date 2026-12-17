@@ -790,7 +790,7 @@ function relN(){const R=G.rel||{};return RELA().filter(r=>R[r[0]]).length}
 function relGive(r){G.rel=G.rel||{};const rr=RAR[r[3]];if(G.rel[r[0]]){const c=Math.max(50,Math.round(mtVal()*rr[3]*.05));G.coins+=c;toast("💠 Relikt doppelt: "+r[1]+" "+r[2]+" – eingetauscht für "+fmt(c)+" 🪙");return}
  G.rel[r[0]]=Date.now();try{burst(frog.position.clone().setY(frog.position.y+2),parseInt(rr[1].slice(1),16),r[3]==="c"?40:r[3]==="e"?70:120)}catch(e){}
  beep(660,.15,"triangle",.11);setTimeout(()=>beep(880,.15,"triangle",.11),130);setTimeout(()=>beep(1320,.3,"triangle",.11),260);
- const rsB=RSET.filter(t=>t[3](r)&&rsDone(t));if(rsB.length)setTimeout(()=>{for(const t of rsB)toast("🏆 Relikt-Set komplett: "+t[1]+" "+t[2]+"! Extra-Bonus für immer: "+rsEf(t[4]))},3500);
+ const rsB=RSET.filter(t=>t[3](r)&&rsDone(t));if(rsB.length)setTimeout(()=>{for(const t of rsB)toast("🏆 Relikt-Set komplett: "+t[1]+" "+t[2]+" · Extra-Bonus für immer: "+rsEf(t[4]))},3500);
  toast("💠 RELIKT gefunden: "+r[1]+" "+r[2]+" ("+(typeof r[5]==="number"?"Monats-Relikt "+MON[r[5]]:r[3]==="v"?"Ereignis-Relikt "+EV[r[5]][1]:rr[0])+")"+(r[3]==="m"?" – unglaublich!":r[3]==="l"?" – extrem selten!":""));save();try{hud()}catch(e){}}
 const rsEf=e=>Object.entries(e).map(([k,v])=>"+"+Math.round(v*100)+" % "+({coin:"Münzen",xp:"Erfahrung",luck:"Glück"})[k]).join(", ");
 function relRoll(){const L=(1+Math.min(1,IS("luck")))*(evOn("relikt")?5:1)*(1+pab("relikt"))*(1+TL("s1")*.03);const m=new Date().getMonth();
