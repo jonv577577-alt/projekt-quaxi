@@ -74,7 +74,10 @@ func _label(txt: String, size := 22, col := CREAM) -> Label:
 
 
 const TOOL_ICONS := ["tongue", "news", "swatter", "spoon", "mallet", "broom", "pick", "net", "wind", "hammer", "drops", "fist", "boomer"]
-const UP_ICONS := {"count": "fly", "speed": "bolt", "bag": "bag", "magnet": "magnet", "move": "leg"}
+const UP_ICONS := {"count": "fly", "speed": "bolt", "bag": "bag", "magnet": "magnet", "move": "leg", "belly": "brain"}
+const TAL_ICONS := {"w1": "scale", "l2": "brain", "m1": "crown"}
+const PATH_ICONS := {"wg": "scale", "gl": "sparkles", "ms": "crown"}
+var _tab_btns: Array[Button] = []
 var _icon_cache := {}
 
 
@@ -258,11 +261,12 @@ func _build_shop() -> void:
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 8)
 	v.add_child(tabs)
-	for i in 2:
-		var tb := _button(["Werkzeuge", "Verbesserungen"][i], PAN, 20)
+	for i in 3:
+		var tb := _button(["Werkzeuge", "Verbesserungen", "Talente"][i], PAN, 20)
 		tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		tb.pressed.connect(func(): shop_tab = i; _fill_shop())
+		tb.pressed.connect(func(): S.play("tap"); shop_tab = i; _fill_shop())
 		tabs.add_child(tb)
+		_tab_btns.append(tb)
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -316,6 +320,13 @@ func _row(icon_txt: String, name_txt: String, sub: String, btn_txt: String, can:
 func _fill_shop() -> void:
 	for c in shop_list.get_children():
 		c.queue_free()
+	for i in _tab_btns.size():
+		var on := i == shop_tab
+		_tab_btns[i].add_theme_stylebox_override("normal", _box(Color("2f7d3f") if on else PAN, 16))
+		_tab_btns[i].add_theme_color_override("font_color", GOLD if on else CREAM)
+	if shop_tab == 2:
+		_fill_talents()
+		return
 	if shop_tab == 0:
 		for i in G.TOOLS.size():
 			var t: Array = G.TOOLS[i]
@@ -331,6 +342,35 @@ func _fill_shop() -> void:
 			var c := G.up_cost(u)
 			_row(UP_ICONS.get(u[0], "star"), "%s  (Stufe %d)" % [u[1], lv], u[2], "Max" if maxed else fmt(c) + " M.", not maxed and G.coins >= c,
 				func(): _buy(G.buy_upgrade(u)))
+
+
+func _fill_talents() -> void:
+	if not "TALENTS" in G:
+		shop_list.add_child(_label("Talente kommen bald.", 18))
+		return
+	var intro := _label("Talente sind dauerhafte Stärken. Jede Stufe wird teurer, lohnt sich aber für immer.", 15, CREAM.darkened(0.15))
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	shop_list.add_child(intro)
+	var last_path := ""
+	for t in G.TALENTS:
+		if t[0] != last_path:
+			last_path = t[0]
+			var hd := _label(t[1], 22, GOLD)
+			shop_list.add_child(_icon_line(PATH_ICONS.get(t[0], "star"), hd, 30))
+		var lv: int = G.tal_level(t[2])
+		var maxed: bool = lv >= t[7]
+		var lock: String = G.tal_lock(t)
+		var c: int = G.tal_cost(t)
+		var sub: String = t[4] if lock == "" else lock
+		var btn := "Max" if maxed else ("Gesperrt" if lock != "" else fmt(c) + " M.")
+		_row(TAL_ICONS.get(t[2], "star"), "%s  (%d/%d)" % [t[3], lv, t[7]], sub, btn, not maxed and lock == "" and G.coins >= c,
+			func(): _buy(G.buy_talent(t)))
+		# Stufen-Balken unter der Zeile
+		var b := _bar(GOLD)
+		b.custom_minimum_size = Vector2(0, 8)
+		b.max_value = t[7]
+		b.value = lv
+		shop_list.add_child(b)
 
 
 # ---------------------------------------------------------------- Menü

@@ -60,3 +60,4 @@ Legende: [x] fertig · [~] angefangen · [ ] offen
 - [x] Menü (☰): Musik, Geräusche, Spielstand-Übernahme, Code kopieren, rückgängig
 - [x] Erfolge-Fenster: Titel, Fortschritt, Bestzeit/Letzter Berg/Restzeit, Liste mit Balken; Toasts bei neuem Erfolg und Bestzeit
 - [x] Level-Anzeige mit Erfahrungsbalken; Meldungen bei Level-Aufstieg und Berg-Viertel
+- [x] Laden-Reiter „Talente“ nach Pfad gruppiert, Stufen-Balken, Sperrgrund; aktiver Reiter hervorgehoben; Symbol für „Schlauer Frosch“
