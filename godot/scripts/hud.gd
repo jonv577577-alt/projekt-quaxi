@@ -33,6 +33,11 @@ var snd_btn: Button
 var menu_btn: Button
 var menu_panel: PanelContainer
 var lvl_lbl: Label
+var ev_panel: PanelContainer
+var _ev_icon: TextureRect
+var _ev_lbl: Label
+var _ev_bar: ProgressBar
+var _ev_t := 0.0
 var pearl_lbl: Label
 var _pearl_box: HBoxContainer
 var _rb_btn: Button
@@ -81,7 +86,8 @@ func _label(txt: String, size := 22, col := CREAM) -> Label:
 
 const TOOL_ICONS := ["tongue", "news", "swatter", "spoon", "mallet", "broom", "pick", "net", "wind", "hammer", "drops", "fist", "boomer"]
 const UP_ICONS := {"count": "fly", "speed": "bolt", "bag": "bag", "magnet": "magnet", "move": "leg", "belly": "brain"}
-const TAL_ICONS := {"w1": "scale", "l2": "brain", "m1": "crown"}
+const TAL_ICONS := {"w1": "scale", "l1": "party", "l2": "brain", "m1": "crown"}
+const EV_ICONS := {"waage": "scale", "xp": "star"}
 const PATH_ICONS := {"wg": "scale", "gl": "sparkles", "ms": "crown"}
 var _tab_btns: Array[Button] = []
 var _icon_cache := {}
@@ -245,8 +251,67 @@ func _ready() -> void:
 	root.add_child(toast_lbl)
 
 	_build_shop()
+	_build_event_bar()
 	G.changed.connect(refresh)
 	refresh()
+
+
+# ---------------------------------------------------------------- Ereignis-Leiste
+
+func _build_event_bar() -> void:
+	ev_panel = PanelContainer.new()
+	ev_panel.add_theme_stylebox_override("panel", _box(Color("5b3a8c"), 18, GOLD, 3))
+	ev_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	ev_panel.position = Vector2(-190, 12)
+	ev_panel.custom_minimum_size = Vector2(380, 0)
+	ev_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ev_panel.visible = false
+	root.add_child(ev_panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	ev_panel.add_child(v)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(h)
+	_ev_icon = _icon("party", 32)
+	h.add_child(_ev_icon)
+	_ev_lbl = _label("", 20, GOLD)
+	h.add_child(_ev_lbl)
+	_ev_bar = _bar(GOLD)
+	_ev_bar.custom_minimum_size = Vector2(0, 8)
+	v.add_child(_ev_bar)
+	var e = G.get("evs")
+	if e:
+		e.started.connect(func(id: String, d: Array):
+			S.play("fanfare", 1.2, -3.0)
+			S.pulse(0.6)
+			toast("%s! %s" % [d[1], d[2]], 4.0)
+			_ev_t = 0.0)
+		e.ended.connect(func(_id: String, d: Array):
+			S.play("tap", 0.7)
+			toast("%s ist vorbei." % d[1], 2.5)
+			_ev_t = 0.0)
+
+
+func _event_step(dt: float) -> void:
+	_ev_t -= dt
+	if _ev_t > 0.0:
+		return
+	_ev_t = 0.5
+	var e = G.get("evs")
+	var id: String = e.active() if e else ""
+	ev_panel.visible = id != ""
+	if id == "":
+		return
+	var d: Array = e.EV[id]
+	var r: int = e.remaining()
+	_ev_icon.texture = icon_tex(EV_ICONS.get(id, "party"))
+	_ev_lbl.text = "%s · %d:%02d" % [d[1], r / 60, r % 60]
+	_ev_bar.max_value = float(d[3])
+	_ev_bar.value = r
+	# sanftes Pulsieren
+	ev_panel.modulate = Color(1, 1, 1, 0.85 + 0.15 * sin(Time.get_ticks_msec() / 300.0))
 
 
 func _build_shop() -> void:
@@ -734,6 +799,7 @@ func _process(dt: float) -> void:
 		if _toast_t <= 0.0:
 			toast_lbl.visible = false
 	draw_layer.queue_redraw()
+	_event_step(dt)
 
 
 # ---------- Steuerung (Mehrfinger) ----------
