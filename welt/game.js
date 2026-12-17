@@ -767,7 +767,7 @@ function leaveCave(){scene="world";F.x=2215;F.y=1175;F.vx=F.vy=0;F.dir="d";camX=
 let holdT=0;function step(dt){T+=dt;chestFxStep(dt);critStep(dt);
  if(!BOSS.on&&!RACE.on&&scene==="world")S.tod=(S.tod+dt/480)%1;
  if(F.sit>0){F.sit-=dt;IN.jp=0}else moveFrog(dt);
- dqStep(dt);tutStep(dt);luckStep(dt);spkStep();bossStep(dt);raceStep(dt);arStep(dt);armStep(dt);tongueStep(dt);flyStep(dt);enemyStep(dt);atmStep(dt);
+ dqStep(dt);tutStep(dt);luckStep(dt);spkStep();vilStep(dt);bossStep(dt);raceStep(dt);arStep(dt);armStep(dt);tongueStep(dt);flyStep(dt);enemyStep(dt);atmStep(dt);
  if(EV.on){EV.t-=dt;if(EV.t<=0){toast("Der Schwarm ist weitergezogen.");evEnd()}}else if(scene==="world"&&!BOSS.on&&!RACE.on){EV.next-=dt;if(EV.next<=0)evStart()}
  // Regen kommt und geht
  rainT-=dt;if(rainT<=0){rainOn=!rainOn;rainT=rainOn?50+Math.random()*40:240+Math.random()*260;if(rainOn){storm=Math.random()<.35?1:0;boltT=6+Math.random()*6}else if(rain>.5&&scene==="world")rbowT=T;if(rainOn&&scene==="world")toast(storm?"Ein Gewitter zieht auf – Blitz und Donner!":"Es fängt an zu regnen – jetzt schwirren mehr Fliegen herum!")}weatherStep(dt);rain+=((rainOn&&scene==="world"?1:0)-rain)*dt*.4;
@@ -1156,7 +1156,7 @@ function atmStep(dt){ffStep(dt);const kind=atmKind();
  const hb=bld("heim");if(inView(hb.x,hb.y,300)){smkT-=dt;if(smkT<=0){smkT=.45;SMK.push({x:hb.x+68,y:hb.y+6-262,t:0})}}
  for(let i=SMK.length-1;i>=0;i--){const s=SMK[i];s.t+=dt;s.y-=26*dt;s.x+=(14+Math.sin(s.t*2)*8)*dt;if(s.t>3.2)SMK.splice(i,1)}
  glintT-=dt;if(glintT<=0){glintT=.06;for(let k=0;k<2;k++){const x=camX+Math.random()*VW,y=camY+Math.random()*VH;const w=waterAt(x,y);if(w)RIP.push({x,y,t:0,g:Math.random()<.7||rain<.3?1:0})}if(rain>.3)for(let k=0;k<3;k++){const x=camX+Math.random()*VW,y=camY+Math.random()*VH;if(waterAt(x,y))RIP.push({x,y,t:.5,g:0})}}}
-function drawAtm(){for(const s of SMK){X.fillStyle=`rgba(235,235,240,${.5*(1-s.t/3.2)})`;X.beginPath();X.arc(s.x,s.y,6+s.t*7,0,TAU);X.fill()}
+function drawAtm(){for(const s of SMK){X.fillStyle=s.d?`rgba(90,84,92,${.55*(1-s.t/3.2)})`:`rgba(235,235,240,${.5*(1-s.t/3.2)})`;X.beginPath();X.arc(s.x,s.y,6+s.t*7,0,TAU);X.fill()}
  for(const a of ATM){const x=a.x,y=a.y;switch(a.k){
   case"petal":X.save();X.translate(x,y);X.rotate(a.ph*2);X.fillStyle="rgba(255,150,190,.85)";X.beginPath();X.ellipse(0,0,5*a.s,3*a.s,0,0,TAU);X.fill();X.restore();break;
   case"leaf":X.save();X.translate(x,y);X.rotate(Math.sin(a.ph*2)*1.2);X.fillStyle=a.s>1?"rgba(190,120,50,.85)":"rgba(120,160,60,.8)";X.beginPath();X.ellipse(0,0,7*a.s,3.5*a.s,0,0,TAU);X.fill();X.restore();break;
@@ -1241,7 +1241,7 @@ function draw(){const sh=shake?(Math.random()-.5)*shake:0,sh2=shake?(Math.random
  if(scene==="arena"){drawArena();drawVFX(1);drawTop();arLights();lightPass(.42,"20,10,30",LIGHTS);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);warmGlow(LIGHTS,1);vignette();vfxScreen();return}
  if(scene==="cave"){drawCave();drawTop();drawAtm();collectLights(0);lightPass(.62,"8,6,20",LIGHTS);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);warmGlow(LIGHTS,1);vignette();vfxScreen();return}
  const P=window.__prof;let t0=P?performance.now():0;const pm=k=>{if(P){const t=performance.now();P[k]=(P[k]||0)+t-t0;t0=t}};
- drawGround();pm("ground");drawFishUnder();drawSharkUnder();drawWaterFx();pm("water");drawGroundFx();drawLavaFx();drawVFX(1);pm("gfx");drawSorted();drawSharkTop();pm("sorted");drawSigns();tutDraw();earlyDraw();drawTop();pm("top");drawAtm();pm("atm");
+ drawGround();pm("ground");drawFishUnder();drawSharkUnder();drawWaterFx();pm("water");drawGroundFx();drawLavaFx();drawVFX(1);pm("gfx");drawSorted();drawSharkTop();pm("sorted");drawSigns();tutDraw();earlyDraw();vilDraw();drawTop();pm("top");drawAtm();pm("atm");
  // Licht: Nacht und Dunkelwald
  const n=nightK();const[b1,b2,t]=biomeW(F.x,F.y);let fk=(b1==="wald"?1-t:b2==="wald"?t:0);const dark=1-(1-n*.76)*(1-fk*.5);
  if(dark>.02){collectLights(n);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);lightPass(dark,n>fk?"14,20,52":"10,28,24",LIGHTS);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);warmGlow(LIGHTS,Math.max(n,fk*.6))}
@@ -2555,6 +2555,25 @@ function vWinDraw(o){const n=nightK();if(n<.15)return;const w=vWins(o.id);if(!w)
   X.globalCompositeOperation="lighter";X.globalAlpha=.55*n*k;X.drawImage(glowSpr("#ffb35a"),x-q[2]*3,y-q[2]*3,q[2]*6,q[2]*6);X.globalAlpha=1;X.globalCompositeOperation="source-over";
   X.strokeStyle=`rgba(90,50,20,${.8*n})`;X.lineWidth=2.5;X.beginPath();X.moveTo(x-q[2],y);X.lineTo(x+q[2],y);X.moveTo(x,y-q[2]);X.lineTo(x,y+q[2]);X.stroke()}
  X.globalCompositeOperation="lighter";X.globalAlpha=.3*n*k;X.fillStyle="#ffb35a";X.beginPath();X.ellipse(o.x,o.y+16,46,13,0,0,TAU);X.fill();X.restore()}
+// Dorfleben am Tag: Schmetterlinge, Vogelschwärme mit Schatten; Schmiede mit dunklem Rauch und Funken
+const BFC=["#ffb347","#8fd3ff","#ff86c8","#fff27a","#c8a0ff"],BF=[];for(let i=0;i<9;i++){const a=i/9*TAU;BF.push({x:PLAZA.x+Math.cos(a)*(220+i*45),y:PLAZA.y+Math.sin(a)*(180+i*30),tx:0,ty:0,c:BFC[i%5],ph:i*1.3,rt:0})}
+const BRD=[];let brdT=8;const EMB=[];let embT=0,smk2T=0;
+function vilStep(dt){if(scene!=="world")return;const n=nightK();
+ if(inView(PLAZA.x,PLAZA.y,900)&&n<.45)for(const b of BF){b.rt-=dt;if(b.rt<=0){b.rt=1.5+Math.random()*3;b.tx=b.x+(Math.random()-.5)*260;b.ty=b.y+(Math.random()-.5)*200;const d=Math.hypot(b.tx-PLAZA.x,b.ty-PLAZA.y);if(d>800){b.tx=PLAZA.x+(b.tx-PLAZA.x)*.6;b.ty=PLAZA.y+(b.ty-PLAZA.y)*.6}}
+  const fd=Math.hypot(F.x-b.x,F.y-b.y);let sp=38;if(fd<90){b.tx=b.x+(b.x-F.x)*2;b.ty=b.y+(b.y-F.y)*2;sp=120}const dx=b.tx-b.x,dy=b.ty-b.y,l=Math.hypot(dx,dy)||1;b.x+=dx/l*Math.min(l,sp*dt);b.y+=dy/l*Math.min(l,sp*dt)}
+ if(n<.5){brdT-=dt;if(brdT<=0){brdT=22+Math.random()*25;const dir=Math.random()<.5?1:-1,y0=camY+VH*(.2+Math.random()*.6),x0=dir>0?camX-120:camX+VW+120;for(let i=0;i<5+(Math.random()*4|0);i++)BRD.push({x:x0-dir*(i%3)*40-dir*i*18,y:y0+((i%2)?1:-1)*i*16,vx:dir*(150+Math.random()*20),vy:(Math.random()-.5)*20,ph:Math.random()*6,h:110+Math.random()*30,t:0});}}
+ for(let i=BRD.length-1;i>=0;i--){const b=BRD[i];b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.t>16)BRD.splice(i,1)}
+ const sm=bld("schmiede");if(sm&&inView(sm.x,sm.y,320)){smk2T-=dt;if(smk2T<=0){smk2T=.3;SMK.push({x:sm.x+56+(Math.random()-.5)*8,y:sm.y-248,t:0,d:1})}
+  embT-=dt;if(embT<=0){embT=.12;EMB.push({x:sm.x+(Math.random()-.5)*60,y:sm.y-40,vx:(Math.random()-.5)*30,vy:-60-Math.random()*60,t:0})}}
+ for(let i=EMB.length-1;i>=0;i--){const e=EMB[i];e.t+=dt;e.x+=e.vx*dt+Math.sin(e.t*8)*.4;e.y+=e.vy*dt;if(e.t>1.4)EMB.splice(i,1)}}
+function vilDraw(){if(scene!=="world")return;const n=nightK();X.save();
+ if(n<.45&&inView(PLAZA.x,PLAZA.y,900))for(const b of BF){if(!inView(b.x,b.y,30))continue;const f=Math.abs(Math.sin(T*14+b.ph)),hy=b.y-34-Math.sin(T*2+b.ph)*6;X.fillStyle="rgba(0,0,0,.12)";X.beginPath();X.ellipse(b.x,b.y,8,3,0,0,TAU);X.fill();
+  X.save();X.translate(b.x,hy);X.scale(1.7,1.7);X.fillStyle=b.c;X.strokeStyle="#2a1a0e";X.lineWidth=1.3;for(const sd of[-1,1]){X.beginPath();X.ellipse(sd*5*f,-2,6*f+1,7,sd*.3,0,TAU);X.fill();X.stroke();X.beginPath();X.ellipse(sd*4*f,5,4*f+1,4,sd*-.3,0,TAU);X.fill();X.stroke()}X.fillStyle="rgba(255,255,255,.5)";X.beginPath();X.arc(-4*f,-4,1.6,0,TAU);X.arc(4*f,-4,1.6,0,TAU);X.fill();X.fillStyle="#2a1a0e";X.fillRect(-1,-6,2,12);X.restore()}
+ for(const b of BRD){if(!inView(b.x,b.y,200))continue;X.fillStyle="rgba(20,30,20,.13)";X.beginPath();X.ellipse(b.x+20,b.y+10,9,3.5,0,0,TAU);X.fill();
+  const y=b.y-b.h,w=Math.sin(T*9+b.ph);X.strokeStyle="#2a2a34";X.lineWidth=4;X.lineCap="round";X.beginPath();X.moveTo(b.x-17,y-8*w);X.quadraticCurveTo(b.x-7,y-5,b.x,y+1);X.quadraticCurveTo(b.x+7,y-5,b.x+17,y-8*w);X.stroke()}
+ if(EMB.length){X.globalCompositeOperation="lighter";for(const e of EMB){const a=1-e.t/1.4;X.fillStyle=`rgba(255,${150+80*a|0},60,${a})`;X.beginPath();X.arc(e.x,e.y,2.2*a+.6,0,TAU);X.fill()}X.globalCompositeOperation="source-over"}
+ X.restore()}
+window.QV={setB(v){brdT=v},get nb(){return BRD.length},BF};
 
 // ================= Frühe Überraschungen: Regenbogenfliege + Funkelstellen =================
 let luckF=null,luckT=-1;
