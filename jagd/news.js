@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:70,d:"17.12.",g:"welt",t:"Leuchtspuren",p:["Seltene und leuchtende Fliegen ziehen eine farbige Lichtspur hinter sich her","Die Regenbogenfliege hinterlässt eine schillernde Regenbogenspur – so entdeckst du sie schneller"]},
 {id:69,d:"17.12.",g:"jagd",t:"🏆 Relikt-Sets",p:["Sammle eine ganze Relikt-Gruppe und bekomme einen Extra-Bonus für immer","5 Sets: Selten, Episch, Legendär, Ereignis und Monat","Fortschritt siehst du bei der Relikt-Sammlung"]},
 {id:68,d:"17.12.",g:"welt",t:"Lebendiges Wasser",p:["Sanfte Wellen laufen an allen Teichen, Seen und am Meer zum Ufer","Heller Uferrand und Sonnenglanz auf großen Wasserflächen"]},
 {id:67,d:"17.12.",g:"jagd",t:"💠 Neuer Talent-Pfad: Sammler",p:["Spürsinn: Relikte findest du öfter (+3 % pro Stufe)","Fleißiger Sammler: mehr Erfahrung aus Tages- und Wochen-Zielen","Zu finden unter Upgrades bei den Talent-Pfaden"]},
