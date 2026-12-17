@@ -63,7 +63,7 @@ body.inmenu #mid,body.inmenu #top,body.inmenu #world,body.inmenu #tongue,body.in
 .cn{display:inline-block;width:15px;height:15px;border-radius:50%;margin-right:5px;vertical-align:-2px;background:radial-gradient(circle at 35% 30%,#fff3b0,#f2c230 45%,#b8860b);box-shadow:inset 0 0 0 2px rgba(120,80,0,.35)}
 .ib svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 #coach,#toast{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 142px)!important;font-size:12.5px!important;padding:6px 12px!important;border-radius:999px!important;max-width:58%!important;opacity:.92;transition:opacity .4s}
-#toast{bottom:calc(env(safe-area-inset-bottom) + 176px)!important}
+#toast{bottom:calc(env(safe-area-inset-bottom) + 176px)!important}body.tut #toast{bottom:calc(env(safe-area-inset-bottom) + 200px)!important}
 #world{font-size:11.5px;opacity:.85;padding:3px 10px}
 
 /* ===== Neues HUD „Teich-Kladde“ ===== */
@@ -1318,8 +1318,8 @@ const tutEl=document.createElement("div");tutEl.id="tutPill";tutEl.style.cssText
 function tutReward(){toast("🎉 Super! Hier ist deine erste Belohnung …");beep(523,.12,"triangle",.1);setTimeout(()=>beep(784,.2,"triangle",.1),140);
  setTimeout(()=>{try{const r=REL.find(x=>x[0]==="r2");if(r&&!(G.rel||{})[r[0]])relGive(r)}catch(e){}},1600);
  setTimeout(()=>{try{addXp(Math.max(1,need(G.lvl)-(G.xp|0)))}catch(e){}save()},3800)}
-function tutDone(){G.tut=9;tutEl.style.display="none";tutG.visible=false;toast("🎉 Erste Schritte geschafft! Mit dem Werkzeug frisst Quaxi mehr Fliegen pro Bissen. Weiter so!");beep(523,.12,"triangle",.1);setTimeout(()=>beep(784,.2,"triangle",.1),140);try{addXp(Math.max(5,Math.round(need(G.lvl)*.5)))}catch(e){}save()}
-function tutStep(){if(G.tut==null||G.tut>=TUT.length||started.no){tutEl.style.display="none";tutG.visible=false;return}
+function tutDone(){G.tut=9;document.body.classList.remove("tut");tutEl.style.display="none";tutG.visible=false;toast("🎉 Erste Schritte geschafft! Mit dem Werkzeug frisst Quaxi mehr Fliegen pro Bissen. Weiter so!");beep(523,.12,"triangle",.1);setTimeout(()=>beep(784,.2,"triangle",.1),140);try{addXp(Math.max(5,Math.round(need(G.lvl)*.5)))}catch(e){}save()}
+function tutStep(){if(G.tut==null||G.tut>=TUT.length||started.no){tutEl.style.display="none";tutG.visible=false;document.body.classList.remove("tut");return}document.body.classList.add("tut");
  const k=G.tut;let tgt=null,ok=false,ex="";
  if(k===0){tgt={x:0,z:0};ok=Math.hypot(frog.position.x,frog.position.z)<HR+3}
  else if(k===1){const n=Math.min(10,G.caught|0);ex=" ("+n+"/10)";ok=n>=10}
