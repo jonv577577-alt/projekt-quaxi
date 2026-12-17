@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:63,d:"17.12.",g:"jagd",t:"Zwei Hüte mit eigenem Look",p:["Nesthüter-Hut: echtes Vogelnest mit gesprenkelten Eiern, blauer Feder und einem neugierigen Küken","Gipfel-Krone: goldener Reif mit fünf Schneegipfeln, Eiskristallen, Edelweiß und leuchtendem Gipfelkristall"]},
 {id:62,d:"17.12.",g:"welt",t:"Funkelnde Effekte",p:["Level-Aufstieg mit goldener Lichtsäule und weichen Strahlen","Portale leuchten mit blauer Säule und Doppelspirale","Beim Platschen springt eine Wasserkrone hoch, Treffer knallen deutlicher","Gefangene Fliegen ploppen mit einem kleinen Stern"]},
 {id:61,d:"17.12.",g:"jagd",t:"Kleine Helfer",p:["Am „Mehr“-Knopf im Startmenü siehst du jetzt, wie viele Tagesaufgaben noch offen sind","Startet ein Ereignis und dir fehlt sein Relikt, sagt dir das Spiel Bescheid"]},
 {id:60,d:"17.12.",g:"welt",t:"Storch Klapperschnabel wird ernster",x:"Der Storch hält jetzt 10 statt 8 Treffer aus, steckt mit dem Schnabel kürzer im Boden und holt in der letzten Phase schneller aus. Seine Schockwelle nach dem Sturzflug kommt schon ab der zweiten Phase. Gut aufpassen und im richtigen Moment zuschlagen!"},
