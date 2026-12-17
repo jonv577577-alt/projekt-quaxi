@@ -62,6 +62,39 @@ func _label(txt: String, size := 22, col := CREAM) -> Label:
 	return l
 
 
+const TOOL_ICONS := ["tongue", "news", "swatter", "spoon", "mallet", "broom", "pick", "net", "wind", "hammer", "drops", "fist", "boomer"]
+const UP_ICONS := {"count": "fly", "speed": "bolt", "bag": "bag", "magnet": "magnet", "move": "leg"}
+var _icon_cache := {}
+
+
+## Eigene, von Hand gezeichnete Symbole (aus dem Symbol-Set der Web-Version)
+func icon_tex(n: String) -> Texture2D:
+	if not _icon_cache.has(n):
+		var path := "res://icons/%s.svg" % n
+		_icon_cache[n] = load(path) if ResourceLoader.exists(path) else null
+	return _icon_cache[n]
+
+
+func _icon(n: String, size := 40.0) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = icon_tex(n)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	t.custom_minimum_size = Vector2(size, size)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return t
+
+
+func _icon_line(n: String, lbl: Label, size := 34.0) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 6)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(_icon(n, size))
+	lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(lbl)
+	return h
+
+
 func _bar(col: Color) -> ProgressBar:
 	var b := ProgressBar.new()
 	b.show_percentage = false
@@ -112,22 +145,25 @@ func _ready() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 4)
 	top.add_child(v)
-	coins_lbl = _label("0 Münzen", 30, GOLD)
-	v.add_child(coins_lbl)
+	coins_lbl = _label("0", 30, GOLD)
+	v.add_child(_icon_line("coin", coins_lbl, 40))
 	bag_lbl = _label("Sack 0 / 40", 18)
-	v.add_child(bag_lbl)
+	v.add_child(_icon_line("bag", bag_lbl, 26))
 	bag_bar = _bar(Color("c99a5b"))
 	v.add_child(bag_bar)
 	heap_lbl = _label("Fliegenberg 0 %", 18)
-	v.add_child(heap_lbl)
+	v.add_child(_icon_line("mount", heap_lbl, 26))
 	heap_bar = _bar(Color("7dff8a"))
 	v.add_child(heap_bar)
 
 	# Laden-Knopf oben rechts
 	shop_btn = _button("Laden", PAN, 24)
+	shop_btn.icon = icon_tex("shop")
+	shop_btn.expand_icon = true
+	shop_btn.add_theme_constant_override("icon_max_width", 40)
 	shop_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	shop_btn.position = Vector2(-170, 14)
-	shop_btn.custom_minimum_size = Vector2(150, 56)
+	shop_btn.position = Vector2(-186, 14)
+	shop_btn.custom_minimum_size = Vector2(170, 60)
 	shop_btn.pressed.connect(open_shop)
 	root.add_child(shop_btn)
 
@@ -203,7 +239,11 @@ func _row(icon_txt: String, name_txt: String, sub: String, btn_txt: String, can:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)
 	p.add_child(h)
-	h.add_child(_label(icon_txt, 30))
+	var ib := PanelContainer.new()
+	ib.add_theme_stylebox_override("panel", _box(Color(CREAM, 0.12), 14, Color(CREAM, 0.25), 2))
+	ib.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ib.add_child(_icon(icon_txt, 56))
+	h.add_child(ib)
 	var t := VBoxContainer.new()
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(t)
@@ -227,14 +267,14 @@ func _fill_shop() -> void:
 			var own: bool = G.owned.get(t[0], false)
 			var cur: bool = G.tool_idx == i
 			var txt := "Aktiv" if cur else ("Benutzen" if own else fmt(t[2]) + " M.")
-			_row("W", t[1], "%s Fliegen pro Bissen" % str(snappedf(t[3] * 4.0, 0.1)), txt, not cur and (own or G.coins >= t[2]),
+			_row(TOOL_ICONS[i] if i < TOOL_ICONS.size() else "tools", t[1], "%s Fliegen pro Bissen" % str(snappedf(t[3] * 4.0, 0.1)), txt, not cur and (own or G.coins >= t[2]),
 				func(): if G.buy_tool(i): _fill_shop())
 	else:
 		for u in G.UPGRADES:
 			var lv := G.up_level(u[0])
 			var maxed: bool = lv >= u[5]
 			var c := G.up_cost(u)
-			_row("+", "%s  (Stufe %d)" % [u[1], lv], u[2], "Max" if maxed else fmt(c) + " M.", not maxed and G.coins >= c,
+			_row(UP_ICONS.get(u[0], "star"), "%s  (Stufe %d)" % [u[1], lv], u[2], "Max" if maxed else fmt(c) + " M.", not maxed and G.coins >= c,
 				func(): if G.buy_upgrade(u): _fill_shop())
 
 
@@ -249,7 +289,7 @@ static func fmt(n: float) -> String:
 
 
 func refresh() -> void:
-	coins_lbl.text = fmt(G.coins) + " Münzen"
+	coins_lbl.text = fmt(G.coins)
 	var cap := G.bag_cap()
 	bag_lbl.text = "Sack %s / %s" % [fmt(G.bag), fmt(cap)]
 	bag_bar.max_value = cap
@@ -361,7 +401,8 @@ func _draw_controls() -> void:
 	draw_layer.draw_circle(tc, r, PINK)
 	draw_layer.draw_arc(tc, r, 0.0, TAU, 48, INK, 5.0, true)
 	draw_layer.draw_circle(tc + Vector2(-22, -24), 14, Color(1, 1, 1, 0.35))
-	# kleine Zunge als Symbol
-	draw_layer.draw_line(tc + Vector2(-30, -6), tc + Vector2(30, -6), INK, 6.0, true)
-	draw_layer.draw_circle(tc + Vector2(0, 16), 15, Color("ff3d6e"))
-	draw_layer.draw_arc(tc + Vector2(0, 16), 15, 0.0, TAU, 24, INK, 4.0, true)
+	# Zungen-Symbol aus dem eigenen Symbol-Set
+	var it := icon_tex("tongue")
+	if it:
+		var sz := r * 1.25
+		draw_layer.draw_texture_rect(it, Rect2(tc - Vector2(sz, sz) * 0.5, Vector2(sz, sz)), false)

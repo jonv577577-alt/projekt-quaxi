@@ -12,15 +12,18 @@ Legende: [x] fertig · [~] angefangen · [ ] offen
 - [x] Fliegenberg als Höhenfeld, wird beim Fressen abgetragen
 - [x] Sack, Spinnen-Waage, Münzen, Laden (Werkzeuge, Verbesserungen)
 - [x] Eigene Schrift (Fredoka)
-- [ ] Eigene Symbole (SVG) statt Text, Ton und Musik
+- [x] Eigene Symbole (41 SVG aus dem Web-Symbol-Set) in Anzeige, Laden und Zungen-Knopf
+- [ ] Ton und Musik
 
 ## 2. Grafik – besser als die Web-Version
 - [x] Shader für den Fliegenberg (glänzende Fliegenkörper, Flügel-Schimmer, rote Augen, Glitzern)
 - [ ] Krater-Effekt beim Fressen
 - [x] Gras mit Wind (14 000 Halme), Wiesen-Shader mit Erdring um den Berg
-- [ ] Blumen, mehr Steine, Trampelpfade
+- [x] Blumen (4 Farben)
+- [ ] mehr Steine, Trampelpfade
 - [x] Wasser-Shader für den Teich (Wellen, Glanz, Tiefe)
-- [ ] Seerosen, Spiegelung
+- [x] Seerosen mit Blüten
+- [ ] Spiegelung
 - [ ] Quaxi detaillierter: glatte Haut, Animationen (Hüpfen, Landen, Zunge, Jubeln, Schlafen)
 - [ ] Spinne an der Waage mit Netz und Animation
 - [ ] Tag/Nacht, Wetter, Glühwürmchen, Licht und Schatten

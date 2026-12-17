@@ -141,6 +141,68 @@ func _build_ground() -> void:
 	add_child(rim)
 	_scatter_trees()
 	_build_grass()
+	_build_lilies_and_flowers()
+
+
+## Seerosenblätter auf dem Teich und bunte Blumen auf der Wiese
+func _build_lilies_and_flowers() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	var pad := CylinderMesh.new()
+	pad.top_radius = 0.75
+	pad.bottom_radius = 0.75
+	pad.height = 0.04
+	pad.radial_segments = 14
+	var pm := _mat(Color("3f9a3a"), 0.5)
+	for i in 9:
+		var a := rng.randf() * TAU
+		var r := rng.randf_range(1.5, 6.2)
+		var m := MeshInstance3D.new()
+		m.mesh = pad
+		m.material_override = pm
+		var s := rng.randf_range(0.7, 1.3)
+		m.scale = Vector3(s, 1, s)
+		m.position = POND + Vector3(sin(a) * r, 0.1, cos(a) * r)
+		m.rotation.y = rng.randf() * TAU
+		add_child(m)
+		if i % 3 == 0:
+			var fl := MeshInstance3D.new()
+			var sp := SphereMesh.new()
+			sp.radius = 0.22
+			sp.height = 0.3
+			fl.mesh = sp
+			fl.material_override = _mat(Color("ffb3d0"), 0.4)
+			fl.position = m.position + Vector3(0.2, 0.12, 0.1)
+			add_child(fl)
+	# Blumen: ein MultiMesh je Farbe
+	var head := SphereMesh.new()
+	head.radius = 0.13
+	head.height = 0.18
+	head.radial_segments = 8
+	head.rings = 4
+	for col in [Color("ffe066"), Color("ffffff"), Color("ff7aa8"), Color("b48cff")]:
+		var xf: Array[Transform3D] = []
+		while xf.size() < 160:
+			var a := rng.randf() * TAU
+			var r := rng.randf_range(24.0, WORLD_R - 3.0)
+			var p := Vector3(sin(a) * r, 0.42, cos(a) * r)
+			if p.distance_to(POND) < 9.0 or p.distance_to(STP) < 5.0:
+				continue
+			xf.append(Transform3D(Basis.from_scale(Vector3.ONE * rng.randf_range(0.8, 1.3)), p))
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = head
+		mm.instance_count = xf.size()
+		for i in xf.size():
+			mm.set_instance_transform(i, xf[i])
+		var mmi := MultiMeshInstance3D.new()
+		mmi.multimesh = mm
+		var fm := _mat(col, 0.6)
+		fm.emission_enabled = true
+		fm.emission = col * 0.15
+		mmi.material_override = fm
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mmi)
 
 
 ## Tausende Grashalme, die sich im Wind wiegen (ein MultiMesh = ein Zeichenaufruf)
