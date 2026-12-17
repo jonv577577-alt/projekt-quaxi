@@ -1089,7 +1089,7 @@ function drawSorted(){DLn=0;const m=160;
   case"o":{const s=objSpr(o);const tall=s.h>120&&o.r>0;let al=1;if(tall&&F.y<o.y-4&&F.y>o.y-s.h*.85&&Math.abs(F.x-o.x)<s.w*.36)al=.45;const sw=SWAY[o.t];
    if(sw){const k=Math.sin(T*1.7+o.x*.013+o.y*.007)*sw*(1+rain);X.save();X.globalAlpha=al;X.transform(1,0,k,1,-k*(o.y+(SBASE[o.t]||0)),0);blit(s,o.x,o.y+(SBASE[o.t]||0),.5,1);X.restore()}else{if(al<1)X.globalAlpha=al;blit(s,o.x,o.y+(SBASE[o.t]||0),.5,1);X.globalAlpha=1}
    if(o.t==="lantern"){const n=nightK();if(n>.2){X.fillStyle=`rgba(255,220,120,${.25*n})`;X.beginPath();X.arc(o.x,o.y-75,22,0,TAU);X.fill()}}break}
-  case"b":{if(o.id==="arena")drawArenaGlow(o);else if(o.id==="runen"||o.id==="verlies")drawBldGlow(o);const s=bSpr(o.id);let al=1;if(F.y<o.y-4&&F.y>o.y-s.h*.8&&Math.abs(F.x-o.x)<s.w*.42)al=.5;X.globalAlpha=al;blit(s,o.x,o.y+6,.5,1);X.globalAlpha=1;if(o.st)stOver(o);
+  case"b":{if(o.id==="arena")drawArenaGlow(o);else if(o.id==="runen"||o.id==="verlies")drawBldGlow(o);const s=bSpr(o.id);let al=1;if(F.y<o.y-4&&F.y>o.y-s.h*.8&&Math.abs(F.x-o.x)<s.w*.42)al=.5;X.globalAlpha=al;blit(s,o.x,o.y+6,.5,1);X.globalAlpha=1;vWinDraw(o);if(o.st)stOver(o);
    SIGNS.push(o);
    if(o.id==="brett"&&misActive().some(m=>misProg(m)>=m.g)||o.id==="heim"&&S.day!==today()){X.font="700 30px Fredoka, sans-serif";X.fillStyle="#ffd75a";X.strokeStyle=INK;X.lineWidth=5;const yy=o.y-s.h-10+Math.sin(T*4)*5;X.strokeText("!",o.x,yy);X.fillText("!",o.x,yy)}break}
   case"n":if(o.b==="biber")drawBiber(o.x,o.y);else drawNPC([o]);break;
@@ -1212,7 +1212,7 @@ const LIGHTS=[];
 function collectLights(n){LIGHTS.length=0;const m=300;
  LIGHTS.push([F.x,F.y-30,S.lamp?(scene==="cave"?320:260):110,1,S.lamp?"#ffd27a":null]);
  if(scene==="cave"){LIGHTS.push([CAVE.exit.x,CAVE.exit.y,240,1,"#bfe8ff"]);for(const c of CAVE.cry)LIGHTS.push([c.x,c.y-20,130,.9,c.c]);return}
- for(const o of LAMPS)if(inView(o.x,o.y,m))LIGHTS.push([o.x,o.y-75,100,.75,"#ffd27a"]);
+ for(const o of LAMPS)if(inView(o.x,o.y,m))LIGHTS.push([o.x,o.y-75,100*vFlk(o.x*.03+o.y*.01),.75,"#ffd27a"]);vLights();
  for(const o of objsNear(camX+VW/2,camY+VH/2,Math.max(VW,VH)/2+m))if(o.t==="mush"&&inView(o.x,o.y,m))LIGHTS.push([o.x,o.y-10,90,.8,"#7ae8ff"]);else if((o.t==="gmush"||o.t==="glowcry"||o.t==="ember"||o.t==="crystal")&&inView(o.x,o.y,m))LIGHTS.push([o.x,o.y-(o.t==="gmush"?110:20),o.t==="gmush"?170:90,.85,o.t==="gmush"?"#7ae8d8":o.t==="ember"?"#ff8a3a":"#c8b0ff"]);
  for(const l of LAVA)if(inView(l.cx,l.cy,m+l.R))LIGHTS.push([l.cx,l.cy,l.R*2.6,1,"#ff8a3a"]);if(inView(VOLC.x,VOLC.y-300,m))LIGHTS.push([VOLC.x,VOLC.y-300,260,1,"#ff8a3a"]);
  for(const b of BLD)if(inView(b.x,b.y,m))LIGHTS.push([b.x,b.y-60,150,.75,"#ffc46a"]);
@@ -2544,6 +2544,17 @@ function tutDraw(){if(S.tut==null||S.tut>=9||scene!=="world")return;const tg=tut
  X.beginPath();X.moveTo(18,0);X.lineTo(-4,-14);X.lineTo(-4,-6);X.lineTo(-16,-6);X.lineTo(-16,6);X.lineTo(-4,6);X.lineTo(-4,14);X.closePath();X.fill();X.stroke();
  X.fillStyle="rgba(255,255,255,.7)";X.fillRect(-13,-3,10,3);X.restore()}
 setTimeout(()=>{try{tutInit()}catch(e){console.warn("tut",e)}},400);
+
+// Dorfleben bei Nacht: warme Fenster, Lichtschein vor den Türen, flackernde Laternen
+const VWIN={heim:[[-38,-98,13],[38,-104,13]]},VHUT=["schule","brett","laden","kinder","schreiner"];
+function vWins(id){return VWIN[id]||(VHUT.includes(id)?[[-52,-130,15],[52,-130,15]]:null)}
+function vFlk(s){return .86+.08*Math.sin(T*7.3+s)+.06*Math.sin(T*13.1+s*2.7)}
+function vLights(){if(scene==="cave")return;const n=nightK();if(n<.15)return;for(const b of BLD){const w=vWins(b.id);if(!w||!inView(b.x,b.y,260))continue;const k=vFlk(b.x*.01);for(const q of w)LIGHTS.push([b.x+q[0],b.y+q[1],80*k,.85*n,"#ffb35a"]);LIGHTS.push([b.x,b.y+14,70,.55*n,"#ffc070"])}}
+function vWinDraw(o){const n=nightK();if(n<.15)return;const w=vWins(o.id);if(!w)return;const k=vFlk(o.x*.01);X.save();
+ for(const q of w){const x=o.x+q[0],y=o.y+q[1];X.fillStyle=`rgba(255,${170+40*k|0},80,${.75*n})`;X.beginPath();X.arc(x,y,q[2]-2,0,TAU);X.fill();
+  X.globalCompositeOperation="lighter";X.globalAlpha=.55*n*k;X.drawImage(glowSpr("#ffb35a"),x-q[2]*3,y-q[2]*3,q[2]*6,q[2]*6);X.globalAlpha=1;X.globalCompositeOperation="source-over";
+  X.strokeStyle=`rgba(90,50,20,${.8*n})`;X.lineWidth=2.5;X.beginPath();X.moveTo(x-q[2],y);X.lineTo(x+q[2],y);X.moveTo(x,y-q[2]);X.lineTo(x,y+q[2]);X.stroke()}
+ X.globalCompositeOperation="lighter";X.globalAlpha=.3*n*k;X.fillStyle="#ffb35a";X.beginPath();X.ellipse(o.x,o.y+16,46,13,0,0,TAU);X.fill();X.restore()}
 
 // ================= Läden und Menüs =================
 const hatIc=id=>({zauber:"galaxy",pilzkappe:"shroom",wikinger:"horn",kristall:"diam",heilig:"sun",sonne:"sun",feder:"wing",helm:"medal",krone:"crown",gaertner:"blossom",zylinder:"tophat",blume:"blossom",pirat:"tophat",mond:"moon",schatz:"chest"})[id]||"sun";

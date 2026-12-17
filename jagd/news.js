@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:81,d:"17.12.",g:"welt",t:"🏮 Das Dorf bei Nacht",p:["Fenster leuchten abends warm","Licht fällt vor die Türen","Laternen flackern wie echte Flammen"]},
 {id:80,d:"17.12.",g:"jagd",t:"✨ Effekte für seltene Funde",p:["Kosmische Relikte: der Bildschirm wird zum Sternenhimmel mit Galaxie und Sternschnuppen","Glanz-Relikte: goldenes Funkeln"]},
 {id:79,d:"17.12.",g:"jagd",t:"🌌 Neue seltene Relikte",p:["2 KOSMISCHE Relikte: noch viel seltener als Mythisch","3 Nacht-Relikte: nur abends und nachts (20 bis 6 Uhr) findbar","Doppelte Relikte können zum 🌟 Glanz-Relikt werden: +1 % Erfahrung","2 neue Sets und 2 neue Erfolge"]},
 {id:78,d:"17.12.",g:"welt",t:"Leichter Einstieg ins Abenteuer",p:["Neu im Seerosendorf? Ein goldener Pfeil führt dich durch 4 erste Schritte – jeder bringt Münzen","Oben siehst du immer, was als Nächstes zu tun ist; zum Abschluss gibt es +50 Münzen und den Weg zu den sieben Juwelen","Wer schon spielt, merkt davon nichts"]},
