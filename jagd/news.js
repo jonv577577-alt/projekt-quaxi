@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:78,d:"17.12.",g:"welt",t:"Leichter Einstieg ins Abenteuer",p:["Neu im Seerosendorf? Ein goldener Pfeil führt dich durch 4 erste Schritte – jeder bringt Münzen","Oben siehst du immer, was als Nächstes zu tun ist; zum Abschluss gibt es +50 Münzen und den Weg zu den sieben Juwelen","Wer schon spielt, merkt davon nichts"]},
 {id:77,d:"17.12.",g:"welt",t:"Goldene Stunde & Glühwürmchen",p:["Abends taucht die Sonne das Tal in warmes Gold und Orange, morgens in zartes Rosa","Nachts tanzen Glühwürmchen-Schwärme durch Wiesen, Wälder und das Dorf – sie weichen Quaxi sanft aus"]},
 {id:76,d:"17.12.",g:"jagd",t:"⏳ Tempo-Anzeige für den Berg",p:["Unter Erfolge → Heute steht jetzt, wie lange der Berg bei deinem Tempo noch dauert","Gemessen wird über die letzten 10 Minuten","Die Tab-Leiste bleibt beim Scrollen sauber oben"]},
 {id:75,d:"17.12.",g:"welt",t:"Neue Klangkulissen",p:["Sonnenstrand und Küste: rauschende Brandung und kreischende Möwen","Glutberg: tiefes Lava-Grollen und blubbernde Blasen","Herbstwald: raschelndes Laub, Leuchtpilz-Hain und Kristallhöhen: leises, magisches Summen"]},
@@ -81,7 +82,7 @@ const NEWS=[
  {id:2,d:"16.12.2026",g:"jagd",t:"Neuer Look",p:["Frosch und Spinne neu gestaltet, eigene handgezeichnete Symbole","Querformat überarbeitet, kleinere obere Leiste"]}
 ];
 const KEY="quaxinews_seen",TAG={jagd:["Fliegenjagd","#5fb03a"],welt:["Abenteuer","#3f9ad8"],beide:["Beide Spiele","#e0a020"]};
-const seen=()=>{try{return +localStorage.getItem(KEY)||0}catch(e){return 0}};
+const seen=()=>{try{const v=localStorage.getItem(KEY);if(v==null){const m=Math.max(...NEWS.map(n=>n.id))-3;localStorage.setItem(KEY,String(m));return m}return +v||0}catch(e){return 0}};
 const unseen=()=>NEWS.filter(n=>n.id>seen()).length;
 const IC=n=>window.QXI&&QXI.ic?QXI.ic(n):"";
 let css=false;function addCss(){if(css)return;css=true;const s=document.createElement("style");s.textContent=`
@@ -104,7 +105,7 @@ let css=false;function addCss(){if(css)return;css=true;const s=document.createEl
 .qxn-d{margin-left:auto;font-size:11.5px;opacity:.6}
 .qxn-it ul{margin:6px 0 0;padding-left:18px}.qxn-it li{margin:2px 0;font-size:13.5px;opacity:.92}
 `;document.head.appendChild(s)}
-function refresh(){const n=unseen();document.querySelectorAll(".qxn-btn").forEach(b=>{let d=b.querySelector(".qxn-dot");if(n&&!d){d=document.createElement("span");d.className="qxn-dot";b.appendChild(d)}if(d){if(n)d.textContent=n;else d.remove()}})}
+function refresh(){const n=unseen();document.querySelectorAll(".qxn-btn").forEach(b=>{let d=b.querySelector(".qxn-dot");if(n&&!d){d=document.createElement("span");d.className="qxn-dot";b.appendChild(d)}if(d){if(n)d.textContent=n>9?"9+":n;else d.remove()}})}
 function open(onClose){addCss();const last=seen();const o=document.createElement("div");o.className="qxn-ov";
  let h=`<div class="qxn-box"><button class="qxn-x" aria-label="Schließen">✕</button><h2>${IC("news")} Neuigkeiten</h2><div class="qxn-sub">Die neuesten Updates rund um Quaxi – kurz und knapp.</div>`;
  for(const n of NEWS){const tg=TAG[n.g]||TAG.beide;h+=`<div class="qxn-it ${n.id>last?"new":""}"><div class="qxn-h"><span class="qxn-t">${n.t}</span><span class="qxn-tag" style="background:${tg[1]}">${tg[0]}</span>${n.id>last?'<span class="qxn-new">NEU</span>':""}<span class="qxn-d">${n.d}</span></div><ul>${n.p.map(x=>"<li>"+x+"</li>").join("")}</ul></div>`}

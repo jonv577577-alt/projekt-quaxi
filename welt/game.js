@@ -767,7 +767,7 @@ function leaveCave(){scene="world";F.x=2215;F.y=1175;F.vx=F.vy=0;F.dir="d";camX=
 let holdT=0;function step(dt){T+=dt;chestFxStep(dt);critStep(dt);
  if(!BOSS.on&&!RACE.on&&scene==="world")S.tod=(S.tod+dt/480)%1;
  if(F.sit>0){F.sit-=dt;IN.jp=0}else moveFrog(dt);
- dqStep(dt);bossStep(dt);raceStep(dt);arStep(dt);armStep(dt);tongueStep(dt);flyStep(dt);enemyStep(dt);atmStep(dt);
+ dqStep(dt);tutStep(dt);bossStep(dt);raceStep(dt);arStep(dt);armStep(dt);tongueStep(dt);flyStep(dt);enemyStep(dt);atmStep(dt);
  if(EV.on){EV.t-=dt;if(EV.t<=0){toast("Der Schwarm ist weitergezogen.");evEnd()}}else if(scene==="world"&&!BOSS.on&&!RACE.on){EV.next-=dt;if(EV.next<=0)evStart()}
  // Regen kommt und geht
  rainT-=dt;if(rainT<=0){rainOn=!rainOn;rainT=rainOn?50+Math.random()*40:240+Math.random()*260;if(rainOn){storm=Math.random()<.35?1:0;boltT=6+Math.random()*6}else if(rain>.5&&scene==="world")rbowT=T;if(rainOn&&scene==="world")toast(storm?"Ein Gewitter zieht auf – Blitz und Donner!":"Es fängt an zu regnen – jetzt schwirren mehr Fliegen herum!")}weatherStep(dt);rain+=((rainOn&&scene==="world"?1:0)-rain)*dt*.4;
@@ -1241,7 +1241,7 @@ function draw(){const sh=shake?(Math.random()-.5)*shake:0,sh2=shake?(Math.random
  if(scene==="arena"){drawArena();drawVFX(1);drawTop();arLights();lightPass(.42,"20,10,30",LIGHTS);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);warmGlow(LIGHTS,1);vignette();vfxScreen();return}
  if(scene==="cave"){drawCave();drawTop();drawAtm();collectLights(0);lightPass(.62,"8,6,20",LIGHTS);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);warmGlow(LIGHTS,1);vignette();vfxScreen();return}
  const P=window.__prof;let t0=P?performance.now():0;const pm=k=>{if(P){const t=performance.now();P[k]=(P[k]||0)+t-t0;t0=t}};
- drawGround();pm("ground");drawFishUnder();drawSharkUnder();drawWaterFx();pm("water");drawGroundFx();drawLavaFx();drawVFX(1);pm("gfx");drawSorted();drawSharkTop();pm("sorted");drawSigns();drawTop();pm("top");drawAtm();pm("atm");
+ drawGround();pm("ground");drawFishUnder();drawSharkUnder();drawWaterFx();pm("water");drawGroundFx();drawLavaFx();drawVFX(1);pm("gfx");drawSorted();drawSharkTop();pm("sorted");drawSigns();tutDraw();drawTop();pm("top");drawAtm();pm("atm");
  // Licht: Nacht und Dunkelwald
  const n=nightK();const[b1,b2,t]=biomeW(F.x,F.y);let fk=(b1==="wald"?1-t:b2==="wald"?t:0);const dark=1-(1-n*.76)*(1-fk*.5);
  if(dark>.02){collectLights(n);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);lightPass(dark,n>fk?"14,20,52":"10,28,24",LIGHTS);X.setTransform(DPR*SC,0,0,DPR*SC,-cx*DPR*SC,-cy*DPR*SC);warmGlow(LIGHTS,Math.max(n,fk*.6))}
@@ -2418,7 +2418,7 @@ function storyPan(){const n=jwN(),g=storyNext();let t,c="#c88aff";if(g){t=`Haupt
  return`<div class="pan m story" style="border-color:${c}">${gemSvg(c,22)}<div style="flex:1;min-width:0"><div class="mt">${t} <b>${n}/7</b></div><div class="bar"><i style="width:${n/7*100}%;background:linear-gradient(90deg,#b06aff,${c})"></i></div></div></div>`}
 function storyMini(){const n=jwN(),g=storyNext();return`<div class="card" data-story="altar" style="border-color:#c88aff;cursor:pointer"><div class="ic">${IC("diam")}</div><div class="b"><div class="t">Hauptgeschichte: Die sieben Juwelen</div><div class="d">${n}/7 Juwelen${g?" · Nächster Wächter: "+g.n+" ("+BIO[g.z].n+")":S.fin?" · Tal gerettet!":" · Auf zum Altar!"}</div></div><button class="buy">Ansehen</button></div>`}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-story]");if(t)showGuard(t.dataset.story)});
-setTimeout(()=>{if(!S.stI&&scene==="world"&&S.seen2){S.stI=1;banner("Die sieben Juwelen","Sieben Wächter hüten die Juwelen des Tals – der lila Punkt zeigt den Weg","diam");save()}},9000);
+setTimeout(()=>{if(!S.stI&&scene==="world"&&S.seen2&&(S.tut==null||S.tut>=9)){S.stI=1;banner("Die sieben Juwelen","Sieben Wächter hüten die Juwelen des Tals – der lila Punkt zeigt den Weg","diam");save()}},9000);
 window.QST={GUARD,GFIN,wgStart,showGuard,storyTarget,jwN,jwHp,get AR(){return AR}};
 const WGF={};function wgFloorC(){const g=AR.g;if(WGF[g.id])return WGF[g.id];const a=arFloorC(),c=document.createElement("canvas");c.width=a.c.width;c.height=a.c.height;const x=c.getContext("2d");x.drawImage(a.c,0,0);
  x.globalCompositeOperation="multiply";x.fillStyle=mixHex(g.c,"#ffffff",.35);x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation="source-over";
@@ -2509,6 +2509,42 @@ function drawCritAir(){for(const c of CRT){if(c.k!=="moewe"||c.st!=="fly"||!inVi
  X.fillStyle="#fff";X.beginPath();X.arc(9,-2,4,0,TAU);X.fill();X.stroke();X.fillStyle="#ffb02a";X.beginPath();X.moveTo(12,-2);X.lineTo(18,-1);X.lineTo(12,1);X.closePath();X.fill();X.restore()}}
 window.QLF={CRT,critSpawn,critGet};
 
+// ================= Erste Schritte: goldener Wegweiser für neue Spieler =================
+const TUT=[
+ {t:"Fang 3 Fliegen",s:"Tipp auf die Zunge, wenn eine Fliege nah ist",c:15,ic:"fly"},
+ {t:"Lauf zum Missionsbrett",s:"Dort warten Aufgaben mit Belohnungen",c:20,ic:"scroll",b:"brett"},
+ {t:"Besuch den Hutmacher",s:"Hier gibt es Hüte, Upgrades und mehr",c:25,ic:"tophat",b:"laden"},
+ {t:"Spring in den Dorfteich",s:"Frösche lieben Wasser – schwimm eine Runde",c:20,ic:"wave",w:[2330,3000]}];
+let tutEl=null,tutPopT=0;
+function tutInit(){if(S.tut==null){const vet=(S.flies|0)>12||Object.keys(S.mis||{}).length>1||(S.coins|0)>200;S.tut=vet?9:0;S.tutF=S.flies|0}if(S.tut>=9)return;
+ tutEl=document.createElement("div");tutEl.id="tutPill";tutEl.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:40;pointer-events:none;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:999px;background:linear-gradient(180deg,#fff6d8,#ffe7a6);border:3px solid #2a1a0e;box-shadow:0 4px 0 #2a1a0e,0 8px 22px rgba(0,0,0,.25);font:700 15px Fredoka,Nunito,sans-serif;color:#2a1a0e;white-space:nowrap;transition:transform .25s";
+ document.body.appendChild(tutEl);tutRender()}
+function tutTarget(){const st=TUT[S.tut];if(!st)return null;if(st.b){const b=bld(st.b);return[b.x,b.y+40]}if(st.w)return st.w;
+ let best=null,bd=1e9;for(const f of FLY){if(f.dead>0||f.gone)continue;const d=Math.hypot(f.x-F.x,f.y-F.y);if(d<bd){bd=d;best=f}}return best?[best.x,best.y]:null}
+function tutProg(){const st=TUT[S.tut];if(!st)return"";if(S.tut===0)return` <b style="color:#c8641a">${Math.min(3,(S.flies|0)-(S.tutF|0))}/3</b>`;return""}
+function tutRender(){if(!tutEl)return;const st=TUT[S.tut];if(!st){tutEl.remove();tutEl=null;return}
+ tutEl.innerHTML=`<span style="display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ffc93c;border:2px solid #2a1a0e">${IC(st.ic)}</span><span style="font-size:12px;opacity:.7">${S.tut+1}/${TUT.length}</span><span>${st.t}${tutProg()}</span><span style="font-size:12px;color:#a0661a">+${st.c} ${IC("coin")}</span>`;
+ tutEl.style.transform="translateX(-50%) scale(1.12)";setTimeout(()=>{if(tutEl)tutEl.style.transform="translateX(-50%)"},220)}
+let tutLastF=-1;
+function tutStep(dt){if(S.tut==null||S.tut>=9||scene!=="world")return;const st=TUT[S.tut];if(!st)return;let done=false;
+ if(S.tut===0){const n=(S.flies|0)-(S.tutF|0);if(n!==tutLastF){tutLastF=n;tutRender()}done=n>=3}
+ else if(st.b){const b=bld(st.b);done=Math.hypot(F.x-b.x,F.y-(b.y+40))<150}
+ else if(st.w)done=!!F.swim;
+ if(done){S.coins+=st.c;floatTxt(F.x,F.y-F.z-90,"+"+st.c,"#ffd75a");sfx("treasure");try{fxPortal(F.x,F.y)}catch(e){}try{coinDraw()}catch(e){}S.tut++;
+  if(S.tut>=TUT.length){S.tut=9;S.coins+=50;setTimeout(()=>{try{fxLevel()}catch(e){}sfx("level");banner("Bereit fürs Abenteuer!","+50 Münzen · Folge jetzt dem lila Punkt zu den sieben Juwelen","diam");if(!S.stI)S.stI=1;try{coinDraw()}catch(e){}},500)}
+  else banner("Geschafft: "+st.t,"Weiter geht's: "+TUT[S.tut].t,TUT[S.tut].ic);
+  tutRender();save()}}
+// Goldener Pfeil am Frosch + leuchtender Zielring
+function tutDraw(){if(S.tut==null||S.tut>=9||scene!=="world")return;const tg=tutTarget();if(!tg)return;const dx=tg[0]-F.x,dy=tg[1]-F.y,d=Math.hypot(dx,dy);
+ // Zielring
+ if(inView(tg[0],tg[1],80)&&S.tut>0){const p=(T*1.2)%1;X.save();X.strokeStyle=`rgba(255,215,90,${1-p})`;X.lineWidth=4;X.beginPath();X.ellipse(tg[0],tg[1],30+p*40,(30+p*40)*.45,0,0,TAU);X.stroke();X.strokeStyle="rgba(255,240,170,.9)";X.lineWidth=3;X.beginPath();X.ellipse(tg[0],tg[1],28,12.6,0,0,TAU);X.stroke();
+  const by=tg[1]-70-Math.abs(Math.sin(T*3))*14;X.fillStyle="#ffc93c";X.strokeStyle="#2a1a0e";X.lineWidth=3;X.beginPath();X.moveTo(tg[0],by+22);X.lineTo(tg[0]-14,by);X.lineTo(tg[0]-6,by);X.lineTo(tg[0]-6,by-16);X.lineTo(tg[0]+6,by-16);X.lineTo(tg[0]+6,by);X.lineTo(tg[0]+14,by);X.closePath();X.fill();X.stroke();X.restore()}
+ if(d<90)return;const a=Math.atan2(dy,dx),R=62+Math.sin(T*5)*5,x=F.x+Math.cos(a)*R,y=F.y+Math.sin(a)*R*.6;
+ X.save();X.translate(x,y);X.rotate(a);X.scale(1.45,1.45);X.globalAlpha=.95;X.fillStyle="#ffc93c";X.strokeStyle="#2a1a0e";X.lineWidth=3;X.lineJoin="round";
+ X.beginPath();X.moveTo(18,0);X.lineTo(-4,-14);X.lineTo(-4,-6);X.lineTo(-16,-6);X.lineTo(-16,6);X.lineTo(-4,6);X.lineTo(-4,14);X.closePath();X.fill();X.stroke();
+ X.fillStyle="rgba(255,255,255,.7)";X.fillRect(-13,-3,10,3);X.restore()}
+setTimeout(()=>{try{tutInit()}catch(e){console.warn("tut",e)}},400);
+
 // ================= Läden und Menüs =================
 const hatIc=id=>({zauber:"galaxy",pilzkappe:"shroom",wikinger:"horn",kristall:"diam",heilig:"sun",sonne:"sun",feder:"wing",helm:"medal",krone:"crown",gaertner:"blossom",zylinder:"tophat",blume:"blossom",pirat:"tophat",mond:"moon",schatz:"chest"})[id]||"sun";
 function openBld(id){if(id.startsWith("w_")||id==="altar"){showGuard(id);return}if(id==="brett")showMis();else if(id==="schule")showUps();else if(id==="laden")showHats();else if(id==="heim")showHeim();else if(id==="schreiner")showSchreiner();else if(id==="pilz")showPilz();else if(id==="stern")showAlbum();else if(id==="biber")showBiber();else if(id==="kontor")showShop();else if(id==="schmiede")showSchmiede();else if(id==="orakel")showOrakel();else if(id==="arena")showArena();else if(id==="runen")showRunen();else if(id==="verlies")showVerlies();
@@ -2577,7 +2613,7 @@ let fEma=16,qT=0,qUp=0;function autoQ(ms){if(document.hidden||!started)return;fE
  if(fEma>23&&QMAX>1){QMAX=Math.max(1,+(QMAX-.25).toFixed(2));qT=0;fEma=16;resize()}else if(fEma<13.5&&qT>8&&qUp<2&&QMAX<Math.min(2,devicePixelRatio||1)){QMAX=+(QMAX+.25).toFixed(2);qUp++;qT=0;resize()}else if(qT>8)qT=0}
 function loop(now){autoQ(now-last);const dt=Math.min(.033,(now-last)/1000);last=now;if(!paused())step(dt);else T+=dt*.3;draw();miniT-=dt;if(miniT<=0&&started){miniT=.2;miniDraw();clockDraw()}requestAnimationFrame(loop)}
 $("tPlay").onclick=()=>{ac();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}$("title").style.display="none";document.body.classList.remove("intro");started=true;last=performance.now();buildMap();musicZone(true);if(window.QXA&&S.mus)QXA.play();
- if(!S.seen2){S.seen2=1;setTimeout(()=>banner("Willkommen im Seerosendorf!","Lauf in alle Richtungen – das Missionsbrett hat deine ersten Aufgaben","frog"),700);save()}else if(S.mig&&!S.migSeen){S.migSeen=1;setTimeout(()=>banner("Alles neu!","Deine Münzen, Hüte und Fähigkeiten sind noch da – die Welt ist jetzt riesig","globe"),700);save()}else if(!S.tipHold){S.tipHold=1;setTimeout(()=>banner("Neu: Dauer-Zunge","Halte den Zungen-Knopf gedrückt – Quaxi schnappt automatisch nach allem in Reichweite","tongue"),900);save()}};
+ if(!S.seen2){S.seen2=1;setTimeout(()=>banner("Willkommen im Seerosendorf!","Folge dem goldenen Pfeil – er zeigt dir die ersten Schritte","frog"),700);save()}else if(S.mig&&!S.migSeen){S.migSeen=1;setTimeout(()=>banner("Alles neu!","Deine Münzen, Hüte und Fähigkeiten sind noch da – die Welt ist jetzt riesig","globe"),700);save()}else if(!S.tipHold){S.tipHold=1;setTimeout(()=>banner("Neu: Dauer-Zunge","Halte den Zungen-Knopf gedrückt – Quaxi schnappt automatisch nach allem in Reichweite","tongue"),900);save()}};
 $("tJagd").onclick=()=>{location.href="../jagd/"};
 resize();if(S.mig||blockedSpawn(F.x,F.y)){F.x=S.cpx;F.y=S.cpy;delete S.mig}
 F.hp=maxHp();camX=F.x-VW/2;camY=F.y-VH/2;coinDraw();hpDraw();trkDraw();bufDraw();if(window.QXNEWS)QXNEWS.mount($("tNews"));

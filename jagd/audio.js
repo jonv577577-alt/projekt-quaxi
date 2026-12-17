@@ -179,7 +179,7 @@ const FX={
  chomp(){if(!ctx)return;const t=ctx.currentTime;const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1400;const g=G(0,sfxBus);lp.connect(g);env(g,t,.003,.26,.07);noise(t,.1,lp);const g2=G(0,sfxBus);env(g2,t,.003,.25,.12);const o=osc("sine",160,t,t+.15,g2);o.frequency.exponentialRampToValueAtTime(70,t+.12)},
  gulp(r){if(!ctx)return;const t=ctx.currentTime;const g=G(0,sfxBus);env(g,t,.004,.25,.12);const o=osc("sine",340,t,t+.16,g);o.frequency.exponentialRampToValueAtTime(130,t+.12);if(r>=1)INS.bell(t+.06,key()+24+[0,4,7,12][Math.min(3,r)],.5,.3,sfxBus)},
  coins(n){if(!ctx)return;const t=ctx.currentTime,k=key()+24,sc=[0,4,7,12,16];for(let i=0;i<Math.min(5,n||3);i++)INS.bell(t+i*.06,k+sc[i],.55,.3,sfxBus)},
- level(){if(!ctx)return;const t=ctx.currentTime,k=key()+12;[0,4,7,12].forEach((s,i)=>INS.marimba(t+i*.09,k+s,1,.3,sfxBus));INS.bell(t+.38,k+24,.8,.6,sfxBus);INS.bell(t+.38,k+19,.6,.6,sfxBus);for(let i=0;i<8;i++)INS.bell(t+.45+i*.04,k+24+[0,2,4,7,9,12,14,16][i],.25,.2,sfxBus)},
+ level(){if(!ctx)return;const t=ctx.currentTime,k=key()+12;[0,4,7,12].forEach((s,i)=>INS.marimba(t+i*.09,k+s,1,.3,sfxBus));INS.bell(t+.38,k+24,.8,.6,sfxBus);INS.bell(t+.38,k+19,.6,.6,sfxBus);for(let i=0;i<8;i++)INS.bell(t+.45+i*.04,k+12+[0,2,4,7,9,12,14,16][i],.25,.2,sfxBus)},
  treasure(){if(!ctx)return;const t=ctx.currentTime,k=key()+12;[0,7,12,16,19,24].forEach((s,i)=>INS.kalimba(t+i*.07,k+s,.9,.3,sfxBus))},
  thud(){if(!ctx)return;INS.kick(ctx.currentTime,.7,sfxBus)},
  whoosh(){if(!ctx)return;const t=ctx.currentTime,bp=ctx.createBiquadFilter();bp.type="bandpass";bp.Q.value=1.5;bp.frequency.setValueAtTime(300,t);bp.frequency.exponentialRampToValueAtTime(2400,t+.25);const g=G(0,sfxBus);bp.connect(g);env(g,t,.06,.18,.25);noise(t,.35,bp)},
