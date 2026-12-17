@@ -1126,17 +1126,20 @@ let achInit=false;
 function achCheck(){try{dqCheck()}catch(e){}try{wkCheck()}catch(e){}try{achBadge()}catch(e){}try{goalCheck()}catch(e){}let neu=0;for(const a of ACH){if(G.ach[a.id])continue;if(a.f()>=a.goal){G.ach[a.id]=Date.now();neu++;if(achInit){addXp(Math.max(1,Math.round(need(G.lvl)*.1)));toast("🏅 Erfolg: "+a.n+"!");beep(784,.12,"triangle",.1);setTimeout(()=>beep(1175,.18,"triangle",.09),120)}}}
  if(neu)save();achInit=true}
 const fmtT=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+" Std. "+m+" Min.":m+" Min."};
-function drawAch(){const n=achN(),next=TITLES.find(t=>t[0]>n);
+let achTab="heute";
+function drawAch(){const n=achN(),next=TITLES.find(t=>t[0]>n);const TB=[["heute","📋","Heute"],["ziele","🎯","Ziele"],["relikte","💠","Relikte"],["erfolge","🏅","Erfolge"]];
  let h=`<div class="up" style="border:2px solid #ffd54a;background:rgba(90,60,10,.45)"><div class="ic">🏆</div><div class="t"><b>Titel: ${titleNow()}</b><small>${n}/${ACH.length} Erfolge${next?" · nächster Titel „"+next[1]+"“ ab "+next[0]+" Erfolgen":""}</small></div></div>`;
- h+=dqHtml();
+ h+=`<div id="achTabs" style="display:flex;gap:6px;margin:8px 0 10px;position:sticky;top:0;z-index:2">`+TB.map(t=>`<button data-at="${t[0]}" style="flex:1;padding:8px 2px;border-radius:12px;border:2px solid ${achTab===t[0]?"#ffd54a":"rgba(255,255,255,.18)"};background:${achTab===t[0]?"rgba(255,213,74,.25)":"rgba(0,0,0,.35)"};color:#fff;font-weight:800;font-size:12px">${t[1]}<br>${t[2]}</button>`).join("")+`</div>`;
+ if(achTab==="heute"){h+=dqHtml();
  h+=wkHtml();
- h+=`<div class="sub" style="line-height:1.6">🪰 ${G.caught.toLocaleString("de-DE")} Fliegen gefressen · 👅 ${(G.st.bites|0).toLocaleString("de-DE")} Bissen<br>⏱️ ${fmtT(G.st.play|0)} gespielt · 💎 ${G.st.tr|0} Schätze · 🏔️ ${G.mbest|0} Berge<br>📅 Heute: ${fmt(Math.floor((G.td&&G.td.d===tdKey()&&G.td.n)||0))} Fliegen · Tagesrekord: ${fmt((G.td&&G.td.best)|0)}</div>`;
- {const gd=GLS.filter(g=>G.items[g[0]]).length;h+=`<div class="up" style="border:2px solid #9fe07a;background:rgba(30,70,30,.45)"><div class="ic">🎯</div><div class="t"><b>Ziel-Tafel · ${gd}/${GLS.length}</b><small>Große Ziele für echte Profis – jedes schenkt ein besonderes Aussehen für Quaxi.</small></div></div>`;
+ h+=`<div class="sub" style="line-height:1.6">🪰 ${G.caught.toLocaleString("de-DE")} Fliegen gefressen · 👅 ${(G.st.bites|0).toLocaleString("de-DE")} Bissen<br>⏱️ ${fmtT(G.st.play|0)} gespielt · 💎 ${G.st.tr|0} Schätze · 🏔️ ${G.mbest|0} Berge<br>📅 Heute: ${fmt(Math.floor((G.td&&G.td.d===tdKey()&&G.td.n)||0))} Fliegen · Tagesrekord: ${fmt((G.td&&G.td.best)|0)}</div>`}
+ if(achTab==="ziele"){const gd=GLS.filter(g=>G.items[g[0]]).length;h+=`<div class="up" style="border:2px solid #9fe07a;background:rgba(30,70,30,.45)"><div class="ic">🎯</div><div class="t"><b>Ziel-Tafel · ${gd}/${GLS.length}</b><small>Große Ziele für echte Profis – jedes schenkt ein besonderes Aussehen für Quaxi.</small></div></div>`;
  h+=GLS.map(g=>{const ok=G.items[g[0]],v=Math.min(g[7],g[6]()),pc=Math.floor(v/g[7]*100);return`<div class="up" style="border:1px solid ${ok?"#9fe07a":"rgba(159,224,122,.35)"}"><div class="ic" style="${ok?"":"filter:grayscale(.6);opacity:.7"}">${g[1]}</div><div class="t"><b>${g[5]}${ok?" ✔":""}</b><small>Belohnung: ${g[2]}${ok?" – in der Garderobe":" · "+fmt(v)+" / "+fmt(g[7])}</small>${ok?"":`<div style="height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:5px"><div style="height:100%;width:${pc}%;border-radius:3px;background:#9fe07a"></div></div>`}</div></div>`}).join("")}
- h+=relHtml();
- const so=[...ACH].sort((a,b)=>(!!G.ach[a.id])-(!!G.ach[b.id])||(b.f()/b.goal)-(a.f()/a.goal));
+ if(achTab==="relikte")h+=relHtml();
+ if(achTab==="erfolge"){const so=[...ACH].sort((a,b)=>(!!G.ach[a.id])-(!!G.ach[b.id])||(b.f()/b.goal)-(a.f()/a.goal));
  h+=so.map(a=>{const ok=G.ach[a.id],v=Math.min(a.goal,a.f()),pc=Math.floor(v/a.goal*100);return`<div class="up"><div class="ic" style="${ok?"":"filter:grayscale(1);opacity:.5"}">${a.ic}</div><div class="t"><b>${a.n}${ok?" ✔":""}</b><small>${a.d}${ok?"":" · "+pc+" %"}</small>${ok?"":`<div style="height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:5px"><div style="height:100%;width:${pc}%;border-radius:3px;background:#ffd54a"></div></div>`}</div></div>`}).join("");
- $("achList").innerHTML=h}
+}
+ $("achList").innerHTML=h;$("achList").querySelectorAll("[data-at]").forEach(b=>b.onclick=()=>{achTab=b.dataset.at;drawAch();try{$("achList").scrollTop=0;$("achList").parentElement.scrollTop=0}catch(e){}})}
 function openAch(){achCheck();drawAch();openDlg("dAch")}
 {const d=$("dAch");d.querySelector("[data-closea]").onclick=()=>{d.classList.remove("on");paused=started.no};
  $("mAch").onclick=openAch;$("mAch2").onclick=openAch}
