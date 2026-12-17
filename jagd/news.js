@@ -3,6 +3,7 @@
 // g: "jagd" | "welt" | "beide"
 (function(){
 const NEWS=[
+{id:61,d:"17.12.",g:"jagd",t:"Kleine Helfer",p:["Am „Mehr“-Knopf im Startmenü siehst du jetzt, wie viele Tagesaufgaben noch offen sind","Startet ein Ereignis und dir fehlt sein Relikt, sagt dir das Spiel Bescheid"]},
 {id:60,d:"17.12.",g:"welt",t:"Storch Klapperschnabel wird ernster",x:"Der Storch hält jetzt 10 statt 8 Treffer aus, steckt mit dem Schnabel kürzer im Boden und holt in der letzten Phase schneller aus. Seine Schockwelle nach dem Sturzflug kommt schon ab der zweiten Phase. Gut aufpassen und im richtigen Moment zuschlagen!"},
 {id:59,d:"17.12.",g:"jagd",t:"Begleiter mit Fähigkeiten ★",p:["Jeder Begleiter hat jetzt eine eigene Fähigkeit – z. B. mehr Relikt-Chance oder längere Ereignisse","Es wirkt die Fähigkeit des Begleiters, der gerade mitläuft","Schlüpft ein Begleiter doppelt, bekommt er einen Stern mehr (bis 5★) und wird stärker","2 neue Erfolge"]},
 {id:58,d:"17.12.",g:"welt",t:"Tiere in den neuen Gebieten",x:"Im Herbstwald huschen Eichhörnchen, am Sonnenstrand kreisen und landen Möwen, im Leuchtpilz-Hain schweben Irrlichter, in den Kristallhöhen hoppeln Schneehasen und am Glutberg flitzen Feuersalamander. Sie sind scheu – wer sie trotzdem erwischt, entdeckt 5 neue Geheimnisse."},
