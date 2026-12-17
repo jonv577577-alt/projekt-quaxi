@@ -229,7 +229,9 @@ const QDEF={
 function seedOf(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 function qRoll(salt){const day=dayKey(),r=rnd(seedOf(day+(salt||""))),keys=Object.keys(QDEF);const out=[];while(out.length<3){const k=pick(r,keys);if(out.some(o=>o.t===k))continue;if(k==="schatz"&&!(G.hp&&G.hp.tr&&G.hp.tr.some(t=>!t[4])))continue;out.push({t:k,g:QDEF[k].goal(r),n:0,c:0})}
  return{d:day,list:out,b:0,rr:0}}
-function qEnsure(){if(!G.qs||G.qs.d!==dayKey()){const rr=G.qs&&G.qs.d===dayKey()?G.qs.rr:0;G.qs=qRoll();G.qs.rr=rr;drawNotes();save()}}
+// Spielstand-Aufträge prüfen: unbekannte Arten oder kaputte Einträge (alte Versionen) führen zu neuen Aufträgen statt zu Fehlern
+function qValid(qs){return !!qs&&typeof qs==="object"&&Array.isArray(qs.list)&&qs.list.length>0&&qs.list.every(q=>q&&typeof q==="object"&&QDEF[q.t]&&isFinite(q.n)&&isFinite(q.g)&&q.g>0)}
+function qEnsure(){if(G.qs&&!qValid(G.qs)){plErr(new Error("Aufträge im Spielstand ungültig – neu gewürfelt"));G.qs=null}if(!G.qs||G.qs.d!==dayKey()){const rr=G.qs&&G.qs.d===dayKey()?G.qs.rr:0;G.qs=qRoll();G.qs.rr=rr;drawNotes();save()}}
 function qClaimable(){if(!G.qs)return 0;return G.qs.list.filter(q=>!q.c&&q.n>=q.g).length+(G.qs.list.every(q=>q.c)&&!G.qs.b?1:0)}
 function qAdd(t,n){if(!started||started.no||!G.qs)return;let ch=false;for(const q of G.qs.list){if(q.t!==t||q.c||q.n>=q.g)continue;q.n=Math.min(q.g,q.n+n);ch=true;if(q.n>=q.g){toast("📜 Auftrag erfüllt: "+QDEF[q.t].txt(q.g)+" – Belohnung am Auftragsbrett!");if(A())A().treasure()}}if(ch){qDirty=true;trkT=0}}
 let qDirty=false;
@@ -388,10 +390,10 @@ function measure(dt){if(!G.qs)return;if(lastC===null){lastC=G.caught;lastCoins=G
 let wAcc=0;
 // ---------------- Schleife ----------------
 let last=performance.now(),mapT=0,nearId=null,welcome={};
-function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+function tick(now){try{const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
  // Jeder Teil hat einen eigenen Fangbereich: ein Fehler in Aufträgen, Pfad oder Ereignissen darf Knopf und Karte nicht mitreißen
  let best=null,menu=true;
- try{
+ try{try{qEnsure()}catch(e){plErr(e)}
  const fp=frog.position,cp=cam.position;let bd=1e9;for(const k in PL){const P=PL[k],d=Math.hypot(fp.x-P.q.x,fp.z-P.q.z);const near=d<(P.r||5.2);const cd=Math.hypot(cp.x-P.q.x,cp.z-P.q.z),show=cd<46;
   if(P.shown!==show){P.shown=show;for(const o of P.det)o.visible=show}if(show)for(const f of P.anim){try{f(dt,t,near,d)}catch(e){plErr(e)}}if((near||(k===btnFor&&d<(P.r||5.2)+1.6))&&d<bd){bd=d;best=k}}
  menu=!started||started.no||paused||document.body.classList.contains("inmenu");
@@ -405,7 +407,7 @@ function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1
  }catch(e){plErr(e)}
  try{mapT-=dt;if(mapT<=0&&!menu){mapT=.1;drawMap()}}catch(e){plErr(e);try{mx.restore()}catch(_){}}
  try{trkT-=dt;if(trkT<=0){trkT=.5;trkDraw();if(qDirty){qDirty=false;drawNotes()}}}catch(e){plErr(e)}
- requestAnimationFrame(tick)}
+ }finally{requestAnimationFrame(tick)}}
 // Fehler nur einmal je Art melden (Konsole + Fehleranzeige des Hauptspiels, falls vorhanden)
 const plSeen={};function plErr(e){const k=String(e&&e.message||e);if(plSeen[k])return;plSeen[k]=1;console.warn("places:",e);try{const l=JSON.parse(localStorage.getItem("quaxijagd1_perr")||"[]");l.push("places: "+k);localStorage.setItem("quaxijagd1_perr",JSON.stringify(l.slice(-10)))}catch(_){}}
 // Start
