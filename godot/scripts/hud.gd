@@ -32,6 +32,9 @@ var toast_lbl: Label
 var snd_btn: Button
 var menu_btn: Button
 var menu_panel: PanelContainer
+var ach_panel: PanelContainer
+var _ach_body: VBoxContainer
+const ACH_ICONS := {"🪰": "fly", "👅": "tongue", "⚒️": "tools", "🏔️": "mount", "⏱️": "watch", "⚖️": "scale", "💪": "fist"}
 var _code_edit: LineEdit
 var _sfx_btn: Button
 var _mus_btn: Button
@@ -194,6 +197,7 @@ func _ready() -> void:
 	menu_btn.pressed.connect(open_menu)
 	root.add_child(menu_btn)
 	_build_menu()
+	_build_ach()
 	_apply_sound()
 	G.imported.connect(func(m): toast(m, 4.0); refresh())
 
@@ -364,6 +368,8 @@ func _build_menu() -> void:
 	body.add_child(_mus_btn)
 	_sfx_btn = _menu_btn("", "sound", PAN, _toggle_sfx)
 	body.add_child(_sfx_btn)
+	body.add_child(_label("Fortschritt", 20, GOLD))
+	body.add_child(_menu_btn("Erfolge & Bestzeiten", "trophy", Color("6b4f1d"), open_ach))
 	body.add_child(_label("Spielstand", 20, GOLD))
 	var hint := _label("Spielstand aus der Web-Version holen: Im Web-Spiel Menü öffnen, „Spielstand-Link kopieren“ tippen, dann hier auf den grünen Knopf.", 16, CREAM.darkened(0.15))
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -402,6 +408,107 @@ func _build_menu() -> void:
 			toast("Es gibt nichts rückgängig zu machen.", 2.4)))
 
 
+# ---------------------------------------------------------------- Erfolge
+
+func _build_ach() -> void:
+	var d := _dialog("Erfolge", 680.0, 600.0)
+	ach_panel = d[0]
+	_ach_body = d[1]
+	var a = G.get("ach")
+	if a:
+		if true:
+			a.unlocked.connect(func(e: Dictionary):
+				S.play("fanfare", 1.15, -4.0)
+				toast("Erfolg: %s – %s" % [e.n, e.d], 3.5))
+			a.new_best.connect(func(sec: float, first: bool):
+				S.play("cash")
+				toast(("Erste Berg-Zeit: %s" if first else "Neue Bestzeit: %s!") % a.fmt_time(sec), 4.0))
+
+
+func open_ach() -> void:
+	S.play("tap")
+	menu_panel.visible = false
+	_fill_ach()
+	ach_panel.visible = true
+	_release_all()
+
+
+func _fill_ach() -> void:
+	for c in _ach_body.get_children():
+		c.queue_free()
+	var a = G.get("ach")
+	if a == null:
+		_ach_body.add_child(_label("Noch nicht verfügbar.", 18))
+		return
+	# Kopf: Titel, Anzahl, nächster Titel
+	var top := PanelContainer.new()
+	top.add_theme_stylebox_override("panel", _box(Color("6b4f1d"), 16, INK, 3))
+	_ach_body.add_child(top)
+	var tv := VBoxContainer.new()
+	top.add_child(tv)
+	var tl := HBoxContainer.new()
+	tl.add_theme_constant_override("separation", 10)
+	tv.add_child(tl)
+	tl.add_child(_icon("medal", 56))
+	var tt := VBoxContainer.new()
+	tl.add_child(tt)
+	tt.add_child(_label(a.title(), 28, GOLD))
+	tt.add_child(_label("%d von %d Erfolgen" % [a.count(), a.LIST.size()], 17))
+	var nt: Array = a.next_title()
+	if nt.size() == 2:
+		var b := _bar(GOLD)
+		b.max_value = nt[0]
+		b.value = a.count()
+		tv.add_child(b)
+		tv.add_child(_label("Nächster Titel bei %d: %s" % [nt[0], nt[1]], 15, CREAM.darkened(0.15)))
+	# Zeiten
+	var times := HBoxContainer.new()
+	times.add_theme_constant_override("separation", 8)
+	_ach_body.add_child(times)
+	for e in [["Bestzeit", a.best_time()], ["Letzter Berg", a.last_time()], ["Rest (geschätzt)", a.eta()]]:
+		var p := PanelContainer.new()
+		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		p.add_theme_stylebox_override("panel", _box(Color(1, 1, 1, 0.06), 14, Color(CREAM, 0.2), 2))
+		var v := VBoxContainer.new()
+		p.add_child(v)
+		v.add_child(_icon_line("watch", _label(e[0], 15, CREAM.darkened(0.15)), 24))
+		v.add_child(_label(a.fmt_time(e[1]) if e[1] > 0 else "–", 22, GOLD))
+		times.add_child(p)
+	# Liste: offene zuerst nach Fortschritt, erledigte unten
+	var items: Array = a.LIST.duplicate()
+	items.sort_custom(func(x, y):
+		var dx: bool = a.is_done(x.id)
+		var dy: bool = a.is_done(y.id)
+		if dx != dy:
+			return not dx
+		return float(a.progress(x.id)) / x.goal > float(a.progress(y.id)) / y.goal)
+	for e in items:
+		var done: bool = a.is_done(e.id)
+		var p := PanelContainer.new()
+		p.add_theme_stylebox_override("panel", _box(Color(0.3, 0.6, 0.25, 0.25) if done else Color(1, 1, 1, 0.06), 14, Color(GOLD, 0.6) if done else Color(CREAM, 0.2), 2))
+		_ach_body.add_child(p)
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 12)
+		p.add_child(h)
+		var ic := _icon(ACH_ICONS.get(e.ic, "star"), 48)
+		if not done:
+			ic.modulate = Color(1, 1, 1, 0.55)
+		h.add_child(ic)
+		var v := VBoxContainer.new()
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(v)
+		v.add_child(_label(e.n, 19, GOLD if done else CREAM))
+		var dl := _label(e.d, 14, CREAM.darkened(0.2))
+		dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		v.add_child(dl)
+		if not done:
+			var b := _bar(Color("7dff8a"))
+			b.max_value = e.goal
+			b.value = mini(a.progress(e.id), e.goal)
+			v.add_child(b)
+		h.add_child(_icon("check" if done else "lock", 36))
+
+
 func _import_result(r: Dictionary) -> void:
 	if r.get("ok", false):
 		S.play("fanfare")
@@ -415,6 +522,7 @@ func open_menu() -> void:
 	S.play("tap")
 	_apply_sound()
 	shop_panel.visible = false
+	ach_panel.visible = false
 	menu_panel.visible = true
 	_release_all()
 
@@ -510,7 +618,7 @@ func _release_all() -> void:
 
 
 func _over_ui(p: Vector2) -> bool:
-	if shop_panel.visible or menu_panel.visible:
+	if shop_panel.visible or menu_panel.visible or ach_panel.visible:
 		return true
 	for b in [shop_btn, snd_btn, menu_btn]:
 		if b.get_global_rect().has_point(p):
@@ -562,7 +670,7 @@ func _notification(what: int) -> void:
 
 
 func _draw_controls() -> void:
-	if shop_panel.visible or menu_panel.visible:
+	if shop_panel.visible or menu_panel.visible or ach_panel.visible:
 		return
 	var c := _joy_home() if _joy_id == -1 else _joy_center
 	var a := 0.45 if _joy_id == -1 else 0.85

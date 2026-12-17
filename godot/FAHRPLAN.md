@@ -53,3 +53,7 @@ Legende: [x] fertig · [~] angefangen · [ ] offen
 - [ ] Seltene goldene Nadel im Berg
 - [ ] Meilensteine bei 10/25/50/75 % des Berges
 - [ ] Haptik (Vibration) auf dem Handy
+
+## Oberflächen (Grafik-Sitzung)
+- [x] Menü (☰): Musik, Geräusche, Spielstand-Übernahme, Code kopieren, rückgängig
+- [x] Erfolge-Fenster: Titel, Fortschritt, Bestzeit/Letzter Berg/Restzeit, Liste mit Balken; Toasts bei neuem Erfolg und Bestzeit
