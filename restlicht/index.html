@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de" data-v="1"><head><meta charset="utf-8">
+<title>Restlicht</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#141b33"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css?v=1">
+<meta name="apple-mobile-web-app-title" content="Restlicht"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="referrer" content="no-referrer"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"></head><body>
+<canvas id="game" aria-label="Spielfeld"></canvas><div id="pad"></div>
+<div id="hud" hidden>
+  <div id="tl"><div class="bar h"><u id="hp"></u></div><div class="bar f"><u id="fo"></u></div><div class="bar w"><u id="wa"></u></div><div class="bar s"><u id="st"></u></div><div id="ql"></div></div>
+  <div id="tr"><span id="clk"></span><button id="bmap" aria-label="Karte"><svg viewBox="0 0 12 12"><path d="M1 2h3v9H1zM5 1h2v9H5zM8 2h3v9H8z"/></svg></button><button id="bmen" aria-label="Menü"><svg viewBox="0 0 12 12"><path d="M2 2h3v8H2zM7 2h3v8H7z"/></svg><i id="sav"></i></button></div>
+  <div id="boss" hidden><b>Der Wärter</b><div class="bar h"><u id="bh"></u></div></div>
+  <div id="stk"><i></i></div>
+  <button id="use" hidden></button><button id="rol" aria-label="Rolle"><svg viewBox="0 0 12 12"><path d="M1 5h6V2l4 4-4 4V7H1z"/></svg></button><button id="act" aria-label="Angreifen und abbauen"><svg viewBox="0 0 12 12"><path d="M8 1h3v3L6 9 5 8 3 11 1 9l3-2-1-1z"/></svg><span id="am"></span></button>
+  <div id="bot"><div id="hot"></div><div id="mb"><button id="bbag">Rucksack</button><button id="bcra">Herstellen</button><button id="bbui">Bauen</button></div></div>
+  <div id="bb" hidden><div id="bbt"></div><button id="blist">Anderes</button><button id="bx">Fertig</button><button id="bgo">Bauen</button></div>
+</div>
+<div id="toast" role="status"></div><div id="big"></div><div id="done"></div><div id="fade"></div>
+<div id="sheet" hidden></div>
+<main id="title"><canvas id="art"></canvas><h1>Restlicht</h1><div><p id="inf">Wird geladen …</p><button id="go" class="go" disabled>Spiel starten</button><button id="nw" hidden>Neues Spiel</button></div></main>
+<dialog id="dlg"></dialog>
+<script src="js/core.js?v=1"></script><script src="js/gen.js?v=1"></script><script src="js/art.js?v=1"></script><script src="js/save.js?v=1"></script><script src="js/audio.js?v=1"></script><script src="js/game.js?v=1"></script><script src="js/render.js?v=1"></script><script src="js/ui.js?v=1"></script><script src="js/main.js?v=1"></script><script src="js/web.js?v=1"></script>
+</body></html>
