@@ -207,14 +207,17 @@ function mobAI(e,dt){if(e.hp<=0)return;e.fl=Math.max(0,e.fl-dt);e.cd-=dt;const d
       const see=d<150&&los(e.x,e.y-4,P.x,P.y-4);
       if(m.rng&&see&&d<m.rng&&d>26){if(e.cd<=0){e.cd=m.atk;e.wu=.45;e.sh=1;e.sti=-1}if(d<46){vx=-dx/d;vy=-dy/d}}
       else if(d<m.r+15&&see){if(e.cd<=0){e.cd=m.atk;e.wu=.32;e.sh=0;e.sti=-1}}
-      else{const f=flowDir(e);if(f){const l=hyp(f.x,f.y)||1;vx=f.x/l;vy=f.y/l;if(f.st>=0&&l<17&&e.cd<=0){e.cd=1.1;e.wu=.3;e.sti=f.st;return}}else if(d>2){vx=dx/d;vy=dy/d}
+      else{const f=flowDir(e);if(f){const l=hyp(f.x,f.y)||1;vx=f.x/l;vy=f.y/l;if(f.st>=0&&l<17&&e.cd<=0){e.cd=1.35;e.wu=.3;e.sti=f.st;return}}else if(d>2){vx=dx/d;vy=dy/d}
         if(see&&d<60&&!(f&&f.st>=0)){vx=dx/d;vy=dy/d}}
     }else{sp*=.45;wander(e,dt);vx=e.wx;vy=e.wy}}
   for(const o of E)if(o!==e&&o.k!=='hase'){const a=e.x-o.x,b=e.y-o.y,q=a*a+b*b;if(q<110&&q>0){const l=Math.sqrt(q);vx+=a/l*.7;vy+=b/l*.7}}
   if(vx||vy){const l=Math.max(1,hyp(vx,vy));move(e,vx/l*sp*dt,vy/l*sp*dt,m.r>5?5:m.r>4?4:3,1);e.an+=dt*sp*.12;e.dir=Math.abs(vx)>Math.abs(vy)*.8?(vx>0?2:3):vy>0?0:1;e.mv=1}else e.mv=0;
   const o=objAt(tx(e.x),tx(e.y));if(o&&o.id==='spike'&&!(e.spk>S.play)){e.spk=S.play+.7;const i=idx(tx(e.x),tx(e.y));hurtMob(e,14,0,0);const h=(Z.hp[i]??o.hp)-6;if(h<=0){delete Z.hp[i];setObj(i,0)}else Z.hp[i]=h}}
 function wander(e,dt){e.wt-=dt;if(e.wt<=0){e.wt=1+Math.random()*2.5;if(Math.random()<.5){e.wx=e.wy=0}else{const a=Math.random()*TAU;e.wx=Math.cos(a);e.wy=Math.sin(a)}}e.wx=e.wx||0;e.wy=e.wy||0}
-function hitStruct(e){const i=e.sti,o=O[Z.o[i]];if(!o||!o.st)return;const h=(Z.hp[i]??o.hp)-e.dmg*1.4;WOB[i]=.2;SND.fx(o.id==='wall2'?'stone':'wood');const X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+4;burst(X,Y,['#ad7f52','#7d5535'],5,40);if(h<=0){delete Z.hp[i];const l=Z.box[i];if(l)for(const q of l)DR.push({i:q.i,q:q.q,x:X,y:Y,l:-600,wait:1});delete Z.box[i];setObj(i,0);SND.fx('fall')}else Z.hp[i]=h}
+// Pro Feld zählt nur ein Schlag je Takt: Eine Meute reißt eine Wand nicht in Sekunden ein. Spätere Nächte schlagen schneller.
+const HITT={};
+function hitStruct(e){const i=e.sti,o=O[Z.o[i]];if(!o||!o.st)return;let dm=e.dmg*(lit(e.x,e.y)?.3:.7);if((HITT[i]||0)>S.play&&HITT[i]<S.play+2)dm=0;else HITT[i]=S.play+Math.max(.35,.85-dayNo()*.05);
+  if(o.use==='door'&&[i-1,i+1,i-Z.w,i+Z.w].some(j=>Z.o[j]===OID.wall2))dm*=.4;const h=(Z.hp[i]??o.hp)-dm;WOB[i]=.2;SND.fx(o.id==='wall2'?'stone':'wood');const X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+4;burst(X,Y,['#ad7f52','#7d5535'],5,40);if(h<=0){delete Z.hp[i];const l=Z.box[i];if(l)for(const q of l)DR.push({i:q.i,q:q.q,x:X,y:Y,l:-600,wait:1});delete Z.box[i];setObj(i,0);SND.fx('fall')}else Z.hp[i]=h}
 function bossAI(e,dt,dx,dy,d){const R=Z.bossRoom,inR=P.x>R[0]*T-8&&P.x<(R[0]+R[2])*T+8&&P.y>R[1]*T-8&&P.y<(R[1]+R[3])*T+8;
   if(!e.on){if(inR&&!dead){e.on=1;SND.fx('roar');shake=8;UI.big('Der Wärter','Weiche den roten Flächen aus')}return}if(!inR||dead){const hx=(R[0]+R[2]/2)*T-e.x,hy=(R[1]+4)*T-e.y,l=hyp(hx,hy);e.mv=l>6;if(l>6)move(e,hx/l*40*dt,hy/l*40*dt,10,1);e.away=(e.away||0)+dt;if(e.away>8){e.hp=Math.min(e.max,e.hp+dt*20)}return}e.away=0;
   if(e.dash>0){e.dash-=dt;const h=move(e,e.dx*250*dt,e.dy*250*dt,10,1);part(e.x,e.y+4,'#8b7a5c',30);if(d<20)hurt(e.dmg,e.x,e.y,'der Wärter');if(h){e.dash=0;e.stun=1.3;shake=9;SND.fx('slam')}return}

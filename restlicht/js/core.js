@@ -88,12 +88,12 @@ ob('sign',{n:'Schild',so:1,inn:5,hp:5,tl:'axe',dr:[['holz',2,3]]});
 ob('fence',{n:'Zaun',so:1,hp:6,tl:'axe',inn:3,dr:[['holz',2,4]],re:4});
 ob('sandbag',{n:'Sandsäcke',so:1,inn:2,hp:12,tl:'pick',dr:[['stoff',1,3]],re:4});
 // gebaut
-ob('wall1',{n:'Holzwand',so:1,wall:1,hp:120,bd:{holz:6},st:1,d:'Hält Infizierte auf.'});
-ob('door',{n:'Holztür',so:1,wall:1,hp:110,bd:{holz:8},st:1,use:'door',d:'Nur du kannst sie öffnen.'});
-ob('dooro',{n:'Holztür',hp:110,st:1,use:'door',flat:0});
-ob('wall2',{n:'Steinwand',so:1,wall:1,hp:340,bd:{stein:8,holz:2},st:1,d:'Fast dreimal so stabil wie Holz.'});
+ob('wall1',{n:'Holzwand',so:1,wall:1,hp:450,bd:{holz:6},st:1,d:'Hält Infizierte auf.'});
+ob('door',{n:'Holztür',so:1,wall:1,hp:500,bd:{holz:8},st:1,use:'door',d:'Nur du kannst sie öffnen.'});
+ob('dooro',{n:'Holztür',hp:500,st:1,use:'door',flat:0});
+ob('wall2',{n:'Steinwand',so:1,wall:1,hp:1300,bd:{stein:8,holz:2},st:1,d:'Dreimal so stabil wie Holz. Macht auch Türen daneben viel stabiler.'});
 ob('spike',{n:'Stachelfalle',hp:90,bd:{holz:8},st:1,flat:1,d:'Verletzt Infizierte, die darüberlaufen.'});
-ob('fire',{n:'Lagerfeuer',so:1,inn:3,hp:50,bd:{holz:8,stein:4},st:1,use:'fire',lt:[92,'#ff9a42'],d:'Kochen. Licht schwächt Infizierte.'});
+ob('fire',{n:'Lagerfeuer',so:1,inn:3,hp:50,bd:{holz:8,stein:4},st:1,use:'fire',lt:[92,'#ff9a42'],d:'Kochen. Im Licht sind Infizierte schwach und reißen kaum Wände ein.'});
 ob('torch',{n:'Fackel',so:1,inn:6,hp:25,bd:{holz:2,stoff:1},st:1,lt:[62,'#ffb055'],d:'Licht schwächt Infizierte.'});
 ob('bench',{n:'Werkbank',so:1,inn:1,hp:80,bd:{holz:20,stein:8},st:1,use:'bench',d:'Für bessere Waffen und Werkzeuge.'});
 ob('chest',{n:'Kiste',so:1,inn:1,hp:120,bd:{holz:14},st:1,box:'own',d:'Was hier liegt, verlierst du nie.'});
