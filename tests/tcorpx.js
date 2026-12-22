@@ -1,9 +1,0 @@
-const {chromium}=require('playwright');const C=require(process.argv[2]||'./corpus.js');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:390,height:780}});const errs=[];p.on('pageerror',e=>errs.push('ERR '+e.message));
-await p.goto('file:///home/user/quaxi/welt/index.html');await p.waitForTimeout(5000);await p.evaluate(()=>{QX_WORLD.closeMenu();document.getElementById('dNew').classList.remove('on');QX44.G.cur=1;QX44.G.money=400;window.QX_QBDRY=1;window.QX_INCHAT=999});
-const res=await p.evaluate(async C=>{const out=[];for(const [t,exp] of C){window.QX_QBTRACE=[];const LG=document.getElementById('log');[...LG.children].forEach(c=>{if(c.id!=='logH')c.remove()});const n0=LG.children.length;try{await QX_QB2.handle(t)}catch(e){out.push([t,exp,'EXC '+e.message,'',false]);continue}
- const tr=window.QX_QBTRACE.slice();const L=[...document.querySelectorAll('#log > *')].slice(n0).map(e=>e.textContent).filter(x=>/^Quaxi/.test(x)).join(' / ');
- const fb=tr[0]==='FALLBACK';const want=exp.split('|');let ok=false;
- for(const w of want){if(w==='SAY'){ok=!fb&&tr.length===0&&L.length>0}else{const parts=w.includes('>')?w.split('>'):w.split(',aktion:').map((x,i)=>i?'aktion:'+x:x);if(parts.length>1){ok=parts.every((pp,i)=>tr[i]&&tr[i].startsWith(pp))&&!fb}else{const [tool,arg]=w.split(':');ok=!fb&&tr.length>0&&tr[0].split(':')[0]===tool&&(!arg||tr[0].toLowerCase().includes(arg.toLowerCase()))}}if(ok)break}
- out.push([t,exp,tr.join(' ; '),L.slice(0,110),ok])}return out},C);
-let good=0;for(const [t,exp,tr,L,ok] of res){if(ok)good++;else console.log('✗ '+t+'  → erwartet '+exp+' | bekam: '+(tr||'-')+' | '+L)}
-console.log(`\nTREFFER ${good}/${res.length} = ${Math.round(good/res.length*100)}%`);console.log(errs.slice(0,5).join('\n')||'no errors');await b.close()})()

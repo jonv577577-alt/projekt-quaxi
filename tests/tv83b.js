@@ -1,6 +1,0 @@
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:390,height:780}});const errs=[];p.on('pageerror',e=>errs.push('ERR '+e.message));
-await p.addInitScript(()=>{localStorage.setItem('quaxiwelt2',JSON.stringify({xp:40,story:{seen:{intro:1},fund:0,fin:0},stats:{},inv:{},places:{village:1}}));const RD=Date;const off=(12-new RD().getHours())*3600e3;class D extends RD{constructor(...a){if(a.length)super(...a);else super(RD.now()+off)}static now(){return RD.now()+off}};window.Date=D});
-await p.goto('http://localhost:8767/index.html');await p.waitForTimeout(5000);await p.evaluate(()=>{QX_WORLD.closeMenu();document.getElementById('dNew').classList.remove('on')});
-await p.evaluate(()=>{QX_WORLD.frog.position.set(-40,0,-30)});await p.waitForTimeout(7000);if(process.argv[2])await p.evaluate(()=>{QX_V83.ball()});await p.waitForTimeout(1500);
-console.log(await p.evaluate(()=>{const W=QX_V83;return JSON.stringify(W.dbg?W.dbg():0)}));console.log(JSON.stringify(await p.evaluate(()=>{const W=QX_V83.WP;return {key:W.key,pos:W.pos&&[W.pos.x|0,W.pos.z|0],d:W.dist|0,goal:document.getElementById('goal').textContent}})));await p.screenshot({path:'v83_wp2.png'});
-console.log(errs.join('\n')||'no errors');await b.close()})()
