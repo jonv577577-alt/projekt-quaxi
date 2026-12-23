@@ -60,6 +60,7 @@ const I={
   mp:{n:'Ratterbüchse',r:2,k:'gun',dmg:16,cd:.13,rg:125,am:'kugel',sp:440,spr:.16,d:'Schießt rasend schnell. Frisst Kugeln.'},
   bogen:{n:'Bogen',k:'gun',dmg:19,cd:.62,rg:150,am:'pfeil',sp:260,d:'Leise. Braucht Pfeile.'},
   pistole:{n:'Rohrpistole',r:1,k:'gun',dmg:30,cd:.48,rg:165,am:'kugel',sp:420,d:'Selbst gebaut. Braucht Kugeln.'},
+  werfer:{n:'Granatwerfer',r:3,k:'gun',gr:1,dmg:120,cd:1.15,rg:190,am:'granate',sp:500,d:'Verschießt Granaten weit und genau. Halte Abstand zum Einschlag!'},
   donner:{n:'Donnerbüchse',r:3,k:'gun',dmg:23,cd:.85,rg:105,am:'kugel',sp:380,pel:6,d:'Sechs Geschosse auf einmal.'},
   pfeil:{n:'Pfeile',m:99,k:'mat',d:'Für den Bogen.'},
   kugel:{n:'Kugeln',m:99,k:'mat',r:1,d:'Für Schusswaffen.'},
@@ -215,6 +216,7 @@ const BUILDS=BGRUPPEN.flatMap(g=>g[1]);
 const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter. Auf dem Wasser: vergrößert dein Floß.'};
 
 const LOOT={
+  panzer:[5,6,[['granate',3,6,5],['metall',18,30,5],['teile',5,9,5],['kugel',25,45,4],['titan',5,9,3],['medkit',2,3,3],['spreng',1,2,2],['karab',1,1,1.2],['gewehr',1,1,1],['platten',1,1,1.2],['lauf',1,1,1],['schnell',1,1,1]]],
   fund:[2,3,[['skarte',1,1,.55],['dose',1,2,4],['stoff',2,5,4],['schrott',3,8,5],['wasser',1,1,2.5],['verband',1,2,3],['pfeil',4,9,2],['leder',1,3,2],['pulver',1,3,2],['kugel',3,8,1.6],['jod',1,1,1],['benzin',1,1,.7],['molo',1,1,.8],['krach',1,1,.8],['muetze',1,1,.5],['bauh',1,1,.4],['teile',1,1,.8],['saat',2,4,1]]],
   schatz:[5,6,[['gold',4,9,5],['teile',3,6,4],['kugel',16,30,4],['medkit',1,3,4],['metall',8,16,4],['schrott',14,26,4],['granate',2,3,2.5],['titan',3,6,2],['adren',1,2,2],['spreng',1,1,1],['visier',1,1,.8],['schnell',1,1,.7],['gewehr',1,1,.8],['mp',1,1,.7],['karab',1,1,.5],['platten',1,1,.45],['glut',1,1,.25],['blutaxt',1,1,.2]]],
   klinik:[2,3,[['verband',2,4,5],['medkit',1,1,2],['stoff',3,6,4],['jod',1,2,2],['wasser',1,2,2],['adren',1,1,.7],['schrott',3,6,2],['teile',1,1,.8]]],
@@ -348,6 +350,7 @@ ob('strahlf',{n:'Strahlendes Fass',so:1,inn:3,lt:[46,'#8fe05a'],pulse:1});
 ob('kuehlturm',{n:'Kühlturm',so:1,big:1});
 ob('labor',{n:'Laborschrank',so:1,inn:1,box:'labor'});
 ob('stahlt',{n:'Stahltresor',so:1,inn:0,use:'tresor',lt:[34,'#ff5a4a'],pulse:1});
+ob('pzwrack',{n:'Panzerwrack',so:1,inn:0,big:1,box:'panzer',once:1});
 ob('stahlo',{n:'Aufgesprengter Tresor',so:1,inn:0,box:'stahl',once:1});
 // Strom
 ob('akku',{n:'Stromkasten',so:1,inn:1,hp:260,bd:{metall:6,teile:3},st:1,el:1,use:'akku',d:'Speichert Strom und versorgt alles im Umkreis von 9 Feldern. Bau ihn zuerst.'});
@@ -358,6 +361,7 @@ ob('lampea',{n:'Lampe',so:1,inn:6,hp:80,bd:{metall:2,teile:1},st:1,el:1,lt:[128,
 ob('spule',{n:'Spulengeschütz',so:1,inn:3,hp:260,bd:{metall:14,teile:5},st:1,el:1,d:'Schießt Blitze, die auf einen zweiten Gegner überspringen. Braucht keine Kugeln, nur Strom.'});
 ob('ezaun',{n:'Elektrozaun',so:1,inn:1,hp:600,bd:{metall:3,teile:1},st:1,el:1,d:'Wer daraufschlägt, bekommt einen Stromschlag.'});
 // Überfälle
+MOB.spzr={n:'Spähpanzer',hp:900,dmg:26,sp:44,r:14,see:235,hv:1,big:1,fo:4,dr:[['schrott',1,16,26]]};
 MOB.sprenger={n:'Sprenger',hp:52,dmg:9,sp:40,r:5,atk:1.2,see:130,mensch:1,dr:[['pulver',1,3,5],['spreng',.3,1,1],['stoff',.5,1,3]]};
 MOB.chef={n:'Anführer',hp:260,dmg:11,sp:34,r:6,atk:2.2,see:165,rng:115,mensch:1,hv:1,dr:[['kugel',1,14,22],['medkit',1,1,1]]};
 ob('versteck',{n:'Versteck der Plünderer',so:1,inn:1,box:'own',lt:[40,'#ff9a42']});
