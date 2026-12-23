@@ -23,7 +23,7 @@ I.allerl={n:'Allerlei',m:5,k:'eat',f:30,w:10,h:4,d:'Sieht komisch aus, macht abe
 ob('herd',{n:'Kochherd',so:1,inn:1,hp:220,bd:{stein:16,schrott:12,metall:2},st:1,use:'koch',big:1,lt:[74,'#ff9a42'],d:'Vier Zutaten in den Topf: Jedes entdeckte Gericht gibt dir fünf Minuten lang einen Vorteil.'});
 let TOPF=[],topfT=0,mhT=0;
 const mahl=k=>P&&P.mahl&&P.mahl.t>0&&(P.mahl.k===k||P.mahl.k==='fest'||P.mahl.k==='see'&&(k==='tempo'||k==='atem'))?P.mahl.k==='fest'?.6:1:0;
-const mahlS=()=>(1+.2*mahl('kraft'))*(1+.12*runeN('kraft'))*tpZahl('aus');
+const mahlS=()=>(1+.2*mahl('kraft'))*(1+.1*anh('kraft'))*(1+.12*runeN('kraft'))*tpZahl('aus');
 const kocht=()=>{const c={};for(const z of TOPF)c[z]=(c[z]||0)+1;const n=Object.keys(c);return GER.find(g=>{const m=g[2],k=Object.keys(m);return k.length===n.length&&k.every(z=>m[z]===c[z])})||null};
 const topfDa=()=>{const c={};for(const z of TOPF)c[z]=(c[z]||0)+1;return Object.keys(c).every(z=>hab(z)>=c[z])};
 function kochen(){if(TOPF.length<2)return UI.toast('Leg mindestens zwei Zutaten in den Topf');if(!topfDa()){TOPF=[];return UI.toast('Dir fehlen Zutaten')}
@@ -38,7 +38,7 @@ function kochHTML(){TOPF=TOPF.filter((z,i)=>hab(z)>TOPF.slice(0,i).filter(q=>q==
   <section><h3>Kochbuch <small>${Object.keys(kb).length} von ${GER.length}</small></h3><div class="list">${GER.map(q=>kb[q[0]]?`<button class="rec${Object.keys(q[2]).every(z=>hab(z)>=q[2][z])?'':' off'}" data-a="krez:${q[0]}" style="--r:${RAR[I[q[0]].r]}">${pic(q[0],'l')}<span><b>${q[1]}</b><small>${MAHL[q[3]]}</small></span><span class="cost">${UI.cost(q[2])}</span></button>`:`<div class="rec unb">${pic(q[0],'l dunkel')}<span><b>???</b><small>${q[7]}</small></span></div>`).join('')}</div></section></div>`}
 // Wirkung beim Essen und Ablauf
 function mahlEssen(i){const d=I[i];if(!d.mahl)return;P.mahl={k:d.mahl,g:i,t:d.mahl==='fest'?420:300};SND.fx('heal');num(P.x,P.y-24,d.n,'#ffcf5a');say(MAHL[d.mahl])}
-function kuecheTakt(dt){if(P.mahl){P.mahl.t-=dt;if(P.mahl.t<=0){say('Die Wirkung vom Essen ist vorbei');P.mahl=null}else if(mahl('heil')&&P.hp>0&&P.hp<100){P.hp=Math.min(100,P.hp+dt*1.3*mahl('heil'));UI.bars=1}}
+function kuecheTakt(dt){anhTakt(dt);if(P.mahl){P.mahl.t-=dt;if(P.mahl.t<=0){say('Die Wirkung vom Essen ist vorbei');P.mahl=null}else if(mahl('heil')&&P.hp>0&&P.hp<100){P.hp=Math.min(100,P.hp+dt*1.3*mahl('heil'));UI.bars=1}}
   topfT=Math.max(0,topfT-dt);if((mhT-=dt)<=0){mhT=.28;for(const i of Z.live||[])if(Z.o[i]===OID.herd){const x=i%Z.w*T+8,y=(i/Z.w|0)*T;if(Math.abs(x-P.x)<200&&Math.abs(y-P.y)<200)FX.push({x:x-3+Math.random()*7,y:y-17,vx:Math.random()*4-2,vy:-11,c:['#e8eef0','#c9d3d6','#aeb9bd'][Math.random()*3|0],l:1.1+topfT,z:2,sm:1})}}}
 const mahlChip=()=>P.mahl&&P.mahl.t>0?`<i class="y">${I[P.mahl.g].n} ${Math.floor(P.mahl.t/60)}:${String(Math.floor(P.mahl.t%60)).padStart(2,'0')}</i>`:'';
 // ---------- Bilder ----------

@@ -98,7 +98,7 @@ const REN={cv:null,x:null,lc:null,ch:new Map(),q:new Set(),cx:0,cy:0,map:null,t:
         if(!d.stab){const c=d.burn?['#ff7a2e','#ffb545','#ffe9b0']:d.leech?['#a8232a','#ff5a4a','#ffd0b0']:['#9fb0c0','#e8eef0','#ffffff'];for(let k=0;k<22;k++){const b=base-1.25+Math.max(0,q-.034*k)*2.5,n=k<3?4:k<9?3:k<16?2:1;X.globalAlpha=(1-k/22)*.85;X.fillStyle=c[k<4?2:k<11?1:0];for(let u=0;u<n;u++)X.fillRect(x+Math.cos(b)*(20-u*1.6)|0,y-6+Math.sin(b)*(18-u*1.6)|0,1,1)}X.globalAlpha=1}}
       else if(gun&&P.shot&&P.sw>0){an=base;r=7}else{an=P.dir===3?Math.PI-.5:P.dir===1?-.9:.35;r=7}
       X.save();X.translate(Math.round(x+Math.cos(an)*r),Math.round(y-8+Math.sin(an)*r*.8));if(gun){if(Math.cos(an)<0){X.scale(-1,1);X.rotate(-(an-Math.PI))}else X.rotate(an)}else X.rotate(an+Math.PI/4);X.drawImage(IC[id],-8,-9,16,16);X.restore()};
-    if(back)h();if(!P.mov&&P.sw<=0&&Math.sin(this.t*2.6)>.2){X.drawImage(s,0,27,28,12,x-14,y-7,28,12);X.drawImage(s,0,0,28,27,x-14,y-33,28,27)}else X.drawImage(s,x-14,y-34);if(!back)h();X.globalAlpha=1},
+    if(back)h();if(!P.mov&&P.sw<=0&&Math.sin(this.t*2.6)>.2){X.drawImage(s,0,27,28,12,x-14,y-7,28,12);X.drawImage(s,0,0,28,27,x-14,y-33,28,27)}else X.drawImage(s,x-14,y-34);anhMal(X,x,y);if(!back)h();X.globalAlpha=1},
   // ---------- Gras: neigt sich im Wind und weicht Figuren aus ----------
   grass(X,L,ox,oy,x0,x1,y0,y1){const A=[];if(!dead)A.push(P);for(const e of E)if(A.length<12&&e.x>ox-10&&e.x<ox+this.vw+10)A.push(e);const wi=.6+this.rn*.8;
     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=y*Z.w+x,g=Z.g[i];if(g>1)continue;const o=O[Z.o[i]];if(o&&(o.st||o.wall||o.box||o.use))continue;const h=hash(x,y,91),n=Math.min(3-this.spar,h<.3?0:h<.62?1:h<.86?2:3);
