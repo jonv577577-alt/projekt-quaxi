@@ -76,7 +76,7 @@ const REN={cv:null,x:null,lc:null,ch:new Map(),q:new Set(),cx:0,cy:0,map:null,t:
   al:1,
   ring(X,x,y,a,b){const h=b*.8;for(let j=-h|0;j<=h;j++){const w=b*Math.sqrt(Math.max(0,1-(j/h)**2))|0,v=a*Math.sqrt(Math.max(0,1-(j/(a*.8))**2))|0;if(v>0){X.fillRect(x-w|0,y+j|0,w-v,1);X.fillRect(x+v|0,y+j|0,w-v,1)}else X.fillRect(x-w|0,y+j|0,w*2,1)}},
   disc(X,x,y,rx,ry){for(let j=-ry|0;j<=ry;j+=1){const w=rx*Math.sqrt(Math.max(0,1-(j/ry)**2))|0;X.fillRect(x-w|0,y+j|0,w*2,1)}},
-  obj(X,o,i,x,y,ox,oy,Q=Z){const v=SP[o.id];if(!v)return;const n=Q.o&&o.tepp?teppMaske(Q,o,i):Q.o&&o.win?fensterArt(Q,i):o.tepp||o.win?0:v.length>1?Math.floor(hash(x,y,5)*v.length):0,s=v[n];let px=x*16+8-(s.width>>1)-ox,py=y*16+16-s.height-oy+(o.wall||o.offen?0:o.big||o.id==='bunker'?4:2);if(px>this.vw||py>this.vh||px+s.width<0||py+s.height<0)return;
+  obj(X,o,i,x,y,ox,oy,Q=Z){const v=SP[o.id];if(!v)return;const n=Q.o&&(o.tepp||o.zau)?teppMaske(Q,o,i):Q.o&&o.win?fensterArt(Q,i):o.tepp||o.win||o.zau?0:v.length>1?Math.floor(hash(x,y,5)*v.length):0,s=v[n];let px=x*16+8-(s.width>>1)-ox,py=y*16+16-s.height-oy+(o.wall||o.offen?0:o.big||o.id==='bunker'?4:2);if(px>this.vw||py>this.vh||px+s.width<0||py+s.height<0)return;
     if(!o.wall&&!o.st&&!o.box&&!o.use){px+=(hash(x,y,7)*5|0)-2}
     if(o.npc&&(this.t*1.1+x*.7)%2<1){X.drawImage(s,0,0,s.width,s.height-14,px,py+1,s.width,s.height-14);X.drawImage(s,0,s.height-14,s.width,14,px,py+s.height-14,s.width,14);return}const w=WOB[i];if(w)px+=Math.round(Math.sin(w*60)*1.6);
     let a=1;if(o.big&&o.id!=='mast'&&P.y<y*16+10&&P.y>y*16+20-s.height&&Math.abs(P.x-x*16-8)<20)a=.45;if((o.wall||o.offen)&&P.y<y*16+2&&P.y>y*16-19&&Math.abs(P.x-x*16-8)<21)a=.42;if(Q!==Z||S.fz)a=this.al<1?this.al:(o.wall&&Q===zone(S.fz||0)?a:1);X.globalAlpha=a;

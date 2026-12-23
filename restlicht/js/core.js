@@ -215,7 +215,7 @@ ob('stall',{n:'Hühnerstall',so:1,inn:1,hp:160,bd:{holz:18,stoff:4},st:1,box:'ow
 ob('beetx',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet'});
 ob('beetxr',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet'});
 ob('pritsche',{n:'Pritsche',so:1,inn:2,hp:140,bd:{holz:12,stoff:8},st:1,use:'leute',d:'Schlafplatz für einen Überlebenden. Wer hier wohnt, arbeitet für deine Basis.'});
-const BGRUPPEN=[['Leben und Herstellen',['fire','herd','bench','ofen','bench2','chest','bed','bed2','tonne','beet','stall']],['Überlebende',['pritsche']],['Haus',['wall1','wall2','wall3','fenster','stair','floor']],['Möbel und Deko',['tisch','stuhl','sofa','regal','teppr','teppb','topf','kerze','kamin','troph','radio']],['Türen',['door','btuer','gtor','stuer']],['Verteidigung',['torch','spike','mine','turret']],['Strom',['akku','windrad','solar','lampe','ezaun','spule']],['Floß und Meer',['floss','segel','netz','destille']]];
+const BGRUPPEN=[['Leben und Herstellen',['fire','herd','bench','ofen','bench2','chest','bed','bed2','tonne','beet','stall']],['Überlebende',['pritsche']],['Haus',['wall1','wall2','wall3','fenster','stair','floor']],['Möbel und Deko',['tisch','stuhl','sofa','regal','teppr','teppb','topf','kerze','kamin','troph','radio']],['Draußen',['kweg','zaunh','blumb','laternb','brunnenb']],['Türen',['door','btuer','gtor','stuer']],['Verteidigung',['torch','spike','mine','turret']],['Strom',['akku','windrad','solar','lampe','ezaun','spule']],['Floß und Meer',['floss','segel','netz','destille']]];
 const BUILDS=BGRUPPEN.flatMap(g=>g[1]);
 const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter. Auf dem Wasser: vergrößert dein Floß.'};
 

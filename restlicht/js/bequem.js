@@ -17,7 +17,7 @@ function legRein(l,e){const m=cap(e.i);for(const o of l)if(o.i===e.i&&o.q<m){con
 function einsortieren(){const L=nahLager(),mun=new Set(P.inv.filter(e=>e&&I[e.i].k==='gun').map(e=>I[e.i].am));let n=0;for(let s=5;s<P.inv.length;s++){const e=P.inv[s];if(!e||KEY(e.i)||mun.has(e.i)||(I[e.i].k==='eat'&&I[e.i].h>0))continue;const v=e.q;for(const l of L)if(e.q&&l.some(o=>o.i===e.i))legRein(l,e);n+=v-e.q;if(!e.q)P.inv[s]=null}return n}
 // ---------- Filter ----------
 const CFI=[['','Alles'],['ja','Machbar'],['w','Waffen'],['k','Kleidung'],['e','Versorgung'],['m','Material']],CFK={wep:'w',gun:'w',tool:'w',wurf:'w',aufs:'w',arm:'k',kl:'k',bag:'k',eat:'e',flasche:'e',rod:'e'};
-const BFI=[['','Alles'],['ja','Machbar'],['b','Basis'],['h','Haus'],['o','Möbel'],['a','Abwehr'],['s','Strom'],['f','Floß']],BFG=['b','b','h','o','h','a','s','f'];
+const BFI=[['','Alles'],['ja','Machbar'],['b','Basis'],['h','Haus'],['o','Möbel'],['a','Abwehr'],['s','Strom'],['f','Floß']],BFG=['b','b','h','o','o','h','a','s','f'];
 const filt={craft:'',build:''};
 const chips=p=>`<div class="chips">${(p==='craft'?CFI:BFI).map(([k,n])=>`<button data-a="fil:${k}" class="${filt[p]===k?'on':''}">${n}</button>`).join('')}</div>`;
 const cGut=(r,nah)=>{const f=filt.craft;return!f||(f==='ja'?nah&&(gelernt(r)?can(r.c):hab('schrott')>=r.bp):(CFK[I[r.o].k]||'m')===f)};
