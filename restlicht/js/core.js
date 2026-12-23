@@ -41,6 +41,8 @@ const I={
   wasser:{n:'Trinkwasser',m:10,k:'eat',f:0,w:45,back:'flasche',d:'Löscht den Durst.'},
   flasche:{n:'Leere Flasche',m:10,k:'mat',d:'Am Wasser auffüllen.'},
   verband:{n:'Verband',m:20,k:'eat',f:0,w:0,h:35,d:'Heilt 35 Leben.'},
+  adren:{n:'Adrenalin',m:3,k:'eat',r:2,f:0,w:0,d:'25 Sekunden lang schneller, stärker und nie außer Atem. Danach bist du erschöpft.'},
+  serum:{n:'Serum',m:3,k:'eat',r:3,f:0,w:0,d:'Drei Minuten lang heilst du von selbst, blutest nicht und wirst nicht krank.'},
   medkit:{kur:1,n:'Notfallkoffer',m:5,k:'eat',r:1,f:0,w:0,h:100,d:'Heilt komplett.'},
   axt:{n:'Steinaxt',k:'tool',tool:'axe',pw:2,dmg:9,cd:.5,rg:21,d:'Fällt Bäume doppelt so schnell.'},
   hacke:{n:'Steinhacke',k:'tool',tool:'pick',pw:2,dmg:9,cd:.52,rg:21,d:'Für Felsen und Wracks.'},
@@ -127,7 +129,7 @@ const REC=[
   {o:'angel',c:{holz:8,stoff:3},s:0},{o:'bfisch',c:{fisch:1},s:2},{o:'harpune',c:{schrott:14,holz:8,leder:2},s:1},{o:'mantel',c:{fell:8,stoff:10},s:1},
   {o:'thacke',c:{titan:8,holz:6},s:1},{o:'taxt',c:{titan:8,holz:6},s:1},{o:'titanp',c:{titan:18,fell:4,stoff:8},s:1},{o:'obsk',c:{obsidian:10,titan:4,leder:2},s:1},
   {o:'schutz',c:{stoff:16,leder:3,schrott:10},s:1},
-  {o:'granate',q:2,c:{metall:3,pulver:5},s:3,bp:25},{o:'spreng',c:{pulver:10,metall:6,stoff:3},s:3,bp:25},{o:'jod',q:2,c:{pilz:3,schrott:2},s:3,bp:15},{o:'karab',c:{metall:18,holz:8,leder:2},s:3,bp:60},{o:'platten',c:{metall:24,leder:4,stoff:6},s:3,bp:60},{o:'kugel',q:14,c:{metall:2,pulver:3},s:3,bp:30},{o:'medkit',q:2,c:{verband:3,stoff:4,pilz:3},s:3,bp:30},
+  {o:'adren',c:{jod:1,pilz:4,pulver:2},s:3,bp:30},{o:'granate',q:2,c:{metall:3,pulver:5},s:3,bp:25},{o:'spreng',c:{pulver:10,metall:6,stoff:3},s:3,bp:25},{o:'jod',q:2,c:{pilz:3,schrott:2},s:3,bp:15},{o:'karab',c:{metall:18,holz:8,leder:2},s:3,bp:60},{o:'platten',c:{metall:24,leder:4,stoff:6},s:3,bp:60},{o:'kugel',q:14,c:{metall:2,pulver:3},s:3,bp:30},{o:'medkit',q:2,c:{verband:3,stoff:4,pilz:3},s:3,bp:30},
   {o:'spiegel',c:{ei:2},s:2},{o:'brot',c:{weizen:3},s:2},{o:'kuchen',c:{weizen:4,ei:2,beere:4},s:2},{o:'stirn',c:{kristall:2,metall:4,leder:2},s:1},{o:'teile',c:{gold:2,metall:2},s:3},
   {o:'schiene',c:{holz:4,stoff:3},s:0},{o:'jeans',c:{stoff:9},s:1},{o:'muetze',c:{stoff:6},s:1},{o:'regen',c:{stoff:12,leder:3},s:1},{o:'lederh',c:{leder:8,stoff:4},s:1},{o:'stiefel',c:{leder:6,stoff:2},s:1},{o:'fellm',c:{fell:4,stoff:2},s:1},{o:'mhelm',c:{metall:8,stoff:4,leder:2},s:3,bp:35},{o:'visier',c:{metall:8,teile:2,flasche:2},s:3,bp:30},{o:'lauf',c:{metall:16,schrott:10},s:3,bp:40},{o:'schnell',c:{metall:8,teile:3},s:3,bp:40},{o:'daempf',c:{metall:8,stoff:6,schrott:8},s:3,bp:30}
 ];
@@ -210,6 +212,8 @@ const BUILDS=BGRUPPEN.flatMap(g=>g[1]);
 const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter. Auf dem Wasser: vergrößert dein Floß.'};
 
 const LOOT={
+  klinik:[2,3,[['verband',2,4,5],['medkit',1,1,2],['stoff',3,6,4],['jod',1,2,2],['wasser',1,2,2],['adren',1,1,.7],['schrott',3,6,2],['teile',1,1,.8]]],
+  apotheke:[4,5,[['serum',1,2,5],['adren',2,3,5],['medkit',2,3,4],['jod',2,4,3],['teile',3,5,2],['verband',5,8,3]]],
   hoehle:[2,3,[['kohle',5,10,4],['schrott',6,12,4],['pulver',3,7,3],['gold',2,4,1.4],['verband',1,2,2],['ehacke',1,1,.5],['bauh',1,1,.8],['dose',1,2,2],['teile',1,2,1]]],
   hnest:[4,5,[['gold',6,12,5],['kristall',3,6,4],['titan',4,8,2],['medkit',1,2,3],['teile',3,6,3],['stachel',1,1,1.2]]],
   heli:[3,5,[['granate',2,3,2.5],['mhelm',1,1,3],['kampfh',1,1,3],['kampfst',1,1,3],['kugel',18,34,5],['medkit',1,2,4],['pulver',5,9,3],['teile',2,5,3],['karab',1,1,.5],['gewehr',1,1,.6],['mp',1,1,.6],['visier',1,1,.8],['lauf',1,1,.6],['daempf',1,1,.7],['schnell',1,1,.6],['platten',1,1,.35]]],
@@ -239,6 +243,7 @@ const MOB={
   heuler:{n:'Heuler',hp:36,dmg:8,sp:36,r:5,atk:1.2,see:150,dr:[['stoff',.6,1,2],['verband',.3,1,1]]},
   blaeh:{n:'Aufgeblähter',hp:85,dmg:12,sp:23,r:7,atk:1.6,see:120,hv:1,dr:[['pulver',.8,2,4]]},
   schild:{n:'Gepanzerter',hp:62,dmg:14,sp:27,r:6,atk:1.3,see:125,hv:1,dr:[['metall',.5,1,2],['schrott',1,3,6],['kugel',.5,3,6]]},
+  arzt:{n:'Oberarzt',hp:240,dmg:13,sp:26,r:6,atk:1.7,see:260,rng:100,hv:1,dr:[['serum',1,1,1],['medkit',1,1,1],['stoff',1,3,6]]},
   schlurf:{n:'Schlurfer',hp:32,dmg:9,sp:25,r:5,atk:1.1,see:92,dr:[['stoff',.28,1,2],['dose',.05,1,1]]},
   renner:{n:'Renner',hp:24,dmg:8,sp:60,r:5,atk:.8,see:125,dr:[['stoff',.25,1,2],['schrott',.25,1,3]]},
   speier:{n:'Speier',hp:38,dmg:10,sp:28,r:6,atk:2.1,see:125,rng:88,dr:[['pulver',.5,1,2],['verband',.15,1,1]]},
@@ -297,6 +302,16 @@ ob('lagerf',{n:'Lagerfeuer',so:1,inn:3,lt:[80,'#ff9a42']});
 ob('ofen',{n:'Ofen',so:1,inn:1,hp:260,bd:{stein:22,holz:10,schrott:4},st:1,box:'own',d:'Schmilzt Metallerz mit Holz zu Metall. Arbeitet weiter, wenn du weg bist oder schläfst.'});
 ob('ofena',{n:'Ofen',so:1,inn:1,hp:260,bd:{stein:22,holz:10,schrott:4},st:1,box:'own',lt:[76,'#ff9a42']});
 ob('bench2',{n:'Werkbank Stufe 2',so:1,inn:1,hp:200,bd:{holz:20,schrott:16,metall:8},st:1,use:'bench2',d:'Hier erforschst du Baupläne und baust die stärksten Sachen. Kann auch alles, was die einfache Werkbank kann.'});
+ob('kwand',{n:'Krankenhauswand',so:1,wall:1,opq:1});
+ob('kltuer',{n:'Apothekentür',so:1,wall:1,opq:1,use:'kltuer'});
+ob('medsch',{n:'Medizinschrank',so:1,inn:1,box:'klinik'});
+ob('apoth',{n:'Apotheke',so:1,inn:0,box:'apotheke',once:1,lt:[44,'#5fe0d0']});
+ob('kbett',{n:'Krankenbett',so:1,inn:1,hp:10,tl:'pick',dr:[['stoff',2,4],['schrott',1,3]],re:4});
+ob('notstrom',{n:'Notstromgerät',so:1,inn:0,use:'notstrom'});
+ob('notstroma',{n:'Notstromgerät',so:1,inn:0,use:'notstrom',lt:[60,'#ffcf7a']});
+ob('neon',{n:'Lampe',so:1,inn:5});
+ob('neona',{n:'Lampe',so:1,inn:5,lt:[96,'#d8fbff']});
+ob('krankenw',{n:'Krankenwagen',so:1,big:1});
 ob('mine',{n:'Landmine',hp:30,bd:{metall:2,pulver:3},st:1,flat:1,d:'Explodiert unter dem ersten Gegner und trifft alle rundherum. Dir tut sie nichts.'});
 ob('verwerter',{n:'Verwerter',so:1,inn:0,use:'verw'});
 ob('strahlf',{n:'Strahlendes Fass',so:1,inn:3,lt:[46,'#8fe05a'],pulse:1});
