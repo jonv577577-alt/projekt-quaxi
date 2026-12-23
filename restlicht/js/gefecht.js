@@ -23,7 +23,7 @@ function ausweichen(){if(!gefahrNah())return;LUPE=.42;KRZ=2.4;P.stam=Math.min(10
 // Zeitlupe in echter Zeit gemessen
 function lupe(dt){if(LUPE<=0)return dt;LUPE-=dt;return dt*.32}
 // ---------- Schusswaffen ----------
-const magK=w=>MAGA[w.id]?MAGA[w.id][0]:0,magDa=w=>{const k=magK(w);return k?Math.min(k,(P.mg||{})[w.id]??k,cnt(w.am)):0};
+const magK=w=>MAGA[w.id]?Math.round(MAGA[w.id][0]*(aufHat(w.id,'magazin')?1.5:1)):0,magDa=w=>{const k=magK(w);return k?Math.min(k,(P.mg||{})[w.id]??k,cnt(w.am)):0};
 function nachladen(w){const k=magK(w);if(!k||NLAD||magDa(w)>=Math.min(k,cnt(w.am)))return;const T=MAGA[w.id][1]*((S.aufs||{})[w.id]||[]).reduce((a,x)=>x==='schnell'?a*.8:a,1);NLAD={id:w.id,t:0,T};SND.fx('lade1')}
 // Beim Laden schlägt man in der Nähe mit der Nahkampfwaffe zu
 function laedt(w){if(!magK(w))return false;if(NLAD&&NLAD.id===w.id)return true;if(magDa(w)<=0){nachladen(w);return !!NLAD}return false}
@@ -43,7 +43,7 @@ function gefechtTakt(dt){nalKnopf();if(gfG!==S.gid){gfG=S.gid;KOM={n:0,t:-9};KRZ
   if(NLAD){if(w.id!==NLAD.id||cnt(w.am)<=0)NLAD=null;else if((NLAD.t+=dt)>=NLAD.T){(P.mg=P.mg||{})[w.id]=Math.min(magK(w),cnt(w.am));NLAD=null;SND.fx('lade2');UI.dirty=1}}
   else if(gun&&magK(w)&&S.play-letzS>5&&magDa(w)<Math.min(magK(w),cnt(w.am))&&!E.some(e=>e.st==='chase'&&e.hp>0&&!e.m.prey&&hyp(e.x-P.x,e.y-P.y)<170))nachladen(w);
   if(gun&&!w.gr&&!dead){ZIEL.t-=dt;if(ZIEL.t<=0){ZIEL.t=.1;const e=nearestMob(w.rg,1);if(e!==ZIEL.e){ZIEL.e=e;ZIEL.q=0}}if(ZIEL.e&&ZIEL.e.hp<=0){ZIEL.e=null;ZIEL.q=0}
-    const v=ZIEL.q;if(P.mov||NLAD||P.roll>0)ZIEL.q=Math.max(0,ZIEL.q-dt*2.5);else if(ZIEL.e)ZIEL.q=Math.min(1,ZIEL.q+dt/(w.spr&&w.spr<.04?.5:.7));
+    const v=ZIEL.q;if(P.mov||NLAD||P.roll>0)ZIEL.q=Math.max(0,ZIEL.q-dt*2.5);else if(ZIEL.e)ZIEL.q=Math.min(1,ZIEL.q+dt*(ZIELN.on?1.7:1)/(w.spr&&w.spr<.04?.5:.7));
     if(ZIEL.e&&!ZIEL.e.m.prey&&!(S.gfT&2)&&S.st.kill>2){S.gfT=(S.gfT||0)|2;UI.toast('Bleib stehen, bis der Rahmen golden ist: Das trifft viel härter')}if(v<1&&ZIEL.q>=1)SND.fx('ziel');if(zielt())face(ZIEL.e.x-P.x,ZIEL.e.y-P.y)}
   else{ZIEL.e=null;ZIEL.q=0}
   for(const d of DEAD)if(d.vx&&Math.abs(d.vx)+Math.abs(d.vy)>8&&(d.z||0)===S.fz){const x=d.x+d.vx*dt,y=d.y+d.vy*dt;if(boxHit(x,y,4)){d.vx=d.vy=0;continue}d.x=x;d.y=y;const k=Math.pow(.012,dt);d.vx*=k;d.vy*=k}}

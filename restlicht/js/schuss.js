@@ -24,14 +24,14 @@ function huelse(E3,w){const g=M3.huelg||(M3.huelg=(()=>{const N=new Netz();N.roh
   if(!h.visible){SCH.n=this.hn;return}h.rotation.y+=SCH.sx*1.1;h.rotation.z-=SCH.sx*.9;h.position.x-=SCH.sx*.28;h.position.y-=SCH.sy*.35;h.rotation.x-=SCH.sy*.5;
   // Feder: schlägt hart aus und kommt weich zurück
   const fed=(x,v,k,c)=>{for(let i=0;i<3;i++){const s=q/3;SCH[v]+=(-k*SCH[x]-c*SCH[v])*s;SCH[x]+=SCH[v]*s}};
-  if(w&&(this.hn||0)!==SCH.n&&this.hs3){SCH.vz+=w.r;SCH.vp+=w.p;SCH.vr+=(Math.random()-.5)*w.p*.7;SCH.vc+=w.k;SCH.seit=0;if(w.f&&!(weapon().leise)){SCH.feu=.05;SCH.fr=Math.random()*TAU;SCH.fg=.8+Math.random()*.45}if(w.h)SCH.offen.push(w.h)}SCH.n=this.hn||0;SCH.seit+=q;
+  if(w&&(this.hn||0)!==SCH.n&&this.hs3){const br=(aufHat(id,'bremse')?.5:1)*(ZIELN.on?.75:1);SCH.vz+=w.r*br;SCH.vp+=w.p*br;SCH.vr+=(Math.random()-.5)*w.p*.7*br;SCH.vc+=w.k*br;SCH.seit=0;if(w.f&&!(weapon().leise)){SCH.feu=.05;SCH.fr=Math.random()*TAU;SCH.fg=.8+Math.random()*.45}if(w.h)SCH.offen.push(w.h)}SCH.n=this.hn||0;SCH.seit+=q;
   fed('z','vz',210,20);fed('p','vp',190,19);fed('ro','vr',190,17);fed('c','vc',240,24);
   SCH.offen=SCH.offen.map(t=>t-q).filter(t=>{if(t<=0&&w)huelse(this,w);return t>0});
   this.k.rotation.x+=SCH.c;this.k.rotation.z+=SCH.ro*.05;
   if(!w){SCH.a=0;return}
   // Anlegen: Visier in die Bildmitte
-  const lt=NLAD&&NLAD.id===id?NLAD.t/NLAD.T:-1,an=lt<0&&ZIEL.e&&(zielt()||SCH.seit<.4)?1:0;SCH.a+=(an-SCH.a)*(1-Math.exp(-q*(an?11:7)));const A=id==='bogen'?0:SCH.a*SCH.a*(3-2*SCH.a);
-  if(A>.001){const e=h.matrix.elements,V3=SCH.V||(SCH.V=new THREE.Vector3());h.rotation.y-=.05*A;h.rotation.x-=.03*A;h.updateMatrix();V3.set(0,w.s,-.1).applyMatrix4(o.W).applyMatrix4(h.matrix);h.position.x-=V3.x*A;h.position.y+=(-.042-V3.y)*A;h.position.z+=.03*A}
+  const lt=NLAD&&NLAD.id===id?NLAD.t/NLAD.T:-1,an=lt<0&&(ZIELN.on||ZIEL.e&&(zielt()||SCH.seit<.4))?1:0;SCH.a+=(an-SCH.a)*(1-Math.exp(-q*(an?11:7)));const A=id==='bogen'?0:SCH.a*SCH.a*(3-2*SCH.a);
+  if(A>.001){const e=h.matrix.elements,V3=SCH.V||(SCH.V=new THREE.Vector3());h.rotation.y-=.05*A;h.rotation.x-=.03*A;h.updateMatrix();V3.set(0,visH(w,id),-.1).applyMatrix4(o.W).applyMatrix4(h.matrix);h.position.x-=V3.x*A;h.position.y+=((ZIELN.q>.05?-.042*(1-ZIELN.q)-(optik(id)?0:.012)*ZIELN.q:-.042)-V3.y)*A;h.position.z+=.03*A}
   const st=SCH.a*.35;h.position.z+=SCH.z*(1-st*.4);h.position.y+=SCH.p*.05;h.rotation.x+=SCH.p*(1-st);h.rotation.z+=SCH.ro*.5;
   // Drehpunkt ist die Schulter: beim Hochschlagen nicht nach oben wandern
   h.position.y-=Math.sin(SCH.p*(1-st))*.36;
