@@ -24,9 +24,9 @@ function nachbau(){if(S.wo||!S.over||S.over.kw)return;const z=S.over,W=z.w,r=RNG
   for(const[a,b]of[[2,4],[-6,4],[5,5],[-1,6],[3,-6]])put(a,b,'strahlf');for(const[a,b]of[[-7,6],[7,6],[1,-7]])put(a,b,'mil');put(-3,4,'car');put(5,7,'barrel');put(-5,6,'sandbag');put(-4,6,'sandbag');put(0,3,'sign');
   z.poi.push({k:'kraft',x:X,y:Y,r:11,n:'Kraftwerk'})}
 // Neue Ziele kommen vor dem Meer. Wer schon weiter ist, springt einmal zurück, und Erledigtes wird still übersprungen.
-function zielUmzug(){if((S.qv||0)>=12)return;if((S.qv||0)<3&&(S.q>12||(S.qv>=1&&S.q>=12))){S.q=12;while(S.q<Q12.length){const[a,b]=Q12[S.q][1]();if(a<b)break;S.q++}}
+function zielUmzug(){if((S.qv||0)>=13)return;if((S.qv||0)<3&&(S.q>12||(S.qv>=1&&S.q>=12))){S.q=12;while(S.q<Q12.length){const[a,b]=Q12[S.q][1]();if(a<b)break;S.q++}}
   // Erledigtes nach Namen merken, vorn anfangen und still überspringen
-  const alt=(S.qv||0)<4?Q12:S.qv<5?Q13:S.qv<6?Q14:S.qv<7?Q15:S.qv<8?Q16:S.qv<9?Q17:S.qv<10?Q18:S.qv<11?Q19:Q20;if(S.q>6){const z=S.zd=[...new Set([...(S.zd||[]),...alt.slice(0,S.q).map(q=>q[0])])];S.q=0;while(S.q<Q.length){if(!z.includes(Q[S.q][0])){const[a,b]=Q[S.q][1]();if(a<b)break}S.q++}}S.qv=12}
+  const alt=(S.qv||0)<4?Q12:S.qv<5?Q13:S.qv<6?Q14:S.qv<7?Q15:S.qv<8?Q16:S.qv<9?Q17:S.qv<10?Q18:S.qv<11?Q19:S.qv<12?Q20:Q21;if(S.q>6){const z=S.zd=[...new Set([...(S.zd||[]),...alt.slice(0,S.q).map(q=>q[0])])];S.q=0;while(S.q<Q.length){if(!z.includes(Q[S.q][0])){const[a,b]=Q[S.q][1]();if(a<b)break}S.q++}}S.qv=13}
 
 // ---------- Strahlung ----------
 let radT=0;

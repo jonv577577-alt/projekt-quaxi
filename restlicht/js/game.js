@@ -230,7 +230,6 @@ Q.splice(nach('Baue die Werkbank Stufe 2'),0,['Bau einen Aufsatz an eine Waffe',
 // Offene Ziele der Reihe nach. S.zw: vom Spieler gewähltes Ziel, S.zd: außer der Reihe erledigt
 const offenQ=n=>{const l=[];for(let k=S.q;k<Q.length&&l.length<n;k++){if((S.zd||[]).includes(Q[k][0]))continue;const[a,b]=Q[k][1]();if(a<b||k===S.q)l.push(Q[k])}return l};
 const wahlQ=()=>S.zw&&Q.find((q,k)=>q[0]===S.zw&&k>=S.q&&!(S.zd||[]).includes(q[0]));
-function zielHTML(){const c=curQ(),l=offenQ(8);return UI.head('Ziele')+`<p class="dim">${S.q>=Q.length?'Alle Ziele geschafft!':'Tippe an, was du als Nächstes machen willst. Der Pfeil zeigt dir den Weg.'}</p><div class="list">`+l.map(q=>{const[a,b]=q[1]();return`<button class="rec" data-a="ziel:${Q.indexOf(q)}"${q===c?' style="--r:#ff9a42"':''}><span><b>${q[0]}${b>1?' '+Math.min(a,b)+'/'+b:''}</b><small>${q===c?'Dein jetziges Ziel. ':''}${q[2]}</small></span></button>`}).join('')+'</div>'}
 // Fassung 14
 const Q13=Q.slice();
 {const nach=t=>Q.findIndex(q=>q[0].startsWith(t))+1;Q.splice(nach('Repariere den'),0,['Trag etwas an Kopf, Beinen und Füßen',()=>[S.st.kleid||0,3],'In Schränken, vom Militär oder selbst gemacht'],['Plündere eine Absturzstelle',()=>[S.st.heli||0,1],'Alle vier Tage stürzt ein Hubschrauber ab'])}
@@ -259,7 +258,7 @@ Q.splice(Q.findIndex(q=>q[0].startsWith('Baue eine Treppe'))+1,0,['Mach dein Zuh
 const Q20=Q.slice();
 Q.splice(Q.findIndex(q=>q[0].startsWith('Besiege die Brutmutter'))+1,0,['Zerstöre den Spähpanzer',()=>[S.st.panz||0,1],'Er fährt ab Tag 4 am Militärlager Streife. Nimm Granaten mit','camp']);
 function curQ(){const w=wahlQ();if(w)return w;if(S.q<Q.length)return Q[S.q];return['Bunker Stufe '+S.lvl+' räumen und Funkmast verstärken',()=>[cnt('kern')?1:0,2],'Jede Stufe wird härter',cnt('kern')?'mast':'bunker']}
-function quest(){UI.dirty=1;let n=0;const w=wahlQ();if(!w)S.zw=null;else if(w!==Q[S.q]){const[a,b]=w[1]();if(a>=b){(S.zd=S.zd||[]).push(w[0]);S.zw=null;SND.fx('quest');UI.done(w[0])}}while(S.q<Q.length&&n++<60){if(S.zd&&S.zd.includes(Q[S.q][0])){S.q++;continue}const[a,b]=Q[S.q][1]();if(a<b)break;S.q++;SND.fx('quest');UI.done(Q[S.q-1][0]);if(S.q<=8)add('verband',1)}}
+function quest(){UI.dirty=1;let n=0;const w=wahlQ();if(!w)S.zw=null;else if(w!==Q[S.q]){const[a,b]=w[1]();if(a>=b){(S.zd=S.zd||[]).push(w[0]);S.zw=null;SND.fx('quest');UI.done(w[0])}}while(S.q<Q.length&&n++<60){if(S.zd&&S.zd.includes(Q[S.q][0])){S.q++;continue}const[a,b]=Q[S.q][1]();if(a<b)break;S.q++;SND.fx('quest');UI.done(Q[S.q-1][0]);if(S.q<=8)add('verband',1)}kapPruefen()}
 
 // ---------- Takt ----------
 let spT=0,svT=0,huT=0,reT=0,grT=0;
