@@ -66,7 +66,7 @@ Object.assign(TON,{
   horn(r){HS=.7;for(const[f,v]of[[110,.13],[110.9,.1],[165,.06],[220,.045]])this.tone(f,1.7,{v,to:f*.985,t:'sawtooth',a:.16});this.noise(1.2,420,{v:.05,q:1.4})},
   heal(){[440,554,659,880].forEach((f,i)=>this.tone(f,.42,{v:.07,w:i*.08,t:'sine',e:1,a:.02}));this.noise(.16,2600,{v:.07,q:.8})},
   quest(){[392,523,659,784,1046].forEach((f,i)=>{this.tone(f,.7,{v:.09,w:i*.1,t:'triangle',e:1,a:.008});this.tone(f*2,.3,{v:.028,w:i*.1,t:'sine'})});for(const f of[523,659,784])this.tone(f,1.5,{v:.035,w:.55,t:'sine',a:.1,e:1})},
-  night(){HS=.6;for(const[f,w]of[[98,0],[116.5,.5],[92.5,1]]){this.tone(f,2.2,{v:.11,w,t:'sawtooth',a:.4});this.tone(f*1.006,2.2,{v:.09,w,t:'sawtooth',a:.5});this.tone(f/2,2.4,{v:.16,w,t:'sine',a:.3})}},
+  night(){HS=.6;for(const[f,w]of[[98,0],[116.5,.45],[92.5,.9]]){this.tone(f,1.7,{v:.11,w,t:'sawtooth',a:.35});this.tone(f*1.006,1.7,{v:.09,w,t:'sawtooth',a:.4});this.tone(f/2,1.8,{v:.16,w,t:'sine',a:.3})}},
   dawn(){[330,415,494,659,831].forEach((f,i)=>{this.tone(f,1.7,{v:.06,w:i*.2,t:'sine',a:.08,e:1});this.tone(f*2.76,.2,{v:.012,w:i*.2,t:'sine'})})},
   no(r){this.tone(196,.1,{v:.13,t:'triangle',to:170});this.tone(147,.16,{v:.14,t:'triangle',to:130,w:.09})},
   ui(r){this.noise(.012,3400,{v:.1,q:2});this.tone(720,.035,{v:.05,t:'sine'})}});
