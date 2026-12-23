@@ -4,8 +4,8 @@ cd "$(dirname "$0")"; export RL_ALT=$1; L=${LOG:-/tmp/rl}; mkdir -p $L; export O
 lauf(){ local n=$(echo "$*"|tr ' ' _);  timeout 110 node $1.js ${@:2} >$L/$n.txt 2>&1; echo $? >$L/$n.rc; }
 gruppe(){ for t in "$@"; do lauf $t & done; wait; for t in "$@"; do n=$(echo "$t"|tr ' ' _); r=$(cat $L/$n.rc); b=$(grep -cE "^BAD|^FEHL|^FEHLER |^PROBLEME|nicht ok|TypeError|[1-9][0-9]* Probleme" $L/$n.txt); echo "$n rc=$r auffällig=$b $(tail -1 $L/$n.txt|cut -c1-110)"; done; }
 case ${2:-a} in
-a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik;;
-b) gruppe "affe 8901 151" "affe 8902 152" "affe 8905 57 mine" "tplay 8903 717" tuer; gruppe "meer 8904 45" inseln tweb;;
+a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik;;
+b) gruppe "affe 8901 161" "affe 8902 162" "affe 8905 67 mine" "tplay 8903 818" tuer; gruppe "meer 8904 47" inseln tweb;;
 c1) gruppe sim3 ev tboss tperf;;
 c) gruppe passt figuren "laufen 4" tgen; gruppe spar;;
 s) gruppe tsave strom technik leben etagen;;

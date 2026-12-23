@@ -256,7 +256,7 @@ function update(dt){if(hitstop>0){hitstop-=dt;return}S.play+=dt;const f0=frac();
   P.cd=Math.max(0,(P.cd||0)-dt);P.sw=Math.max(0,(P.sw||0)-dt);P.inv0=Math.max(0,(P.inv0||0)-dt);P.fl=Math.max(0,(P.fl||0)-dt);P.roll=Math.max(0,(P.roll||0)-dt);P.kx=(P.kx||0)*Math.pow(.002,dt);P.ky=(P.ky||0)*Math.pow(.002,dt);P.stam=Math.min(100,P.stam+dt*22);
   let mx=IN.x,my=IN.y;const ml=hyp(mx,my);if(ml>1){mx/=ml;my/=ml}P.mov=ml>.12;
   if(IN.roll){IN.roll=false;if(P.bein)say('Mit dem gebrochenen Bein geht das nicht');else if(P.stam>=35&&P.roll<=0){P.stam-=35;P.roll=.3;P.rx=ml>.12?mx/Math.max(ml,1):Math.cos(P.ang||0);P.ry=ml>.12?my/Math.max(ml,1):Math.sin(P.ang||0);const l=hyp(P.rx,P.ry)||1;P.rx/=l;P.ry/=l;SND.fx('roll');burst(P.x,P.y+2,['#c9b796','#8b7a5c'],6,30)}}
-  if(sail())segeln(dt,mx,my);else if(P.roll>0)move(P,P.rx*185*dt,P.ry*185*dt,4);else if(P.mov){const v=66*tempoK()*(1+.04*fae('lauf'))*adrK()*(Z.g[idx(tx(P.x),tx(P.y))]===G.ROAD?1.12:1)*(P.sw>0?.6:1);move(P,mx*v*dt,my*v*dt,4);if(P.sw<=0)face(mx,my);P.an=(P.an||0)+dt*8.5*Math.max(.5,ml);const s=Math.floor(P.an/2);if(s!==P.step){P.step=s;part(P.x,P.y+4,'#a89a7c',9,.3)}}else P.an=0;
+  if(sail())segeln(dt,mx,my);else if(P.roll>0)move(P,P.rx*185*dt,P.ry*185*dt,4);else if(P.mov){const v=66*tempoK()*(1+.04*fae('lauf'))*adrK()*(Z.g[idx(tx(P.x),tx(P.y))]===G.ROAD?1.12:1)*(P.sw>0?.6:1);move(P,mx*v*dt,my*v*dt,4);if(P.sw<=0)face(mx,my);P.an=(P.an||0)+dt*8.5*Math.max(.5,ml);const s=Math.floor(P.an/2);if(s!==P.step){P.step=s;SND.schritt();part(P.x,P.y+4,'#a89a7c',9,.3)}}else P.an=0;
   if(Math.abs(P.kx)+Math.abs(P.ky)>4)move(P,P.kx*dt,P.ky*dt,4);
   if(IN.act&&!build)act();if(IN.fix&&!build)flicken();
   // Hunger und Durst: rund 10 Minuten bis leer

@@ -50,7 +50,7 @@ const REN={cv:null,x:null,lc:null,ch:new Map(),q:new Set(),cx:0,cy:0,map:null,t:
     for(const p of FX){X.fillStyle=p.c;X.fillRect(p.x-ox|0,p.y-oy|0,p.z,p.z)}
     this.air(X,ox,oy);
     // Lichtstimmung
-    this.light(ox,oy);malStrahl(X,ox,oy);malWetter(X,ox,oy);malStrom(X,ox,oy);this.after(X,ox,oy,dt);
+    this.light(ox,oy);malStrahl(X,ox,oy);malWetter(X,ox,oy);malNebel(X,ox,oy);malStrom(X,ox,oy);this.after(X,ox,oy,dt);
     if(build&&!S.in){const g=ghost();if(g){const x=g.x*16-ox,y=g.y*16-oy;X.fillStyle=g.ok?'rgba(150,240,150,.35)':'rgba(240,90,70,.4)';X.fillRect(x,y,16,16);if(build.id==='floss'){if(g.ok||S.raft==null&&!g.why){X.globalAlpha=.75;X.drawImage(SP.floss[0],x-17,y-17);X.globalAlpha=1}}else if(build.id!=='x'&&build.id!=='floor'){X.globalAlpha=.75;const s=SP[build.id][0];X.drawImage(s,x+8-(s.width>>1),y+16-s.height+(O[OID[build.id]].wall?0:2));X.globalAlpha=1}X.strokeStyle=g.ok?'#b8ffb0':'#ff8a70';X.lineWidth=1;X.strokeRect(x+.5,y+.5,15,15);this.g=g}}
     // Zahlen
     X.font='11px "Jersey 15",sans-serif';X.textAlign='center';for(const t of TX){const a=clamp(t.l*2,0,1);X.globalAlpha=a;const x=Math.round(t.x-ox),y=Math.round(t.y-oy);X.fillStyle='#15141a';for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])X.fillText(t.t,x+a,y+b);X.fillStyle=t.c;X.fillText(t.t,x,y)}X.globalAlpha=1;

@@ -10,10 +10,10 @@ SAVE.onState=()=>UI.saveLine();
 SAVE.onConflict=async(k,C)=>{if(k==='newer'){UI.dialog('Neue Fassung verfügbar','<p>Dieses Spiel wurde aktualisiert und dein Stand liegt schon im neuen Format vor. Lade die Seite neu, dann geht es weiter.</p>',[['Neu laden',()=>{location.reload();return true}]]);return}
   const L=SAVE.now(S),r=await choose(L,C);SAVE.accept(C);if(r==='cloud')loadRec(C,1);else{S.rev=Math.max(S.rev,C.rev);SAVE.now(S)}SAVE.push(true)};
 async function boot(){
-  SAVE.init();try{SND.on=localStorage.getItem(LK+'ton')!=='0'}catch{}
+  SAVE.init();try{SND.on=localStorage.getItem(LK+'ton')!=='0';SND.musOn=localStorage.getItem(LK+'musik')!=='0'}catch{}
   makeObjects();makeChars();makeIcons();balkenBilder();REN.init($('game'));bindInput();titleArt();
   let last=performance.now(),acc=0,seeT=0;const loop=t=>{requestAnimationFrame(loop);let dt=Math.min(.1,(t-last)/1000);last=t;if(!S||!Z){return}
-    if(!paused){acc+=dt;let n=0;while(acc>=1/60&&n++<6){update(1/60);acc-=1/60;if(paused)break}if(n>=6)acc=0;seeT-=dt;if(seeT<0){seeT=.5;REN.see();SND.tick(S.in===2?(E.some(e=>e.k==='brutm'&&e.st==='chase')?'boss':'hoehle'):S.in?(E.some(e=>e.k==='boss'&&e.on)?'boss':'bunker'):E.some(e=>e.k==='fuerst')?'boss':blood()||S.raz&&S.raz.st==='on'?'blut':night>.5?'nacht':S.wo?(P.y>70*16&&P.x>88*16&&!anDeck()?'frost':'meer'):'tag')}}
+    if(!paused){acc+=dt;let n=0;while(acc>=1/60&&n++<6){update(1/60);acc-=1/60;if(paused)break}if(n>=6)acc=0;seeT-=dt;if(seeT<0){seeT=.5;REN.see();SND.tick(musikWahl())}}
     if($('title').hidden){REN.draw(paused?0:dt);UI.hud()}};requestAnimationFrame(loop);
   const L=SAVE.local(),go=$('go'),nw=$('nw'),inf=$('inf');let cloud,late=false;
   const hot=window.claude?.hot;const flush=()=>{if(S&&!dead){SAVE.now(S);SAVE.push(true)}};
