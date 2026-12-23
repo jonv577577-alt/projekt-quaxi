@@ -35,10 +35,13 @@ function schussTreffer(e,s,v){KRIT=s.kr?2:0;hurtMob(e,s.d*(s.kr?1.6:1),s.vx/v*70
 // Wer ruhig zielt, schaut zum Gegner und hält die Waffe auf ihn
 const zielt=()=>ZIEL.e&&ZIEL.q>.12&&!P.mov&&!NLAD&&P.roll<=0&&!UI.p&&!build;
 const magText=w=>{const n=cnt(w.am);return magK(w)?magDa(w)+'/'+n:n};
-function gefechtTakt(dt){if(gfG!==S.gid){gfG=S.gid;KOM={n:0,t:-9};KRZ=LUPE=0;NLAD=null;ZIEL={e:null,q:0,t:0};letzS=-9;gfHieb=0}
+function nalKnopf(){const b=$('nal'),w=weapon(),k=w&&w.k==='gun'?magK(w):0,da=k&&!dead&&!build&&!(faehrt()||S.raft&&sail())&&(NLAD||magDa(w)<k&&cnt(w.am)>magDa(w));if(b.hidden===!!da)b.hidden=!da;if(!da)return;const t=NLAD?'':magDa(w)+'',c=b.querySelector('b'),r=NLAD?NLAD.t/NLAD.T:0;if(c.textContent!==t)c.textContent=t;b.classList.toggle('an',!!NLAD);b.classList.toggle('not',!NLAD&&magDa(w)<=k*.25);b.querySelector('circle').style.strokeDashoffset=107*(1-r)}
+function nalTipp(){const w=weapon();if(!S||dead||NLAD||!w||w.k!=='gun'||!magK(w))return;if(cnt(w.am)<=magDa(w)&&magDa(w)<magK(w)){SND.fx('no');return say('Keine Munition mehr im Rucksack')}nachladen(w)}
+$('nal').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();SND.start();nalTipp()});addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))nalTipp()});
+function gefechtTakt(dt){nalKnopf();if(gfG!==S.gid){gfG=S.gid;KOM={n:0,t:-9};KRZ=LUPE=0;NLAD=null;ZIEL={e:null,q:0,t:0};letzS=-9;gfHieb=0}
   KRZ=Math.max(0,KRZ-dt);const w=weapon(),gun=w.k==='gun';
   if(NLAD){if(w.id!==NLAD.id||cnt(w.am)<=0)NLAD=null;else if((NLAD.t+=dt)>=NLAD.T){(P.mg=P.mg||{})[w.id]=Math.min(magK(w),cnt(w.am));NLAD=null;SND.fx('lade2');UI.dirty=1}}
-  else if(gun&&magK(w)&&S.play-letzS>2.2&&magDa(w)<Math.min(magK(w),cnt(w.am))&&!E.some(e=>e.st==='chase'&&e.hp>0&&!e.m.prey&&hyp(e.x-P.x,e.y-P.y)<170))nachladen(w);
+  else if(gun&&magK(w)&&S.play-letzS>5&&magDa(w)<Math.min(magK(w),cnt(w.am))&&!E.some(e=>e.st==='chase'&&e.hp>0&&!e.m.prey&&hyp(e.x-P.x,e.y-P.y)<170))nachladen(w);
   if(gun&&!w.gr&&!dead){ZIEL.t-=dt;if(ZIEL.t<=0){ZIEL.t=.1;const e=nearestMob(w.rg,1);if(e!==ZIEL.e){ZIEL.e=e;ZIEL.q=0}}if(ZIEL.e&&ZIEL.e.hp<=0){ZIEL.e=null;ZIEL.q=0}
     const v=ZIEL.q;if(P.mov||NLAD||P.roll>0)ZIEL.q=Math.max(0,ZIEL.q-dt*2.5);else if(ZIEL.e)ZIEL.q=Math.min(1,ZIEL.q+dt/(w.spr&&w.spr<.04?.5:.7));
     if(ZIEL.e&&!ZIEL.e.m.prey&&!(S.gfT&2)&&S.st.kill>2){S.gfT=(S.gfT||0)|2;UI.toast('Bleib stehen, bis der Rahmen golden ist: Das trifft viel härter')}if(v<1&&ZIEL.q>=1)SND.fx('ziel');if(zielt())face(ZIEL.e.x-P.x,ZIEL.e.y-P.y)}

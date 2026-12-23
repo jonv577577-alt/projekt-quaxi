@@ -7,7 +7,7 @@ function autoBau(){if(S.wo||!S.over)return;const z=S.over,W=z.w,at=(x,y)=>y*W+x;
   const setze=(id,w,h)=>{for(let t=0;t<900;t++){const q=4+t/60,x=Math.round(g.x+(r()*2-1)*q),y=Math.round(g.y+(r()*2-1)*q);if(!frei(x-1,y-1,w+2,h+2)||!zuFussIn(z,at(x,y+h),at(80,84)))continue;for(let b=0;b<h;b++)for(let a=0;a<w;a++){z.o[at(x+a,y+b)]=0;delete z.hp[at(x+a,y+b)]}z.gone=z.gone.filter(e=>!(e[0]%W>=x-1&&e[0]%W<=x+w&&(e[0]/W|0)>=y-1&&(e[0]/W|0)<=y+h));z.o[at(x+(w>>1),y+h-1)]=OID[id];if(w>1)for(const a of[0,w-1])z.o[at(x+a,y+h-1)]=OID.sperr;return true}return false};
   setze('jeep',3,1);setze('zapf',1,1)}
 const inZ0=(z,x,y)=>x>1&&y>1&&x<z.w-2&&y<z.h-2;
-const faehrt=()=>!!(S&&S.auto&&S.auto.f);
+const faehrt=()=>!!(S&&(S.auto&&S.auto.f||S.heli&&S.heli.f));
 const autoDa=()=>S.auto&&!S.wo&&!S.in&&!S.fz&&hyp(S.auto.x-P.x,S.auto.y-P.y)<27;
 function autoKnopf(){if(faehrt())return{t:Math.abs(S.auto.v)>25?'Bremsen':'Aussteigen',au:'raus'};if(!autoDa())return null;const w=S.auto,vor=(P.x-w.x)*Math.cos(w.a)+(P.y-w.y)*Math.sin(w.a);
   if(w.t<8&&cnt('benzin')||vor>9&&w.t<=50&&cnt('benzin'))return{t:'Tanken',au:'tank'};if(w.hp<20||vor>9&&w.hp<90)return{t:'Reparieren',au:'rep'};return vor<-9?{t:'Kofferraum',au:'kof'}:{t:'Einsteigen',au:'rein'}}

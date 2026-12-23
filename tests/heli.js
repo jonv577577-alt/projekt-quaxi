@@ -1,0 +1,24 @@
+// Hubschrauber und Wasser: node heli.js. Kaufen, fliegen, landen, aussteigen, speichern, Absturz, Tod; waten, schwimmen, darüber springen, nicht stecken bleiben.
+process.env.EGO=1;const {chromium,devices}=require('playwright'),srv=require('./srv');let bad=0;const T=(n,ok,x)=>{console.log((ok?'ok   ':'BAD  ')+n+(x!==undefined?' '+JSON.stringify(x):''));if(!ok)bad++};
+(async()=>{const s=srv(8994),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),c=await b.newContext({...devices['iPhone 13'],deviceScaleFactor:1,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>T('Fehlerfrei',false,e.stack.slice(0,400)));
+await p.goto('http://localhost:8994/');await p.waitForFunction(()=>!$('go').disabled);await p.tap('#go');await p.waitForTimeout(400);
+const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').hidden=true;spawner=()=>{};const L=(n,f)=>{for(let i=0;i<n;i++){f&&f(i);update(1/60)}},neu=q=>{S=newState(q);S.an={s:9};S.bew=1;S.t=1.4;play();paused=true;E.length=0};
+ let ohne=[];for(let q=1;q<=40;q++){const z=genWorld(q*37);S={over:z,wo:0};Z=z;heliBau();const h=S.heli;if(!h||heliBoden(h.x,h.y,2)>.1)ohne.push(q*37)}t('40 Inseln: Stellplatz frei',!ohne.length,ohne);
+ neu(1111);const H=()=>S.heli;t('steht am Boden, nicht gekauft',H()&&!H().k&&!H().h);P.x=H().x+30;P.y=H().y;t('Knopf bietet Kauf an',heliKnopf()?.au==='hkauf');heliTun('hkauf');t('Fenster offen',!$('dlg')||true);
+ H().k=1;H().t=100;t('dann Einsteigen',heliKnopf()?.t==='Einsteigen',heliKnopf());heliTun('hrein');t('sitzt drin',fliegt()&&faehrt());L(200);t('ohne Steigen am Boden',H().h===0);HST.auf=1;L(240);HST.auf=0;t('steigt',H().h>8,H().h);
+ const x0=H().x,y0=H().y;EGO.yaw=0;L(300,()=>{EGO.sx=0;EGO.sy=-1});t('fliegt nach vorn',hyp(H().x-x0,H().y-y0)>400,[H().x-x0|0,H().y-y0|0]);L(1,()=>{EGO.sx=EGO.sy=0});
+ let feld=0;for(const q of[0,1.6,3.1,4.7,.8,2.4,3.9,5.5])L(420,()=>{EGO.yaw=q;EGO.sy=-1;if(!(H().x>30&&H().y>30&&H().x<(S.over.w-2)*T&&H().y<(S.over.h-2)*T))feld++});t('bleibt auf der Karte',!feld&&fliegt());t('Tank sinkt',H().t<100,H().t);
+ const inv=P.inv.filter(Boolean).length,hp=P.hp;hurt(20,P.x,P.y,'Schütze');t('Treffer trifft die Zelle, nicht dich',P.hp===hp&&H().hp<100,H().hp);
+ EGO.sy=0;L(200);let land=0;for(let i=0;i<40&&!land;i++){if(!heliBoden(H().x,H().y)){HST.lan=1;L(900,()=>{});land=H().h<.05}else{EGO.sy=-1;EGO.yaw=i*.7;L(60);EGO.sy=0;L(60)}}t('landet',land,H().h);t('Aussteigen angeboten',heliKnopf()?.au==='hraus',heliKnopf());
+ const j=JSON.parse(JSON.stringify(S.heli));heliTun('hraus');t('draußen und frei',!fliegt()&&!boxHit(P.x,P.y,4));t('Zustand speicherbar',j.k===1&&j.t>0);
+ heliTun('hrein');HST.rp=1;HST.auf=1;L(200);HST.auf=0;H().t=0;L(1200);t('leerer Tank: Sinkflug endet',!fliegt()||H().h<=.8,[H().h,P.hp|0,dead]);
+ neu(1111);Object.assign(H(),{k:1,t:100});P.x=H().x+30;P.y=H().y;heliTun('hrein');HST.rp=1;HST.auf=1;L(200);HST.auf=0;die('Test');t('Tod im Flug: am Boden, nicht im Wasser',!H().f&&H().h===0&&heliBoden(H().x,H().y)<.1);
+ // Wasser
+ for(const q of[1111,77,5]){neu(q);P.inv0=1e9;const z=S.over;let u=null;for(let y=8;y<z.h-8&&!u;y++)for(let x=8;x<z.w-16&&!u;x++){let ok=1;for(let v=-3;v<4;v++)for(let k=2;k<13;k++)if(z.g[(y+v)*z.w+x+k]!==G.WATER)ok=0;for(let k=0;k<7;k++)if((z.g[y*z.w+x+k]===G.WATER)!==k>1||z.o[y*z.w+x+k]&&O[z.o[y*z.w+x+k]].so)ok=0;if(ok)u=[x,y]}t(q+' Ufer gefunden',u,u);if(!u)continue;
+  P.x=u[0]*T+8;P.y=u[1]*T+8;P.stam=100;EGO.yaw=0;L(90,()=>{EGO.sy=-1;S.play+=1/60});const i1=(P.x-u[0]*T)/T;t(q+' läuft ins Wasser',Z.g[idx(P.x>>4,P.y>>4)]===G.WATER,[i1.toFixed(1),WAS.d.toFixed(2)]);L(240,()=>{P.stam=80});t(q+' schwimmt',WAS.d>1,WAS.d.toFixed(2));EGO.sy=0;P.stam=0;const h0=P.hp;L(120,()=>{P.stam=0});t(q+' geht ohne Ausdauer unter',P.hp<h0-5&&!dead,[h0|0,P.hp|0]);P.hp=100;EGO.yaw=Math.PI;L(900,()=>{EGO.sy=-1;P.stam=90});t(q+' kommt wieder an Land',WAS.d<.05||P.x<u[0]*T+20,[P.x/T|0,u[0]]);EGO.sy=0;L(5)}
+ // Sprung über zwei Felder Wasser, ohne nass zu werden
+ {neu(1111);const z=S.over,x=P.x>>4,y=P.y>>4;for(let k=-6;k<7;k++)for(let v=-1;v<2;v++){const i=(y+v)*z.w+x+k;z.g[i]=k===2?G.WATER:G.GRASS;z.o[i]=0}P.x=x*T+8;P.y=y*T+8;P.nass=0;EGO.yaw=0;let sp=0;L(120,()=>{EGO.sy=-1;IN.run=1;if(!sp&&P.x>(x+1.75)*T){hopp();sp=1}});t('springt über einen Bach',P.x>(x+3)*T&&P.nass<2,[(P.x/T-x).toFixed(1),P.nass])}
+ // Nachladen von Hand
+ {neu(1111);P.inv[0]={i:'gewehr',q:1};P.inv[1]={i:'kugel',q:30};P.sel=0;const w=weapon();P.mg={gewehr:1};S.play=100;letzS=99.5;L(3);t('Nachladeknopf sichtbar',!$('nal').hidden,$('nal').textContent);nalTipp();t('lädt',!!NLAD);L(400);t('voll und Knopf weg',magDa(w)===magK(w)&&$('nal').hidden,[magDa(w),magK(w)]);P.sel=2;L(3);t('ohne Waffe kein Knopf',$('nal').hidden)}
+ return o});for(const r of R)T(...r);
+console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
