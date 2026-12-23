@@ -14,7 +14,7 @@ function dachRaeume(){DR_=[];if(S.in||S.wo||!S.over)return;const W=S.over.w;
         if(eigen<all.size-reg.size)continue;
         const T_=[...all].filter(j=>!oben||oben.g[j]===G.VOID);if(T_.length<all.size*.6)continue;
         let x0=1e9,x1=0,y0=1e9,y1=0;for(const j of T_){const x=j%W,y=j/W|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
-        const art=w[2]>w[1]&&w[2]>w[0]?2:w[1]>w[0]?1:0,feu=[...reg].find(j=>['fire','kamin','ofen','ofena'].includes(O[z.o[j]]?.id));
+        const art=w[2]>w[1]&&w[2]>w[0]?2:w[1]>w[0]?1:0,feu=[...reg].find(j=>['fire','kamin','herd','ofen','ofena'].includes(O[z.o[j]]?.id));
         DR_.push({f,s,reg,all,T:new Set(T_),x0,x1,y0,y1,art,feu,a:dachA.get(f+':'+Math.min(...reg))??1,k:f+':'+Math.min(...reg),key:art+'|'+(x1-x0)+'|'+(feu!=null?feu%W-x0+','+((feu/W|0)-y0):'')+'|'+T_.map(j=>((j/W|0)-y0)*64+j%W-x0).sort((a,b)=>a-b).join()})}}}}
 const dachA=new Map();
 function dachTakt(dt){if((drT-=dt)<=0){drT=1.2;dachRaeume()}

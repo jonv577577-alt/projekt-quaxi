@@ -16,13 +16,13 @@ function figur(){const b='p'+(P.arm?I[P.arm].look:0),l=P.kl;if((!l||!(l.kopf||l.
 // ---------- Nässe und Kälte ----------
 // Unter Dach: auf der Etage darunter oder in einem Raum mit Holzboden und Wänden ringsum
 function dach(){if(S.in)return true;const i=idx(tx(P.x),tx(P.y)),u=(S.ups||[])[S.fz];if(u&&u.g[i]!==G.VOID)return true;if(imRaum())return true;if(Z.g[i]!==G.WOOD||RD.has(i))return false;for(const d of[1,-1,Z.w,-Z.w]){let ok=0;for(let k=1;k<9;k++){const o=O[Z.o[i+d*k]];if(o&&(o.wall||o.use==='door')){ok=1;break}}if(!ok)return false}return true}
-const amFeuer=()=>{for(const i of Z.live||[]){const o=O[Z.o[i]];if(o&&(o.id==='fire'||o.id==='lagerf'||o.id==='kamin'||o.id==='ofena')&&hyp((i%Z.w)*T+8-P.x,(i/Z.w|0)*T+8-P.y)<62)return true}return false};
+const amFeuer=()=>{for(const i of Z.live||[]){const o=O[Z.o[i]];if(o&&(o.id==='fire'||o.id==='lagerf'||o.id==='kamin'||o.id==='herd'||o.id==='ofena')&&hyp((i%Z.w)*T+8-P.x,(i/Z.w|0)*T+8-P.y)<62)return true}return false};
 let nT=0,feu=false,dch=false,rauT=0;
 function kleidTakt(dt){if((nT-=dt)<=0){nT=.4;feu=amFeuer();dch=dach()}
   const rn=dch?0:rainNow(),n0=P.nass||0;if(rn>.1&&!feu)P.nass=Math.min(100,n0+dt*rn*2.6*(1-trockenK()));else P.nass=Math.max(0,n0-dt*(feu?9:dch?1.6:night>.5?.5:1.1));
   if(n0<50&&P.nass>=50)say('Du bist klatschnass. Such ein Dach oder ein Feuer.');
   // Zu Hause wird es nur nachts oder nass kalt. Trocken friert man nur ein wenig, nass kann es gefährlich werden.
-  if(!S.wo&&!S.in){const w=waermeK(),z=(S.t>2?night*.9:0)+P.nass/100*(.5+night*.9)-w*1.3,max=P.nass>45?100:42;if(z>.12&&!feu)P.cold=(P.cold||0)<max?Math.min(max,(P.cold||0)+dt*z*.7):Math.max(max,P.cold-dt*2);else if(P.cold)P.cold=Math.max(0,P.cold-dt*(feu?14:3))}
+  if(!S.wo&&!S.in){const w=waermeK()+.8*mahl('warm'),z=(S.t>2?night*.9:0)+P.nass/100*(.5+night*.9)-w*1.3,max=P.nass>45?100:42;if(z>.12&&!feu)P.cold=(P.cold||0)<max?Math.min(max,(P.cold||0)+dt*z*.7):Math.max(max,P.cold-dt*2);else if(P.cold)P.cold=Math.max(0,P.cold-dt*(feu?14:3))}
   // Wer friert, erholt sich langsamer
   if(P.cold>25)P.stam=Math.max(0,P.stam-dt*9);
   if(P.schT>0){P.schT-=dt;if(P.schT<=0)say('Dein Bein ist verheilt')}

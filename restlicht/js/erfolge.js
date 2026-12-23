@@ -15,6 +15,7 @@ const ERF=[
  ['brut','stachel','Kammerjäger','Brutmütter besiegt',()=>ZA('brut'),[1,3,8]],
  ['fisch','fisch','Angler','Fische geangelt',()=>ZA('fisch'),[5,25,80]],
  ['ernte','mais','Bauernhof','Felder geerntet',()=>ZA('ernte'),[5,25,80]],
+ ['koch','kuchen','Meisterkoch','Gerichte entdeckt',()=>ZA('koch'),[2,6,12]],
  ['job','teile','Geschäftspartner','Aufträge erledigt',()=>ZA('job'),[2,10,30]],
  ['rett','verband','Schutzengel','Überlebende gerettet',()=>ZA('rett'),[1,2,4]],
  ['heli','karab','Bergung','Abwürfe und Absturzstellen geplündert',()=>ZA('air')+ZA('heli'),[2,8,25]],

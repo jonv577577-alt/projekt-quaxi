@@ -87,7 +87,7 @@ const TGL={planke:[['holz',2,4]],fass:[['schrott',2,4],['dose',0,1]],kiste:[['st
 function meerTakt(dt){const r=S.raft,p=S.p;
   inT-=dt;if(inT<=0){inT=.5;if(S.wo){const q=S.over.poi.find(q=>hyp(q.x-p.x/T,q.y-p.y/T)<q.r+1);if(q&&!sail()){const l=S.st.insel=S.st.insel||{};if(!l[q.k]){l[q.k]=1;UI.big(q.n,{palme:'Hier liegt ein gestrandetes Schiff',frost:'Es ist bitterkalt. Bleib am Feuer oder trag Pelz.',vulkan:'Tritt nicht in die Lava',turm:'Er wartet auf Licht'}[q.k]);SND.fx('dawn');quest();SAVE.now(S)}}}}
   // Kälte
-  const kalt=S.wo&&!dead&&!sail()&&S.over.poi[1]&&hyp(S.over.poi[1].x-p.x/T,S.over.poi[1].y-p.y/T)<S.over.poi[1].r*1.25&&!anDeck(),wa=waermeK(),c0=P.cold||0;
+  const kalt=S.wo&&!dead&&!sail()&&S.over.poi[1]&&hyp(S.over.poi[1].x-p.x/T,S.over.poi[1].y-p.y/T)<S.over.poi[1].r*1.25&&!anDeck(),wa=waermeK()+.8*mahl('warm'),c0=P.cold||0;
   if(kalt&&!lit(P.x,P.y)&&wa<1)P.cold=Math.min(100,c0+dt*(isNight()?2.6:1.7)*(1-wa));else if(c0&&(S.wo||S.in))P.cold=Math.max(0,c0-dt*(kalt?14:9));
   if(c0<45&&P.cold>=45)say('Dir wird kalt! Mach Feuer oder zieh dich warm an.');if(P.cold>=100&&!dead){p.ct=(p.ct||0)+dt;if(p.ct>1){p.ct=0;const kd=S.wo?4:2;p.hp-=kd;UI.bars=1;num(p.x,p.y-22,'-'+kd,'#a5dcf7');if(p.hp<=0)return die('Kälte')}}
   // Lava
