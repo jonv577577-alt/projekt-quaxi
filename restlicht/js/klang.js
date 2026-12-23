@@ -20,7 +20,7 @@ function schleife(c,art){const s=c.sampleRate,D=art==='grillen'?3:5,n=Math.floor
 function bett(c,n,buf,typ,f,q){if(BETT[n]&&BETT[n].c===c)return BETT[n];const s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain(),p=c.createStereoPanner?c.createStereoPanner():null;s.buffer=buf||SND.nb;s.loop=true;b.type=typ;b.frequency.value=f;b.Q.value=q||.5;g.gain.value=0;s.connect(b);b.connect(g);if(p){g.connect(p);p.connect(SND.out)}else g.connect(SND.out);s.start(0,Math.random()*2);return BETT[n]={c,s,b,g,p,v:0}}
 function bettAuf(B,v,t,k=.5,pan){B.v=v;B.g.gain.setTargetAtTime(v,t,k);if(B.p&&pan!=null)B.p.pan.setTargetAtTime(pan,t,.3)}
 // Was brennt oder brummt in der Nähe?
-const FEUERA=['fire','lagerf','ofena','kocha','koch'],BRUMM=['akku','windrad','spule','server','notstroma'];
+const FEUERA=['fire','lagerf','ofena'],BRUMM=['akku','windrad','spule','server','notstroma'];
 function klangNah(){const X=tx(P.x),Y=tx(P.y);let f=null,fd=1e9,s=0;for(let b=-7;b<8;b++)for(let a=-7;a<8;a++){const x=X+a,y=Y+b;if(!inZ(x,y))continue;const o=O[Z.o[idx(x,y)]];if(!o)continue;const d=hyp(x*T+8-P.x,y*T+8-P.y);if(FEUERA.includes(o.id)){if(d<fd){fd=d;f=[x*T+8,y*T+8]}}else if(BRUMM.includes(o.id))s=Math.max(s,clamp(1-d/70,0,1))}feuN=f&&{x:f[0],y:f[1],d:fd};return s}
 Object.assign(SND,{
   // Alle halbe Sekunde: Umgebung mischen
