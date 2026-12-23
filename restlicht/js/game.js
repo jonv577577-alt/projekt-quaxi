@@ -109,8 +109,8 @@ const WOB={};
 function hitObj(i,o,pw,X,Y){const h=(Z.hp[i]??o.hp)-pw;WOB[i]=.25;hiebStaub(o,X,Y);const wood=o.tl==='axe',met=['car','barrel','ore','server'].includes(o.id);
   if(!o.pk){SND.fx(wood?'wood':met?'metal':'stone');burst(X,Y-6,wood?['#ad7f52','#7d5535','#50773a']:['#848a92','#535862','#c98443'],5,45)}
   if(o.min&&pw<o.min){if(!(P.mt>S.play)){P.mt=S.play+3;say('Zu hart. Dafür brauchst du eine '+o.mt)}return}
-  if(h>0){Z.hp[i]=h;return}
-  delete Z.hp[i];const id=o.id;fell(i,o,P.x);setObj(i,0);if(o.erde)graben(i);if(id==='muschp')perleSuchen(id);if(id==='hei'&&Math.random()<.6&&S.in){const s=spawn('spinne',X,Y);s.st='chase';s.add=1}if(o.re)Z.gone.push([i,id,+(S.t+o.re).toFixed(2)]);for(const[k,a,b]of o.dr){let q=a+Math.floor(Math.random()*(b-a+1));{const m=.15*fae('samm')+.2*anh('samm');if(q)q=Math.floor(q*(1+m)+Math.random()*(m?1:0))}if(q)add(k,q);if(k==='holz')S.st.wood+=q;if(k==='kohle')S.st.kohle=(S.st.kohle||0)+q}if(!o.pk)xp(1);
+  const h0=Z.hp[i]??o.hp;if(h>0){Z.hp[i]=h;ernteTeil(i,o,h0,h);return}
+  delete Z.hp[i];const id=o.id;fell(i,o,P.x);setObj(i,0);if(o.erde)graben(i);if(id==='muschp')perleSuchen(id);if(id==='hei'&&Math.random()<.6&&S.in){const s=spawn('spinne',X,Y);s.st='chase';s.add=1}if(o.re)Z.gone.push([i,id,+(S.t+o.re).toFixed(2)]);o.dr.forEach(([k,a,b],nr)=>{let q=o.tl&&o.hp?ernteMenge(i,nr,a,b):a+Math.floor(Math.random()*(b-a+1)),schon=o.tl&&o.hp?ernteBisher(i,nr,a,b,1-h0/o.hp):0;{const m=.15*fae('samm')+.2*anh('samm');if(q)q=Math.floor(q*(1+m)+Math.random()*(m?1:0))}q=Math.max(0,q-schon);if(q)add(k,q);ernteZahl(k,q)});if(!o.pk)xp(1);
   SND.fx(o.pk?'pick':'fall');if(!o.pk){shake=Math.max(shake,2);burst(X,Y-10,wood?['#50773a','#3d6031','#ad7f52']:['#848a92','#535862'],16,75)}quest()}
 
 function fell(i,o,fx){if(!['oak','pine','dead'].includes(o.id))return;const x=i%Z.w,y=i/Z.w|0,v=SP[o.id];FALL.push({s:v[Math.floor(hash(x,y,5)*v.length)],x:x*T+8+(hash(x,y,7)*5|0)-2,y:y*T+T,t:0,d:x*T+8>=fx?1:-1})}

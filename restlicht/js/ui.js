@@ -68,7 +68,9 @@ const UI={dirty:1,bars:1,p:null,arg:null,sel:null,
 };
 // ---------- Steuerung ----------
 let stick=null;const keys={};
-function resetIn(){stick=null;bau=null;IN.x=IN.y=0;IN.act=IN.fix=false;IN.roll=false;for(const k in keys)keys[k]=0;$('stk').classList.remove('on');$('act').classList.remove('on')}
+// Ein Tipp, der kürzer ist als ein Bild, zählt trotzdem: Losgelassen wird erst, wenn das Spiel ihn gesehen hat
+function actLos(){if(IN.neu&&IN.act&&!paused)IN.los=1;else IN.act=false}
+function resetIn(){IN.neu=IN.los=0;stick=null;bau=null;IN.x=IN.y=0;IN.act=IN.fix=false;IN.roll=false;for(const k in keys)keys[k]=0;$('stk').classList.remove('on');$('act').classList.remove('on')}
 function keyMove(){IN.x=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);IN.y=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)}
 function bindInput(){const pad=$('pad'),R0=46;
   const up=e=>{if(stick&&e.pointerId===stick.id){const s=stick;stick=null;IN.x=IN.y=0;$('stk').classList.remove('on');if(build)stickHin()}};
@@ -76,14 +78,14 @@ function bindInput(){const pad=$('pad'),R0=46;
   addEventListener('pointermove',e=>{if(bauZieh(e))return;if(!stick||e.pointerId!==stick.id)return;if(e.pointerType==='mouse'&&!e.buttons)return up(e);let x=e.clientX-stick.x,y=e.clientY-stick.y;const l=hyp(x,y);if(l>9)stick.tap=0;if(l>R0&&!build){const o=l-R0;stick.x+=x/l*o;stick.y+=y/l*o;x=x/l*R0;y=y/l*R0;$('stk').style.left=stick.x+'px';$('stk').style.top=stick.y+'px'}const m=l<7?0:Math.min(1,l/R0*1.25);IN.x=l?x/Math.min(l,R0)*m:0;IN.y=l?y/Math.min(l,R0)*m:0;$('stk').firstElementChild.style.transform=`translate(${x}px,${y}px)`});
   for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{bauAuf(e,t==='pointercancel');up(e)});pad.addEventListener('lostpointercapture',up);
   // Sicherheitsnetz: kein Finger mehr auf dem Glas → nichts darf hängen bleiben
-  for(const t of['touchend','touchcancel'])addEventListener(t,e=>{if(!e.touches.length){stick=null;if(bau)setTimeout(()=>bau=null,60);IN.x=IN.y=0;IN.act=IN.fix=false;$('stk').classList.remove('on');$('act').classList.remove('on')}},{passive:true});
+  for(const t of['touchend','touchcancel'])addEventListener(t,e=>{if(!e.touches.length){stick=null;if(bau)setTimeout(()=>bau=null,60);IN.x=IN.y=0;actLos();IN.fix=false;$('stk').classList.remove('on');$('act').classList.remove('on')}},{passive:true});
   addEventListener('blur',resetIn);document.addEventListener('contextmenu',e=>e.target.tagName!=='TEXTAREA'&&e.preventDefault());document.addEventListener('gesturestart',e=>e.preventDefault());
   document.addEventListener('touchmove',e=>{if(!e.target.closest('#sheet,dialog,#ble'))e.preventDefault()},{passive:false});
-  const hold=$('act');hold.addEventListener('pointerdown',e=>{e.preventDefault();SND.start();IN.act=true;hold.classList.add('on');try{hold.setPointerCapture(e.pointerId)}catch{}});for(const t of['pointerup','pointercancel','lostpointercapture'])hold.addEventListener(t,()=>{IN.act=false;hold.classList.remove('on')});
+  const hold=$('act');hold.addEventListener('pointerdown',e=>{e.preventDefault();SND.start();IN.act=true;IN.neu=1;IN.los=0;hold.classList.add('on');try{hold.setPointerCapture(e.pointerId)}catch{}});for(const t of['pointerup','pointercancel','lostpointercapture'])hold.addEventListener(t,()=>{actLos();hold.classList.remove('on')});
   hilfeInit();const fix=$('fix');fix.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();SND.start();IN.fix=true;IN.fixN=1;fix.classList.add('on');try{fix.setPointerCapture(e.pointerId)}catch{}});for(const t of['pointerup','pointercancel','lostpointercapture'])fix.addEventListener(t,()=>{IN.fix=false;fix.classList.remove('on')});
   const tap=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();SND.start();f(e)});
   tap('rol',()=>IN.roll=true);tap('use',()=>{if(!paused)interact()});bauInit();
-  const clk=(id,f)=>$(id).addEventListener('click',()=>{SND.start();f()});clk('bbag',()=>UI.open('bag'));clk('bcra',()=>UI.open('craft'));clk('bbui',()=>UI.open('build'));clk('bmap',()=>UI.open('map'));clk('bmen',()=>{SAVE.now(S);UI.open('menu')});clk('bx',()=>UI.endBuild());clk('blist',()=>UI.open('build'));clk('bdel',()=>{const l=UI.lastB||'wall1';if(build.id==='x')UI.startBuild(l);else{UI.lastB=build.id;UI.startBuild('x')}});
+  const clk=(id,f)=>$(id).addEventListener('click',()=>{SND.start();f()});clk('bbag',()=>UI.open('bag'));clk('bcra',()=>UI.open('craft'));clk('bbui',()=>planAuf());clk('bmap',()=>UI.open('map'));clk('bmen',()=>{SAVE.now(S);UI.open('menu')});clk('bx',()=>UI.endBuild());clk('blist',()=>UI.open('build'));clk('bdel',()=>{const l=UI.lastB||'wall1';if(build.id==='x')UI.startBuild(l);else{UI.lastB=build.id;UI.startBuild('x')}});
   $('hot').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-a]');if(b&&!paused){e.preventDefault();useItem(+b.dataset.a.split(':')[1])}});
   $('ql').addEventListener('click',()=>{if(!paused&&!dead){SND.fx('ui');UI.open('ziel')}});
   haltenBinden();$('sheet').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)UI.act(b.dataset.a)});$('dlg').addEventListener('cancel',e=>e.preventDefault());
