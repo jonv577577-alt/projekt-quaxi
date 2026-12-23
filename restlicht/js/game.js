@@ -303,7 +303,7 @@ function spurWeg(e,dt,d){if(!e.lo||e.raz)return;if(d<e.m.see*1.15&&los(e.x,e.y-4
 function spawner(dt){if(sail()&&!E.length)return;spT-=dt;if(spT>0||S.in)return;spT=2;monT-=2;const mon=E.filter(e=>!e.m.prey&&!e.m.sea).length,ha=E.filter(e=>e.m.prey).length,ni=isNight(),d=dayNo(),bl=blood();let max=ni?Math.min(1+Math.ceil(d/3),5):0,kind='schlurf';if(bl)max=Math.min(7+nightNo()*.3,12);else if(nordl())max=Math.min(max,1);const X=tx(P.x),Y=tx(P.y);const poi=Z.poi.find(p=>p.k!=='start'&&hyp(p.x-X,p.y-Y)<p.r+9)||(S.air&&!S.air.o&&hyp(S.air.i%Z.w-X,(S.air.i/Z.w|0)-Y)<16?{k:'camp'}:0);if(poi&&!bl)max=Math.max(ni?max:0,ortRest(poi));else if(!ni)max=hyp(X-80,Y-84)>24?1:0;
   for(const e of E)if(!e.m.sea&&e.k!=='spzr'&&(hyp(e.x-P.x,e.y-P.y)>330||(!ni&&frac()>.24&&frac()<.3&&!e.m.prey&&!poi)))e.gone=1;
   const pos=()=>{for(let t=0;t<14;t++){const a=Math.random()*TAU,r=175+Math.random()*70,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(inZ(tx(x),tx(y))&&!boxHit(x,y,6)&&!lit(x,y)&&!(S.fl&&S.fl[idx(tx(x),tx(y))]!=null))return[x,y]}};
-  if(mon<max&&(monT<=0||poi&&!bl&&mon<ortRest(poi))){const p=pos();if(p){monT=bl?3:ni?14+Math.random()*16:26+Math.random()*24;const r=Math.random();if(poi&&(poi.k==='camp'||poi.k==='kraft'||poi.k==='klinik')||d>=3)kind=r<.5?'schlurf':r<.8?'renner':'speier';else if(d>=2||poi)kind=r<.75?'schlurf':'renner';if(d>=4&&ni&&!E.some(e=>e.k==='brecher')&&r<(bl?.5:.22))kind='brecher';kind=artWahl(kind);const e=spawn(kind,...p);if(bl)e.st='chase';else{e.lo=1;if(poi&&poi.x!=null)e.ort=ortK(poi)}}}
+  if(mon<max&&(monT<=0||poi&&!bl&&mon<ortRest(poi))){const p=pos();if(p){monT=bl?3:ni?14+Math.random()*16:26+Math.random()*24;const r=Math.random();if(poi&&(poi.k==='camp'||poi.k==='kraft'||poi.k==='klinik')||d>=3)kind=r<.5?'schlurf':r<.8?'renner':'speier';else if(d>=2||poi)kind=r<.75?'schlurf':'renner';if(d>=4&&ni&&!E.some(e=>e.k==='brecher')&&r<(bl?.5:.22))kind='brecher';kind=ortArt(artWahl(kind),poi,...p);const e=spawn(kind,...p);if(bl)e.st='chase';else{e.lo=1;schlafen(e,poi);if(poi&&poi.x!=null)e.ort=ortK(poi)}}}
   if(bl&&frac()>.86&&S.kolN!==nightNo()&&!E.some(e=>e.k==='koloss')){const p=pos();if(p){const e=spawn('koloss',...p);e.on=1;e.st='chase';UI.big('Der Koloss','Triff ihn hart, während er ausholt');SND.fx('roar');shake=8}}
   if(d>=2&&!E.some(e=>e.k==='wolf')&&Z.g[idx(X,Y)]===G.FOREST&&Math.random()<(ni?.02:.008)){const p=pos();if(p){SND.fx('howl');for(let k=0;k<(d>5?3:2);k++){const x=p[0]+k*9-9,y=p[1]+(k%2)*8;if(!boxHit(x,y,5))spawn('wolf',x,y).st='chase'}}}
   wildSpawn(pos,X,Y);
@@ -318,6 +318,7 @@ function mobKI(e,dt){if(e.hp<=0)return;if(e.k==='hai')return haiAI(e,dt);if(e.k=
   else if(e.k==='brutm'&&(brutTakt(e),egTakt(e,dt)))return;
   else if(e.k==='heuler'&&heulen(e,dt,d)){}
   else if(e.k==='blaeh'&&blaehen(e,dt,d)){if(e.hp<=0)return}
+  else if((e.schl||e.k==='lauer')&&infTakt(e,dt,dx,dy,d))return;
   else if(KR&&gelockt(e,d)){const a=KR.x-e.x,b=KR.y-e.y,l=hyp(a,b);e.wu=0;if(l>14){vx=a/l;vy=b/l}}
   else if(e.k==='boss'||e.k==='hueter')return bossAI(e,dt,dx,dy,d);
   else if(e.raz){razAI(e,dt,dx,dy,d||1);return falle(e)}
@@ -329,7 +330,7 @@ function mobKI(e,dt){if(e.hp<=0)return;if(e.k==='hai')return haiAI(e,dt);if(e.k=
     if(dead){e.st='idle'}else if(e.st==='idle'){const see=(e.hz?56:m.see)*sichtK()*(isNight()&&!S.in?1.15:1);if(d<see&&los(e.x,e.y-4,P.x,P.y-4)){e.st='chase';if(Math.random()<.5)SND.fx('growl')}}else if(d>300)e.st='idle';
     if(!S.in&&!m.beast&&!m.mensch&&lit(e.x,e.y))sp*=.62;if(e.wild>0){e.wild-=dt;sp*=1.35}
     if(e.wu>0){e.wu-=dt;if(e.wu<=0){if(e.sti>=0){hitStruct(e)}else if(m.rng&&e.sh){const a=Math.atan2(dy,dx);const v=m.mensch?165:105;SH.push({z:e.z,b:m.mensch,x:e.x,y:e.y-10,vx:Math.cos(a)*v,vy:Math.sin(a)*v,d:e.dmg,l:m.mensch?1.1:1.6});SND.fx(m.mensch?'shot':'spit')}else{{const L=m.beast?190:m.hv?70:130;e.lx=dx/d*L;e.ly=dy/d*L}e.kx+=e.lx;e.ky+=e.ly;e.bite=.16}}return}
-    if(e.bite>0){e.bite-=dt;if(d<m.r+(m.hv?16:10)){hurt(e.dmg,e.x,e.y,(e.k==='brutm'?'eine ':'ein ')+m.n);e.bite=0}}
+    if(e.bite>0){e.bite-=dt;if(d<m.r+(m.hv?16:10)){hurt(e.dmg,e.x,e.y,(e.k==='brutm'?'eine ':'ein ')+m.n);e.bite=0;gegriffen(e)}}
     if(e.st==='chase')spurWeg(e,dt,d);
     if(e.st==='chase'){
       const see=d<150&&los(e.x,e.y-4,P.x,P.y-4);

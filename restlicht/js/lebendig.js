@@ -15,6 +15,7 @@ function haltMob(e,t){let m=HALT.get(e);if(!m)HALT.set(e,m={w:0,s:-9,v:Math.rand
   if(q>=0&&q<.2){h.x=3*sx;h.y=sx?1:2;return h}
   if(e.m.beast||e.m.big||e.m.prey||e.m.mensch)return h;
   // Infizierte wanken beim Gehen und zucken im Stehen
+  if(e.schl){h.y=e.k==='kriech'?0:Math.sin(t*1.3+m.v)>.2?3:2;h.x=e.k==='kriech'?0:Math.round(Math.sin(t*.8+m.v)*1.3);return h}if(e.duk>0){h.y=4;h.x=-2*sx;return h}
   if(e.mv){h.x=Math.round(Math.sin(e.an*1.57+m.v)*(e.k==='renner'?.6:1.2))+(e.k==='renner'?sx:0);h.y=Math.sin(e.an*3.14)>.6?1:0}
   else{const z=(t*.5+m.v)%4;if(z<.07||z>.14&&z<.2)h.x=m.v>4.5?1:-1;h.y=z>2.6?1:0}
   return h}

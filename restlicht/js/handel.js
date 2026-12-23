@@ -33,7 +33,7 @@ const jobN=j=>j.t==='b'?`Bring ${j.q}× ${I[j.i].n}`:`Besiege ${j.q} ${MOB[j.m].
 function jobNeu(r,d,l){const f=JOBS.filter(j=>(j.v||0)<=d&&!l.some(x=>x&&(x.i||x.m)===(j.i||j.m)));const j={...r.p(f),h:0};const w=j.t==='b'?wertVon(j.i)*j.q*.9+10:MOB[j.m].hp*j.q*.13+8;j.l=Math.round(w/5)*5+5;if(r()<.35)j.x=r.p([['teile',2],['pulver',6],['verband',3],['kugel',12]]);return j}
 function handelTag(){const d=dayNo(),h=S.hd=S.hd||{d:0,a:[],j:[]};if(h.d===d)return h;const r=RNG((S.seed*31+d*7919)>>>0);h.d=d;h.a=[];h.rk=null;const l=EXTRA.filter(e=>d>=4||!['karab','platten','spreng'].includes(e[0]));while(h.a.length<4&&l.length){const[e]=l.splice(Math.floor(r()*l.length),1);if(e[0]==='ruck'&&P.inv.length>=35)continue;const rab=.75+r()*.35;h.a.push({i:e[0],q:e[1],p:kaufP(e[0],e[1],rab),n:1,rab:rab<.86?1:0})}
   for(let k=0;k<3;k++)if(!h.j[k]||h.j[k].f)h.j[k]=jobNeu(r,d,h.j.filter(j=>j&&!j.f));return h}
-function handelTot(e){const h=S.hd;if(!h)return;for(const j of h.j)if(j&&!j.f&&j.t==='k'&&(j.m===e.k)&&j.h<j.q){j.h++;UI.toast(jobN(j)+': '+j.h+'/'+j.q)}}
+function handelTot(e){const h=S.hd;if(!h)return;for(const j of h.j)if(j&&!j.f&&j.t==='k'&&(j.m===e.k||j.m===e.m.als)&&j.h<j.q){j.h++;UI.toast(jobN(j)+': '+j.h+'/'+j.q)}}
 let hdT=0;
 function handelHTML(){const h=handelTag(),g=cnt('schrott'),tab=(k,n)=>`<button data-a="hdt:${k}" class="${hdT===k?'on':''}">${n}</button>`,preis=p=>`<em class="${g>=p?'':'no'}">${pic('schrott')}${p}</em>`;
   const zeile=(a,i,q,p,off,z)=>`<button class="rec${off?' off':''}" data-a="${a}" style="--r:${RAR[I[i].r||0]}">${pic(i,'l')}<span><b>${I[i].n}${q>1?' ×'+q:''}</b><small>${z||I[i].d}</small></span><span class="cost">${p}</span></button>`;

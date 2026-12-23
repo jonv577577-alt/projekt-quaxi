@@ -36,7 +36,7 @@ function klinikTakt(dt){koerperMittel(dt);const k=S.kl;if(S.wo||S.in)return;cons
   if(!khA&&k.n<18){khA=1;const e=klKommt('arzt');if(e){UI.big('Der Oberarzt','Weich seinen Spritzen aus');SND.fx('roar')}else khA=0}
   if(vor!==Math.ceil(k.n)&&vor%15===0&&vor<KL_ZEIT)say('Noch '+vor+' Sekunden');
   if(k.n<=0){S.kl={auf:+S.t.toFixed(3)};S.st.klinik=(S.st.klinik||0)+1;onZ(S.over,()=>{const i=khI(p,5,-2);if(Z.o[i]===OID.kltuer)setObj(i,0)});SND.fx('metal');SND.fx('quest');UI.big('Apotheke offen','Hol dir die Medizin');xp(35);quest();SAVE.now(S)}}
-function klKommt(kind,mix){for(let t=0;t<40;t++){const a=Math.random()*TAU,r=120+Math.random()*80,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r,i=idx(tx(x),tx(y));if(!inZ(tx(x),tx(y))||Z.g[i]===G.WATER||boxHit(x,y,7)||!zuFussIn(Z,i,idx(tx(P.x),tx(P.y))))continue;const e=spawn(mix?artWahl(kind):kind,x,y);e.on=1;e.st='chase';return e}}
+function klKommt(kind,mix){for(let t=0;t<40;t++){const a=Math.random()*TAU,r=120+Math.random()*80,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r,i=idx(tx(x),tx(y));if(!inZ(tx(x),tx(y))||Z.g[i]===G.WATER||boxHit(x,y,7)||!zuFussIn(Z,i,idx(tx(P.x),tx(P.y))))continue;const e=spawn(mix?ortArt(artWahl(kind),{k:'klinik'},x,y):kind,x,y);e.on=1;e.st='chase';return e}}
 // ---------- Adrenalin und Serum ----------
 const adrK=()=>P.adr>0?1.25:1;
 function mittel(id){if(id==='adren'){P.adr=25;P.stam=100;SND.fx('quest');say('Dein Herz rast! 25 Sekunden schneller und stärker')}else if(id==='serum'){P.ser=180;P.blut=0;P.krank=0;SND.fx('heal');say('Drei Minuten lang heilst du von selbst')}UI.dirty=1}
