@@ -1,7 +1,7 @@
 // Restlicht – Start
 'use strict';
 function play(){$('title').hidden=true;$('hud').hidden=false;dead=false;build=null;enter();REN.first=1;unstick(P,4);P.inv0=1.5;P.roll=0;UI.dirty=1;UI.p=null;$('sheet').hidden=true;document.body.classList.remove('panel','bld');$('bb').hidden=true;paused=false;quest()}
-function startNew(fromGame){const old=S;S=newState((Math.random()*2**31)|0);if(!SAVE.ref||SAVE.cloud==='ok')SAVE.ready=true;if(fromGame&&SAVE.cloud==='ok')SAVE.b=SAVE.b||null;S.fresh=1;play();SAVE.now(S);UI.big('Restlicht','Tag 1. Halte durch.')}
+function startNew(fromGame,o){inselStart(o);SAVE.dayKept=null;if(!SAVE.ref||SAVE.cloud==='ok')SAVE.ready=true;if(fromGame&&SAVE.cloud==='ok')SAVE.b=SAVE.b||null;S.fresh=1;play();SAVE.now(S);SAVE.now(S);UI.big(S.name,weltMod().n+' · Tag 1. Halte durch.')}
 // Stand laden. Ein geladener alter Stand wird zum neuesten, damit er nicht wieder überschrieben wird.
 function loadRec(r,make){const d=unpackState(r);d.rev=Math.max(d.rev||0,r.rev||0,make&&S?S.rev+1:0);S=d;play();if(make)SAVE.now(S)}
 function describe(r){return`Tag ${+r.day||1}, ${dur(+r.play||0)} gespielt, ${when(+r.at)}`}
@@ -28,8 +28,8 @@ async function boot(){
   let use=L;
   if(settled&&SAVE.cloud==='ok'){const p=SAVE.pick(L,cloud);if(p==='ask')use=await choose(L,cloud)==='cloud'?cloud:L;else if(p==='cloud')use=cloud;if(cloud)SAVE.accept(cloud);else SAVE.ready=true;if(use&&cloud&&use!==cloud)use.rev=Math.max(use.rev,cloud.rev)}
   const load=r=>{try{loadRec(r)}catch(e){console.error(e);const o=[SAVE.get('a'),SAVE.get('b'),SAVE.get('tag'),cloud].filter(x=>x&&valid(x)&&x!==r).sort((a,b)=>b.at-a.at);for(const x of o)try{loadRec(x,1);UI.toast('Letzter Stand war beschädigt, Sicherung geladen');return}catch{}UI.dialog('Stand nicht lesbar','<p>Der Spielstand lässt sich nicht öffnen. Er wurde nicht gelöscht. Lade die Seite neu oder nutze deinen Sicherungs-Code.</p>',[['Verstanden']])}};
-  if(use){inf.textContent=`Tag ${+use.day||1} · ${dur(+use.play||0)} gespielt`;go.textContent='Weiterspielen';go.onclick=()=>{SND.start();load(use)};nw.hidden=false;nw.onclick=()=>UI.dialog('Neues Spiel?','<p>Dein jetziger Stand wird aufgehoben und bleibt unter „Frühere Stände“ abrufbar.</p>',[['Neu anfangen',async()=>{SND.start();await SAVE.keep('konflikt',use);startNew()}],['Abbrechen']])}
-  else{inf.textContent=settled||!window.claude?'Dein Fortschritt wird von selbst gespeichert.':'Die Cloud antwortet noch nicht. Falls dort ein Stand liegt, fragt dich das Spiel später.';go.textContent='Spiel starten';go.onclick=()=>{SND.start();startNew()}}
+  if(use){inf.textContent=`Tag ${+use.day||1} · ${dur(+use.play||0)} gespielt`;go.textContent='Weiterspielen';go.onclick=()=>{SND.start();load(use)};nw.hidden=false;nw.onclick=()=>weltenFenster(use)}
+  else{inf.textContent=settled||!window.claude?'Dein Fortschritt wird von selbst gespeichert.':'Die Cloud antwortet noch nicht. Falls dort ein Stand liegt, fragt dich das Spiel später.';go.textContent='Spiel starten';go.onclick=()=>{SND.start();startNew()};nw.hidden=false;nw.textContent=ABLAGE.liste().length?'Welten':'Neue Welt';nw.onclick=()=>ABLAGE.liste().length?weltenFenster(null):weltNeuFenster(null)}
   go.disabled=false;
   const auto=d=>{if(d?.weiter&&use&&!$('title').hidden)load(use)};hot?.ready?hot.ready(auto):auto(hot?.data);
   // Antwort der Cloud kommt erst während des Spiels
