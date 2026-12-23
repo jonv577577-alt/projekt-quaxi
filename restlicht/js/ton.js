@@ -35,8 +35,7 @@ const TON={
 let kueT=0,kueste=0;
 {const u0=SND.umgebung;SND.umgebung=function(mode){u0.call(this,mode);if(!S||S.in||!P||dead)return;const R=Math.random,X=tx(P.x),Y=tx(P.y);if((kueT-=1)<=0){kueT=5;kueste=0;for(let a=0;a<12;a++)for(const q of[4,8,12]){const x=Math.round(X+Math.cos(a*.524)*q),y=Math.round(Y+Math.sin(a*.524)*q);if(inZ(x,y)&&Z.g[idx(x,y)]===G.WATER)kueste=Math.max(kueste,1-q/16)}}
   const wald=inZ(X,Y)&&Z.g[idx(X,Y)]===G.FOREST;if(R()<.09){this.noise(2.4+R()*1.6,wald?1500:480,{v:wald?.03:.045,to:wald?3200:900,q:.7})}
-  if(kueste&&R()<.24)this.noise(2.8,340,{v:.1*kueste,to:950,t:'lowpass',q:.5});
   const a=HS;HS=.8;if(mode==='tag'&&R()<.022)for(let k=0;k<2+R()*2;k++)this.tone(590+R()*60,.2,{v:.014,to:470,t:'sawtooth',w:k*.32,a:.03});
   if((mode==='nacht'||mode==='blut')&&R()<.012)this.tone(150+R()*40,1.6,{v:.022,to:96,t:'sawtooth',a:.4});
   if((mode==='nacht'||mode==='tag')&&R()<.004)for(let k=0;k<1+R()*3;k++)this.noise(.5,260,{v:.14,to:70,t:'lowpass',w:k*(.3+R()*.3)});
-  const s=S.wo?null:S.over.poi.find(p=>(p.k==='town'||p.k==='fuel')&&hyp(p.x-X,p.y-Y)<p.r+4);if(s&&R()<.035)this.tone(300+R()*160,.7,{v:.02,to:240+R()*200,t:'triangle',a:.2});HS=a}}
+  const s=S.wo?null:S.over.poi.find(p=>(p.k==='town'||p.k==='gas')&&hyp(p.x-X,p.y-Y)<p.r+4);if(s&&R()<.035)this.tone(300+R()*160,.7,{v:.02,to:240+R()*200,t:'triangle',a:.2});HS=a}}

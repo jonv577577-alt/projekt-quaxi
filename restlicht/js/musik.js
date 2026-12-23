@@ -50,7 +50,7 @@ Object.assign(SND,{mus:null,musOn:true,z:0,lied:'',
   musikAn(on){this.musOn=on;if(this.mus)this.mus.gain.setTargetAtTime(on?1:0,this.ctx.currentTime,.15)},
   // Umgebung: Vögel, Grillen, Tropfen, Knarren, je nach Ort
   umgebung(mode){const R=Math.random;if(mode==='tag'||mode==='post'){if(R()<.16&&REN.rn<.4){const f=1700+R()*1500,n=2+R()*4|0,v=.012+R()*.016;for(let i=0;i<n;i++)this.tone(f*(1+(i%2)*.12),.07,{w:i*.11,v,t:'sine',to:f*(R()<.5?1.3:.8)})}}
-    if((mode==='nacht'||mode==='blut')&&REN.rn<.4&&R()<.55)for(let i=0;i<4;i++)this.tone(4000+R()*200,.03,{w:i*.055,v:.011,t:'sine'});if(mode==='nacht'&&R()<.03)for(const w of[0,.32,.5])this.tone(410,.26,{w,v:.03,to:370,t:'sine',a:.05,e:1});
+    if(mode==='nacht'&&R()<.03)for(const w of[0,.32,.5])this.tone(410,.26,{w,v:.03,to:370,t:'sine',a:.05,e:1});
     if(mode==='hoehle'&&R()<.3){const f=1100+R()*900;for(let i=0;i<4;i++)this.tone(f,.09,{w:i*.24,v:.05*.5**i,t:'sine',to:f*1.5})}
     if((mode==='bunker'||mode==='klinik'||mode==='kraft')&&R()<.1){if(R()<.5)this.tone(120+R()*60,1.1,{v:.035,to:90+R()*90,t:'sawtooth',a:.3,e:1});else this.noise(.05,3000+R()*1500,{v:.07,q:8})}
     if(mode==='frost'&&R()<.12)this.noise(2.6,500,{v:.1,to:1300,q:2})},
@@ -60,7 +60,7 @@ Object.assign(SND,{mus:null,musOn:true,z:0,lied:'',
 // Welches Stück passt gerade?
 function musikWahl(ohne){if(S.in===3)return Z.za==='hueter'&&E.some(e=>e.k==='hueter'&&e.on)?'boss':['hoehle','klinik','kraft'][((Z.tf-1)/5|0)%3];if(S.in===2)return E.some(e=>e.k==='brutm'&&e.st==='chase')?'boss':'hoehle';if(S.in)return E.some(e=>e.k==='boss'&&e.on)?'boss':'bunker';if(E.some(e=>e.k==='fuerst'||e.k==='koloss'||e.k==='spzr'&&e.on)||S.kl&&S.kl.n>0)return'boss';if(blood()||S.raz&&S.raz.st==='on')return'blut';if(!ohne){const r=radioLied();if(r)return r}
   if(!S.wo){const p=S.over.poi.find(p=>(p.k==='klinik'||p.k==='kraft'||p.k==='post')&&hyp(p.x*T-P.x,p.y*T-P.y)<(p.r+(SND.lied===p.k?5:1))*T);if(p)return p.k}
-  if(night>(SND.lied==='nacht'?.4:.6))return'nacht';return S.wo?(P.y>70*16&&P.x>88*16&&!anDeck()?'frost':'meer'):'tag'}
+  if(night>(NACHTL.includes(SND.lied)?.4:.6))return'nacht';return S.wo?(P.y>70*16&&P.x>88*16&&!anDeck()?'frost':'meer'):'tag'}
 // Lage: wie viele sind hinter dir her? Steigt schnell, sinkt langsam, damit die Trommeln nicht flattern.
 function musikLage(){let n=0;for(const e of E)if(e.hp>0&&!e.m.prey&&e.st==='chase'&&(e.z||0)===(S.fz||0)&&hyp(e.x-P.x,e.y-P.y)<190)n+=e.m.big||e.m.hv?1.5:1;const w=clamp(n/5,0,1);SND.z+=(w-SND.z)*(w>SND.z?.5:.12);return SND.z}
 // ---------- Morgennebel: manche Morgen, gleich nach jedem Laden ----------

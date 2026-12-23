@@ -288,7 +288,7 @@ function update(dt){if(hitstop>0){hitstop-=dt;return}dt=lupe(dt);S.play+=dt;cons
   // Beute einsammeln
   for(const d of DR){d.l+=dt;d.wait-=dt;if((d.z||0)!==S.fz)continue;const q=hyp(P.x-d.x,P.y-d.y);if(d.wait<=0&&q<(anDeck()?70:34)){const v=90*dt;d.x+=(P.x-d.x)/(q||1)*Math.min(q,v);d.y+=(P.y-d.y)/(q||1)*Math.min(q,v);if(q<8){const n=addOnly(d.i,d.q);if(n){TX.push({x:P.x,y:Math.min(P.y-22,...TX.filter(t=>t.it&&t.l>.6).map(t=>t.y-9)),t:'+'+n+' '+I[d.i].n,c:RAR[I[d.i].r||0],l:1.3,it:1});SND.fx('pick')}d.q-=n;if(d.q>0){d.wait=2;say('Rucksack voll')}}}}DR=DR.filter(d=>d.q>0&&d.l<240);
   for(const t of TEL){t.l-=dt;if(t.l<=0&&!t.done){t.done=1;t.f()}}TEL=TEL.filter(t=>t.l>-.15);
-  for(const p of FX){p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(!p.sm)p.vy+=90*dt;p.vx*=.97}FX=FX.filter(p=>p.l>0);effektTakt(dt);schiffTakt(dt);bandeTakt(dt);gefechtTakt(dt);bewegTakt(dt);for(const t of TX){t.l-=dt;t.y-=dt*13}TX=TX.filter(t=>t.l>0);for(const k in WOB){WOB[k]-=dt;if(WOB[k]<=0)delete WOB[k]}
+  for(const p of FX){p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(!p.sm)p.vy+=90*dt;p.vx*=.97}FX=FX.filter(p=>p.l>0);effektTakt(dt);schiffTakt(dt);bandeTakt(dt);klangTakt(dt);gefechtTakt(dt);bewegTakt(dt);for(const t of TX){t.l-=dt;t.y-=dt*13}TX=TX.filter(t=>t.l>0);for(const k in WOB){WOB[k]-=dt;if(WOB[k]<=0)delete WOB[k]}
   shake=Math.max(0,shake-dt*22);flash=Math.max(0,flash-dt*1.4);
   // Natur wächst nach
   reT+=dt;if(reT>3&&!S.in)onZ(S.over,()=>{reT=0;Z.gone=Z.gone.filter(([i,id,t])=>{if(S.t<t)return true;const x=i%Z.w,y=i/Z.w|0;if(hyp(x*T-P.x,y*T-P.y)<260)return true;for(let b=-3;b<4;b++)for(let a=-3;a<4;a++){const o=objAt(x+a,y+b);if(o&&o.st)return true}if(S.fl&&S.fl[i]!=null)return true;if(!Z.o[i])Z.o[i]=OID[id];return false})});
