@@ -11,7 +11,7 @@ function raubTakt(dt){const r=S.raz;versteckTakt(dt);
   if(r&&r.st==='on'){razWeg=hyp(r.x*T+8-P.x,r.y*T+8-P.y)>420||S.in||S.wo?razWeg+dt:0}
   if((razT-=dt)>0)return;razT=.5;const d=dayNo(),f=frac();
   if(S.wo||S.in){if(r&&(r.st==='warn'?f>.68||r.d!==d:razWeg>25))razEnde('Die Plünderer sind abgezogen');return}
-  if(!r){if(S.razN==null)S.razN=Math.max(4,d+1);if(d>=S.razN&&f>.29&&f<.36&&d%5){const b=basis();if(!b){S.razN=d+1;return}if(hyp(b.x*T-P.x,b.y*T-P.y)>1100)return;S.raz={d,st:'warn',n:0,tot:0,w:0,a:Math.random()*TAU,x:b.x,y:b.y,g:[]};UI.big('Überfall droht',offeneTuer()?'Plünderer kommen um 12 Uhr. Deine Tür hat kein Schloss!':'Plünderer kommen heute um 12 Uhr zu deiner Basis');SND.fx('horn');SAVE.now(S)}return}
+  if(!r){if(S.razN==null)S.razN=Math.max(4,d+1);if(d>=S.razN&&f>.29&&f<.36&&d%5){const b=basis();if(!b){S.razN=d+1;return}if(hyp(b.x*T-P.x,b.y*T-P.y)>1100)return;S.raz={d,st:'warn',n:0,tot:0,w:0,a:Math.random()*TAU,x:b.x,y:b.y,g:[]};UI.big('Überfall droht',offeneTuer()?bandName()+' kommen um 12 Uhr. Deine Tür hat kein Schloss!':bandName()+' kommen heute um 12 Uhr zu deiner Basis');if(bandAn())UI.toast('Unter „Ziele“ kannst du dich freikaufen');SND.fx('horn');SAVE.now(S)}return}
   if(r.st==='warn'){if(r.d!==d||f>.66)return razEnde('Die Plünderer sind abgezogen');if(f>=.5&&hyp(r.x*T-P.x,r.y*T-P.y)<330){const b=basis();if(!b)return razEnde('Hier gibt es nichts zu holen');r.x=b.x;r.y=b.y;r.st='on';const g=3+Math.min(8,Math.floor(d/3));r.tot=r.n=g;r.t=S.play;razWeg=0;UI.big('Überfall!',g+' Plünderer greifen deine Basis an');SND.fx('horn');shake=4;SAVE.now(S)}return}
   if(razWeg>25)return razEnde('Die Plünderer sind abgezogen');
   const da=E.filter(e=>e.raz===1);if(r.n<=0)return razEnde();
@@ -21,9 +21,9 @@ function raubTakt(dt){const r=S.raz;versteckTakt(dt);
   const erste=Math.ceil(r.tot*.55),soll=r.w?r.n:Math.min(r.n,r.n-(r.tot-erste));if(!r.w&&soll<=1){r.w=1;UI.big('Zweite Welle','Der Anführer ist dabei');SND.fx('horn');return}
   if(da.length<Math.min(soll,9))onZ(S.over,()=>{for(let t=0;t<40;t++){const a=r.a+(Math.random()-.5)*1.1,q=(t<28?250:170)+Math.random()*50,x=r.x*T+8+Math.cos(a)*q,y=r.y*T+8+Math.sin(a)*q;if(!inZ(tx(x),tx(y))||nass(idx(tx(x),tx(y)))||boxHit(x,y,6)||hyp(x-P.x,y-P.y)<110||!erreichbar(tx(x),tx(y))){if(t%6===5)r.a+=.7;continue}
       const hat=k=>da.some(e=>e.k===k),m=da.length;let k='pluend';if(r.w&&!r.chef&&!hat('chef')){k='chef'}else if(!hat('sprenger')&&(r.sp||0)<1+Math.floor(r.tot/5)){k='sprenger';r.sp=(r.sp||0)+1}else if(m%3===1)k='schuetze';
-      const e=spawn(k,x,y);e.raz=1;e.st='chase';e.la=k==='sprenger'?2:0;e.dieb=k==='pluend'&&(r.dz=(r.dz||0)+1)%2===1;razNix=0;return}if(++razNix>12)razEnde('Die Plünderer finden keinen Weg')})}
+      k=raubArt(k,r,da);const e=spawn(k,x,y);e.raz=1;e.st='chase';e.la=k==='sprenger'?2:0;e.dieb=k==='pluend'&&(r.dz=(r.dz||0)+1)%2===1;razNix=0;return}if(++razNix>12)razEnde('Die Plünderer finden keinen Weg')})}
 function razEnde(t){const r=S.raz;if(!r)return;for(const e of E)if(e.raz)e.flieh=1,e.raz=2;const g=r.g;S.raz=null;S.razN=naechster(dayNo());
-  if(g.length)versteck(g,r);if(t){if(r.st==='on'||!S.in)UI.big(t,g.length?'Ihr Versteck ist auf der Karte':'Dein Zuhause ist sicher')}
+  bandeRaub(g);if(g.length)versteck(g,r);if(t){if(r.st==='on'||!S.in)UI.big(t,g.length?'Ihr Versteck ist auf der Karte':'Dein Zuhause ist sicher')}
   else{S.st.raz=(S.st.raz||0)+1;xp(35);SND.fx('quest');UI.big('Überfall abgewehrt',g.length?'Hol dir das Gestohlene aus dem Versteck':'Sie haben nichts bekommen')}quest();SAVE.now(S)}
 // Gestohlenes geht nie verloren: Es liegt im Versteck, oder notfalls in einem Beutel an der Basis
 function versteck(g,r){onZ(S.over,()=>{if(S.vst&&Z.o[S.vst.i]===OID.versteck){(Z.box[S.vst.i]=Z.box[S.vst.i]||[]).push(...g);S.vst.w=0;return}
@@ -50,7 +50,7 @@ function razAI(e,dt,dx,dy,d){const r=S.raz,m=e.m;let vx=0,vy=0,sp=m.sp;
     const klau=e.dieb&&z!=null;const Zx=z!=null?z%160:r.x,Zy=z!=null?z/160|0:r.y,q=hyp(Zx*T+8-e.x,Zy*T+8-e.y);
     if(m.rng&&see&&d<m.rng&&d>24){if(e.cd<=0){e.cd=m.atk;e.wu=.5;e.sh=1;e.sti=-1;return}if(d<50){vx=-dx/d;vy=-dy/d}else if(e.k==='schuetze')return stehen(e,dx,dy)}
     if(!klau&&see&&d<m.r+15){if(e.cd<=0){e.cd=m.atk;e.wu=.32;e.sh=0;e.sti=-1}return stehen(e,dx,dy)}
-    if(!vx&&!vy){if(!klau&&see&&d<64&&e.k!=='sprenger'){vx=dx/d;vy=dy/d}
+    if(!vx&&!vy){if(!klau&&see&&d<64&&e.k!=='sprenger'&&e.k!=='ramme'){vx=dx/d;vy=dy/d}
       else if(z!=null&&q<22){// Kiste ausräumen
         e.mv=0;e.rt=(e.rt||0)+dt;if(Math.random()<dt*6)part(Zx*T+8,Zy*T,'#c9b796',30);if(e.rt>2.6){e.rt=0;stiehl(e,z)}return}
       else{const f=razWegK(e,z!=null?Zx:r.x,z!=null?Zy:r.y);if(f){const L=hyp(f.x,f.y)||1;vx=f.x/L;vy=f.y/L;const tm=f.st>=0&&L<18?tuerMensch(e,f.st,dt):0;if(tm===1)return stehen(e,vx,vy);if(tm===2)f.st=-1;if(f.st>=0&&L<18&&!(f.st===z)){if(e.k==='sprenger'&&e.la>0){lege(e,f.st);return}if(e.cd<=0){e.cd=1.2;e.wu=.3;e.sti=f.st}return stehen(e,vx,vy)}}
