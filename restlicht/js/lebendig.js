@@ -38,7 +38,7 @@ function kopfBild(k,s,t){let d=P.dir,b=s;const still=t-PH.r;if(PH.r>t)PH.r=t;if(
 let ORT=null;
 SND.ziel=function(){const c=this.ctx;if(!ORT||!P||!c)return this.out;const dx=ORT.x-P.x,d=hyp(dx,ORT.y-P.y);if(d<34)return this.out;const g=c.createGain();g.gain.value=clamp(1.15-d/300,.1,1)*((ORT.z||0)!==(S.fz||0)?.6:1);let z=g;if(c.createStereoPanner){z=c.createStereoPanner();z.pan.value=clamp(dx/170,-.85,.85);g.connect(z)}z.connect(this.out);return g};
 SND.bei=function(o,n){const a=ORT;ORT=o;try{this.fx(n)}finally{ORT=a}};
-function mobAI(e,dt){ORT=e;try{mobKI(e,dt)}finally{ORT=null}}
+function mobAI(e,dt){ORT=e;try{if(!gefechtMob(e,dt))mobKI(e,dt)}finally{ORT=null}}
 // Stimmen der Infizierten: ein Kehllaut, dessen Klangfarbe wandert. f Tonhöhe, d Dauer, a und b Klangfarbe
 const STIMME={schlurf:[82,1.1,620,330],renner:[138,.55,1100,700],speier:[96,.8,480,900],heuler:[176,.9,900,520],blaeh:[58,1.3,360,240],schild:[70,1,520,300],brecher:[48,1.2,380,220]};
 SND.stimme=function(e,wut){const c=this.ctx,v=STIMME[e.k];if(!v||!c||c.state!=='running')return;const a=ORT;ORT=e;try{const t=c.currentTime,r=.86+Math.random()*.3,d=v[1]*(wut?.6:.9+Math.random()*.4),o=c.createOscillator(),lf=c.createOscillator(),lg=c.createGain(),f=c.createBiquadFilter(),g=c.createGain();
