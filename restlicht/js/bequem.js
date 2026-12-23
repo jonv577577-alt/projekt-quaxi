@@ -16,14 +16,14 @@ function legRein(l,e){const m=cap(e.i);for(const o of l)if(o.i===e.i&&o.q<m){con
 // Legt ab, wovon in einer nahen Kiste schon etwas liegt. Gürtel, passende Munition und Heilmittel bleiben beim Spieler.
 function einsortieren(){const L=nahLager(),mun=new Set(P.inv.filter(e=>e&&I[e.i].k==='gun').map(e=>I[e.i].am));let n=0;for(let s=5;s<P.inv.length;s++){const e=P.inv[s];if(!e||KEY(e.i)||mun.has(e.i)||(I[e.i].k==='eat'&&I[e.i].h>0))continue;const v=e.q;for(const l of L)if(e.q&&l.some(o=>o.i===e.i))legRein(l,e);n+=v-e.q;if(!e.q)P.inv[s]=null}return n}
 // ---------- Filter ----------
-const CFI=[['','Alles'],['ja','Machbar'],['w','Waffen'],['k','Kleidung'],['e','Versorgung'],['m','Material']],CFK={wep:'w',gun:'w',tool:'w',wurf:'w',aufs:'w',arm:'k',kl:'k',bag:'k',eat:'e',flasche:'e',rod:'e'};
-const BFI=[['','Alles'],['ja','Machbar'],['b','Basis'],['h','Haus'],['o','Möbel'],['a','Abwehr'],['s','Strom'],['f','Floß']],BFG=['b','b','h','o','o','h','a','s','f'];
+const CFI=[['','Bekannt'],['ja','Machbar'],['w','Waffen'],['k','Kleidung'],['e','Versorgung'],['m','Material'],['all','Alle']],CFK={wep:'w',gun:'w',tool:'w',wurf:'w',aufs:'w',arm:'k',kl:'k',bag:'k',eat:'e',flasche:'e',rod:'e'};
+const BFI=[['','Bekannt'],['ja','Machbar'],['b','Basis'],['h','Haus'],['o','Möbel'],['a','Abwehr'],['s','Strom'],['f','Floß'],['all','Alle']],BFG=['b','b','h','o','o','h','a','s','f'];
 const filt={craft:'',build:''};
-const chips=p=>`<div class="chips">${(p==='craft'?CFI:BFI).map(([k,n])=>`<button data-a="fil:${k}" class="${filt[p]===k?'on':''}">${n}</button>`).join('')}</div>`;
-const cGut=(r,nah)=>{const f=filt.craft;return!f||(f==='ja'?nah&&(gelernt(r)?can(r.c):hab('schrott')>=r.bp):(CFK[I[r.o].k]||'m')===f)};
-const bGut=(k,g)=>{const f=filt.build;return!f||(f==='ja'?can((k==='floor'?FLOOR:O[OID[k]]).bd):BFG[g]===f)};
+const chips=p=>`<div class="chips">${(p==='craft'?CFI:BFI).filter(([k])=>!k||k==='ja'||k==='all'||filt[p]===k||(p==='craft'?REC.filter(kenntR):BUILDS.filter(b=>b==='floor'||OID[b]).filter(kenntB)).length>17).map(([k,n])=>`<button data-a="fil:${k}" class="${filt[p]===k?'on':''}">${n}</button>`).join('')}</div>`;
+const cGut=(r,nah)=>{const f=filt.craft;if(f==='all')return true;return kenntR(r)&&(!f||(f==='ja'?nah&&(gelernt(r)?can(r.c):hab('schrott')>=r.bp):(CFK[I[r.o].k]||'m')===f))};
+const bGut=(k,g)=>{const f=filt.build;if(f==='all')return true;return kenntB(k)&&(!f||(f==='ja'?can((k==='floor'?FLOOR:O[OID[k]]).bd):BFG[g]===f))};
 const lagerText=()=>nahLager().length?'<p class="dim lagt">Blau: liegt in deinen Kisten in der Nähe und wird von dort genommen.</p>':'';
-const leerText=p=>filt[p]==='ja'?'<p class="dim">Dafür reicht dein Material gerade nicht. Tippe auf „Alles“, um zu sehen, was fehlt.</p>':'<p class="dim">Hier gibt es noch nichts.</p>';
+const leerText=p=>filt[p]==='ja'?'<p class="dim">Dafür reicht dein Material gerade nicht. Tippe auf „Bekannt“, um zu sehen, was fehlt.</p>':'<p class="dim">Hier gibt es noch nichts.</p>';
 function bequemTun(k,v){if(k==='fil')filt[UI.p]=v;
   if(k==='ord'){if(UI.p==='box'){const l=Z.box[UI.arg];l.splice(0,l.length,...ordne(l))}else{ordneRucksack();UI.sel=null}SND.fx('pick')}
   if(k==='eins'){const n=einsortieren();UI.sel=null;SND.fx(n?'pick':'no');UI.toast(n?n+' Teile in deine Kisten sortiert':'Nichts davon liegt schon in einer Kiste')}}

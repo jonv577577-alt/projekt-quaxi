@@ -2,7 +2,7 @@
 'use strict';
 const ZA=k=>S.st[k]||0,TK=k=>(S.tk||{})[k]||0;
 const ERF=[
- ['kill','machete','Aufräumer','Infizierte und andere Gegner besiegt',()=>ZA('kill'),[25,150,600]],
+ ['kill','machete','Aufräumer','Infizierte und andere Gegner besiegt',()=>ZA('kill'),[25,100,400]],
  ['nacht','stirn','Durchgehalten','Nächte überlebt',()=>ZA('dawn'),[3,10,30]],
  ['kiste','schrott','Plünderer','Kisten durchsucht',()=>ZA('box'),[10,60,200]],
  ['holz','holz','Holzfäller','Holz geschlagen',()=>ZA('wood'),[100,800,3000]],

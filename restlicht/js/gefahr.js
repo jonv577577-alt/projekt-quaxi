@@ -6,7 +6,7 @@ const GAUF=[['Besiege den Koloss','kol',1,'Er kommt nur beim Blutmond',''],['Bes
 const gefS=()=>S&&S.gf?S.gf.s:0,gefBereit=()=>!!(S.mast&&S.st.kol);
 const gefHP=()=>1+.14*gefS(),gefDM=()=>1+.07*gefS();
 // Drei Aufgaben je Stufe: eine Jagd und zwei wechselnde
-const gefAuf=(n=S.gf?S.gf.m:1)=>{const a=(S.seed+n*4)%GAUF.length,b=(a+3+n%3)%GAUF.length;return[['Besiege '+(40+n*10)+' Gegner','kill',40+n*10,'Nachts sind es am meisten',''],GAUF[a],GAUF[b]]};
+const gefAuf=(n=S.gf?S.gf.m:1)=>{const a=(S.seed+n*4)%GAUF.length,b=(a+3+n%3)%GAUF.length;return[['Besiege '+(20+n*5)+' Gegner','kill',20+n*5,'Nachts sind es am meisten',''],GAUF[a],GAUF[b]]};
 function gefWahl(n){const g=S.gf=S.gf||{s:0,m:1,p:[0,0,0],z:null};if(n<0||n>g.m||n>GMAX)return;g.s=n;g.z=null;SND.fx(n?'horn':'ui');UI.toast(n?'Bedrohung '+n+' ist aktiv':'Ruhige Welt eingestellt');for(const e of E)if(!e.m.big&&!e.m.prey&&!e.src&&!e.fst&&!e.raz&&hyp(e.x-P.x,e.y-P.y)>200)e.gone=1;UI.dirty=1;quest();SAVE.now(S)}
 let gfT=0;
 function gefTakt(dt){

@@ -92,3 +92,5 @@ em.la{color:#8fd0f5}.lagt{color:#8fd0f5;margin:4px 0}.chips{display:flex;flex-wr
 #wwx{position:absolute;right:calc(84px + var(--r0));bottom:calc(204px + var(--b));width:48px;height:48px;border-radius:50%;padding:0;background:#3a3f48f5;box-shadow:inset 0 -4px #0004,0 0 0 3px #15141a;display:grid;place-items:center;touch-action:none;z-index:1}#wwx[hidden]{display:none}#wwx i{width:30px;height:30px;margin:0}#wwx::after{content:'';position:absolute;inset:-7px}#wwx:active{transform:scale(.92);background:#5a616c}
 #aw{display:block;width:48px;height:48px;margin:auto;background-size:contain;background-repeat:no-repeat;background-position:center}#aw[hidden]{display:none}#act.mw svg{display:none}
 @media(orientation:landscape) and (max-height:560px){#wwx{right:calc(88px + var(--r0));bottom:calc(84px + var(--b))}}
+
+#bcra.neu,#bbui.neu{box-shadow:inset 0 0 0 2px #ffcf5a}.ide{text-align:center;padding:14px 0 4px}

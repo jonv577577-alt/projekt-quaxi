@@ -57,7 +57,7 @@ function hundTakt(dt){
   if(!wa&&sail()){D.x=P.x+13;D.y=P.y+3;D.z=S.fz;D.dir=3;return}
   const dp=hyp(P.x-D.x,P.y-D.y);if(!wa&&(dp>190||D.z!==S.fz||D.st>2.2)){D.x=P.x-Math.cos(P.ang||0)*9;D.y=P.y-Math.sin(P.ang||0)*9;D.z=S.fz;D.st=0;unstick(D,3);return}
   if(h.ko>0||D.fr>0)return;if(wa&&D.st>3){D.x=wa.x;D.y=wa.y;D.st=0;unstick(D,3)}
-  let z=null,b=95;for(const e of E){if(e.hp<=0||e.m.prey||e.m.sea||e.z!==D.z||(e.st==='idle'&&!e.on&&!wa))continue;const q=wa?hyp(e.x-wa.x,e.y-wa.y):hyp(e.x-P.x,e.y-P.y);if(q<b){b=q;z=e}}
+  let z=null,b=95;for(const e of E){if(e.hp<=0||e.m.prey||e.m.sea||e.z!==D.z||(e.st==='idle'&&!e.on&&(!wa||e.hz)))continue;const q=wa?hyp(e.x-wa.x,e.y-wa.y):hyp(e.x-P.x,e.y-P.y);if(q<b){b=q;z=e}}
   let gx=wa?wa.x:P.x,gy=wa?wa.y:P.y,halt=wa?5:24;if(z){gx=z.x;gy=z.y;halt=z.m.r+9}const dx=gx-D.x,dy=gy-D.y,d=hyp(dx,dy)||1;
   if(z&&d<=halt+3){D.dir=dx>0?2:3;if(D.cd<=0){D.cd=.9;hurtMob(z,hdZahn(),dx/d*40,dy/d*40);SND.fx('bite');hdBiss(z);if(Math.random()<.45){h.hp-=z.dmg*(h.we?.25:.5);D.fl=.12;if(h.hp<=0){h.ko=45;h.hp=1;say(hdName()+' ist erschöpft und ruht sich aus')}}}}
   else if(d>halt){const v=Math.min(z?98:d>70?96:68,d*4)*dt,ox=D.x,oy=D.y;move(D,dx/d*v,dy/d*v,3,1);const w=hyp(D.x-ox,D.y-oy);D.mv=w>v*.2?1:0;D.an+=w*.14;if(w<v*.3)D.st+=dt;else D.st=0;D.dir=Math.abs(dx)<4?D.dir:dx>0?2:3}

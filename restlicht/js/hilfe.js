@@ -23,3 +23,6 @@ function waffeWechsel(){const s=waffeNext();if(s<0)return;const i=P.inv[s].i;use
 // Magazin leer: sofort zur nächsten Schusswaffe, sonst zur Nahkampfwaffe
 function waffeLeer(am){if(cnt(am)>0)return;const r=waffenReihe(),g=r.find(s=>I[P.inv[s].i].k==='gun')??r.find(s=>I[P.inv[s].i].k!=='wurf');num(P.x,P.y-28,am==='pfeil'?'Keine Pfeile!':am==='granate'?'Keine Granaten!':'Keine Kugeln!','#ff9a7a');SND.fx('no');if(g!=null&&g!==P.sel)useItem(g);wwKey='';UI.dirty=1}
 function waffeKnopf(){const s=waffeNext(),e=P.inv[P.sel],wf=e&&I[e.i].k==='wurf',w=wf?null:weapon(),jetzt=wf?e.i:w.id&&I[w.id]?w.id:'',n=s<0?'':P.inv[s].i,k=jetzt+'|'+n;if(k===wwKey)return;wwKey=k;const b=$('wwx');b.hidden=!n;if(n){b.innerHTML=pic(n,'l');b.setAttribute('aria-label','Wechseln zu '+I[n].n)}const a=$('aw');a.hidden=!jetzt;$('act').classList.toggle('mw',!!jetzt);if(jetzt)a.style.backgroundImage=`url(${ICU[jetzt]})`}
+
+// Ruhigere Welt, also weniger Kugeln in den Kisten: jeder Schuss soll zählen. Festungen und Panzer bleiben, wie sie sind.
+for(const k of['mil','lager','bunker','air','heli','fund','labor','waffk'])for(const e of LOOT[k][2])if(e[0]==='kugel'){e[1]=Math.ceil(e[1]*.45);e[2]=Math.ceil(e[2]*.5);e[3]*=.8}
