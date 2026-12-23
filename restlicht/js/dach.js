@@ -30,16 +30,17 @@ function dachTakt(dt){if((drT-=dt)<=0){drT=1.2;dachRaeume()}
 const DFARB=[[[158,82,56],[126,62,44]],[[92,104,122],[70,80,98]],[[124,138,150],[96,109,122]]];
 // Ein Dach je Grundriss: Satteldach, das zur Mitte hin ansteigt
 function dachBild(r){let c=DACHB.get(r.key);if(c)return c;const w=(r.x1-r.x0+1)*16+4,H=24,h=(r.y1-r.y0+1)*16+H+8;c=cv(w,h);const W=S.over.w,has=(x,y)=>r.T.has(y*W+x),[A,B]=DFARB[r.art];
-  const px=(x,y,C,m)=>{if(x<0||y<0||x>=w||y>=h)return;c.x.fillStyle=`rgb(${C.map(v=>clamp(v*m,0,255)|0)})`;c.x.fillRect(x,y,1,1)};
+  const px=(x,y,C,m)=>{if(x<0||y<0||x>=w||y>=h)return;const k=(y*w+x)*4,q=im.data;q[k]=C[0]*m;q[k+1]=C[1]*m;q[k+2]=C[2]*m;q[k+3]=255},im=c.x.createImageData(w,h),sh=[];
   for(let x=r.x0;x<=r.x1;x++)for(let y=r.y0;y<=r.y1;y++){if(!has(x,y)||has(x,y-1))continue;let b=y;while(has(x,b+1))b++;const n=(b-y+1)*16,mitte=n/2,st=Math.min(16,mitte*.5),li=!has(x-1,y)&&!has(x-1,b),re=!has(x+1,y)&&!has(x+1,b),X0=(x-r.x0)*16+2,Y0=(y-r.y0)*16+H;
     let vor=-99;for(let q=0;q<=n+1;q++){const u=q<mitte?q/mitte:(n-q)/mitte,yy=Math.round(Y0+q-st*Math.max(0,u));if(q<mitte&&q>0&&yy===vor)continue;const von=vor<0?yy:Math.min(vor+1,yy);for(let Y=von;Y<=yy;Y++)for(let k=li?-2:0;k<(re?18:16);k++){const gx=(x-r.x0)*16+k+32,reihe=r.art===2?0:(q/5|0),nord=q<mitte,C=nord?A:B;let m;
         if(r.art===2){const s=((gx%5)+5)%5;m=s===0?.72:s===1?1.2:1;if(q%22===3)m*=.8;if(hash(gx>>2,q>>3,5)>.93)m*=.84}
         else{const br=r.art===1?7:8,v=(gx+(reihe%2)*(br>>1))%br,t=q%5;m=(t===4?.62:v===0?.7:t===0?1.2:1)*(.88+hash((gx+(reihe%2)*(br>>1))/br|0,reihe,9)*.24)}
         m*=nord?1.12:1;if(k<0||k>15)m*=.62;px(X0+k,Y,C,m)}vor=yy}
     // First, Traufe und Schatten darunter
-    const fy=Math.round(Y0+mitte-st);for(let k=li?-2:0;k<(re?18:16);k++){px(X0+k,fy,A,1.5);px(X0+k,fy+1,A,1.22);px(X0+k,fy+2,B,.6);px(X0+k,Y0+n+1,[122,86,56],1.05);px(X0+k,Y0+n+2,[92,62,40],1);c.x.fillStyle='rgba(8,10,24,.4)';c.x.fillRect(X0+k,Y0+n+3,1,3)}}
+    const fy=Math.round(Y0+mitte-st);for(let k=li?-2:0;k<(re?18:16);k++){px(X0+k,fy,A,1.5);px(X0+k,fy+1,A,1.22);px(X0+k,fy+2,B,.6);px(X0+k,Y0+n+1,[122,86,56],1.05);px(X0+k,Y0+n+2,[92,62,40],1);sh.push([X0+k,Y0+n+3])}}
+  c.x.putImageData(im,0,0);c.x.fillStyle='rgba(8,10,24,.4)';for(const[x,y]of sh)c.x.fillRect(x,y,1,3);
   if(r.feu!=null&&r.T.has(r.feu)){const X=(r.feu%W-r.x0)*16+6,Y=((r.feu/W|0)-r.y0)*16+H-14;R(c,X,Y,9,14,'#5a4038');R(c,X+1,Y+1,7,13,'#8a5d4c');for(let k=0;k<4;k++){R(c,X+1,Y+4+k*3,7,1,'#5a4038');R(c,X+(k%2?3:6),Y+2+k*3,1,2,'#5a4038')}R(c,X-1,Y-1,11,3,'#9d8f86');R(c,X-1,Y-1,11,1,'#c9bcb0');R(c,X+2,Y,5,1,'#1b1519');c.x.fillStyle='rgba(8,10,24,.35)';c.x.fillRect(X+9,Y+8,5,6)}
-  if(DACHB.size>24)DACHB.delete(DACHB.keys().next().value);DACHB.set(r.key,c);return c}
+  if(DACHB.size>64)DACHB.delete(DACHB.keys().next().value);DACHB.set(r.key,c);return c}
 function dachMal(L,ox,oy,me){for(const r of DR_){if(r.a<=.01||me>0)continue;const x=r.x0*16-2-ox,y=r.y0*16-24-oy-20*(r.f+1);const c=dachBild(r);if(x>REN.vw||y>REN.vh||x+c.width<0||y+c.height<0)continue;L.push([r.y1*16+15.6+r.f*.1,12,c,x,y,r.a*(r.f>0?REN.ua:1)])}}
 const imRaum=()=>!S.in&&DR_.some(r=>r.f===S.fz&&r.reg.has(idx(tx(P.x),tx(P.y))));
 // ---------- Schleichen: langsam gehen (Stick nur halb), stehen bleiben oder Tarnanzug tragen ----------
