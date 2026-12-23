@@ -78,6 +78,18 @@ const I={
   mantel:{n:'Pelzmantel',r:1,k:'arm',df:.24,look:5,warm:1,d:'24 % weniger Schaden. Schützt ganz vor Kälte.'},
   titanp:{n:'Titanpanzer',r:2,k:'arm',df:.52,look:6,warm:.5,d:'52 % weniger Schaden. Hält etwas warm.'},
   leucht:{n:'Leuchtpanzer',r:3,k:'arm',df:.58,look:7,warm:1,fast:1.08,d:'58 % weniger Schaden, warm und schnell. Der Lohn des Leuchtturms.'},
+  regen:{n:'Regenjacke',k:'arm',df:.08,nass:.75,warm:.1,look:10,d:'Hält Regen ab. 8 % weniger Schaden.'},
+  muetze:{n:'Wollmütze',k:'kl',sl:'kopf',df:.01,warm:.3,pal:{beanie:'#a8352b',beanie2:'#7a2620',beanie3:'#d8604f'},d:'Kopf. Hält schön warm.'},
+  fellm:{n:'Fellmütze',r:1,k:'kl',sl:'kopf',df:.03,warm:.45,pal:{beanie:'#a06c40',beanie2:'#e2e9ef',beanie3:'#c98f5c'},d:'Kopf. Sehr warm.'},
+  bauh:{n:'Bauhelm',k:'kl',sl:'kopf',df:.06,nass:.1,pal:{helm:'#e0b23c',helm2:'#a67c1f',helm3:'#ffe08a'},d:'Kopf. 6 % weniger Schaden.'},
+  mhelm:{n:'Militärhelm',r:2,k:'kl',sl:'kopf',df:.12,warm:.05,nass:.1,pal:{helm:'#5a6a42',helm2:'#3a4530',helm3:'#8a9c6a'},d:'Kopf. 12 % weniger Schaden.'},
+  jeans:{n:'Arbeitshose',k:'kl',sl:'beine',df:.03,warm:.12,pal:{pants:'#4a6a94',pants2:'#34507a'},d:'Beine. 3 % weniger Schaden.'},
+  lederh:{n:'Lederhose',r:1,k:'kl',sl:'beine',df:.06,warm:.15,nass:.15,pal:{pants:'#7a4a2c',pants2:'#5a3420'},d:'Beine. 6 % weniger Schaden, etwas Regenschutz.'},
+  kampfh:{n:'Kampfhose',r:2,k:'kl',sl:'beine',df:.1,warm:.18,nass:.1,pal:{pants:'#5a6a42',pants2:'#42502f'},d:'Beine. 10 % weniger Schaden.'},
+  turnsch:{n:'Turnschuhe',k:'kl',sl:'fuss',df:0,fast:1.05,pal:{boot:'#c8452f'},d:'Füße. Du läufst 5 % schneller.'},
+  stiefel:{n:'Lederstiefel',r:1,k:'kl',sl:'fuss',df:.03,warm:.1,nass:.15,halt:1,fast:1.02,pal:{boot:'#7a4a2c'},d:'Füße. Schützen vor Beinbrüchen.'},
+  kampfst:{n:'Kampfstiefel',r:2,k:'kl',sl:'fuss',df:.05,warm:.12,nass:.15,halt:1,fast:1.05,pal:{boot:'#2b2d33'},d:'Füße. Schnell, warm und fest.'},
+  schiene:{n:'Beinschiene',m:5,k:'eat',f:0,w:0,bein:1,d:'Für ein gebrochenes Bein.'},
   visier:{n:'Zielfernrohr',r:2,m:5,k:'aufs',d:'Waffenaufsatz: 25 % mehr Reichweite und genauer.'},
   lauf:{n:'Schwerer Lauf',r:2,m:5,k:'aufs',d:'Waffenaufsatz: 18 % mehr Schaden.'},
   schnell:{n:'Schnellabzug',r:2,m:5,k:'aufs',d:'Waffenaufsatz: schießt 20 % schneller.'},
@@ -101,7 +113,7 @@ const REC=[
   {o:'thacke',c:{titan:8,holz:6},s:1},{o:'taxt',c:{titan:8,holz:6},s:1},{o:'titanp',c:{titan:18,fell:4,stoff:8},s:1},{o:'obsk',c:{obsidian:10,titan:4,leder:2},s:1},
   {o:'schutz',c:{stoff:16,leder:3,schrott:10},s:1},
   {o:'spreng',c:{pulver:10,metall:6,stoff:3},s:3,bp:25},{o:'jod',q:2,c:{pilz:3,schrott:2},s:3,bp:15},{o:'karab',c:{metall:18,holz:8,leder:2},s:3,bp:60},{o:'platten',c:{metall:24,leder:4,stoff:6},s:3,bp:60},{o:'kugel',q:14,c:{metall:2,pulver:3},s:3,bp:30},{o:'medkit',q:2,c:{verband:3,stoff:4,pilz:3},s:3,bp:30},
-  {o:'visier',c:{metall:8,teile:2,flasche:2},s:3,bp:30},{o:'lauf',c:{metall:16,schrott:10},s:3,bp:40},{o:'schnell',c:{metall:8,teile:3},s:3,bp:40},{o:'daempf',c:{metall:8,stoff:6,schrott:8},s:3,bp:30}
+  {o:'schiene',c:{holz:4,stoff:3},s:0},{o:'jeans',c:{stoff:9},s:1},{o:'muetze',c:{stoff:6},s:1},{o:'regen',c:{stoff:12,leder:3},s:1},{o:'lederh',c:{leder:8,stoff:4},s:1},{o:'stiefel',c:{leder:6,stoff:2},s:1},{o:'fellm',c:{fell:4,stoff:2},s:1},{o:'mhelm',c:{metall:8,stoff:4,leder:2},s:3,bp:35},{o:'visier',c:{metall:8,teile:2,flasche:2},s:3,bp:30},{o:'lauf',c:{metall:16,schrott:10},s:3,bp:40},{o:'schnell',c:{metall:8,teile:3},s:3,bp:40},{o:'daempf',c:{metall:8,stoff:6,schrott:8},s:3,bp:30}
 ];
 
 // ---------- Objekte auf der Karte ----------
@@ -159,17 +171,20 @@ ob('wache',{n:'Wächter',so:1,inn:4,npc:1});
 ob('ware',{n:'Warentisch',so:1,inn:1});
 ob('zelt',{n:'Zelt',so:1,big:1});
 ob('laterne',{n:'Laterne',so:1,inn:5,lt:[74,'#ffcf7a']});
+ob('heli',{n:'Hubschrauberwrack',so:1,big:1,lt:[56,'#ff8a3a'],flick:1});
+ob('heliki',{n:'Militärkiste',so:1,inn:1,box:'heli',once:1});
 const BGRUPPEN=[['Leben und Herstellen',['fire','bench','ofen','bench2','chest','bed','bed2','tonne','beet']],['Haus',['wall1','wall2','wall3','stair','floor']],['Türen',['door','btuer','gtor','stuer']],['Verteidigung',['torch','spike','mine','turret']],['Strom',['akku','windrad','solar','lampe','ezaun','spule']],['Floß und Meer',['floss','segel','netz','destille']]];
 const BUILDS=BGRUPPEN.flatMap(g=>g[1]);
 const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter. Auf dem Wasser: vergrößert dein Floß.'};
 
 const LOOT={
-  home:[2,3,[['stoff',2,5,5],['dose',1,2,4],['wasser',1,1,4],['verband',1,1,3],['schrott',2,4,3],['holz',3,6,2],['flasche',1,1,1]]],
+  heli:[3,5,[['mhelm',1,1,3],['kampfh',1,1,3],['kampfst',1,1,3],['kugel',18,34,5],['medkit',1,2,4],['pulver',5,9,3],['teile',2,5,3],['karab',1,1,.5],['gewehr',1,1,.6],['mp',1,1,.6],['visier',1,1,.8],['lauf',1,1,.6],['daempf',1,1,.7],['schnell',1,1,.6],['platten',1,1,.35]]],
+  home:[2,3,[['jeans',1,1,1],['turnsch',1,1,.8],['muetze',1,1,.9],['bauh',1,1,.5],['regen',1,1,.5],['stoff',2,5,5],['dose',1,2,4],['wasser',1,1,4],['verband',1,1,3],['schrott',2,4,3],['holz',3,6,2],['flasche',1,1,1]]],
   crate:[2,3,[['schrott',3,7,5],['stein',4,8,2],['holz',5,9,2],['dose',1,2,3],['pulver',1,3,2],['stoff',2,4,3],['pfeil',4,8,2]]],
   labor:[2,3,[['teile',2,4,5],['jod',1,3,4],['metall',4,9,4],['pulver',3,6,4],['medkit',1,1,3],['schrott',8,14,4],['stoff',5,9,2],['kugel',8,16,3]]],
   stahl:[4,5,[['teile',5,9,5],['metall',20,34,5],['kugel',25,45,5],['medkit',2,3,4],['titan',4,8,2],['karab',1,1,1.2],['platten',1,1,1.2],['mp',1,1,1],['gewehr',1,1,1],['donner',1,1,.35],['glut',1,1,.35]]],
   lager:[4,5,[['schrott',10,18,5],['kugel',10,20,5],['pulver',4,8,4],['medkit',1,2,3],['leder',3,6,3],['stoff',6,10,3],['gewehr',1,1,.5],['mp',1,1,.4],['panzer',1,1,.6]]],
-  mil:[2,4,[['teile',1,2,2.5],['schrott',4,9,5],['pulver',2,5,5],['kugel',4,9,4],['verband',1,2,4],['medkit',1,1,1.2],['machete',1,1,.5],['pistole',1,1,.35],['gewehr',1,1,.12],['dose',1,2,2]]],
+  mil:[2,4,[['mhelm',1,1,.35],['kampfh',1,1,.4],['kampfst',1,1,.4],['teile',1,2,2.5],['schrott',4,9,5],['pulver',2,5,5],['kugel',4,9,4],['verband',1,2,4],['medkit',1,1,1.2],['machete',1,1,.5],['pistole',1,1,.35],['gewehr',1,1,.12],['dose',1,2,2]]],
   air:[4,5,[['teile',3,6,3],['schrott',12,20,5],['kugel',14,26,5],['pulver',5,9,3],['medkit',1,2,4],['stoff',6,10,3],['dose',2,4,3],['gewehr',1,1,1.5],['mp',1,1,1.5],['panzer',1,1,1]]],
   bunker:[3,4,[['teile',1,3,3],['schrott',6,12,5],['pulver',3,6,4],['kugel',5,12,4],['medkit',1,1,2],['stoff',4,7,3],['dose',1,3,3],['pistole',1,1,.6],['panzer',1,1,.35]]],
 };

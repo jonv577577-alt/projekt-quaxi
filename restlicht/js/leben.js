@@ -11,13 +11,13 @@ function wasserTun(w){
   if(P.water>=98)return say('Kein Durst');P.water=Math.min(100,P.water+22);SND.fx('drink');UI.dirty=1;if(Math.random()<.16)krankWerden('Das ungekochte Wasser')}
 function krankWerden(w){if(!(P.krank>0))say(w+' hat dich krank gemacht. Tee oder ein Medkit hilft.');P.krank=Math.min(180,(P.krank||0)+90);UI.dirty=1}
 // Was ein Gegenstand außer Essen und Leben noch bewirkt
-function wirkung(id){const d=I[id];if(d.k!=='eat')return;if(d.jod){P.rad=Math.max(0,(P.rad||0)-60);say('Die Strahlung lässt nach')}if((d.stop||d.h>=20)&&P.blut>0){P.blut=0;say('Die Blutung ist gestillt')}if(d.kur&&P.krank>0){P.krank=0;say('Du bist wieder gesund')}if(d.roh&&Math.random()<d.roh)krankWerden(d.f?'Das rohe Essen':'Das ungekochte Wasser')}
-const brauchtHilfe=d=>(d.h>0&&P.blut>0)||(d.kur&&P.krank>0);
-function verletzt(d,src){if(d>=6&&!(P.blut>0)&&/^ein /.test(src||'')&&Math.random()<.2){P.blut=26;say('Du blutest! Ein Verband stoppt es.');UI.dirty=1}}
+function wirkung(id){const d=I[id];if(d.k!=='eat')return;if(d.bein||id==='medkit'&&P.bein)schienen();if(d.jod){P.rad=Math.max(0,(P.rad||0)-60);say('Die Strahlung lässt nach')}if((d.stop||d.h>=20)&&P.blut>0){P.blut=0;say('Die Blutung ist gestillt')}if(d.kur&&P.krank>0){P.krank=0;say('Du bist wieder gesund')}if(d.roh&&Math.random()<d.roh)krankWerden(d.f?'Das rohe Essen':'Das ungekochte Wasser')}
+const brauchtHilfe=d=>(d.h>0&&P.blut>0)||(d.kur&&P.krank>0)||(d.kur&&P.bein);
+function verletzt(d,src){if(/Brecher|Yeti|Koloss|fürst|Wärter/.test(src||''))beinBruch(.13);if(d>=6&&!(P.blut>0)&&/^ein /.test(src||'')&&Math.random()<.2){P.blut=26;say('Du blutest! Ein Verband stoppt es.');UI.dirty=1}}
 let kT=0,wT=0;
 function koerper(dt){kT+=dt;if(P.blut>0){P.blut-=dt;P.hp-=.75*dt;if(Math.random()<dt*3)part(P.x+Math.random()*6-3,P.y,'#a8342e',8,1.2);UI.bars=1;if(P.hp<=0){P.blut=0;die('Verblutet');return}if(P.blut<=0)UI.dirty=1}
   if(P.krank>0){P.krank-=dt;P.food=Math.max(0,P.food-.13*dt);P.water=Math.max(0,P.water-.22*dt);if(Math.random()<dt*1.5)part(P.x,P.y-16,'#9ccf5a',10,.8);if(P.krank<=0)say('Dir geht es wieder besser')}
-  if(kT>1){kT=0;const t=[P.blut>0?'<i class="r">Blutet</i>':'',P.krank>0?'<i class="g">Krank</i>':'',P.cold>25?'<i class="c">Friert</i>':'',S.raz&&S.raz.st==='on'?`<i class="r">Überfall: noch ${S.raz.n}</i>`:S.raz?'<i class="y">Überfall um 12 Uhr</i>':'',P.rad>8?`<i class="y">Strahlung ${Math.round(P.rad)} %</i>`:'',S.hund&&!S.hund.wild&&S.hund.ko>0?'<i>Hund ruht</i>':''].join('');if(t!==koerper.t){koerper.t=t;$('sta').innerHTML=t}}}
+  if(kT>1){kT=0;const t=[P.blut>0?'<i class="r">Blutet</i>':'',P.krank>0?'<i class="g">Krank</i>':'',P.cold>25?'<i class="c">Friert</i>':'',P.nass>30?'<i class="c">Nass</i>':'',P.bein?'<i class="r">Bein gebrochen</i>':P.schT>0?'<i>Geschient</i>':'',S.raz&&S.raz.st==='on'?`<i class="r">Überfall: noch ${S.raz.n}</i>`:S.raz?'<i class="y">Überfall um 12 Uhr</i>':'',P.rad>8?`<i class="y">Strahlung ${Math.round(P.rad)} %</i>`:'',S.hund&&!S.hund.wild&&S.hund.ko>0?'<i>Hund ruht</i>':''].join('');if(t!==koerper.t){koerper.t=t;$('sta').innerHTML=t}}}
 
 // ---------- Fähigkeiten ----------
 const FAE={kraft:['Kraft','8 % mehr Schaden'],zaeh:['Zäh','5 % weniger Schaden'],lauf:['Ausdauer','4 % schneller'],samm:['Sammler','15 % mehr Rohstoffe'],magen:['Genügsam','10 % weniger Hunger und Durst']};

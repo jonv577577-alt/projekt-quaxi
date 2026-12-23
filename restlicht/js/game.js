@@ -39,7 +39,8 @@ const nearObj=(id,d=44)=>{const X=tx(P.x),Y=tx(P.y);for(let y=Y-3;y<=Y+3;y++)for
 const station=s=>s===0||(s===3?nearObj('bench2'):s===1?nearObj('bench')||nearObj('bench2'):nearObj('fire'));
 function craft(r){if(!gelernt(r)||!station(r.s)||!can(r.c)){SND.fx('no');return false}pay(r.c);add(r.o,r.q||1);S.st.made[r.o]=(S.st.made[r.o]||0)+1;SND.fx('craft');quest();SAVE.now(S);return true}
 function useItem(s){const e=P.inv[s];if(!e)return;const d=I[e.i];
-  if(d.k==='eat'){if(d.h>0&&!d.f&&!d.w&&P.hp>=100&&!brauchtHilfe(d))return say('Du bist schon gesund');P.food=clamp(P.food+(d.f||0),0,100);P.water=clamp(P.water+(d.w||0),0,100);if(d.h)P.hp=clamp(P.hp+d.h,1,100);SND.fx(d.h>0&&!d.f?'heal':d.w>20?'drink':'eat');if(d.h>0)for(let i=0;i<8;i++)part(P.x,P.y-8,'#8ff0a0',20);const i=e.i;e.q--;if(!e.q)P.inv[s]=null;if(d.back)add(d.back,1,1);wirkung(i)}
+  if(d.k==='eat'){if(d.bein&&!P.bein)return say('Dein Bein ist heil');if(d.h>0&&!d.f&&!d.w&&P.hp>=100&&!brauchtHilfe(d))return say('Du bist schon gesund');P.food=clamp(P.food+(d.f||0),0,100);P.water=clamp(P.water+(d.w||0),0,100);if(d.h)P.hp=clamp(P.hp+d.h,1,100);SND.fx(d.h>0&&!d.f?'heal':d.w>20?'drink':'eat');if(d.h>0)for(let i=0;i<8;i++)part(P.x,P.y-8,'#8ff0a0',20);const i=e.i;e.q--;if(!e.q)P.inv[s]=null;if(d.back)add(d.back,1,1);wirkung(i)}
+  else if(d.k==='kl')anziehen(s);
   else if(d.k==='arm'){const o=P.arm;P.arm=e.i;P.inv[s]=o?{i:o,q:1}:null;SND.fx('craft')}
   else if(d.k==='aufs')return say('Im Rucksack antippen und einbauen');
   else if(d.k==='bag'){if(P.inv.length>=35)return say('Du trägst schon einen');P.inv[s]=null;while(P.inv.length<35)P.inv.push(null);SND.fx('craft');say('10 Plätze mehr!')}
@@ -80,8 +81,8 @@ function hurtMob(e,d,kx,ky,burn){if(e.hp<=0)return;const l=!e.m.big&&!e.m.beast&
     if(e.k==='boss'){S.st.boss++;Z.won=1;shake=12;SND.fx('quest');UI.big('Der Wärter ist besiegt','Im Tresor liegt der Funkkern');for(const x of E)if(x!==e&&x.add)x.hp=0;SAVE.now(S)}if(e.k==='koloss')kolossTot(e);if(e.k==='fuerst')fuerstTot(e);quest()}}
 let DZ=null;
 function drop(i,q,x,y){DR.push({i,q,z:DZ??S.fz,x:x+Math.random()*12-6,y:y+Math.random()*8-4,l:0,wait:.35})}
-function hurt(d,x,y,src){if(P!==S.p||(S.fz&&src==='der Koloss'))return;if(dead||P.inv0>0||P.roll>0)return;const a=P.arm?I[P.arm].df:0;d=Math.max(1,Math.round(d*(1-a)*(1-.05*fae('zaeh'))));P.hp-=d;verletzt(d,src);P.inv0=.55;P.fl=.15;shake=Math.max(shake,4);flash=.35;num(P.x,P.y-22,'-'+d,'#ff7a6a');SND.fx('hurt');const l=hyp(P.x-x,P.y-y)||1;P.kx=(P.x-x)/l*120;P.ky=(P.y-y)/l*120;UI.dirty=1;if(P.hp<=0)die(src||'Infizierte')}
-function die(why){if(sail())ankern(1);dead=true;P.cold=P.blut=P.krank=P.rad=0;FI=null;P.hp=0;S.st.died++;SND.fx('dead');const lost=P.inv.slice(5).filter(Boolean);
+function hurt(d,x,y,src){if(P!==S.p||(S.fz&&src==='der Koloss'))return;if(dead||P.inv0>0||P.roll>0)return;const a=schutzK();d=Math.max(1,Math.round(d*(1-a)*(1-.05*fae('zaeh'))));P.hp-=d;verletzt(d,src);P.inv0=.55;P.fl=.15;shake=Math.max(shake,4);flash=.35;num(P.x,P.y-22,'-'+d,'#ff7a6a');SND.fx('hurt');const l=hyp(P.x-x,P.y-y)||1;P.kx=(P.x-x)/l*120;P.ky=(P.y-y)/l*120;UI.dirty=1;if(P.hp<=0)die(src||'Infizierte')}
+function die(why){if(sail())ankern(1);dead=true;P.cold=P.blut=P.krank=P.rad=P.nass=P.bein=P.schT=0;FI=null;P.hp=0;S.st.died++;SND.fx('dead');const lost=P.inv.slice(5).filter(Boolean);
   if(lost.length){let bx=tx(P.x),by=tx(P.y),ok=0;for(let r=0;r<8&&!ok;r++)for(let y=by-r;y<=by+r&&!ok;y++)for(let x=bx-r;x<=bx+r;x++)if(inZ(x,y)&&!Z.o[idx(x,y)]&&!nass(idx(x,y))&&Z.g[idx(x,y)]!==G.VOID&&Z.g[idx(x,y)]!==G.LAVA&&!(S.raft&&!S.raft.sail&&x===S.raft.x&&y===S.raft.y+1)){const i=idx(x,y);Z.box[i]=lost;setObj(i,'bag');ok=1;(S.graves=S.graves||[]).push([S.in,i,S.fz]);break}
     if(ok)for(let i=5;i<P.inv.length;i++)P.inv[i]=null}
   UI.death(why,lost.length);respawnState();SAVE.now(S)}
@@ -140,7 +141,7 @@ function interact(){const c=context();if(!c)return;if(c.hu)return hundFuettern()
 function newBunker(){const old=S.dun,keep=[];if(old)for(const i in old.box)if(old.o[i]===OID.bag)keep.push(...old.box[i]);const d=S.dun=genBunker(S.seed+S.lvl*977,S.lvl);S.graves=(S.graves||[]).filter(g=>!g[0]);if(keep.length){const c=d.w*((d.sy>>4)+1)+(d.sx>>4);for(const i of[c,c+1,c-1,c+2])if(!d.o[i]&&d.g[i]===G.DUNG){d.o[i]=OID.bag;d.box[i]=keep;S.graves.push([1,i]);break}}}
 function addOnly(i,q){const before=DR.length,n=add(i,q,1);DR.length=before;return n}
 function leaveBunker(){Z.mobs=E.filter(e=>e.hp>0&&!e.add&&e.src).map(e=>({k:e.k,x:e.x,y:e.y,hp:e.k==='boss'?undefined:e.hp}));S.in=0;[P.x,P.y]=S.back||[S.over.sx,S.over.sy];UI.fade();enter();unstick(P,4);SAVE.now(S)}
-function openBox(i,o){if(!lagerOffen(i)){SND.fx('no');return say('Erst die Plünderer besiegen')}let l=Z.box[i];const t=Z.bt[i],own=o.box==='own';if(!l||(!own&&!l.length&&t&&S.t-t>2.5&&!S.in&&!o.once)){l=Z.box[i]=rollLoot(o.box,RNG(S.seed*7+i*31+Math.floor(S.t*10)),Z.lvl);if(!own){Z.bt[i]=S.t;S.st.box++;if(o.box==='air'){S.st.air=(S.st.air||0)+1;if(S.air)S.air.o=1}if(!S.in){const p=Z.poi.find(p=>p.k==='town');if(p&&hyp(i%Z.w-p.x,(i/Z.w|0)-p.y)<22)S.st.town++}}quest();SAVE.now(S)}SND.fx('open');UI.open('box',i)}
+function openBox(i,o){if(!lagerOffen(i)){SND.fx('no');return say('Erst die Plünderer besiegen')}let l=Z.box[i];const t=Z.bt[i],own=o.box==='own';if(!l||(!own&&!l.length&&t&&S.t-t>2.5&&!S.in&&!o.once)){l=Z.box[i]=rollLoot(o.box,RNG(S.seed*7+i*31+Math.floor(S.t*10)),Z.lvl);if(!own){Z.bt[i]=S.t;S.st.box++;if(o.box==='heli')S.st.heli=(S.st.heli||0)+1;if(o.box==='air'){S.st.air=(S.st.air||0)+1;if(S.air)S.air.o=1}if(!S.in){const p=Z.poi.find(p=>p.k==='town');if(p&&hyp(i%Z.w-p.x,(i/Z.w|0)-p.y)<22)S.st.town++}}quest();SAVE.now(S)}SND.fx('open');UI.open('box',i)}
 
 // ---------- Bauen ----------
 function ghost(){const a=P.ang||0;let x=build.tx,y=build.ty;if(x==null||hyp(x*T+8-P.x,y*T+8-P.y)>74){build.tx=null;x=tx(P.x+Math.cos(a)*18);y=tx(P.y-2+Math.sin(a)*18);if(x===tx(P.x)&&y===tx(P.y)){x+=Math.abs(Math.cos(a))>=Math.abs(Math.sin(a))?Math.sign(Math.cos(a)):0;y+=Math.abs(Math.cos(a))<Math.abs(Math.sin(a))?Math.sign(Math.sin(a)):0}}
@@ -226,6 +227,9 @@ Q.splice(nach('Baue die Werkbank Stufe 2'),0,['Bau einen Aufsatz an eine Waffe',
 const offenQ=n=>{const l=[];for(let k=S.q;k<Q.length&&l.length<n;k++){if((S.zd||[]).includes(Q[k][0]))continue;const[a,b]=Q[k][1]();if(a<b||k===S.q)l.push(Q[k])}return l};
 const wahlQ=()=>S.zw&&Q.find((q,k)=>q[0]===S.zw&&k>=S.q&&!(S.zd||[]).includes(q[0]));
 function zielHTML(){const c=curQ(),l=offenQ(8);return UI.head('Ziele')+`<p class="dim">${S.q>=Q.length?'Alle Ziele geschafft!':'Tippe an, was du als Nächstes machen willst. Der Pfeil zeigt dir den Weg.'}</p><div class="list">`+l.map(q=>{const[a,b]=q[1]();return`<button class="rec" data-a="ziel:${Q.indexOf(q)}"${q===c?' style="--r:#ff9a42"':''}><span><b>${q[0]}${b>1?' '+Math.min(a,b)+'/'+b:''}</b><small>${q===c?'Dein jetziges Ziel. ':''}${q[2]}</small></span></button>`}).join('')+'</div>'}
+// Fassung 14
+const Q13=Q.slice();
+{const nach=t=>Q.findIndex(q=>q[0].startsWith(t))+1;Q.splice(nach('Repariere den'),0,['Trag etwas an Kopf, Beinen und Füßen',()=>[S.st.kleid||0,3],'In Schränken, vom Militär oder selbst gemacht'],['Plündere eine Absturzstelle',()=>[S.st.heli||0,1],'Alle vier Tage stürzt ein Hubschrauber ab'])}
 function curQ(){const w=wahlQ();if(w)return w;if(S.q<Q.length)return Q[S.q];return['Bunker Stufe '+S.lvl+' räumen und Funkmast verstärken',()=>[cnt('kern')?1:0,2],'Jede Stufe wird härter',cnt('kern')?'mast':'bunker']}
 function quest(){UI.dirty=1;let n=0;const w=wahlQ();if(!w)S.zw=null;else if(w!==Q[S.q]){const[a,b]=w[1]();if(a>=b){(S.zd=S.zd||[]).push(w[0]);S.zw=null;SND.fx('quest');UI.done(w[0])}}while(S.q<Q.length&&n++<60){if(S.zd&&S.zd.includes(Q[S.q][0])){S.q++;continue}const[a,b]=Q[S.q][1]();if(a<b)break;S.q++;SND.fx('quest');UI.done(Q[S.q-1][0]);if(S.q<=8)add('verband',1)}}
 
@@ -238,13 +242,13 @@ function update(dt){if(hitstop>0){hitstop-=dt;return}S.play+=dt;const f0=frac();
   // Spieler
   P.cd=Math.max(0,(P.cd||0)-dt);P.sw=Math.max(0,(P.sw||0)-dt);P.inv0=Math.max(0,(P.inv0||0)-dt);P.fl=Math.max(0,(P.fl||0)-dt);P.roll=Math.max(0,(P.roll||0)-dt);P.kx=(P.kx||0)*Math.pow(.002,dt);P.ky=(P.ky||0)*Math.pow(.002,dt);P.stam=Math.min(100,P.stam+dt*22);
   let mx=IN.x,my=IN.y;const ml=hyp(mx,my);if(ml>1){mx/=ml;my/=ml}P.mov=ml>.12;
-  if(IN.roll){IN.roll=false;if(P.stam>=35&&P.roll<=0){P.stam-=35;P.roll=.3;P.rx=ml>.12?mx/Math.max(ml,1):Math.cos(P.ang||0);P.ry=ml>.12?my/Math.max(ml,1):Math.sin(P.ang||0);const l=hyp(P.rx,P.ry)||1;P.rx/=l;P.ry/=l;SND.fx('roll');burst(P.x,P.y+2,['#c9b796','#8b7a5c'],6,30)}}
-  if(sail())segeln(dt,mx,my);else if(P.roll>0)move(P,P.rx*185*dt,P.ry*185*dt,4);else if(P.mov){const v=66*(P.arm&&I[P.arm].fast||1)*(1+.04*fae('lauf'))*(Z.g[idx(tx(P.x),tx(P.y))]===G.ROAD?1.12:1)*(P.sw>0?.6:1);move(P,mx*v*dt,my*v*dt,4);if(P.sw<=0)face(mx,my);P.an=(P.an||0)+dt*8.5*Math.max(.5,ml);const s=Math.floor(P.an/2);if(s!==P.step){P.step=s;part(P.x,P.y+4,'#a89a7c',9,.3)}}else P.an=0;
+  if(IN.roll){IN.roll=false;if(P.bein)say('Mit dem gebrochenen Bein geht das nicht');else if(P.stam>=35&&P.roll<=0){P.stam-=35;P.roll=.3;P.rx=ml>.12?mx/Math.max(ml,1):Math.cos(P.ang||0);P.ry=ml>.12?my/Math.max(ml,1):Math.sin(P.ang||0);const l=hyp(P.rx,P.ry)||1;P.rx/=l;P.ry/=l;SND.fx('roll');burst(P.x,P.y+2,['#c9b796','#8b7a5c'],6,30)}}
+  if(sail())segeln(dt,mx,my);else if(P.roll>0)move(P,P.rx*185*dt,P.ry*185*dt,4);else if(P.mov){const v=66*tempoK()*(1+.04*fae('lauf'))*(Z.g[idx(tx(P.x),tx(P.y))]===G.ROAD?1.12:1)*(P.sw>0?.6:1);move(P,mx*v*dt,my*v*dt,4);if(P.sw<=0)face(mx,my);P.an=(P.an||0)+dt*8.5*Math.max(.5,ml);const s=Math.floor(P.an/2);if(s!==P.step){P.step=s;part(P.x,P.y+4,'#a89a7c',9,.3)}}else P.an=0;
   if(Math.abs(P.kx)+Math.abs(P.ky)>4)move(P,P.kx*dt,P.ky*dt,4);
   if(IN.act&&!build)act();if(IN.fix&&!build)flicken();
   // Hunger und Durst: rund 10 Minuten bis leer
   huT+=dt;if(huT>1){huT=0;{const g=1-.1*fae('magen');P.food=Math.max(0,P.food-.13*g);P.water=Math.max(0,P.water-.17*g)}if(P.food<=0||P.water<=0){P.hp-=1.2;if(P.hp<=0)return die(P.food<=0?'Hunger':'Durst')}else if(P.food>45&&P.water>45&&P.hp<100&&!(P.blut>0)&&!(P.krank>0))P.hp=Math.min(100,P.hp+.7);UI.bars=1}
-  lebenTakt(dt);if(dead)return;technikTakt(dt);if(dead)return;stromTakt(dt);raubTakt(dt);tuerTakt(dt);postenTakt(dt);
+  lebenTakt(dt);if(dead)return;kleidTakt(dt);technikTakt(dt);if(dead)return;stromTakt(dt);raubTakt(dt);tuerTakt(dt);postenTakt(dt);
   // Wegsuche
   if(S.in){FLOW.t-=dt;if(FLOW.t<=0){FLOW.t=.35;flow()}for(const e of E)mobAI(e,dt)}else{onZ(S.over,()=>S.wo?meerSpawner(dt):spawner(dt));ebenen(dt);if(!dead&&S.fz&&Z.g[idx(tx(P.x),tx(P.y))]===G.VOID)fallen()}E=E.filter(e=>e.hp>0&&!e.gone);
   // Geschosse
@@ -350,7 +354,7 @@ function einsturz(f,i){const z=S.ups&&S.ups[f-1];if(!z)return;const X=i%z.w,Y=i/
 // Kisteninhalt geht nie verloren: Er landet in einem Beutel auf der nächsten freien Stelle darunter
 function beutel(f,i,items){while(f>0&&zone(f).g[i]===G.VOID)f--;const z=zone(f),X=i%z.w,Y=i/z.w|0;for(let r=0;r<12;r++)for(let y=Y-r;y<=Y+r;y++)for(let x=X-r;x<=X+r;x++){const j=y*z.w+x;if(x<0||y<0||x>=z.w||y>=z.h||z.o[j]||(z.g[j]===G.WATER&&!(z===S.over&&RD.has(j)))||z.g[j]===G.VOID)continue;z.box[j]=items.slice();onZ(z,()=>setObj(j,'bag'));(S.graves=S.graves||[]).push([0,j,f]);return}for(const q of items)DR.push({...q,z:f,x:X*T+8,y:Y*T+8,l:-3600,wait:1})}
 function etage(f,i){f=clamp(f,0,2);const n=f-S.fz;S.fz=f;Z=zone(f);P.x=(i%Z.w)*T+8;P.y=(i/Z.w|0)*T+8;unstick(P,4);flo(f).t=0;REN.lift=n*20;REN.lit.clear();SND.fx('step');P.inv0=Math.max(P.inv0||0,.4);UI.dirty=1;SAVE.now(S)}
-function springen([x,y]){let f=S.fz-1;const i=idx(tx(x),tx(y));while(f>0&&zone(f).g[i]===G.VOID)f--;const h=S.fz-f;S.fz=f;Z=zone(f);P.x=x;P.y=y;unstick(P,4);REN.lift=-20*h;REN.lit.clear();P.hp=Math.max(1,P.hp-5*h*h);shake=5;SND.fx('fall');burst(P.x,P.y+3,['#c9b796','#8b7a5c'],10,40);UI.dirty=1;SAVE.now(S)}
+function springen([x,y]){let f=S.fz-1;const i=idx(tx(x),tx(y));while(f>0&&zone(f).g[i]===G.VOID)f--;const h=S.fz-f;S.fz=f;Z=zone(f);P.x=x;P.y=y;unstick(P,4);REN.lift=-20*h;REN.lit.clear();P.hp=Math.max(1,P.hp-5*h*h);beinBruch(.22*h);shake=5;SND.fx('fall');burst(P.x,P.y+3,['#c9b796','#8b7a5c'],10,40);UI.dirty=1;SAVE.now(S)}
 function fallen(){say('Der Boden ist weggebrochen!');springen([P.x,P.y])}
 // Gegner auf jeder Etage. Auf einer anderen als der Spieler laufen sie zur nächsten Treppe.
 function ebenen(dt){const me=S.fz,RP=P,RZ=Z,n=(S.ups||[]).length;try{for(let f=0;f<=n;f++){if(f!==me&&!E.some(e=>e.z===f))continue;Z=zone(f);FLOW=flo(f);let t=null;
@@ -360,7 +364,7 @@ function ebenen(dt){const me=S.fz,RP=P,RZ=Z,n=(S.ups||[]).length;try{for(let f=0
 // Ist das Haus zu? Vom Spieler aus darf man ohne Einreißen nicht ins Freie kommen
 function zu(){const z=S.over;let s=idx(tx(P.x),tx(P.y));if(S.fz){let i=null,bd=1e9;for(const j of S.over.sta||[]){const d=hyp((j%z.w)*T+8-P.x,(j/z.w|0)*T+8-P.y);if(d<bd){bd=d;i=j}}if(i==null)return true;s=i}const q=[s],seen=new Set(q);while(q.length){const i=q.pop();if(seen.size>260)return false;for(const d of[1,-1,z.w,-z.w]){const j=i+d;if(seen.has(j))continue;const o=O[z.o[j]],g=z.g[j];if(g===G.WATER||(o&&o.so&&o.wall&&o.id!=='rwin'))continue;seen.add(j);q.push(j)}}return true}
 function nachtschlaf(){const f=frac();if(f>.24&&f<.72)return say('Aufwachpunkt gesetzt. Schlafen kannst du ab dem Abend.');if(nightNo()>0&&(f>.5?dayNo():dayNo()-1)%5===0)return say('Beim Blutmond bekommst du kein Auge zu');if(E.some(e=>!e.m.prey&&e.z===S.fz&&hyp(e.x-P.x,e.y-P.y)<60))return say('Zu gefährlich, sie sind schon hier');if(!zu())return say('Dein Haus ist offen. Schließe Wände und Tür.');
-  S.t=(f>.5?Math.floor(S.t)+1:Math.floor(S.t))+.2395;E=E.filter(e=>e.m.prey);P.hp=Math.min(100,P.hp+60);P.food=Math.max(10,P.food-14);P.water=Math.max(10,P.water-18);UI.fade();UI.dirty=1}
+  S.t=(f>.5?Math.floor(S.t)+1:Math.floor(S.t))+.2395;E=E.filter(e=>e.m.prey);P.bein=P.schT=P.nass=P.cold=0;P.hp=Math.min(100,P.hp+60);P.food=Math.max(10,P.food-14);P.water=Math.max(10,P.water-18);UI.fade();UI.dirty=1}
 
 // ---------- Reparieren ----------
 // Kosten steigen mit dem Schaden: ganz kaputt = halber Baupreis
