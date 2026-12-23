@@ -127,14 +127,14 @@ ob('fence',{n:'Zaun',so:1,hp:6,tl:'axe',inn:3,dr:[['holz',2,4]],re:4});
 ob('sandbag',{n:'Sandsäcke',so:1,inn:2,hp:12,tl:'pick',dr:[['stoff',1,3]],re:4});
 // gebaut
 ob('wall1',{n:'Holzwand',so:1,wall:1,hp:450,bd:{holz:6},st:1,d:'Hält Infizierte auf.'});
-ob('door',{n:'Holztür',so:1,wall:1,hp:500,bd:{holz:8},st:1,use:'door',d:'Nur du kannst sie öffnen.'});
-ob('dooro',{n:'Holztür',hp:500,st:1,use:'door',flat:0});
+ob('door',{n:'Holztür',so:1,wall:1,hp:500,bd:{holz:8},st:1,use:'door',tuer:1,auf:'dooro',d:'Billig. Ohne Schloss kann sie jeder Mensch öffnen.'});
+ob('dooro',{n:'Holztür',hp:500,st:1,use:'door',offen:'door',flat:0});
 ob('wall2',{n:'Steinwand',so:1,wall:1,hp:1300,bd:{stein:8,holz:2},st:1,d:'Dreimal so stabil wie Holz. Macht auch Türen daneben viel stabiler.'});
 ob('spike',{n:'Stachelfalle',hp:90,bd:{holz:8},st:1,flat:1,d:'Verletzt Infizierte, die darüberlaufen.'});
 ob('fire',{n:'Lagerfeuer',so:1,inn:3,hp:50,bd:{holz:8,stein:4},st:1,use:'fire',lt:[92,'#ff9a42'],d:'Kochen. Im Licht sind Infizierte schwach und reißen kaum Wände ein.'});
 ob('torch',{n:'Fackel',so:1,inn:6,hp:25,bd:{holz:2,stoff:1},st:1,lt:[62,'#ffb055'],d:'Licht schwächt Infizierte.'});
 ob('bench',{n:'Werkbank',so:1,inn:1,hp:80,bd:{holz:20,stein:8},st:1,use:'bench',d:'Für bessere Waffen und Werkzeuge.'});
-ob('chest',{n:'Kiste',so:1,inn:1,hp:120,bd:{holz:14},st:1,box:'own',d:'Was hier liegt, verlierst du nie.'});
+ob('chest',{n:'Kiste',so:1,inn:1,hp:120,bd:{holz:14},st:1,box:'own',d:'Was hier liegt, bleibt dir, auch wenn du stirbst. Nur Plünderer können es stehlen.'});
 ob('bed',{n:'Schlafsack',hp:60,bd:{stoff:8},st:1,use:'bed',flat:1,d:'Hier wachst du auf, wenn du stirbst.'});
 // Bunker
 ob('dwall',{n:'Betonwand',so:1,wall:1,opq:1});
@@ -147,7 +147,8 @@ ob('dcrate',{n:'Bunkerkiste',so:1,inn:1,box:'bunker'});
 ob('kcrate',{n:'Wachraum-Kiste',so:1,inn:1,box:'key'});
 ob('bchest',{n:'Tresor',so:1,inn:1,box:'boss',lt:[50,'#ffcf5a']});
 ob('server',{n:'Schaltschrank',so:1,inn:1,hp:18,tl:'pick',dr:[['schrott',7,11],['teile',2,4]],lt:[34,'#58c8ff']});
-const BGRUPPEN=[['Leben und Herstellen',['fire','bench','ofen','bench2','chest','bed','bed2','tonne','beet']],['Haus',['wall1','door','wall2','wall3','stair','floor']],['Verteidigung',['torch','spike','mine','turret']],['Strom',['akku','windrad','solar','lampe','ezaun','spule']],['Floß und Meer',['floss','segel','netz','destille']]];
+for(const[k,n,hp,bd,d]of[['btuer','Blechtür',1500,{schrott:8,metall:3},'Dreimal so stabil wie Holz.'],['gtor','Garagentor',2600,{schrott:10,metall:8},'Rollt nach oben auf und hält viel aus.'],['stuer','Stahltür',4500,{metall:18,teile:3},'Die stärkste Tür. Selbst ein Sprengsatz reicht nicht.']]){ob(k,{n,so:1,wall:1,hp,bd,st:1,use:'door',tuer:1,auf:k+'o',d});ob(k+'o',{n,hp,st:1,use:'door',offen:k,flat:0})}
+const BGRUPPEN=[['Leben und Herstellen',['fire','bench','ofen','bench2','chest','bed','bed2','tonne','beet']],['Haus',['wall1','wall2','wall3','stair','floor']],['Türen',['door','btuer','gtor','stuer']],['Verteidigung',['torch','spike','mine','turret']],['Strom',['akku','windrad','solar','lampe','ezaun','spule']],['Floß und Meer',['floss','segel','netz','destille']]];
 const BUILDS=BGRUPPEN.flatMap(g=>g[1]);
 const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter. Auf dem Wasser: vergrößert dein Floß.'};
 
@@ -245,3 +246,7 @@ ob('lampe',{n:'Lampe',so:1,inn:6,hp:80,bd:{metall:2,teile:1},st:1,el:1,d:'Geht n
 ob('lampea',{n:'Lampe',so:1,inn:6,hp:80,bd:{metall:2,teile:1},st:1,el:1,lt:[128,'#fff0c4']});
 ob('spule',{n:'Spulengeschütz',so:1,inn:3,hp:260,bd:{metall:14,teile:5},st:1,el:1,d:'Schießt Blitze, die auf einen zweiten Gegner überspringen. Braucht keine Kugeln, nur Strom.'});
 ob('ezaun',{n:'Elektrozaun',so:1,inn:1,hp:600,bd:{metall:3,teile:1},st:1,el:1,d:'Wer daraufschlägt, bekommt einen Stromschlag.'});
+// Überfälle
+MOB.sprenger={n:'Sprenger',hp:52,dmg:9,sp:40,r:5,atk:1.2,see:130,mensch:1,dr:[['pulver',1,3,5],['spreng',.3,1,1],['stoff',.5,1,3]]};
+MOB.chef={n:'Anführer',hp:260,dmg:11,sp:34,r:6,atk:2.2,see:165,rng:115,mensch:1,hv:1,dr:[['kugel',1,14,22],['medkit',1,1,1]]};
+ob('versteck',{n:'Versteck der Plünderer',so:1,inn:1,box:'own',lt:[40,'#ff9a42']});

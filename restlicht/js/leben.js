@@ -17,7 +17,7 @@ function verletzt(d,src){if(d>=6&&!(P.blut>0)&&/^ein /.test(src||'')&&Math.rando
 let kT=0,wT=0;
 function koerper(dt){kT+=dt;if(P.blut>0){P.blut-=dt;P.hp-=.75*dt;if(Math.random()<dt*3)part(P.x+Math.random()*6-3,P.y,'#a8342e',8,1.2);UI.bars=1;if(P.hp<=0){P.blut=0;die('Verblutet');return}if(P.blut<=0)UI.dirty=1}
   if(P.krank>0){P.krank-=dt;P.food=Math.max(0,P.food-.13*dt);P.water=Math.max(0,P.water-.22*dt);if(Math.random()<dt*1.5)part(P.x,P.y-16,'#9ccf5a',10,.8);if(P.krank<=0)say('Dir geht es wieder besser')}
-  if(kT>1){kT=0;const t=[P.blut>0?'<i class="r">Blutet</i>':'',P.krank>0?'<i class="g">Krank</i>':'',P.cold>25?'<i class="c">Friert</i>':'',P.rad>8?`<i class="y">Strahlung ${Math.round(P.rad)} %</i>`:'',S.hund&&!S.hund.wild&&S.hund.ko>0?'<i>Hund ruht</i>':''].join('');if(t!==koerper.t){koerper.t=t;$('sta').innerHTML=t}}}
+  if(kT>1){kT=0;const t=[P.blut>0?'<i class="r">Blutet</i>':'',P.krank>0?'<i class="g">Krank</i>':'',P.cold>25?'<i class="c">Friert</i>':'',S.raz&&S.raz.st==='on'?`<i class="r">Überfall: noch ${S.raz.n}</i>`:S.raz?'<i class="y">Überfall um 12 Uhr</i>':'',P.rad>8?`<i class="y">Strahlung ${Math.round(P.rad)} %</i>`:'',S.hund&&!S.hund.wild&&S.hund.ko>0?'<i>Hund ruht</i>':''].join('');if(t!==koerper.t){koerper.t=t;$('sta').innerHTML=t}}}
 
 // ---------- Fähigkeiten ----------
 const FAE={kraft:['Kraft','8 % mehr Schaden'],zaeh:['Zäh','5 % weniger Schaden'],lauf:['Ausdauer','4 % schneller'],samm:['Sammler','15 % mehr Rohstoffe'],magen:['Genügsam','10 % weniger Hunger und Durst']};
@@ -28,9 +28,9 @@ function faeHTML(){const m=xpNoetig();return`<h3>Stufe ${S.stufe||0}${S.pkt>0?` 
 
 // ---------- Wand vor mir verstärken ----------
 const HOEHER={wall1:'wall2',wall2:'wall3'};
-function vorWand(){if(S.in||sail()||P.roll>0)return null;let b=null,bd=26;const X=tx(P.x),Y=tx(P.y),a=P.ang||0;for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){if(!inZ(x,y))continue;const i=idx(x,y),o=O[Z.o[i]];if(!o||!HOEHER[o.id])continue;const dx=x*T+8-P.x,dy=y*T+8-P.y,d=hyp(dx,dy),w=d-(dx*Math.cos(a)+dy*Math.sin(a))/(d||1)*7;if(d<27&&w<bd){bd=w;b={i,o,z:O[OID[HOEHER[o.id]]]}}}
+function vorWand(){if(S.in||sail()||P.roll>0)return null;let b=null,bd=26;const X=tx(P.x),Y=tx(P.y),a=P.ang||0;for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){if(!inZ(x,y))continue;const i=idx(x,y),o=O[Z.o[i]];if(!o||!(HOEHER[o.id]||o.use==='door'))continue;const dx=x*T+8-P.x,dy=y*T+8-P.y,d=hyp(dx,dy),w=d-(dx*Math.cos(a)+dy*Math.sin(a))/(d||1)*7-(o.use==='door'?6:0);if(d<27&&w<bd){bd=w;b=o.use==='door'?{i,o,tuer:1}:{i,o,z:O[OID[HOEHER[o.id]]]}}}
   if(b&&E.some(e=>e.hp>0&&!e.m.prey&&hyp(e.x-P.x,e.y-P.y)<90))return null;return b}
-function staerker(){const w=vorWand();if(!w)return;if(!can(w.z.bd)){SND.fx('no');say('Dafür fehlt '+Object.keys(w.z.bd).filter(k=>cnt(k)<w.z.bd[k]).map(k=>I[k].n).join(' und '));return}
+function staerker(){const w=vorWand();if(!w)return;if(w.tuer){tuerCode=null;UI.open('tuer',w.i);return}if(!can(w.z.bd)){SND.fx('no');say('Dafür fehlt '+Object.keys(w.z.bd).filter(k=>cnt(k)<w.z.bd[k]).map(k=>I[k].n).join(' und '));return}
   pay(w.z.bd);delete Z.hp[w.i];setObj(w.i,w.z.id);S.st.built[w.z.id]=(S.st.built[w.z.id]||0)+1;WOB[w.i]=.2;SND.fx('build');burst((w.i%Z.w)*T+8,(w.i/Z.w|0)*T+4,['#c9b796','#848a92'],14,45);xp(2);UI.dirty=1;quest();SAVE.now(S)}
 
 // ---------- Beet und Regentonne: wachsen und füllen sich mit der Spielzeit, auch im Schlaf ----------
@@ -93,6 +93,6 @@ function lebenSymbole(mk){
   mk('rohw',c=>{R(c,6,2,4,2,'#4d7fb8');R(c,6,4,4,1,'#cfe3ea');R(c,4,5,8,9,'#6f9a6a');R(c,5,6,1,7,'#a9cf9a');R(c,4,5,8,2,'#cfe3ea');R(c,8,9,1,1,'#3f5a3a');R(c,10,11,1,1,'#3f5a3a')});
   mk('tee',c=>{R(c,3,6,8,7,'#d5d8d4');R(c,3,6,2,7,'#fff');R(c,11,7,2,1,'#d5d8d4');R(c,12,8,1,3,'#d5d8d4');R(c,11,11,2,1,'#a9aeb2');R(c,4,6,6,2,'#7fa03c');R(c,5,2,1,3,'#cfd8dc');R(c,8,1,1,4,'#cfd8dc')});
   const ko=(a,b,d)=>c=>{for(let k=0;k<9;k++)R(c,4+k,11-k,3,3,k%2?a:b);R(c,3,10,3,3,d);R(c,2,12,3,2,'#5f8c3f');R(c,5,13,3,1,'#8fbf5a')};mk('mais',ko('#e8b83c','#ffe08a','#7fb04c'));mk('gmais',ko('#c98434','#ffcf5a','#8a5f3b'))}
-function lebenFiguren(tier,bein){for(const k of['pluend','schuetze'])makeSet(k,PAL[k],1);
+function lebenFiguren(tier,bein){raubFiguren();for(const k of['pluend','schuetze'])makeSet(k,PAL[k],1);
   // Hund: kurze Beine, Schlappohr, Ringelrute, rotes Halsband
   tier('hund',f=>{const c=cv(28,21),y=f%2;bein(c,f,[7,9,16,18],14,5,'#8a5a30','#6b4424');R(c,6,9+y,14,6,'#b9793f');R(c,6,9+y,14,2,'#d99c5c');R(c,8,14+y,10,1,'#f0dcb8');R(c,10,9+y,5,3,'#6b4424');R(c,4,6-y,2,5+y,'#b9793f');R(c,3,4-y+(f===2?1:0),2,3,'#f0dcb8');R(c,17,5+y,7,7,'#b9793f');R(c,17,5+y,7,2,'#d99c5c');R(c,22,8+y,4,3,'#f0dcb8');R(c,25,8+y,1,1,'#15141a');R(c,21,7+y,1,1,'#15141a');R(c,17,5+y,3,6,'#6b4424');R(c,17,5+y,1,5,'#8a5a30');R(c,17,12+y,5,1,'#d8483a');R(c,20,13+y,1,1,'#ffcf5a');if(f>1)R(c,23,11+y,1,2,'#ff8a9a');return outline(c)})}

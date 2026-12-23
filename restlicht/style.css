@@ -48,3 +48,5 @@ body.panel #big,body.panel #done{visibility:hidden}body:has(#boss:not([hidden]))
 .frei{margin-bottom:12px}.frei h3{margin-top:0;color:#ffcf5a}.fae{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fae button{text-align:left;padding:7px 10px;min-height:48px;line-height:1.15}.fae b,.fae small{display:block}.fae button:disabled{opacity:.6}
 #sta .y{box-shadow:inset 3px 0 #ffe08a}.dunkel{filter:brightness(.35)}
 .akku{height:14px;background:#1b1a1f;box-shadow:inset 0 0 0 2px #4b3f45;margin:4px 0 10px;padding:3px}.akku i{display:block;height:100%;background:#8ff0a0}
+
+.tz i{background:#e0b23c}.warn{color:#ff9a7a}.code{max-width:340px;margin:auto;display:grid;gap:12px}.code .cd{display:flex;gap:10px;justify-content:center;margin:0}.code .cd i{width:52px;height:60px;background:#0f1512;box-shadow:inset 0 0 0 3px #3a4a40;color:#6dffa0;font:700 38px/60px inherit;font-style:normal;font-size:38px;line-height:60px;text-align:center}.code .num{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.code .num button{min-height:58px;font-size:26px;touch-action:manipulation}.code .num button:last-child{font-size:18px}
