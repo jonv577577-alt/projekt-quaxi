@@ -66,6 +66,7 @@ const I={
   kugel:{n:'Kugeln',m:99,k:'mat',r:1,d:'Für Schusswaffen.'},
   weste:{n:'Stoffweste',k:'arm',df:.15,look:1,d:'15 % weniger Schaden.'},
   panzer:{n:'Schrottpanzer',r:1,k:'arm',df:.32,look:2,d:'32 % weniger Schaden.'},
+  wmantel:{n:'Weißer Mantel',r:3,k:'arm',df:.36,look:11,fast:1.1,warm:1,nass:.5,d:'36 % weniger Schaden, warm, und du läufst schneller. Aus dem Fell des weißen Hirschs.'},
   wolfm:{n:'Wolfsmantel',r:2,k:'arm',df:.26,look:4,fast:1.1,d:'26 % weniger Schaden, und du läufst schneller.'},
   waechter:{n:'Wärterpanzer',r:3,k:'arm',df:.48,look:3,d:'48 % weniger Schaden. Leuchtende Augen.'},
   ruck:{n:'Großer Rucksack',r:1,k:'bag',d:'Benutzen: 10 Plätze mehr.'},
@@ -119,6 +120,7 @@ const I={
   frostk:{n:'Frostkristall',r:3,m:5,k:'mat',d:'Gehört in den Leuchtturm.'},
   glutherz:{n:'Glutherz',r:3,m:5,k:'mat',d:'Gehört in den Leuchtturm.'},
   karte:{n:'Zugangskarte',r:2,m:5,k:'mat',d:'Öffnet die Panzertür im Bunker.'},
+  wfell:{n:'Weißes Fell',r:3,m:9,k:'mat',d:'Vom weißen Hirsch. Daraus wird ein besonderer Mantel. Der Händler zahlt viel dafür.'},
   leg:{n:'Speziallegierung',r:2,m:99,k:'mat',d:'Von Anführern, Endgegnern und aus Festungen. Damit veredelst du Waffen, Werkzeug und Rüstung an der Werkbank Stufe 2.'},
   kern:{n:'Funkkern',r:3,m:5,k:'mat',d:'Damit lässt sich der Funkmast reparieren.'},
 };
@@ -131,7 +133,7 @@ const REC=[
   {o:'bogen',c:{holz:12,stoff:4},s:1},{o:'pfeil',q:8,c:{holz:4,stein:2},s:1},{o:'eaxt',c:{schrott:8,holz:6},s:1},{o:'ehacke',c:{schrott:8,holz:6},s:1},
   {o:'machete',c:{schrott:12,holz:4,leder:1},s:1},{o:'weste',c:{stoff:12},s:1},{o:'panzer',c:{schrott:20,stoff:8,leder:4},s:1},
   {o:'molo',c:{flasche:1,stoff:1,pulver:2},s:1},{o:'krach',q:2,c:{schrott:4,pulver:1},s:1},{o:'pistole',c:{schrott:18,holz:6},s:1},{o:'kugel',q:6,c:{schrott:3,pulver:2},s:1},{o:'ruck',c:{stoff:14,leder:5},s:1},{o:'wolfm',c:{leder:16,stoff:10},s:1},{o:'medkit',c:{verband:3,stoff:4,pilz:2},s:1},
-  {o:'angel',c:{holz:8,stoff:3},s:0},{o:'bfisch',c:{fisch:1},s:2},{o:'harpune',c:{schrott:14,holz:8,leder:2},s:1},{o:'mantel',c:{fell:8,stoff:10},s:1},
+  {o:'angel',c:{holz:8,stoff:3},s:0},{o:'bfisch',c:{fisch:1},s:2},{o:'harpune',c:{schrott:14,holz:8,leder:2},s:1},{o:'mantel',c:{fell:8,stoff:10},s:1},{o:'wmantel',c:{wfell:1,leder:10,stoff:10,gold:3},s:3},
   {o:'thacke',c:{titan:8,holz:6},s:1},{o:'taxt',c:{titan:8,holz:6},s:1},{o:'titanp',c:{titan:18,fell:4,stoff:8},s:1},{o:'obsk',c:{obsidian:10,titan:4,leder:2},s:1},
   {o:'schutz',c:{stoff:16,leder:3,schrott:10},s:1},
   {o:'benzin',c:{kohle:8,flasche:1},s:3,bp:15},{o:'adren',c:{jod:1,pilz:4,pulver:2},s:3,bp:30},{o:'granate',q:2,c:{metall:3,pulver:5},s:3,bp:25},{o:'spreng',c:{pulver:10,metall:6,stoff:3},s:3,bp:25},{o:'jod',q:2,c:{pilz:3,schrott:2},s:3,bp:15},{o:'karab',c:{metall:18,holz:8,leder:2},s:3,bp:60},{o:'platten',c:{metall:24,leder:4,stoff:6},s:3,bp:60},{o:'kugel',q:14,c:{metall:2,pulver:3},s:3,bp:30},{o:'medkit',q:2,c:{verband:3,stoff:4,pilz:3},s:3,bp:30},
@@ -260,6 +262,7 @@ const MOB={
   wolf:{n:'Wolf',hp:26,dmg:9,sp:74,r:5,atk:1.2,see:135,beast:1,fo:4,dr:[['leder',1,1,2],['fleisch',.8,1,2]]},
   brecher:{n:'Brecher',hp:190,dmg:20,sp:21,r:8,atk:1.9,see:130,hv:1,fo:4,wall:3,dr:[['schrott',1,5,9],['pulver',.7,2,4],['medkit',.25,1,1]]},
   koloss:{n:'Der Koloss',hp:1100,dmg:26,sp:30,r:11,atk:1.8,see:900,hv:1,big:1,fo:7,dr:[]},
+  whirsch:{n:'Weißer Hirsch',hp:36,dmg:0,sp:82,r:5,see:112,prey:1,fo:4,dr:[['wfell',1,1,1],['fleisch',1,3,5],['leder',1,2,3]]},
   hirsch:{n:'Hirsch',hp:20,dmg:0,sp:72,r:5,see:78,prey:1,fo:4,dr:[['fleisch',1,3,4],['leder',1,2,3]]},
   spinne:{n:'Krabbler',hp:34,dmg:10,sp:62,r:5,atk:1.1,see:120,beast:1,fo:4,dr:[['stoff',.6,1,3],['kohle',.2,1,2]]},
   brutm:{n:'Brutmutter',hp:1150,dmg:27,sp:40,r:11,atk:1.25,see:150,rng:110,beast:1,hv:1,fo:5,dr:[['kristall',1,2,4],['gold',1,4,8]]},
@@ -369,6 +372,7 @@ ob('fkiste',{n:'Beutekiste',so:1,inn:1,box:'fest',once:1,lt:[24,'#ffcf5a']});
 ob('fturm',{n:'Geschütz der Plünderer',so:1,inn:3,hp:18,tl:'pick',dr:[['teile',1,3],['schrott',6,10]],lt:[26,'#ff5a4a']});
 ob('fbett',{n:'Feldbett',flat:1});
 ob('ffahne',{n:'Fahne der Plünderer',so:1,inn:6});
+ob('meteor',{n:'Meteorit',so:1,inn:1,hp:46,tl:'pick',dr:[['leg',2,3],['titan',3,6],['gold',2,4]],re:9e5,lt:[52,'#8fd0ff'],pulse:1});
 ob('pzwrack',{n:'Panzerwrack',so:1,inn:0,big:1,box:'panzer',once:1});
 ob('stahlo',{n:'Aufgesprengter Tresor',so:1,inn:0,box:'stahl',once:1});
 // Strom

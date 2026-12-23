@@ -19,6 +19,7 @@ const ERF=[
  ['rett','verband','Schutzengel','Überlebende gerettet',()=>ZA('rett'),[1,2,4]],
  ['heli','karab','Bergung','Abwürfe und Absturzstellen geplündert',()=>ZA('air')+ZA('heli'),[2,8,25]],
  ['orte','skarte','Entdecker','kleine Orte entdeckt',()=>ZA('orte'),[4,10,16]],
+ ['wunder','leg','Augenzeuge','Meteorite, Horden und weiße Hirsche',()=>ZA('meteor')+ZA('horde')+ZA('whirsch'),[1,4,10]],
  ['vered','leg','Meisterschmied','Mal Ausrüstung veredelt',()=>ZA('ver'),[1,10,30]],
  ['gefa','kern','Legende','Bedrohungsstufen bezwungen',()=>S.gf?S.gf.m-1:0,[1,5,10]],
  ['buch','stoff','Sammler','verschiedene Dinge gefunden',()=>fundN(),[30,60,90]]];
