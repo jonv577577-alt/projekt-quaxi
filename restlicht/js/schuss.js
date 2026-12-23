@@ -31,7 +31,7 @@ function huelse(E3,w){const g=M3.huelg||(M3.huelg=(()=>{const N=new Netz();N.roh
   if(!w){SCH.a=0;return}
   // Anlegen: Visier in die Bildmitte
   const lt=NLAD&&NLAD.id===id?NLAD.t/NLAD.T:-1,an=lt<0&&(ZIELN.on||ZIEL.e&&(zielt()||SCH.seit<.4))?1:0;SCH.a+=(an-SCH.a)*(1-Math.exp(-q*(an?11:7)));const A=id==='bogen'?0:SCH.a*SCH.a*(3-2*SCH.a);
-  if(A>.001){const e=h.matrix.elements,V3=SCH.V||(SCH.V=new THREE.Vector3());h.rotation.y-=.05*A;h.rotation.x-=.03*A;h.updateMatrix();V3.set(0,visH(w,id),-.1).applyMatrix4(o.W).applyMatrix4(h.matrix);h.position.x-=V3.x*A;h.position.y+=((ZIELN.q>.05?-.042*(1-ZIELN.q)-(optik(id)?0:.012)*ZIELN.q:-.042)-V3.y)*A;h.position.z+=.03*A}
+  if(A>.001){const e=h.matrix.elements,V3=SCH.V||(SCH.V=new THREE.Vector3());h.rotation.y-=.05*A;h.rotation.x-=.03*A;h.updateMatrix();V3.set(0,visH(w,id),-.1).applyMatrix4(o.W).applyMatrix4(h.matrix);h.position.x-=V3.x*A;h.position.y+=((ZIELN.q>.05?-.042*(1-ZIELN.q)-(optik(id)?0:.012)*ZIELN.q:-.042)-V3.y)*A;h.position.z+=.03*A;if(ZIELN.q>0){/* beim Zielen kommt die Waffe ans Auge */const n=optik(id)==='holo'?.3:.36;h.position.z+=Math.max(0,-n-V3.z-.03)*ZIELN.q*A}}
   const st=SCH.a*.35;h.position.z+=SCH.z*(1-st*.4);h.position.y+=SCH.p*.05;h.rotation.x+=SCH.p*(1-st);h.rotation.z+=SCH.ro*.5;
   // Drehpunkt ist die Schulter: beim Hochschlagen nicht nach oben wandern
   h.position.y-=Math.sin(SCH.p*(1-st))*.36;
