@@ -14,7 +14,7 @@ async function boot(){
   makeObjects();makeChars();makeIcons();balkenBilder();REN.init($('game'));egoInit();bindInput();egoVorrat();titleArt();
   let last=performance.now(),acc=0,seeT=0;const loop=t=>{requestAnimationFrame(loop);let dt=Math.min(.1,(t-last)/1000);last=t;if(!S||!Z){return}
     if(!paused){acc+=dt;let n=0;while(acc>=1/60&&n++<6){update(1/60);acc-=1/60;if(paused)break}if(n>=6)acc=0;seeT-=dt;if(seeT<0){seeT=.5;REN.see();SND.tick(musikWahl())}}
-    if($('title').hidden){REN.draw(paused?0:dt);UI.hud()}};requestAnimationFrame(loop);
+    if($('title').hidden){try{REN.draw(paused?0:dt)}catch(e){reportError(e)}UI.hud()}};requestAnimationFrame(loop);
   const L=SAVE.local(),go=$('go'),nw=$('nw'),inf=$('inf');let cloud,late=false;
   const hot=window.claude?.hot;const flush=()=>{if(S&&!dead){SAVE.now(S);SAVE.push(true)}};
   hot?.snapshot?.(()=>{if(S&&!dead)SAVE.now(S);return{weiter:1}});
