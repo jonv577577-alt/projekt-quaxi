@@ -87,5 +87,5 @@ function genBunker(seed,lvl){
     if(c===key){z.o[at(c.x+1,c.y)]=OID.kcrate;place(c,'lampr',2);mob('speier',c);mob('schlurf',c);mob('renner',c);continue}
     const th=r.i(0,2);place(c,r()<.6?'lampg':'lampr',r.i(1,2));
     if(th===0){place(c,'dcrate',r.i(1,2));place(c,'barrel',2)}else if(th===1){place(c,'server',r.i(2,4));if(r()<.5)place(c,'dcrate',1)}else{place(c,'locker',r.i(1,3));place(c,'table',1)}
-    const n=2+Math.min(3,lvl-1)+(r()<.5?1:0);for(let k=0;k<n;k++)mob(r()<.55?'schlurf':r()<.6?'renner':'speier',c)}
+    const n=2+Math.min(3,lvl-1)+(r()<.5?1:0);for(let k=0;k<n;k++)mob(r()<.55?'schlurf':r()<.6?'renner':'speier',c);if(r()<.3)mob(['heuler','blaeh','schild'][Math.floor(r()*3)],c)}
   return z}

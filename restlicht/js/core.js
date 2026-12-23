@@ -102,6 +102,9 @@ const I={
   spiegel:{n:'Spiegelei',m:20,k:'eat',f:26,w:2,h:6,d:'Frisch aus der Pfanne.'},
   brot:{n:'Brot',m:20,k:'eat',f:38,w:0,h:5,d:'Macht lange satt.'},
   kuchen:{n:'Beerenkuchen',m:5,k:'eat',r:1,f:70,w:15,h:30,d:'Das beste Essen im ganzen Ödland.'},
+  molo:{n:'Brandflasche',r:1,m:5,k:'wurf',d:'Zum Werfen. Setzt den Boden sieben Sekunden in Brand. Feuer geht durch jede Rüstung.'},
+  granate:{n:'Granate',r:2,m:5,k:'wurf',d:'Zum Werfen. Trifft alles im Umkreis und sprengt Rüstungen ab. Halte Abstand!'},
+  krach:{n:'Krachmacher',r:1,m:5,k:'wurf',d:'Zum Werfen. Lockt Infizierte neun Sekunden lang von dir weg.'},
   visier:{n:'Zielfernrohr',r:2,m:5,k:'aufs',d:'Waffenaufsatz: 25 % mehr Reichweite und genauer.'},
   lauf:{n:'Schwerer Lauf',r:2,m:5,k:'aufs',d:'Waffenaufsatz: 18 % mehr Schaden.'},
   schnell:{n:'Schnellabzug',r:2,m:5,k:'aufs',d:'Waffenaufsatz: schießt 20 % schneller.'},
@@ -120,11 +123,11 @@ const REC=[
   {o:'braten',c:{fleisch:1},s:2},{o:'suppe',c:{pilz:3},s:2},{o:'wasser',c:{rohw:1},s:2},{o:'tee',c:{rohw:1,pilz:1,beere:2},s:2},{o:'gmais',c:{mais:1},s:2},
   {o:'bogen',c:{holz:12,stoff:4},s:1},{o:'pfeil',q:8,c:{holz:4,stein:2},s:1},{o:'eaxt',c:{schrott:8,holz:6},s:1},{o:'ehacke',c:{schrott:8,holz:6},s:1},
   {o:'machete',c:{schrott:12,holz:4,leder:1},s:1},{o:'weste',c:{stoff:12},s:1},{o:'panzer',c:{schrott:20,stoff:8,leder:4},s:1},
-  {o:'pistole',c:{schrott:18,holz:6},s:1},{o:'kugel',q:6,c:{schrott:3,pulver:2},s:1},{o:'ruck',c:{stoff:14,leder:5},s:1},{o:'wolfm',c:{leder:16,stoff:10},s:1},{o:'medkit',c:{verband:3,stoff:4,pilz:2},s:1},
+  {o:'molo',c:{flasche:1,stoff:1,pulver:2},s:1},{o:'krach',q:2,c:{schrott:4,pulver:1},s:1},{o:'pistole',c:{schrott:18,holz:6},s:1},{o:'kugel',q:6,c:{schrott:3,pulver:2},s:1},{o:'ruck',c:{stoff:14,leder:5},s:1},{o:'wolfm',c:{leder:16,stoff:10},s:1},{o:'medkit',c:{verband:3,stoff:4,pilz:2},s:1},
   {o:'angel',c:{holz:8,stoff:3},s:0},{o:'bfisch',c:{fisch:1},s:2},{o:'harpune',c:{schrott:14,holz:8,leder:2},s:1},{o:'mantel',c:{fell:8,stoff:10},s:1},
   {o:'thacke',c:{titan:8,holz:6},s:1},{o:'taxt',c:{titan:8,holz:6},s:1},{o:'titanp',c:{titan:18,fell:4,stoff:8},s:1},{o:'obsk',c:{obsidian:10,titan:4,leder:2},s:1},
   {o:'schutz',c:{stoff:16,leder:3,schrott:10},s:1},
-  {o:'spreng',c:{pulver:10,metall:6,stoff:3},s:3,bp:25},{o:'jod',q:2,c:{pilz:3,schrott:2},s:3,bp:15},{o:'karab',c:{metall:18,holz:8,leder:2},s:3,bp:60},{o:'platten',c:{metall:24,leder:4,stoff:6},s:3,bp:60},{o:'kugel',q:14,c:{metall:2,pulver:3},s:3,bp:30},{o:'medkit',q:2,c:{verband:3,stoff:4,pilz:3},s:3,bp:30},
+  {o:'granate',q:2,c:{metall:3,pulver:5},s:3,bp:25},{o:'spreng',c:{pulver:10,metall:6,stoff:3},s:3,bp:25},{o:'jod',q:2,c:{pilz:3,schrott:2},s:3,bp:15},{o:'karab',c:{metall:18,holz:8,leder:2},s:3,bp:60},{o:'platten',c:{metall:24,leder:4,stoff:6},s:3,bp:60},{o:'kugel',q:14,c:{metall:2,pulver:3},s:3,bp:30},{o:'medkit',q:2,c:{verband:3,stoff:4,pilz:3},s:3,bp:30},
   {o:'spiegel',c:{ei:2},s:2},{o:'brot',c:{weizen:3},s:2},{o:'kuchen',c:{weizen:4,ei:2,beere:4},s:2},{o:'stirn',c:{kristall:2,metall:4,leder:2},s:1},{o:'teile',c:{gold:2,metall:2},s:3},
   {o:'schiene',c:{holz:4,stoff:3},s:0},{o:'jeans',c:{stoff:9},s:1},{o:'muetze',c:{stoff:6},s:1},{o:'regen',c:{stoff:12,leder:3},s:1},{o:'lederh',c:{leder:8,stoff:4},s:1},{o:'stiefel',c:{leder:6,stoff:2},s:1},{o:'fellm',c:{fell:4,stoff:2},s:1},{o:'mhelm',c:{metall:8,stoff:4,leder:2},s:3,bp:35},{o:'visier',c:{metall:8,teile:2,flasche:2},s:3,bp:30},{o:'lauf',c:{metall:16,schrott:10},s:3,bp:40},{o:'schnell',c:{metall:8,teile:3},s:3,bp:40},{o:'daempf',c:{metall:8,stoff:6,schrott:8},s:3,bp:30}
 ];
@@ -209,15 +212,15 @@ const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächs
 const LOOT={
   hoehle:[2,3,[['kohle',5,10,4],['schrott',6,12,4],['pulver',3,7,3],['gold',2,4,1.4],['verband',1,2,2],['ehacke',1,1,.5],['bauh',1,1,.8],['dose',1,2,2],['teile',1,2,1]]],
   hnest:[4,5,[['gold',6,12,5],['kristall',3,6,4],['titan',4,8,2],['medkit',1,2,3],['teile',3,6,3],['stachel',1,1,1.2]]],
-  heli:[3,5,[['mhelm',1,1,3],['kampfh',1,1,3],['kampfst',1,1,3],['kugel',18,34,5],['medkit',1,2,4],['pulver',5,9,3],['teile',2,5,3],['karab',1,1,.5],['gewehr',1,1,.6],['mp',1,1,.6],['visier',1,1,.8],['lauf',1,1,.6],['daempf',1,1,.7],['schnell',1,1,.6],['platten',1,1,.35]]],
+  heli:[3,5,[['granate',2,3,2.5],['mhelm',1,1,3],['kampfh',1,1,3],['kampfst',1,1,3],['kugel',18,34,5],['medkit',1,2,4],['pulver',5,9,3],['teile',2,5,3],['karab',1,1,.5],['gewehr',1,1,.6],['mp',1,1,.6],['visier',1,1,.8],['lauf',1,1,.6],['daempf',1,1,.7],['schnell',1,1,.6],['platten',1,1,.35]]],
   home:[2,3,[['saat',2,4,1.2],['jeans',1,1,1],['turnsch',1,1,.8],['muetze',1,1,.9],['bauh',1,1,.5],['regen',1,1,.5],['stoff',2,5,5],['dose',1,2,4],['wasser',1,1,4],['verband',1,1,3],['schrott',2,4,3],['holz',3,6,2],['flasche',1,1,1]]],
   crate:[2,3,[['schrott',3,7,5],['stein',4,8,2],['holz',5,9,2],['dose',1,2,3],['pulver',1,3,2],['stoff',2,4,3],['pfeil',4,8,2]]],
   labor:[2,3,[['teile',2,4,5],['jod',1,3,4],['metall',4,9,4],['pulver',3,6,4],['medkit',1,1,3],['schrott',8,14,4],['stoff',5,9,2],['kugel',8,16,3]]],
   stahl:[4,5,[['teile',5,9,5],['metall',20,34,5],['kugel',25,45,5],['medkit',2,3,4],['titan',4,8,2],['karab',1,1,1.2],['platten',1,1,1.2],['mp',1,1,1],['gewehr',1,1,1],['donner',1,1,.35],['glut',1,1,.35]]],
-  lager:[4,5,[['schrott',10,18,5],['kugel',10,20,5],['pulver',4,8,4],['medkit',1,2,3],['leder',3,6,3],['stoff',6,10,3],['gewehr',1,1,.5],['mp',1,1,.4],['panzer',1,1,.6]]],
-  mil:[2,4,[['mhelm',1,1,.35],['kampfh',1,1,.4],['kampfst',1,1,.4],['teile',1,2,2.5],['schrott',4,9,5],['pulver',2,5,5],['kugel',4,9,4],['verband',1,2,4],['medkit',1,1,1.2],['machete',1,1,.5],['pistole',1,1,.35],['gewehr',1,1,.12],['dose',1,2,2]]],
-  air:[4,5,[['teile',3,6,3],['schrott',12,20,5],['kugel',14,26,5],['pulver',5,9,3],['medkit',1,2,4],['stoff',6,10,3],['dose',2,4,3],['gewehr',1,1,1.5],['mp',1,1,1.5],['panzer',1,1,1]]],
-  bunker:[3,4,[['teile',1,3,3],['schrott',6,12,5],['pulver',3,6,4],['kugel',5,12,4],['medkit',1,1,2],['stoff',4,7,3],['dose',1,3,3],['pistole',1,1,.6],['panzer',1,1,.35]]],
+  lager:[4,5,[['granate',1,3,2],['molo',2,3,2.5],['schrott',10,18,5],['kugel',10,20,5],['pulver',4,8,4],['medkit',1,2,3],['leder',3,6,3],['stoff',6,10,3],['gewehr',1,1,.5],['mp',1,1,.4],['panzer',1,1,.6]]],
+  mil:[2,4,[['granate',1,2,.9],['molo',1,2,1.2],['krach',1,2,1.2],['mhelm',1,1,.35],['kampfh',1,1,.4],['kampfst',1,1,.4],['teile',1,2,2.5],['schrott',4,9,5],['pulver',2,5,5],['kugel',4,9,4],['verband',1,2,4],['medkit',1,1,1.2],['machete',1,1,.5],['pistole',1,1,.35],['gewehr',1,1,.12],['dose',1,2,2]]],
+  air:[4,5,[['granate',2,4,2.5],['teile',3,6,3],['schrott',12,20,5],['kugel',14,26,5],['pulver',5,9,3],['medkit',1,2,4],['stoff',6,10,3],['dose',2,4,3],['gewehr',1,1,1.5],['mp',1,1,1.5],['panzer',1,1,1]]],
+  bunker:[3,4,[['molo',1,2,1.2],['krach',1,2,1],['teile',1,3,3],['schrott',6,12,5],['pulver',3,6,4],['kugel',5,12,4],['medkit',1,1,2],['stoff',4,7,3],['dose',1,3,3],['pistole',1,1,.6],['panzer',1,1,.35]]],
 };
 function rollLoot(kind,rnd,lvl=1){
   const out=[],add=(i,q)=>out.push({i,q});
@@ -233,6 +236,9 @@ function rollLoot(kind,rnd,lvl=1){
 
 // ---------- Gegner ----------
 const MOB={
+  heuler:{n:'Heuler',hp:36,dmg:8,sp:36,r:5,atk:1.2,see:150,dr:[['stoff',.6,1,2],['verband',.3,1,1]]},
+  blaeh:{n:'Aufgeblähter',hp:85,dmg:12,sp:23,r:7,atk:1.6,see:120,hv:1,dr:[['pulver',.8,2,4]]},
+  schild:{n:'Gepanzerter',hp:62,dmg:14,sp:27,r:6,atk:1.3,see:125,hv:1,dr:[['metall',.5,1,2],['schrott',1,3,6],['kugel',.5,3,6]]},
   schlurf:{n:'Schlurfer',hp:32,dmg:9,sp:25,r:5,atk:1.1,see:92,dr:[['stoff',.28,1,2],['dose',.05,1,1]]},
   renner:{n:'Renner',hp:24,dmg:8,sp:60,r:5,atk:.8,see:125,dr:[['stoff',.25,1,2],['schrott',.25,1,3]]},
   speier:{n:'Speier',hp:38,dmg:10,sp:28,r:6,atk:2.1,see:125,rng:88,dr:[['pulver',.5,1,2],['verband',.15,1,1]]},
