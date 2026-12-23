@@ -17,6 +17,7 @@ const ERF=[
  ['ernte','mais','Bauernhof','Felder geerntet',()=>ZA('ernte'),[5,25,80]],
  ['koch','kuchen','Meisterkoch','Gerichte entdeckt',()=>ZA('koch'),[2,6,12]],
  ['ritt','sattel','Reiter','km geritten',()=>Math.floor(ZA('ritt')/1000),[2,10,40]],
+ ['tagp','tkrone','Prüfling','Tagesprüfungen bestanden',()=>ZA('tagp'),[1,7,30]],
  ['tief','r_licht','Tiefenforscher','tiefste Ebene im Schlund',()=>ZA('tief'),[3,10,20]],
  ['job','teile','Geschäftspartner','Aufträge erledigt',()=>ZA('job'),[2,10,30]],
  ['rett','verband','Schutzengel','Überlebende gerettet',()=>ZA('rett'),[1,2,4]],
@@ -41,7 +42,7 @@ const BUCH=()=>Object.keys(I).filter(k=>I[k].n&&ICU[k]);
 function fundTakt(){const f=S.fund=S.fund||{};const nim=e=>{if(e&&I[e.i]&&!f[e.i]){f[e.i]=1;UI.dirty=1}};P.inv.forEach(nim);if(P.arm)f[P.arm]=1;for(const k in P.kl||{})if(P.kl[k])f[P.kl[k]]=1}
 const fundN=()=>Object.keys(S.fund||{}).filter(k=>I[k]&&ICU[k]).length;
 let erT=0,erN=-1,erG=null;
-function erfolgTakt(dt){if((erT-=dt)>0)return;erT=1;fundTakt();const n=erfOffen();if(erG!==S.gid){erG=S.gid;erN=n;if(n)UI.toast(n+(n>1?' Erfolge warten':' Erfolg wartet')+' im Menü')}else if(n>erN){const e=ERF.find(e=>erfStufe(e)>((S.erf||{})[e[0]]||0)&&!(S.erfM||{})[e[0]+erfStufe(e)]);UI.done('Erfolg: '+(e?e[2]:'neu'));SND.fx('quest')}for(const e of ERF){const s=erfStufe(e);if(s)(S.erfM=S.erfM||{})[e[0]+s]=1}erN=n;$('bmen').classList.toggle('neu',n>0||!!S.nzN)}
+function erfolgTakt(dt){if(S.tp)return;if((erT-=dt)>0)return;erT=1;fundTakt();const n=erfOffen();if(erG!==S.gid){erG=S.gid;erN=n;if(n)UI.toast(n+(n>1?' Erfolge warten':' Erfolg wartet')+' im Menü')}else if(n>erN){const e=ERF.find(e=>erfStufe(e)>((S.erf||{})[e[0]]||0)&&!(S.erfM||{})[e[0]+erfStufe(e)]);UI.done('Erfolg: '+(e?e[2]:'neu'));SND.fx('quest')}for(const e of ERF){const s=erfStufe(e);if(s)(S.erfM=S.erfM||{})[e[0]+s]=1}erN=n;$('bmen').classList.toggle('neu',n>0||!!S.nzN)}
 function erfolgTot(e){if(!e.m.prey){const t=S.tk=S.tk||{};t[e.k]=(t[e.k]||0)+1}}
 let erfT=0;const GB={};
 function gegBild(k){if(!GB[k]){const c=CH[k]&&CH[k][0]&&CH[k][0][0];GB[k]=c&&c.toDataURL?c.toDataURL():''}return GB[k]}

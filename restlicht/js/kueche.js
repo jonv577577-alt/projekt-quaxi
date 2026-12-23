@@ -21,7 +21,7 @@ I.allerl={n:'Allerlei',m:5,k:'eat',f:30,w:10,h:4,d:'Sieht komisch aus, macht abe
 ob('herd',{n:'Kochherd',so:1,inn:1,hp:220,bd:{stein:16,schrott:12,metall:2},st:1,use:'koch',big:1,lt:[74,'#ff9a42'],d:'Vier Zutaten in den Topf: Jedes entdeckte Gericht gibt dir fünf Minuten lang einen Vorteil.'});
 let TOPF=[],topfT=0,mhT=0;
 const mahl=k=>P&&P.mahl&&P.mahl.t>0&&(P.mahl.k===k||P.mahl.k==='fest'||P.mahl.k==='see'&&(k==='tempo'||k==='atem'))?P.mahl.k==='fest'?.6:1:0;
-const mahlS=()=>(1+.2*mahl('kraft'))*(1+.12*runeN('kraft'));
+const mahlS=()=>(1+.2*mahl('kraft'))*(1+.12*runeN('kraft'))*tpZahl('aus');
 const kocht=()=>{const c={};for(const z of TOPF)c[z]=(c[z]||0)+1;const n=Object.keys(c);return GER.find(g=>{const m=g[2],k=Object.keys(m);return k.length===n.length&&k.every(z=>m[z]===c[z])})||null};
 const topfDa=()=>{const c={};for(const z of TOPF)c[z]=(c[z]||0)+1;return Object.keys(c).every(z=>cnt(z)>=c[z])};
 function kochen(){if(TOPF.length<2)return UI.toast('Leg mindestens zwei Zutaten in den Topf');if(!topfDa()){TOPF=[];return UI.toast('Dir fehlen Zutaten')}

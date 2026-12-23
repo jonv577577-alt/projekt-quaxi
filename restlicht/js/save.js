@@ -30,7 +30,7 @@ const SAVE={
   setBase(r){this.b={gid:r.gid,rev:r.rev};try{localStorage.setItem(LK+'base',JSON.stringify(this.b))}catch{}},
   rec(S){S.rev=(S.rev||0)+1;const d=packState(S);return{app:'restlicht',v:SAVE_V,gid:S.gid,rev:S.rev,at:Math.max(Date.now(),(this.lastAt||0)+1),play:Math.round(S.play),day:Math.floor(S.t),dev:this.dev,c:sum(d),d}},
   // Auf dem Gerät sichern (sofort, synchron)
-  now(S){if(!S||this.blocked)return;const r=this.rec(S);this.lastAt=r.at;this.slot=this.slot==='a'?'b':'a';this.localOk=this.put(this.slot,r);if(!this.localOk)try{localStorage.removeItem(LK+'tag');this.localOk=this.put(this.slot,r)}catch{}
+  now(S){if(S&&S.tp){tagSichern(S);return this.cur}if(!S||this.blocked)return;const r=this.rec(S);this.lastAt=r.at;this.slot=this.slot==='a'?'b':'a';this.localOk=this.put(this.slot,r);if(!this.localOk)try{localStorage.removeItem(LK+'tag');this.localOk=this.put(this.slot,r)}catch{}
     if(this.localOk&&this.dayKept!==r.day){this.dayKept=r.day;this.put('tag',r)}
     this.cur=r;this.last=Date.now();this.dirty=true;this.onState();return r},
   async cloudInit(){try{if(!window.claude?.use){this.cloud='none';return null}

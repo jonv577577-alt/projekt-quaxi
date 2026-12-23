@@ -6,7 +6,7 @@ function hilfe(){if(!S||S.wo)return null;const q=curQ()[0],h=HILF.find(h=>q.star
 function naechstes(m){const W=Z.w,a=idx(tx(P.x),tx(P.y)),q=[a],d=new Map([[a,0]]);const gut=(i,o)=>o&&!o.st&&!(o.tl==='pick'&&!o.pk&&m!=='stein')&&((m==='stoff'&&o.box&&o.box!=='own'&&!Z.box[i])||(o.dr&&o.dr.some(e=>e[0]===m)));
   for(let n=0;n<q.length&&n<2600;n++){const i=q[n],w=d.get(i);if(w>26)break;for(const k of[1,-1,W,-W]){const j=i+k;if(j<0||j>=Z.o.length||d.has(j)||Z.g[j]===G.WATER||Z.g[j]===G.VOID)continue;const o=O[Z.o[j]];d.set(j,w+1);if(gut(j,o))return{x:(j%W)*T+8,y:(j/W|0)*T,h:o.big?30:14};if(o&&o.so&&o.use!=='door')continue;q.push(j)}}return null}
 let hiT=0,HI=null,HM=null,bewX=null;
-function einstiegTakt(dt){if((hiT-=dt)>0)return;hiT=.3;
+function einstiegTakt(dt){if(S.tp)return;if((hiT-=dt)>0)return;hiT=.3;
   if(!S.bew){if(S.q>0||S.play>240)S.bew=1;else{if(bewX&&bewX.g===S.gid){bewX.d+=Math.min(30,hyp(P.x-bewX.x,P.y-bewX.y));bewX.x=P.x;bewX.y=P.y;if(bewX.d>48)S.bew=1}else bewX={g:S.gid,x:P.x,y:P.y,d:0}}}
   HI=hilfe();HM=null;if(HI&&HI.m&&S.bew&&!S.in&&!S.fz&&S.q<6)HM=naechstes(HI.m)
   const zu=HI&&HI.t&&HI.ok&&!UI.p&&!build&&!S.in;$('bcra').classList.toggle('puls',!!zu&&HI.t==='craft');$('bbui').classList.toggle('puls',!!zu&&HI.t==='build');

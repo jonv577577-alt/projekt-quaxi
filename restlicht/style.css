@@ -77,3 +77,7 @@ body.panel #big,body.panel #done{visibility:hidden}body:has(#boss:not([hidden]))
 .koch{display:grid;gap:12px}.koch .topf{display:grid;grid-template-columns:repeat(4,1fr) auto 1.25fr;gap:7px;align-items:center;padding:12px;background:#17141a;box-shadow:inset 0 0 0 2px #5a4d58}.koch .topf>b{font-size:24px;color:#ffcf5a}.koch .leer{opacity:.55}.koch .erg{box-shadow:0 0 0 2px #ffcf5a}.koch .erg i{font-style:normal;font-size:30px;color:#ffcf5a}.koch section>button{width:100%;min-height:48px;margin-top:8px}.koch button:disabled{opacity:.45}.koch .unb{opacity:.75;cursor:default}
 @media(orientation:landscape){.koch{grid-template-columns:1fr 1fr}.koch .list{grid-template-columns:1fr}}
 body.tief #ql{display:none}
+#title div{grid-template-columns:1fr 1fr}#title #inf,#title #go,#title #tip,#title #nw[hidden]+#tgb{grid-column:1/-1}#title #nw,#title #tgb{padding-left:4px;padding-right:4px}#title #tgb{min-height:46px;font-size:21px;background:#6a4a24e0;color:#ffe3ad}
+.tagk{border-left:4px solid var(--c);background:#15141a80;padding:10px 12px;display:grid;gap:4px;text-align:left}.tagk small{color:#c9bda6}.tagk b{color:var(--c);font-size:24px;font-weight:500}
+.tags{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tags>div{background:#15141a80;padding:8px;text-align:center}.tags>div.ja{outline:2px solid #8fd6a0}.tags .cost{justify-content:center;flex-wrap:wrap}
+.erg{text-align:center}.erg p{margin:2px 0}.erg .gr{font-size:64px;line-height:1;color:#ffcf5a}.erg .cost{justify-content:center;margin:10px 0}

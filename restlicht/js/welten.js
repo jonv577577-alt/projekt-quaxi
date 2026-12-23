@@ -22,7 +22,7 @@ const ERBE=[
  {n:'Erfahrung',k:7,pkt:4,l:[],t:'Du startest mit vier Fähigkeitspunkten.'},
  {n:'Baupläne',k:9,bp:1,l:[['schrott',40]],t:'Alle Baupläne, die du schon einmal erforscht hast, und 40 Schrott.'}];
 function erbe(){let e=null;try{e=JSON.parse(localStorage.getItem(LK+'erbe'))}catch{}return Object.assign({k:0,rek:0,bp:{}},e)}
-function erbeMerken(){if(!S)return;const e=erbe(),v=JSON.stringify(e);e.k=Math.max(e.k,S.kap||0);Object.assign(e.bp,S.bp||{});if(S.mod&&S.mod.s===3)e.rek=Math.max(e.rek,dayNo());const n=JSON.stringify(e);if(n!==v)try{localStorage.setItem(LK+'erbe',n)}catch{}}
+function erbeMerken(){if(!S||S.tp)return;const e=erbe(),v=JSON.stringify(e);e.k=Math.max(e.k,S.kap||0);Object.assign(e.bp,S.bp||{});if(S.mod&&S.mod.s===3)e.rek=Math.max(e.rek,dayNo());const n=JSON.stringify(e);if(n!==v)try{localStorage.setItem(LK+'erbe',n)}catch{}}
 let weltT=5;function weltenTakt(dt){if((weltT-=dt)<=0){weltT=20;erbeMerken();if(S.mod&&S.mod.s===3)S.st.licht=Math.max(S.st.licht||0,dayNo())}}
 // ---------- Kleine Karte ----------
 const KF={0:'#5f9440',1:'#3a6b38',2:'#8a6a48',3:'#d8b878',5:'#6a6870',6:'#a0714a',7:'#8d8a90',11:'#77727c',12:'#e4eef6',13:'#e0622a'};
