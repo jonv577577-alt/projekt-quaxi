@@ -113,13 +113,13 @@ function hitObj(i,o,pw,X,Y){const h=(Z.hp[i]??o.hp)-pw;WOB[i]=.25;const wood=o.t
 
 function fell(i,o,fx){if(!['oak','pine','dead'].includes(o.id))return;const x=i%Z.w,y=i/Z.w|0,v=SP[o.id];FALL.push({s:v[Math.floor(hash(x,y,5)*v.length)],x:x*T+8+(hash(x,y,7)*5|0)-2,y:y*T+T,t:0,d:x*T+8>=fx?1:-1})}
 // Was liegt vor mir? → Beschriftung für den zweiten Knopf
-function context(){if(sail())return{t:'Anker werfen',see:1};if(hundNah())return{t:'Füttern',hu:1};{const h=huhnNah();if(h)return{t:'Fangen',hf:h}}let b=null,bd=25;const X=tx(P.x),Y=tx(P.y);let water=false,wi=0;for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){if(!inZ(x,y))continue;const i=idx(x,y),dx=x*T+8-P.x,dy=y*T+8-P.y,d=hyp(dx,dy);if(d<27&&nass(i)){water=true;wi=i}const o=O[Z.o[i]];if(!o||!(o.box||o.use))continue;const big=o.id==='bunker'||o.id==='mast'||o.id==='stollen'?12:0;if(d-big<bd){bd=d-big;b={i,o}}}
+function context(){if(sail())return{t:'Anker werfen',see:1};if(hundNah())return{t:'Füttern',hu:1};{const h=leutNah();if(h)return{t:'Ansprechen',le:h}}{const h=huhnNah();if(h)return{t:'Fangen',hf:h}}let b=null,bd=25;const X=tx(P.x),Y=tx(P.y);let water=false,wi=0;for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){if(!inZ(x,y))continue;const i=idx(x,y),dx=x*T+8-P.x,dy=y*T+8-P.y,d=hyp(dx,dy);if(d<27&&nass(i)){water=true;wi=i}const o=O[Z.o[i]];if(!o||!(o.box||o.use))continue;const big=o.id==='bunker'||o.id==='mast'||o.id==='stollen'?12:0;if(d-big<bd){bd=d-big;b={i,o}}}
   if(angelH()&&(water||FI))return{t:FI?(FI.b?'Ziehen!':'Warten …'):'Angeln',an:1};
-  if(b){const o=b.o;if(o.box)return{...b,t:o.box==='grave'?'Aufheben':'Öffnen'};return{...b,t:{door:o.tuer?'Tür auf':'Tür zu',fire:'Kochen',bench:'Herstellen',bed:'Schlafen',up:'Hinauf',down:'Hinunter',bunker:'Hinein',stollen:'Hinein',ladder:'Hinauf',bdoor:'Tür öffnen',mast:'Reparieren',ruder:'Ablegen',destille:'Wasser machen',tonne:o.id==='tonne'?'Noch leer':'Abfüllen',beet:o.id==='beet'?'Säen':o.id==='beetr'||o.id==='beetxr'?'Ernten':'Wächst noch',bench2:'Herstellen',verw:'Verwerten',handel:'Handeln',akku:'Strom',tresor:'Sprengen',turm:S.turm&&S.turm.an?'Ansehen':'Einsetzen'}[o.use]}}
+  if(b){const o=b.o;if(o.box)return{...b,t:o.box==='grave'?'Aufheben':'Öffnen'};return{...b,t:{door:o.tuer?'Tür auf':'Tür zu',fire:'Kochen',bench:'Herstellen',bed:'Schlafen',up:'Hinauf',down:'Hinunter',bunker:'Hinein',stollen:'Hinein',leute:'Ansehen',ladder:'Hinauf',bdoor:'Tür öffnen',mast:'Reparieren',ruder:'Ablegen',destille:'Wasser machen',tonne:o.id==='tonne'?'Noch leer':'Abfüllen',beet:o.id==='beet'?'Säen':o.id==='beetr'||o.id==='beetxr'?'Ernten':'Wächst noch',bench2:'Herstellen',verw:'Verwerten',handel:'Handeln',akku:'Strom',tresor:'Sprengen',turm:S.turm&&S.turm.an?'Ansehen':'Einsetzen'}[o.use]}}
   if(S.fz&&!b){const a=P.ang||0,x=tx(P.x+Math.cos(a)*15),y=tx(P.y+Math.sin(a)*15);if(inZ(x,y)&&Z.g[idx(x,y)]===G.VOID)return{t:'Springen',j:[x*T+8,y*T+8]}}
   if(water&&salzig(wi))return{t:'Meerwasser',w:3};
   if(water)return cnt('flasche')?{t:'Auffüllen',w:2}:{t:'Trinken',w:1};return null}
-function interact(){const c=context();if(!c)return;if(c.hu)return hundFuettern();if(c.hf)return huhnFangen(c.hf);if(c.w)return wasserTun(c.w);if(c.see)return ankern();if(c.an)return angeln();if(c.j)return springen(c.j);
+function interact(){const c=context();if(!c)return;if(c.hu)return hundFuettern();if(c.le)return leutTun(c.le);if(c.hf)return huhnFangen(c.hf);if(c.w)return wasserTun(c.w);if(c.see)return ankern();if(c.an)return angeln();if(c.j)return springen(c.j);
   if(c.w===2){const n=cnt('flasche');take('flasche',n);add('wasser',n);SND.fx('drink');return}
   if(c.w===1){if(P.water>=98)return say('Kein Durst');P.water=Math.min(100,P.water+22);SND.fx('drink');UI.dirty=1;return}
   const{i,o}=c;
@@ -131,6 +131,7 @@ function interact(){const c=context();if(!c)return;if(c.hu)return hundFuettern()
     case'up':if(!S.ups||!S.ups[S.fz]||S.ups[S.fz].o[i]!==OID.stairo)landung(S.fz,i);etage(S.fz+1,i);break;case'down':etage(S.fz-1,i);break;
     case'bed':{P.bed=i;P.bedz=S.fz;P.bedw=S.wo||0;const f=frac();if(o.id==='bed2'){nachtschlaf();SAVE.now(S);break}if(E.some(e=>!e.m.prey&&hyp(e.x-P.x,e.y-P.y)<130))say('Zu gefährlich zum Schlafen');else if(f<.22){S.t=Math.floor(S.t)+.24;P.hp=Math.min(100,P.hp+40);P.food=Math.max(8,P.food-12);P.water=Math.max(8,P.water-15);UI.fade();say('Aufwachpunkt gesetzt. Gut geschlafen!')}else say(f>.72?'Aufwachpunkt gesetzt. Schlafen geht ab Mitternacht.':'Aufwachpunkt gesetzt');SAVE.now(S);break}
     case'bunker':if(!S.dun||S.dun.lvl!==S.lvl)newBunker();S.back=[P.x,P.y+4];S.in=1;S.fz=0;P.x=S.dun.sx;P.y=S.dun.sy;UI.fade();SND.fx('door');enter();unstick(P,4);UI.big('Bunker','Stufe '+S.dun.lvl);S.st.bunk=1;quest();SAVE.now(S);break;
+    case'leute':pritTun(c.i);break;
     case'stollen':mineHinein();break;
     case'tonne':tonneTun(c.i,o);break;case'beet':beetTun(c.i,o);break;
     case'ruder':ablegen();break;case'turm':turmNutzen();break;
@@ -142,7 +143,7 @@ function interact(){const c=context();if(!c)return;if(c.hu)return hundFuettern()
 function newBunker(){const old=S.dun,keep=[];if(old)for(const i in old.box)if(old.o[i]===OID.bag)keep.push(...old.box[i]);const d=S.dun=genBunker(S.seed+S.lvl*977,S.lvl);S.graves=(S.graves||[]).filter(g=>g[0]!==1);if(keep.length){const c=d.w*((d.sy>>4)+1)+(d.sx>>4);for(const i of[c,c+1,c-1,c+2])if(!d.o[i]&&d.g[i]===G.DUNG){d.o[i]=OID.bag;d.box[i]=keep;S.graves.push([1,i]);break}}}
 function addOnly(i,q){const before=DR.length,n=add(i,q,1);DR.length=before;return n}
 function leaveBunker(){Z.mobs=E.filter(e=>e.hp>0&&!e.add&&e.src).map(e=>({k:e.k,x:e.x,y:e.y,hp:e.k==='boss'?undefined:e.hp}));S.in=0;[P.x,P.y]=S.back||[S.over.sx,S.over.sy];UI.fade();enter();unstick(P,4);SAVE.now(S)}
-function openBox(i,o){if(o.id==='hnest'&&nestZu()){SND.fx('no');return say('Erst die Brutmutter besiegen')}if(!lagerOffen(i)){SND.fx('no');return say('Erst die Plünderer besiegen')}let l=Z.box[i];const t=Z.bt[i],own=o.box==='own';if(!l||(!own&&!l.length&&t&&S.t-t>2.5&&!S.in&&!o.once)){l=Z.box[i]=rollLoot(o.box,RNG(S.seed*7+i*31+Math.floor(S.t*10)),Z.lvl);if(!own){Z.bt[i]=S.t;S.st.box++;if(o.box==='heli')S.st.heli=(S.st.heli||0)+1;if(o.box==='air'){S.st.air=(S.st.air||0)+1;if(S.air)S.air.o=1}if(!S.in){const p=Z.poi.find(p=>p.k==='town');if(p&&hyp(i%Z.w-p.x,(i/Z.w|0)-p.y)<22)S.st.town++}}quest();SAVE.now(S)}SND.fx('open');UI.open('box',i)}
+function openBox(i,o){if(o.id==='hnest'&&nestZu()){SND.fx('no');return say('Erst die Brutmutter besiegen')}if(!lagerOffen(i)){SND.fx('no');return say('Erst die Plünderer besiegen')}let l=Z.box[i];const t=Z.bt[i],own=o.box==='own';if(!l||(!own&&!l.length&&t&&S.t-t>2.5&&!S.in&&!o.once)){l=Z.box[i]=rollLoot(o.box,RNG(S.seed*7+i*31+Math.floor(S.t*10)),Z.lvl);if(!own){Z.bt[i]=S.t;S.st.box++;notizFund();if(o.box==='heli')S.st.heli=(S.st.heli||0)+1;if(o.box==='air'){S.st.air=(S.st.air||0)+1;if(S.air)S.air.o=1}if(!S.in){const p=Z.poi.find(p=>p.k==='town');if(p&&hyp(i%Z.w-p.x,(i/Z.w|0)-p.y)<22)S.st.town++}}quest();SAVE.now(S)}SND.fx('open');UI.open('box',i)}
 
 // ---------- Bauen ----------
 function ghost(){const a=P.ang||0;let x=build.tx,y=build.ty;if(x==null||hyp(x*T+8-P.x,y*T+8-P.y)>74){build.tx=null;x=tx(P.x+Math.cos(a)*18);y=tx(P.y-2+Math.sin(a)*18);if(x===tx(P.x)&&y===tx(P.y)){x+=Math.abs(Math.cos(a))>=Math.abs(Math.sin(a))?Math.sign(Math.cos(a)):0;y+=Math.abs(Math.cos(a))<Math.abs(Math.sin(a))?Math.sign(Math.sin(a)):0}}
@@ -235,6 +236,10 @@ const Q13=Q.slice();
 const Q14=Q.slice();
 {const nach=t=>Q.findIndex(q=>q[0].startsWith(t))+1;Q.splice(nach('Erledige einen Auf'),0,['Fang ein Huhn und bau ihm einen Stall',()=>[Math.min(1,S.st.huhn||0)+Math.min(1,B('stall')),2],'Hühner laufen auf Wiesen herum'],['Betritt die alte Mine',()=>[S.st.mine||0,1],'Nimm eine Hacke und Fackeln mit','stollen'],['Baue 10 Kohle ab',()=>[Math.min(10,S.st.kohle||0),10],'Schwarze Adern im Fels der Mine','stollen']);
 Q.splice(nach('Plündere eine Abs'),0,['Besiege die Brutmutter',()=>[S.st.brut||0,1],'Sie lebt tief in der Mine','stollen'])}
+// Fassung 16
+const Q15=Q.slice();
+{const nach=t=>Q.findIndex(q=>q[0].startsWith(t))+1;Q.splice(nach('Durchsuche 3'),0,['Finde 2 Notizen',()=>[S.nz||0,2],'Sie liegen in Schränken und Kisten']);
+Q.splice(nach('Finde den Handels'),0,['Rette einen Überlebenden',()=>[S.st.rett||0,1],'Achte auf Hilferufe und bau eine Pritsche'])}
 function curQ(){const w=wahlQ();if(w)return w;if(S.q<Q.length)return Q[S.q];return['Bunker Stufe '+S.lvl+' räumen und Funkmast verstärken',()=>[cnt('kern')?1:0,2],'Jede Stufe wird härter',cnt('kern')?'mast':'bunker']}
 function quest(){UI.dirty=1;let n=0;const w=wahlQ();if(!w)S.zw=null;else if(w!==Q[S.q]){const[a,b]=w[1]();if(a>=b){(S.zd=S.zd||[]).push(w[0]);S.zw=null;SND.fx('quest');UI.done(w[0])}}while(S.q<Q.length&&n++<60){if(S.zd&&S.zd.includes(Q[S.q][0])){S.q++;continue}const[a,b]=Q[S.q][1]();if(a<b)break;S.q++;SND.fx('quest');UI.done(Q[S.q-1][0]);if(S.q<=8)add('verband',1)}}
 
@@ -253,7 +258,7 @@ function update(dt){if(hitstop>0){hitstop-=dt;return}S.play+=dt;const f0=frac();
   if(IN.act&&!build)act();if(IN.fix&&!build)flicken();
   // Hunger und Durst: rund 10 Minuten bis leer
   huT+=dt;if(huT>1){huT=0;{const g=1-.1*fae('magen');P.food=Math.max(0,P.food-.13*g);P.water=Math.max(0,P.water-.17*g)}if(P.food<=0||P.water<=0){P.hp-=1.2;if(P.hp<=0)return die(P.food<=0?'Hunger':'Durst')}else if(P.food>45&&P.water>45&&P.hp<100&&!(P.blut>0)&&!(P.krank>0))P.hp=Math.min(100,P.hp+.7);UI.bars=1}
-  lebenTakt(dt);if(dead)return;kleidTakt(dt);technikTakt(dt);if(dead)return;stromTakt(dt);raubTakt(dt);tuerTakt(dt);postenTakt(dt);
+  lebenTakt(dt);if(dead)return;kleidTakt(dt);leuteTakt(dt);technikTakt(dt);if(dead)return;stromTakt(dt);raubTakt(dt);tuerTakt(dt);postenTakt(dt);
   // Wegsuche
   if(S.in){FLOW.t-=dt;if(FLOW.t<=0){FLOW.t=.35;flow()}for(const e of E)mobAI(e,dt)}else{onZ(S.over,()=>S.wo?meerSpawner(dt):spawner(dt));ebenen(dt);if(!dead&&S.fz&&Z.g[idx(tx(P.x),tx(P.y))]===G.VOID)fallen()}E=E.filter(e=>e.hp>0&&!e.gone);
   // Geschosse

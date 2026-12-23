@@ -1,0 +1,24 @@
+// Überlebende: Hilferuf, Rettung, Pritsche, Aufgaben, Wache, Speichern; Notizen. OUT=Ordner für Bilder
+const {chromium,devices}=require('playwright'),srv=require('./srv'),PO=8884,OUT=process.env.OUT||'/tmp/';
+(async()=>{const s=srv(PO),b=await chromium.launch();let err=0;const auf=async q=>{const c=await b.newContext({...devices['iPhone 13'+(q?' landscape':'')],deviceScaleFactor:2,serviceWorkers:'block'});const p=await c.newPage();p.on('pageerror',e=>{if(err++<4)console.log('BAD FEHLER',e.stack.slice(0,600))});await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.click('#go');await p.evaluate(()=>{window.neu=k=>{dead=false;S=newState(k);play();paused=true;S.lagD=S.airD=S.abD=999;E=[]};window.lauf=(s,f)=>{for(let n=0;n<s*60&&!dead;n++){hitstop=0;P.food=P.water=90;P.hp=100;P.inv0=9;f&&f();update(1/60)}};
+ window.platz=(x,y,id)=>{const i=idx(x,y);if(Z.g[i]===G.WATER)Z.g[i]=G.GRASS;setObj(i,id);return i};window.bewohner=(r,n=1)=>{S.le=S.le||[];for(let k=0;k<n;k++){platz(78+k*2,87,'pritsche');S.le.push({n:NAMEN[k],c:k,r,b:null,satt:2,v:[],a:0,h:0,t:S.t})}pritschen()}});return p};
+const zeig=async(n,p,f)=>{const r=await p.evaluate(f);for(const k in r)console.log(r[k]===true?'ok  ':r[k]===false?'BAD ':'    ',n+':',k,typeof r[k]==='boolean'?'':JSON.stringify(r[k]))};
+await Promise.all([
+(async()=>{const p=await auf();await zeig('Hilferuf',p,()=>{const o={};let da=0,ort=[];for(let k=1;k<=25;k++){neu(k*131);S.t=2.4;leT=0;lauf(.2);if(S.not){da++;ort.push(Math.round(hyp(S.not.x-P.x,S.not.y-P.y)/16))}}o['kommt an Tag 2']=da===25||da;o.Entfernung=[Math.min(...ort),Math.max(...ort)];
+  neu(4242);S.t=1.4;lauf(3);o['nicht an Tag 1']=!S.not;S.t=2.4;lauf(2);const n=S.not;o['Pfeil da']=REN.goals().some(g=>g.n==='Hilferuf');P.x=n.x+40;P.y=n.y;unstick(P,4);lauf(1.5);const f=E.filter(e=>e.not);o.Gegner=f.length;o['noch nicht ansprechbar']=!leutNah();for(let v=0;v<20;v++)for(const e of f)if(e.hp>0)hurtMob(e,999,0,0);lauf(2);o['frei']=n.ok===1;P.x=GAST.x+14;P.y=GAST.y;let c=context();o.Knopf=c?.t;interact();o['ohne Pritsche bleibt es beim Gast']=!(S.le||[]).length&&S.not===n;
+  platz(80,87,'pritsche');interact();o['eingezogen']=S.le?.length===1&&!S.not&&S.st.rett===1&&S.le[0].b!=null;S=unpackState(SAVE.rec(S));play();paused=true;o['nach Laden noch da']=S.le.length===1;P.x=80*16+8;P.y=89*16;lauf(2);o['läuft umher']=LEUT.length===1;
+  S.notN=2;S.t=3.4;lauf(2);S.not.t-=5;P.x=80*16;P.y=84*16;S.not.x=20*16;S.not.y=80*16;lauf(2);o['verpasster Ruf verfällt']=!S.not||S.not.t>S.t-1;return o})})(),
+(async()=>{const p=await auf();await zeig('Arbeit',p,()=>{const o={};for(const r of['sammler','jaeger','bauer','bastler']){neu(4242);S.t=2.4;bewohner(r);const s=S.le[0];for(let k=0;k<20;k++){S.t+=.05;arbeit(s)}o['Tag '+r]=s.v.map(e=>e.i+e.q)}
+  neu(4242);S.t=2.4;bewohner('sammler');const s=S.le[0];S.t+=10;arbeit(s);o['höchstens 2 satte Tage']=s.v.map(e=>e.i+e.q);o['hungrig']=s.satt===0;const h=JSON.stringify(s.v);S.t+=2;arbeit(s);o['hungrig arbeitet niemand']=JSON.stringify(s.v)===h;
+  add('braten',6,1);UI.open('leute',0);UI.act('lee:0');o['satt nach Essen']=s.satt>1&&s.satt;UI.act('lev:0');o['abgeholt']=cnt('holz')>=20&&!s.v.length;UI.act('ler:0.wache');o['Aufgabe gewechselt']=s.r==='wache';UI.close();
+  S.t=5.9;P.x=78*16;P.y=90*16;lauf(1);const e=spawn('schlurf',P.x+80,P.y+10);let t=0;for(;t<20&&e.hp>0;t++)lauf(1);o['Wache schießt']=e.hp<=0&&t+' s';
+  setObj(+s.b.split(':')[1],0);lauf(2);o['Pritsche weg: bleibt, arbeitet nicht']=S.le.length===1&&s.b===null;platz(82,87,'pritsche');lauf(2);o['neue Pritsche']=!!s.b;
+  neu(5);S.t=3.4;bewohner('wache',4);S.notN=1;lauf(3);o['höchstens 4']=!S.not;
+  neu(6);let n=0;for(let k=0;k<150&&(S.nz||0)<12;k++){notizFund();n++}o['Kisten für alle 12']=n;o['12 Notizen']=S.nz===12;UI.open('notiz');o['Seite']=document.querySelectorAll('.nz article').length===12;UI.close();
+  const alt=(qv,n,L)=>{S=newState(3);S.qv=qv;S.q=L.findIndex(x=>x[0].startsWith(n));play();paused=true;return Q[S.q][0]};o['Ziele aus 15']=alt(6,'Erreiche die Palmen',Q15);o['Ziele aus 14']=alt(5,'Erreiche die Palmen',Q14);return o})})(),
+...[0,1].map(async q=>{const p=await auf(q),bild=async(n,f,w=1800)=>{await p.evaluate(f);await p.waitForTimeout(w);await p.screenshot({path:OUT+n+(q?'q':'')+'.png'})};
+ await bild('l_a',()=>{neu(4242);S.t=2.5;window.z=setInterval(()=>{P.hp=100;P.inv0=9;UI.mq=[];$('big').classList.remove('on')},30);bewohner('sammler',4);S.le[2].r='wache';P.x=81*16;P.y=90*16;REN.first=1;paused=false},3000);
+ await bild('l_b',()=>{const s=S.le[0];S.t+=1;arbeit(s);add('braten',3,1);UI.open('leute',0)},500);
+ await bild('l_c',()=>{S.nz=5;UI.open('notiz')},500);
+ await bild('l_d',()=>{UI.close();S.le.length=1;S.notN=1;S.not=null;S.t=3.4;leT=0;update(1/60);P.x=S.not.x+50;P.y=S.not.y+20;unstick(P,4);REN.first=1;paused=false},900)})]);
+console.log(err?'BAD '+err+' Fehler':'keine Fehler');await b.close();s.close()})()

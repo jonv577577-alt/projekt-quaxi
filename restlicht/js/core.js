@@ -201,7 +201,8 @@ ob('hnest',{n:'Schatz im Nest',so:1,inn:1,box:'hnest',lt:[50,'#ffcf5a']});
 ob('stall',{n:'Hühnerstall',so:1,inn:1,hp:160,bd:{holz:18,stoff:4},st:1,box:'own',d:'Für bis zu 8 Hühner. Mit Mais, Weizen oder Saatgut legen sie Eier.'});
 ob('beetx',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet'});
 ob('beetxr',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet'});
-const BGRUPPEN=[['Leben und Herstellen',['fire','bench','ofen','bench2','chest','bed','bed2','tonne','beet','stall']],['Haus',['wall1','wall2','wall3','stair','floor']],['Türen',['door','btuer','gtor','stuer']],['Verteidigung',['torch','spike','mine','turret']],['Strom',['akku','windrad','solar','lampe','ezaun','spule']],['Floß und Meer',['floss','segel','netz','destille']]];
+ob('pritsche',{n:'Pritsche',so:1,inn:2,hp:140,bd:{holz:12,stoff:8},st:1,use:'leute',d:'Schlafplatz für einen Überlebenden. Wer hier wohnt, arbeitet für deine Basis.'});
+const BGRUPPEN=[['Leben und Herstellen',['fire','bench','ofen','bench2','chest','bed','bed2','tonne','beet','stall']],['Überlebende',['pritsche']],['Haus',['wall1','wall2','wall3','stair','floor']],['Türen',['door','btuer','gtor','stuer']],['Verteidigung',['torch','spike','mine','turret']],['Strom',['akku','windrad','solar','lampe','ezaun','spule']],['Floß und Meer',['floss','segel','netz','destille']]];
 const BUILDS=BGRUPPEN.flatMap(g=>g[1]);
 const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter. Auf dem Wasser: vergrößert dein Floß.'};
 

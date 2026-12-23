@@ -53,3 +53,4 @@ body.panel #big,body.panel #done{visibility:hidden}body:has(#boss:not([hidden]))
 .hdt{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:8px}.hdt .on{background:#8a6a24}.geld{display:flex;gap:8px;align-items:center;font-size:20px;color:#ffcf5a}
 #ql{pointer-events:auto;cursor:pointer}#ql span::after{content:' ›';color:#ffcf5a}
 .kl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:400px;margin-bottom:2px}.kl button{min-height:58px;padding:4px 2px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:15px;border-bottom:3px solid var(--r);background:#28232af0}.kl .px{width:28px;height:28px}.klz{margin:4px 0 8px;font-size:15px}
+.rec.an{box-shadow:inset 0 0 0 2px #ffcf5a}.nz article{background:#e8dcc0;color:#33251f;padding:12px 14px;margin:0 0 10px;max-width:460px;border-bottom:3px solid #b3a98f}.nz h3{color:#7a2620;margin:0 0 4px}.nz p{margin:0;color:#33251f;line-height:1.45}
