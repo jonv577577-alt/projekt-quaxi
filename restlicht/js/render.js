@@ -11,12 +11,15 @@ const REN={cv:null,x:null,lc:null,ch:new Map(),q:new Set(),cx:0,cy:0,map:null,t:
   keep(k,c){this.ch.delete(k);this.ch.set(k,c);if(this.ch.size>30)this.ch.delete(this.ch.keys().next().value)},
   // Rechnet fehlende Kartenstücke im Voraus, je Bild nur wenige Millisekunden
   work(c0,c1,r0,r1,ox,oy){const ok=(x,y)=>x>=0&&y>=0&&x*16<Z.w&&y*16<Z.h;let miss=0;const need=(x,y)=>{if(!ok(x,y))return 0;const c=this.ch.get(x+','+y);return!c?2:c.old?1:0};
-    for(let y=r0;y<=r1;y++)for(let x=c0;x<=c1;x++)if(need(x,y)===2)miss=1;const end=performance.now()+(miss?11:3.5);
+    for(let y=r0;y<=r1;y++)for(let x=c0;x<=c1;x++)if(need(x,y)===2)miss=1;const end=performance.now()+(miss?11-this.spar*2:3.5-this.spar*.8);
     if(this.job&&this.job.z!==Z)this.job=null;
     while(performance.now()<end){if(!this.job){let b=null,bd=1e9;const X0=Math.floor((ox-130)/256),X1=Math.floor((ox+this.vw+130)/256),Y0=Math.floor((oy-130)/256),Y1=Math.floor((oy+this.vh+130)/256);for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){const n=need(x,y);if(!n)continue;const vis=x>=c0&&x<=c1&&y>=r0&&y<=r1,d=hyp(x*256+128-this.cx,y*256+128-this.cy)-(vis?999:0);if(d<bd){bd=d;b=[x,y]}}if(!b)return;const o=this.ch.get(b+'');if(o)o.old=0;this.job={k:b+'',z:Z,g:chunkGen(Z,b[0],b[1])}}
       const r=this.job.g.next();if(r.done){this.keep(this.job.k,r.value);this.job=null}}},
   toWorld(px,py){const k=this.d/this.s;return[px*k+this.ox,py*k+this.oy]},
-  draw(dt){this.t+=dt;const X=this.x,vw=this.vw,vh=this.vh;
+  // Sparstufe: 0 volle Pracht, 1 und 2 zeichnen Schatten seltener und Gras dünner. Greift nur, wenn das Gerät wirklich nicht nachkommt.
+  spar:0,sm:{d:.016,c:3,t:0,ok:0,auf:0},
+  tempo(dt,ms){const m=this.sm;if(dt>.25||paused)return;m.d+=(dt-m.d)*.04;m.c+=(ms-m.c)*.04;const eng=(m.d>.0205&&m.c>7)||m.c>13;if(eng){m.ok=0;if((m.t+=dt)>1.5&&this.spar<2){this.spar++;m.t=0;m.auf=this.t}}else{m.t=0;if(this.spar&&m.d<.0175&&m.c<4){if((m.ok+=dt)>40){this.spar--;m.ok=0}}else m.ok=0}},
+  draw(dt){const t0=performance.now();this.bildN=(this.bildN||0)+1;this.t+=dt;const X=this.x,vw=this.vw,vh=this.vh;
     if(!dead){const tx=P.x+(P.mov?IN.x*14:0),ty=P.y-6+(P.mov?IN.y*14:0);if(this.snap){this.cx=P.x;this.cy=P.y;this.snap=0}const k=1-Math.pow(.002,dt);this.cx+=(tx-this.cx)*k;this.cy+=(ty-this.cy)*k}
     let fx=this.cx-vw/2,fy=this.cy-vh/2;if(shake>0){fx+=(Math.random()-.5)*shake;fy+=(Math.random()-.5)*shake}
     const ox=Math.floor(fx),oy=Math.floor(fy);this.ox=fx;this.oy=fy;this.lift*=Math.pow(.004,dt);if(Math.abs(this.lift)<.5)this.lift=0;const me=S.in?0:S.fz||0,CZ=Z,o1=oy-Math.round(this.lift);this.cv.style.transform=`translate(${-(fx-ox)*this.s/this.d}px,${-(fy-oy)*this.s/this.d}px)`;
@@ -52,7 +55,7 @@ const REN={cv:null,x:null,lc:null,ch:new Map(),q:new Set(),cx:0,cy:0,map:null,t:
     // Zahlen
     X.font='11px "Jersey 15",sans-serif';X.textAlign='center';for(const t of TX){const a=clamp(t.l*2,0,1);X.globalAlpha=a;const x=Math.round(t.x-ox),y=Math.round(t.y-oy);X.fillStyle='#15141a';for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])X.fillText(t.t,x+a,y+b);X.fillStyle=t.c;X.fillText(t.t,x,y)}X.globalAlpha=1;
     const lo=P.hp<30&&!dead?.18+.1*Math.sin(this.t*5):0,v=Math.max(flash*.6,lo);if(v>0){X.fillStyle=`rgba(170,24,20,${v})`;const b=9;X.fillRect(0,0,vw,b);X.fillRect(0,vh-b,vw,b);X.fillRect(0,b,b,vh-2*b);X.fillRect(vw-b,b,b,vh-2*b);X.globalAlpha=.4;X.fillRect(b,b,vw-2*b,5);X.fillRect(b,vh-b-5,vw-2*b,5);X.globalAlpha=1}
-    this.arrow(X,ox,oy)},
+    this.arrow(X,ox,oy);this.tempo(dt,performance.now()-t0)},
   tels(X,ox,oy){for(const t of TEL){const a=clamp(1-t.l/t.max,0,1);X.fillStyle=t.l<0?'rgba(255,220,180,.5)':'rgba(224,60,40,.28)';if(t.k==='circ')this.disc(X,t.x-ox,t.y-oy,t.r,t.r*.8);else{X.save();X.translate(t.x-ox,t.y-oy);X.rotate(t.a);X.fillRect(0,-t.w/2,t.len,t.w);X.fillStyle='rgba(255,90,60,.4)';X.fillRect(0,-t.w/2,t.len*a,t.w);X.restore()}if(t.k==='circ'){X.fillStyle='rgba(255,90,60,.4)';this.disc(X,t.x-ox,t.y-oy,t.r*a,t.r*.8*a)}}},
   ent(L,ox,oy,f){for(const e of E)if((e.z||0)===f&&e.x>ox-30&&e.x<ox+this.vw+30&&e.y>oy-20&&e.y<oy+this.vh+60)L.push([e.y+3+f*.4,1,e]);for(const d of DR)if((d.z||0)===f)L.push([d.y+f*.4,2,d])},
   // Obere Etage einsortieren. Steht der Spieler darunter oder dahinter, wird sie durchsichtig.
@@ -96,12 +99,14 @@ const REN={cv:null,x:null,lc:null,ch:new Map(),q:new Set(),cx:0,cy:0,map:null,t:
     if(back)h();if(!P.mov&&P.sw<=0&&Math.sin(this.t*2.6)>.2){X.drawImage(s,0,27,28,12,x-14,y-7,28,12);X.drawImage(s,0,0,28,27,x-14,y-33,28,27)}else X.drawImage(s,x-14,y-34);if(!back)h();X.globalAlpha=1},
   // ---------- Gras: neigt sich im Wind und weicht Figuren aus ----------
   grass(X,L,ox,oy,x0,x1,y0,y1){const A=[];if(!dead)A.push(P);for(const e of E)if(A.length<12&&e.x>ox-10&&e.x<ox+this.vw+10)A.push(e);const wi=.6+this.rn*.8;
-    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=y*Z.w+x,g=Z.g[i];if(g>1)continue;const o=O[Z.o[i]];if(o&&(o.st||o.wall||o.box||o.use))continue;const h=hash(x,y,91),n=h<.3?0:h<.62?1:h<.86?2:3;
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=y*Z.w+x,g=Z.g[i];if(g>1)continue;const o=O[Z.o[i]];if(o&&(o.st||o.wall||o.box||o.use))continue;const h=hash(x,y,91),n=Math.min(3-this.spar,h<.3?0:h<.62?1:h<.86?2:3);
       for(let k=0;k<n;k++){const a=hash(x,y,92+k),b=hash(x,y,97+k),px=x*16+(a*15|0),py=y*16+3+(b*13|0);let v=g?4+(a*31|0)%3:(b*41|0)%4;if(!g&&hash(x>>1,y>>1,55)>.74&&k===0)v=7+(hash(x>>2,y>>2,56)*3|0);
         let l=Math.sin(this.t*1.6+px*.035+py*.02)*wi+Math.sin(this.t*.55+px*.011)*.9,near=0;for(const e of A){const dx=px-e.x,dy=py-e.y-3;if(dx*dx+dy*dy*2<150){l=dx<0?-2.4:2.4;near=1}}
         const sx=(clamp(Math.round(l),-2,2)+2)*TW,sy=v*TH,X0=px-6-ox,Y0=py-TH+1-oy;if(near)L.push([py,5,sx,sy,X0,Y0]);else X.drawImage(TUFT,sx,sy,TW,TH,X0,Y0,TW,TH)}}},
   // ---------- Schlagschatten der Sonne, alle auf einer Ebene, damit sie sich nicht verdoppeln ----------
   shadows(X,L,ox,oy){if(Z.lvl)return;const f=frac(),day=f>.23&&f<.78,p=day?(f-.23)/.55:.5,k=day?(p-.5)*2.1:.5,ky=.3+Math.abs(p-.5)*.36,a=(day?Math.min(1,p*9,(1-p)*9)*.36:.2*night)*(1-this.rn*.75);if(a<.02)return;
+    // Sparstufe: letztes Schattenbild mitverschieben statt neu zu zeichnen
+    if(this.spar&&this.sz===Z&&this.bildN%(this.spar+1)&&Math.abs(this.sx-ox)+Math.abs(this.sy-oy)<14){X.globalAlpha=a;X.drawImage(this.sc,this.sx-ox,this.sy-oy);X.globalAlpha=1;return}this.sx=ox;this.sy=oy;this.sz=Z;
     const c=this.sc.x;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,this.vw,this.vh);c.imageSmoothingEnabled=false;const put=(im,x,y,lift=0,q=1)=>{const H=im.height-lift;c.setTransform(1,0,-k*q,-ky*q,x-im.width/2+H*k*q,y+H*ky*q);c.drawImage(sil(im),0,0)};
     for(const l of L){if(l[1]===0){const o=l[2],x=l[4],y=l[5];if(o.pk||o.id==='sperr')continue;const v=SP[o.id],s=v[v.length>1?Math.floor(hash(x,y,5)*v.length):0],j=!o.wall&&!o.st&&!o.box&&!o.use?(hash(x,y,7)*5|0)-2:0;put(s,x*16+8+j-ox,y*16+(o.wall?14:o.big?15:14)-oy,3,o.wall?.5:o.big&&o.id==='mast'?.8:1)}
       else if(l[1]===1){const e=l[2];if(!e.m.sea)put(CH[e.k][e.dir][e.mv?bild(CH[e.k],e.an):0],e.x-ox,e.y+3-oy,2)}else if(l[1]===3&&P.roll<=0)put(CH['p'+(P.arm?I[P.arm].look:0)][P.dir][P.mov?bild(CH.p0,P.an):0],P.x-ox,P.y+3-oy,2)}
