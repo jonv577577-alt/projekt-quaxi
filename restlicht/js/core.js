@@ -39,6 +39,7 @@ const I={
   mais:{n:'Mais',m:20,k:'eat',f:10,w:2,d:'Aus deinem Beet. Gebraten macht er richtig satt.'},
   gmais:{n:'Gebratener Mais',m:20,k:'eat',f:30,w:2,h:6,d:'Süß und knusprig.'},
   wasser:{n:'Trinkwasser',m:10,k:'eat',f:0,w:45,back:'flasche',d:'Löscht den Durst.'},
+  benzin:{n:'Benzinkanister',r:1,m:5,k:'mat',d:'Füllt den halben Tank des Geländewagens. Gibt es an der Zapfsäule, in Kisten oder aus Kohle.'},
   flasche:{n:'Leere Flasche',m:10,k:'mat',d:'Am Wasser auffüllen.'},
   verband:{n:'Verband',m:20,k:'eat',f:0,w:0,h:35,d:'Heilt 35 Leben.'},
   adren:{n:'Adrenalin',m:3,k:'eat',r:2,f:0,w:0,d:'25 Sekunden lang schneller, stärker und nie außer Atem. Danach bist du erschöpft.'},
@@ -129,7 +130,7 @@ const REC=[
   {o:'angel',c:{holz:8,stoff:3},s:0},{o:'bfisch',c:{fisch:1},s:2},{o:'harpune',c:{schrott:14,holz:8,leder:2},s:1},{o:'mantel',c:{fell:8,stoff:10},s:1},
   {o:'thacke',c:{titan:8,holz:6},s:1},{o:'taxt',c:{titan:8,holz:6},s:1},{o:'titanp',c:{titan:18,fell:4,stoff:8},s:1},{o:'obsk',c:{obsidian:10,titan:4,leder:2},s:1},
   {o:'schutz',c:{stoff:16,leder:3,schrott:10},s:1},
-  {o:'adren',c:{jod:1,pilz:4,pulver:2},s:3,bp:30},{o:'granate',q:2,c:{metall:3,pulver:5},s:3,bp:25},{o:'spreng',c:{pulver:10,metall:6,stoff:3},s:3,bp:25},{o:'jod',q:2,c:{pilz:3,schrott:2},s:3,bp:15},{o:'karab',c:{metall:18,holz:8,leder:2},s:3,bp:60},{o:'platten',c:{metall:24,leder:4,stoff:6},s:3,bp:60},{o:'kugel',q:14,c:{metall:2,pulver:3},s:3,bp:30},{o:'medkit',q:2,c:{verband:3,stoff:4,pilz:3},s:3,bp:30},
+  {o:'benzin',c:{kohle:8,flasche:1},s:3,bp:15},{o:'adren',c:{jod:1,pilz:4,pulver:2},s:3,bp:30},{o:'granate',q:2,c:{metall:3,pulver:5},s:3,bp:25},{o:'spreng',c:{pulver:10,metall:6,stoff:3},s:3,bp:25},{o:'jod',q:2,c:{pilz:3,schrott:2},s:3,bp:15},{o:'karab',c:{metall:18,holz:8,leder:2},s:3,bp:60},{o:'platten',c:{metall:24,leder:4,stoff:6},s:3,bp:60},{o:'kugel',q:14,c:{metall:2,pulver:3},s:3,bp:30},{o:'medkit',q:2,c:{verband:3,stoff:4,pilz:3},s:3,bp:30},
   {o:'spiegel',c:{ei:2},s:2},{o:'brot',c:{weizen:3},s:2},{o:'kuchen',c:{weizen:4,ei:2,beere:4},s:2},{o:'stirn',c:{kristall:2,metall:4,leder:2},s:1},{o:'teile',c:{gold:2,metall:2},s:3},
   {o:'schiene',c:{holz:4,stoff:3},s:0},{o:'jeans',c:{stoff:9},s:1},{o:'muetze',c:{stoff:6},s:1},{o:'regen',c:{stoff:12,leder:3},s:1},{o:'lederh',c:{leder:8,stoff:4},s:1},{o:'stiefel',c:{leder:6,stoff:2},s:1},{o:'fellm',c:{fell:4,stoff:2},s:1},{o:'mhelm',c:{metall:8,stoff:4,leder:2},s:3,bp:35},{o:'visier',c:{metall:8,teile:2,flasche:2},s:3,bp:30},{o:'lauf',c:{metall:16,schrott:10},s:3,bp:40},{o:'schnell',c:{metall:8,teile:3},s:3,bp:40},{o:'daempf',c:{metall:8,stoff:6,schrott:8},s:3,bp:30}
 ];
@@ -218,12 +219,12 @@ const LOOT={
   hnest:[4,5,[['gold',6,12,5],['kristall',3,6,4],['titan',4,8,2],['medkit',1,2,3],['teile',3,6,3],['stachel',1,1,1.2]]],
   heli:[3,5,[['granate',2,3,2.5],['mhelm',1,1,3],['kampfh',1,1,3],['kampfst',1,1,3],['kugel',18,34,5],['medkit',1,2,4],['pulver',5,9,3],['teile',2,5,3],['karab',1,1,.5],['gewehr',1,1,.6],['mp',1,1,.6],['visier',1,1,.8],['lauf',1,1,.6],['daempf',1,1,.7],['schnell',1,1,.6],['platten',1,1,.35]]],
   home:[2,3,[['saat',2,4,1.2],['jeans',1,1,1],['turnsch',1,1,.8],['muetze',1,1,.9],['bauh',1,1,.5],['regen',1,1,.5],['stoff',2,5,5],['dose',1,2,4],['wasser',1,1,4],['verband',1,1,3],['schrott',2,4,3],['holz',3,6,2],['flasche',1,1,1]]],
-  crate:[2,3,[['schrott',3,7,5],['stein',4,8,2],['holz',5,9,2],['dose',1,2,3],['pulver',1,3,2],['stoff',2,4,3],['pfeil',4,8,2]]],
+  crate:[2,3,[['benzin',1,1,.8],['schrott',3,7,5],['stein',4,8,2],['holz',5,9,2],['dose',1,2,3],['pulver',1,3,2],['stoff',2,4,3],['pfeil',4,8,2]]],
   labor:[2,3,[['teile',2,4,5],['jod',1,3,4],['metall',4,9,4],['pulver',3,6,4],['medkit',1,1,3],['schrott',8,14,4],['stoff',5,9,2],['kugel',8,16,3]]],
   stahl:[4,5,[['teile',5,9,5],['metall',20,34,5],['kugel',25,45,5],['medkit',2,3,4],['titan',4,8,2],['karab',1,1,1.2],['platten',1,1,1.2],['mp',1,1,1],['gewehr',1,1,1],['donner',1,1,.35],['glut',1,1,.35]]],
   lager:[4,5,[['granate',1,3,2],['molo',2,3,2.5],['schrott',10,18,5],['kugel',10,20,5],['pulver',4,8,4],['medkit',1,2,3],['leder',3,6,3],['stoff',6,10,3],['gewehr',1,1,.5],['mp',1,1,.4],['panzer',1,1,.6]]],
-  mil:[2,4,[['granate',1,2,.9],['molo',1,2,1.2],['krach',1,2,1.2],['mhelm',1,1,.35],['kampfh',1,1,.4],['kampfst',1,1,.4],['teile',1,2,2.5],['schrott',4,9,5],['pulver',2,5,5],['kugel',4,9,4],['verband',1,2,4],['medkit',1,1,1.2],['machete',1,1,.5],['pistole',1,1,.35],['gewehr',1,1,.12],['dose',1,2,2]]],
-  air:[4,5,[['granate',2,4,2.5],['teile',3,6,3],['schrott',12,20,5],['kugel',14,26,5],['pulver',5,9,3],['medkit',1,2,4],['stoff',6,10,3],['dose',2,4,3],['gewehr',1,1,1.5],['mp',1,1,1.5],['panzer',1,1,1]]],
+  mil:[2,4,[['benzin',1,1,1],['granate',1,2,.9],['molo',1,2,1.2],['krach',1,2,1.2],['mhelm',1,1,.35],['kampfh',1,1,.4],['kampfst',1,1,.4],['teile',1,2,2.5],['schrott',4,9,5],['pulver',2,5,5],['kugel',4,9,4],['verband',1,2,4],['medkit',1,1,1.2],['machete',1,1,.5],['pistole',1,1,.35],['gewehr',1,1,.12],['dose',1,2,2]]],
+  air:[4,5,[['benzin',1,2,2],['granate',2,4,2.5],['teile',3,6,3],['schrott',12,20,5],['kugel',14,26,5],['pulver',5,9,3],['medkit',1,2,4],['stoff',6,10,3],['dose',2,4,3],['gewehr',1,1,1.5],['mp',1,1,1.5],['panzer',1,1,1]]],
   bunker:[3,4,[['molo',1,2,1.2],['krach',1,2,1],['teile',1,3,3],['schrott',6,12,5],['pulver',3,6,4],['kugel',5,12,4],['medkit',1,1,2],['stoff',4,7,3],['dose',1,3,3],['pistole',1,1,.6],['panzer',1,1,.35]]],
 };
 function rollLoot(kind,rnd,lvl=1){
@@ -312,6 +313,9 @@ ob('notstroma',{n:'Notstromgerät',so:1,inn:0,use:'notstrom',lt:[60,'#ffcf7a']})
 ob('neon',{n:'Lampe',so:1,inn:5});
 ob('neona',{n:'Lampe',so:1,inn:5,lt:[96,'#d8fbff']});
 ob('krankenw',{n:'Krankenwagen',so:1,big:1});
+ob('jeep',{n:'Alter Geländewagen',so:1,inn:0,use:'jeep'});
+ob('zapf',{n:'Zapfsäule',so:1,inn:1,use:'zapf'});
+ob('koffer',{n:'Kofferraum',box:'own'});
 ob('mine',{n:'Landmine',hp:30,bd:{metall:2,pulver:3},st:1,flat:1,d:'Explodiert unter dem ersten Gegner und trifft alle rundherum. Dir tut sie nichts.'});
 ob('verwerter',{n:'Verwerter',so:1,inn:0,use:'verw'});
 ob('strahlf',{n:'Strahlendes Fass',so:1,inn:3,lt:[46,'#8fe05a'],pulse:1});

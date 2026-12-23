@@ -45,7 +45,7 @@ const nestZu=()=>S.in===2&&E.some(e=>e.k==='brutm'&&e.hp>0);
 
 // ---------- Hühner und Weizen ----------
 const FUTTER=['mais','weizen','saat','beere'],istStall=i=>O[Z.o[i]]?.id==='stall';
-const huhnNah=()=>S.in||sail()?null:E.find(e=>e.k==='huhn'&&e.hp>0&&!e.gone&&e.z===S.fz&&hyp(e.x-P.x,e.y-P.y)<27);
+const huhnNah=()=>S.in||sail()||faehrt()?null:E.find(e=>e.k==='huhn'&&e.hp>0&&!e.gone&&e.z===S.fz&&hyp(e.x-P.x,e.y-P.y)<27);
 function huhnFangen(e){if(!addOnly('huhn',1)){SND.fx('no');return say('Rucksack voll')}e.gone=1;e.hp=0;SND.fx('huhn');num(P.x,P.y-20,'+1 Huhn','#fff4e0');for(let k=0;k<8;k++)part(e.x,e.y-5,'#f4efe2',26,.7);S.st.huhn=(S.st.huhn||0)+1;if(!B('stall'))say('Bau einen Hühnerstall, dann legt es Eier');quest();SAVE.now(S)}
 function stallTakt(d){for(const z of[S.over,...(S.ups||[])])for(const k in z.box){if(O[z.o[k]]?.id!=='stall')continue;const l=z.box[k],h=l.filter(q=>q.i==='huhn').reduce((a,q)=>a+q.q,0);if(!h)continue;const H=S.hue=S.hue||{};H[k]=Math.min(12,(H[k]||0)+d*h*1.5);while(H[k]>=1){const f=FUTTER.map(i=>l.find(q=>q.i===i&&q.q>0)).find(Boolean);if(!f){H[k]=.99;break}const w=l.find(q=>q.i==='ei');if(w&&w.q>=20){H[k]=.99;break}H[k]--;f.q--;const n=h>1&&h<8&&Math.random()<.14?'huhn':'ei',e=l.find(q=>q.i===n);if(e)e.q++;else l.push({i:n,q:1})}z.box[k]=l.filter(q=>q.q>0);if(UI.p==='box'&&UI.arg===+k&&Z===z)UI.render()}}
 function stallFuellen(i){const l=Z.box[i];let n=0;for(const[k,w]of[['huhn',8],...FUTTER.slice(0,3).map(f=>[f,20])]){const da=l.filter(q=>q.i===k).reduce((a,q)=>a+q.q,0),q=Math.min(w-da,cnt(k));if(q>0){take(k,q);const e=l.find(o=>o.i===k);if(e)e.q+=q;else l.push({i:k,q});n+=q}}if(n)SND.fx('huhn');UI.toast(n?'Eingelegt. Die Hühner legen jetzt Eier.':'Bring Hühner und Futter mit: Mais, Weizen oder Saatgut')}
