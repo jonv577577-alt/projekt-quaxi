@@ -8,7 +8,7 @@ vorrat(){ export -f lauf; export L; printf '%s\n' "$@" | xargs -d '\n' -P3 -I{} 
 if [ "${2:-a}" = ab ]; then gruppe(){ V+=("$@"); }; V=(); eval "$(sed -n 's/^[ab]) \(.*\);;$/\1/p' alle.sh)"; vorrat "${V[@]}"; exit; fi
 case ${2:-a} in
 a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
-b) gruppe "affe 8901 671" "affe 8902 672" "affe 8905 557 mine" "affe 8906 332 tief" "tplay 8903 1353" tuer; gruppe "meer 8904 343" inseln tweb;;
+b) gruppe "affe 8901 681" "affe 8902 682" "affe 8905 567 mine" "affe 8906 342 tief" "tplay 8903 1363" tuer; gruppe "meer 8904 353" inseln tweb;;
 c1) gruppe endg finger schwung knoepfe; gruppe ego; gruppe sim3 ev tboss tperf;;
 c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
 s) gruppe tsave strom technik leben etagen;;

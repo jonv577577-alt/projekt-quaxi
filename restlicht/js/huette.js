@@ -22,7 +22,7 @@ function hutKnopf(){const b=$('bhut');if(!b)return;b.textContent=HUT?'Bauen!':'H
 // Beim nächsten Start gleich mit der Feinheit beginnen, die flüssig lief. Nach einer Woche wird neu probiert.
 // Bildstufen: „Automatisch“ sucht die beste flüssige Einstellung und merkt sie sich, „Flüssig“ und „Schön“ sind fest
 const BILDST={auto:'Automatisch',fl:'Flüssig',sch:'Schön'};let BILDW='auto';try{const v=localStorage.getItem(LK+'grafik');if(BILDST[v])BILDW=v}catch{}
-{const K=LK+'fein2',s0=EGO.start,t0=EGO.tempo;let alt='';
-  EGO.bildStufe=function(){let q=.8,sp=1,r=34;if(BILDW==='fl'){q=.62;sp=2;r=24}else if(BILDW==='sch'){q=1;sp=0}else try{const f=JSON.parse(localStorage.getItem(K)||'null');if(f&&Date.now()-f.t<6048e5&&f.q>=.4&&f.q<=1){q=f.q;sp=clamp(f.s|0,0,2);if(f.r===24)r=24}}catch{}this.q=q;REN.spar=sp;this.R=r;this.sm=null;this.neu=1;this.groesse()};
+{const K=LK+'fein3',s0=EGO.start,t0=EGO.tempo;let alt='';
+  EGO.bildStufe=function(){let q=.72,sp=1,r=34;if(BILDW==='fl'){q=.55;sp=2;r=24}else if(BILDW==='sch'){q=1;sp=0}else try{const f=JSON.parse(localStorage.getItem(K)||'null');if(f&&Date.now()-f.t<6048e5&&f.q>=.4&&f.q<=1){q=f.q;sp=clamp(f.s|0,0,2);if(f.r===24)r=24}}catch{}this.q=q;REN.spar=sp;this.R=r;this.sm=null;this.neu=1;this.groesse()};
   EGO.start=function(){const r=s0.call(this);if(r&&!this.gemerkt){this.gemerkt=1;this.bildStufe()}return r};
   EGO.tempo=function(dt,ms){if(BILDW!=='auto')return;t0.call(this,dt,ms);const v=this.q.toFixed(2)+'|'+(REN.spar||0)+'|'+this.R;if(v!==alt){if(alt)try{localStorage.setItem(K,JSON.stringify({q:+this.q.toFixed(2),s:REN.spar||0,r:this.R,t:Date.now()}))}catch{}alt=v}}}
