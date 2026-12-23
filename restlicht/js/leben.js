@@ -2,7 +2,7 @@
 'use strict';
 // ---------- Wasser ----------
 // Meer oder Süßwasser? Dieselbe Formel wie beim Bau der Insel, damit alte Stände ohne Umbau stimmen.
-function salzig(i){if(S.wo)return true;const x=i%S.over.w,y=i/S.over.w|0;return hyp(x-80,y-80)/80+(fbm(x*.035,y*.035,S.seed)-.5)*.42>.87}
+function salzig(i){if(S.in)return false;if(S.wo)return true;const x=i%S.over.w,y=i/S.over.w|0;return hyp(x-80,y-80)/80+(fbm(x*.035,y*.035,S.seed)-.5)*.42>.87}
 let salzT=-9;
 function wasserTun(w){
   if(w===3){if(S.play-salzT>5||S.play<salzT){salzT=S.play;SND.fx('no');say('Salzwasser macht noch durstiger. Tippe nochmal, wenn du es trotzdem trinken willst.');return}
@@ -35,12 +35,14 @@ function staerker(){const w=vorWand();if(!w)return;if(w.tuer){tuerCode=null;UI.o
 
 // ---------- Beet und Regentonne: wachsen und füllen sich mit der Spielzeit, auch im Schlaf ----------
 function beetTun(i,o){
-  if(o.id==='beet'){const s=cnt('beere')>=2?'beere':null;if(!s){SND.fx('no');return say('Zum Säen brauchst du 2 Beeren')}take(s,2);setObj(i,'beetw');SND.fx('pick');say('Gesät. Bis zur Ernte dauert es etwa einen Tag.')}
+  if(o.id==='beet'&&cnt('saat')){take('saat',1);setObj(i,'beetx');SND.fx('pick');say('Weizen gesät. Bis zur Ernte dauert es etwa einen Tag.')}
+  else if(o.id==='beetxr'){setObj(i,'beet');add('weizen',4+Math.floor(Math.random()*3));add('saat',1+Math.floor(Math.random()*2));SND.fx('pick');xp(3);S.st.ernte=(S.st.ernte||0)+1}
+  else if(o.id==='beet'){const s=cnt('beere')>=2?'beere':null;if(!s){SND.fx('no');return say('Zum Säen brauchst du Weizensaat oder 2 Beeren')}take(s,2);setObj(i,'beetw');SND.fx('pick');say('Gesät. Bis zur Ernte dauert es etwa einen Tag.')}
   else if(o.id==='beetr'){setObj(i,'beet');add('beere',5+Math.floor(Math.random()*4));add('mais',2+Math.floor(Math.random()*2));SND.fx('pick');xp(3);S.st.ernte=(S.st.ernte||0)+1}
   else return say('Es wächst noch');SAVE.now(S)}
 function tonneTun(i,o){if(o.id==='tonne')return say('Noch leer. Bei Regen füllt sie sich schnell.');const n=Math.min(4,cnt('flasche'));if(!n&&P.water>=98)return say('Bring leere Flaschen mit');if(n){take('flasche',n);add('wasser',n)}else P.water=Math.min(100,P.water+60);setObj(i,'tonne');SND.fx('drink');UI.dirty=1;SAVE.now(S)}
 let wachsS=null;
-function wachsen(){const d=wachsS==null?0:S.t-wachsS;wachsS=S.t;if(!(d>0)||d>3)return;const rn=rainNow()>.15,a=OID.beetw,b=OID.tonne;for(const z of[S.over,...(S.ups||[])])onZ(z,()=>{for(let i=0;i<z.o.length;i++){const o=z.o[i];if(o===a){if(Math.random()<d*(rn?1.6:1.1))setObj(i,'beetr')}else if(o===b&&Math.random()<d*(rn?14:1.3))setObj(i,'tonnev')}})}
+function wachsen(){const d=wachsS==null?0:S.t-wachsS;wachsS=S.t;if(!(d>0)||d>3)return;stallTakt(d);const rn=rainNow()>.15,a=OID.beetw,b=OID.tonne;for(const z of[S.over,...(S.ups||[])])onZ(z,()=>{for(let i=0;i<z.o.length;i++){const o=z.o[i];if(o===a){if(Math.random()<d*(rn?1.6:1.1))setObj(i,'beetr')}else if(o===OID.beetx){if(Math.random()<d*(rn?1.6:1.1))setObj(i,'beetxr')}else if(o===b&&Math.random()<d*(rn?14:1.3))setObj(i,'tonnev')}})}
 
 // ---------- Hund ----------
 let DOG=null;

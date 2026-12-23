@@ -24,9 +24,9 @@ function nachbau(){if(S.wo||!S.over||S.over.kw)return;const z=S.over,W=z.w,r=RNG
   for(const[a,b]of[[2,4],[-6,4],[5,5],[-1,6],[3,-6]])put(a,b,'strahlf');for(const[a,b]of[[-7,6],[7,6],[1,-7]])put(a,b,'mil');put(-3,4,'car');put(5,7,'barrel');put(-5,6,'sandbag');put(-4,6,'sandbag');put(0,3,'sign');
   z.poi.push({k:'kraft',x:X,y:Y,r:11,n:'Kraftwerk'})}
 // Neue Ziele kommen vor dem Meer. Wer schon weiter ist, springt einmal zurück, und Erledigtes wird still übersprungen.
-function zielUmzug(){if((S.qv||0)>=5)return;if((S.qv||0)<3&&(S.q>12||(S.qv>=1&&S.q>=12))){S.q=12;while(S.q<Q12.length){const[a,b]=Q12[S.q][1]();if(a<b)break;S.q++}}
+function zielUmzug(){if((S.qv||0)>=6)return;if((S.qv||0)<3&&(S.q>12||(S.qv>=1&&S.q>=12))){S.q=12;while(S.q<Q12.length){const[a,b]=Q12[S.q][1]();if(a<b)break;S.q++}}
   // Erledigtes nach Namen merken, vorn anfangen und still überspringen
-  const alt=(S.qv||0)<4?Q12:Q13;if(S.q>6){const z=S.zd=[...new Set([...(S.zd||[]),...alt.slice(0,S.q).map(q=>q[0])])];S.q=0;while(S.q<Q.length){if(!z.includes(Q[S.q][0])){const[a,b]=Q[S.q][1]();if(a<b)break}S.q++}}S.qv=5}
+  const alt=(S.qv||0)<4?Q12:S.qv<5?Q13:Q14;if(S.q>6){const z=S.zd=[...new Set([...(S.zd||[]),...alt.slice(0,S.q).map(q=>q[0])])];S.q=0;while(S.q<Q.length){if(!z.includes(Q[S.q][0])){const[a,b]=Q[S.q][1]();if(a<b)break}S.q++}}S.qv=6}
 
 // ---------- Strahlung ----------
 let radT=0;
@@ -37,11 +37,11 @@ function strahlung(dt){P.rad=P.rad||0;const p=!S.wo&&!S.in&&S.over.poi.find(p=>p
 
 // ---------- Ofen: arbeitet mit der Spielzeit weiter, auch im Schlaf und wenn du weg bist ----------
 let ofenS=null,ofT=0;const SEK=5; // Sekunden je Barren
-function ofenTakt(dt){if((ofT+=dt)<1)return;ofT=0;const d=ofenS==null?0:S.t-ofenS;ofenS=S.t;if(!(d>0)||d>3||S.in)return;for(const z of[S.over,...(S.ups||[])])onZ(z,()=>{for(const k in z.box){const i=+k,id=O[z.o[i]]&&O[z.o[i]].id;if(id!=='ofen'&&id!=='ofena')continue;const l=z.box[i],e=l.find(q=>q.i==='erz'),h=l.find(q=>q.i==='holz');
-    if(e&&h){S.of=S.of||{};let n=(S.of[k]||0)+d*DAY/SEK;const m=Math.min(Math.floor(n),e.q,h.q);n=Math.min(1,n-m);S.of[k]=n;if(m){e.q-=m;h.q-=m;z.box[i]=l.filter(q=>q.q>0);let rest=m;for(const q of z.box[i])if(q.i==='metall'&&q.q<99){const a=Math.min(rest,99-q.q);q.q+=a;rest-=a}if(rest)z.box[i].push({i:'metall',q:rest});S.st.guss=(S.st.guss||0)+m;quest();if(UI.p==='box'&&UI.arg===i&&Z===z)UI.render()}}
-    const an=z.box[i].some(q=>q.i==='erz')&&z.box[i].some(q=>q.i==='holz');if(an!==(id==='ofena'))setObj(i,an?'ofena':'ofen')}})}
+function ofenTakt(dt){if((ofT+=dt)<1)return;ofT=0;const d=ofenS==null?0:S.t-ofenS;ofenS=S.t;if(!(d>0)||d>3||S.in)return;for(const z of[S.over,...(S.ups||[])])onZ(z,()=>{for(const k in z.box){const i=+k,id=O[z.o[i]]&&O[z.o[i]].id;if(id!=='ofen'&&id!=='ofena')continue;const l=z.box[i],e=l.find(q=>q.i==='erz'),h=l.find(q=>q.i==='holz'),kl=l.find(q=>q.i==='kohle'),ks=S.ok=S.ok||{},kr=()=>ks[k]||0;
+    if(e&&(h||kl||kr()>0)){S.of=S.of||{};let n=(S.of[k]||0)+d*DAY/SEK;const br=kr()+(kl?kl.q*4:0),m=Math.min(Math.floor(n),e.q,br||h?.q||0);n=Math.min(1,n-m);S.of[k]=n;if(m){e.q-=m;if(br){let r=kr()-m;while(r<0){kl.q--;r+=4}ks[k]=r}else h.q-=m;z.box[i]=l.filter(q=>q.q>0);let rest=m;for(const q of z.box[i])if(q.i==='metall'&&q.q<99){const a=Math.min(rest,99-q.q);q.q+=a;rest-=a}if(rest)z.box[i].push({i:'metall',q:rest});S.st.guss=(S.st.guss||0)+m;quest();if(UI.p==='box'&&UI.arg===i&&Z===z)UI.render()}}
+    const an=z.box[i].some(q=>q.i==='erz')&&(kr()>0||z.box[i].some(q=>q.i==='holz'||q.i==='kohle'));if(an!==(id==='ofena'))setObj(i,an?'ofena':'ofen')}})}
 const istOfen=i=>['ofen','ofena'].includes(O[Z.o[i]]?.id);
-function ofenFuellen(i){const l=Z.box[i];let n=0;for(const[k,w]of[['erz',99],['holz',99]]){const da=l.filter(q=>q.i===k).reduce((a,q)=>a+q.q,0),q=Math.min(w-da,cnt(k));if(q>0){take(k,q);const e=l.find(o=>o.i===k);if(e)e.q+=q;else l.push({i:k,q});n+=q}}UI.toast(n?'Eingelegt. Der Ofen schmilzt von selbst weiter.':'Du brauchst Erz und Holz')}
+function ofenFuellen(i){const l=Z.box[i];let n=0;for(const[k,w]of[['erz',99],cnt('kohle')?['kohle',40]:['holz',99]]){const da=l.filter(q=>q.i===k).reduce((a,q)=>a+q.q,0),q=Math.min(w-da,cnt(k));if(q>0){take(k,q);const e=l.find(o=>o.i===k);if(e)e.q+=q;else l.push({i:k,q});n+=q}}UI.toast(n?'Eingelegt. Der Ofen schmilzt von selbst weiter.':'Du brauchst Erz und dazu Holz oder Kohle')}
 
 // ---------- Baupläne: Stufe-2-Rezepte erst erforschen ----------
 const gelernt=r=>!r.bp||!!(S.bp&&S.bp[r.o]);

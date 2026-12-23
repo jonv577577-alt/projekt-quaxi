@@ -10,7 +10,7 @@ function vnoise(x,y,s){const xi=Math.floor(x),yi=Math.floor(y),u=x-xi,v=y-yi,a=u
 const fbm=(x,y,s)=>vnoise(x,y,s)*.55+vnoise(x*2.1,y*2.1,s+7)*.3+vnoise(x*4.3,y*4.3,s+13)*.15;
 
 // ---------- Boden ----------
-const G={GRASS:0,FOREST:1,DIRT:2,SAND:3,WATER:4,ROAD:5,WOOD:6,CONC:7,DUNG:8,MUD:9,VOID:10,ROCK:11,SNOW:12,LAVA:13};
+const G={GRASS:0,FOREST:1,DIRT:2,SAND:3,WATER:4,ROAD:5,WOOD:6,CONC:7,DUNG:8,MUD:9,VOID:10,ROCK:11,SNOW:12,LAVA:13,HOEHLE:14};
 
 // ---------- Gegenstände ----------  k: Art, m: Stapel, r: Seltenheit
 const I={
@@ -90,6 +90,18 @@ const I={
   stiefel:{n:'Lederstiefel',r:1,k:'kl',sl:'fuss',df:.03,warm:.1,nass:.15,halt:1,fast:1.02,pal:{boot:'#7a4a2c'},d:'Füße. Schützen vor Beinbrüchen.'},
   kampfst:{n:'Kampfstiefel',r:2,k:'kl',sl:'fuss',df:.05,warm:.12,nass:.15,halt:1,fast:1.05,pal:{boot:'#2b2d33'},d:'Füße. Schnell, warm und fest.'},
   schiene:{n:'Beinschiene',m:5,k:'eat',f:0,w:0,bein:1,d:'Für ein gebrochenes Bein.'},
+  kohle:{n:'Kohle',m:99,k:'mat',d:'Aus der Mine. Ein Stück heizt den Ofen für 4 Barren.'},
+  gold:{n:'Gold',m:99,k:'mat',r:2,d:'Tief in der Mine. Der Händler zahlt gut dafür.'},
+  kristall:{n:'Kristall',m:99,k:'mat',r:2,d:'Leuchtet von selbst. Für die Stirnlampe.'},
+  stirn:{n:'Stirnlampe',r:2,k:'kl',sl:'kopf',df:.04,licht:1,pal:{helm:'#4f565f',helm2:'#33373e',helm3:'#a9b0b8'},d:'Kopf. Leuchtet im Dunkeln viel weiter.'},
+  stachel:{n:'Giftstachel',r:3,k:'wep',dmg:58,cd:.4,rg:27,kb:70,stab:1,burn:2,d:'Von der Brutmutter. Vergiftet Gegner.'},
+  huhn:{n:'Huhn',m:8,k:'mat',d:'Lebendig! Setz es in einen Hühnerstall.'},
+  saat:{n:'Weizensaat',m:99,k:'mat',d:'Säe sie in ein Beet. Oft in Büschen.'},
+  weizen:{n:'Weizen',m:99,k:'mat',d:'Für Brot und Kuchen. Hühner mögen ihn auch.'},
+  ei:{n:'Ei',m:20,k:'eat',f:6,w:2,roh:.1,d:'Roh nicht immer bekömmlich.'},
+  spiegel:{n:'Spiegelei',m:20,k:'eat',f:26,w:2,h:6,d:'Frisch aus der Pfanne.'},
+  brot:{n:'Brot',m:20,k:'eat',f:38,w:0,h:5,d:'Macht lange satt.'},
+  kuchen:{n:'Beerenkuchen',m:5,k:'eat',r:1,f:70,w:15,h:30,d:'Das beste Essen im ganzen Ödland.'},
   visier:{n:'Zielfernrohr',r:2,m:5,k:'aufs',d:'Waffenaufsatz: 25 % mehr Reichweite und genauer.'},
   lauf:{n:'Schwerer Lauf',r:2,m:5,k:'aufs',d:'Waffenaufsatz: 18 % mehr Schaden.'},
   schnell:{n:'Schnellabzug',r:2,m:5,k:'aufs',d:'Waffenaufsatz: schießt 20 % schneller.'},
@@ -113,6 +125,7 @@ const REC=[
   {o:'thacke',c:{titan:8,holz:6},s:1},{o:'taxt',c:{titan:8,holz:6},s:1},{o:'titanp',c:{titan:18,fell:4,stoff:8},s:1},{o:'obsk',c:{obsidian:10,titan:4,leder:2},s:1},
   {o:'schutz',c:{stoff:16,leder:3,schrott:10},s:1},
   {o:'spreng',c:{pulver:10,metall:6,stoff:3},s:3,bp:25},{o:'jod',q:2,c:{pilz:3,schrott:2},s:3,bp:15},{o:'karab',c:{metall:18,holz:8,leder:2},s:3,bp:60},{o:'platten',c:{metall:24,leder:4,stoff:6},s:3,bp:60},{o:'kugel',q:14,c:{metall:2,pulver:3},s:3,bp:30},{o:'medkit',q:2,c:{verband:3,stoff:4,pilz:3},s:3,bp:30},
+  {o:'spiegel',c:{ei:2},s:2},{o:'brot',c:{weizen:3},s:2},{o:'kuchen',c:{weizen:4,ei:2,beere:4},s:2},{o:'stirn',c:{kristall:2,metall:4,leder:2},s:1},{o:'teile',c:{gold:2,metall:2},s:3},
   {o:'schiene',c:{holz:4,stoff:3},s:0},{o:'jeans',c:{stoff:9},s:1},{o:'muetze',c:{stoff:6},s:1},{o:'regen',c:{stoff:12,leder:3},s:1},{o:'lederh',c:{leder:8,stoff:4},s:1},{o:'stiefel',c:{leder:6,stoff:2},s:1},{o:'fellm',c:{fell:4,stoff:2},s:1},{o:'mhelm',c:{metall:8,stoff:4,leder:2},s:3,bp:35},{o:'visier',c:{metall:8,teile:2,flasche:2},s:3,bp:30},{o:'lauf',c:{metall:16,schrott:10},s:3,bp:40},{o:'schnell',c:{metall:8,teile:3},s:3,bp:40},{o:'daempf',c:{metall:8,stoff:6,schrott:8},s:3,bp:30}
 ];
 
@@ -125,7 +138,7 @@ ob('oak',{n:'Eiche',so:1,hp:14,tl:'axe',inn:4,dr:[['holz',10,14]],re:1.6,big:1})
 ob('dead',{n:'Toter Baum',so:1,hp:8,tl:'axe',inn:4,dr:[['holz',6,8]],re:1.6,big:1});
 ob('rock',{n:'Felsen',so:1,hp:14,tl:'pick',inn:1,dr:[['stein',8,12]],re:1.6});
 ob('ore',{n:'Erzbrocken',so:1,hp:16,tl:'pick',inn:1,dr:[['erz',5,8],['stein',2,4],['schrott',2,4]],re:2});
-ob('bush',{n:'Beerenbusch',hp:1,pk:1,dr:[['beere',2,4],['stoff',0,1]],re:1});
+ob('bush',{n:'Beerenbusch',hp:1,pk:1,dr:[['beere',2,4],['stoff',0,1],['saat',0,1]],re:1});
 ob('shroom',{n:'Pilze',hp:1,pk:1,dr:[['pilz',1,3]],re:1});
 ob('twig',{n:'Äste',hp:1,pk:1,dr:[['holz',2,3]],re:.8});
 ob('pebble',{n:'Steine',hp:1,pk:1,dr:[['stein',2,3]],re:.8});
@@ -173,13 +186,30 @@ ob('zelt',{n:'Zelt',so:1,big:1});
 ob('laterne',{n:'Laterne',so:1,inn:5,lt:[74,'#ffcf7a']});
 ob('heli',{n:'Hubschrauberwrack',so:1,big:1,lt:[56,'#ff8a3a'],flick:1});
 ob('heliki',{n:'Militärkiste',so:1,inn:1,box:'heli',once:1});
-const BGRUPPEN=[['Leben und Herstellen',['fire','bench','ofen','bench2','chest','bed','bed2','tonne','beet']],['Haus',['wall1','wall2','wall3','stair','floor']],['Türen',['door','btuer','gtor','stuer']],['Verteidigung',['torch','spike','mine','turret']],['Strom',['akku','windrad','solar','lampe','ezaun','spule']],['Floß und Meer',['floss','segel','netz','destille']]];
+ob('stollen',{n:'Alte Mine',so:1,use:'stollen',big:1,lt:[56,'#ffcf7a']});
+ob('hwall',{n:'Fels',so:1,wall:1,opq:1,hp:8,tl:'pick',dr:[['stein',1,3]],erde:1});
+ob('hhart',{n:'Urgestein',so:1,wall:1,opq:1});
+ob('hkohle',{n:'Kohleader',so:1,wall:1,opq:1,hp:12,tl:'pick',dr:[['kohle',3,5]],erde:1});
+ob('herz',{n:'Erzader',so:1,wall:1,opq:1,hp:14,tl:'pick',dr:[['erz',4,6]],erde:1});
+ob('hgold',{n:'Goldader',so:1,wall:1,opq:1,hp:20,tl:'pick',min:4,mt:'Metallhacke',dr:[['gold',2,4]],erde:1});
+ob('hkrist',{n:'Kristalle',so:1,inn:2,hp:16,tl:'pick',min:4,mt:'Metallhacke',dr:[['kristall',1,2]],lt:[60,'#6fd0ff'],pulse:1});
+ob('hpilz',{n:'Leuchtpilze',hp:1,pk:1,dr:[['pilz',1,3]],lt:[36,'#4fe0c0']});
+ob('hstal',{n:'Tropfstein',so:1,inn:4,hp:6,tl:'pick',dr:[['stein',2,4]]});
+ob('hkiste',{n:'Kiste der Bergleute',so:1,inn:1,box:'hoehle'});
+ob('hei',{n:'Spinnenei',so:1,inn:3,hp:8,tl:'axe',dr:[['stoff',2,4]]});
+ob('hnest',{n:'Schatz im Nest',so:1,inn:1,box:'hnest',lt:[50,'#ffcf5a']});
+ob('stall',{n:'Hühnerstall',so:1,inn:1,hp:160,bd:{holz:18,stoff:4},st:1,box:'own',d:'Für bis zu 8 Hühner. Mit Mais, Weizen oder Saatgut legen sie Eier.'});
+ob('beetx',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet'});
+ob('beetxr',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet'});
+const BGRUPPEN=[['Leben und Herstellen',['fire','bench','ofen','bench2','chest','bed','bed2','tonne','beet','stall']],['Haus',['wall1','wall2','wall3','stair','floor']],['Türen',['door','btuer','gtor','stuer']],['Verteidigung',['torch','spike','mine','turret']],['Strom',['akku','windrad','solar','lampe','ezaun','spule']],['Floß und Meer',['floss','segel','netz','destille']]];
 const BUILDS=BGRUPPEN.flatMap(g=>g[1]);
 const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter. Auf dem Wasser: vergrößert dein Floß.'};
 
 const LOOT={
+  hoehle:[2,3,[['kohle',5,10,4],['schrott',6,12,4],['pulver',3,7,3],['gold',2,4,1.4],['verband',1,2,2],['ehacke',1,1,.5],['bauh',1,1,.8],['dose',1,2,2],['teile',1,2,1]]],
+  hnest:[4,5,[['gold',6,12,5],['kristall',3,6,4],['titan',4,8,2],['medkit',1,2,3],['teile',3,6,3],['stachel',1,1,1.2]]],
   heli:[3,5,[['mhelm',1,1,3],['kampfh',1,1,3],['kampfst',1,1,3],['kugel',18,34,5],['medkit',1,2,4],['pulver',5,9,3],['teile',2,5,3],['karab',1,1,.5],['gewehr',1,1,.6],['mp',1,1,.6],['visier',1,1,.8],['lauf',1,1,.6],['daempf',1,1,.7],['schnell',1,1,.6],['platten',1,1,.35]]],
-  home:[2,3,[['jeans',1,1,1],['turnsch',1,1,.8],['muetze',1,1,.9],['bauh',1,1,.5],['regen',1,1,.5],['stoff',2,5,5],['dose',1,2,4],['wasser',1,1,4],['verband',1,1,3],['schrott',2,4,3],['holz',3,6,2],['flasche',1,1,1]]],
+  home:[2,3,[['saat',2,4,1.2],['jeans',1,1,1],['turnsch',1,1,.8],['muetze',1,1,.9],['bauh',1,1,.5],['regen',1,1,.5],['stoff',2,5,5],['dose',1,2,4],['wasser',1,1,4],['verband',1,1,3],['schrott',2,4,3],['holz',3,6,2],['flasche',1,1,1]]],
   crate:[2,3,[['schrott',3,7,5],['stein',4,8,2],['holz',5,9,2],['dose',1,2,3],['pulver',1,3,2],['stoff',2,4,3],['pfeil',4,8,2]]],
   labor:[2,3,[['teile',2,4,5],['jod',1,3,4],['metall',4,9,4],['pulver',3,6,4],['medkit',1,1,3],['schrott',8,14,4],['stoff',5,9,2],['kugel',8,16,3]]],
   stahl:[4,5,[['teile',5,9,5],['metall',20,34,5],['kugel',25,45,5],['medkit',2,3,4],['titan',4,8,2],['karab',1,1,1.2],['platten',1,1,1.2],['mp',1,1,1],['gewehr',1,1,1],['donner',1,1,.35],['glut',1,1,.35]]],
@@ -209,6 +239,9 @@ const MOB={
   brecher:{n:'Brecher',hp:190,dmg:20,sp:21,r:8,atk:1.9,see:130,hv:1,fo:4,wall:3,dr:[['schrott',1,5,9],['pulver',.7,2,4],['medkit',.25,1,1]]},
   koloss:{n:'Der Koloss',hp:1100,dmg:26,sp:30,r:11,atk:1.8,see:900,hv:1,big:1,fo:7,dr:[]},
   hirsch:{n:'Hirsch',hp:20,dmg:0,sp:72,r:5,see:78,prey:1,fo:4,dr:[['fleisch',1,3,4],['leder',1,2,3]]},
+  spinne:{n:'Krabbler',hp:34,dmg:10,sp:62,r:5,atk:1.1,see:120,beast:1,fo:4,dr:[['stoff',.6,1,3],['kohle',.2,1,2]]},
+  brutm:{n:'Brutmutter',hp:1150,dmg:27,sp:40,r:11,atk:1.25,see:150,rng:110,beast:1,hv:1,fo:5,dr:[['kristall',1,2,4],['gold',1,4,8]]},
+  huhn:{n:'Huhn',hp:5,dmg:0,sp:44,r:3,see:26,prey:1,beast:1,fo:3,dr:[['fleisch',1,1,1]]},
   hase:{n:'Hase',hp:6,dmg:0,sp:66,r:3,see:46,prey:1,fo:3,dr:[['fleisch',1,1,2],['leder',1,1,2]]},
   pluend:{n:'Plünderer',hp:58,dmg:13,sp:46,r:5,atk:1,see:130,mensch:1,dr:[['stoff',.5,1,3],['dose',.35,1,1],['schrott',.4,2,4],['verband',.25,1,1]]},
   schuetze:{n:'Plünderer',hp:44,dmg:9,sp:36,r:5,atk:1.9,see:165,rng:125,mensch:1,dr:[['kugel',.9,3,7],['pulver',.5,1,2],['verband',.2,1,1]]},
@@ -248,7 +281,7 @@ ob('sperr',{n:'',so:1});
 // Leben
 ob('tonne',{n:'Regentonne',so:1,inn:2,hp:90,bd:{holz:10,schrott:3},st:1,use:'tonne',d:'Sammelt Regen. Voll gibt sie sauberes Trinkwasser für 4 Flaschen.'});
 ob('tonnev',{n:'Regentonne',so:1,inn:2,hp:90,bd:{holz:10,schrott:3},st:1,use:'tonne'});
-ob('beet',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet',d:'Säe 2 Beeren. Nach etwa einem Tag erntest du Mais und Beeren.'});
+ob('beet',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet',d:'Säe Weizensaat oder 2 Beeren. Nach etwa einem Tag erntest du.'});
 ob('beetw',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet'});
 ob('beetr',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet'});
 ob('lagerk',{n:'Beute der Plünderer',so:1,inn:1,box:'lager',once:1});
