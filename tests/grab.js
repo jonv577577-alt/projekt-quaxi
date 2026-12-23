@@ -1,0 +1,7 @@
+// Rucksack nach dem Tod: Land, Etage, Floß, Mine, Bunker. Nichts darf verschwinden.
+const {chromium,devices}=require('playwright'),srv=require('./srv'),PO=8888;
+(async()=>{const s=srv(PO),b=await chromium.launch(),c=await b.newContext({...devices['iPhone 13'],serviceWorkers:'block'}),p=await c.newPage();let err=0;p.on('pageerror',e=>{err++;console.log('BAD',e.stack.slice(0,300))});await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.click('#go');
+const r=await p.evaluate(()=>{const o={};const neu=k=>{dead=false;S=newState(k);play();paused=true;P.inv0=0;P.roll=0;E=[];P.inv.fill(null);P.inv[9]={i:'titan',q:7};P.inv[10]={i:'gold',q:3}},wo=g=>g[0]===2?(S.dun&&S.dun.hoe?S.dun:S.hoe):g[0]?(S.dun&&!S.dun.hoe?S.dun:S.bun):S.over,heil=()=>{const g=(S.graves||[])[0];if(!g)return false;const z=g[2]?zone(g[2]):wo(g);return z?.o[g[1]]===OID.bag&&z.box[g[1]].reduce((a,e)=>a+e.q,0)===10};
+ neu(11);die('t');respawn();paused=true;o.Land=heil();S=unpackState(SAVE.rec(S));o['Land nach Laden']=heil();
+ neu(12);P.inv[9]=P.inv[10]=null;const m=S.over.poi.find(q=>q.k==='stollen');P.x=m.x*16+8;P.y=m.y*16+10;mineHinein();E=[];P.inv[9]={i:'titan',q:7};P.inv[10]={i:'gold',q:3};P.y+=10;die('t');respawn();paused=true;o.Mine=heil();S.t+=9;P.x=m.x*16+8;P.y=m.y*16+10;mineHinein();o['Mine nach 9 Tagen, neu gefüllt']=heil();leaveBunker();newBunker();o['Mine nach neuem Bunker']=heil();
+ return o});for(const k in r)console.log(r[k]?'ok  ':'BAD ',k);console.log(err?'BAD '+err+' Fehler':'keine Fehler');await b.close();s.close()})()

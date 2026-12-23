@@ -11,7 +11,7 @@ SAVE.onConflict=async(k,C)=>{if(k==='newer'){UI.dialog('Neue Fassung verfügbar'
   const L=SAVE.now(S),r=await choose(L,C);SAVE.accept(C);if(r==='cloud')loadRec(C,1);else{S.rev=Math.max(S.rev,C.rev);SAVE.now(S)}SAVE.push(true)};
 async function boot(){
   SAVE.init();try{SND.on=localStorage.getItem(LK+'ton')!=='0'}catch{}
-  makeObjects();makeChars();makeIcons();REN.init($('game'));bindInput();titleArt();
+  makeObjects();makeChars();makeIcons();balkenBilder();REN.init($('game'));bindInput();titleArt();
   let last=performance.now(),acc=0,seeT=0;const loop=t=>{requestAnimationFrame(loop);let dt=Math.min(.1,(t-last)/1000);last=t;if(!S||!Z){return}
     if(!paused){acc+=dt;let n=0;while(acc>=1/60&&n++<6){update(1/60);acc-=1/60;if(paused)break}if(n>=6)acc=0;seeT-=dt;if(seeT<0){seeT=.5;REN.see();SND.tick(S.in===2?(E.some(e=>e.k==='brutm'&&e.st==='chase')?'boss':'hoehle'):S.in?(E.some(e=>e.k==='boss'&&e.on)?'boss':'bunker'):E.some(e=>e.k==='fuerst')?'boss':blood()||S.raz&&S.raz.st==='on'?'blut':night>.5?'nacht':S.wo?(P.y>70*16&&P.x>88*16&&!anDeck()?'frost':'meer'):'tag')}}
     if($('title').hidden){REN.draw(paused?0:dt);UI.hud()}};requestAnimationFrame(loop);
