@@ -23,7 +23,7 @@ function kampfTakt(dt){const ort=S.gid+S.in+(S.wo||0)+S.lvl;if(kaZ!==ort){kaZ=or
 const gelockt=(e,d)=>KR&&KR.z===e.z&&!e.m.mensch&&!e.m.beast&&!e.m.big&&d>26&&hyp(KR.x-e.x,KR.y-e.y)<210;
 // Heuler: ruft andere herbei. Ein Treffer beim Luftholen bringt ihn zum Schweigen.
 function heulen(e,dt,d){if(e.hw>0){e.hw-=dt;if(e.hh-e.hp>6){e.hw=0;e.hc=7;num(e.x,e.y-34,'Verstummt!','#ffcf5a');return false}if(e.hw<=0){e.hc=11;SND.fx('schrei');shake=Math.max(shake,5);LTS.push({x:e.x,y:e.y-10,r:120,l:.3,c:'#e8d8ff'});for(let k=0;k<26;k++)part(e.x+Math.cos(k)*12,e.y-22+Math.sin(k)*8,'#e8d8ff',110,.5);for(const q of E)if(q!==e&&!q.m.prey&&!q.m.big&&!q.m.mensch&&hyp(q.x-e.x,q.y-e.y)<280){q.st='chase';q.wild=5}
-      if(!S.in){let n=0;for(let t=0;t<30&&n<2;t++){const a=Math.random()*TAU,x=P.x+Math.cos(a)*190,y=P.y+Math.sin(a)*190;if(!inZ(tx(x),tx(y))||boxHit(x,y,6)||lit(x,y))continue;spawn(n?'renner':'schlurf',x,y).st='chase';n++}}}return true}
+      if(!S.in){let n=0;for(let t=0;t<30&&n<(blood()?2:1);t++){const a=Math.random()*TAU,x=P.x+Math.cos(a)*190,y=P.y+Math.sin(a)*190;if(!inZ(tx(x),tx(y))||boxHit(x,y,6)||lit(x,y))continue;spawn(n?'renner':'schlurf',x,y).st='chase';n++}}}return true}
   e.hc=(e.hc??1.5)-dt;if(e.st==='chase'&&!dead&&d<150&&d>20&&e.hc<=0&&frei(e.x,e.y-4,P.x,P.y-4)){e.hw=1.15;e.hh=e.hp;SND.fx('luft');return true}return false}
 // Aufgeblähter: platzt beim Sterben, oder kurz nachdem er dich erreicht hat
 function blaehen(e,dt,d){if(e.pl>0){e.pl-=dt;if(e.pl<=0)hurtMob(e,9999,0,0);return true}if(d<24&&e.st==='chase'&&e.z===S.fz){e.pl=.75;e.fl=.7;TEL.push({e,k:'circ',x:e.x,y:e.y,r:44,l:.75,max:.75,f(){}});SND.fx('luft');return true}return false}

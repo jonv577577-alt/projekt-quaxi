@@ -27,7 +27,7 @@ function weltTakt(dt){
   // Polarlicht
   if(nordl()&&f>.8&&w.pN!==n){w.pN=n;UI.big('Polarlicht','Heute Nacht sind viel weniger Infizierte unterwegs')}
   // Wandernde Horde am Tag
-  if(d>=4&&d%3===1&&f>.36&&f<.6&&w.hD!==d&&!UI.p&&!S.raz&&!E.some(e=>!e.m.prey)){w.hD=d;horde(d)}
+  if(d>=4&&d%6===4&&f>.36&&f<.6&&w.hD!==d&&!UI.p&&!S.raz&&!E.some(e=>!e.m.prey)){w.hD=d;horde(d)}
   if(w.ho&&!E.some(e=>e.hz))w.ho=null;
   // Weißer Hirsch
   if(d>=5&&d%4===1&&f>.4&&f<.68&&w.wD!==d&&!UI.p){for(let t=0;t<40;t++){const a=Math.random()*TAU,x=P.x+Math.cos(a)*200,y=P.y+Math.sin(a)*190;if(!inZ(tx(x),tx(y))||boxHit(x,y,6)||![G.GRASS,G.FOREST].includes(Z.g[idx(tx(x),tx(y))]))continue;w.wD=d;spawn('whirsch',x,y);UI.big('Ein weißer Hirsch','Er ist scheu und sehr selten. Folge dem weißen Pfeil');break}}}
@@ -35,7 +35,7 @@ function meteorPlatz(){for(let t=0;t<400;t++){const a=Math.random()*TAU,r=24+Mat
     for(let b=-3;b<4&&ok;b++)for(let c=-3;c<4;c++){const i=idx(x+c,y+b),o=O[Z.o[i]];if(![G.GRASS,G.DIRT,G.FOREST].includes(Z.g[i])||S.fl&&S.fl[i]!=null||o&&(o.st||o.box||o.use||o.wall||o.big&&Math.abs(b)<2&&Math.abs(c)<2)){ok=0;break}}if(ok&&!Z.o[idx(x,y)])return idx(x,y)}return-1}
 function meteorEin(m){const x=m.i%160*T+8,y=(m.i/160|0)*T+8;setObj(m.i,'meteor');WE().m={i:m.i,t:+S.t.toFixed(2)};SND.fx('thunder');SND.fx('slam');shake=Math.max(shake,13);flash=0;REN.bolt=.3;for(let k=0;k<30;k++)part(x,y,['#9fd8ff','#6b665c','#e2fbff'][k%3],90,1);UI.big('Meteoriteneinschlag','Darin steckt seltenes Metall. Folge dem blauen Pfeil');SAVE.now(S)}
 function horde(d){for(let v=0;v<10;v++)if(hordeAb(d))return;WE().hD=0;weT=20}
-function hordeAb(d){const a=Math.random()*TAU,s=Math.random()<.5?1:-1,hx=Math.cos(a),hy=Math.sin(a),cx=P.x-hx*250-hy*s*140,cy=P.y-hy*250+hx*s*140;let n=0;const soll=9+Math.min(7,d>>1);for(let t=0;t<120&&n<soll;t++){const u=Math.random()*90-60,v=Math.random()*60-30,x=cx+hx*u-hy*v,y=cy+hy*u+hx*v;if(!inZ(tx(x),tx(y))||boxHit(x,y,6)||nass(idx(tx(x),tx(y))))continue;const e=spawn(n%6===5?'renner':n===4&&d>6?'schild':'schlurf',x,y);e.hz=[hx,hy];n++}
+function hordeAb(d){const a=Math.random()*TAU,s=Math.random()<.5?1:-1,hx=Math.cos(a),hy=Math.sin(a),cx=P.x-hx*250-hy*s*140,cy=P.y-hy*250+hx*s*140;let n=0;const soll=7+Math.min(4,d>>2);for(let t=0;t<120&&n<soll;t++){const u=Math.random()*90-60,v=Math.random()*60-30,x=cx+hx*u-hy*v,y=cy+hy*u+hx*v;if(!inZ(tx(x),tx(y))||boxHit(x,y,6)||nass(idx(tx(x),tx(y))))continue;const e=spawn(n%6===5?'renner':n===4&&d>6?'schild':'schlurf',x,y);e.hz=[hx,hy];n++}
   if(n<7){E=E.filter(e=>!e.hz);return false}WE().ho={n,t:n};UI.big('Eine Horde zieht vorbei','Bleib ruhig und halte Abstand. Schüsse locken alle an');SND.fx('growl');return true}
 function weltTot(e){if(e.k==='whirsch'){S.st.whirsch=(S.st.whirsch||0)+1;SND.fx('quest');UI.big('Weißer Hirsch erlegt','Aus seinem Fell wird ein besonderer Mantel')}
   const h=e.hz&&S.we&&S.we.ho;if(h&&--h.n<=Math.floor(h.t*.15)){S.we.ho=null;for(const o of E)delete o.hz;S.st.horde=(S.st.horde||0)+1;xp(50);SND.fx('quest');UI.big('Horde ausgelöscht','Sie hatten einiges dabei');for(const[i,q]of[['leg',1],['medkit',1],['kugel',16],['schrott',14],['stoff',6]])drop(i,q,e.x+Math.random()*24-12,e.y+Math.random()*16-8)}}

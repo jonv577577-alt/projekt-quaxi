@@ -1,0 +1,10 @@
+// Wie viele Infizierte bedrängen einen Spieler? Ruhig sitzen, umherlaufen, Ort erkunden. RL=Fassung
+const {chromium}=require('playwright'),srv=require('./srv'),PO=+process.argv[2]||8937;
+(async()=>{const s=srv(PO),b=await chromium.launch();let err=0;const J=[];for(const t of[1,4,9])for(const w of['sitzt','laeuft','ort'])J.push([t,w]);
+const out=[];await Promise.all([0,1,2].map(async k=>{const p=await b.newPage();p.on('pageerror',e=>{err++;console.log('BAD FEHLER',e.stack.slice(0,400))});await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.click('#go');
+for(const j of J.filter((_,i)=>i%3===k))out.push([j,await p.evaluate(([tag,w])=>{dead=false;S=newState(4242);S.t=tag+.25;S.lagD=S.airD=S.abD=S.razN=999;S.we={mN:999,hD:999,wD:999};S.qv=15;S.q=Q.length-1;play();paused=true;E=[];const so=spawn;let neu=0;const seh=new Set(),r={tag:[0,0,0,0],nacht:[0,0,0,0]};const q=S.over.poi.find(p=>p.k==='camp')||S.over.poi[3];if(w==='ort'){P.x=q.x*16+8;P.y=q.y*16+8;unstick(P,4)}let a=0;for(let n=0;S.t<tag+1.24&&n<60*620;n++){hitstop=0;P.hp=100;P.food=P.water=90;P.inv0=9;P.blut=P.krank=0;if(n%180===0)a=Math.random()*6.28;IN.x=w==='sitzt'?0:Math.cos(a);IN.y=w==='sitzt'?0:Math.sin(a);if(w==='ort'&&hyp(P.x-q.x*16,P.y-q.y*16)>q.r*16){a=Math.atan2(q.y*16-P.y,q.x*16-P.x)}
+ update(1/60);if(n%120===0){const z=r[isNight()?'nacht':'tag'],m=E.filter(e=>e.hp>0&&!e.m.prey&&!e.m.sea);z[0]++;z[1]+=m.length;const j=m.filter(e=>e.st==='chase').length;z[2]+=j;z[3]=Math.max(z[3],j);for(const e of m)if(e.st==='chase'&&!e.zg){e.zg=1;z[4]=(z[4]||0)+1;
+  // wer 12 s jagt, wird besiegt
+  e.zt=S.play}for(const e of m)if(e.zt&&S.play-e.zt>20)hurtMob(e,9999,0,0)}DR=[]}
+ const f=z=>`Jäger im Schnitt ${(z[2]/z[0]).toFixed(1)}, höchstens ${z[3]}, Angriffe ${z[4]||0}`;return`Tag: ${f(r.tag)} | Nacht: ${f(r.nacht)}`},j)])}));
+out.sort((a,b)=>a[0][0]-b[0][0]);for(const[j,t]of out)console.log(`Tag ${j[0]} ${j[1]}: ${t}`);console.log(err?'BAD Fehler':'Fehlerfrei');await b.close();s.close()})()
