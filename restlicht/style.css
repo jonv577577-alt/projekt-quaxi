@@ -101,3 +101,6 @@ em.la{color:#8fd0f5}.lagt{color:#8fd0f5;margin:4px 0}.chips{display:flex;flex-wr
 #stk.fest{opacity:.85;--sl:var(--l)}#stk.fest.on{opacity:1}body.bld #ql{display:none}
 @media(orientation:landscape) and (max-height:560px){#bb{width:min(400px,46vw)}#bb button{min-height:42px;font-size:15px}#bb #ble button{flex-basis:48px;width:48px;min-height:48px}#ble .px{width:34px;height:34px}}
 .tal{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.tal button{text-align:left;padding:9px 10px;min-height:64px;line-height:1.2;border-color:#ffcf5a}.tal b,.tal small{display:block}.tal b{color:#ffcf5a}.talw{margin:4px 0 6px}.talh{margin:4px 0}.talh b{color:#ffcf5a}
+
+.kutter{display:block;width:min(100%,420px);margin:0 auto 10px;image-rendering:pixelated;background:linear-gradient(#5f86a3 0 62%,#c5aa74 62%);box-shadow:inset 0 0 0 2px #15141a}
+.schz{display:grid;grid-template-columns:auto 1fr minmax(60px,34%) 52px;align-items:center;gap:8px;margin:5px 0}.schz b{text-align:right}.schz.ok{opacity:.65}.schv{margin:4px 0}.schv b{color:#8fc8ff}

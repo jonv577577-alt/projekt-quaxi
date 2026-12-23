@@ -71,7 +71,7 @@ function ankern(still){const r=S.raft,z=S.over;if(!r||!r.sail)return;const fx=r.
 function rumpfFrei(x,y){const z=S.over;for(const k in S.raft.t){const[a,b]=RK(k),x0=(x+a*T+1)>>4,x1=(x+a*T+14)>>4,y0=(y+b*T+1)>>4,y1=(y+b*T+14)>>4;for(let Y=y0;Y<=y1;Y++)for(let X=x0;X<=x1;X++)if(X>=0&&Y>=0&&X<z.w&&Y<z.h&&z.g[Y*z.w+X]!==G.WATER)return false}return true}
 const hatAuf=id=>{const r=S.raft;if(r.sail)return Object.values(r.o).some(e=>e.id===id);for(const i of RD)if(S.over.o[i]===OID[id])return true;return false};
 let wakeT=0,segel=0;
-function segeln(dt,mx,my){const r=S.raft,n=Object.keys(r.t).length;segel=hatAuf('segel');const v=(segel?90:56)*(1-Math.min(.25,Math.max(0,n-9)*.008)),k=1-Math.pow(.18,dt);r.vx+=(mx*v-r.vx)*k;r.vy+=(my*v-r.vy)*k;let hit=0;
+function segeln(dt,mx,my){const r=S.raft,n=Object.keys(r.t).length;segel=hatAuf('segel');const v=(segel?90:56)*schSegel()*(1-Math.min(.25,Math.max(0,n-9)*.008)),k=1-Math.pow(.18,dt);r.vx+=(mx*v-r.vx)*k;r.vy+=(my*v-r.vy)*k;let hit=0;
   const X=r.px+r.vx*dt,Y=r.py+r.vy*dt;if(rumpfFrei(X,r.py))r.px=X;else{r.vx=0;hit=1}if(rumpfFrei(r.px,Y))r.py=Y;else{r.vy=0;hit=1}
   landT-=dt;if(hit&&landT<=0&&hyp(mx,my)>.3){landT=9;SND.fx('stone');shake=3;say('Land! Tippe auf „Anker werfen“')}
   P.x=r.px+8;P.y=r.py+23;P.mov=false;P.kx=P.ky=0;P.roll=0;if(hyp(mx,my)>.12&&P.sw<=0)face(mx,my);
