@@ -78,6 +78,10 @@ const I={
   mantel:{n:'Pelzmantel',r:1,k:'arm',df:.24,look:5,warm:1,d:'24 % weniger Schaden. Schützt ganz vor Kälte.'},
   titanp:{n:'Titanpanzer',r:2,k:'arm',df:.52,look:6,warm:.5,d:'52 % weniger Schaden. Hält etwas warm.'},
   leucht:{n:'Leuchtpanzer',r:3,k:'arm',df:.58,look:7,warm:1,fast:1.08,d:'58 % weniger Schaden, warm und schnell. Der Lohn des Leuchtturms.'},
+  visier:{n:'Zielfernrohr',r:2,m:5,k:'aufs',d:'Waffenaufsatz: 25 % mehr Reichweite und genauer.'},
+  lauf:{n:'Schwerer Lauf',r:2,m:5,k:'aufs',d:'Waffenaufsatz: 18 % mehr Schaden.'},
+  schnell:{n:'Schnellabzug',r:2,m:5,k:'aufs',d:'Waffenaufsatz: schießt 20 % schneller.'},
+  daempf:{n:'Schalldämpfer',r:2,m:5,k:'aufs',d:'Waffenaufsatz: Schüsse locken kaum noch jemanden an.'},
   linse:{n:'Leuchtturm-Linse',r:3,m:5,k:'mat',d:'Gehört in den Leuchtturm.'},
   frostk:{n:'Frostkristall',r:3,m:5,k:'mat',d:'Gehört in den Leuchtturm.'},
   glutherz:{n:'Glutherz',r:3,m:5,k:'mat',d:'Gehört in den Leuchtturm.'},
@@ -97,6 +101,7 @@ const REC=[
   {o:'thacke',c:{titan:8,holz:6},s:1},{o:'taxt',c:{titan:8,holz:6},s:1},{o:'titanp',c:{titan:18,fell:4,stoff:8},s:1},{o:'obsk',c:{obsidian:10,titan:4,leder:2},s:1},
   {o:'schutz',c:{stoff:16,leder:3,schrott:10},s:1},
   {o:'spreng',c:{pulver:10,metall:6,stoff:3},s:3,bp:25},{o:'jod',q:2,c:{pilz:3,schrott:2},s:3,bp:15},{o:'karab',c:{metall:18,holz:8,leder:2},s:3,bp:60},{o:'platten',c:{metall:24,leder:4,stoff:6},s:3,bp:60},{o:'kugel',q:14,c:{metall:2,pulver:3},s:3,bp:30},{o:'medkit',q:2,c:{verband:3,stoff:4,pilz:3},s:3,bp:30},
+  {o:'visier',c:{metall:8,teile:2,flasche:2},s:3,bp:30},{o:'lauf',c:{metall:16,schrott:10},s:3,bp:40},{o:'schnell',c:{metall:8,teile:3},s:3,bp:40},{o:'daempf',c:{metall:8,stoff:6,schrott:8},s:3,bp:30}
 ];
 
 // ---------- Objekte auf der Karte ----------
@@ -148,6 +153,12 @@ ob('kcrate',{n:'Wachraum-Kiste',so:1,inn:1,box:'key'});
 ob('bchest',{n:'Tresor',so:1,inn:1,box:'boss',lt:[50,'#ffcf5a']});
 ob('server',{n:'Schaltschrank',so:1,inn:1,hp:18,tl:'pick',dr:[['schrott',7,11],['teile',2,4]],lt:[34,'#58c8ff']});
 for(const[k,n,hp,bd,d]of[['btuer','Blechtür',1500,{schrott:8,metall:3},'Dreimal so stabil wie Holz.'],['gtor','Garagentor',2600,{schrott:10,metall:8},'Rollt nach oben auf und hält viel aus.'],['stuer','Stahltür',4500,{metall:18,teile:3},'Die stärkste Tür. Selbst ein Sprengsatz reicht nicht.']]){ob(k,{n,so:1,wall:1,hp,bd,st:1,use:'door',tuer:1,auf:k+'o',d});ob(k+'o',{n,hp,st:1,use:'door',offen:k,flat:0})}
+// Handelsposten
+ob('haendler',{n:'Händler',so:1,inn:3,use:'handel',npc:1,lt:[40,'#ffd98a']});
+ob('wache',{n:'Wächter',so:1,inn:4,npc:1});
+ob('ware',{n:'Warentisch',so:1,inn:1});
+ob('zelt',{n:'Zelt',so:1,big:1});
+ob('laterne',{n:'Laterne',so:1,inn:5,lt:[74,'#ffcf7a']});
 const BGRUPPEN=[['Leben und Herstellen',['fire','bench','ofen','bench2','chest','bed','bed2','tonne','beet']],['Haus',['wall1','wall2','wall3','stair','floor']],['Türen',['door','btuer','gtor','stuer']],['Verteidigung',['torch','spike','mine','turret']],['Strom',['akku','windrad','solar','lampe','ezaun','spule']],['Floß und Meer',['floss','segel','netz','destille']]];
 const BUILDS=BGRUPPEN.flatMap(g=>g[1]);
 const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter. Auf dem Wasser: vergrößert dein Floß.'};
