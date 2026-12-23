@@ -34,7 +34,7 @@ function add(i,q,quiet){if(KEY(i)){P.keys[i]=(P.keys[i]||0)+q;if(!quiet)TX.push(
   if(q-n&&!quiet)TX.push({x:P.x,y:Math.min(P.y-20,...TX.filter(t=>t.it&&t.l>.6).map(t=>t.y-9)),t:'+'+(q-n)+' '+I[i].n,c:RAR[I[i].r||0],l:1.5,it:1});
   if(n){DR.push({z:S.fz,i,q:n,x:P.x+Math.random()*16-8,y:P.y+8,l:0,wait:3});if(!quiet)say('Rucksack voll')}UI.dirty=1;return q-n}
 function take(i,q){if(KEY(i)){P.keys[i]=Math.max(0,(P.keys[i]||0)-q);UI.dirty=1;return}for(let s=P.inv.length-1;s>=0&&q>0;s--){const e=P.inv[s];if(e&&e.i===i){const a=Math.min(q,e.q);e.q-=a;q-=a;if(!e.q)P.inv[s]=null}}UI.dirty=1}
-const can=c=>Object.entries(c).every(([k,n])=>cnt(k)>=n), pay=c=>{for(const k in c)take(k,c[k])};
+const can=c=>Object.entries(c).every(([k,n])=>hab(k)>=n), pay=c=>{for(const k in c)zahle(k,c[k])};
 const nearObj=(id,d=44)=>{const X=tx(P.x),Y=tx(P.y);for(let y=Y-3;y<=Y+3;y++)for(let x=X-3;x<=X+3;x++){const o=objAt(x,y);if(o&&o.id===id&&hyp(x*T+8-P.x,y*T+8-P.y)<d)return true}return false};
 const station=s=>s===0||(s===3?nearObj('bench2'):s===1?nearObj('bench')||nearObj('bench2'):nearObj('fire')||nearObj('kamin',52)||nearObj('herd',52));
 function craft(r){if(!gelernt(r)||!station(r.s)||!can(r.c)){SND.fx('no');return false}pay(r.c);add(r.o,r.q||1);S.st.made[r.o]=(S.st.made[r.o]||0)+1;SND.fx('craft');quest();SAVE.now(S);return true}
@@ -159,7 +159,7 @@ function ghost(){const a=P.ang||0;let x=build.tx,y=build.ty;if(x==null||hyp(x*T+
   if(o&&(o.use==='door'&&d.tuer&&d.hp>o.hp||(o.id==='wall1'||o.id==='wall2')&&d.id==='fenster'||o.id==='fenster'&&(d.id==='wall2'||d.id==='wall3')||o.id==='wall1'&&d.id==='wall2'||(o.id==='wall1'||o.id==='wall2')&&d.id==='wall3')){r.t=d.win||o.win?'Umbauen':'Verstärken';r.ok=can(d.bd);return r}
   if(autoBlock(x*T+8,y*T+8,6)){r.why='Hier steht dein Wagen';return r}const body=e=>Math.abs(e.x-(x*T+8))<8+(e.m?.r||4)&&Math.abs(e.y-(y*T+8))<8+(e.m?.r||4);r.ok=!o&&!nass(i)&&g!==G.LAVA&&can(d.bd)&&!(d.so&&(body(P)||E.some(body)));return r}
 const half=c=>Object.fromEntries(Object.entries(c).map(([k,n])=>[k,Math.ceil(n/2)]));
-function doBuild(){if(!build)return;if(S.in&&!(S.in===2&&['torch','x'].includes(build.id))){say('Hier kannst du das nicht bauen');return}const g=ghost();if(!g||!g.ok){SND.fx('no');if(g&&g.why)return say(g.why);const c=build.id==='floor'?FLOOR.bd:build.id!=='x'?O[OID[build.id]].bd:null;if(c&&!can(c))say('Dir fehlt '+Object.keys(c).filter(k=>cnt(k)<c[k]).map(k=>I[k].n).join(' und '));return}
+function doBuild(){if(!build)return;if(S.in&&!(S.in===2&&['torch','x'].includes(build.id))){say('Hier kannst du das nicht bauen');return}const g=ghost();if(!g||!g.ok){SND.fx('no');if(g&&g.why)return say(g.why);const c=build.id==='floor'?FLOOR.bd:build.id!=='x'?O[OID[build.id]].bd:null;if(c&&!can(c))say('Dir fehlt '+fehltT(c));return}
   const X=g.x*T+8,Y=g.y*T+8,o=O[Z.o[g.i]];
   if(build.id==='x'){if(o){if(o.box&&(Z.box[g.i]||[]).length){say('Die Kiste ist nicht leer');return}delete Z.box[g.i];delete Z.hp[g.i];const b=O[OID[tuerZu(o)]].bd;for(const k in b)add(k,Math.floor(b[k]/2)||1);weg(g.i)}else if(S.fz){Z.g[g.i]=G.VOID;add('holz',1)}else if(deck(g.i)){abFeld(relK(g.x,g.y));add('holz',2)}else{setGround(g.i,S.fl[g.i]);delete S.fl[g.i];add('holz',1)}SND.fx('fall')}
   else if(build.id==='floor'&&S.fz){pay(FLOOR.bd);Z.g[g.i]=G.WOOD;S.st.up=(S.st.up||0)+1;SND.fx('build')}
@@ -408,7 +408,7 @@ const heilK=(o,q)=>Object.fromEntries(Object.entries((o.offen?O[OID[o.offen]]:o)
 // Nächstes beschädigtes Bauteil in Reichweite, bevorzugt in Blickrichtung
 function schaden(){if(S.in)return null;let b=null,bd=38;const X=tx(P.x),Y=tx(P.y),a=P.ang||0;for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){if(!inZ(x,y))continue;const i=idx(x,y),o=O[Z.o[i]];if(!o||!o.st||Z.hp[i]==null||Z.hp[i]>=o.hp*.97)continue;const dx=x*T+8-P.x,dy=y*T+8-P.y,d=hyp(dx,dy),w=d-(dx*Math.cos(a)+dy*Math.sin(a))/(d||1)*7;if(d<38&&w<bd){bd=w;b={i,o,q:Z.hp[i]/o.hp}}}return b}
 // Ein Hammerschlag heilt ein Drittel. Gedrückt halten arbeitet weiter, auch mitten im Angriff.
-function flicken(){if(P.fixT>S.play||P.roll>0)return;const s=schaden();if(!s){IN.fix=false;if(IN.fixN){IN.fixN=0;staerker()}return}IN.fixN=0;P.fixT=S.play+.42;const teil=Math.min(1-s.q,.34),c=heilK(s.o,teil);if(!can(c)){SND.fx('no');say('Zum Reparieren fehlt '+Object.keys(c).filter(k=>cnt(k)<c[k]).map(k=>I[k].n).join(' und '));IN.fix=false;return}
+function flicken(){if(P.fixT>S.play||P.roll>0)return;const s=schaden();if(!s){IN.fix=false;if(IN.fixN){IN.fixN=0;staerker()}return}IN.fixN=0;P.fixT=S.play+.42;const teil=Math.min(1-s.q,.34),c=heilK(s.o,teil);if(!can(c)){SND.fx('no');say('Zum Reparieren fehlt '+fehltT(c));IN.fix=false;return}
   pay(c);const X=(s.i%Z.w)*T+8,Y=(s.i/Z.w|0)*T+4,h=Z.hp[s.i]+s.o.hp*.34;if(h>=s.o.hp*.97)delete Z.hp[s.i];else Z.hp[s.i]=h;P.ang=Math.atan2(Y-P.y,X-P.x);WOB[s.i]=.16;SND.fx(s.o.id==='wall3'||s.o.id==='turret'?'metal':s.o.id==='wall2'?'stone':'wood');burst(X,Y,['#ffe9b0','#c9b796','#ffffff'],7,55);S.st.fix=(S.st.fix||0)+1;UI.dirty=1}
 // Alles in der Nähe auf einmal, über alle Etagen
 function schadenListe(){const l=[];if(S.in)return l;for(const z of[S.over,...(S.ups||[])])for(const k in z.hp){const i=+k,o=O[z.o[i]];if(!o||!o.st||z.hp[i]>=o.hp*.97)continue;if(hyp((i%z.w)*T+8-P.x,(i/z.w|0)*T+8-P.y)<260)l.push({z,i,o,q:z.hp[i]/o.hp})}return l.sort((a,b)=>a.q-b.q)}

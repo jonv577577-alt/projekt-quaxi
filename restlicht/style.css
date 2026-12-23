@@ -81,3 +81,4 @@ body.tief #ql{display:none}
 .tagk{border-left:4px solid var(--c);background:#15141a80;padding:10px 12px;display:grid;gap:4px;text-align:left}.tagk small{color:#c9bda6}.tagk b{color:var(--c);font-size:24px;font-weight:500}
 .tags{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tags>div{background:#15141a80;padding:8px;text-align:center}.tags>div.ja{outline:2px solid #8fd6a0}.tags .cost{justify-content:center;flex-wrap:wrap}
 .erg{text-align:center}.erg p{margin:2px 0}.erg .gr{font-size:64px;line-height:1;color:#ffcf5a}.erg .cost{justify-content:center;margin:10px 0}
+em.la{color:#8fd0f5}.lagt{color:#8fd0f5;margin:4px 0}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips button{min-height:40px;padding:4px 11px;font-size:17px;background:#2a252c;color:#cfc4ae}.chips button.on{background:#a9501f;color:#fff3dc}

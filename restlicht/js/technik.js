@@ -45,7 +45,7 @@ function ofenFuellen(i){const l=Z.box[i];let n=0;for(const[k,w]of[['erz',99],cnt
 
 // ---------- Baupläne: Stufe-2-Rezepte erst erforschen ----------
 const gelernt=r=>!r.bp||!!(S.bp&&S.bp[r.o]);
-function erforsche(r){if(!station(3))return UI.toast('Dafür brauchst du die Werkbank Stufe 2');if(cnt('schrott')<r.bp){SND.fx('no');return UI.toast('Zum Erforschen fehlt Schrott')}take('schrott',r.bp);(S.bp=S.bp||{})[r.o]=1;SND.fx('quest');xp(10);UI.toast('Bauplan gelernt: '+I[r.o].n);SAVE.now(S)}
+function erforsche(r){if(!station(3))return UI.toast('Dafür brauchst du die Werkbank Stufe 2');if(hab('schrott')<r.bp){SND.fx('no');return UI.toast('Zum Erforschen fehlt Schrott')}zahle('schrott',r.bp);(S.bp=S.bp||{})[r.o]=1;SND.fx('quest');xp(10);UI.toast('Bauplan gelernt: '+I[r.o].n);SAVE.now(S)}
 
 // ---------- Verwerter ----------
 const KEINWERT=['axt','hacke','keule','speer'];
