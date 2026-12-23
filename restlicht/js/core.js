@@ -10,7 +10,7 @@ function vnoise(x,y,s){const xi=Math.floor(x),yi=Math.floor(y),u=x-xi,v=y-yi,a=u
 const fbm=(x,y,s)=>vnoise(x,y,s)*.55+vnoise(x*2.1,y*2.1,s+7)*.3+vnoise(x*4.3,y*4.3,s+13)*.15;
 
 // ---------- Boden ----------
-const G={GRASS:0,FOREST:1,DIRT:2,SAND:3,WATER:4,ROAD:5,WOOD:6,CONC:7,DUNG:8,MUD:9,VOID:10,ROCK:11,SNOW:12};
+const G={GRASS:0,FOREST:1,DIRT:2,SAND:3,WATER:4,ROAD:5,WOOD:6,CONC:7,DUNG:8,MUD:9,VOID:10,ROCK:11,SNOW:12,LAVA:13};
 
 // ---------- Gegenstände ----------  k: Art, m: Stapel, r: Seltenheit
 const I={
@@ -51,6 +51,24 @@ const I={
   wolfm:{n:'Wolfsmantel',r:2,k:'arm',df:.26,look:4,fast:1.1,d:'26 % weniger Schaden, und du läufst schneller.'},
   waechter:{n:'Wärterpanzer',r:3,k:'arm',df:.46,look:3,d:'46 % weniger Schaden. Leuchtende Augen.'},
   ruck:{n:'Großer Rucksack',r:1,k:'bag',d:'Benutzen: 10 Plätze mehr.'},
+  kokos:{n:'Kokosnuss',m:20,k:'eat',f:12,w:22,d:'Essen und Trinken in einem.'},
+  fisch:{n:'Roher Fisch',m:20,k:'eat',f:7,w:0,h:-4,d:'Erst am Lagerfeuer braten!'},
+  bfisch:{n:'Gebratener Fisch',m:20,k:'eat',f:32,w:4,h:10,d:'Knusprig und nahrhaft.'},
+  fell:{n:'Fell',m:99,k:'mat',r:1,d:'Von Robben am Frostkap. Hält warm.'},
+  titan:{n:'Titan',m:99,k:'mat',r:1,d:'Vom Frostkap. Braucht eine Metallhacke.'},
+  obsidian:{n:'Obsidian',m:99,k:'mat',r:2,d:'Vom Aschehorn. Braucht eine Titanhacke.'},
+  angel:{n:'Angel',k:'rod',d:'In die Hand nehmen, am Wasser auswerfen und ziehen, wenn es zappelt.'},
+  harpune:{n:'Harpune',r:1,k:'wep',dmg:27,cd:.55,rg:44,stab:1,kb:110,d:'Große Reichweite. Gut gegen Haie.'},
+  taxt:{n:'Titanaxt',r:2,k:'tool',tool:'axe',pw:8,dmg:26,cd:.42,rg:24,d:'Fällt Bäume mit zwei Schlägen.'},
+  thacke:{n:'Titanhacke',r:2,k:'tool',tool:'pick',pw:8,dmg:24,cd:.44,rg:24,d:'Bricht sogar Obsidian.'},
+  obsk:{n:'Obsidianklinge',r:2,k:'wep',dmg:36,cd:.32,rg:26,kb:70,d:'Schärfer als jeder Stahl.'},
+  asche:{n:'Ascheschwert',r:3,k:'wep',dmg:54,cd:.44,rg:30,kb:140,burn:1,light:1,d:'Vom Aschefürsten. Setzt alles in Brand.'},
+  mantel:{n:'Pelzmantel',r:1,k:'arm',df:.24,look:5,warm:1,d:'24 % weniger Schaden. Schützt ganz vor Kälte.'},
+  titanp:{n:'Titanpanzer',r:2,k:'arm',df:.42,look:6,warm:.5,d:'42 % weniger Schaden. Hält etwas warm.'},
+  leucht:{n:'Leuchtpanzer',r:3,k:'arm',df:.52,look:7,warm:1,fast:1.08,d:'52 % weniger Schaden, warm und schnell. Der Lohn des Leuchtturms.'},
+  linse:{n:'Leuchtturm-Linse',r:3,m:5,k:'mat',d:'Gehört in den Leuchtturm.'},
+  frostk:{n:'Frostkristall',r:3,m:5,k:'mat',d:'Gehört in den Leuchtturm.'},
+  glutherz:{n:'Glutherz',r:3,m:5,k:'mat',d:'Gehört in den Leuchtturm.'},
   karte:{n:'Zugangskarte',r:2,m:5,k:'mat',d:'Öffnet die Panzertür im Bunker.'},
   kern:{n:'Funkkern',r:3,m:5,k:'mat',d:'Damit lässt sich der Funkmast reparieren.'},
 };
@@ -63,6 +81,8 @@ const REC=[
   {o:'bogen',c:{holz:12,stoff:4},s:1},{o:'pfeil',q:8,c:{holz:4,stein:2},s:1},{o:'eaxt',c:{schrott:8,holz:6},s:1},{o:'ehacke',c:{schrott:8,holz:6},s:1},
   {o:'machete',c:{schrott:12,holz:4,leder:1},s:1},{o:'weste',c:{stoff:12},s:1},{o:'panzer',c:{schrott:20,stoff:8,leder:4},s:1},
   {o:'pistole',c:{schrott:18,holz:6},s:1},{o:'kugel',q:6,c:{schrott:3,pulver:2},s:1},{o:'ruck',c:{stoff:14,leder:5},s:1},{o:'wolfm',c:{leder:16,stoff:10},s:1},{o:'medkit',c:{verband:3,stoff:4,pilz:2},s:1},
+  {o:'angel',c:{holz:8,stoff:3},s:0},{o:'bfisch',c:{fisch:1},s:2},{o:'harpune',c:{schrott:14,holz:8,leder:2},s:1},{o:'mantel',c:{fell:8,stoff:10},s:1},
+  {o:'thacke',c:{titan:8,holz:6},s:1},{o:'taxt',c:{titan:8,holz:6},s:1},{o:'titanp',c:{titan:18,fell:4,stoff:8},s:1},{o:'obsk',c:{obsidian:10,titan:4,leder:2},s:1},
 ];
 
 // ---------- Objekte auf der Karte ----------
@@ -113,8 +133,8 @@ ob('dcrate',{n:'Bunkerkiste',so:1,inn:1,box:'bunker'});
 ob('kcrate',{n:'Wachraum-Kiste',so:1,inn:1,box:'key'});
 ob('bchest',{n:'Tresor',so:1,inn:1,box:'boss',lt:[50,'#ffcf5a']});
 ob('server',{n:'Schaltschrank',so:1,inn:1,hp:18,tl:'pick',dr:[['schrott',7,11]],lt:[34,'#58c8ff']});
-const BUILDS=['fire','bench','chest','wall1','door','torch','spike','bed','wall2','wall3','turret','stair','bed2','floor'];
-const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter.'};
+const BUILDS=['floss','segel','netz','destille','fire','bench','chest','wall1','door','torch','spike','bed','wall2','wall3','turret','stair','bed2','floor'];
+const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter. Auf dem Wasser: vergrößert dein Floß.'};
 
 const LOOT={
   home:[2,3,[['stoff',2,5,5],['dose',1,2,4],['wasser',1,1,4],['verband',1,1,3],['schrott',2,4,3],['holz',3,6,2],['flasche',1,1,1]]],
@@ -127,6 +147,8 @@ function rollLoot(kind,rnd,lvl=1){
   const out=[],add=(i,q)=>out.push({i,q});
   if(kind==='own')return out;
   if(kind==='key'){add('karte',1);kind='mil'}
+  if(kind==='wrack'){add('linse',1);add('stoff',8);kind='mil'}
+  if(kind==='eis'){add('frostk',1);kind='air'}
   if(kind==='boss'){add('kern',1);add('schrott',rnd.i(12,20)+lvl*3);add('medkit',1);add('kugel',rnd.i(10,18));
     const x=rnd();add(x<.34?'glut':x<.6?'donner':x<.84?'waechter':'panzer',1);return out}
   const [a,b,t]=LOOT[kind],n=rnd.i(a,b),sum=t.reduce((s,e)=>s+e[3],0),seen={};
@@ -143,6 +165,14 @@ const MOB={
   koloss:{n:'Der Koloss',hp:1100,dmg:26,sp:30,r:11,atk:1.8,see:900,hv:1,big:1,fo:7,dr:[]},
   hirsch:{n:'Hirsch',hp:20,dmg:0,sp:72,r:5,see:78,prey:1,fo:4,dr:[['fleisch',1,3,4],['leder',1,2,3]]},
   hase:{n:'Hase',hp:6,dmg:0,sp:66,r:3,see:46,prey:1,fo:3,dr:[['fleisch',1,1,2],['leder',1,1,2]]},
+  krabbe:{n:'Strandkrabbe',hp:44,dmg:10,sp:38,r:6,atk:1.3,see:85,beast:1,fo:4,dr:[['fleisch',1,1,2],['schrott',.2,1,2]]},
+  frostling:{n:'Frostling',hp:52,dmg:13,sp:29,r:5,atk:1.2,see:110,dr:[['stoff',.5,1,3],['titan',.35,1,2]]},
+  eiswolf:{n:'Eiswolf',hp:38,dmg:12,sp:80,r:5,atk:1.1,see:140,beast:1,fo:4,dr:[['fell',.8,1,2],['fleisch',.7,1,2]]},
+  yeti:{n:'Yeti',hp:300,dmg:24,sp:30,r:8,atk:1.8,see:140,hv:1,fo:4,wall:6,dr:[['fell',1,4,6],['titan',1,4,7]]},
+  glutling:{n:'Glutling',hp:46,dmg:14,sp:58,r:5,atk:.9,see:130,dr:[['pulver',.6,1,3],['obsidian',.3,1,1]]},
+  robbe:{n:'Robbe',hp:26,dmg:0,sp:34,r:5,see:55,prey:1,fo:4,dr:[['fell',1,2,3],['fleisch',1,1,2]]},
+  hai:{n:'Hai',hp:85,dmg:16,sp:0,r:9,see:0,sea:1,beast:1,fo:4,dr:[['fleisch',1,3,5],['leder',1,2,4]]},
+  fuerst:{n:'Der Aschefürst',hp:1700,dmg:30,sp:34,r:12,atk:1.7,see:900,hv:1,big:1,fo:7,dr:[]},
   boss:{n:'Der Wärter',hp:950,dmg:24,sp:34,r:12,atk:1.6,see:400,hv:1,big:1,fo:5,dr:[]},
 };
 ob('bag',{n:'Dein Rucksack',box:'grave',flat:0,lt:[30,'#ffd98a']});
@@ -152,3 +182,18 @@ ob('drop',{n:'Abwurf',so:1,inn:1,box:'air',lt:[60,'#ff6a4a'],pulse:1});
 ob('stair',{n:'Treppe',so:1,inn:1,hp:700,bd:{holz:16},st:1,use:'up',d:'Führt eine Etage höher. Oben baust du mit Holzboden und Wänden weiter, bis zu drei Stockwerke.'});
 ob('stairo',{n:'Treppe nach unten',so:1,inn:2,hp:700,st:1,use:'down'});
 ob('bed2',{n:'Bett',so:1,inn:2,hp:140,bd:{holz:16,stoff:12,leder:2},st:1,use:'bed',d:'Überspringt die ganze Nacht, wenn dein Haus rundum zu ist. Nicht beim Blutmond.'});
+// Meer und Inseln
+ob('floss',{n:'Floß',bd:{holz:36,stoff:8,schrott:4},d:'Für die Küste. Damit segelst du zu neuen Inseln. Treibgut sammelst du unterwegs ein.'});
+ob('ruder',{n:'Ruder',so:1,inn:4,use:'ruder'});
+ob('segel',{n:'Segel',so:1,inn:5,hp:160,bd:{holz:14,stoff:12},st:1,big:1,fl:1,d:'Nur auf dem Floß. Du segelst viel schneller.'});
+ob('netz',{n:'Fangnetz',hp:80,bd:{holz:8,stoff:8},st:1,flat:1,fl:1,d:'Nur auf dem Floß. Fängt Treibgut aus viel größerer Entfernung.'});
+ob('destille',{n:'Destille',so:1,inn:2,hp:90,bd:{schrott:10,holz:4},st:1,use:'destille',lt:[30,'#ff9a42'],d:'Macht aus Meerwasser Trinkwasser. Braucht je 1 Holz und eine leere Flasche.'});
+ob('palme',{n:'Palme',so:1,hp:10,tl:'axe',inn:5,dr:[['holz',6,9],['kokos',1,3]],re:1.4,big:1});
+ob('eistanne',{n:'Schneetanne',so:1,hp:14,tl:'axe',inn:4,dr:[['holz',9,13]],re:1.6,big:1});
+ob('titanerz',{n:'Titanerz',so:1,hp:24,tl:'pick',inn:1,min:4,mt:'Metallhacke',dr:[['titan',3,5],['stein',2,4]],re:2.4});
+ob('obsid',{n:'Obsidian',so:1,hp:40,tl:'pick',inn:1,min:8,mt:'Titanhacke',dr:[['obsidian',3,5]],re:2.4});
+ob('eisblock',{n:'Eisblock',so:1,hp:12,tl:'pick',inn:1,dr:[['stein',2,5]],re:1.6});
+ob('eiskiste',{n:'Kühlkammer',so:1,inn:1,box:'eis',once:1,lt:[52,'#58c8ff']});
+ob('wrack',{n:'Schiffswrack',so:1,box:'wrack',once:1});
+ob('turm',{n:'Leuchtturm',so:1,use:'turm'});
+ob('sperr',{n:'',so:1});

@@ -33,9 +33,9 @@ const GR={};{const m=(k,...a)=>GR[k]=a.map(hex);
  m(G.GRASS,'#45682f','#527838','#5f8640','#71974a');m(G.FOREST,'#2b4630','#345339','#3f6140','#4c7049');m(G.DIRT,'#6a5139','#755b40','#806648','#8c7252');
  m(G.SAND,'#b0935f','#bb9f69','#c5aa74','#d0b782');m(G.WATER,'#17435f','#1c4f6d','#235d79','#2c6d86');m(G.ROAD,'#4a4b52','#515259','#585a61','#61636a');
  m(G.WOOD,'#7a5636','#86603c','#916a43','#9c754b');m(G.CONC,'#6d6e70','#757678','#7c7e80','#868889');m(G.DUNG,'#373b45','#3d424c','#434853','#4a505b');m(G.MUD,'#523d2c','#5c4532','#664e39','#715740');
- m(G.VOID,'#0b0c10','#0b0c10','#0b0c10','#0b0c10');m(G.ROCK,'#555','#5a5a5a','#606060','#666');m(G.SNOW,'#ccd','#dde','#eef','#fff')}
+ m(G.VOID,'#0b0c10','#0b0c10','#0b0c10','#0b0c10');m(G.ROCK,'#2f2a30','#39333a','#443d44','#504850');m(G.SNOW,'#b9d0e0','#cfe1ec','#e1edf4','#f2f8fb');m(G.LAVA,'#c8341a','#e8551e','#ff8a2e','#ffc34a')}
 const hard=g=>g===G.WOOD||g===G.CONC||g===G.DUNG||g===G.VOID;
-const SHAL=['#2f7a8c','#3f93a0','#5cb0b2','#86cdc6'].map(hex),BANK=['#4b3826','#5f4830','#75593b'].map(hex),SBANK=['#8f7446','#a58853','#b99c64'].map(hex);
+const SHAL=['#2f7a8c','#3f93a0','#5cb0b2','#86cdc6'].map(hex),BANK=['#4b3826','#5f4830','#75593b'].map(hex),IBANK=['#5b8fae','#7fb4cd','#a6d3e3'].map(hex),SBANK=['#8f7446','#a58853','#b99c64'].map(hex);
 const natur=g=>g===G.GRASS||g===G.FOREST;
 function chunkCanvas(z,cx,cy){const g=chunkGen(z,cx,cy);for(;;){const r=g.next();if(r.done)return r.value}}
 function*chunkGen(z,cx,cy){const N=16*T,M=16,N2=N+2*M,c=cv(N,N),im=c.x.createImageData(N,N),s=im.data,ox=cx*N,oy=cy*N,W=z.w,H=z.h;
@@ -50,7 +50,7 @@ function*chunkGen(z,cx,cy){const N=16*T,M=16,N2=N+2*M,c=cv(N,N),im=c.x.createIma
   const foam=[];let shore=0;yield;
   for(let y=0;y<N;y++){if(y%16===15)yield;for(let x=0;x<N;x++){const X=ox+x,Y=oy+y,j=(y+M)*N2+x+M,g=ty[j];let n=vnoise(X*.11,Y*.11,3)*.5+hash(X,Y,1)*.2+vnoise(X*.03,Y*.03,8)*.48-.1;let k=clamp(Math.floor(n*4),0,3),C=GR[g][k],m=1;const by=BAY[(Y&3)*4+(X&3)]/16;
     if(g===G.WATER){const d=di[j];let up=0;for(let q=1;q<=5;q++){const t=ty[j-q*N2];if(t!==G.WATER){up=q;m=t;break}}
-      if(up&&!hard(m)){const B=m===G.SAND?SBANK:BANK;C=up<5?B[up===1?2:up<4?(hash(X>>1,Y,5)>.6?2:1):0]:GR[g][0];m=up===5?.6:1}
+      if(up&&!hard(m)){const B=m===G.SAND?SBANK:m===G.SNOW?IBANK:BANK;C=up<5?B[up===1?2:up<4?(hash(X>>1,Y,5)>.6?2:1):0]:GR[g][0];m=up===5?.6:1}
       else{m=1;const q=d+(vnoise(X*.09,Y*.13,5)-.5)*7+(by-.5)*3;if(d<1.6)C=SHAL[3];else if(q<5)C=SHAL[2];else if(q<9)C=SHAL[1];else if(q<14)C=SHAL[0];else{const v=vnoise(X*.045,Y*.11,5)+(by-.5)*.16;C=GR[g][v>.66?3:v>.48?2:v>.28?1:0]}shore=shore||d<14}}
     else if(g===G.WOOD){const p=(Y&15)%8,sh=((Y>>3)*37)%16;if(p===0)m=.66;else if(((X+sh)&31)===0)m=.7;else{m=.9+hash((X+sh)>>5,Y>>3,2)*.18+(p===1?.08:0);if(hash(X>>3,Y,2)>.8)m-=.09}}
     else if(g===G.CONC){if((X&15)===0||(Y&15)===0)m=.82;else if((X&15)===1||(Y&15)===1)m=1.07;if(vnoise(X*.2,Y*.2,31)>.8)m*=.86;if(vnoise(X*.05,Y*.05,33)>.72&&hash(X,Y,34)>.45)C=GR[G.GRASS][1]}
@@ -58,6 +58,9 @@ function*chunkGen(z,cx,cy){const N=16*T,M=16,N2=N+2*M,c=cv(N,N),im=c.x.createIma
     else if(g===G.ROAD){if(hash(X,Y,9)>.93)m=1.16;const v=vnoise(X*.16,Y*.16,21);if(v>.79)m=.8;if(Math.abs(vnoise(X*.06,Y*.06,61)-.5)<.012)m=.62}
     else if(g===G.MUD){const p=Y&7;m=p<2?.72:p===2?.86:p===4?1.14:1}
     else if(g===G.SAND){const v=(Y+Math.sin(X*.12)*2.5+vnoise(X*.04,Y*.04,4)*14)%9;if(v>=0&&v<1)m=.93;else if(v>=1&&v<2)m=1.05;if(hash(X,Y,14)>.997)C=[235,222,190]}
+    else if(g===G.SNOW){const v=vnoise(X*.05,Y*.09,51);if(v>.6&&v<.64)m=.88;else if(v>=.64&&v<.67)m=1.05;if(hash(X,Y,52)>.994)C=[255,255,255]}
+    else if(g===G.ROCK){const v=Math.abs(vnoise(X*.07,Y*.07,53)-.5);if(v<.016)m=.6;else if(v<.03)m=1.18;if(hash(X>>1,Y>>1,54)>.97)m=1.28}
+    else if(g===G.LAVA){const v=vnoise(X*.09,Y*.09,55)*.7+vnoise(X*.2,Y*.2,56)*.3,q=Math.abs(v-.5);C=q<.035?[255,226,120]:q<.08?GR[g][3]:q<.15?GR[g][2]:q<.24?GR[g][1]:GR[g][0];let e=0;for(const u of[3,-3,3*N2,-3*N2])if(ty[j+u]!==G.LAVA)e=1;if(e)C=[74,26,24]}
     else if(natur(g)){const a=hash(X>>2,Y/3|0,6);if(a>.8&&(X&3)===(a*97&3)&&Y%3!==2)m=1.17;else if(a<.15&&(X&3)===(a*97&3))m=.87;if(g===G.FOREST&&hash(X>>1,Y,14)>.985)C=hash(X,Y>>2,15)>.5?[142,92,48]:[110,78,46]}
     else if(g===G.DIRT){if(hash(X>>1,Y>>1,44)>.975)C=(Y&1)?[96,86,76]:[150,138,122]}
     // Graskante: heller Rand oben, Schattenkante darunter
@@ -137,7 +140,7 @@ function makeObjects(){
   SP.riss=[7,13,22].map((n,k)=>{const c=cv(16,36);for(let i=0;i<n;i++){let x=hash(i,k,31)*15|0,y=2+(hash(i,k,32)*31|0);for(let j=0;j<3+k*2;j++){R(c,x,y,1,1,'rgba(12,10,16,.82)');R(c,x+1,y+1,1,1,'rgba(255,240,215,.16)');x+=(hash(i,j,33+k)*3|0)-1;y+=hash(i,j,36+k)<.7?1:0}}if(k===2)for(const[x,y,w,h]of[[2,16,4,3],[9,24,5,4],[10,3,4,3]]){R(c,x,y,w,h,'rgba(10,8,14,.85)');R(c,x,y+h,w,1,'rgba(255,240,215,.2)')}return c});
   SP.turret=[(()=>{const c=cv(22,28);line(c,11,16,5,25,'#5d6570',2);line(c,11,16,17,25,'#454c55',2);line(c,11,16,11,26,'#7d8793',2);R(c,6,8,10,8,'#5f7044');R(c,6,8,10,2,'#8b9c60');R(c,8,11,3,2,'#ff5a4a');R(c,14,10,7,2,'#8b9198');R(c,14,13,6,1,'#5d6570');R(c,5,14,4,4,'#c98438');return withShadow(outline(c),7,2)})()];
   SP.drop=[(()=>{const c=cv(26,26);R(c,4,10,18,12,'#b0562c');R(c,4,10,18,2,'#e07f45');R(c,4,20,18,2,'#77361c');for(const x of[8,17]){R(c,x,10,2,12,'#e8dcc0');}R(c,4,15,18,1,'#77361c');R(c,11,13,4,5,'#2b2f38');R(c,12,14,2,2,'#7af0b0');blobs(c,[[7,8,6,4],[15,7,7,4],[20,9,4,3]],['#a7a192','#c9c2b0','#e6dfcd','#fbf6e8'],9,.8);return withShadow(outline(c),11,3)})()];
-  for(const k in SP)SP[k].w=SP[k].map(white);makeTufts();makeFloors()
+  seeBilder();for(const k in SP)SP[k].w=SP[k].map(white);makeTufts();makeFloors()
 }
 // Bodenplatte und Dach für obere Etagen
 let FT;
@@ -233,6 +236,7 @@ function makeChars(){for(let i=0;i<5;i++)makeSet('p'+i,look(i));for(const k of['
   const bein=(c,f,xs,y,h,a,b)=>xs.forEach((x,i)=>{const s=[0,2,0,-2][(f+(i%2)*2)%4]*(i<2?1:-1);line(c,x,y,x+s,y+h,i%2?b:a,2)});
   tier('wolf',f=>{const c=cv(34,24),y=f%2;bein(c,f,[9,11,21,23],14,7,'#4c505c','#373a45');R(c,8,8+y,17,7,'#646a78');R(c,8,8+y,17,2,'#8b93a2');R(c,10,13+y,13,2,'#a9aeb6');R(c,20,6+y,6,7,'#727988');line(c,8,9+y,2,12-y,'#5a5f6d',3);R(c,2,12-y,2,1,'#a9aeb6');R(c,24,4+y,7,6,'#727988');R(c,29,7+y,4,3,'#a9aeb6');R(c,32,7+y,1,1,'#15141a');R(c,24,2+y,2,3,'#4c505c');R(c,28,2+y,2,3,'#646a78');R(c,28,6+y,1,1,'#ffd24a');R(c,30,10+y,2,1,'#f4efe2');return outline(c)});
   tier('hirsch',f=>{const c=cv(36,38),y=f%2;bein(c,f,[9,11,22,24],25,10,'#7a5232','#5d3d26');R(c,8,16+y,18,9,'#a06c40');R(c,8,16+y,18,2,'#c98f5c');R(c,9,23+y,15,2,'#e0c49a');R(c,7,17+y,3,4,'#f0e6d0');for(const[a,b]of[[12,18],[16,20],[20,18],[14,21]])R(c,a,b+y,1,1,'#f0dcb8');line(c,24,18+y,28,11+y,'#a06c40',5);R(c,26,8+y,7,5,'#a87446');R(c,32,10+y,2,3,'#3a2a22');R(c,29,9+y,1,1,'#15141a');R(c,24,8+y,3,2,'#c98f5c');for(const[a,b,d,e]of[[28,8,26,1],[26,4,22,2],[29,8,32,1],[31,4,34,3]])line(c,a,b+y,d,e+y,'#d9c49a');return outline(c)});
+  seeFiguren(tier);
   const h=[0,1].map(f=>{const c=cv(16,14);R(c,4,6,8,5,'#a98d6b');R(c,4,6,8,1,'#c6ab88');R(c,10,4,4,4,'#a98d6b');R(c,11,1,1,3,'#c6ab88');R(c,13,1,1,3,'#a98d6b');R(c,13,5,1,1,'#221a16');R(c,3,7,2,2,'#efe6d6');R(c,f?4:5,11,2,1,'#8a7053');R(c,f?11:9,11,2,1,'#8a7053');return outline(c)});
   const hl=h.map(flip);CH.hase=[h,h,h,hl].map(a=>[a[0],a[1],a[0],a[1]]);CH.hase.w=CH.hase.map(a=>a.map(white))}
 // ---------- Gegenstands-Symbole 16x16 ----------
@@ -273,6 +277,7 @@ function makeIcons(){
   mk('ruck',c=>{R(c,3,5,10,9,'#8a6a3c');R(c,3,5,2,9,'#ad8850');R(c,5,2,6,3,'#6b502b');R(c,5,9,6,4,'#6b502b');R(c,7,10,2,1,'#e2c27a')});
   mk('karte',c=>{R(c,2,5,12,7,'#c8452f');R(c,2,5,12,1,'#e4694a');R(c,2,7,12,2,'#22252b');R(c,4,10,4,1,'#f0d16a')});
   mk('kern',c=>{R(c,4,3,8,10,'#3b414c');R(c,5,5,6,6,'#58e0ff');R(c,6,6,3,3,'#dffaff');R(c,2,5,2,6,'#d9a83f');R(c,12,5,2,6,'#d9a83f')});
+  seeSymbole(mk);
   for(const k of[...BUILDS]){let c=cv(16,16);if(k==='floor'){R(c,1,1,14,14,'#916a43');for(const y of[1,5,9,13])R(c,1,y,14,1,'#6b4a2c')}else{const s=SP[k][0],q=Math.min(1,16/Math.max(s.width,s.height));c.x.drawImage(s,(16-s.width*q)/2,(16-s.height*q)/2,s.width*q,s.height*q);if(k==='fire'){R(c,6,3,4,6,'#ff9a42');R(c,7,5,2,4,'#ffe08a')}if(k==='torch'){R(c,6,1,4,5,'#ff9a42');R(c,7,3,2,3,'#ffe08a')}}ICU['b_'+k]=c.toDataURL()}
 }
 const GLOW={};
