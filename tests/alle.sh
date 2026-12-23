@@ -7,8 +7,8 @@ melde(){ for n in "$@"; do r=$(cat $L/$n.rc); b=$(grep -cE "^BAD|^FEHL|^FEHLER |
 vorrat(){ export -f lauf; export L; printf '%s\n' "$@" | xargs -d '\n' -P3 -I{} bash -c 'lauf {}'; for t in "$@"; do melde "$(echo "$t"|tr ' ' _)"; done; }
 if [ "${2:-a}" = ab ]; then gruppe(){ V+=("$@"); }; V=(); eval "$(sed -n 's/^[ab]) \(.*\);;$/\1/p' alle.sh)"; vorrat "${V[@]}"; exit; fi
 case ${2:-a} in
-a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel endg; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht;;
-b) gruppe "affe 8901 531" "affe 8902 532" "affe 8905 417 mine" "affe 8906 192 tief" "tplay 8903 1233" tuer; gruppe "meer 8904 223" inseln tweb;;
+a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel endg; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung;;
+b) gruppe "affe 8901 541" "affe 8902 542" "affe 8905 427 mine" "affe 8906 202 tief" "tplay 8903 1243" tuer; gruppe "meer 8904 233" inseln tweb;;
 c1) gruppe sim3 ev tboss tperf;;
 c) gruppe passt figuren "laufen 4" tgen; gruppe spar;;
 s) gruppe tsave strom technik leben etagen;;

@@ -39,7 +39,7 @@ const nearObj=(id,d=44)=>{const X=tx(P.x),Y=tx(P.y);for(let y=Y-3;y<=Y+3;y++)for
 const station=s=>s===0||(s===3?nearObj('bench2'):s===1?nearObj('bench')||nearObj('bench2'):nearObj('fire')||nearObj('kamin',52)||nearObj('herd',52));
 function craft(r){if(!gelernt(r)||!station(r.s)||!can(r.c)){SND.fx('no');return false}pay(r.c);add(r.o,r.q||1);S.st.made[r.o]=(S.st.made[r.o]||0)+1;SND.fx('craft');quest();SAVE.now(S);return true}
 function useItem(s){const e=P.inv[s];if(!e)return;const d=I[e.i];
-  if(d.k==='eat'){if(d.bein&&!P.bein)return say('Dein Bein ist heil');if(d.h>0&&!d.f&&!d.w&&P.hp>=100&&!brauchtHilfe(d))return say('Du bist schon gesund');P.food=clamp(P.food+(d.f||0),0,100);P.water=clamp(P.water+(d.w||0),0,100);if(d.h)P.hp=clamp(P.hp+d.h*(d.h>0&&tal(20,1)?1.5:1),1,100);SND.fx(d.h>0&&!d.f?'heal':d.w>20?'drink':'eat');if(d.h>0)for(let i=0;i<8;i++)part(P.x,P.y-8,'#8ff0a0',20);const i=e.i;e.q--;if(!e.q)P.inv[s]=null;if(d.back)add(d.back,1,1);wirkung(i);mahlEssen(i)}
+  if(d.k==='eat'){if(d.bein&&!P.bein)return say('Dein Bein ist heil');if(d.h>0&&!d.f&&!d.w&&P.hp>=100&&!brauchtHilfe(d))return say('Du bist schon gesund');P.food=clamp(P.food+(d.f||0),0,100);P.water=clamp(P.water+(d.w||0),0,100);if(d.h)P.hp=clamp(P.hp+d.h*(d.h>0&&tal(20,1)?1.5:1),1,100);bewEssen(e.i,d);SND.fx(d.h>0&&!d.f?'heal':d.w>20?'drink':'eat');if(d.h>0)for(let i=0;i<8;i++)part(P.x,P.y-8,'#8ff0a0',20);const i=e.i;e.q--;if(!e.q)P.inv[s]=null;if(d.back)add(d.back,1,1);wirkung(i);mahlEssen(i)}
   else if(d.k==='les'){if(!karteLesen())return;take(e.i,1);if(UI.p)UI.close()}
   else if(d.k==='kl')anziehen(s);
   else if(d.k==='arm'){const o=P.arm;P.arm=e.i;P.inv[s]=o?{i:o,q:1}:null;SND.fx('craft')}
@@ -96,14 +96,14 @@ function face(dx,dy){P.ang=Math.atan2(dy,dx);P.dir=Math.abs(dx)>Math.abs(dy)*.9?
 // Von oben schießt man auch auf Gegner weiter unten
 function nearestMob(r,see){let b=null,d=r;for(const e of E){if(e.hp<=0||e.z>S.fz||(!see&&e.z!==S.fz))continue;const q=hyp(e.x-P.x,e.y-P.y)-e.m.r;if(q<d&&(!see||(e.z<S.fz?frei(P.x,P.y-4,e.x,e.y-4):los(P.x,P.y-4,e.x,e.y-4)))){d=q;b=e}}return b}
 function harvestTarget(){let b=-1,bd=30;const X=tx(P.x),Y=tx(P.y);for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){const o=objAt(x,y);if(!o||!o.dr||o.st)continue;const dx=x*T+8-P.x,dy=y*T+8-P.y,d=hyp(dx,dy)-(Math.cos(Math.atan2(dy,dx)-(P.ang||0))*5);if(d<bd){bd=d;b=idx(x,y)}}return b}
-function act(){if(P.cd>0||P.roll>0)return;if(faehrt()&&weapon().k!=='gun'&&!wurfDa()){P.cd=.6;return hupen()}{const wf=wurfDa();if(wf&&werfen(wf))return}const w=weapon();
+function act(){if(P.cd>0||P.roll>0)return;BEW=null;if(faehrt()&&weapon().k!=='gun'&&!wurfDa()){P.cd=.6;return hupen()}{const wf=wurfDa();if(wf&&werfen(wf))return}const w=weapon();
   if(w.k==='gun'&&!laedt(w)){const e=nearestMob(w.rg,1);if(e&&w.gr)return rohr(w,e);if(e){const kr=zielSchuss(e);schussAb(w);const a=Math.atan2(e.y-6-(P.y-6),e.x-P.x);face(Math.cos(a),Math.sin(a));P.ang=a;take(w.am,1);P.cd=w.cd*.9**runeN('hast');P.sw=.16;P.shot=1;const n=w.pel||1;for(let i=0;i<n;i++){const b=a+(n>1?(i-(n-1)/2)*.11:(Math.random()-.5)*(w.spr||.05)*(P.mov?1.4:kr?.2:1));SH.push({z:S.fz,hi:e.z<S.fz?1:0,dz:S.fz-e.z,l0:w.rg/w.sp*1.3,pi:w.pierce,x:P.x+Math.cos(a)*9,y:P.y-6+Math.sin(a)*9,vx:Math.cos(b)*w.sp,vy:Math.sin(b)*w.sp,d:w.dmg*adrK()*mahlS()*talFern()*(1+.08*fae('kraft')),l:w.rg/w.sp*1.3,me:1,kr,ar:w.am==='pfeil'})}SND.fx(w.am==='pfeil'?'bow':w.leise?'leise':'shot');if(w.am==='kugel'){schussRauch(a,w);LTS.push({x:P.x+Math.cos(a)*14,y:P.y-6+Math.sin(a)*14,r:95,l:.07,c:'#ffd98a'});shake=Math.max(shake,3);FX.push({x:P.x+Math.cos(a)*14,y:P.y-6+Math.sin(a)*14,vx:0,vy:0,c:'#ffe08a',l:.06,z:6});for(const m of E)if(m.st==='idle'&&hyp(m.x-P.x,m.y-P.y)<(w.leise?55:230))m.st='chase'}waffeLeer(w.am);magNach(w);UI.dirty=1;return}}
   const mw=w.k==='gun'?best(d=>d.k==='wep'||d.k==='tool')||FIST:w,near=nearestMob(mw.rg+16);
   if(near){const a=Math.atan2(near.y-P.y,near.x-P.x),C=kombo(mw);face(Math.cos(a),Math.sin(a));P.ang=a;P.cd=mw.cd*C.cd*.9**runeN('hast');P.sw=P.sw0=Math.min(.24,mw.cd*.6)*(C.n===3?1.25:1);P.shot=0;P.held=mw.id;SND.fx('swing');P.kx+=Math.cos(a)*50;P.ky+=Math.sin(a)*50;
     for(const e of E){if(e.hp<=0||e.z!==S.fz)continue;const dx=e.x-P.x,dy=e.y-P.y,d=hyp(dx,dy)-e.m.r;if(d>mw.rg+8)continue;let q=Math.abs(((Math.atan2(dy,dx)-a+Math.PI*3)%TAU)-Math.PI);if(q>(mw.stab?.5:1.15)*C.br&&d>8)continue;if(mw.leech&&!e.m.prey)P.hp=Math.min(100,P.hp+mw.leech),UI.bars=1;nahTreffer(e,mw.dmg*ueberK(e)*adrK()*mahlS()*(1+.08*fae('kraft'))*talNah(),Math.cos(a)*(mw.kb||80),Math.sin(a)*(mw.kb||80),mw.burn,C)}return}
   if(w.k==='gun'&&NLAD&&nearestMob(w.rg,1))return;
   KOM.n=0;const i=harvestTarget();
-  if(i>=0){const o=O[Z.o[i]],X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+8,t=o.tl&&toolFor(o.tl);face(X-P.x,Y-P.y);P.cd=o.pk?.22:t?t.cd:.46;P.sw=P.sw0=.2;P.shot=0;P.held=t?t.id:null;hitObj(i,o,t?t.pw*(1+.5*mahl('abbau')):1,X,Y);return}
+  if(i>=0){const o=O[Z.o[i]],X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+8,t=o.tl&&toolFor(o.tl);face(X-P.x,Y-P.y);P.cd=o.pk?.22:t?t.cd:.46;P.sw=P.sw0=.2;P.shot=0;P.held=t?t.id:null;bewHack(o,t,X,Y);hitObj(i,o,t?t.pw*(1+.5*mahl('abbau')):1,X,Y);return}
   P.cd=mw.cd;P.sw=P.sw0=.2;P.shot=0;P.held=mw.id;SND.fx('swing')}
 const WOB={};
 function hitObj(i,o,pw,X,Y){const h=(Z.hp[i]??o.hp)-pw;WOB[i]=.25;hiebStaub(o,X,Y);const wood=o.tl==='axe',met=['car','barrel','ore','server'].includes(o.id);
@@ -122,7 +122,7 @@ function context(){if(sail())return{t:'Anker werfen',see:1};if(faehrt())return a
   if(S.fz&&!b){const a=P.ang||0,x=tx(P.x+Math.cos(a)*15),y=tx(P.y+Math.sin(a)*15);if(inZ(x,y)&&Z.g[idx(x,y)]===G.VOID)return{t:'Springen',j:[x*T+8,y*T+8]}}
   if(water&&salzig(wi))return{t:'Meerwasser',w:3};
   if(water)return cnt('flasche')?{t:'Auffüllen',w:2}:{t:'Trinken',w:1};return hundStreichel()}
-function interact(){const c=context();if(!c)return;if(c.au)return autoTun(c.au);if(c.pf)return pferdTun(c);if(c.hu)return hundFuettern();if(c.hs)return streicheln();if(c.le)return leutTun(c.le);if(c.hf)return huhnFangen(c.hf);if(c.w)return wasserTun(c.w);if(c.see)return ankern();if(c.an)return angeln();if(c.j)return springen(c.j);
+function interact(){const c=context();if(!c)return;if(c.au)return autoTun(c.au);if(c.pf)return pferdTun(c);if(c.hu)return hundFuettern();if(c.hs)return streicheln();if(c.le)return leutTun(c.le);if(c.hf)return huhnFangen(c.hf);if(c.w){bewStart('buck',.55,{});return wasserTun(c.w)}if(c.i!=null&&c.o&&['beet','brunnen','graben','biene','tonne','destille'].includes(c.o.use))bewStart('buck',.45,{});if(c.see)return ankern();if(c.an)return angeln();if(c.j)return springen(c.j);
   if(c.w===2){const n=cnt('flasche');take('flasche',n);add('wasser',n);SND.fx('drink');return}
   if(c.w===1){if(P.water>=98)return say('Kein Durst');P.water=Math.min(100,P.water+22);SND.fx('drink');UI.dirty=1;return}
   const{i,o}=c;
@@ -170,7 +170,7 @@ function doBuild(){if(!build)return;if(S.in&&!(S.in===2&&['torch','x'].includes(
   else if(build.id==='floss'){pay(O[OID.floss].bd);S.st.built.floss=1;bauFloss(g.x,g.y);UI.endBuild();UI.dirty=1;quest();SAVE.now(S);return}
   else if(build.id==='floor'){pay(FLOOR.bd);(S.fl=S.fl||{})[g.i]=Z.g[g.i];setGround(g.i,G.WOOD);bKlang()}
   else{const d=O[OID[build.id]];if(g.rep){pay(heilK(o,1-Z.hp[g.i]/o.hp));delete Z.hp[g.i]}else{pay(d.bd);delete Z.hp[g.i];setObj(g.i,d.id);S.st.built[d.id]=(S.st.built[d.id]||0)+1;if(d.el)stromGebaut(d,g.i);if(d.id==='stair'){landung(S.fz,g.i);say('Geh hinauf und baue oben weiter')}if(d.id==='bed'||d.id==='bed2'){P.bed=g.i;P.bedz=S.fz;P.bedw=S.wo||0;say('Hier wachst du ab jetzt auf')}if(d.id==='chest'||d.id==='regal'||d.id==='turret'||d.id==='ofen'||d.id==='stall')Z.box[g.i]=[];if(d.id==='turret')say('Öffne den Turm und lege Kugeln hinein')}bKlang()}
-  build.tx=null;if(build.id!=='x')aufstell(g.i,build.id,build.nr);UI.dirty=1;if(!build.still){quest();SAVE.now(S)}}
+  build.tx=null;P.ang=Math.atan2(Y-P.y,X-P.x);face(X-P.x,Y-P.y);bewBau();if(build.id!=='x')aufstell(g.i,build.id,build.nr);UI.dirty=1;if(!build.still){quest();SAVE.now(S)}}
 
 // ---------- Ziele ----------
 const B=k=>S.st.built[k]||0,M=k=>S.st.made[k]||0;
@@ -288,7 +288,7 @@ function update(dt){if(hitstop>0){hitstop-=dt;return}dt=lupe(dt);S.play+=dt;cons
   // Beute einsammeln
   for(const d of DR){d.l+=dt;d.wait-=dt;if((d.z||0)!==S.fz)continue;const q=hyp(P.x-d.x,P.y-d.y);if(d.wait<=0&&q<(anDeck()?70:34)){const v=90*dt;d.x+=(P.x-d.x)/(q||1)*Math.min(q,v);d.y+=(P.y-d.y)/(q||1)*Math.min(q,v);if(q<8){const n=addOnly(d.i,d.q);if(n){TX.push({x:P.x,y:Math.min(P.y-22,...TX.filter(t=>t.it&&t.l>.6).map(t=>t.y-9)),t:'+'+n+' '+I[d.i].n,c:RAR[I[d.i].r||0],l:1.3,it:1});SND.fx('pick')}d.q-=n;if(d.q>0){d.wait=2;say('Rucksack voll')}}}}DR=DR.filter(d=>d.q>0&&d.l<240);
   for(const t of TEL){t.l-=dt;if(t.l<=0&&!t.done){t.done=1;t.f()}}TEL=TEL.filter(t=>t.l>-.15);
-  for(const p of FX){p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(!p.sm)p.vy+=90*dt;p.vx*=.97}FX=FX.filter(p=>p.l>0);effektTakt(dt);gefechtTakt(dt);for(const t of TX){t.l-=dt;t.y-=dt*13}TX=TX.filter(t=>t.l>0);for(const k in WOB){WOB[k]-=dt;if(WOB[k]<=0)delete WOB[k]}
+  for(const p of FX){p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(!p.sm)p.vy+=90*dt;p.vx*=.97}FX=FX.filter(p=>p.l>0);effektTakt(dt);gefechtTakt(dt);bewegTakt(dt);for(const t of TX){t.l-=dt;t.y-=dt*13}TX=TX.filter(t=>t.l>0);for(const k in WOB){WOB[k]-=dt;if(WOB[k]<=0)delete WOB[k]}
   shake=Math.max(0,shake-dt*22);flash=Math.max(0,flash-dt*1.4);
   // Natur wächst nach
   reT+=dt;if(reT>3&&!S.in)onZ(S.over,()=>{reT=0;Z.gone=Z.gone.filter(([i,id,t])=>{if(S.t<t)return true;const x=i%Z.w,y=i/Z.w|0;if(hyp(x*T-P.x,y*T-P.y)<260)return true;for(let b=-3;b<4;b++)for(let a=-3;a<4;a++){const o=objAt(x+a,y+b);if(o&&o.st)return true}if(S.fl&&S.fl[i]!=null)return true;if(!Z.o[i])Z.o[i]=OID[id];return false})});
@@ -420,7 +420,7 @@ const heilK=(o,q0,q=q0*(tal(10,0)?.5:1))=>Object.fromEntries(Object.entries((o.o
 function schaden(){if(S.in)return null;let b=null,bd=38;const X=tx(P.x),Y=tx(P.y),a=P.ang||0;for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){if(!inZ(x,y))continue;const i=idx(x,y),o=O[Z.o[i]];if(!o||!o.st||Z.hp[i]==null||Z.hp[i]>=o.hp*.97)continue;const dx=x*T+8-P.x,dy=y*T+8-P.y,d=hyp(dx,dy),w=d-(dx*Math.cos(a)+dy*Math.sin(a))/(d||1)*7;if(d<38&&w<bd){bd=w;b={i,o,q:Z.hp[i]/o.hp}}}return b}
 // Ein Hammerschlag heilt ein Drittel. Gedrückt halten arbeitet weiter, auch mitten im Angriff.
 function flicken(){if(P.fixT>S.play||P.roll>0)return;const s=schaden();if(!s){IN.fix=false;if(IN.fixN){IN.fixN=0;staerker()}return}IN.fixN=0;P.fixT=S.play+.42;const teil=Math.min(1-s.q,.34),c=heilK(s.o,teil);if(!can(c)){SND.fx('no');say('Zum Reparieren fehlt '+fehltT(c));IN.fix=false;return}
-  pay(c);const X=(s.i%Z.w)*T+8,Y=(s.i/Z.w|0)*T+4,h=Z.hp[s.i]+s.o.hp*.34;if(h>=s.o.hp*.97)delete Z.hp[s.i];else Z.hp[s.i]=h;P.ang=Math.atan2(Y-P.y,X-P.x);WOB[s.i]=.16;SND.fx(s.o.id==='wall3'||s.o.id==='turret'?'metal':s.o.id==='wall2'?'stone':'wood');burst(X,Y,['#ffe9b0','#c9b796','#ffffff'],7,55);S.st.fix=(S.st.fix||0)+1;UI.dirty=1}
+  pay(c);const X=(s.i%Z.w)*T+8,Y=(s.i/Z.w|0)*T+4,h=Z.hp[s.i]+s.o.hp*.34;if(h>=s.o.hp*.97)delete Z.hp[s.i];else Z.hp[s.i]=h;P.ang=Math.atan2(Y-P.y,X-P.x);face(X-P.x,Y-P.y);bewBau();WOB[s.i]=.16;SND.fx(s.o.id==='wall3'||s.o.id==='turret'?'metal':s.o.id==='wall2'?'stone':'wood');burst(X,Y,['#ffe9b0','#c9b796','#ffffff'],7,55);S.st.fix=(S.st.fix||0)+1;UI.dirty=1}
 // Alles in der Nähe auf einmal, über alle Etagen
 function schadenListe(){const l=[];if(S.in)return l;for(const z of[S.over,...(S.ups||[])])for(const k in z.hp){const i=+k,o=O[z.o[i]];if(!o||!o.st||z.hp[i]>=o.hp*.97)continue;if(hyp((i%z.w)*T+8-P.x,(i/z.w|0)*T+8-P.y)<260)l.push({z,i,o,q:z.hp[i]/o.hp})}return l.sort((a,b)=>a.q-b.q)}
 function schadenKosten(l){const c={};for(const s of l){const k=heilK(s.o,1-s.q);for(const m in k)c[m]=(c[m]||0)+k[m]}return c}

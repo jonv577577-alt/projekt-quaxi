@@ -22,10 +22,11 @@ function haltMob(e,t){let m=HALT.get(e);if(!m)HALT.set(e,m={w:0,s:-9,v:Math.rand
 const PH={r:0,b:2,u:0};
 function haltSpieler(t){const h={x:0,y:0},sx=seite(P.dir),c=Math.cos(P.ang||0),s=Math.sin(P.ang||0);
   if(P.fl>0){h.x=Math.abs(P.kx)>12?Math.sign(P.kx)*2:0;h.y=1}
+  else if(bewHalt(h));
   else if(P.sw>0&&P.shot){if(P.sw/(P.sw0||.2)>.5){h.x=-Math.round(c*1.4);h.y=s<-.6?1:0}}
   else if(P.sw>0){const q=1-P.sw/(P.sw0||.2);h.x=Math.round(c*(q<.25?-1:q<.8?2.4:1));h.y=q>=.25&&s>.4?2:q>=.25?1:0}
   else if(P.mov&&P.tm>.75)h.x=sx;
-  if(P.mov||P.sw>0||P.fl>0||P.roll>0||build)PH.r=t;return h}
+  if(P.mov||P.sw>0||P.fl>0||P.roll>0||build||BEW||NLAD)PH.r=t;return h}
 // Augen zu: Weiß und Pupillen werden Haut, darunter bleibt ein dunkler Lidstrich. Verdeckt eine Maske die Augen, passiert nichts.
 const LIDER=new WeakMap(),AUGEN={0:[[11,12],[15,16]],2:[[17,18]],3:[[9,10]]};
 function lider(s,d){let c=LIDER.get(s);if(c!==undefined)return c;c=null;const A=AUGEN[d];if(A&&s.width===28&&s.height===39){const lies=q=>q.getContext('2d').getImageData(0,0,28,16).data,a=lies(s),b=lies(CH.p0[d][0]);
