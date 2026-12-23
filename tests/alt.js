@@ -10,7 +10,7 @@ const ok=(t,v,x='')=>console.log((v?'ok   ':'FEHL ')+t+' '+x);
 const r=await q.evaluate(()=>{spawner=()=>{};E=[];return{holz:cnt('holz'),q:S.q,n:Q[S.q][0],zd:S.zd||[],k:Z.box[idx(77,84)],w:Z.o[idx(80,81)]===OID.wall2,fz:S.fz}});ok('Alter Stand geladen',r.holz===a.holz&&(r.q===a.q||(!a.alt.includes(r.n)&&a.alt.slice(0,a.q).every(n=>r.zd.includes(n))))&&r.k&&r.k[0].q===9&&r.w&&r.fz===0,JSON.stringify({...a,alt:0})+JSON.stringify({...r,zd:r.zd.length}));
 const bau=async id=>{await q.evaluate(()=>UI.open('build'));await q.tap(`[data-a="build:${id}"]`);await q.waitForTimeout(150)};
 await bau('stair');await q.evaluate(()=>{P.ang=0});await q.waitForTimeout(150);await q.screenshot({path:path.join(OUT,'bau1.png')});
-const tapPut=async()=>{await q.tap('#bgo');await q.waitForTimeout(200)};
+const tapPut=async()=>{await q.evaluate(()=>doBuild());await q.waitForTimeout(200)};
 await tapPut();const st=await q.evaluate(()=>Z.o.indexOf(OID.stair));ok('Treppe gesetzt',st>=0);await q.tap('#bx');await q.waitForTimeout(200);
 await q.evaluate(i=>{P.x=(i%Z.w)*16-8;P.y=(i/Z.w|0)*16+8;P.ang=0},st);await q.waitForTimeout(200);ok('Knopf Hinauf',await q.evaluate(()=>context()?.t==='Hinauf'));await q.evaluate(()=>interact());await q.waitForTimeout(400);ok('Oben',await q.evaluate(()=>S.fz===1));
 await bau('floor');const n0=await q.evaluate(()=>Z.g.filter(v=>v===G.WOOD).length);await q.evaluate(()=>{for(const a of[0,1.57,3.14,-1.57]){P.ang=a;const g=ghost();if(g&&g.ok)return}P.y+=14;for(const a of[1.57,0,3.14]){P.ang=a;if(ghost()?.ok)return}});await q.waitForTimeout(150);await q.screenshot({path:path.join(OUT,'bau2.png')});await tapPut();ok('Boden oben gesetzt',await q.evaluate(n=>Z.g.filter(v=>v===G.WOOD).length===n+1,n0));

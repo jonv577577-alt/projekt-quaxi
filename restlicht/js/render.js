@@ -20,7 +20,7 @@ const REN={cv:null,x:null,lc:null,ch:new Map(),q:new Set(),cx:0,cy:0,map:null,t:
   spar:0,sm:{d:.016,c:3,t:0,ok:0,auf:0},
   tempo(dt,ms){const m=this.sm;if(dt>.25||paused)return;m.d+=(dt-m.d)*.04;m.c+=(ms-m.c)*.04;const eng=(m.d>.0205&&m.c>7)||m.c>13;if(eng){m.ok=0;if((m.t+=dt)>1.5&&this.spar<2){this.spar++;m.t=0;m.auf=this.t}}else{m.t=0;if(this.spar&&m.d<.0175&&m.c<4){if((m.ok+=dt)>40){this.spar--;m.ok=0}}else m.ok=0}},
   draw(dt){const t0=performance.now();this.bildN=(this.bildN||0)+1;this.t+=dt;const X=this.x,vw=this.vw,vh=this.vh;
-    if(!dead){const eb=endNah(),tx=P.x+(P.mov?IN.x*14:0)+(eb?clamp((eb.x-P.x)*.4,-vw*.17,vw*.17):0),ty=P.y-6+(P.mov?IN.y*14:0)+(eb?clamp((eb.y-34-P.y)*.45,-vh*(vw>vh?.14:.19),vh*.12):0);if(this.snap){this.cx=P.x;this.cy=P.y;this.snap=0}const k=1-Math.pow(.002,dt);this.cx+=(tx-this.cx)*k;this.cy+=(ty-this.cy)*k}
+    if(!dead){const eb=endNah(),bq=build?(vw>vh?1:2):0,tx=P.x+(bq===1?vw*.16:0)+(P.mov?IN.x*14:0)+(eb?clamp((eb.x-P.x)*.4,-vw*.17,vw*.17):0),ty=P.y-6+(bq===1?vh*.06:bq===2?vh*.09:0)+(P.mov?IN.y*14:0)+(eb?clamp((eb.y-34-P.y)*.45,-vh*(vw>vh?.14:.19),vh*.12):0);if(this.snap){this.cx=P.x;this.cy=P.y;this.snap=0}const k=1-Math.pow(.002,dt);this.cx+=(tx-this.cx)*k;this.cy+=(ty-this.cy)*k}
     let fx=this.cx-vw/2,fy=this.cy-vh/2;if(shake>0){fx+=(Math.random()-.5)*shake;fy+=(Math.random()-.5)*shake}
     const ox=Math.floor(fx),oy=Math.floor(fy);this.ox=fx;this.oy=fy;this.lift*=Math.pow(.004,dt);if(Math.abs(this.lift)<.5)this.lift=0;const me=S.in?0:S.fz||0,CZ=Z,o1=oy-Math.round(this.lift);this.cv.style.transform=`translate(${-(fx-ox)*this.s/this.d}px,${-(fy-oy)*this.s/this.d}px)`;
     X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation='source-over';X.fillStyle=Z.lvl?'#0b0c10':'#22506c';X.fillRect(0,0,vw,vh);
@@ -51,7 +51,7 @@ const REN={cv:null,x:null,lc:null,ch:new Map(),q:new Set(),cx:0,cy:0,map:null,t:
     this.air(X,ox,oy);weltLuft(X,ox,oy,dt);malKleintier(X,ox,oy,dt);malDrill(X,ox,oy,dt);
     // Lichtstimmung
     this.light(ox,oy);weltHimmel(X,ox,oy,dt);malWarn(X,ox,oy);malStrahl(X,ox,oy);malWetter(X,ox,oy);malNebel(X,ox,oy);malStrom(X,ox,oy);this.after(X,ox,oy,dt);
-    if(build&&!S.in){const g=ghost();if(g){const x=g.x*16-ox,y=g.y*16-oy;X.fillStyle=g.ok?'rgba(150,240,150,.35)':'rgba(240,90,70,.4)';X.fillRect(x,y,16,16);if(build.id==='floss'){if(g.ok||S.raft==null&&!g.why){X.globalAlpha=.75;X.drawImage(SP.floss[0],x-17,y-17);X.globalAlpha=1}}else if(build.id!=='x'&&build.id!=='floor'){X.globalAlpha=.75;const s=SP[build.id][0];X.drawImage(s,x+8-(s.width>>1),y+16-s.height+(O[OID[build.id]].wall?0:2));X.globalAlpha=1}X.strokeStyle=g.ok?'#b8ffb0':'#ff8a70';X.lineWidth=1;X.strokeRect(x+.5,y+.5,15,15);this.g=g}}
+    malPlan(X,ox,oy);malPop(X,ox,oy);
     // Zahlen
     X.font='11px "Jersey 15",sans-serif';X.textAlign='center';for(const t of TX){const a=clamp(t.l*2,0,1);X.globalAlpha=a;const x=Math.round(t.x-ox),y=Math.round(t.y-oy);X.fillStyle='#15141a';for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])X.fillText(t.t,x+a,y+b);X.fillStyle=t.c;X.fillText(t.t,x,y)}X.globalAlpha=1;
     const lo=P.hp<30&&!dead?.18+.1*Math.sin(this.t*5):0,v=Math.max(flash*.6,lo);if(v>0){X.fillStyle=`rgba(170,24,20,${v})`;const b=9;X.fillRect(0,0,vw,b);X.fillRect(0,vh-b,vw,b);X.fillRect(0,b,b,vh-2*b);X.fillRect(vw-b,b,b,vh-2*b);X.globalAlpha=.4;X.fillRect(b,b,vw-2*b,5);X.fillRect(b,vh-b-5,vw-2*b,5);X.globalAlpha=1}
