@@ -216,6 +216,7 @@ const BUILDS=BGRUPPEN.flatMap(g=>g[1]);
 const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter. Auf dem Wasser: vergrößert dein Floß.'};
 
 const LOOT={
+  waffk:[2,3,[['kugel',14,26,5],['granate',1,3,3],['pulver',4,8,3],['metall',5,10,3],['teile',2,4,3],['molo',1,3,2],['mp',1,1,.8],['gewehr',1,1,.6],['karab',1,1,.4],['platten',1,1,.4],['visier',1,1,.6],['lauf',1,1,.6],['schnell',1,1,.6],['daempf',1,1,.5]]],
   panzer:[5,6,[['granate',3,6,5],['metall',18,30,5],['teile',5,9,5],['kugel',25,45,4],['titan',5,9,3],['medkit',2,3,3],['spreng',1,2,2],['karab',1,1,1.2],['gewehr',1,1,1],['platten',1,1,1.2],['lauf',1,1,1],['schnell',1,1,1]]],
   fund:[2,3,[['skarte',1,1,.55],['dose',1,2,4],['stoff',2,5,4],['schrott',3,8,5],['wasser',1,1,2.5],['verband',1,2,3],['pfeil',4,9,2],['leder',1,3,2],['pulver',1,3,2],['kugel',3,8,1.6],['jod',1,1,1],['benzin',1,1,.7],['molo',1,1,.8],['krach',1,1,.8],['muetze',1,1,.5],['bauh',1,1,.4],['teile',1,1,.8],['saat',2,4,1]]],
   schatz:[5,6,[['gold',4,9,5],['teile',3,6,4],['kugel',16,30,4],['medkit',1,3,4],['metall',8,16,4],['schrott',14,26,4],['granate',2,3,2.5],['titan',3,6,2],['adren',1,2,2],['spreng',1,1,1],['visier',1,1,.8],['schnell',1,1,.7],['gewehr',1,1,.8],['mp',1,1,.7],['karab',1,1,.5],['platten',1,1,.45],['glut',1,1,.25],['blutaxt',1,1,.2]]],
@@ -350,6 +351,14 @@ ob('strahlf',{n:'Strahlendes Fass',so:1,inn:3,lt:[46,'#8fe05a'],pulse:1});
 ob('kuehlturm',{n:'Kühlturm',so:1,big:1});
 ob('labor',{n:'Laborschrank',so:1,inn:1,box:'labor'});
 ob('stahlt',{n:'Stahltresor',so:1,inn:0,use:'tresor',lt:[34,'#ff5a4a'],pulse:1});
+ob('wktor',{n:'Waffenkammer',so:1,wall:1,opq:1,use:'wktor'});
+ob('wschrank',{n:'Waffenschrank',so:1,inn:1,box:'waffk',once:1});
+ob('pult',{n:'Schaltpult',so:1,inn:1,use:'pult',lt:[60,'#8affc0']});
+ob('wgesch',{n:'Wachgeschütz',so:1,inn:3,hp:16,tl:'pick',dr:[['teile',1,3],['schrott',4,8]],lt:[26,'#ff5a4a']});
+ob('duese',{n:'Flammendüse',flat:1});
+ob('leck',{n:'Gasleitung',flat:1});
+ob('etagb',{n:'Etagenbett',so:1,inn:1,hp:6,tl:'axe',dr:[['stoff',2,4],['holz',1,3]]});
+ob('probe',{n:'Probenbehälter',so:1,inn:2,hp:4,tl:'pick',dr:[['flasche',1,2],['schrott',1,3]],lt:[44,'#6dffa0']});
 ob('pzwrack',{n:'Panzerwrack',so:1,inn:0,big:1,box:'panzer',once:1});
 ob('stahlo',{n:'Aufgesprengter Tresor',so:1,inn:0,box:'stahl',once:1});
 // Strom

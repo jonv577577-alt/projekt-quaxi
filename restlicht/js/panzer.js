@@ -40,7 +40,7 @@ function pzAI(e,dt,dx,dy,d){e.fl=Math.max(0,e.fl-dt);e.kx=e.ky=0;const p=pzPoi()
   for(const o of E)if(o!==e&&o.hp>0&&!o.m.big&&(e.v||0)>20&&o.z===e.z&&hyp(o.x-e.x,o.y-e.y)<16+o.m.r&&!(o.ut>S.play)){o.ut=S.play+.6;hurtMob(o,60,Math.cos(e.ha)*90,Math.sin(e.ha)*90)}
   let steh=0;
   // Maschinengewehr: Salve
-  if(e.salv>0){steh=1;e.st2-=dt;if(e.st2<=0){e.st2=.11;e.salv--;const a=e.ta+(Math.random()-.5)*.2,x=e.x+Math.cos(e.ta)*24,y=e.y-12+Math.sin(e.ta)*20;SH.push({z:0,b:1,pz:1,x,y,vx:Math.cos(a)*210,vy:Math.sin(a)*210,d:Math.round(e.dmg*.32),l:1.15});LTS.push({x,y,r:70,l:.06,c:'#ffd98a'});SND.fx('tur')}}
+  if(e.salv>0){steh=1;e.st2-=dt;if(e.st2<=0){e.st2=.11;e.salv--;const a=e.ta+(Math.random()-.5)*.2,x=e.x+Math.cos(e.ta)*24,y=e.y-12+Math.sin(e.ta)*20;SH.push({z:0,b:1,wer:pzWer,x,y,vx:Math.cos(a)*210,vy:Math.sin(a)*210,d:Math.round(e.dmg*.32),l:1.15});LTS.push({x,y,r:70,l:.06,c:'#ffd98a'});SND.fx('tur')}}
   // Kanone: der Einschlag wird am Boden angezeigt
   if(e.lad>0){steh=1;e.lad-=dt;if(e.lad<=0){const x=e.x+Math.cos(e.ta)*26,y=e.y-12+Math.sin(e.ta)*22;SND.fx('slam');SND.fx('shot');shake=Math.max(shake,5);LTS.push({x,y,r:130,l:.12,c:'#ffd98a'});for(let k=0;k<14;k++)part(x,y,['#ffe08a','#c9c4bb','#77737a'][k%3],60,.6)}}
   if(e.on&&!e.salv&&!(e.lad>0)&&e.ziel&&(e.nx-=dt*(kr?1.35:1))<=0&&(see||S.play-e.seh<2.5)){e.sn=(e.sn||0)+1;
