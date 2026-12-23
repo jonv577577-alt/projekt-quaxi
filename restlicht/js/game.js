@@ -237,7 +237,7 @@ function spawner(dt){if(sail()&&!E.length)return;spT-=dt;if(spT>0||S.in)return;s
   for(const e of E)if(!e.m.sea&&(hyp(e.x-P.x,e.y-P.y)>330||(!ni&&frac()>.24&&frac()<.3&&!e.m.prey&&!poi)))e.gone=1;
   const pos=()=>{for(let t=0;t<14;t++){const a=Math.random()*TAU,r=175+Math.random()*70,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(inZ(tx(x),tx(y))&&!boxHit(x,y,6)&&!lit(x,y)&&!(S.fl&&S.fl[idx(tx(x),tx(y))]!=null))return[x,y]}};
   if(mon<max){const p=pos();if(p){const r=Math.random();if(poi&&poi.k==='camp'||d>=3)kind=r<.5?'schlurf':r<.8?'renner':'speier';else if(d>=2||poi)kind=r<.75?'schlurf':'renner';if(d>=4&&ni&&!E.some(e=>e.k==='brecher')&&r<(bl?.5:.22))kind='brecher';const e=spawn(kind,...p);if(ni)e.st='chase'}}
-  if(bl&&frac()>.86&&S.kolN!==nightNo()&&!E.some(e=>e.k==='koloss')){const p=pos();if(p){const e=spawn('koloss',...p);e.on=1;e.st='chase';UI.big('Der Koloss','Weiche den roten Flächen aus');SND.fx('roar');shake=8}}
+  if(bl&&frac()>.86&&S.kolN!==nightNo()&&!E.some(e=>e.k==='koloss')){const p=pos();if(p){const e=spawn('koloss',...p);e.on=1;e.st='chase';UI.big('Der Koloss','Triff ihn hart, während er ausholt');SND.fx('roar');shake=8}}
   if(d>=2&&!E.some(e=>e.k==='wolf')&&Z.g[idx(X,Y)]===G.FOREST&&Math.random()<(ni?.16:.07)){const p=pos();if(p){SND.fx('howl');for(let k=0;k<3;k++){const x=p[0]+k*9-9,y=p[1]+(k%2)*8;if(!boxHit(x,y,5))spawn('wolf',x,y).st='chase'}}}
   if(ha<3&&Math.random()<.3){const p=pos();if(p&&[G.GRASS,G.FOREST].includes(Z.g[idx(tx(p[0]),tx(p[1]))]))spawn(Math.random()<.4?'hirsch':'hase',...p)}}
 
@@ -268,7 +268,7 @@ function mobAI(e,dt){if(e.hp<=0)return;if(e.k==='hai')return haiAI(e,dt);e.fl=Ma
 function wander(e,dt){e.wt-=dt;if(e.wt<=0){e.wt=1+Math.random()*2.5;if(Math.random()<.5){e.wx=e.wy=0}else{const a=Math.random()*TAU;e.wx=Math.cos(a);e.wy=Math.sin(a)}}e.wx=e.wx||0;e.wy=e.wy||0}
 // Pro Feld zählt nur ein Schlag je Takt: Eine Meute reißt eine Wand nicht in Sekunden ein. Spätere Nächte schlagen schneller.
 const HITT={};
-function hitStruct(e){const i=e.sti,o=O[Z.o[i]];if(!o||!o.st)return;let dm=e.dmg*(lit(e.x,e.y)?.3:.7);if(e.m.wall){dm=e.dmg*e.m.wall*(o.id==='wall3'?.55:1);shake=Math.max(shake,4)}else if((HITT[i]||0)>S.play&&HITT[i]<S.play+2)dm=0;else HITT[i]=S.play+Math.max(.35,.85-dayNo()*.05);
+function hitStruct(e){const i=e.sti,o=O[Z.o[i]];if(!o||!o.st)return;let dm=e.dmg*(lit(e.x,e.y)?.3:.7);if(e.m.wall){dm=e.dmg*e.m.wall*(o.id==='wall3'?.55:o.id==='wall2'?.8:1)*(lit(e.x,e.y)?.6:1);shake=Math.max(shake,4)}else if((HITT[i]||0)>S.play&&HITT[i]<S.play+2)dm=0;else HITT[i]=S.play+Math.max(.35,.85-dayNo()*.05);
   if(o.use==='door'&&[i-1,i+1,i-Z.w,i+Z.w].some(j=>Z.o[j]===OID.wall2||Z.o[j]===OID.wall3))dm*=.4;const h=(Z.hp[i]??o.hp)-dm;WOB[i]=.2;SND.fx(e.m.wall?'slam':o.id==='wall3'?'metal':o.id==='wall2'?'stone':'wood');const X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+4;burst(X,Y,['#ad7f52','#7d5535'],5,40);if(h<=0){delete Z.hp[i];const l=Z.box[i];if(l)for(const q of l)DR.push({i:q.i,q:q.q,z:e.z||0,x:X,y:Y,l:-600,wait:1});delete Z.box[i];weg(i);SND.fx('fall')}else Z.hp[i]=h}
 function bossAI(e,dt,dx,dy,d){const R=Z.bossRoom,inR=P.x>R[0]*T-8&&P.x<(R[0]+R[2])*T+8&&P.y>R[1]*T-8&&P.y<(R[1]+R[3])*T+8;
   if(!e.on){if(inR&&!dead){e.on=1;SND.fx('roar');shake=8;UI.big('Der Wärter','Weiche den roten Flächen aus')}return}if(!inR||dead){e.wu=e.dash=0;e.next=Math.max(e.next||0,1);const hx=(R[0]+R[2]/2)*T-e.x,hy=(R[1]+4)*T-e.y,l=hyp(hx,hy);e.mv=l>6;if(l>6)move(e,hx/l*40*dt,hy/l*40*dt,10,1);e.away=(e.away||0)+dt;if(e.away>8){e.hp=Math.min(e.max,e.hp+dt*20)}return}e.away=0;
@@ -300,15 +300,15 @@ const frei=(ax,ay,bx,by)=>{const n=Math.ceil(hyp(bx-ax,by-ay)/7);for(let i=1;i<n
 function kolossTot(e){S.st.kol=(S.st.kol||0)+1;S.kolN=nightNo();shake=14;SND.fx('quest');UI.big('Der Koloss ist gefallen','Hol dir seine Beute');for(let k=0;k<40;k++)part(e.x,e.y-14,['#ff7a2e','#ffd24a','#7a3a38'][k%3],110,1);
   const r=Math.random();drop('schrott',18+Math.floor(Math.random()*12),e.x,e.y);drop('kugel',20,e.x,e.y);drop('medkit',1,e.x,e.y);drop(!S.st.blut?(S.st.blut=1,'blutaxt'):r<.3?'blutaxt':r<.5?'gewehr':r<.7?'mp':r<.85?'donner':'waechter',1,e.x,e.y);SAVE.now(S)}
 function trample(e){const X=tx(e.x),Y=tx(e.y);for(let y=Y-1;y<=Y+1;y++)for(let x=X-1;x<=X+1;x++){const o=objAt(x,y);if(!o||o.st||!o.dr||!o.so)continue;if(hyp(x*T+8-e.x,y*T+8-e.y)>19)continue;const i=idx(x,y);fell(i,o,e.x);delete Z.hp[i];Z.gone.push([i,o.id,+(S.t+(o.re||2)).toFixed(2)]);setObj(i,0);burst(x*T+8,y*T+4,['#ad7f52','#50773a','#848a92'],10,60);SND.fx('fall')}}
-function smash(x,y,r,dm){const X=tx(x),Y=tx(y),n=Math.ceil(r/T);for(let b=Y-n;b<=Y+n;b++)for(let a=X-n;a<=X+n;a++){const o=objAt(a,b);if(o&&o.st&&hyp(a*T+8-x,b*T+8-y)<r)hitStruct({sti:idx(a,b),dmg:dm,x,y,m:{wall:1}})}}
+function smash(x,y,r,dm){const X=tx(x),Y=tx(y),n=Math.ceil(r/T);for(let b=Y-n;b<=Y+n;b++)for(let a=X-n;a<=X+n;a++){const o=objAt(a,b);if(o&&o.st&&hyp(a*T+8-x,b*T+8-y)<r)hitStruct({sti:idx(a,b),dmg:dm*(hyp(a*T+8-x,b*T+8-y)<26?1:.35),x,y,m:{wall:1}})}}
 function kolossAI(e,dt,dx,dy,d){const wer=e.k==='koloss'?'der Koloss':'der Aschefürst';
   if(e.k==='koloss'&&!isNight()){e.gone=1;UI.big('Der Koloss zieht ab','Er kommt wieder');return}
   if(dead){e.mv=0;return}trample(e);
-  if(e.dash>0){e.dash-=dt;const x0=e.x,y0=e.y;move(e,e.dx*215*dt,e.dy*215*dt,6,1);part(e.x,e.y+4,'#8b7a5c',30);if(d<22)hurt(e.dmg,e.x,e.y,wer);if(hyp(e.x-x0,e.y-y0)<215*dt*.4){e.dash=0;e.stun=1.5;shake=11;SND.fx('slam');smash(e.x+e.dx*14,e.y+e.dy*14,24,420)}return}
-  if(e.stun>0){e.stun-=dt;e.mv=0;return}if(e.wu>0){e.wu-=dt;e.mv=0;return}
-  const rage=e.hp<e.max*.45;e.next=(e.next??1.5)-dt*(rage?1.4:1);const f=flowDir(e),bl=f&&f.st>=0&&hyp(f.x,f.y)<26;
-  if(e.next<=0&&(d<60||bl)){e.next=2.4;e.wu=.95;const x=e.x,y=e.y;TEL.push({k:'circ',x,y,r:54,l:.9,max:.9,f(){if(e.hp<=0||e.gone)return;SND.fx('slam');shake=12;for(let i=0;i<30;i++)part(x+Math.cos(i)*36,y+Math.sin(i)*32,i%3?'#8a8478':'#ff7a2e',80);smash(x,y,46,300);if(hyp(P.x-x,P.y-y)<57)hurt(e.dmg*1.2,x,y,wer)}});return}
-  if(e.next<=0&&d<230){e.next=2.6;const a=Math.atan2(dy,dx);e.dx=Math.cos(a);e.dy=Math.sin(a);e.wu=.85;TEL.push({k:'line',x:e.x,y:e.y,a,len:180,w:26,l:.85,max:.85,f(){if(e.hp>0&&!e.gone)e.dash=.85}});return}
+  if(e.dash>0){e.dash-=dt;const x0=e.x,y0=e.y;move(e,e.dx*215*dt,e.dy*215*dt,6,1);part(e.x,e.y+4,'#8b7a5c',30);if(d<22)hurt(e.dmg,e.x,e.y,wer);if(hyp(e.x-x0,e.y-y0)<215*dt*.4){e.dash=0;e.stun=1.5;shake=11;SND.fx('slam');smash(e.x+e.dx*14,e.y+e.dy*14,24,170)}return}
+  if(e.stun>0){e.stun-=dt;e.mv=0;return}if(e.wu>0){e.wu-=dt;e.mv=0;if(e.k==='koloss'&&e.wh-e.hp>70){e.wu=0;e.stun=1.6;e.next=2;for(const t of TEL)if(t.e===e){t.done=1;t.l=-1}num(e.x,e.y-50,'Aus dem Tritt!','#ffcf5a');SND.fx('slam')}return}
+  e.wh=e.hp;const rage=e.hp<e.max*.45;e.next=(e.next??1.5)-dt*(rage?1.4:1);const f=flowDir(e),bl=f&&f.st>=0&&hyp(f.x,f.y)<26;
+  if(e.next<=0&&(d<60||bl)){e.next=2.4;e.wu=.95;const x=e.x,y=e.y;TEL.push({e,k:'circ',x,y,r:54,l:.9,max:.9,f(){if(e.hp<=0||e.gone)return;SND.fx('slam');shake=12;for(let i=0;i<30;i++)part(x+Math.cos(i)*36,y+Math.sin(i)*32,i%3?'#8a8478':'#ff7a2e',80);smash(x,y,46,110);if(hyp(P.x-x,P.y-y)<57)hurt(e.dmg*1.2,x,y,wer)}});return}
+  if(e.next<=0&&d<230){e.next=2.6;const a=Math.atan2(dy,dx);e.dx=Math.cos(a);e.dy=Math.sin(a);e.wu=.85;TEL.push({e,k:'line',x:e.x,y:e.y,a,len:180,w:26,l:.85,max:.85,f(){if(e.hp>0&&!e.gone)e.dash=.85}});return}
   let vx=dx/d,vy=dy/d;if(f&&d>50){const l=hyp(f.x,f.y)||1;vx=f.x/l;vy=f.y/l}if(d>24&&!bl){const v=e.m.sp*(rage?1.35:1);move(e,vx*v*dt,vy*v*dt,6,1);e.mv=1;e.an+=dt*4.5}else e.mv=0;e.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?2:3):dy>0?0:1}
 
 // ---------- Etagen ----------
