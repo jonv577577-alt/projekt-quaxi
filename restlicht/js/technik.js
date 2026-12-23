@@ -24,7 +24,7 @@ function nachbau(){if(S.wo||!S.over||S.over.kw)return;const z=S.over,W=z.w,r=RNG
   for(const[a,b]of[[2,4],[-6,4],[5,5],[-1,6],[3,-6]])put(a,b,'strahlf');for(const[a,b]of[[-7,6],[7,6],[1,-7]])put(a,b,'mil');put(-3,4,'car');put(5,7,'barrel');put(-5,6,'sandbag');put(-4,6,'sandbag');put(0,3,'sign');
   z.poi.push({k:'kraft',x:X,y:Y,r:11,n:'Kraftwerk'})}
 // Neue Ziele kommen vor dem Meer. Wer schon weiter ist, springt einmal zurück, und Erledigtes wird still übersprungen.
-function zielUmzug(){if((S.qv||0)>=2)return;if(S.q>12||(S.qv===1&&S.q>=12)){S.q=12;while(S.q<Q.length){const[a,b]=Q[S.q][1]();if(a<b)break;S.q++}}S.qv=2}
+function zielUmzug(){if((S.qv||0)>=3)return;if(S.q>12||(S.qv>=1&&S.q>=12)){S.q=12;while(S.q<Q.length){const[a,b]=Q[S.q][1]();if(a<b)break;S.q++}}S.qv=3}
 
 // ---------- Strahlung ----------
 let radT=0;
@@ -47,7 +47,7 @@ function erforsche(r){if(!station(3))return UI.toast('Dafür brauchst du die Wer
 
 // ---------- Verwerter ----------
 const KEINWERT=['axt','hacke','keule','speer'];
-function wert(id){if(KEINWERT.includes(id))return{schrott:1};const r=REC.find(r=>r.o===id),w={};if(r){for(const k in r.c)if(['schrott','metall','titan','leder','stoff','obsidian'].includes(k)){const n=Math.floor(r.c[k]*.6);if(n)w[k]=n}}else{const s=I[id].r||0;w.schrott=8+s*8;if(s>1)w.metall=s*3}if(!Object.keys(w).length)w.schrott=2;return w}
+function wert(id){if(KEINWERT.includes(id))return{schrott:1};const r=REC.find(r=>r.o===id),w={};if(r){for(const k in r.c)if(['schrott','metall','titan','leder','stoff','obsidian'].includes(k)){const n=Math.floor(r.c[k]*.6);if(n)w[k]=n}}else{const s=I[id].r||0;w.schrott=8+s*8;if(s>1)w.metall=s*3;if(s&&I[id].k==='gun')w.teile=s}if(!Object.keys(w).length)w.schrott=2;return w}
 const verwertbar=()=>P.inv.map((e,s)=>({e,s})).filter(({e})=>e&&['wep','gun','tool','arm'].includes(I[e.i].k));
 function verwHTML(){const l=verwertbar();return UI.head('Verwerter')+'<div class="list"><p>Zerlegt Waffen, Werkzeug und Rüstung in Rohstoffe.</p>'+(l.length?l.map(({e,s})=>`<button class="rec" data-a="verw:${s}" style="--r:${RAR[I[e.i].r||0]}">${pic(e.i,'l')}<span><b>${I[e.i].n}</b><small>Zerlegen gibt:</small></span><span class="cost">${Object.entries(wert(e.i)).map(([k,n])=>`<em>${pic(k)}${n}</em>`).join('')}</span></button>`).join(''):'<p>Du hast nichts zum Zerlegen dabei.</p>')+'</div>'}
 function verwerte(s){const e=P.inv[s];if(!e||!['wep','gun','tool','arm'].includes(I[e.i].k))return;const w=wert(e.i);if(--e.q<=0)P.inv[s]=null;for(const k in w)add(k,w[k]);SND.fx('metal');UI.toast(I[e.i].n+' zerlegt');SAVE.now(S)}

@@ -140,7 +140,7 @@ function makeObjects(){
   SP.riss=[7,13,22].map((n,k)=>{const c=cv(16,36);for(let i=0;i<n;i++){let x=hash(i,k,31)*15|0,y=2+(hash(i,k,32)*31|0);for(let j=0;j<3+k*2;j++){R(c,x,y,1,1,'rgba(12,10,16,.82)');R(c,x+1,y+1,1,1,'rgba(255,240,215,.16)');x+=(hash(i,j,33+k)*3|0)-1;y+=hash(i,j,36+k)<.7?1:0}}if(k===2)for(const[x,y,w,h]of[[2,16,4,3],[9,24,5,4],[10,3,4,3]]){R(c,x,y,w,h,'rgba(10,8,14,.85)');R(c,x,y+h,w,1,'rgba(255,240,215,.2)')}return c});
   SP.turret=[(()=>{const c=cv(22,28);line(c,11,16,5,25,'#5d6570',2);line(c,11,16,17,25,'#454c55',2);line(c,11,16,11,26,'#7d8793',2);R(c,6,8,10,8,'#5f7044');R(c,6,8,10,2,'#8b9c60');R(c,8,11,3,2,'#ff5a4a');R(c,14,10,7,2,'#8b9198');R(c,14,13,6,1,'#5d6570');R(c,5,14,4,4,'#c98438');return withShadow(outline(c),7,2)})()];
   SP.drop=[(()=>{const c=cv(26,26);R(c,4,10,18,12,'#b0562c');R(c,4,10,18,2,'#e07f45');R(c,4,20,18,2,'#77361c');for(const x of[8,17]){R(c,x,10,2,12,'#e8dcc0');}R(c,4,15,18,1,'#77361c');R(c,11,13,4,5,'#2b2f38');R(c,12,14,2,2,'#7af0b0');blobs(c,[[7,8,6,4],[15,7,7,4],[20,9,4,3]],['#a7a192','#c9c2b0','#e6dfcd','#fbf6e8'],9,.8);return withShadow(outline(c),11,3)})()];
-  seeBilder();lebenBilder();technikBilder();for(const k in SP)SP[k].w=SP[k].map(white);makeTufts();makeFloors()
+  seeBilder();lebenBilder();technikBilder();stromBilder();for(const k in SP)SP[k].w=SP[k].map(white);makeTufts();makeFloors()
 }
 // Bodenplatte und Dach für obere Etagen
 let FT;
@@ -277,7 +277,7 @@ function makeIcons(){
   mk('ruck',c=>{R(c,3,5,10,9,'#8a6a3c');R(c,3,5,2,9,'#ad8850');R(c,5,2,6,3,'#6b502b');R(c,5,9,6,4,'#6b502b');R(c,7,10,2,1,'#e2c27a')});
   mk('karte',c=>{R(c,2,5,12,7,'#c8452f');R(c,2,5,12,1,'#e4694a');R(c,2,7,12,2,'#22252b');R(c,4,10,4,1,'#f0d16a')});
   mk('kern',c=>{R(c,4,3,8,10,'#3b414c');R(c,5,5,6,6,'#58e0ff');R(c,6,6,3,3,'#dffaff');R(c,2,5,2,6,'#d9a83f');R(c,12,5,2,6,'#d9a83f')});
-  seeSymbole(mk);lebenSymbole(mk);technikSymbole(mk);
+  seeSymbole(mk);lebenSymbole(mk);technikSymbole(mk);stromSymbole(mk);
   for(const k of[...BUILDS]){let c=cv(16,16);if(k==='floor'){R(c,1,1,14,14,'#916a43');for(const y of[1,5,9,13])R(c,1,y,14,1,'#6b4a2c')}else{const s=SP[k][0],q=Math.min(1,16/Math.max(s.width,s.height));c.x.drawImage(s,(16-s.width*q)/2,(16-s.height*q)/2,s.width*q,s.height*q);if(k==='fire'){R(c,6,3,4,6,'#ff9a42');R(c,7,5,2,4,'#ffe08a')}if(k==='torch'){R(c,6,1,4,5,'#ff9a42');R(c,7,3,2,3,'#ffe08a')}}ICU['b_'+k]=c.toDataURL()}
 }
 const GLOW={};

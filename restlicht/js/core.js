@@ -22,7 +22,8 @@ const I={
   jod:{n:'Jodtabletten',m:10,k:'eat',r:1,f:0,w:0,jod:1,d:'Senken die Strahlung in deinem Körper stark.'},
   karab:{n:'Karabiner',r:2,k:'gun',dmg:30,cd:.2,rg:180,am:'kugel',sp:560,spr:.06,d:'Schnell, genau und stark. Das beste Gewehr zum Selberbauen.'},
   schutz:{n:'Schutzanzug',r:1,k:'arm',df:.12,look:8,rad:.88,d:'Hält fast alle Strahlung ab. 12 % weniger Schaden.'},
-  platten:{n:'Plattenrüstung',r:2,k:'arm',df:.48,look:9,fast:.94,d:'48 % weniger Schaden, aber etwas langsamer.'},
+  platten:{n:'Plattenrüstung',r:2,k:'arm',df:.44,look:9,fast:.94,d:'44 % weniger Schaden, aber etwas langsamer.'},
+  teile:{n:'Elektroteile',m:99,k:'mat',r:1,d:'Aus Schaltschränken, Laboren und Militärkisten. Für alles mit Strom.'},
   schrott:{n:'Schrott',m:99,k:'mat',d:'Metall aus Wracks, Fässern und Erzbrocken.'},
   stoff:{n:'Stoff',m:99,k:'mat',d:'Aus Schränken, Büschen und von Infizierten.'},
   leder:{n:'Leder',m:99,k:'mat',d:'Von Hasen.'},
@@ -48,19 +49,19 @@ const I={
   keule:{n:'Nagelkeule',k:'wep',dmg:12,cd:.5,rg:22,kb:130,d:'Schleudert Gegner zurück.'},
   speer:{n:'Speer',k:'wep',dmg:15,cd:.58,rg:32,stab:1,kb:90,d:'Trifft auf Abstand.'},
   machete:{n:'Machete',r:1,k:'wep',dmg:21,cd:.36,rg:24,kb:70,d:'Schnell und scharf.'},
-  glut:{n:'Glutklinge',r:3,k:'wep',dmg:34,cd:.36,rg:27,kb:90,burn:1,light:1,d:'Leuchtet und setzt Gegner in Brand.'},
-  blutaxt:{n:'Blutaxt',r:3,k:'wep',dmg:42,cd:.5,rg:27,kb:170,leech:3,d:'Vom Koloss. Jeder Treffer heilt dich ein wenig.'},
+  glut:{n:'Glutklinge',r:3,k:'wep',dmg:44,cd:.36,rg:27,kb:90,burn:1,light:1,d:'Leuchtet und setzt Gegner in Brand.'},
+  blutaxt:{n:'Blutaxt',r:3,k:'wep',dmg:59,cd:.5,rg:27,kb:170,leech:3,d:'Vom Koloss. Jeder Treffer heilt dich ein wenig.'},
   gewehr:{n:'Jagdgewehr',r:2,k:'gun',dmg:78,cd:1.05,rg:230,am:'kugel',sp:620,pierce:1,d:'Sehr weit, sehr stark. Durchschlägt mehrere Gegner.'},
   mp:{n:'Ratterbüchse',r:2,k:'gun',dmg:16,cd:.13,rg:125,am:'kugel',sp:440,spr:.16,d:'Schießt rasend schnell. Frisst Kugeln.'},
   bogen:{n:'Bogen',k:'gun',dmg:19,cd:.62,rg:150,am:'pfeil',sp:260,d:'Leise. Braucht Pfeile.'},
   pistole:{n:'Rohrpistole',r:1,k:'gun',dmg:30,cd:.48,rg:165,am:'kugel',sp:420,d:'Selbst gebaut. Braucht Kugeln.'},
-  donner:{n:'Donnerbüchse',r:3,k:'gun',dmg:17,cd:.85,rg:105,am:'kugel',sp:380,pel:6,d:'Sechs Geschosse auf einmal.'},
+  donner:{n:'Donnerbüchse',r:3,k:'gun',dmg:23,cd:.85,rg:105,am:'kugel',sp:380,pel:6,d:'Sechs Geschosse auf einmal.'},
   pfeil:{n:'Pfeile',m:99,k:'mat',d:'Für den Bogen.'},
   kugel:{n:'Kugeln',m:99,k:'mat',r:1,d:'Für Schusswaffen.'},
   weste:{n:'Stoffweste',k:'arm',df:.15,look:1,d:'15 % weniger Schaden.'},
   panzer:{n:'Schrottpanzer',r:1,k:'arm',df:.32,look:2,d:'32 % weniger Schaden.'},
   wolfm:{n:'Wolfsmantel',r:2,k:'arm',df:.26,look:4,fast:1.1,d:'26 % weniger Schaden, und du läufst schneller.'},
-  waechter:{n:'Wärterpanzer',r:3,k:'arm',df:.46,look:3,d:'46 % weniger Schaden. Leuchtende Augen.'},
+  waechter:{n:'Wärterpanzer',r:3,k:'arm',df:.48,look:3,d:'48 % weniger Schaden. Leuchtende Augen.'},
   ruck:{n:'Großer Rucksack',r:1,k:'bag',d:'Benutzen: 10 Plätze mehr.'},
   kokos:{n:'Kokosnuss',m:20,k:'eat',f:12,w:22,d:'Essen und Trinken in einem.'},
   fisch:{roh:.3,n:'Roher Fisch',m:20,k:'eat',f:7,w:0,h:-4,d:'Erst am Lagerfeuer braten!'},
@@ -73,10 +74,10 @@ const I={
   taxt:{n:'Titanaxt',r:2,k:'tool',tool:'axe',pw:8,dmg:26,cd:.42,rg:24,d:'Fällt Bäume mit zwei Schlägen.'},
   thacke:{n:'Titanhacke',r:2,k:'tool',tool:'pick',pw:8,dmg:24,cd:.44,rg:24,d:'Bricht sogar Obsidian.'},
   obsk:{n:'Obsidianklinge',r:2,k:'wep',dmg:36,cd:.32,rg:26,kb:70,d:'Schärfer als jeder Stahl.'},
-  asche:{n:'Ascheschwert',r:3,k:'wep',dmg:54,cd:.44,rg:30,kb:140,burn:1,light:1,d:'Vom Aschefürsten. Setzt alles in Brand.'},
+  asche:{n:'Ascheschwert',r:3,k:'wep',dmg:60,cd:.44,rg:30,kb:140,burn:1,light:1,d:'Vom Aschefürsten. Setzt alles in Brand.'},
   mantel:{n:'Pelzmantel',r:1,k:'arm',df:.24,look:5,warm:1,d:'24 % weniger Schaden. Schützt ganz vor Kälte.'},
-  titanp:{n:'Titanpanzer',r:2,k:'arm',df:.42,look:6,warm:.5,d:'42 % weniger Schaden. Hält etwas warm.'},
-  leucht:{n:'Leuchtpanzer',r:3,k:'arm',df:.52,look:7,warm:1,fast:1.08,d:'52 % weniger Schaden, warm und schnell. Der Lohn des Leuchtturms.'},
+  titanp:{n:'Titanpanzer',r:2,k:'arm',df:.52,look:6,warm:.5,d:'52 % weniger Schaden. Hält etwas warm.'},
+  leucht:{n:'Leuchtpanzer',r:3,k:'arm',df:.58,look:7,warm:1,fast:1.08,d:'58 % weniger Schaden, warm und schnell. Der Lohn des Leuchtturms.'},
   linse:{n:'Leuchtturm-Linse',r:3,m:5,k:'mat',d:'Gehört in den Leuchtturm.'},
   frostk:{n:'Frostkristall',r:3,m:5,k:'mat',d:'Gehört in den Leuchtturm.'},
   glutherz:{n:'Glutherz',r:3,m:5,k:'mat',d:'Gehört in den Leuchtturm.'},
@@ -145,19 +146,20 @@ ob('locker',{n:'Spind',so:1,inn:1,box:'mil'});
 ob('dcrate',{n:'Bunkerkiste',so:1,inn:1,box:'bunker'});
 ob('kcrate',{n:'Wachraum-Kiste',so:1,inn:1,box:'key'});
 ob('bchest',{n:'Tresor',so:1,inn:1,box:'boss',lt:[50,'#ffcf5a']});
-ob('server',{n:'Schaltschrank',so:1,inn:1,hp:18,tl:'pick',dr:[['schrott',7,11]],lt:[34,'#58c8ff']});
-const BUILDS=['floss','segel','netz','destille','fire','bench','ofen','bench2','chest','tonne','beet','wall1','door','torch','spike','mine','bed','wall2','wall3','turret','stair','bed2','floor'];
+ob('server',{n:'Schaltschrank',so:1,inn:1,hp:18,tl:'pick',dr:[['schrott',7,11],['teile',2,4]],lt:[34,'#58c8ff']});
+const BGRUPPEN=[['Leben und Herstellen',['fire','bench','ofen','bench2','chest','bed','bed2','tonne','beet']],['Haus',['wall1','door','wall2','wall3','stair','floor']],['Verteidigung',['torch','spike','mine','turret']],['Strom',['akku','windrad','solar','lampe','ezaun','spule']],['Floß und Meer',['floss','segel','netz','destille']]];
+const BUILDS=BGRUPPEN.flatMap(g=>g[1]);
 const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter. Auf dem Wasser: vergrößert dein Floß.'};
 
 const LOOT={
   home:[2,3,[['stoff',2,5,5],['dose',1,2,4],['wasser',1,1,4],['verband',1,1,3],['schrott',2,4,3],['holz',3,6,2],['flasche',1,1,1]]],
   crate:[2,3,[['schrott',3,7,5],['stein',4,8,2],['holz',5,9,2],['dose',1,2,3],['pulver',1,3,2],['stoff',2,4,3],['pfeil',4,8,2]]],
-  labor:[2,3,[['jod',1,3,4],['metall',4,9,4],['pulver',3,6,4],['medkit',1,1,3],['schrott',8,14,4],['stoff',5,9,2],['kugel',8,16,3]]],
-  stahl:[4,5,[['metall',20,34,5],['kugel',25,45,5],['medkit',2,3,4],['titan',4,8,2],['karab',1,1,1.2],['platten',1,1,1.2],['mp',1,1,1],['gewehr',1,1,1],['donner',1,1,.35],['glut',1,1,.35]]],
+  labor:[2,3,[['teile',2,4,5],['jod',1,3,4],['metall',4,9,4],['pulver',3,6,4],['medkit',1,1,3],['schrott',8,14,4],['stoff',5,9,2],['kugel',8,16,3]]],
+  stahl:[4,5,[['teile',5,9,5],['metall',20,34,5],['kugel',25,45,5],['medkit',2,3,4],['titan',4,8,2],['karab',1,1,1.2],['platten',1,1,1.2],['mp',1,1,1],['gewehr',1,1,1],['donner',1,1,.35],['glut',1,1,.35]]],
   lager:[4,5,[['schrott',10,18,5],['kugel',10,20,5],['pulver',4,8,4],['medkit',1,2,3],['leder',3,6,3],['stoff',6,10,3],['gewehr',1,1,.5],['mp',1,1,.4],['panzer',1,1,.6]]],
-  mil:[2,4,[['schrott',4,9,5],['pulver',2,5,5],['kugel',4,9,4],['verband',1,2,4],['medkit',1,1,1.2],['machete',1,1,.5],['pistole',1,1,.35],['gewehr',1,1,.12],['dose',1,2,2]]],
-  air:[4,5,[['schrott',12,20,5],['kugel',14,26,5],['pulver',5,9,3],['medkit',1,2,4],['stoff',6,10,3],['dose',2,4,3],['gewehr',1,1,1.5],['mp',1,1,1.5],['panzer',1,1,1]]],
-  bunker:[3,4,[['schrott',6,12,5],['pulver',3,6,4],['kugel',5,12,4],['medkit',1,1,2],['stoff',4,7,3],['dose',1,3,3],['pistole',1,1,.6],['panzer',1,1,.35]]],
+  mil:[2,4,[['teile',1,2,2.5],['schrott',4,9,5],['pulver',2,5,5],['kugel',4,9,4],['verband',1,2,4],['medkit',1,1,1.2],['machete',1,1,.5],['pistole',1,1,.35],['gewehr',1,1,.12],['dose',1,2,2]]],
+  air:[4,5,[['teile',3,6,3],['schrott',12,20,5],['kugel',14,26,5],['pulver',5,9,3],['medkit',1,2,4],['stoff',6,10,3],['dose',2,4,3],['gewehr',1,1,1.5],['mp',1,1,1.5],['panzer',1,1,1]]],
+  bunker:[3,4,[['teile',1,3,3],['schrott',6,12,5],['pulver',3,6,4],['kugel',5,12,4],['medkit',1,1,2],['stoff',4,7,3],['dose',1,3,3],['pistole',1,1,.6],['panzer',1,1,.35]]],
 };
 function rollLoot(kind,rnd,lvl=1){
   const out=[],add=(i,q)=>out.push({i,q});
@@ -195,7 +197,7 @@ const MOB={
   boss:{n:'Der Wärter',hp:950,dmg:24,sp:34,r:12,atk:1.6,see:400,hv:1,big:1,fo:5,dr:[]},
 };
 ob('bag',{n:'Dein Rucksack',box:'grave',flat:0,lt:[30,'#ffd98a']});
-ob('wall3',{n:'Stahlwand',so:1,wall:1,hp:3200,bd:{schrott:10,stein:4},st:1,d:'Hält selbst Brecher lange auf.'});
+ob('wall3',{n:'Stahlwand',so:1,wall:1,hp:3200,bd:{metall:5,stein:4},st:1,d:'Hält selbst Brecher lange auf.'});
 ob('turret',{n:'Geschützturm',so:1,inn:3,hp:220,bd:{schrott:24,holz:10,pulver:4},st:1,box:'own',tur:1,d:'Lege Kugeln hinein. Schießt von selbst, auch über deine Wände.'});
 ob('drop',{n:'Abwurf',so:1,inn:1,box:'air',lt:[60,'#ff6a4a'],pulse:1});
 ob('stair',{n:'Treppe',so:1,inn:1,hp:700,bd:{holz:16},st:1,use:'up',d:'Führt eine Etage höher. Oben baust du mit Holzboden und Wänden weiter, bis zu drei Stockwerke.'});
@@ -235,3 +237,11 @@ ob('kuehlturm',{n:'Kühlturm',so:1,big:1});
 ob('labor',{n:'Laborschrank',so:1,inn:1,box:'labor'});
 ob('stahlt',{n:'Stahltresor',so:1,inn:0,use:'tresor',lt:[34,'#ff5a4a'],pulse:1});
 ob('stahlo',{n:'Aufgesprengter Tresor',so:1,inn:0,box:'stahl',once:1});
+// Strom
+ob('akku',{n:'Stromkasten',so:1,inn:1,hp:260,bd:{metall:6,teile:3},st:1,el:1,use:'akku',d:'Speichert Strom und versorgt alles im Umkreis von 9 Feldern. Bau ihn zuerst.'});
+ob('windrad',{n:'Windrad',so:1,inn:4,hp:240,bd:{metall:8,holz:10,stoff:6},st:1,el:1,big:1,d:'Macht Tag und Nacht Strom, je nach Wind.'});
+ob('solar',{n:'Solarplatte',so:1,inn:2,hp:140,bd:{metall:6,teile:3},st:1,el:1,d:'Macht am Tag viel Strom, nachts keinen.'});
+ob('lampe',{n:'Lampe',so:1,inn:6,hp:80,bd:{metall:2,teile:1},st:1,el:1,d:'Geht nachts von selbst an. Leuchtet weiter als ein Feuer und schwächt Infizierte.'});
+ob('lampea',{n:'Lampe',so:1,inn:6,hp:80,bd:{metall:2,teile:1},st:1,el:1,lt:[128,'#fff0c4']});
+ob('spule',{n:'Spulengeschütz',so:1,inn:3,hp:260,bd:{metall:14,teile:5},st:1,el:1,d:'Schießt Blitze, die auf einen zweiten Gegner überspringen. Braucht keine Kugeln, nur Strom.'});
+ob('ezaun',{n:'Elektrozaun',so:1,inn:1,hp:600,bd:{metall:3,teile:1},st:1,el:1,d:'Wer daraufschlägt, bekommt einen Stromschlag.'});
