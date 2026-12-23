@@ -47,7 +47,7 @@ const REN={cv:null,x:null,lc:null,ch:new Map(),q:new Set(),cx:0,cy:0,map:null,t:
     // Jede Etage bis zur eigenen ist ein eigener Durchgang: erst Boden, dann alles, was darauf steht
     for(let f=1;f<=me;f++){const q=o1-20*(me-f);X.fillStyle=f===me?'rgba(10,14,34,.42)':'rgba(10,14,34,.2)';X.fillRect(0,0,vw,vh);const L=[];this.level(L,f,me,ox,o1,vw,vh);this.ent(L,ox,q,f,me);for(const d of DEAD)if(d.z===f)L.push([-1e5,8,d]);if(f===me){if(me<S.ups.length)this.level(L,me+1,me,ox,o1,vw,vh);if(!dead)L.push([P.y+3.4,3,P])}this.paint(X,L,ox,q)}
     malKampfOben(X,ox,oy,this.t);for(const s of SH){const k=s.dz?20*s.dz*(1-s.l/s.l0):s.z!=null&&s.z<me?20*(me-s.z):0,x=Math.round(s.x-ox),y=Math.round(s.y-oy+k);if(s.b){X.fillStyle='#fff4c0';X.fillRect(x-1,y-1,3,3);X.fillStyle='#ff9a42';X.fillRect(x-Math.sign(s.vx)*3-1,y-Math.sign(s.vy)*2-1,2,2)}else if(!s.me){X.fillStyle='#4f5a1a';X.fillRect(x-3,y-3,6,6);X.fillStyle='#d8f060';X.fillRect(x-2,y-2,4,4)}else{const v=hyp(s.vx,s.vy),n=s.ar?9:6;for(let k=0;k<n;k++){X.fillStyle=s.ar?(k<2?'#d5d8d4':k>6?'#c8452f':'#ad7f52'):(k<2?'#fff4c0':'#ffb545');X.fillRect(Math.round(x-s.vx/v*k),Math.round(y-s.vy/v*k),s.ar?1:2,s.ar?1:2)}}}
-    for(const p of FX){X.fillStyle=p.c;X.fillRect(p.x-ox|0,p.y-oy|0,p.z,p.z)}
+    malBrocken(X,ox,oy);for(const p of FX){X.fillStyle=p.c;X.fillRect(p.x-ox|0,p.y-oy|0,p.z,p.z)}malWolken(X,ox,oy);
     this.air(X,ox,oy);weltLuft(X,ox,oy,dt);malKleintier(X,ox,oy,dt);malDrill(X,ox,oy,dt);
     // Lichtstimmung
     this.light(ox,oy);weltHimmel(X,ox,oy,dt);malWarn(X,ox,oy);malStrahl(X,ox,oy);malWetter(X,ox,oy);malNebel(X,ox,oy);malStrom(X,ox,oy);this.after(X,ox,oy,dt);
@@ -76,7 +76,7 @@ const REN={cv:null,x:null,lc:null,ch:new Map(),q:new Set(),cx:0,cy:0,map:null,t:
   al:1,
   ring(X,x,y,a,b){const h=b*.8;for(let j=-h|0;j<=h;j++){const w=b*Math.sqrt(Math.max(0,1-(j/h)**2))|0,v=a*Math.sqrt(Math.max(0,1-(j/(a*.8))**2))|0;if(v>0){X.fillRect(x-w|0,y+j|0,w-v,1);X.fillRect(x+v|0,y+j|0,w-v,1)}else X.fillRect(x-w|0,y+j|0,w*2,1)}},
   disc(X,x,y,rx,ry){for(let j=-ry|0;j<=ry;j+=1){const w=rx*Math.sqrt(Math.max(0,1-(j/ry)**2))|0;X.fillRect(x-w|0,y+j|0,w*2,1)}},
-  obj(X,o,i,x,y,ox,oy,Q=Z){const v=SP[o.id];if(!v)return;const n=Q.o&&(o.tepp||o.zau)?teppMaske(Q,o,i):Q.o&&o.win?fensterArt(Q,i):o.tepp||o.win||o.zau?0:v.length>1?Math.floor(hash(x,y,5)*v.length):0,s=v[n];let px=x*16+8-(s.width>>1)-ox,py=y*16+16-s.height-oy+(o.wall||o.offen?0:o.big||o.id==='bunker'?4:2);if(px>this.vw||py>this.vh||px+s.width<0||py+s.height<0)return;
+  obj(X,o,i,x,y,ox,oy,Q=Z){const v=SP[o.id];if(!v)return;const n=Q.o&&(o.tepp||o.zau)?teppMaske(Q,o,i):Q.o&&o.win?fensterArt(Q,i):o.tepp||o.win||o.zau?0:v.length>1?Math.floor(hash(x,y,5)*v.length):0,s=v[n];let px=x*16+8-(s.width>>1)-ox,py=y*16+16-s.height-oy+(o.wall||o.offen?0:o.big||o.id==='bunker'?4:2);if(SETZ.size){const q=einfall(i,Q);if(q===null)return;py+=q}if(px>this.vw||py>this.vh||px+s.width<0||py+s.height<0)return;
     if(!o.wall&&!o.st&&!o.box&&!o.use){px+=(hash(x,y,7)*5|0)-2}
     if(o.npc&&(this.t*1.1+x*.7)%2<1){X.drawImage(s,0,0,s.width,s.height-14,px,py+1,s.width,s.height-14);X.drawImage(s,0,s.height-14,s.width,14,px,py+s.height-14,s.width,14);return}const w=WOB[i];if(w)px+=Math.round(Math.sin(w*60)*1.6);
     let a=1;if(o.big&&o.id!=='mast'&&P.y<y*16+10&&P.y>y*16+20-s.height&&Math.abs(P.x-x*16-8)<20)a=.45;if((o.wall||o.offen)&&P.y<y*16+2&&P.y>y*16-19&&Math.abs(P.x-x*16-8)<21)a=.42;if(Q!==Z||S.fz)a=this.al<1?this.al:(o.wall&&Q===zone(S.fz||0)?a:1);X.globalAlpha=a;
@@ -136,6 +136,7 @@ const REN={cv:null,x:null,lc:null,ch:new Map(),q:new Set(),cx:0,cy:0,map:null,t:
     const n=Math.ceil(r/16),tx0=X>>4,ty0=Y>>4;for(let y=ty0-n;y<=ty0+n;y++)for(let x=tx0-n;x<=tx0+n;x++){const o=objAt(x,y);if(!o||o.wall||o.pk||o.flat||o.lt||!o.so||o.id==='mast'||o.id==='bunker')continue;const v=SP[o.id];cast(v[v.length>1?Math.floor(hash(x,y,5)*v.length):0],x*16+8,y*16+14,4)}
     c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over'},
   light(ox,oy){const d=Z.lvl?1:night,bl=blood(),f=frac(),rn=this.rn;let am;if(Z.lvl)am=Z.bx&&Z.bx.la?[23,25,42]:Z.tf?tArt(Z.tf).am:[50,54,78];else{const dusk=clamp(1-Math.abs(f-.735)/.065,0,1),dawn=clamp(1-Math.abs(f-.265)/.055,0,1),w=Math.max(dusk,dawn*.85),N=bl?[104,34,48]:[36,46,98];am=[lerp(255,N[0],d),lerp(250,N[1],d),lerp(236,N[2],d)];am=[lerp(am[0],255,w*.45),lerp(am[1],158,w*.42),lerp(am[2],116,w*.42)];if(rn>0)am=[am[0]*lerp(1,.68,rn),am[1]*lerp(1,.76,rn),am[2]*lerp(1,.88,rn)];if(nlA>.02)am=[am[0]+10*nlA,am[1]+46*nlA,am[2]+22*nlA]}
+    if(nachtsicht()&&(d>0||Z.lvl)){const k=Z.lvl?1:d;am=am.map((v,q)=>Math.max(v,lerp(v,[96,168,112][q],k)))}
     if(this.bolt>0){const b=this.bolt*3;am=am.map(v=>Math.min(255,v+170*b))}
     const l=this.lc.x;l.setTransform(1,0,0,1,0,0);l.globalCompositeOperation='source-over';l.globalAlpha=1;l.fillStyle=`rgb(${am.map(v=>v|0)})`;l.fillRect(0,0,this.vw,this.vh);l.imageSmoothingEnabled=false;this.blo=[];
     const off=(x,y,r)=>x+r<ox||y+r<oy||x-r>ox+this.vw||y-r>oy+this.vh;

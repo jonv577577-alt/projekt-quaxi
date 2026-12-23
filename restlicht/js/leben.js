@@ -22,9 +22,9 @@ function koerper(dt){kT+=dt;if(P.blut>0){P.blut-=dt;P.hp-=.75*dt;if(Math.random(
 // ---------- Fähigkeiten ----------
 const FAE={kraft:['Kraft','8 % mehr Schaden'],zaeh:['Zäh','5 % weniger Schaden'],lauf:['Ausdauer','4 % schneller'],samm:['Sammler','15 % mehr Rohstoffe'],magen:['Genügsam','10 % weniger Hunger und Durst']};
 const fae=k=>(S.sk&&S.sk[k])||0,xpNoetig=()=>30+(S.stufe||0)*30;
-function xp(n){if(S.tp)return;n=Math.max(1,Math.round(n*weltMod().xp));if(ausK())n=Math.ceil(n*1.25);if(anh('xp'))n=Math.ceil(n*1.2);if(mahl('xp'))n=Math.ceil(n*(1+.25*mahl('xp')));S.xp=(S.xp||0)+n;while(S.xp>=xpNoetig()&&(S.stufe||0)<25){S.xp-=xpNoetig();S.stufe=(S.stufe||0)+1;S.pkt=(S.pkt||0)+1;SND.fx('quest');UI.big('Stufe '+S.stufe,'Im Rucksack wartet ein Fähigkeitspunkt');UI.dirty=1}}
+function xp(n){if(S.tp)return;n=Math.max(1,Math.round(n*weltMod().xp));if(ausK())n=Math.ceil(n*1.25);if(anh('xp'))n=Math.ceil(n*1.2);if(mahl('xp'))n=Math.ceil(n*(1+.25*mahl('xp')));S.xp=(S.xp||0)+n;while(S.xp>=xpNoetig()&&(S.stufe||0)<25){S.xp-=xpNoetig();S.stufe=(S.stufe||0)+1;S.pkt=(S.pkt||0)+1;SND.fx('quest');UI.big('Stufe '+S.stufe,TALENT[S.stufe]?'Ein Talent wartet im Rucksack':'Im Rucksack wartet ein Fähigkeitspunkt');UI.dirty=1}}
 function lerne(k){if(!(S.pkt>0)||!FAE[k]||fae(k)>=5)return;S.pkt--;(S.sk=S.sk||{})[k]=fae(k)+1;SND.fx('quest');SAVE.now(S)}
-function faeHTML(){const m=xpNoetig();return`<h3>Stufe ${S.stufe||0}${S.pkt>0?` · ${S.pkt} ${S.pkt>1?'Punkte':'Punkt'} frei`:''}</h3><div class="bar x"><u style="width:${Math.min(100,(S.xp||0)/m*100)}%"></u></div><div class="fae">${Object.entries(FAE).map(([k,[n,t]])=>`<button data-a="fae:${k}" ${S.pkt>0&&fae(k)<5?'':'disabled'}><b>${n} ${fae(k)}/5</b><small>${t}</small></button>`).join('')}</div>`}
+function faeHTML(){const m=xpNoetig();return`${talOffen()?talHTML():''}<h3>Stufe ${S.stufe||0}${S.pkt>0?` · ${S.pkt} ${S.pkt>1?'Punkte':'Punkt'} frei`:''}</h3><div class="bar x"><u style="width:${Math.min(100,(S.xp||0)/m*100)}%"></u></div><div class="fae">${Object.entries(FAE).map(([k,[n,t]])=>`<button data-a="fae:${k}" ${S.pkt>0&&fae(k)<5?'':'disabled'}><b>${n} ${fae(k)}/5</b><small>${t}</small></button>`).join('')}</div>${talOffen()?'':talHTML()}`}
 
 // ---------- Wand vor mir verstärken ----------
 const HOEHER={wall1:'wall2',wall2:'wall3'};
@@ -79,7 +79,7 @@ function lagerBau(d){onZ(S.over,()=>{for(let t=0;t<900;t++){const a=Math.random(
 function lagerTot(e){if(!e.lag||!S.lag)return;S.lag.n--;if(S.lag.n<=0){UI.big('Lager geräumt','Ihre Beute gehört dir');SND.fx('quest');xp(20);S.st.lager=(S.st.lager||0)+1;SAVE.now(S)}}
 const lagerOffen=i=>!(S.lag&&S.lag.i===i&&S.lag.n>0);
 
-function lebenTakt(dt){koerper(dt);if(dead)return;onZ(S.in?S.dun:zone(S.fz),()=>hundTakt(dt));lagerTakt(dt);if((wT+=dt)>4){wT=0;if(!S.in)wachsen()}}
+function lebenTakt(dt){koerper(dt);if(dead)return;onZ(S.in?S.dun:zone(S.fz),()=>hundTakt(dt));lagerTakt(dt);nachtTakt(dt);if((wT+=dt)>4){wT=0;if(!S.in)wachsen()}}
 
 // ---------- Bilder ----------
 PAL.pluend=Object.assign({},PAL.p0,{coat:'#4a4038',coat2:'#352d28',coat3:'#6b5d50',scarf:'#a8352b',cap:0,hair:'#2a2226',hair3:'#40333a',pants:'#3a3c33',pants2:'#2b2d26',pack:'#5b4a34',pack2:'#443726',pack3:'#7a6648'});

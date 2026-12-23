@@ -46,7 +46,7 @@ const imRaum=()=>!S.in&&DR_.some(r=>r.f===S.fz&&r.reg.has(idx(tx(P.x),tx(P.y))))
 // ---------- Schleichen: langsam gehen (Stick nur halb), stehen bleiben oder Tarnanzug tragen ----------
 let leiT=0;
 function schleichTakt(dt){const ml=hyp(IN.x,IN.y),l=P.mov&&ml<.62;leiT=l?Math.min(1,leiT+dt*3):Math.max(0,leiT-dt*4);P.leis=leiT>.5&&!faehrt()}
-const sichtK=()=>(P.leis?.55:P.mov?1:.85)*(P.arm==='tarn'?!S.in&&Z.g[idx(tx(P.x),tx(P.y))]<2?.5:.75:1);
+const sichtK=()=>(tal(5,0)?.7:1)*(P.leis?.55:P.mov?1:.85)*(P.arm==='tarn'?!S.in&&Z.g[idx(tx(P.x),tx(P.y))]<2?.5:.75:1);
 // Wer dich noch nicht bemerkt hat, bekommt den ersten Hieb voll ab
 function ueberK(e){if(e.st!=='idle'||e.m.big||e.m.prey||e.m.sea||e.on||e.raz||e.k==='spzr'||e.k==='brutm')return 1;TX.push({x:e.x,y:e.y-30,t:'Überrascht!',c:'#8ff0a0',l:1.1});S.st.ueber=(S.st.ueber||0)+1;SND.fx('slam');return 2.4}
 function dachFigur(){makeSet('p12',Object.assign({},PAL.p0,{coat:'#62753c',coat2:'#44542a',coat3:'#8ba055',scarf:'#8a7a44',cap:'#62753c',cap2:'#44542a',cap3:'#9db566',pack:'#55623a',pack2:'#3c4728',pack3:'#76874d',pants:'#5a5b36',pants2:'#434526',boot:'#33301f',hair:'#4f6030',hair3:'#7f9350'}))}
