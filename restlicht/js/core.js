@@ -10,7 +10,7 @@ function vnoise(x,y,s){const xi=Math.floor(x),yi=Math.floor(y),u=x-xi,v=y-yi,a=u
 const fbm=(x,y,s)=>vnoise(x,y,s)*.55+vnoise(x*2.1,y*2.1,s+7)*.3+vnoise(x*4.3,y*4.3,s+13)*.15;
 
 // ---------- Boden ----------
-const G={GRASS:0,FOREST:1,DIRT:2,SAND:3,WATER:4,ROAD:5,WOOD:6,CONC:7,DUNG:8,MUD:9,VOID:10,ROCK:11,SNOW:12,LAVA:13,HOEHLE:14};
+const G={GRASS:0,FOREST:1,DIRT:2,SAND:3,WATER:4,ROAD:5,WOOD:6,CONC:7,DUNG:8,MUD:9,VOID:10,ROCK:11,SNOW:12,LAVA:13,HOEHLE:14,GRUFT:15,MOOS:16,GLUT:17};
 
 // ---------- Gegenstände ----------  k: Art, m: Stapel, r: Seltenheit
 const I={
@@ -247,6 +247,7 @@ function rollLoot(kind,rnd,lvl=1){
   if(kind==='eis'){add('frostk',1);kind='air'}
   if(kind==='boss'){add('kern',1);add('schrott',rnd.i(12,20)+lvl*3);add('medkit',1);add('kugel',rnd.i(10,18));
     const x=rnd();add(x<.34?'glut':x<.6?'donner':x<.84?'waechter':'panzer',1);return out}
+  if(kind==='tschatz')schatzBeute(rnd,add);
   const [a,b,t]=LOOT[kind],n=rnd.i(a,b),sum=t.reduce((s,e)=>s+e[3],0),seen={};
   for(let k=0;k<n;k++){let r=rnd()*sum,e=t[0];for(const c of t){r-=c[3];if(r<=0){e=c;break}}if(seen[e[0]])continue;seen[e[0]]=1;add(e[0],rnd.i(e[1],e[2]))}
   return out}

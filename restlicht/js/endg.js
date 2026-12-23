@@ -1,7 +1,7 @@
 // Restlicht: Endgegner. Kampfphasen, Deckung gegen Dauerfeuer, Taumeln und neue Angriffe
 'use strict';
 // r: Schaden je Sekunde, den er voll nimmt, darüber geht er in Deckung. ph: Schwellen der Phasen. hp: Lebensfaktor
-const EG={boss:{n:'der Wärter',r:62,ph:[.66,.33],f:['#8a8478','#6b665c'],h:26},koloss:{n:'der Koloss',r:62,ph:[.66,.33],f:['#8a8478','#ff7a2e'],h:40},fuerst:{n:'der Aschefürst',r:70,ph:[.7,.4],f:['#ff7a2e','#ffd24a'],h:42},brutm:{n:'die Brutmutter',r:75,ph:[.6,.3],f:['#7a5f78','#b9cf4a'],h:22}};
+const EG={boss:{n:'der Wärter',r:62,ph:[.66,.33],f:['#8a8478','#6b665c'],h:26},koloss:{n:'der Koloss',r:62,ph:[.66,.33],f:['#8a8478','#ff7a2e'],h:40},fuerst:{n:'der Aschefürst',r:70,ph:[.7,.4],f:['#ff7a2e','#ffd24a'],h:42},hueter:{n:'der Kristallhüter',r:66,ph:[.66,.33],f:['#7fe0ff','#4c587f'],h:36},brutm:{n:'die Brutmutter',r:75,ph:[.6,.3],f:['#7a5f78','#b9cf4a'],h:22}};
 const egVon=e=>e.k==='boss'&&!(Z.lvl>=2)?null:EG[e.k];
 function endSchaden(e,d){const g=egVon(e);if(e.stun>0&&EG[e.k]){e.gelb=1;return d*(g?1.6:1.3)}e.gelb=0;if(!g)return d;if(e.pw>0){e.grau=1;return Math.min(d*.1,6)}
   const R=g.r*(1+.18*((Z.lvl||1)-1));let w=d;const zeit=S.play-(e.dz??S.play);e.dz=S.play;e.dk=Math.max(0,(e.dk||0)-zeit*R);e.grau=0;

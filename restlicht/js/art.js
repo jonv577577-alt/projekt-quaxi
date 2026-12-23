@@ -33,8 +33,8 @@ const GR={};{const m=(k,...a)=>GR[k]=a.map(hex);
  m(G.GRASS,'#45682f','#527838','#5f8640','#71974a');m(G.FOREST,'#2b4630','#345339','#3f6140','#4c7049');m(G.DIRT,'#6a5139','#755b40','#806648','#8c7252');
  m(G.SAND,'#b0935f','#bb9f69','#c5aa74','#d0b782');m(G.WATER,'#17435f','#1c4f6d','#235d79','#2c6d86');m(G.ROAD,'#4a4b52','#515259','#585a61','#61636a');
  m(G.WOOD,'#7a5636','#86603c','#916a43','#9c754b');m(G.CONC,'#6d6e70','#757678','#7c7e80','#868889');m(G.DUNG,'#373b45','#3d424c','#434853','#4a505b');m(G.MUD,'#523d2c','#5c4532','#664e39','#715740');
- m(G.HOEHLE,'#3d3634','#48403c','#544b45','#625850');m(G.VOID,'#0b0c10','#0b0c10','#0b0c10','#0b0c10');m(G.ROCK,'#2f2a30','#39333a','#443d44','#504850');m(G.SNOW,'#b9d0e0','#cfe1ec','#e1edf4','#f2f8fb');m(G.LAVA,'#c8341a','#e8551e','#ff8a2e','#ffc34a')}
-const hard=g=>g===G.WOOD||g===G.CONC||g===G.DUNG||g===G.VOID;
+ m(G.GRUFT,'#2f3448','#363c52','#3e455d','#475069');m(G.MOOS,'#2b382f','#334338','#3c4e41','#475b4a');m(G.GLUT,'#33262a','#3d2d31','#49363a','#554045');m(G.HOEHLE,'#3d3634','#48403c','#544b45','#625850');m(G.VOID,'#0b0c10','#0b0c10','#0b0c10','#0b0c10');m(G.ROCK,'#2f2a30','#39333a','#443d44','#504850');m(G.SNOW,'#b9d0e0','#cfe1ec','#e1edf4','#f2f8fb');m(G.LAVA,'#c8341a','#e8551e','#ff8a2e','#ffc34a')}
+const hard=g=>g>=G.GRUFT||g===G.WOOD||g===G.CONC||g===G.DUNG||g===G.VOID;
 const SHAL=['#2f7a8c','#3f93a0','#5cb0b2','#86cdc6'].map(hex),BANK=['#4b3826','#5f4830','#75593b'].map(hex),IBANK=['#5b8fae','#7fb4cd','#a6d3e3'].map(hex),SBANK=['#8f7446','#a58853','#b99c64'].map(hex);
 const natur=g=>g===G.GRASS||g===G.FOREST;
 function chunkCanvas(z,cx,cy){const g=chunkGen(z,cx,cy);for(;;){const r=g.next();if(r.done)return r.value}}
@@ -54,7 +54,7 @@ function*chunkGen(z,cx,cy){const N=16*T,M=16,N2=N+2*M,c=cv(N,N),im=c.x.createIma
       else{m=1;const q=d+(vnoise(X*.09,Y*.13,5)-.5)*7+(by-.5)*3;if(d<1.6)C=SHAL[3];else if(q<5)C=SHAL[2];else if(q<9)C=SHAL[1];else if(q<14)C=SHAL[0];else{const v=vnoise(X*.045,Y*.11,5)+(by-.5)*.16;C=GR[g][v>.66?3:v>.48?2:v>.28?1:0]}shore=shore||d<14}}
     else if(g===G.WOOD){const p=(Y&15)%8,sh=((Y>>3)*37)%16;if(p===0)m=.66;else if(((X+sh)&31)===0)m=.7;else{m=.9+hash((X+sh)>>5,Y>>3,2)*.18+(p===1?.08:0);if(hash(X>>3,Y,2)>.8)m-=.09}}
     else if(g===G.CONC){if((X&15)===0||(Y&15)===0)m=.82;else if((X&15)===1||(Y&15)===1)m=1.07;if(vnoise(X*.2,Y*.2,31)>.8)m*=.86;if(vnoise(X*.05,Y*.05,33)>.72&&hash(X,Y,34)>.45)C=GR[G.GRASS][1]}
-    else if(g===G.DUNG){const a=X&15,b=Y&15;if(a===0||b===0)m=.6;else if(a===1||b===1)m=1.17;const q=hash(X>>4,Y>>4,4);if(q<.12&&a>2&&a<14&&b>2&&b<14&&b%3===0)m=.55;else m*=.93+hash(X>>4,Y>>4,17)*.14;if(vnoise(X*.08,Y*.08,41)>.74)m*=.78}
+    else if(g===G.DUNG||g>=G.GRUFT){const a=X&15,b=Y&15;if(a===0||b===0)m=.6;else if(a===1||b===1)m=1.17;const q=hash(X>>4,Y>>4,4);if(q<.12&&a>2&&a<14&&b>2&&b<14&&b%3===0)m=.55;else m*=.93+hash(X>>4,Y>>4,17)*.14;if(vnoise(X*.08,Y*.08,41)>.74)m*=.78;if(g===G.MOOS&&vnoise(X*.13,Y*.13,71)+hash(X,Y,72)*.18>.72){C=hash(X,Y,73)>.6?[96,140,70]:[70,108,58];m=1}if(g===G.GLUT){const v=Math.abs(vnoise(X*.07,Y*.07,74)-.5);if(v<.012){C=[255,196,90];m=1}else if(v<.026){C=[214,84,34];m=1}}}
     else if(g===G.ROAD){if(hash(X,Y,9)>.93)m=1.16;const v=vnoise(X*.16,Y*.16,21);if(v>.79)m=.8;if(Math.abs(vnoise(X*.06,Y*.06,61)-.5)<.012)m=.62}
     else if(g===G.MUD){const p=Y&7;m=p<2?.72:p===2?.86:p===4?1.14:1}
     else if(g===G.SAND){const v=(Y+Math.sin(X*.12)*2.5+vnoise(X*.04,Y*.04,4)*14)%9;if(v>=0&&v<1)m=.93;else if(v>=1&&v<2)m=1.05;if(hash(X,Y,14)>.997)C=[235,222,190]}
@@ -65,7 +65,7 @@ function*chunkGen(z,cx,cy){const N=16*T,M=16,N2=N+2*M,c=cv(N,N),im=c.x.createIma
     else if(g===G.DIRT){if(hash(X>>1,Y>>1,44)>.975)C=(Y&1)?[96,86,76]:[150,138,122]}
     // Graskante: heller Rand oben, Schattenkante darunter
     if(g!==G.WATER&&!hard(g)){if(natur(g)){const u=ty[j+(1+(hash(X>>1,0,Y>>4)*3|0))*N2];if(u!==G.WATER&&!natur(u)&&!hard(u))m*=1.2;else if(g===G.GRASS&&ty[j+N2]===G.FOREST)m*=1.08}else if(natur(ty[j-N2])||natur(ty[j-2*N2]))m*=.7;else if(ty[j-3*N2]!==g&&natur(ty[j-3*N2]))m*=.85}
-    else if(hard(g)&&g!==G.VOID&&g!==G.DUNG&&natur(ty[j-N2]))m*=.75;
+    else if(hard(g)&&g!==G.VOID&&g!==G.DUNG&&g<G.GRUFT&&natur(ty[j-N2]))m*=.75;
     const i=(y*N+x)*4;s[i]=C[0]*m;s[i+1]=C[1]*m;s[i+2]=C[2]*m;s[i+3]=255}}
   c.x.putImageData(im,0,0);yield;
   // Brandung: vier Bilder, die nacheinander ans Ufer laufen
@@ -133,7 +133,7 @@ function makeObjects(){
   SP.bed=[(()=>{const c=cv(18,20);R(c,3,3,12,15,'#3f6a7e');R(c,3,3,12,1,'#5a8ba1');R(c,4,3,10,5,'#ddd3ba');R(c,4,7,10,1,'#b3a98f');R(c,3,12,12,1,'#2e5060');R(c,8,9,1,9,'#5a8ba1');return outline(c)})()];
   // 2,5D: Wände bekommen Höhe, unten einen Schattenverlauf und oben eine Lichtkante
   tuerBilder();const tall=(w,door)=>{const c=cv(16,36),d=(sy,h,y)=>c.x.drawImage(w,0,sy,16,h,0,y,16,h);if(door){d(0,14,0);d(6,8,14);d(12,14,22)}else{d(0,26,0);d(17,9,26);d(25,1,35)}for(let i=0;i<4;i++)R(c,0,35-i,16,1,`rgba(10,10,24,${.42-i*.1})`);if(!door)R(c,0,16,16,1,'rgba(255,240,210,.22)');return c};
-  klinikBilder(wall,tall,boxs);autoBilder();kuecheBilder();orteBilder(boxs);wohnBilder(wall,boxs);panzerBilder();bunkerBilder(boxs);festBilder(boxs,tall);weltBilder();
+  klinikBilder(wall,tall,boxs);autoBilder();kuecheBilder();tiefeBilder(wall,tall);orteBilder(boxs);wohnBilder(wall,boxs);panzerBilder();bunkerBilder(boxs);festBilder(boxs,tall);weltBilder();
   for(const k of['rwall','wall1','wall2','wall3','dwall'])SP[k]=SP[k].map(w=>tall(w));for(const k of['rwin','fenster','door','dooro','btuer','btuero','gtor','gtoro','stuer','stuero','ddoor','wktor'])SP[k]=SP[k].map(w=>tall(w,1));
   SP.stair=[(()=>{const c=cv(20,40);for(let i=0;i<8;i++){const y=34-i*3.6|0;R(c,2,y,16,4,i%2?'#a77a50':'#b98a5c');R(c,2,y,16,1,'#d9ab78');R(c,2,y+3,16,1,'#5b3d26')}R(c,1,6,2,31,'#7d5535');R(c,17,6,2,31,'#6b4424');R(c,1,5,2,2,'#c99a6a');R(c,17,5,2,2,'#c99a6a');return withShadow(outline(c),9,2)})()];
   SP.stairo=[(()=>{const c=cv(18,24);R(c,1,7,16,15,'#1a1418');for(let i=0;i<4;i++){R(c,3,9+i*3,12,2,['#94693f','#74502e','#553821','#38241a'][i])}R(c,1,3,2,8,'#8a6038');R(c,15,3,2,8,'#7d5535');R(c,1,3,16,2,'#b98a5c');return outline(c)})()];
@@ -238,7 +238,7 @@ function makeChars(){for(let i=0;i<5;i++)makeSet('p'+i,look(i));for(const k of['
   const bein=(c,f,xs,y,h,a,b)=>xs.forEach((x,i)=>{const s=[0,2,0,-2][(f+(i%2)*2)%4]*(i<2?1:-1);line(c,x,y,x+s,y+h,i%2?b:a,2)});
   tier('wolf',f=>{const c=cv(34,24),y=f%2;bein(c,f,[9,11,21,23],14,7,'#4c505c','#373a45');R(c,8,8+y,17,7,'#646a78');R(c,8,8+y,17,2,'#8b93a2');R(c,10,13+y,13,2,'#a9aeb6');R(c,20,6+y,6,7,'#727988');line(c,8,9+y,2,12-y,'#5a5f6d',3);R(c,2,12-y,2,1,'#a9aeb6');R(c,24,4+y,7,6,'#727988');R(c,29,7+y,4,3,'#a9aeb6');R(c,32,7+y,1,1,'#15141a');R(c,24,2+y,2,3,'#4c505c');R(c,28,2+y,2,3,'#646a78');R(c,28,6+y,1,1,'#ffd24a');R(c,30,10+y,2,1,'#f4efe2');return outline(c)});
   tier('hirsch',f=>{const c=cv(36,38),y=f%2;bein(c,f,[9,11,22,24],25,10,'#7a5232','#5d3d26');R(c,8,16+y,18,9,'#a06c40');R(c,8,16+y,18,2,'#c98f5c');R(c,9,23+y,15,2,'#e0c49a');R(c,7,17+y,3,4,'#f0e6d0');for(const[a,b]of[[12,18],[16,20],[20,18],[14,21]])R(c,a,b+y,1,1,'#f0dcb8');line(c,24,18+y,28,11+y,'#a06c40',5);R(c,26,8+y,7,5,'#a87446');R(c,32,10+y,2,3,'#3a2a22');R(c,29,9+y,1,1,'#15141a');R(c,24,8+y,3,2,'#c98f5c');for(const[a,b,d,e]of[[28,8,26,1],[26,4,22,2],[29,8,32,1],[31,4,34,3]])line(c,a,b+y,d,e+y,'#d9c49a');return outline(c)});
-  seeFiguren(tier);lebenFiguren(tier,bein);technikFiguren();kleidFiguren();hoehleFiguren(tier);leuteFiguren();kampfFiguren();klinikFiguren();weltFigur(tier,bein);dachFigur();
+  seeFiguren(tier);lebenFiguren(tier,bein);technikFiguren();kleidFiguren();hoehleFiguren(tier);leuteFiguren();kampfFiguren();klinikFiguren();weltFigur(tier,bein);dachFigur();tiefeFiguren(tier);
   const h=[0,1].map(f=>{const c=cv(16,14);R(c,4,6,8,5,'#a98d6b');R(c,4,6,8,1,'#c6ab88');R(c,10,4,4,4,'#a98d6b');R(c,11,1,1,3,'#c6ab88');R(c,13,1,1,3,'#a98d6b');R(c,13,5,1,1,'#221a16');R(c,3,7,2,2,'#efe6d6');R(c,f?4:5,11,2,1,'#8a7053');R(c,f?11:9,11,2,1,'#8a7053');return outline(c)});
   const hl=h.map(flip);CH.hase=[h,h,h,hl].map(a=>[a[0],a[1],a[0],a[1]]);CH.hase.w=CH.hase.map(a=>a.map(white))}
 // ---------- Gegenstands-Symbole 16x16 ----------
@@ -279,7 +279,7 @@ function makeIcons(){
   mk('ruck',c=>{R(c,3,5,10,9,'#8a6a3c');R(c,3,5,2,9,'#ad8850');R(c,5,2,6,3,'#6b502b');R(c,5,9,6,4,'#6b502b');R(c,7,10,2,1,'#e2c27a')});
   mk('karte',c=>{R(c,2,5,12,7,'#c8452f');R(c,2,5,12,1,'#e4694a');R(c,2,7,12,2,'#22252b');R(c,4,10,4,1,'#f0d16a')});
   mk('kern',c=>{R(c,4,3,8,10,'#3b414c');R(c,5,5,6,6,'#58e0ff');R(c,6,6,3,3,'#dffaff');R(c,2,5,2,6,'#d9a83f');R(c,12,5,2,6,'#d9a83f')});
-  seeSymbole(mk);kuecheSymbole(mk);lebenSymbole(mk);technikSymbole(mk);stromSymbole(mk);handelSymbole(mk);gefSymbol(mk);weltSymbol(mk);dachSymbol(mk);kleidSymbole(mk);hoehleSymbole(mk);kampfSymbole(mk);klinikSymbole(mk);autoSymbole(mk);orteSymbole(mk);panzerSymbole(mk);
+  seeSymbole(mk);kuecheSymbole(mk);tiefeSymbole(mk);lebenSymbole(mk);technikSymbole(mk);stromSymbole(mk);handelSymbole(mk);gefSymbol(mk);weltSymbol(mk);dachSymbol(mk);kleidSymbole(mk);hoehleSymbole(mk);kampfSymbole(mk);klinikSymbole(mk);autoSymbole(mk);orteSymbole(mk);panzerSymbole(mk);
   for(const k of['key','code'])mk('schloss_'+k,c=>{c.x.save();c.x.translate(2,3);c.x.scale(2.4,1.4);c.x.translate(1,4);c.x.imageSmoothingEnabled=false;lockMal(c.x,{k},0,0,10,2,0);c.x.restore()});mk('schloss_zu',c=>{R(c,2,3,9,4,'#7a858d');R(c,2,3,9,1,'#c2cbd0');R(c,10,5,2,7,'#59646c');R(c,5,11,7,2,'#77838a');R(c,3,10,3,4,'#e0b23c')});
   for(const k of[...BUILDS]){let c=cv(16,16);if(k==='floor'){R(c,1,1,14,14,'#916a43');for(const y of[1,5,9,13])R(c,1,y,14,1,'#6b4a2c')}else{const s=SP[k][0],q=Math.min(1,16/Math.max(s.width,s.height));c.x.drawImage(s,(16-s.width*q)/2,(16-s.height*q)/2,s.width*q,s.height*q);if(k==='fire'){R(c,6,3,4,6,'#ff9a42');R(c,7,5,2,4,'#ffe08a')}if(k==='torch'){R(c,6,1,4,5,'#ff9a42');R(c,7,3,2,3,'#ffe08a')}}ICU['b_'+k]=c.toDataURL()}
 }

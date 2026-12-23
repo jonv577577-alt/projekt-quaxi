@@ -1,7 +1,6 @@
 // Restlicht: Alte Mine (S.in=2). S.dun ist immer der Ort, in dem man gerade ist; der andere liegt in S.hoe (Mine) oder S.bun (Bunker).
 // Dazu Hühnerstall und Weizen.
 'use strict';
-function dunTausch(){const h=S.in===2,m=S.dun&&S.dun.hoe;if(h&&!m){S.bun=S.dun;S.dun=S.hoe;S.hoe=null;if(!S.dun)S.in=0}if(!h&&m){S.hoe=S.dun;S.dun=S.bun||null;S.bun=null}}
 // ---------- Eingang in jede Welt setzen, auch in alte Stände ----------
 function hoehleBau(){if(S.wo||!S.over||S.over.hl)return;const z=S.over,W=z.w,r=RNG((S.seed^0x51c3)>>>0),HX=5,HY=4,at=(x,y)=>y*W+x;let ort=null;
   const tabu=new Set((S.graves||[]).filter(g=>!g[0]).map(g=>g[1]));for(const q of[S.air,S.vst])if(q)tabu.add(q.i);if(S.lag){tabu.add(S.lag.i);tabu.add(S.lag.f)}if(S.ab)for(const i of S.ab.l)tabu.add(i);if(P&&P.bed!=null)tabu.add(P.bed);
@@ -39,7 +38,7 @@ function genHoehle(seed){const W=100,H=76;for(let n=0;;n++){const z=newZone(W,H,
 function hoeMobs(z,r,da,D){const W=z.w,[nx,ny]=z.nest;z.mobs=[{k:'brutm',x:nx*T+8,y:ny*T+8}];const l=da.filter(i=>D[i]>17&&!z.o[i]&&hyp(i%W-nx,(i/W|0)-ny)>9);for(let k=0;k<20;k++){const i=r.p(l);z.mobs.push({k:k%4===3?'schlurf':k===8||k===16?'speier':'spinne',x:(i%W)*T+8,y:(i/W|0)*T+8})}}
 function mineHinein(){if(!S.hoe)S.hoe=genHoehle(S.seed*13+771>>>0),S.hoeT=S.t;else if(S.t-(S.hoeT||0)>3){const n=genHoehle(S.seed*13+771>>>0),z=S.hoe;S.hoeT=S.t;const W=z.w;z.mobs=n.mobs;z.o.forEach((o,i)=>{const id=O[o]?.id;if((id==='hkiste'||id==='hnest')&&!(z.box[i]||[]).length){delete z.box[i];delete z.bt[i]}});for(let i=0;i<n.o.length;i++)if(['hkrist','hpilz','ore','hei'].includes(O[n.o[i]]?.id)&&!z.o[i]&&z.g[i]===G.HOEHLE)z.o[i]=n.o[i]}
   S.back=[P.x,P.y+4];S.in=2;S.fz=0;P.x=S.hoe.sx;P.y=S.hoe.sy;UI.fade();SND.fx('door');enter();unstick(P,4);UI.big('Alte Mine',S.st.mine?'Tief unten lebt die Brutmutter':'Grab dich mit der Hacke durch den Fels');S.st.mine=1;quest();SAVE.now(S)}
-function hoehleTot(e){if(e.k!=='brutm')return;S.st.brut=(S.st.brut||0)+1;UI.big('Brutmutter besiegt','Ihr Nest gehört dir');SND.fx('quest');shake=10;xp(60)}
+function hoehleTot(e){if(e.k!=='brutm')return;S.st.brut=(S.st.brut||0)+1;UI.big('Brutmutter besiegt','Unter dem Nest gähnt ein Schacht: der Schlund');SND.fx('quest');shake=10;xp(60)}
 function brutTakt(e){if(e.sum||e.hp>e.max*.55)return;e.sum=1;SND.fx('roar');shake=8;for(let k=0;k<4;k++){const x=e.x+Math.cos(k*1.6)*36,y=e.y+Math.sin(k*1.6)*30;if(!boxHit(x,y,5)){const s=spawn('spinne',x,y);s.st='chase';s.add=1}}}
 const nestZu=()=>S.in===2&&E.some(e=>e.k==='brutm'&&e.hp>0);
 
