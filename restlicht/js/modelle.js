@@ -76,7 +76,8 @@ const farb=h=>hex(h).map(v=>(v/255)**2.2);
 // ---------- Menschen und Infizierte aus sechs Körperteilen ----------
 // Bildausschnitte aus der gezeichneten Figur (28 x 39 Punkte)
 const ausB=(c,x,y,w,h)=>{const e=.02;return[(x+e)/c.W,1-(y+h-e)/c.H,(x+w-e)/c.W,1-(y+e)/c.H]};
-function figurM(k){const s=CH[k],w=s[0][0].width,h=s[0][0].height,c=cv(w*3,h),x=c.getContext('2d');for(let d=0;d<3;d++)x.drawImage(s[d][0],d*w,0);const D={W:w*3,H:h},b=(d,X,Y,W,H)=>ausB(D,d*w+X,Y,W,H),px=.05,T3={},um=q=>[q[2],q[1],q[0],q[3]],mk=(n,f)=>{const N=new Netz();f(N);T3[n]=N.fertig()};T3.t=glattT(feinB(sauber(c),.2));
+function figurM(k,w){const K='fig'+(w?'~':'')+k;return M3[K]||(M3[K]=koerperM(k,w))}
+function figurAlt(k){const s=CH[k],w=s[0][0].width,h=s[0][0].height,c=cv(w*3,h),x=c.getContext('2d');for(let d=0;d<3;d++)x.drawImage(s[d][0],d*w,0);const D={W:w*3,H:h},b=(d,X,Y,W,H)=>ausB(D,d*w+X,Y,W,H),px=.05,T3={},um=q=>[q[2],q[1],q[0],q[3]],mk=(n,f)=>{const N=new Netz();f(N);T3[n]=N.fertig()};T3.t=glattT(feinB(sauber(c),.2));
   if(h===39){const q=px,R0=(N,B,r,F,C)=>rund(N,...B.map(v=>v*q),r*q,F,C);
     mk('kopf',N=>{const r=b(2,10,5,10,12);R0(N,[-4.4,-.2,-4.3,4.4,10.4,4.3],2.6,{v:b(0,9.4,5,9.2,12),h:b(1,9.4,5,9.2,11),r,l:um(r),o:b(1,10,5,8,3),u:b(0,12,16,4,1)});R0(N,[-1.7,-1.6,-1.7,1.7,1,1.7],1.2,{a:b(0,12,16,4,1)},[.8,.8,.8])});
     mk('rumpf',N=>{const r=b(2,10,17,7,10);R0(N,[-4.9,-.6,-2.9,4.9,11.7,2.9],2.3,{v:b(0,9,16,10,11),h:b(1,9,16,10,11),r,l:um(r),o:b(0,10,17,8,1),u:b(0,10,26,8,1)});if(PAL[k]?.pack||/^p\d/.test(k)&&PAL.p0.pack)R0(N,[-3.7,2,-5.8,3.7,10.6,-2.4],1.3,{h:b(1,9,17,10,9),a:b(1,9,17,2,9)})});

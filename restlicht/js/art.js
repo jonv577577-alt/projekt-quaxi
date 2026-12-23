@@ -231,7 +231,8 @@ const PAL={
   boss:{pad:'#6a7480',skin:'#7f8f86',skin2:'#5e6d65',hair:'#2a2d33',hair3:'#444',eye:'#ff4a3a',coat:'#3c4350',coat2:'#2a303a',coat3:'#59626f',scarf:'#a8352b',belt:'#e0b23c',pants:'#2f343e',pants2:'#242830',boot:'#17191d',helm:'#59626f',helm2:'#2a303a',helm3:'#7c8693',visor:'#ff4a3a',plate:'#6a7480',plate3:'#96a0ab'}};
 const look=n=>Object.assign({},PAL.p0,n===1?{coat:'#6f7f4a',coat2:'#54623a',coat3:'#8b9c60',plate:'#7f9058',plate3:'#a1b374'}:n===2?{coat:'#5d6570',coat2:'#454c55',coat3:'#7f8893',cap:0,helm:'#7d8793',helm2:'#4b525b',helm3:'#a8b1bb',plate:'#8f979f',plate3:'#c0c7cd'}:n===3?{coat:'#2f3541',coat2:'#222731',coat3:'#4a5363',cap:0,helm:'#3f4857',helm2:'#22262f',helm3:'#5f6b7d',visor:'#ffb545',plate:'#4d5869',plate3:'#ffb545',scarf:'#a8352b'}:n===4?{fur:1,coat:'#6a6f7c',coat2:'#4c505c',coat3:'#959cab',cap:0,helm:'#7c8392',helm2:'#4c505c',helm3:'#a9aeb6',scarf:'#d5d8d4',plate:'#8b93a2',plate3:'#c4c9d0'}:{});
 const CH={};
-function makeSet(key,pal,arms){if(/^p\d+$/.test(key))LOOKP[key]=pal;const s=CH[key]=[];for(let d=0;d<3;d++){s[d]=[];for(let f=0;f<HF;f++)s[d][f]=human(pal,d,f,arms)}s[3]=s[2].map(flip);s.w=s.map(a=>a.map(white));return s}
+const FPAL={};
+function makeSet(key,pal,arms){FPAL[key]=pal;if(/^p\d+$/.test(key))LOOKP[key]=pal;const s=CH[key]=[];for(let d=0;d<3;d++){s[d]=[];for(let f=0;f<HF;f++)s[d][f]=human(pal,d,f,arms)}s[3]=s[2].map(flip);s.w=s.map(a=>a.map(white));return s}
 function makeChars(){for(let i=0;i<5;i++)makeSet('p'+i,look(i));for(const k of['schlurf','renner','speier'])makeSet(k,PAL[k],k!=='speier');
   for(const[k,q]of[['brecher',.86],['boss',1.12],['koloss',1.5]]){const s=CH[k]=[0,1,2].map(d=>[0,1,2,3].map(f=>brute(PAL[k],d,f,q)));s[3]=s[2].map(flip);s.w=s.map(a=>a.map(white))}
   const tier=(k,f)=>{const a=[0,1,2,3].map(f),l=a.map(flip);CH[k]=[a,l,a,l];CH[k].w=CH[k].map(q=>q.map(white))};

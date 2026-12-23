@@ -3,7 +3,7 @@
 const HOLZT=()=>M3.holzT||(M3.holzT=stoff(glattT(flaeche(128,128,(x,y)=>{const g=vnoise(x*.02,y*.4+vnoise(x*.03,y*.05,2)*5,3)*.7+vnoise(x*.09,y*1.2,5)*.3,k=Math.max(0,1-Math.hypot((x-84)*.4,y-46)/7),v=(178+g*84)*(1-k*.42);return[v,v*.985,v*.96,g*.9]},.32),{wdh:1})));
 const GLATTT=()=>M3.glattT3||(M3.glattT3=stoff(glattT(flaeche(64,64,(x,y)=>{const n=vnoise(x*.09,y*.09,3)*.5+vnoise(x*.4,y*.4,4)*.3,v=198+n*66;return[v,v,v,n]},.16),{wdh:1})));
 const MOEBB={};
-function moebelM(id){const f=MOEBB[id];if(!f)return null;const A=new Netz(),C=new Netz(),F=farb;
+function moebelM(id,v=0){const f=MOEBB[id];if(!f)return null;const A=new Netz(),C=new Netz(),F=farb;
   const w=(a,b,c,d,e,g,h='#9a6b41',s)=>{const k=A.u.length,j=(a*7+b*3+c*5)%1,X=d-a,Y=e-b,Q=g-c;A.box(a,b,c,d,e,g,{v:[j,b,j+X,e],h:[j,b,j+X,e],r:[j,b,j+Q,e],l:[j,b,j+Q,e],o:[j,c,j+X,g],u:[j,c,j+X,g]},F(h));if(s)for(let i=k;i<A.u.length;i+=2){const t=A.u[i];A.u[i]=A.u[i+1];A.u[i+1]=t}};
   const m=(a,b,c,d,e,g,h='#7d868e',r=.02,n=2)=>rund(C,a,b,c,d,e,g,Math.min(r,(d-a)/2,(e-b)/2,(g-c)/2),null,F(h),n);
   const r=(a,b,q,p,h,n=10,z=C)=>z.rohr(a,b,q,p,n,F(h));
@@ -19,7 +19,7 @@ function moebelM(id){const f=MOEBB[id];if(!f)return null;const A=new Netz(),C=ne
   const bett=(l,h,c,c2)=>{beine(.36,l-.05,h+.04,.04);w(-.42,h-.06,-l,.42,h+.03,l,'#8a5f3a');w(-.42,h,-l-.03,.42,h+.42,-l+.03,'#7a5231');w(-.42,h,l-.03,.42,h+.18,l+.03,'#7a5231');m(-.38,h+.02,-l+.04,.38,h+.15,l-.04,'#e8e2d2',.05,3);m(-.28,h+.12,-l+.06,.28,h+.23,-l+.3,'#f7f3e8',.05,4);decke(.4,h+.09,-l+.36,l-.03,c,c2)};
   const steine=(x0,y0,z0,x1,y1,z1,h=.13,c=['#8d8a84','#75736f','#9d9890'])=>{const n=Math.round((y1-y0)/h);for(let k=0;k<n;k++){const y=y0+k*(y1-y0)/n,Y=y0+(k+1)*(y1-y0)/n,q=Math.max(2,Math.round((x1-x0)/.24));for(let i=0;i<q;i++){const o=(k%2)*.5,a=Math.max(x0,x0+(i-o)*(x1-x0)/q),b=Math.min(x1,x0+(i+1-o)*(x1-x0)/q);if(b-a>.04)m(a+.004,y+.004,z0+.01*((i+k)%2),b-.004,Y-.004,z1-.012*((i*2+k)%3),c[(i*3+k*2)%3],.03,2)}if(k%2)m(x1-(x1-x0)/q*.5,y+.004,z0,x1,Y-.004,z1,c[k%3],.03,2)}};
   const lampe=(y,c='#ffe2a0',g='#3a3f46')=>{m(-.09,y,-.09,.09,y+.03,.09,g,.01);m(-.065,y+.03,-.065,.065,y+.2,.065,c,.02);for(const s of[-1,1])for(const t of[-1,1])m(s*.075-.008,y+.02,t*.075-.008,s*.075+.008,y+.21,t*.075+.008,g,.004);r([0,y+.2,0],[0,y+.29,0],.125,.03,g,4);r([0,y+.29,0],[0,y+.32,0],.02,.02,g,6)};
-  f({w,m,r,beine,platte,truhe,schrank,kiste,pfosten,decke,bett,steine,lampe,A,C,F});const L=[];if(A.i.length)L.push({g:A.fertig(),s:HOLZT()});if(C.i.length)L.push({g:C.fertig(),s:GLATTT()});return L}
+  const o={w,m,r,beine,platte,truhe,schrank,kiste,pfosten,decke,bett,steine,lampe,A,C,F,v,stufe:v,extra:null},f1=f(o);if(Array.isArray(f1)&&f1.length)return f1;const L=o.extra||[];if(A.i.length)L.push({g:A.fertig(),s:HOLZT()});if(C.i.length)L.push({g:C.fertig(),s:GLATTT()});return L}
 Object.assign(MOEBB,{
 chest:o=>o.truhe('#9a6b41','#8a5e38','#5b646c'),tkiste:o=>o.truhe('#5b4152','#4a3444','#c9a040'),hkiste:o=>o.truhe('#7a5a3a','#6a4c30','#7a4a2c'),fkiste:o=>o.truhe('#6d3a30','#5d3029','#40464d'),lagerk:o=>o.truhe('#7d5b38','#6b4c2e','#8d3a2c'),schatzk:o=>o.truhe('#7a4d2c','#653f24','#e0b04a'),
 crate:o=>o.kiste('#ab7d4c','#9a6e42','#7c5531'),
