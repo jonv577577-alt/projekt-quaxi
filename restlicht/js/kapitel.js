@@ -8,7 +8,7 @@ Q.splice(Q.findIndex(q=>q[0].startsWith('Fang ein Huhn'))+1,0,[Q23N,()=>[S.st.za
 const QALLE=Q.slice(),Q23=[];
 const Q22=[];
 const KAP=[
- {n:'Ankommen',t:'Du bist an Land gespült worden. Erst einmal die Nacht überstehen.',l:[['verband',3],['dose',2],['wasser',2]],z:['Sammle 8 Holz','Stelle eine Steinaxt','Baue ein Lagerfeuer','Baue eine Werkbank','Baue Schlafsack','Überlebe die erste']},
+ {n:'Ankommen',t:'Dein Boot ist gesunken, mitten im Wald bist du zu dir gekommen. Erst einmal die Nacht überstehen.',l:[['verband',3],['dose',2],['wasser',2]],z:['Sammle 8 Holz','Stelle eine Steinaxt','Baue ein Lagerfeuer','Baue eine Werkbank','Baue Schlafsack','Überlebe die erste']},
  {n:'Die Nachbarschaft',t:'Du bist nicht der Erste hier. Sieh nach, was die anderen zurückgelassen haben.',l:[['schrott',25],['kugel',15],['stoff',6]],z:['Durchsuche 3','Finde 2 Notizen','Stelle Metallwerkzeug','Sichere eine Tür','Trage eine Rüstung','Finde den Handelsposten','Kauf oder verkauf','Entdecke 4 kleine']},
  {n:'Ein richtiges Zuhause',t:'Aus vier Wänden wird ein Ort, an den man zurückkommen will.',l:[['metall',10],['leder',5],['saat',4]],z:['Baue eine Treppe','Mach dein Zuhause','Fang ein Huhn','Zähme ein Wildpferd','Rette einen','Erledige einen Auftrag','Baue einen Ofen','Trag etwas an Kopf']},
  {n:'Unter der Erde',t:'In der Mine liegt Kohle, im Bunker der Funkkern. Beides wird bewacht.',l:[['medkit',2],['teile',3],['kugel',20]],z:['Betritt die alte Mine','Baue 10 Kohle','Schmelze 10 Metall','Finde den Bunker','Besiege den Wärter','Repariere den Funkmast']},
