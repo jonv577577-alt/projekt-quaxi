@@ -119,6 +119,7 @@ const I={
   frostk:{n:'Frostkristall',r:3,m:5,k:'mat',d:'Gehört in den Leuchtturm.'},
   glutherz:{n:'Glutherz',r:3,m:5,k:'mat',d:'Gehört in den Leuchtturm.'},
   karte:{n:'Zugangskarte',r:2,m:5,k:'mat',d:'Öffnet die Panzertür im Bunker.'},
+  leg:{n:'Speziallegierung',r:2,m:99,k:'mat',d:'Von Anführern, Endgegnern und aus Festungen. Damit veredelst du Waffen, Werkzeug und Rüstung an der Werkbank Stufe 2.'},
   kern:{n:'Funkkern',r:3,m:5,k:'mat',d:'Damit lässt sich der Funkmast reparieren.'},
 };
 const RAR=['#cfd3c6','#7fc4e8','#d79bf0','#ffb545'];
@@ -216,7 +217,7 @@ const BUILDS=BGRUPPEN.flatMap(g=>g[1]);
 const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter. Auf dem Wasser: vergrößert dein Floß.'};
 
 const LOOT={
-  fest:[4,6,[['metall',14,26,5],['schrott',18,34,5],['kugel',20,40,4],['teile',4,8,4],['pulver',6,12,3],['titan',3,7,3],['gold',3,7,3],['medkit',1,3,3],['granate',2,4,2.5],['spreng',1,1,1.6],['karab',1,1,.8],['mp',1,1,.8],['gewehr',1,1,.8],['platten',1,1,.8],['donner',1,1,.35],['visier',1,1,.8],['lauf',1,1,.7],['schnell',1,1,.7],['daempf',1,1,.7],['glut',1,1,.3]]],
+  fest:[4,6,[['leg',1,2,4],['metall',14,26,5],['schrott',18,34,5],['kugel',20,40,4],['teile',4,8,4],['pulver',6,12,3],['titan',3,7,3],['gold',3,7,3],['medkit',1,3,3],['granate',2,4,2.5],['spreng',1,1,1.6],['karab',1,1,.8],['mp',1,1,.8],['gewehr',1,1,.8],['platten',1,1,.8],['donner',1,1,.35],['visier',1,1,.8],['lauf',1,1,.7],['schnell',1,1,.7],['daempf',1,1,.7],['glut',1,1,.3]]],
   waffk:[2,3,[['kugel',14,26,5],['granate',1,3,3],['pulver',4,8,3],['metall',5,10,3],['teile',2,4,3],['molo',1,3,2],['mp',1,1,.8],['gewehr',1,1,.6],['karab',1,1,.4],['platten',1,1,.4],['visier',1,1,.6],['lauf',1,1,.6],['schnell',1,1,.6],['daempf',1,1,.5]]],
   panzer:[5,6,[['granate',3,6,5],['metall',18,30,5],['teile',5,9,5],['kugel',25,45,4],['titan',5,9,3],['medkit',2,3,3],['spreng',1,2,2],['karab',1,1,1.2],['gewehr',1,1,1],['platten',1,1,1.2],['lauf',1,1,1],['schnell',1,1,1]]],
   fund:[2,3,[['skarte',1,1,.55],['dose',1,2,4],['stoff',2,5,4],['schrott',3,8,5],['wasser',1,1,2.5],['verband',1,2,3],['pfeil',4,9,2],['leder',1,3,2],['pulver',1,3,2],['kugel',3,8,1.6],['jod',1,1,1],['benzin',1,1,.7],['molo',1,1,.8],['krach',1,1,.8],['muetze',1,1,.5],['bauh',1,1,.4],['teile',1,1,.8],['saat',2,4,1]]],
@@ -229,7 +230,7 @@ const LOOT={
   home:[2,3,[['skarte',1,1,.25],['saat',2,4,1.2],['jeans',1,1,1],['turnsch',1,1,.8],['muetze',1,1,.9],['bauh',1,1,.5],['regen',1,1,.5],['stoff',2,5,5],['dose',1,2,4],['wasser',1,1,4],['verband',1,1,3],['schrott',2,4,3],['holz',3,6,2],['flasche',1,1,1]]],
   crate:[2,3,[['benzin',1,1,.8],['schrott',3,7,5],['stein',4,8,2],['holz',5,9,2],['dose',1,2,3],['pulver',1,3,2],['stoff',2,4,3],['pfeil',4,8,2]]],
   labor:[2,3,[['teile',2,4,5],['jod',1,3,4],['metall',4,9,4],['pulver',3,6,4],['medkit',1,1,3],['schrott',8,14,4],['stoff',5,9,2],['kugel',8,16,3]]],
-  stahl:[4,5,[['teile',5,9,5],['metall',20,34,5],['kugel',25,45,5],['medkit',2,3,4],['titan',4,8,2],['karab',1,1,1.2],['platten',1,1,1.2],['mp',1,1,1],['gewehr',1,1,1],['donner',1,1,.35],['glut',1,1,.35]]],
+  stahl:[4,5,[['leg',1,2,2.5],['teile',5,9,5],['metall',20,34,5],['kugel',25,45,5],['medkit',2,3,4],['titan',4,8,2],['karab',1,1,1.2],['platten',1,1,1.2],['mp',1,1,1],['gewehr',1,1,1],['donner',1,1,.35],['glut',1,1,.35]]],
   lager:[4,5,[['granate',1,3,2],['molo',2,3,2.5],['schrott',10,18,5],['kugel',10,20,5],['pulver',4,8,4],['medkit',1,2,3],['leder',3,6,3],['stoff',6,10,3],['gewehr',1,1,.5],['mp',1,1,.4],['panzer',1,1,.6]]],
   mil:[2,4,[['benzin',1,1,1],['granate',1,2,.9],['molo',1,2,1.2],['krach',1,2,1.2],['mhelm',1,1,.35],['kampfh',1,1,.4],['kampfst',1,1,.4],['teile',1,2,2.5],['schrott',4,9,5],['pulver',2,5,5],['kugel',4,9,4],['verband',1,2,4],['medkit',1,1,1.2],['machete',1,1,.5],['pistole',1,1,.35],['gewehr',1,1,.12],['dose',1,2,2]]],
   air:[4,5,[['benzin',1,2,2],['granate',2,4,2.5],['teile',3,6,3],['schrott',12,20,5],['kugel',14,26,5],['pulver',5,9,3],['medkit',1,2,4],['stoff',6,10,3],['dose',2,4,3],['gewehr',1,1,1.5],['mp',1,1,1.5],['panzer',1,1,1]]],

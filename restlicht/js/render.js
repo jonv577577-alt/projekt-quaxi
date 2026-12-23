@@ -88,7 +88,7 @@ const REN={cv:null,x:null,lc:null,ch:new Map(),q:new Set(),cx:0,cy:0,map:null,t:
   mob(X,e,ox,oy){if(e.k==='hai')return malHai(X,e,ox,oy);if(e.k==='spzr')return malPanzer(X,e,ox,oy);const st=CH[e.k][e.dir],f=e.mv?bild(CH[e.k],e.an):0,s=(e.fl>0?CH[e.k].w[e.dir]:st)[f];let x=Math.round(e.x-ox-s.width/2),y=Math.round(e.y-oy-s.height+(e.m.fo||5)-(e.hoch||0));X.fillStyle='rgba(10,12,20,.35)';this.disc(X,e.x-ox,e.y-oy+3,e.m.r+2,3);
     if(e.wu>0){x+=Math.round(Math.random()*2-1);if(!e.m.big)y-=1}if(!e.mv&&Math.sin(this.t*2.4+e.x)>0)y+=1;X.drawImage(s,x,y);if(e.wu>0&&!e.m.big){X.fillStyle='#1b1a1f';X.fillRect(e.x-ox-2|0,y-8,5,8);X.fillStyle='#ff6a4a';X.fillRect(e.x-ox-1|0,y-7,3,4);X.fillRect(e.x-ox-1|0,y-2,3,1)}
     if(e.stun>0)for(let k=0;k<3;k++){X.fillStyle='#ffcf5a';X.fillRect(e.x-ox+Math.cos(this.t*6+k*2.1)*12|0,y+Math.sin(this.t*6+k*2.1)*3|0,2,2)}
-    if(e.hp<e.max&&!e.m.big&&!e.m.prey&&e.k!=='brutm'){X.fillStyle='#1b1a1f';X.fillRect(e.x-ox-8|0,y-3,16,3);X.fillStyle='#d8483a';X.fillRect(e.x-ox-7|0,y-2,14*e.hp/e.max|0,1)}},
+    if(e.hp<e.max&&!e.m.big&&!e.m.prey&&e.k!=='brutm'){X.fillStyle='#1b1a1f';X.fillRect(e.x-ox-8|0,y-3,16,3);X.fillStyle='#d8483a';X.fillRect(e.x-ox-7|0,y-2,14*e.hp/e.max|0,1)}if(e.el)malAnf(X,e,y,ox)},
   player(X,ox,oy){if(faehrt())return;const k=figur(),f=P.mov?bild(CH.p0,P.an):0,x=Math.round(P.x-ox),y=Math.round(P.y-oy);X.fillStyle='rgba(10,12,20,.38)';this.disc(X,x,y+3,7,3);if(P.inv0>.1&&Math.floor(this.t*18)%2&&!P.fl)X.globalAlpha=.45;
     const s=(P.fl>0?CH[k].w[P.dir]:CH[k][P.dir])[f];
     if(P.roll>0){X.save();X.translate(x,y-7);X.rotate((1-P.roll/.3)*TAU*(P.rx<0?-1:1));X.drawImage(s,-14,-22);X.restore();X.globalAlpha=1;return}

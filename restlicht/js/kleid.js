@@ -2,7 +2,7 @@
 'use strict';
 const SLOTS={kopf:'Kopf',beine:'Beine',fuss:'Füße'};
 const klI=s=>P.kl&&P.kl[s]&&I[P.kl[s]];
-const getragen=()=>[P.arm&&I[P.arm],klI('kopf'),klI('beine'),klI('fuss')].filter(Boolean);
+const getragen=()=>[P.arm,P.kl&&P.kl.kopf,P.kl&&P.kl.beine,P.kl&&P.kl.fuss].map(k=>k&&I[k]&&verArm(k)).filter(Boolean);
 // Schutz multipliziert sich: jedes Teil fängt etwas vom Rest ab
 const schutzK=()=>1-getragen().reduce((a,d)=>a*(1-(d.df||0)),1),waermeK=()=>Math.min(1,getragen().reduce((a,d)=>a+(d.warm||0),0)),trockenK=()=>Math.min(.95,getragen().reduce((a,d)=>a+(d.nass||0),0));
 const tempoK=()=>getragen().reduce((a,d)=>a*(d.fast||1),1)*(P.bein?.58:P.schT>0?.86:1);

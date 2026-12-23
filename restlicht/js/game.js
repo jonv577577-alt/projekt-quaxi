@@ -48,7 +48,7 @@ function useItem(s){const e=P.inv[s];if(!e)return;const d=I[e.i];
   else if(s<5)P.sel=s;
   else{const t=P.inv.slice(0,5).findIndex(x=>!x),k=t<0?P.sel:t;[P.inv[k],P.inv[s]]=[P.inv[s],P.inv[k]];P.sel=k;SND.fx('ui')}
   UI.dirty=1}
-const best=f=>{let b=null;for(const e of P.inv)if(e&&f(I[e.i])&&(!b||I[e.i].dmg*(I[e.i].pw||1)>b.dmg*(b.pw||1)))b=I[e.i],b.id=e.i;return b};
+const best=f=>{let b=null;for(const e of P.inv)if(e&&f(I[e.i])){const w=waffe(e.i);if(!b||w.dmg*(w.pw||1)>b.dmg*(b.pw||1))b=w,b.id=e.i}return b};
 const FIST={n:'Faust',dmg:5,cd:.42,rg:18,kb:60,pw:1};
 function weapon(){const e=P.inv[P.sel],d=e&&I[e.i];if(d&&(d.k==='wep'||d.k==='tool'||d.k==='gun')){d.id=e.i;if(d.k!=='gun'||cnt(d.am)>0){const w=waffe(e.i);w.id=e.i;return w}}return best(d=>d.k==='wep'||d.k==='tool')||FIST}
 const toolFor=t=>best(d=>d.k==='tool'&&d.tool===t);
@@ -75,11 +75,11 @@ const burst=(x,y,cs,n,sp)=>{for(let i=0;i<n;i++)part(x,y,cs[i%cs.length],sp)};
 const num=(x,y,t,c)=>TX.push({x:x+Math.random()*8-4,y,t,c,l:.8});
 
 // ---------- Gegner ----------
-function spawn(k,x,y,src){const m=MOB[k],lv=S.in?Z.lvl:1+Math.min(8,dayNo()-1)*.35,f=m.prey?1:(1+(lv-1)*.28)*egLeben(k,lv);const e={k,m,x,y,hp:src?.hp||Math.round(m.hp*f),max:Math.round(m.hp*f),dmg:Math.round(m.dmg*(1+(lv-1)*.14)),z:0,dir:0,an:Math.random()*4,cd:.5,st:'idle',wa:0,wt:0,kx:0,ky:0,fl:0,src};if(k==='boss')e.next=2.4;E.push(e);return e}
+function spawn(k,x,y,src){const m=MOB[k],lv=S.in?Z.lvl:1+Math.min(8,dayNo()-1)*.35,f=m.prey?1:(1+(lv-1)*.28)*egLeben(k,lv)*gefHP();const e={k,m,x,y,hp:src?.hp||Math.round(m.hp*f),max:Math.round(m.hp*f),dmg:Math.round(m.dmg*(1+(lv-1)*.14)),z:0,dir:0,an:Math.random()*4,cd:.5,st:'idle',wa:0,wt:0,kx:0,ky:0,fl:0,src};if(k==='boss')e.next=2.4;gefSpawn(e,src);E.push(e);return e}
 function lit(x,y){for(const i of Z.live){const o=O[Z.o[i]];if(o&&o.lt&&(o.id==='fire'||o.id==='torch'||o.id==='lampea'||o.id==='kamin')&&hyp((i%Z.w)*T+8-x,(i/Z.w|0)*T+8-y)<o.lt[0]*.72)return true}return false}
 function hurtMob(e,d,kx,ky,burn){if(e.hp<=0)return;const l=!e.m.big&&!e.m.beast&&!e.m.mensch&&lit(e.x,e.y);d=Math.round(panzern(e,d*(l?1.35:1)*(.9+Math.random()*.2),kx,ky));e.hp-=d;e.fl=.12;if(!e.m.big){const w=e.m.hv?.25:1;e.kx+=kx*w;e.ky+=ky*w;if(e.wu>0&&d>9&&!e.m.hv)e.wu=0,e.cd=.5}if(e.st==='idle')e.st='chase';if(burn){e.burn=2.5;e.gift=burn===2}num(e.x,e.y-20,d,l||e.gelb?'#ffcf5a':e.grau?'#8f979f':'#fff4e0');burst(e.x,e.y-8,e.k==='speier'?['#c5dd55','#808e34']:e.k==='spzr'?['#ffe08a','#8f979f']:['#7c2a2a','#4b1f1f','#a8443a'],6,55);SND.fx('hit');
   if(e.hp<=0){SND.fx('die');if(!e.m.sea&&e.k!=='spzr')DEAD.push({z:e.z,k:e.k,d:e.dir,x:e.x,y:e.y,l:9,fo:e.m.fo||5});if(DEAD.length>24)DEAD.shift();burst(e.x,e.y-8,['#6b665c','#8a8478','#4a463e'],14,70);if(!e.m.prey){S.st.kill++;UI.dirty=1;xp(Math.max(2,Math.round(e.m.hp/9)))}lagerTot(e);razTot(e);handelTot(e);hoehleTot(e);erfolgTot(e);kampfTot(e);for(const[i,p,a,b]of e.m.dr)if(Math.random()<p)drop(i,a+Math.floor(Math.random()*(b-a+1)),e.x,e.y);if(e.src)Z.mobs=Z.mobs.filter(m=>m!==e.src);
-    if(e.k==='boss'){S.st.boss++;Z.won=1;shake=12;SND.fx('quest');UI.big('Der Wärter ist besiegt','Im Tresor liegt der Funkkern');for(const x of E)if(x!==e&&x.add)x.hp=0;SAVE.now(S)}if(e.k==='koloss')kolossTot(e);pzTot(e);festTot(e);if(e.k==='fuerst')fuerstTot(e);quest()}}
+    if(e.k==='boss'){S.st.boss++;Z.won=1;shake=12;SND.fx('quest');UI.big('Der Wärter ist besiegt','Im Tresor liegt der Funkkern');for(const x of E)if(x!==e&&x.add)x.hp=0;SAVE.now(S)}if(e.k==='koloss')kolossTot(e);pzTot(e);festTot(e);gefTot(e);if(e.k==='fuerst')fuerstTot(e);quest()}}
 let DZ=null;
 function drop(i,q,x,y){DR.push({i,q,z:DZ??S.fz,x:x+Math.random()*12-6,y:y+Math.random()*8-4,l:0,wait:.35})}
 function hurt(d,x,y,src){if(P!==S.p||(S.fz&&src==='der Koloss'))return;if(dead||P.inv0>0||P.roll>0)return;if(faehrt()){S.auto.hp=Math.max(0,S.auto.hp-d*.35);P.inv0=.3;SND.fx('metal');shake=Math.max(shake,2);if(S.auto.hp<=0)aussteigen();return}const a=schutzK();d=Math.max(1,Math.round(d*(1-a)*(1-.05*fae('zaeh'))));P.hp-=d;verletzt(d,src);P.inv0=.55;P.fl=.15;shake=Math.max(shake,4);flash=.35;num(P.x,P.y-22,'-'+d,'#ff7a6a');SND.fx('hurt');const l=hyp(P.x-x,P.y-y)||1;P.kx=(P.x-x)/l*120;P.ky=(P.y-y)/l*120;UI.dirty=1;if(P.hp<=0)die(src||'Infizierte')}
@@ -117,7 +117,7 @@ function fell(i,o,fx){if(!['oak','pine','dead'].includes(o.id))return;const x=i%
 function context(){if(sail())return{t:'Anker werfen',see:1};if(faehrt())return autoKnopf();if(hundNah())return{t:'Füttern',hu:1};{const h=leutNah();if(h)return{t:'Ansprechen',le:h}}{const h=huhnNah();if(h)return{t:'Fangen',hf:h}}let b=null,bd=25;const X=tx(P.x),Y=tx(P.y);let water=false,wi=0;for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){if(!inZ(x,y))continue;const i=idx(x,y),dx=x*T+8-P.x,dy=y*T+8-P.y,d=hyp(dx,dy);if(d<27&&nass(i)){water=true;wi=i}const o=O[Z.o[i]];if(!o||!(o.box||o.use)||(o.id==='fwand'&&!cnt('spreng')))continue;const big=o.id==='bunker'||o.id==='mast'||o.id==='stollen'?12:0;if(d-big<bd){bd=d-big;b={i,o}}}
   {const a=!b&&autoKnopf();if(a)return a}
   if(angelH()&&(water||FI))return{t:FI?(FI.b?'Ziehen!':'Warten …'):'Angeln',an:1};
-  if(b){const o=b.o;if(o.box)return{...b,t:o.box==='grave'?'Aufheben':'Öffnen'};return{...b,t:{door:o.tuer?'Tür auf':'Tür zu',fire:'Kochen',bench:'Herstellen',bed:'Schlafen',up:'Hinauf',down:'Hinunter',bunker:'Hinein',stollen:'Hinein',leute:'Ansehen',ladder:'Hinauf',bdoor:'Tür öffnen',notstrom:'Starten',jeep:'Reparieren',zapf:'Zapfen',pult:'Abschalten',fest:festKnopf(o,b.i),wktor:'Waffenkammer',radio:'Radio',hochs:'Umschauen',brunnen:'Schöpfen',biene:'Honig nehmen',graben:'Graben',kltuer:'Tür öffnen',mast:'Reparieren',ruder:'Ablegen',destille:'Wasser machen',tonne:o.id==='tonne'?'Noch leer':'Abfüllen',beet:o.id==='beet'?'Säen':o.id==='beetr'||o.id==='beetxr'?'Ernten':'Wächst noch',bench2:'Herstellen',verw:'Verwerten',handel:'Handeln',akku:'Strom',tresor:'Sprengen',turm:S.turm&&S.turm.an?'Ansehen':'Einsetzen'}[o.use]}}
+  if(b){const o=b.o;if(o.box)return{...b,t:o.box==='grave'?'Aufheben':'Öffnen'};return{...b,t:{door:o.tuer?'Tür auf':'Tür zu',fire:'Kochen',bench:'Herstellen',bed:'Schlafen',up:'Hinauf',down:'Hinunter',bunker:'Hinein',stollen:'Hinein',leute:'Ansehen',ladder:'Hinauf',bdoor:'Tür öffnen',notstrom:'Starten',jeep:'Reparieren',zapf:'Zapfen',pult:'Abschalten',fest:festKnopf(o,b.i),wktor:'Waffenkammer',radio:'Radio',hochs:'Umschauen',brunnen:'Schöpfen',biene:'Honig nehmen',graben:'Graben',kltuer:'Tür öffnen',mast:S.mast&&!cnt('kern')?'Funkmast':'Reparieren',ruder:'Ablegen',destille:'Wasser machen',tonne:o.id==='tonne'?'Noch leer':'Abfüllen',beet:o.id==='beet'?'Säen':o.id==='beetr'||o.id==='beetxr'?'Ernten':'Wächst noch',bench2:'Herstellen',verw:'Verwerten',handel:'Handeln',akku:'Strom',tresor:'Sprengen',turm:S.turm&&S.turm.an?'Ansehen':'Einsetzen'}[o.use]}}
   if(S.fz&&!b){const a=P.ang||0,x=tx(P.x+Math.cos(a)*15),y=tx(P.y+Math.sin(a)*15);if(inZ(x,y)&&Z.g[idx(x,y)]===G.VOID)return{t:'Springen',j:[x*T+8,y*T+8]}}
   if(water&&salzig(wi))return{t:'Meerwasser',w:3};
   if(water)return cnt('flasche')?{t:'Auffüllen',w:2}:{t:'Trinken',w:1};return null}
@@ -140,7 +140,7 @@ function interact(){const c=context();if(!c)return;if(c.au)return autoTun(c.au);
     case'destille':if(!cnt('flasche'))say('Du brauchst eine leere Flasche');else if(!cnt('holz'))say('Die Destille braucht Holz');else{const n=Math.min(cnt('flasche'),cnt('holz'),5);take('flasche',n);take('holz',n);add('wasser',n);SND.fx('drink');SAVE.now(S);break}SND.fx('no');break;
     case'ladder':leaveBunker();break;
     case'bdoor':if(!cnt('karte')){say('Die Tür braucht eine Zugangskarte');SND.fx('no');break}take('karte',1);for(let y=-1;y<2;y++)for(let x=-1;x<2;x++){const j=i+y*Z.w+x;if(Z.o[j]===OID.ddoor)setObj(j,0)}SND.fx('slam');shake=6;say('Die Panzertür öffnet sich');SAVE.now(S);break;
-    case'mast':if(!cnt('kern')){say('Der Funkmast braucht einen Funkkern aus dem Bunker');SND.fx('no');break}take('kern',1);S.mast=(S.mast||0)+1;S.lvl++;SND.fx('quest');UI.win(S.mast);quest();SAVE.now(S);break}}
+    case'mast':if(!cnt('kern')&&S.mast){UI.open('gefahr');break}if(!cnt('kern')){say('Der Funkmast braucht einen Funkkern aus dem Bunker');SND.fx('no');break}take('kern',1);S.mast=(S.mast||0)+1;S.lvl++;SND.fx('quest');UI.win(S.mast);quest();SAVE.now(S);break}}
 // Neuer Bunker: verlorene Rucksäcke aus dem alten wandern mit
 function newBunker(){const old=S.dun,keep=[];if(old)for(const i in old.box)if(old.o[i]===OID.bag)keep.push(...old.box[i]);const d=S.dun=genBunker(S.seed+S.lvl*977,S.lvl);S.graves=(S.graves||[]).filter(g=>g[0]!==1);if(keep.length){const c=d.w*((d.sy>>4)+1)+(d.sx>>4);for(const i of[c,c+1,c-1,c+2])if(!d.o[i]&&d.g[i]===G.DUNG){d.o[i]=OID.bag;d.box[i]=keep;S.graves.push([1,i]);break}}}
 function addOnly(i,q){const before=DR.length,n=add(i,q,1);DR.length=before;return n}
@@ -257,7 +257,7 @@ Q.splice(Q.findIndex(q=>q[0].startsWith('Baue eine Treppe'))+1,0,['Mach dein Zuh
 // Fassung 25
 const Q20=Q.slice();
 Q.splice(Q.findIndex(q=>q[0].startsWith('Besiege die Brutmutter'))+1,0,['Zerstöre den Spähpanzer',()=>[S.st.panz||0,1],'Er fährt ab Tag 4 am Militärlager Streife. Nimm Granaten mit','camp']);
-function curQ(){const w=wahlQ();if(w)return w;if(S.q<Q.length)return Q[S.q];return['Bunker Stufe '+S.lvl+' räumen und Funkmast verstärken',()=>[cnt('kern')?1:0,2],'Jede Stufe wird härter',cnt('kern')?'mast':'bunker']}
+function curQ(){const w=wahlQ();if(w)return w;if(S.q<Q.length)return Q[S.q];const gz=gefZiel();if(gz)return gz;return['Bunker Stufe '+S.lvl+' räumen und Funkmast verstärken',()=>[cnt('kern')?1:0,2],'Jede Stufe wird härter',cnt('kern')?'mast':'bunker']}
 function quest(){UI.dirty=1;let n=0;const w=wahlQ();if(!w)S.zw=null;else if(w!==Q[S.q]){const[a,b]=w[1]();if(a>=b){(S.zd=S.zd||[]).push(w[0]);S.zw=null;SND.fx('quest');UI.done(w[0])}}while(S.q<Q.length&&n++<60){if(S.zd&&S.zd.includes(Q[S.q][0])){S.q++;continue}const[a,b]=Q[S.q][1]();if(a<b)break;S.q++;SND.fx('quest');UI.done(Q[S.q-1][0]);if(S.q<=8)add('verband',1)}kapPruefen()}
 
 // ---------- Takt ----------
@@ -276,7 +276,7 @@ function update(dt){if(hitstop>0){hitstop-=dt;return}S.play+=dt;const f0=frac();
   if(IN.act&&!build)act();if(IN.fix&&!build)flicken();
   // Hunger und Durst: rund 10 Minuten bis leer
   huT+=dt;if(huT>1){huT=0;{const g=(1-.1*fae('magen'))*gemZehr();P.food=Math.max(0,P.food-.13*g);P.water=Math.max(0,P.water-.17*g)}if(P.food<=0||P.water<=0){P.hp-=1.2;if(P.hp<=0)return die(P.food<=0?'Hunger':'Durst')}else if(P.food>45&&P.water>45&&P.hp<100&&!(P.blut>0)&&!(P.krank>0))P.hp=Math.min(100,P.hp+.7*gemHeil());UI.bars=1}
-  lebenTakt(dt);if(dead)return;kleidTakt(dt);leuteTakt(dt);klinikTakt(dt);erfolgTakt(dt);kampfTakt(dt);autoTakt(dt);orteTakt(dt);festTakt(dt);wohnTakt(dt);panzerTakt(dt);bunkerTakt(dt);einstiegTakt(dt);technikTakt(dt);if(dead)return;stromTakt(dt);raubTakt(dt);tuerTakt(dt);postenTakt(dt);
+  lebenTakt(dt);if(dead)return;kleidTakt(dt);leuteTakt(dt);klinikTakt(dt);erfolgTakt(dt);kampfTakt(dt);autoTakt(dt);orteTakt(dt);festTakt(dt);gefTakt(dt);wohnTakt(dt);panzerTakt(dt);bunkerTakt(dt);einstiegTakt(dt);technikTakt(dt);if(dead)return;stromTakt(dt);raubTakt(dt);tuerTakt(dt);postenTakt(dt);
   // Wegsuche
   if(S.in){FLOW.t-=dt;if(FLOW.t<=0){FLOW.t=.35;flow()}for(const e of E)mobAI(e,dt)}else{onZ(S.over,()=>S.wo?meerSpawner(dt):spawner(dt));ebenen(dt);if(!dead&&S.fz&&Z.g[idx(tx(P.x),tx(P.y))]===G.VOID)fallen()}E=E.filter(e=>e.hp>0&&!e.gone);
   // Geschosse
