@@ -15,7 +15,7 @@ function autoTun(k){const w=S.auto;if(k==='raus'){if(Math.abs(w.v)>25){w.brems=1
   if(k==='tank'){take('benzin',1);w.t=Math.min(100,w.t+50);SND.fx('drink');say('Tank: '+Math.round(w.t)+' %')}
   if(k==='rep'){if(cnt('schrott')<4){SND.fx('no');return say('Zum Reparieren brauchst du 4 Schrott')}take('schrott',4);w.hp=Math.min(100,w.hp+25);SND.fx('metal');burst(w.x,w.y-8,['#ffe08a','#c2cbd0'],12,50);say('Wagen: '+Math.round(w.hp)+' %')}
   if(k==='kof'){S.over.box[0]=S.over.box[0]||[];SND.fx('open');UI.open('box',0)}
-  if(k==='rein'){if(P.bein)return say('Mit dem gebrochenen Bein kannst du nicht fahren');w.f=1;w.v=0;P.x=w.x;P.y=w.y;P.kx=P.ky=0;SND.fx('door');if(!S.auS){S.auS=1;UI.big('Einsteigen und los','Der Motor lockt Infizierte an')}if(w.t<=0)say('Der Tank ist leer')}
+  if(k==='rein'){if(P.bein)return say('Mit dem gebrochenen Bein kannst du nicht fahren');pfRaus();w.f=1;w.v=0;P.x=w.x;P.y=w.y;P.kx=P.ky=0;SND.fx('door');if(!S.auS){S.auS=1;UI.big('Einsteigen und los','Der Motor lockt Infizierte an')}if(w.t<=0)say('Der Tank ist leer')}
   UI.dirty=1;SAVE.now(S)}
 function aussteigen(){const w=S.auto;w.f=0;w.v=0;w.brems=0;for(let r=13;r<60;r+=3)for(const q of[1.57,-1.57,2.4,-2.4,.7,-.7,3.14,0]){const x=w.x+Math.cos(w.a+q)*r,y=w.y+Math.sin(w.a+q)*r;if(!boxHit(x,y,4)&&!autoBlock(x,y,3)&&zuFussNah(x,y,w)){P.x=x;P.y=y;SND.fx('door');SAVE.now(S);return}}unstick(P,4);SAVE.now(S)}
 const zuFussNah=(x,y,w)=>{const n=Math.ceil(hyp(x-w.x,y-w.y)/5);for(let k=1;k<n;k++)if(solidAt(w.x+(x-w.x)*k/n,w.y+(y-w.y)*k/n))return false;return true};

@@ -16,6 +16,7 @@ const ERF=[
  ['fisch','fisch','Angler','Fische geangelt',()=>ZA('fisch'),[5,25,80]],
  ['ernte','mais','Bauernhof','Felder geerntet',()=>ZA('ernte'),[5,25,80]],
  ['koch','kuchen','Meisterkoch','Gerichte entdeckt',()=>ZA('koch'),[2,6,12]],
+ ['ritt','sattel','Reiter','km geritten',()=>Math.floor(ZA('ritt')/1000),[2,10,40]],
  ['tief','r_licht','Tiefenforscher','tiefste Ebene im Schlund',()=>ZA('tief'),[3,10,20]],
  ['job','teile','Geschäftspartner','Aufträge erledigt',()=>ZA('job'),[2,10,30]],
  ['rett','verband','Schutzengel','Überlebende gerettet',()=>ZA('rett'),[1,2,4]],

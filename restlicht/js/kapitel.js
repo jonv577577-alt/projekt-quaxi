@@ -3,19 +3,21 @@
 'use strict';
 const Q21=Q.slice();
 Q.splice(Q.findIndex(q=>q[0].startsWith('Zerstöre den Spähpanzer'))+1,0,['Raube eine Festung aus',()=>[S.st.fest||0,1],'Ab Tag 5 bauen Plünderer eine. Knack das Tor oder nimm Sprengsätze mit','fest']);
-const QALLE=Q.slice();
+const Q23N='Zähme ein Wildpferd';
+Q.splice(Q.findIndex(q=>q[0].startsWith('Fang ein Huhn'))+1,0,[Q23N,()=>[S.st.zahm||0,1],'Schleich dich an und füttere es dreimal mit Beeren, Mais oder Weizen','herde']);
+const QALLE=Q.slice(),Q23=[];
 const Q22=[];
 const KAP=[
  {n:'Ankommen',t:'Du bist an Land gespült worden. Erst einmal die Nacht überstehen.',l:[['verband',3],['dose',2],['wasser',2]],z:['Sammle 8 Holz','Stelle eine Steinaxt','Baue ein Lagerfeuer','Baue eine Werkbank','Baue Schlafsack','Überlebe die erste']},
  {n:'Die Nachbarschaft',t:'Du bist nicht der Erste hier. Sieh nach, was die anderen zurückgelassen haben.',l:[['schrott',25],['kugel',15],['stoff',6]],z:['Durchsuche 3','Finde 2 Notizen','Stelle Metallwerkzeug','Sichere eine Tür','Trage eine Rüstung','Finde den Handelsposten','Kauf oder verkauf','Entdecke 4 kleine']},
- {n:'Ein richtiges Zuhause',t:'Aus vier Wänden wird ein Ort, an den man zurückkommen will.',l:[['metall',10],['leder',5],['saat',4]],z:['Baue eine Treppe','Mach dein Zuhause','Fang ein Huhn','Rette einen','Erledige einen Auftrag','Baue einen Ofen','Trag etwas an Kopf']},
+ {n:'Ein richtiges Zuhause',t:'Aus vier Wänden wird ein Ort, an den man zurückkommen will.',l:[['metall',10],['leder',5],['saat',4]],z:['Baue eine Treppe','Mach dein Zuhause','Fang ein Huhn','Zähme ein Wildpferd','Rette einen','Erledige einen Auftrag','Baue einen Ofen','Trag etwas an Kopf']},
  {n:'Unter der Erde',t:'In der Mine liegt Kohle, im Bunker der Funkkern. Beides wird bewacht.',l:[['medkit',2],['teile',3],['kugel',20]],z:['Betritt die alte Mine','Baue 10 Kohle','Schmelze 10 Metall','Finde den Bunker','Besiege den Wärter','Repariere den Funkmast']},
  {n:'Metall und Motoren',t:'Mit Metall wird aus Überleben ein Vorsprung.',l:[['granate',4],['benzin',2],['pulver',8]],z:['Baue die Werkbank Stufe 2','Bau einen Aufsatz','Baue einen Geschützturm','Öffne die Apotheke','Repariere den Geländewagen','Grab einen Schatz','Plündere einen Abwurf','Plündere eine Absturz']},
  {n:'Die große Jagd',t:'Jetzt drehst du den Spieß um.',l:[['adren',2],['kugel',40],['titan',4]],z:['Bring Strom','Besiege die Brutmutter','Zerstöre den Spähpanzer','Raube eine Festung','Stelle einen Schutzanzug','Finde das Kraftwerk','Sprenge den Stahltresor','Baue ein Spulengeschütz','Baue 6 Stahlwände','Wehre einen Überfall']},
  {n:'Hinaus aufs Meer',t:'Am Horizont sind andere Inseln zu sehen.',l:[['stoff',15],['metall',15],['jod',3]],z:['Baue ein Floß','Segle aufs','Erreiche die Palmeninsel','Durchsuche das Schiffswrack','Vergrößere dein Floß']},
  {n:'Eis und Feuer',t:'Kristall und Glutherz fehlen noch, dann kann der Leuchtturm brennen.',l:[['titan',8],['medkit',3],['gold',6]],z:['Erreiche das Frostkap','Stelle einen Pelzmantel','Hole den Frostkristall','Stelle eine Titanhacke','Erreiche das Aschehorn','Besiege den Aschefürsten','Entzünde den Leuchtturm']},
  {n:'Herr der Insel',t:'Bleibt nur noch, was bei rotem Mond aus dem Nebel kommt.',l:[['karab',1],['granate',5],['gold',10]],z:['Überlebe einen Blutmond','Besiege den Koloss']}];
-{const l=[];for(const k of KAP)k.q=k.z.map(a=>{const q=QALLE.find(q=>q[0].startsWith(a));if(q)l.push(q);return q}).filter(Boolean);for(const q of QALLE)if(!l.includes(q)){l.push(q);KAP[KAP.length-1].q.push(q)}Q22.push(...l.filter(q=>Q21.includes(q)));Q.splice(0,Q.length,...l)}
+{const l=[];for(const k of KAP)k.q=k.z.map(a=>{const q=QALLE.find(q=>q[0].startsWith(a));if(q)l.push(q);return q}).filter(Boolean);for(const q of QALLE)if(!l.includes(q)){l.push(q);KAP[KAP.length-1].q.push(q)}Q22.push(...l.filter(q=>Q21.includes(q)));Q23.push(...l.filter(q=>q[0]!==Q23N));Q.splice(0,Q.length,...l)}
 const zielFertig=q=>(S.zd||[]).includes(q[0])||Q.indexOf(q)<S.q;
 const kapFertig=k=>k.q.every(zielFertig);
 const kapJetzt=()=>KAP.find(k=>!kapFertig(k));
