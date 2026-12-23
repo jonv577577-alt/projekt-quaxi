@@ -22,14 +22,18 @@ const I={
   pulver:{n:'Schwarzpulver',m:99,k:'mat',r:1,d:'Für Kugeln. Oft beim Militär und im Bunker.'},
   beere:{n:'Beeren',m:20,k:'eat',f:9,w:5,d:'Ein kleiner Snack.'},
   pilz:{n:'Pilz',m:20,k:'eat',f:7,w:0,d:'Als Suppe viel besser.'},
-  fleisch:{n:'Rohes Fleisch',m:20,k:'eat',f:8,w:0,h:-8,d:'Erst am Lagerfeuer braten!'},
+  fleisch:{roh:.3,n:'Rohes Fleisch',m:20,k:'eat',f:8,w:0,h:-8,d:'Erst am Lagerfeuer braten!'},
   braten:{n:'Braten',m:20,k:'eat',f:38,w:0,h:8,d:'Macht richtig satt.'},
   suppe:{n:'Pilzsuppe',m:20,k:'eat',f:30,w:22,h:10,d:'Warm und lecker.'},
   dose:{n:'Konserve',m:20,k:'eat',f:30,w:8,d:'Lange haltbar.'},
-  wasser:{n:'Volle Flasche',m:10,k:'eat',f:0,w:45,back:'flasche',d:'Löscht den Durst.'},
+  rohw:{n:'Ungekochtes Wasser',m:10,k:'eat',f:0,w:38,roh:.35,back:'flasche',d:'Aus See oder Fluss. Kann krank machen, koch es erst ab.'},
+  tee:{n:'Kräutertee',m:10,k:'eat',f:0,w:40,h:12,kur:1,back:'flasche',d:'Heilt Krankheit.'},
+  mais:{n:'Mais',m:20,k:'eat',f:10,w:2,d:'Aus deinem Beet. Gebraten macht er richtig satt.'},
+  gmais:{n:'Gebratener Mais',m:20,k:'eat',f:30,w:2,h:6,d:'Süß und knusprig.'},
+  wasser:{n:'Trinkwasser',m:10,k:'eat',f:0,w:45,back:'flasche',d:'Löscht den Durst.'},
   flasche:{n:'Leere Flasche',m:10,k:'mat',d:'Am Wasser auffüllen.'},
   verband:{n:'Verband',m:20,k:'eat',f:0,w:0,h:35,d:'Heilt 35 Leben.'},
-  medkit:{n:'Notfallkoffer',m:5,k:'eat',r:1,f:0,w:0,h:100,d:'Heilt komplett.'},
+  medkit:{kur:1,n:'Notfallkoffer',m:5,k:'eat',r:1,f:0,w:0,h:100,d:'Heilt komplett.'},
   axt:{n:'Steinaxt',k:'tool',tool:'axe',pw:2,dmg:9,cd:.5,rg:21,d:'Fällt Bäume doppelt so schnell.'},
   hacke:{n:'Steinhacke',k:'tool',tool:'pick',pw:2,dmg:9,cd:.52,rg:21,d:'Für Felsen und Wracks.'},
   eaxt:{n:'Metallaxt',r:1,k:'tool',tool:'axe',pw:4,dmg:16,cd:.46,rg:22,d:'Fällt Bäume in wenigen Schlägen.'},
@@ -52,7 +56,7 @@ const I={
   waechter:{n:'Wärterpanzer',r:3,k:'arm',df:.46,look:3,d:'46 % weniger Schaden. Leuchtende Augen.'},
   ruck:{n:'Großer Rucksack',r:1,k:'bag',d:'Benutzen: 10 Plätze mehr.'},
   kokos:{n:'Kokosnuss',m:20,k:'eat',f:12,w:22,d:'Essen und Trinken in einem.'},
-  fisch:{n:'Roher Fisch',m:20,k:'eat',f:7,w:0,h:-4,d:'Erst am Lagerfeuer braten!'},
+  fisch:{roh:.3,n:'Roher Fisch',m:20,k:'eat',f:7,w:0,h:-4,d:'Erst am Lagerfeuer braten!'},
   bfisch:{n:'Gebratener Fisch',m:20,k:'eat',f:32,w:4,h:10,d:'Knusprig und nahrhaft.'},
   fell:{n:'Fell',m:99,k:'mat',r:1,d:'Von Robben am Frostkap. Hält warm.'},
   titan:{n:'Titan',m:99,k:'mat',r:1,d:'Vom Frostkap. Braucht eine Metallhacke.'},
@@ -77,7 +81,7 @@ const RAR=['#cfd3c6','#7fc4e8','#d79bf0','#ffb545'];
 // ---------- Herstellen ----------  s: 0 Hand, 1 Werkbank, 2 Feuer
 const REC=[
   {o:'axt',c:{holz:5,stein:3},s:0},{o:'hacke',c:{holz:5,stein:4},s:0},{o:'keule',c:{holz:9},s:0},{o:'speer',c:{holz:7,stein:4},s:0},{o:'verband',c:{stoff:3},s:0},
-  {o:'braten',c:{fleisch:1},s:2},{o:'suppe',c:{pilz:3},s:2},
+  {o:'braten',c:{fleisch:1},s:2},{o:'suppe',c:{pilz:3},s:2},{o:'wasser',c:{rohw:1},s:2},{o:'tee',c:{rohw:1,pilz:1,beere:2},s:2},{o:'gmais',c:{mais:1},s:2},
   {o:'bogen',c:{holz:12,stoff:4},s:1},{o:'pfeil',q:8,c:{holz:4,stein:2},s:1},{o:'eaxt',c:{schrott:8,holz:6},s:1},{o:'ehacke',c:{schrott:8,holz:6},s:1},
   {o:'machete',c:{schrott:12,holz:4,leder:1},s:1},{o:'weste',c:{stoff:12},s:1},{o:'panzer',c:{schrott:20,stoff:8,leder:4},s:1},
   {o:'pistole',c:{schrott:18,holz:6},s:1},{o:'kugel',q:6,c:{schrott:3,pulver:2},s:1},{o:'ruck',c:{stoff:14,leder:5},s:1},{o:'wolfm',c:{leder:16,stoff:10},s:1},{o:'medkit',c:{verband:3,stoff:4,pilz:2},s:1},
@@ -133,12 +137,13 @@ ob('dcrate',{n:'Bunkerkiste',so:1,inn:1,box:'bunker'});
 ob('kcrate',{n:'Wachraum-Kiste',so:1,inn:1,box:'key'});
 ob('bchest',{n:'Tresor',so:1,inn:1,box:'boss',lt:[50,'#ffcf5a']});
 ob('server',{n:'Schaltschrank',so:1,inn:1,hp:18,tl:'pick',dr:[['schrott',7,11]],lt:[34,'#58c8ff']});
-const BUILDS=['floss','segel','netz','destille','fire','bench','chest','wall1','door','torch','spike','bed','wall2','wall3','turret','stair','bed2','floor'];
+const BUILDS=['floss','segel','netz','destille','fire','bench','chest','tonne','beet','wall1','door','torch','spike','bed','wall2','wall3','turret','stair','bed2','floor'];
 const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter. Auf dem Wasser: vergrößert dein Floß.'};
 
 const LOOT={
   home:[2,3,[['stoff',2,5,5],['dose',1,2,4],['wasser',1,1,4],['verband',1,1,3],['schrott',2,4,3],['holz',3,6,2],['flasche',1,1,1]]],
   crate:[2,3,[['schrott',3,7,5],['stein',4,8,2],['holz',5,9,2],['dose',1,2,3],['pulver',1,3,2],['stoff',2,4,3],['pfeil',4,8,2]]],
+  lager:[4,5,[['schrott',10,18,5],['kugel',10,20,5],['pulver',4,8,4],['medkit',1,2,3],['leder',3,6,3],['stoff',6,10,3],['gewehr',1,1,.5],['mp',1,1,.4],['panzer',1,1,.6]]],
   mil:[2,4,[['schrott',4,9,5],['pulver',2,5,5],['kugel',4,9,4],['verband',1,2,4],['medkit',1,1,1.2],['machete',1,1,.5],['pistole',1,1,.35],['gewehr',1,1,.12],['dose',1,2,2]]],
   air:[4,5,[['schrott',12,20,5],['kugel',14,26,5],['pulver',5,9,3],['medkit',1,2,4],['stoff',6,10,3],['dose',2,4,3],['gewehr',1,1,1.5],['mp',1,1,1.5],['panzer',1,1,1]]],
   bunker:[3,4,[['schrott',6,12,5],['pulver',3,6,4],['kugel',5,12,4],['medkit',1,1,2],['stoff',4,7,3],['dose',1,3,3],['pistole',1,1,.6],['panzer',1,1,.35]]],
@@ -165,6 +170,9 @@ const MOB={
   koloss:{n:'Der Koloss',hp:1100,dmg:26,sp:30,r:11,atk:1.8,see:900,hv:1,big:1,fo:7,dr:[]},
   hirsch:{n:'Hirsch',hp:20,dmg:0,sp:72,r:5,see:78,prey:1,fo:4,dr:[['fleisch',1,3,4],['leder',1,2,3]]},
   hase:{n:'Hase',hp:6,dmg:0,sp:66,r:3,see:46,prey:1,fo:3,dr:[['fleisch',1,1,2],['leder',1,1,2]]},
+  pluend:{n:'Plünderer',hp:58,dmg:13,sp:46,r:5,atk:1,see:130,mensch:1,dr:[['stoff',.5,1,3],['dose',.35,1,1],['schrott',.4,2,4],['verband',.25,1,1]]},
+  schuetze:{n:'Plünderer',hp:44,dmg:9,sp:36,r:5,atk:1.9,see:165,rng:125,mensch:1,dr:[['kugel',.9,3,7],['pulver',.5,1,2],['verband',.2,1,1]]},
+  hund:{n:'Hund',hp:60,dmg:0,sp:90,r:4,see:0,prey:1,beast:1,fo:4,dr:[]},
   krabbe:{n:'Strandkrabbe',hp:44,dmg:10,sp:38,r:6,atk:1.3,see:85,beast:1,fo:4,dr:[['fleisch',1,1,2],['schrott',.2,1,2]]},
   frostling:{n:'Frostling',hp:52,dmg:13,sp:29,r:5,atk:1.2,see:110,dr:[['stoff',.5,1,3],['titan',.35,1,2]]},
   eiswolf:{n:'Eiswolf',hp:38,dmg:12,sp:80,r:5,atk:1.1,see:140,beast:1,fo:4,dr:[['fell',.8,1,2],['fleisch',.7,1,2]]},
@@ -197,3 +205,11 @@ ob('eiskiste',{n:'Kühlkammer',so:1,inn:1,box:'eis',once:1,lt:[52,'#58c8ff']});
 ob('wrack',{n:'Schiffswrack',so:1,box:'wrack',once:1});
 ob('turm',{n:'Leuchtturm',so:1,use:'turm'});
 ob('sperr',{n:'',so:1});
+// Leben
+ob('tonne',{n:'Regentonne',so:1,inn:2,hp:90,bd:{holz:10,schrott:3},st:1,use:'tonne',d:'Sammelt Regen. Voll gibt sie sauberes Trinkwasser für 4 Flaschen.'});
+ob('tonnev',{n:'Regentonne',so:1,inn:2,hp:90,bd:{holz:10,schrott:3},st:1,use:'tonne'});
+ob('beet',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet',d:'Säe 2 Beeren. Nach etwa einem Tag erntest du Mais und Beeren.'});
+ob('beetw',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet'});
+ob('beetr',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet'});
+ob('lagerk',{n:'Beute der Plünderer',so:1,inn:1,box:'lager',once:1});
+ob('lagerf',{n:'Lagerfeuer',so:1,inn:3,lt:[80,'#ff9a42']});
