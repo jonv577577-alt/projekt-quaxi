@@ -1,7 +1,7 @@
 // Restlicht – Spielregeln (keine Darstellung)
 'use strict';
 let S=null,Z=null,P=null,E=[],SH=[],DR=[],FX=[],TX=[],TEL=[],shake=0,flash=0,FALL=[],DEAD=[],LTS=[],PLANE=null,night=0,paused=true,build=null,dead=false,hitstop=0;
-const IN={x:0,y:0,act:false,roll:false};
+const IN={x:0,y:0,act:false,roll:false,fix:false};
 const idx=(x,y)=>y*Z.w+x, tx=v=>v>>4;
 const inZ=(x,y)=>x>=0&&y>=0&&x<Z.w&&y<Z.h;
 const objAt=(x,y)=>inZ(x,y)?O[Z.o[idx(x,y)]]:null;
@@ -140,7 +140,7 @@ function ghost(){const a=P.ang||0;let x=build.tx,y=build.ty;if(x==null||hyp(x*T+
   if(!inZ(x,y))return null;const i=idx(x,y),o=O[Z.o[i]],g=Z.g[i],r={x,y,i,ok:false,t:'Bauen'},up=S.fz>0;if(up&&build.id!=='floor'&&build.id!=='x'&&g===G.VOID){r.why='Hier fehlt der Boden';return r}
   if(build.id==='x'){r.ok=!!(o&&o.st&&o.id!=='stairo')||(!o&&(up?g===G.WOOD&&i!==idx(tx(P.x),tx(P.y)):S.fl&&S.fl[i]!=null));r.t='Abreißen';return r}
   if(build.id==='floor'){if(up){if(g===G.VOID&&!stuetze(S.fz,i))r.why='Zu weit weg von Wänden oder Treppe darunter';r.ok=g===G.VOID&&!r.why&&can(FLOOR.bd);return r}r.ok=!o&&g!==G.WATER&&g!==G.WOOD&&can(FLOOR.bd);return r}
-  const d=O[OID[build.id]];if(d.id==='stair'&&S.fz>=2){r.why='Höher geht es nicht';return r}if(o&&(o.id===d.id||d.id==='door'&&o.id==='dooro')&&Z.hp[i]!=null){r.t='Reparieren';r.rep=1;r.ok=can(half(d.bd));return r}
+  const d=O[OID[build.id]];if(d.id==='stair'&&S.fz>=2){r.why='Höher geht es nicht';return r}if(o&&(o.id===d.id||d.id==='door'&&o.id==='dooro')&&Z.hp[i]!=null){r.t='Reparieren';r.rep=1;r.ok=can(heilK(o,1-Z.hp[i]/o.hp));return r}
   if(o&&(o.id==='wall1'&&d.id==='wall2'||(o.id==='wall1'||o.id==='wall2')&&d.id==='wall3')){r.t='Verstärken';r.ok=can(d.bd);return r}
   const body=e=>Math.abs(e.x-(x*T+8))<8+(e.m?.r||4)&&Math.abs(e.y-(y*T+8))<8+(e.m?.r||4);r.ok=!o&&g!==G.WATER&&can(d.bd)&&!(d.so&&(body(P)||E.some(body)));return r}
 const half=c=>Object.fromEntries(Object.entries(c).map(([k,n])=>[k,Math.ceil(n/2)]));
@@ -149,7 +149,7 @@ function doBuild(){if(!build)return;if(S.in){say('Im Bunker kannst du nicht baue
   if(build.id==='x'){if(o){if(o.box&&(Z.box[g.i]||[]).length){say('Die Kiste ist nicht leer');return}delete Z.box[g.i];delete Z.hp[g.i];const b=o.id==='dooro'?O[OID.door].bd:o.bd;for(const k in b)add(k,Math.floor(b[k]/2)||1);weg(g.i)}else if(S.fz){Z.g[g.i]=G.VOID;add('holz',1)}else{setGround(g.i,S.fl[g.i]);delete S.fl[g.i];add('holz',1)}SND.fx('fall')}
   else if(build.id==='floor'&&S.fz){pay(FLOOR.bd);Z.g[g.i]=G.WOOD;S.st.up=(S.st.up||0)+1;SND.fx('build')}
   else if(build.id==='floor'){pay(FLOOR.bd);(S.fl=S.fl||{})[g.i]=Z.g[g.i];setGround(g.i,G.WOOD);SND.fx('build')}
-  else{const d=O[OID[build.id]];if(g.rep){pay(half(d.bd));delete Z.hp[g.i]}else{pay(d.bd);delete Z.hp[g.i];setObj(g.i,d.id);S.st.built[d.id]=(S.st.built[d.id]||0)+1;if(d.id==='stair'){landung(S.fz,g.i);say('Geh hinauf und baue oben weiter')}if(d.id==='bed'||d.id==='bed2'){P.bed=g.i;P.bedz=S.fz;say('Hier wachst du ab jetzt auf')}if(d.id==='chest'||d.id==='turret')Z.box[g.i]=[];if(d.id==='turret')say('Öffne den Turm und lege Kugeln hinein')}SND.fx('build')}
+  else{const d=O[OID[build.id]];if(g.rep){pay(heilK(o,1-Z.hp[g.i]/o.hp));delete Z.hp[g.i]}else{pay(d.bd);delete Z.hp[g.i];setObj(g.i,d.id);S.st.built[d.id]=(S.st.built[d.id]||0)+1;if(d.id==='stair'){landung(S.fz,g.i);say('Geh hinauf und baue oben weiter')}if(d.id==='bed'||d.id==='bed2'){P.bed=g.i;P.bedz=S.fz;say('Hier wachst du ab jetzt auf')}if(d.id==='chest'||d.id==='turret')Z.box[g.i]=[];if(d.id==='turret')say('Öffne den Turm und lege Kugeln hinein')}SND.fx('build')}
   build.tx=null;burst(X,Y,['#c9b796','#8b7a5c'],10,40);UI.dirty=1;quest();SAVE.now(S)}
 
 // ---------- Ziele ----------
@@ -189,7 +189,7 @@ function update(dt){if(hitstop>0){hitstop-=dt;return}S.play+=dt;const f0=frac();
   if(IN.roll){IN.roll=false;if(P.stam>=35&&P.roll<=0){P.stam-=35;P.roll=.3;P.rx=ml>.12?mx/Math.max(ml,1):Math.cos(P.ang||0);P.ry=ml>.12?my/Math.max(ml,1):Math.sin(P.ang||0);const l=hyp(P.rx,P.ry)||1;P.rx/=l;P.ry/=l;SND.fx('roll');burst(P.x,P.y+2,['#c9b796','#8b7a5c'],6,30)}}
   if(P.roll>0)move(P,P.rx*185*dt,P.ry*185*dt,4);else if(P.mov){const v=66*(P.arm&&I[P.arm].fast||1)*(Z.g[idx(tx(P.x),tx(P.y))]===G.ROAD?1.12:1)*(P.sw>0?.6:1);move(P,mx*v*dt,my*v*dt,4);if(P.sw<=0)face(mx,my);P.an=(P.an||0)+dt*8.5*Math.max(.5,ml);const s=Math.floor(P.an/2);if(s!==P.step){P.step=s;part(P.x,P.y+4,'#a89a7c',9,.3)}}else P.an=0;
   if(Math.abs(P.kx)+Math.abs(P.ky)>4)move(P,P.kx*dt,P.ky*dt,4);
-  if(IN.act&&!build)act();
+  if(IN.act&&!build)act();if(IN.fix&&!build)flicken();
   // Hunger und Durst: rund 10 Minuten bis leer
   huT+=dt;if(huT>1){huT=0;P.food=Math.max(0,P.food-.13);P.water=Math.max(0,P.water-.17);if(P.food<=0||P.water<=0){P.hp-=1.2;if(P.hp<=0)return die(P.food<=0?'Hunger':'Durst')}else if(P.food>45&&P.water>45&&P.hp<100)P.hp=Math.min(100,P.hp+.7);UI.bars=1}
   // Wegsuche
@@ -306,3 +306,17 @@ function ebenen(dt){const me=S.fz,RP=P,RZ=Z,n=(S.ups||[]).length;try{for(let f=0
 function zu(){const z=S.over;let s=idx(tx(P.x),tx(P.y));if(S.fz){let i=null,bd=1e9;for(const j of S.over.sta||[]){const d=hyp((j%z.w)*T+8-P.x,(j/z.w|0)*T+8-P.y);if(d<bd){bd=d;i=j}}if(i==null)return true;s=i}const q=[s],seen=new Set(q);while(q.length){const i=q.pop();if(seen.size>260)return false;for(const d of[1,-1,z.w,-z.w]){const j=i+d;if(seen.has(j))continue;const o=O[z.o[j]],g=z.g[j];if(g===G.WATER||(o&&o.so&&o.wall&&o.id!=='rwin'))continue;seen.add(j);q.push(j)}}return true}
 function nachtschlaf(){const f=frac();if(f>.24&&f<.72)return say('Aufwachpunkt gesetzt. Schlafen kannst du ab dem Abend.');if(nightNo()>0&&(f>.5?dayNo():dayNo()-1)%5===0)return say('Beim Blutmond bekommst du kein Auge zu');if(E.some(e=>!e.m.prey&&e.z===S.fz&&hyp(e.x-P.x,e.y-P.y)<60))return say('Zu gefährlich, sie sind schon hier');if(!zu())return say('Dein Haus ist offen. Schließe Wände und Tür.');
   S.t=(f>.5?Math.floor(S.t)+1:Math.floor(S.t))+.2395;E=E.filter(e=>e.m.prey);P.hp=Math.min(100,P.hp+60);P.food=Math.max(10,P.food-14);P.water=Math.max(10,P.water-18);UI.fade();UI.dirty=1}
+
+// ---------- Reparieren ----------
+// Kosten steigen mit dem Schaden: ganz kaputt = halber Baupreis
+const heilK=(o,q)=>Object.fromEntries(Object.entries((o.id==='dooro'?O[OID.door]:o).bd||{holz:4}).map(([k,n])=>[k,Math.max(1,Math.ceil(n*.5*q))]));
+// Nächstes beschädigtes Bauteil in Reichweite, bevorzugt in Blickrichtung
+function schaden(){if(S.in)return null;let b=null,bd=38;const X=tx(P.x),Y=tx(P.y),a=P.ang||0;for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){if(!inZ(x,y))continue;const i=idx(x,y),o=O[Z.o[i]];if(!o||!o.st||Z.hp[i]==null||Z.hp[i]>=o.hp*.97)continue;const dx=x*T+8-P.x,dy=y*T+8-P.y,d=hyp(dx,dy),w=d-(dx*Math.cos(a)+dy*Math.sin(a))/(d||1)*7;if(d<38&&w<bd){bd=w;b={i,o,q:Z.hp[i]/o.hp}}}return b}
+// Ein Hammerschlag heilt ein Drittel. Gedrückt halten arbeitet weiter, auch mitten im Angriff.
+function flicken(){if(P.fixT>S.play||P.roll>0)return;const s=schaden();if(!s){IN.fix=false;return}P.fixT=S.play+.42;const teil=Math.min(1-s.q,.34),c=heilK(s.o,teil);if(!can(c)){SND.fx('no');say('Zum Reparieren fehlt '+Object.keys(c).filter(k=>cnt(k)<c[k]).map(k=>I[k].n).join(' und '));IN.fix=false;return}
+  pay(c);const X=(s.i%Z.w)*T+8,Y=(s.i/Z.w|0)*T+4,h=Z.hp[s.i]+s.o.hp*.34;if(h>=s.o.hp*.97)delete Z.hp[s.i];else Z.hp[s.i]=h;P.ang=Math.atan2(Y-P.y,X-P.x);WOB[s.i]=.16;SND.fx(s.o.id==='wall3'||s.o.id==='turret'?'metal':s.o.id==='wall2'?'stone':'wood');burst(X,Y,['#ffe9b0','#c9b796','#ffffff'],7,55);S.st.fix=(S.st.fix||0)+1;UI.dirty=1}
+// Alles in der Nähe auf einmal, über alle Etagen
+function schadenListe(){const l=[];if(S.in)return l;for(const z of[S.over,...(S.ups||[])])for(const k in z.hp){const i=+k,o=O[z.o[i]];if(!o||!o.st||z.hp[i]>=o.hp*.97)continue;if(hyp((i%z.w)*T+8-P.x,(i/z.w|0)*T+8-P.y)<260)l.push({z,i,o,q:z.hp[i]/o.hp})}return l.sort((a,b)=>a.q-b.q)}
+function schadenKosten(l){const c={};for(const s of l){const k=heilK(s.o,1-s.q);for(const m in k)c[m]=(c[m]||0)+k[m]}return c}
+function allesFlicken(){const l=schadenListe();if(!l.length)return say('Alles ist heil');if(E.some(e=>e.hp>0&&!e.m.prey&&hyp(e.x-P.x,e.y-P.y)<130))return say('Erst die Angreifer besiegen. Einzeln reparieren geht immer.');let n=0;const f=new Set;for(const s of l){const c=heilK(s.o,1-s.q);if(can(c)){pay(c);delete s.z.hp[s.i];n++}else for(const k in c)if(cnt(k)<c[k])f.add(I[k].n)}
+  if(n){SND.fx('build');S.st.fix=(S.st.fix||0)+n}else SND.fx('no');say(n===l.length?'Alles repariert':n+' von '+l.length+' repariert. Es fehlt '+[...f].join(' und '));UI.dirty=1;SAVE.now(S)}
