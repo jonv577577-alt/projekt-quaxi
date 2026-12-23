@@ -16,6 +16,13 @@ const G={GRASS:0,FOREST:1,DIRT:2,SAND:3,WATER:4,ROAD:5,WOOD:6,CONC:7,DUNG:8,MUD:
 const I={
   holz:{n:'Holz',m:99,k:'mat',d:'Zum Bauen und Herstellen. Schlage Bäume.'},
   stein:{n:'Stein',m:99,k:'mat',d:'Liegt am Boden und steckt in Felsen.'},
+  erz:{n:'Metallerz',m:99,k:'mat',d:'Aus Erzbrocken. Im Ofen wird daraus Metall.'},
+  metall:{n:'Metall',m:99,k:'mat',r:1,d:'Geschmolzen im Ofen. Für die besten Sachen.'},
+  spreng:{n:'Sprengsatz',m:5,k:'mat',r:2,d:'Öffnet den Stahltresor im Kraftwerk. Danach schnell weg!'},
+  jod:{n:'Jodtabletten',m:10,k:'eat',r:1,f:0,w:0,jod:1,d:'Senken die Strahlung in deinem Körper stark.'},
+  karab:{n:'Karabiner',r:2,k:'gun',dmg:30,cd:.2,rg:180,am:'kugel',sp:560,spr:.06,d:'Schnell, genau und stark. Das beste Gewehr zum Selberbauen.'},
+  schutz:{n:'Schutzanzug',r:1,k:'arm',df:.12,look:8,rad:.88,d:'Hält fast alle Strahlung ab. 12 % weniger Schaden.'},
+  platten:{n:'Plattenrüstung',r:2,k:'arm',df:.48,look:9,fast:.94,d:'48 % weniger Schaden, aber etwas langsamer.'},
   schrott:{n:'Schrott',m:99,k:'mat',d:'Metall aus Wracks, Fässern und Erzbrocken.'},
   stoff:{n:'Stoff',m:99,k:'mat',d:'Aus Schränken, Büschen und von Infizierten.'},
   leder:{n:'Leder',m:99,k:'mat',d:'Von Hasen.'},
@@ -87,6 +94,8 @@ const REC=[
   {o:'pistole',c:{schrott:18,holz:6},s:1},{o:'kugel',q:6,c:{schrott:3,pulver:2},s:1},{o:'ruck',c:{stoff:14,leder:5},s:1},{o:'wolfm',c:{leder:16,stoff:10},s:1},{o:'medkit',c:{verband:3,stoff:4,pilz:2},s:1},
   {o:'angel',c:{holz:8,stoff:3},s:0},{o:'bfisch',c:{fisch:1},s:2},{o:'harpune',c:{schrott:14,holz:8,leder:2},s:1},{o:'mantel',c:{fell:8,stoff:10},s:1},
   {o:'thacke',c:{titan:8,holz:6},s:1},{o:'taxt',c:{titan:8,holz:6},s:1},{o:'titanp',c:{titan:18,fell:4,stoff:8},s:1},{o:'obsk',c:{obsidian:10,titan:4,leder:2},s:1},
+  {o:'schutz',c:{stoff:16,leder:3,schrott:10},s:1},
+  {o:'spreng',c:{pulver:10,metall:6,stoff:3},s:3,bp:25},{o:'jod',q:2,c:{pilz:3,schrott:2},s:3,bp:15},{o:'karab',c:{metall:18,holz:8,leder:2},s:3,bp:60},{o:'platten',c:{metall:24,leder:4,stoff:6},s:3,bp:60},{o:'kugel',q:14,c:{metall:2,pulver:3},s:3,bp:30},{o:'medkit',q:2,c:{verband:3,stoff:4,pilz:3},s:3,bp:30},
 ];
 
 // ---------- Objekte auf der Karte ----------
@@ -97,7 +106,7 @@ ob('pine',{n:'Kiefer',so:1,hp:12,tl:'axe',inn:4,dr:[['holz',9,12]],re:1.6,big:1}
 ob('oak',{n:'Eiche',so:1,hp:14,tl:'axe',inn:4,dr:[['holz',10,14]],re:1.6,big:1});
 ob('dead',{n:'Toter Baum',so:1,hp:8,tl:'axe',inn:4,dr:[['holz',6,8]],re:1.6,big:1});
 ob('rock',{n:'Felsen',so:1,hp:14,tl:'pick',inn:1,dr:[['stein',8,12]],re:1.6});
-ob('ore',{n:'Erzbrocken',so:1,hp:16,tl:'pick',inn:1,dr:[['stein',3,5],['schrott',5,8]],re:2});
+ob('ore',{n:'Erzbrocken',so:1,hp:16,tl:'pick',inn:1,dr:[['erz',5,8],['stein',2,4],['schrott',2,4]],re:2});
 ob('bush',{n:'Beerenbusch',hp:1,pk:1,dr:[['beere',2,4],['stoff',0,1]],re:1});
 ob('shroom',{n:'Pilze',hp:1,pk:1,dr:[['pilz',1,3]],re:1});
 ob('twig',{n:'Äste',hp:1,pk:1,dr:[['holz',2,3]],re:.8});
@@ -137,12 +146,14 @@ ob('dcrate',{n:'Bunkerkiste',so:1,inn:1,box:'bunker'});
 ob('kcrate',{n:'Wachraum-Kiste',so:1,inn:1,box:'key'});
 ob('bchest',{n:'Tresor',so:1,inn:1,box:'boss',lt:[50,'#ffcf5a']});
 ob('server',{n:'Schaltschrank',so:1,inn:1,hp:18,tl:'pick',dr:[['schrott',7,11]],lt:[34,'#58c8ff']});
-const BUILDS=['floss','segel','netz','destille','fire','bench','chest','tonne','beet','wall1','door','torch','spike','bed','wall2','wall3','turret','stair','bed2','floor'];
+const BUILDS=['floss','segel','netz','destille','fire','bench','ofen','bench2','chest','tonne','beet','wall1','door','torch','spike','mine','bed','wall2','wall3','turret','stair','bed2','floor'];
 const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter. Auf dem Wasser: vergrößert dein Floß.'};
 
 const LOOT={
   home:[2,3,[['stoff',2,5,5],['dose',1,2,4],['wasser',1,1,4],['verband',1,1,3],['schrott',2,4,3],['holz',3,6,2],['flasche',1,1,1]]],
   crate:[2,3,[['schrott',3,7,5],['stein',4,8,2],['holz',5,9,2],['dose',1,2,3],['pulver',1,3,2],['stoff',2,4,3],['pfeil',4,8,2]]],
+  labor:[2,3,[['jod',1,3,4],['metall',4,9,4],['pulver',3,6,4],['medkit',1,1,3],['schrott',8,14,4],['stoff',5,9,2],['kugel',8,16,3]]],
+  stahl:[4,5,[['metall',20,34,5],['kugel',25,45,5],['medkit',2,3,4],['titan',4,8,2],['karab',1,1,1.2],['platten',1,1,1.2],['mp',1,1,1],['gewehr',1,1,1],['donner',1,1,.35],['glut',1,1,.35]]],
   lager:[4,5,[['schrott',10,18,5],['kugel',10,20,5],['pulver',4,8,4],['medkit',1,2,3],['leder',3,6,3],['stoff',6,10,3],['gewehr',1,1,.5],['mp',1,1,.4],['panzer',1,1,.6]]],
   mil:[2,4,[['schrott',4,9,5],['pulver',2,5,5],['kugel',4,9,4],['verband',1,2,4],['medkit',1,1,1.2],['machete',1,1,.5],['pistole',1,1,.35],['gewehr',1,1,.12],['dose',1,2,2]]],
   air:[4,5,[['schrott',12,20,5],['kugel',14,26,5],['pulver',5,9,3],['medkit',1,2,4],['stoff',6,10,3],['dose',2,4,3],['gewehr',1,1,1.5],['mp',1,1,1.5],['panzer',1,1,1]]],
@@ -213,3 +224,14 @@ ob('beetw',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet'});
 ob('beetr',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet'});
 ob('lagerk',{n:'Beute der Plünderer',so:1,inn:1,box:'lager',once:1});
 ob('lagerf',{n:'Lagerfeuer',so:1,inn:3,lt:[80,'#ff9a42']});
+// Technik
+ob('ofen',{n:'Ofen',so:1,inn:1,hp:260,bd:{stein:22,holz:10,schrott:4},st:1,box:'own',d:'Schmilzt Metallerz mit Holz zu Metall. Arbeitet weiter, wenn du weg bist oder schläfst.'});
+ob('ofena',{n:'Ofen',so:1,inn:1,hp:260,bd:{stein:22,holz:10,schrott:4},st:1,box:'own',lt:[76,'#ff9a42']});
+ob('bench2',{n:'Werkbank Stufe 2',so:1,inn:1,hp:200,bd:{holz:20,schrott:16,metall:8},st:1,use:'bench2',d:'Hier erforschst du Baupläne und baust die stärksten Sachen. Kann auch alles, was die einfache Werkbank kann.'});
+ob('mine',{n:'Landmine',hp:30,bd:{metall:2,pulver:3},st:1,flat:1,d:'Explodiert unter dem ersten Gegner und trifft alle rundherum. Dir tut sie nichts.'});
+ob('verwerter',{n:'Verwerter',so:1,inn:0,use:'verw'});
+ob('strahlf',{n:'Strahlendes Fass',so:1,inn:3,lt:[46,'#8fe05a'],pulse:1});
+ob('kuehlturm',{n:'Kühlturm',so:1,big:1});
+ob('labor',{n:'Laborschrank',so:1,inn:1,box:'labor'});
+ob('stahlt',{n:'Stahltresor',so:1,inn:0,use:'tresor',lt:[34,'#ff5a4a'],pulse:1});
+ob('stahlo',{n:'Aufgesprengter Tresor',so:1,inn:0,box:'stahl',once:1});
