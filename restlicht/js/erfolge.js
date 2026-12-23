@@ -14,6 +14,7 @@ const ERF=[
  ['bunk','karte','Tief unten','Bunkerstufen geschafft',()=>S.mast||0,[1,3,6]],
  ['brut','stachel','Kammerjäger','Brutmütter besiegt',()=>ZA('brut'),[1,3,8]],
  ['fisch','fisch','Angler','Fische geangelt',()=>ZA('fisch'),[5,25,80]],
+ ['fart','gangel','Angelbuch','Fischarten gefangen',()=>ZA('fart'),[4,10,16]],
  ['ernte','mais','Bauernhof','Felder geerntet',()=>ZA('ernte'),[5,25,80]],
  ['koch','kuchen','Meisterkoch','Gerichte entdeckt',()=>ZA('koch'),[2,6,12]],
  ['ritt','sattel','Reiter','km geritten',()=>Math.floor(ZA('ritt')/1000),[2,10,40]],
@@ -46,11 +47,12 @@ function erfolgTakt(dt){if(S.tp)return;if((erT-=dt)>0)return;erT=1;fundTakt();co
 function erfolgTot(e){if(!e.m.prey){const t=S.tk=S.tk||{};t[e.k]=(t[e.k]||0)+1}}
 let erfT=0;const GB={};
 function gegBild(k){if(!GB[k]){const c=CH[k]&&CH[k][0]&&CH[k][0][0];GB[k]=c&&c.toDataURL?c.toDataURL():''}return GB[k]}
-function erfolgHTML(){const tab=(k,n)=>`<button data-a="ert:${k}" class="${erfT===k?'on':''}">${n}</button>`;let h=UI.head('Erfolge')+`<div class="tabs hdt vier">${tab(0,'Medaillen')}${tab(1,'Dinge')}${tab(2,'Gegner')}${tab(3,'Farben')}</div>`;
+function erfolgHTML(){const tab=(k,n)=>`<button data-a="ert:${k}" class="${erfT===k?'on':''}">${n}</button>`;let h=UI.head('Erfolge')+`<div class="tabs hdt vier">${tab(0,'Medaillen')}${tab(1,'Dinge')}${tab(2,'Gegner')}${tab(4,'Fische')}${tab(3,'Farben')}</div>`;
   if(erfT===0)h+=`<p class="dim">${erfSum()} von ${ERF.length*3} abgeholt. Bronze gibt 15 Schrott, Silber 40, Gold 90 und einen Fähigkeitspunkt.</p><div class="list">`+ERF.map((e,n)=>({e,n,o:erfStufe(e)>((S.erf||{})[e[0]]||0)})).sort((a,b)=>b.o-a.o).map(({e,n,o})=>{const g=(S.erf||{})[e[0]]||0,w=e[4](),z=e[5][Math.min(g,2)],v=g>2;return`<button class="rec erf${o?' an':''}" data-a="erh:${n}" ${o?'':'disabled'}>${pic(ICU[e[1]]?e[1]:'schrott','l')}<span><b>${e[2]}</b><small>${v?w+' '+e[3]:Math.min(w,z)+' von '+z+' '+e[3]}</small><i class="lst"><u style="width:${v?100:Math.min(100,w/z*100)}%;background:${EFA[Math.min(g,2)]}"></u></i></span><span class="med">${[0,1,2].map(k=>`<i style="background:${k<g?EFA[k]:'#1a171d'}"></i>`).join('')}${o?'<em>Abholen</em>':''}</span></button>`}).join('')+'</div>';
   if(erfT===1){const b=BUCH(),f=S.fund||{};h+=`<p class="dim">${fundN()} von ${b.length} Dingen gefunden.</p><div class="grid buch">`+b.map(k=>`<button class="slot${f[k]?'':' zu'}" ${f[k]?`data-a="erb:${k}" style="--r:${RAR[I[k].r||0]}"`:'disabled'} aria-label="${f[k]?I[k].n:'Noch nicht gefunden'}">${pic(k)}</button>`).join('')+'</div>'}
   if(erfT===2){const l=Object.entries(S.tk||{}).filter(([k])=>MOB[k]).sort((a,b)=>b[1]-a[1]);h+=l.length?'<div class="list">'+l.map(([k,n])=>`<div class="rec geg"><i class="mb" style="background-image:url(${gegBild(k)})"></i><span><b>${MOB[k].n}</b><small>${MOB[k].hp} Leben</small></span><span class="cost"><em>${n} besiegt</em></span></div>`).join('')+'</div>':'<p>Noch keine Gegner besiegt. Gezählt wird ab jetzt.</p>'}
   if(erfT===3){const n=erfSum();h+=`<p class="dim">Hol Erfolge ab, um neue Farben für Jacke und Schal zu bekommen. Trägst du eine Rüstung, siehst du nur den Schal.</p><div class="list">`+FARB.map((fa,k)=>{const[t,z,c]=fa,nd=!farbDa(fa);return`<button class="rec${(S.farb||0)===k?' an':nd?' off':''}" data-a="erf:${k}" ${nd?'disabled':''}><i class="fb" style="background:${c?c[0]:'#c8452f'};border-color:${c?c[3]:'#f0c25a'}"></i><span><b>${t}</b><small>${nd?fa[3]?`Bezwinge Bedrohung ${fa[3]}`:`Noch ${z-n} Erfolge abholen`:(S.farb||0)===k?'Trägst du gerade':'Tippe zum Anziehen'}</small></span></button>`}).join('')+'</div>'}
+  if(erfT===4)h+=angelbuchHTML();
   return h}
 function erfolgTun(k,v){if(k==='ert')erfT=+v;
   if(k==='erb')return UI.toast(I[v].n+': '+I[v].d);
