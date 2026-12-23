@@ -38,6 +38,9 @@ const I={
   speer:{n:'Speer',k:'wep',dmg:15,cd:.58,rg:32,stab:1,kb:90,d:'Trifft auf Abstand.'},
   machete:{n:'Machete',r:1,k:'wep',dmg:21,cd:.36,rg:24,kb:70,d:'Schnell und scharf.'},
   glut:{n:'Glutklinge',r:3,k:'wep',dmg:34,cd:.36,rg:27,kb:90,burn:1,light:1,d:'Leuchtet und setzt Gegner in Brand.'},
+  blutaxt:{n:'Blutaxt',r:3,k:'wep',dmg:42,cd:.5,rg:27,kb:170,leech:3,d:'Vom Koloss. Jeder Treffer heilt dich ein wenig.'},
+  gewehr:{n:'Jagdgewehr',r:2,k:'gun',dmg:78,cd:1.05,rg:230,am:'kugel',sp:620,pierce:1,d:'Sehr weit, sehr stark. Durchschlägt mehrere Gegner.'},
+  mp:{n:'Ratterbüchse',r:2,k:'gun',dmg:16,cd:.13,rg:125,am:'kugel',sp:440,spr:.16,d:'Schießt rasend schnell. Frisst Kugeln.'},
   bogen:{n:'Bogen',k:'gun',dmg:19,cd:.62,rg:150,am:'pfeil',sp:260,d:'Leise. Braucht Pfeile.'},
   pistole:{n:'Rohrpistole',r:1,k:'gun',dmg:30,cd:.48,rg:165,am:'kugel',sp:420,d:'Selbst gebaut. Braucht Kugeln.'},
   donner:{n:'Donnerbüchse',r:3,k:'gun',dmg:17,cd:.85,rg:105,am:'kugel',sp:380,pel:6,d:'Sechs Geschosse auf einmal.'},
@@ -45,6 +48,7 @@ const I={
   kugel:{n:'Kugeln',m:99,k:'mat',r:1,d:'Für Schusswaffen.'},
   weste:{n:'Stoffweste',k:'arm',df:.15,look:1,d:'15 % weniger Schaden.'},
   panzer:{n:'Schrottpanzer',r:1,k:'arm',df:.32,look:2,d:'32 % weniger Schaden.'},
+  wolfm:{n:'Wolfsmantel',r:2,k:'arm',df:.26,look:4,fast:1.1,d:'26 % weniger Schaden, und du läufst schneller.'},
   waechter:{n:'Wärterpanzer',r:3,k:'arm',df:.46,look:3,d:'46 % weniger Schaden. Leuchtende Augen.'},
   ruck:{n:'Großer Rucksack',r:1,k:'bag',d:'Benutzen: 10 Plätze mehr.'},
   karte:{n:'Zugangskarte',r:2,m:5,k:'mat',d:'Öffnet die Panzertür im Bunker.'},
@@ -58,7 +62,7 @@ const REC=[
   {o:'braten',c:{fleisch:1},s:2},{o:'suppe',c:{pilz:3},s:2},
   {o:'bogen',c:{holz:12,stoff:4},s:1},{o:'pfeil',q:8,c:{holz:4,stein:2},s:1},{o:'eaxt',c:{schrott:8,holz:6},s:1},{o:'ehacke',c:{schrott:8,holz:6},s:1},
   {o:'machete',c:{schrott:12,holz:4,leder:1},s:1},{o:'weste',c:{stoff:12},s:1},{o:'panzer',c:{schrott:20,stoff:8,leder:4},s:1},
-  {o:'pistole',c:{schrott:18,holz:6},s:1},{o:'kugel',q:6,c:{schrott:3,pulver:2},s:1},{o:'ruck',c:{stoff:14,leder:5},s:1},
+  {o:'pistole',c:{schrott:18,holz:6},s:1},{o:'kugel',q:6,c:{schrott:3,pulver:2},s:1},{o:'ruck',c:{stoff:14,leder:5},s:1},{o:'wolfm',c:{leder:16,stoff:10},s:1},{o:'medkit',c:{verband:3,stoff:4,pilz:2},s:1},
 ];
 
 // ---------- Objekte auf der Karte ----------
@@ -109,13 +113,14 @@ ob('dcrate',{n:'Bunkerkiste',so:1,inn:1,box:'bunker'});
 ob('kcrate',{n:'Wachraum-Kiste',so:1,inn:1,box:'key'});
 ob('bchest',{n:'Tresor',so:1,inn:1,box:'boss',lt:[50,'#ffcf5a']});
 ob('server',{n:'Schaltschrank',so:1,inn:1,hp:18,tl:'pick',dr:[['schrott',7,11]],lt:[34,'#58c8ff']});
-const BUILDS=['fire','bench','chest','wall1','door','torch','spike','bed','wall2','floor'];
+const BUILDS=['fire','bench','chest','wall1','door','torch','spike','bed','wall2','wall3','turret','floor'];
 const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Macht dein Zuhause gemütlich.'};
 
 const LOOT={
   home:[2,3,[['stoff',2,5,5],['dose',1,2,4],['wasser',1,1,4],['verband',1,1,3],['schrott',2,4,3],['holz',3,6,2],['flasche',1,1,1]]],
   crate:[2,3,[['schrott',3,7,5],['stein',4,8,2],['holz',5,9,2],['dose',1,2,3],['pulver',1,3,2],['stoff',2,4,3],['pfeil',4,8,2]]],
-  mil:[2,4,[['schrott',4,9,5],['pulver',2,5,5],['kugel',4,9,4],['verband',1,2,4],['medkit',1,1,1.2],['machete',1,1,.5],['pistole',1,1,.35],['dose',1,2,2]]],
+  mil:[2,4,[['schrott',4,9,5],['pulver',2,5,5],['kugel',4,9,4],['verband',1,2,4],['medkit',1,1,1.2],['machete',1,1,.5],['pistole',1,1,.35],['gewehr',1,1,.12],['dose',1,2,2]]],
+  air:[4,5,[['schrott',12,20,5],['kugel',14,26,5],['pulver',5,9,3],['medkit',1,2,4],['stoff',6,10,3],['dose',2,4,3],['gewehr',1,1,1.5],['mp',1,1,1.5],['panzer',1,1,1]]],
   bunker:[3,4,[['schrott',6,12,5],['pulver',3,6,4],['kugel',5,12,4],['medkit',1,1,2],['stoff',4,7,3],['dose',1,3,3],['pistole',1,1,.6],['panzer',1,1,.35]]],
 };
 function rollLoot(kind,rnd,lvl=1){
@@ -133,7 +138,14 @@ const MOB={
   schlurf:{n:'Schlurfer',hp:32,dmg:9,sp:25,r:5,atk:1.1,see:92,dr:[['stoff',.28,1,2],['dose',.05,1,1]]},
   renner:{n:'Renner',hp:24,dmg:8,sp:60,r:5,atk:.8,see:125,dr:[['stoff',.25,1,2],['schrott',.25,1,3]]},
   speier:{n:'Speier',hp:38,dmg:10,sp:28,r:6,atk:2.1,see:125,rng:88,dr:[['pulver',.5,1,2],['verband',.15,1,1]]},
-  hase:{n:'Hase',hp:6,dmg:0,sp:66,r:3,see:46,dr:[['fleisch',1,1,2],['leder',1,1,2]]},
-  boss:{n:'Der Wärter',hp:950,dmg:24,sp:34,r:12,atk:1.6,see:400,dr:[]},
+  wolf:{n:'Wolf',hp:26,dmg:9,sp:74,r:5,atk:1.2,see:135,beast:1,fo:4,dr:[['leder',1,1,2],['fleisch',.8,1,2]]},
+  brecher:{n:'Brecher',hp:190,dmg:20,sp:21,r:8,atk:1.9,see:130,hv:1,fo:4,wall:7,dr:[['schrott',1,5,9],['pulver',.7,2,4],['medkit',.25,1,1]]},
+  koloss:{n:'Der Koloss',hp:1100,dmg:26,sp:30,r:11,atk:1.8,see:900,hv:1,big:1,fo:7,dr:[]},
+  hirsch:{n:'Hirsch',hp:20,dmg:0,sp:72,r:5,see:78,prey:1,fo:4,dr:[['fleisch',1,3,4],['leder',1,2,3]]},
+  hase:{n:'Hase',hp:6,dmg:0,sp:66,r:3,see:46,prey:1,fo:3,dr:[['fleisch',1,1,2],['leder',1,1,2]]},
+  boss:{n:'Der Wärter',hp:950,dmg:24,sp:34,r:12,atk:1.6,see:400,hv:1,big:1,fo:5,dr:[]},
 };
 ob('bag',{n:'Dein Rucksack',box:'grave',flat:0,lt:[30,'#ffd98a']});
+ob('wall3',{n:'Stahlwand',so:1,wall:1,hp:3200,bd:{schrott:10,stein:4},st:1,d:'Hält selbst Brecher lange auf.'});
+ob('turret',{n:'Geschützturm',so:1,inn:3,hp:220,bd:{schrott:24,holz:10,pulver:4},st:1,box:'own',tur:1,d:'Lege Kugeln hinein. Schießt von selbst, auch über deine Wände.'});
+ob('drop',{n:'Abwurf',so:1,inn:1,box:'air',lt:[60,'#ff6a4a'],pulse:1});

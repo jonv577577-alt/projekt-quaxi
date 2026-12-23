@@ -13,7 +13,7 @@ async function boot(){
   SAVE.init();try{SND.on=localStorage.getItem(LK+'ton')!=='0'}catch{}
   makeObjects();makeChars();makeIcons();REN.init($('game'));bindInput();titleArt();
   let last=performance.now(),acc=0,seeT=0;const loop=t=>{requestAnimationFrame(loop);let dt=Math.min(.1,(t-last)/1000);last=t;if(!S||!Z){return}
-    if(!paused){acc+=dt;let n=0;while(acc>=1/60&&n++<6){update(1/60);acc-=1/60;if(paused)break}if(n>=6)acc=0;seeT-=dt;if(seeT<0){seeT=.5;REN.see();SND.tick(S.in?(E.some(e=>e.k==='boss'&&e.on)?'boss':'bunker'):night>.5?'nacht':'tag')}}
+    if(!paused){acc+=dt;let n=0;while(acc>=1/60&&n++<6){update(1/60);acc-=1/60;if(paused)break}if(n>=6)acc=0;seeT-=dt;if(seeT<0){seeT=.5;REN.see();SND.tick(S.in?(E.some(e=>e.k==='boss'&&e.on)?'boss':'bunker'):blood()?'blut':night>.5?'nacht':'tag')}}
     if($('title').hidden){REN.draw(paused?0:dt);UI.hud()}};requestAnimationFrame(loop);
   const L=SAVE.local(),go=$('go'),nw=$('nw'),inf=$('inf');let cloud,late=false;
   const hot=window.claude?.hot;const flush=()=>{if(S&&!dead){SAVE.now(S);SAVE.push(true)}};

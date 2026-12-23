@@ -10,7 +10,7 @@ const GN=Object.fromEntries(Object.entries(G).map(([k,v])=>[v,k]));
 function packArr(a,name){const pal=[],ix={};let s='',i=0;while(i<a.length){const v=a[i];let n=1;while(i+n<a.length&&a[i+n]===v)n++;if(!(v in ix)){ix[v]=pal.length;pal.push(name(v))}s+=ABC[ix[v]]+(n>1?n:'');i+=n}return{p:pal,s}}
 function unpackArr(o,len,val){const a=new Uint8Array(len);let i=0;const re=/([^0-9])([0-9]*)/g;let m;while((m=re.exec(o.s))){const v=val(o.p[ABC.indexOf(m[1])]),n=m[2]?+m[2]:1;a.fill(v,i,i+n);i+=n}if(i!==len)throw Error('Karte unvollständig');return a}
 const okItems=l=>(l||[]).map(e=>e&&I[e.i]&&e.q>0?{i:e.i,q:Math.floor(e.q)}:null);
-function packZone(z){const{g,o,...r}=z;delete r.chunks;delete r.live;return{...r,g:packArr(g,v=>GN[v]),o:packArr(o,v=>v?O[v].id:'')}}
+function packZone(z){const{g,o,...r}=z;delete r.chunks;delete r.live;delete r.tur;return{...r,g:packArr(g,v=>GN[v]),o:packArr(o,v=>v?O[v].id:'')}}
 function unpackZone(r){const z={...r},n=r.w*r.h;z.g=unpackArr(r.g,n,k=>G[k]??G.GRASS);z.o=unpackArr(r.o,n,k=>k?OID[k]||0:0);for(const k in z.box)z.box[k]=okItems(z.box[k]).filter(Boolean);z.gone=(z.gone||[]).filter(e=>OID[e[1]]);z.mobs=(z.mobs||[]).filter(m=>MOB[m.k]);return z}
 function packState(S){return JSON.stringify({...S,over:packZone(S.over),dun:S.dun?packZone(S.dun):null})}
 function migrate(d,v){return d} // spätere Formate: if(v<2){…}
