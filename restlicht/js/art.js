@@ -131,10 +131,16 @@ function makeObjects(){
   // 2,5D: Wände bekommen Höhe, unten einen Schattenverlauf und oben eine Lichtkante
   const tall=(w,door)=>{const c=cv(16,36),d=(sy,h,y)=>c.x.drawImage(w,0,sy,16,h,0,y,16,h);if(door){d(0,14,0);d(6,8,14);d(12,14,22)}else{d(0,26,0);d(17,9,26);d(25,1,35)}for(let i=0;i<4;i++)R(c,0,35-i,16,1,`rgba(10,10,24,${.42-i*.1})`);if(!door)R(c,0,16,16,1,'rgba(255,240,210,.22)');return c};
   for(const k of['rwall','wall1','wall2','wall3','dwall'])SP[k]=SP[k].map(w=>tall(w));for(const k of['rwin','door','dooro','ddoor'])SP[k]=SP[k].map(w=>tall(w,1));
+  SP.stair=[(()=>{const c=cv(20,40);for(let i=0;i<8;i++){const y=34-i*3.6|0;R(c,2,y,16,4,i%2?'#a77a50':'#b98a5c');R(c,2,y,16,1,'#d9ab78');R(c,2,y+3,16,1,'#5b3d26')}R(c,1,6,2,31,'#7d5535');R(c,17,6,2,31,'#6b4424');R(c,1,5,2,2,'#c99a6a');R(c,17,5,2,2,'#c99a6a');return withShadow(outline(c),9,2)})()];
+  SP.stairo=[(()=>{const c=cv(18,24);R(c,1,7,16,15,'#1a1418');for(let i=0;i<4;i++){R(c,3,9+i*3,12,2,['#94693f','#74502e','#553821','#38241a'][i])}R(c,1,3,2,8,'#8a6038');R(c,15,3,2,8,'#7d5535');R(c,1,3,16,2,'#b98a5c');return outline(c)})()];
+  SP.bed2=[(()=>{const c=cv(20,30);R(c,2,3,16,6,'#7d5535');R(c,2,3,16,2,'#a77a50');R(c,3,8,14,18,'#a8352b');R(c,3,8,14,5,'#efe6d0');R(c,4,9,12,3,'#fff8e8');R(c,3,14,14,2,'#d8604a');R(c,3,19,14,1,'#8a2620');R(c,3,24,14,1,'#8a2620');R(c,2,25,16,3,'#6b4424');return withShadow(outline(c),9,2)})()];
   SP.turret=[(()=>{const c=cv(22,28);line(c,11,16,5,25,'#5d6570',2);line(c,11,16,17,25,'#454c55',2);line(c,11,16,11,26,'#7d8793',2);R(c,6,8,10,8,'#5f7044');R(c,6,8,10,2,'#8b9c60');R(c,8,11,3,2,'#ff5a4a');R(c,14,10,7,2,'#8b9198');R(c,14,13,6,1,'#5d6570');R(c,5,14,4,4,'#c98438');return withShadow(outline(c),7,2)})()];
   SP.drop=[(()=>{const c=cv(26,26);R(c,4,10,18,12,'#b0562c');R(c,4,10,18,2,'#e07f45');R(c,4,20,18,2,'#77361c');for(const x of[8,17]){R(c,x,10,2,12,'#e8dcc0');}R(c,4,15,18,1,'#77361c');R(c,11,13,4,5,'#2b2f38');R(c,12,14,2,2,'#7af0b0');blobs(c,[[7,8,6,4],[15,7,7,4],[20,9,4,3]],['#a7a192','#c9c2b0','#e6dfcd','#fbf6e8'],9,.8);return withShadow(outline(c),11,3)})()];
-  for(const k in SP)SP[k].w=SP[k].map(white);makeTufts()
+  for(const k in SP)SP[k].w=SP[k].map(white);makeTufts();makeFloors()
 }
+// Bodenplatte und Dach für obere Etagen
+let FT;
+function makeFloors(){const pl=cv(16,16),rf=cv(16,16),ed=cv(16,7);for(let y=0;y<16;y++)for(let x=0;x<16;x++){const p=y%8,C=GR[G.WOOD][(hash(x>>3,y>>3,3)*4|0)],m=p===0?.66:p===1?1.12:.95+hash(x>>2,y,4)*.1;pl.x.fillStyle=`rgb(${C.map(v=>Math.min(255,v*m)|0)})`;pl.x.fillRect(x,y,1,1);const r=y>>2,q=(x+(r%2)*4)%8,k=y&3,b=hash((x+(r%2)*4)>>3,r,8);const D=[142,72,50],n=(k===3?.55:q===0?.62:k===0?1.25:1)*(.85+b*.3);rf.x.fillStyle=`rgb(${D.map(v=>Math.min(255,v*n)|0)})`;rf.x.fillRect(x,y,1,1)}R(ed,0,0,16,1,'#c99a6a');R(ed,0,1,16,4,'#7d5535');R(ed,0,5,16,1,'#3b261a');R(ed,0,6,16,1,'rgba(8,10,24,.45)');R(ed,3,1,1,4,'#5b3d26');R(ed,11,1,1,4,'#5b3d26');FT={pl,rf,ed}}
 // Grasbüschel in fünf Neigungen, alles auf einem Bild (schnell zu zeichnen)
 let TUFT;const TW=12,TH=13,TV=10;
 function makeTufts(){const c=TUFT=cv(TW*5,TH*TV);for(let v=0;v<TV;v++){const r=RNG(v*13+5),fo=v>=4&&v<7,B=fo?['#25422c','#3b6040','#5a8052']:['#3c6129','#5f8a3c','#8db557'],n=v>=7?3:5+v%2,bl=[...Array(n)].map((_,i)=>[2.5+i*(7/n)+r(),4+r()*(v===3||v===6?6:4),r()*2-1,r()]).sort((a,b)=>a[3]-b[3]);

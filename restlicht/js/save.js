@@ -10,11 +10,11 @@ const GN=Object.fromEntries(Object.entries(G).map(([k,v])=>[v,k]));
 function packArr(a,name){const pal=[],ix={};let s='',i=0;while(i<a.length){const v=a[i];let n=1;while(i+n<a.length&&a[i+n]===v)n++;if(!(v in ix)){ix[v]=pal.length;pal.push(name(v))}s+=ABC[ix[v]]+(n>1?n:'');i+=n}return{p:pal,s}}
 function unpackArr(o,len,val){const a=new Uint8Array(len);let i=0;const re=/([^0-9])([0-9]*)/g;let m;while((m=re.exec(o.s))){const v=val(o.p[ABC.indexOf(m[1])]),n=m[2]?+m[2]:1;a.fill(v,i,i+n);i+=n}if(i!==len)throw Error('Karte unvollständig');return a}
 const okItems=l=>(l||[]).map(e=>e&&I[e.i]&&e.q>0?{i:e.i,q:Math.floor(e.q)}:null);
-function packZone(z){const{g,o,...r}=z;delete r.chunks;delete r.live;delete r.tur;return{...r,g:packArr(g,v=>GN[v]),o:packArr(o,v=>v?O[v].id:'')}}
+function packZone(z){const{g,o,...r}=z;delete r.chunks;delete r.live;delete r.tur;delete r.sta;delete r.std;return{...r,g:packArr(g,v=>GN[v]),o:packArr(o,v=>v?O[v].id:'')}}
 function unpackZone(r){const z={...r},n=r.w*r.h;z.g=unpackArr(r.g,n,k=>G[k]??G.GRASS);z.o=unpackArr(r.o,n,k=>k?OID[k]||0:0);for(const k in z.box)z.box[k]=okItems(z.box[k]).filter(Boolean);z.gone=(z.gone||[]).filter(e=>OID[e[1]]);z.mobs=(z.mobs||[]).filter(m=>MOB[m.k]);return z}
-function packState(S){return JSON.stringify({...S,over:packZone(S.over),dun:S.dun?packZone(S.dun):null})}
+function packState(S){return JSON.stringify({...S,over:packZone(S.over),dun:S.dun?packZone(S.dun):null,ups:(S.ups||[]).map(packZone)})}
 function migrate(d,v){return d} // spätere Formate: if(v<2){…}
-function unpackState(rec){const d=migrate(JSON.parse(rec.d),rec.v);d.over=unpackZone(d.over);d.dun=d.dun?unpackZone(d.dun):null;const p=d.p;p.inv=okItems(p.inv);while(p.inv.length<25)p.inv.push(null);p.keys=p.keys||{};if(!I[p.arm])p.arm=null;if(d.in&&!d.dun)d.in=0;for(const k of['x','y','hp','food','water'])if(!Number.isFinite(p[k]))throw Error('Stand beschädigt');return d}
+function unpackState(rec){const d=migrate(JSON.parse(rec.d),rec.v);d.over=unpackZone(d.over);d.dun=d.dun?unpackZone(d.dun):null;d.ups=(d.ups||[]).map(unpackZone);if(d.fz&&!d.ups[d.fz-1])d.fz=0;const p=d.p;p.inv=okItems(p.inv);while(p.inv.length<25)p.inv.push(null);p.keys=p.keys||{};if(!I[p.arm])p.arm=null;if(d.in&&!d.dun)d.in=0;for(const k of['x','y','hp','food','water'])if(!Number.isFinite(p[k]))throw Error('Stand beschädigt');return d}
 function sum(s){let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return(h>>>0).toString(36)}
 const valid=r=>{try{return!!r&&r.app==='restlicht'&&typeof r.d==='string'&&r.c===sum(r.d)}catch{return false}};
 

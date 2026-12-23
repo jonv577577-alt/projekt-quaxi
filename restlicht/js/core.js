@@ -113,8 +113,8 @@ ob('dcrate',{n:'Bunkerkiste',so:1,inn:1,box:'bunker'});
 ob('kcrate',{n:'Wachraum-Kiste',so:1,inn:1,box:'key'});
 ob('bchest',{n:'Tresor',so:1,inn:1,box:'boss',lt:[50,'#ffcf5a']});
 ob('server',{n:'Schaltschrank',so:1,inn:1,hp:18,tl:'pick',dr:[['schrott',7,11]],lt:[34,'#58c8ff']});
-const BUILDS=['fire','bench','chest','wall1','door','torch','spike','bed','wall2','wall3','turret','floor'];
-const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Macht dein Zuhause gemütlich.'};
+const BUILDS=['fire','bench','chest','wall1','door','torch','spike','bed','wall2','wall3','turret','stair','bed2','floor'];
+const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter.'};
 
 const LOOT={
   home:[2,3,[['stoff',2,5,5],['dose',1,2,4],['wasser',1,1,4],['verband',1,1,3],['schrott',2,4,3],['holz',3,6,2],['flasche',1,1,1]]],
@@ -149,3 +149,6 @@ ob('bag',{n:'Dein Rucksack',box:'grave',flat:0,lt:[30,'#ffd98a']});
 ob('wall3',{n:'Stahlwand',so:1,wall:1,hp:3200,bd:{schrott:10,stein:4},st:1,d:'Hält selbst Brecher lange auf.'});
 ob('turret',{n:'Geschützturm',so:1,inn:3,hp:220,bd:{schrott:24,holz:10,pulver:4},st:1,box:'own',tur:1,d:'Lege Kugeln hinein. Schießt von selbst, auch über deine Wände.'});
 ob('drop',{n:'Abwurf',so:1,inn:1,box:'air',lt:[60,'#ff6a4a'],pulse:1});
+ob('stair',{n:'Treppe',so:1,inn:1,hp:700,bd:{holz:16},st:1,use:'up',d:'Führt eine Etage höher. Oben baust du mit Holzboden und Wänden weiter, bis zu drei Stockwerke.'});
+ob('stairo',{n:'Treppe nach unten',so:1,inn:2,hp:700,st:1,use:'down'});
+ob('bed2',{n:'Bett',so:1,inn:2,hp:140,bd:{holz:16,stoff:12,leder:2},st:1,use:'bed',d:'Überspringt die ganze Nacht, wenn dein Haus rundum zu ist. Nicht beim Blutmond.'});

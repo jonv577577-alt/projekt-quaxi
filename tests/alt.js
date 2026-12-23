@@ -1,0 +1,18 @@
+// Stand aus einer alten Fassung (RL_ALT=Ordner) in der neuen laden, dann über die echten Knöpfe bauen, abreißen, hinaufgehen
+const {chromium,devices}=require('playwright');const path=require('path');const OUT=process.env.OUT||require('os').tmpdir();
+(async()=>{const mk=(dir,port)=>{process.env.RL=dir;delete require.cache[require.resolve('./srv')];return require('./srv')(port)};
+const b=await chromium.launch(),errs=[];const c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:2,serviceWorkers:'block'});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.stack));
+const NEU=path.join(__dirname,'../restlicht');let s=mk(process.env.RL_ALT,8831);await p.goto('http://localhost:8831/');await p.waitForFunction(()=>!$('go').disabled);await p.click('#go');
+const a=await p.evaluate(()=>{const cx=80,cy=84;for(let y=-6;y<7;y++)for(let x=-6;x<7;x++)Z.o[idx(cx+x,cy+y)]=0;setObj(idx(cx-3,cy),'chest');Z.box[idx(cx-3,cy)]=[{i:'schrott',q:9}];setObj(idx(cx,cy-3),'wall2');P.x=cx*16+8;P.y=cy*16+8;add('holz',90);add('holz',90);add('stoff',20);add('leder',10);S.q=8;S.t=1.4;SAVE.now(S);return{v:document.documentElement.dataset.v||document.body.dataset.v,holz:cnt('holz'),q:S.q}});
+await p.waitForTimeout(400);await p.close();s.close();s=mk(NEU,8831);const q=await c.newPage();q.on('pageerror',e=>errs.push(e.stack));await q.goto('http://localhost:8831/');await q.waitForFunction(()=>!$('go').disabled);await q.waitForTimeout(500);
+await q.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.offsetParent&&/Weiterspielen/.test(b.textContent));b.click()});await q.waitForTimeout(600);
+const ok=(t,v,x='')=>console.log((v?'ok   ':'FEHL ')+t+' '+x);
+const r=await q.evaluate(()=>{spawner=()=>{};E=[];return{holz:cnt('holz'),q:S.q,k:Z.box[idx(77,84)],w:Z.o[idx(80,81)]===OID.wall2,fz:S.fz}});ok('Alter Stand geladen',r.holz===a.holz&&r.q===a.q&&r.k&&r.k[0].q===9&&r.w&&r.fz===0,JSON.stringify(a)+JSON.stringify(r));
+const bau=async id=>{await q.evaluate(()=>UI.open('build'));await q.tap(`[data-a="build:${id}"]`);await q.waitForTimeout(150)};
+await bau('stair');await q.evaluate(()=>{P.ang=0});await q.waitForTimeout(150);await q.screenshot({path:path.join(OUT,'bau1.png')});
+const tapPut=async()=>{await q.tap('#bgo');await q.waitForTimeout(200)};
+await tapPut();const st=await q.evaluate(()=>Z.o.indexOf(OID.stair));ok('Treppe gesetzt',st>=0);await q.tap('#bx');await q.waitForTimeout(200);
+await q.evaluate(i=>{P.x=(i%Z.w)*16-8;P.y=(i/Z.w|0)*16+8;P.ang=0},st);await q.waitForTimeout(200);ok('Knopf Hinauf',await q.evaluate(()=>context()?.t==='Hinauf'));await q.evaluate(()=>interact());await q.waitForTimeout(400);ok('Oben',await q.evaluate(()=>S.fz===1));
+await bau('floor');const n0=await q.evaluate(()=>Z.g.filter(v=>v===G.WOOD).length);await q.evaluate(()=>{for(const a of[0,1.57,3.14,-1.57]){P.ang=a;const g=ghost();if(g&&g.ok)return}P.y+=14;for(const a of[1.57,0,3.14]){P.ang=a;if(ghost()?.ok)return}});await q.waitForTimeout(150);await q.screenshot({path:path.join(OUT,'bau2.png')});await tapPut();ok('Boden oben gesetzt',await q.evaluate(n=>Z.g.filter(v=>v===G.WOOD).length===n+1,n0));
+await q.tap('#bdel');await q.waitForTimeout(150);ok('Abreißen an',await q.evaluate(()=>build.id==='x'));const hz=await q.evaluate(()=>cnt('holz'));await tapPut();ok('Boden wieder abgerissen',await q.evaluate(([n,h])=>Z.g.filter(v=>v===G.WOOD).length===n&&cnt('holz')>h,[n0,hz]));await q.tap('#bdel');ok('Zurück zum Bauteil',await q.evaluate(()=>build.id==='floor'));
+console.log(errs.length?errs.slice(0,3).join('\n'):'keine Fehler');await b.close();s.close()})().catch(e=>{console.log('ABBRUCH '+e.message);process.exit(1)})
