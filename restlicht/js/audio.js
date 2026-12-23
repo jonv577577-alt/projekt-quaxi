@@ -22,5 +22,5 @@ const SND={ctx:null,on:true,vol:.8,mode:'',
     if(nearObj('fire',70)&&Math.random()<.8)this.noise(.03,1800+Math.random()*2200,{v:.1,q:3,w:Math.random()*.4});
     if((mode==='meer'||S.raft&&anDeck())&&Math.random()<.22)this.noise(2.2,420,{v:.12,to:900,t:'lowpass',q:.5});
     if(mode!==this.mode){this.mode=mode;this.wf.frequency.setTargetAtTime({tag:420,nacht:230,bunker:130,hoehle:110,boss:150,blut:170,meer:520,frost:640,klinik:200,kraft:140,post:420}[mode],t,2);this.wg.gain.setTargetAtTime({tag:.045,nacht:.06,bunker:.1,hoehle:.075,boss:.1,blut:.11,meer:.06,frost:.085,klinik:.06,kraft:.09,post:.04}[mode],t,2)}
-    this.umgebung(mode);musikLage();this.musik(mode,t)}
+    this.umgebung(radioLied()?musikWahl(1):mode);musikLage();this.musik(mode,t)}
 };

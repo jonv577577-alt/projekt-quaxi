@@ -58,7 +58,7 @@ Object.assign(SND,{mus:null,musOn:true,z:0,lied:'',
   schritt(){const i=idx(tx(P.x),tx(P.y)),g=Z.g[i],r=.88+Math.random()*.24,nass=REN.rn>.3&&!dach()?1:0;if(nass)this.noise(.08,2400*r,{v:.05,to:900});
     if(g===G.WOOD||S.fz)this.tone(135*r,.05,{v:.07,to:90});else if(g===G.ROAD||g===G.CONC)this.noise(.03,2300*r,{v:.075,q:1.5});else if(g===G.SAND)this.noise(.09,1500*r,{v:.045,to:800});else if(g===G.ROCK||S.in)this.noise(.035,1500*r,{v:.09,q:2});else if(G.SNOW!=null&&g===G.SNOW)this.noise(.1,900*r,{v:.09,to:1900,q:1.5});else this.noise(.055,700*r,{v:.06,to:1100})}});
 // Welches Stück passt gerade?
-function musikWahl(){if(S.in===2)return E.some(e=>e.k==='brutm'&&e.st==='chase')?'boss':'hoehle';if(S.in)return E.some(e=>e.k==='boss'&&e.on)?'boss':'bunker';if(E.some(e=>e.k==='fuerst'||e.k==='koloss')||S.kl&&S.kl.n>0)return'boss';if(blood()||S.raz&&S.raz.st==='on')return'blut';
+function musikWahl(ohne){if(S.in===2)return E.some(e=>e.k==='brutm'&&e.st==='chase')?'boss':'hoehle';if(S.in)return E.some(e=>e.k==='boss'&&e.on)?'boss':'bunker';if(E.some(e=>e.k==='fuerst'||e.k==='koloss')||S.kl&&S.kl.n>0)return'boss';if(blood()||S.raz&&S.raz.st==='on')return'blut';if(!ohne){const r=radioLied();if(r)return r}
   if(!S.wo){const p=S.over.poi.find(p=>(p.k==='klinik'||p.k==='kraft'||p.k==='post')&&hyp(p.x*T-P.x,p.y*T-P.y)<(p.r+(SND.lied===p.k?5:1))*T);if(p)return p.k}
   if(night>(SND.lied==='nacht'?.4:.6))return'nacht';return S.wo?(P.y>70*16&&P.x>88*16&&!anDeck()?'frost':'meer'):'tag'}
 // Lage: wie viele sind hinter dir her? Steigt schnell, sinkt langsam, damit die Trommeln nicht flattern.

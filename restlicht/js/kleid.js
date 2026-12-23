@@ -16,7 +16,7 @@ function figur(){const b='p'+(P.arm?I[P.arm].look:0),l=P.kl;if((!l||!(l.kopf||l.
 // ---------- Nässe und Kälte ----------
 // Unter Dach: auf der Etage darunter oder in einem Raum mit Holzboden und Wänden ringsum
 function dach(){if(S.in)return true;const i=idx(tx(P.x),tx(P.y)),u=(S.ups||[])[S.fz];if(u&&u.g[i]!==G.VOID)return true;if(Z.g[i]!==G.WOOD||RD.has(i))return false;for(const d of[1,-1,Z.w,-Z.w]){let ok=0;for(let k=1;k<9;k++){const o=O[Z.o[i+d*k]];if(o&&(o.wall||o.use==='door')){ok=1;break}}if(!ok)return false}return true}
-const amFeuer=()=>{for(const i of Z.live||[]){const o=O[Z.o[i]];if(o&&(o.id==='fire'||o.id==='lagerf'||o.id==='ofena')&&hyp((i%Z.w)*T+8-P.x,(i/Z.w|0)*T+8-P.y)<62)return true}return false};
+const amFeuer=()=>{for(const i of Z.live||[]){const o=O[Z.o[i]];if(o&&(o.id==='fire'||o.id==='lagerf'||o.id==='kamin'||o.id==='ofena')&&hyp((i%Z.w)*T+8-P.x,(i/Z.w|0)*T+8-P.y)<62)return true}return false};
 let nT=0,feu=false,dch=false,rauT=0;
 function kleidTakt(dt){if((nT-=dt)<=0){nT=.4;feu=amFeuer();dch=dach()}
   const rn=dch?0:rainNow(),n0=P.nass||0;if(rn>.1&&!feu)P.nass=Math.min(100,n0+dt*rn*2.6*(1-trockenK()));else P.nass=Math.max(0,n0-dt*(feu?9:dch?1.6:night>.5?.5:1.1));

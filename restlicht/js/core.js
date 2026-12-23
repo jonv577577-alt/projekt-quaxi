@@ -210,7 +210,7 @@ ob('stall',{n:'Hühnerstall',so:1,inn:1,hp:160,bd:{holz:18,stoff:4},st:1,box:'ow
 ob('beetx',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet'});
 ob('beetxr',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet'});
 ob('pritsche',{n:'Pritsche',so:1,inn:2,hp:140,bd:{holz:12,stoff:8},st:1,use:'leute',d:'Schlafplatz für einen Überlebenden. Wer hier wohnt, arbeitet für deine Basis.'});
-const BGRUPPEN=[['Leben und Herstellen',['fire','bench','ofen','bench2','chest','bed','bed2','tonne','beet','stall']],['Überlebende',['pritsche']],['Haus',['wall1','wall2','wall3','stair','floor']],['Türen',['door','btuer','gtor','stuer']],['Verteidigung',['torch','spike','mine','turret']],['Strom',['akku','windrad','solar','lampe','ezaun','spule']],['Floß und Meer',['floss','segel','netz','destille']]];
+const BGRUPPEN=[['Leben und Herstellen',['fire','bench','ofen','bench2','chest','bed','bed2','tonne','beet','stall']],['Überlebende',['pritsche']],['Haus',['wall1','wall2','wall3','fenster','stair','floor']],['Möbel und Deko',['tisch','stuhl','sofa','regal','teppr','teppb','topf','kerze','kamin','troph','radio']],['Türen',['door','btuer','gtor','stuer']],['Verteidigung',['torch','spike','mine','turret']],['Strom',['akku','windrad','solar','lampe','ezaun','spule']],['Floß und Meer',['floss','segel','netz','destille']]];
 const BUILDS=BGRUPPEN.flatMap(g=>g[1]);
 const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter. Auf dem Wasser: vergrößert dein Floß.'};
 
@@ -330,6 +330,18 @@ ob('heu',{n:'Heuballen',so:1,inn:1,hp:7,tl:'axe',dr:[['saat',1,3]],re:4});
 ob('vogels',{n:'Vogelscheuche',so:1,inn:5,hp:6,tl:'axe',dr:[['holz',2,3],['stoff',1,3]],re:4});
 ob('xstelle',{n:'Kreuz am Boden',flat:1,use:'graben'});
 ob('schatzk',{n:'Vergrabener Schatz',so:1,inn:1,box:'schatz',once:1,lt:[46,'#ffcf5a']});
+ob('fenster',{n:'Fensterwand',so:1,wall:1,win:1,hp:380,bd:{holz:8,schrott:2},st:1,d:'Lässt Licht herein. Du kannst hindurchschießen, Gegner aber auch.'});
+ob('tisch',{n:'Esstisch',so:1,inn:1,hp:80,bd:{holz:10},st:1,d:'Macht dein Zuhause gemütlicher.'});
+ob('stuhl',{n:'Stuhl',so:1,inn:4,hp:50,bd:{holz:6,stoff:1},st:1,d:'Gehört an den Tisch.'});
+ob('sofa',{n:'Sofa',so:1,inn:1,hp:120,bd:{holz:12,stoff:12,leder:2},st:1,d:'Zählt doppelt für die Gemütlichkeit.'});
+ob('regal',{n:'Bücherregal',so:1,inn:1,hp:120,bd:{holz:16},st:1,box:'own',d:'Lagert so viel wie eine Kiste und sieht besser aus.'});
+ob('teppr',{n:'Roter Teppich',hp:40,bd:{stoff:4},st:1,flat:1,tepp:1,d:'Mehrere nebeneinander werden ein großer Teppich.'});
+ob('teppb',{n:'Blauer Teppich',hp:40,bd:{stoff:4},st:1,flat:1,tepp:1,d:'Mehrere nebeneinander werden ein großer Teppich.'});
+ob('topf',{n:'Topfpflanze',so:1,inn:4,hp:30,bd:{stein:3,beere:3},st:1,d:'Etwas Grün für drinnen.'});
+ob('kerze',{n:'Kerzenständer',so:1,inn:5,hp:30,bd:{schrott:2,stoff:1},st:1,lt:[54,'#ffc46a'],d:'Warmes Licht für drinnen.'});
+ob('kamin',{n:'Kamin',so:1,inn:0,hp:320,bd:{stein:30,metall:3},st:1,use:'fire',big:1,lt:[116,'#ff9a42'],d:'Wärmt, kocht und schwächt Infizierte im Licht. Zählt doppelt.'});
+ob('troph',{n:'Hirschtrophäe',so:1,inn:3,hp:60,bd:{holz:6,leder:6,fell:2},st:1,d:'Für erfolgreiche Jäger. Zählt doppelt.'});
+ob('radio',{n:'Radio',so:1,inn:1,hp:60,bd:{schrott:10,teile:2,holz:4},st:1,use:'radio',d:'Vier Lieder zur Auswahl. Zählt doppelt.'});
 ob('mine',{n:'Landmine',hp:30,bd:{metall:2,pulver:3},st:1,flat:1,d:'Explodiert unter dem ersten Gegner und trifft alle rundherum. Dir tut sie nichts.'});
 ob('verwerter',{n:'Verwerter',so:1,inn:0,use:'verw'});
 ob('strahlf',{n:'Strahlendes Fass',so:1,inn:3,lt:[46,'#8fe05a'],pulse:1});
