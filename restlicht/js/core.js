@@ -39,6 +39,8 @@ const I={
   mais:{n:'Mais',m:20,k:'eat',f:10,w:2,d:'Aus deinem Beet. Gebraten macht er richtig satt.'},
   gmais:{n:'Gebratener Mais',m:20,k:'eat',f:30,w:2,h:6,d:'Süß und knusprig.'},
   wasser:{n:'Trinkwasser',m:10,k:'eat',f:0,w:45,back:'flasche',d:'Löscht den Durst.'},
+  honig:{n:'Honig',m:10,k:'eat',f:18,w:4,h:12,d:'Macht satt und heilt etwas. Wird nie schlecht.'},
+  skarte:{n:'Schatzkarte',r:2,m:3,k:'les',d:'Lesen, dem gelben Pfeil folgen und mit einer Hacke graben. Der Lärm lockt sie an.'},
   benzin:{n:'Benzinkanister',r:1,m:5,k:'mat',d:'Füllt den halben Tank des Geländewagens. Gibt es an der Zapfsäule, in Kisten oder aus Kohle.'},
   flasche:{n:'Leere Flasche',m:10,k:'mat',d:'Am Wasser auffüllen.'},
   verband:{n:'Verband',m:20,k:'eat',f:0,w:0,h:35,d:'Heilt 35 Leben.'},
@@ -213,12 +215,14 @@ const BUILDS=BGRUPPEN.flatMap(g=>g[1]);
 const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter. Auf dem Wasser: vergrößert dein Floß.'};
 
 const LOOT={
+  fund:[2,3,[['skarte',1,1,.55],['dose',1,2,4],['stoff',2,5,4],['schrott',3,8,5],['wasser',1,1,2.5],['verband',1,2,3],['pfeil',4,9,2],['leder',1,3,2],['pulver',1,3,2],['kugel',3,8,1.6],['jod',1,1,1],['benzin',1,1,.7],['molo',1,1,.8],['krach',1,1,.8],['muetze',1,1,.5],['bauh',1,1,.4],['teile',1,1,.8],['saat',2,4,1]]],
+  schatz:[5,6,[['gold',4,9,5],['teile',3,6,4],['kugel',16,30,4],['medkit',1,3,4],['metall',8,16,4],['schrott',14,26,4],['granate',2,3,2.5],['titan',3,6,2],['adren',1,2,2],['spreng',1,1,1],['visier',1,1,.8],['schnell',1,1,.7],['gewehr',1,1,.8],['mp',1,1,.7],['karab',1,1,.5],['platten',1,1,.45],['glut',1,1,.25],['blutaxt',1,1,.2]]],
   klinik:[2,3,[['verband',2,4,5],['medkit',1,1,2],['stoff',3,6,4],['jod',1,2,2],['wasser',1,2,2],['adren',1,1,.7],['schrott',3,6,2],['teile',1,1,.8]]],
   apotheke:[4,5,[['serum',1,2,5],['adren',2,3,5],['medkit',2,3,4],['jod',2,4,3],['teile',3,5,2],['verband',5,8,3]]],
   hoehle:[2,3,[['kohle',5,10,4],['schrott',6,12,4],['pulver',3,7,3],['gold',2,4,1.4],['verband',1,2,2],['ehacke',1,1,.5],['bauh',1,1,.8],['dose',1,2,2],['teile',1,2,1]]],
   hnest:[4,5,[['gold',6,12,5],['kristall',3,6,4],['titan',4,8,2],['medkit',1,2,3],['teile',3,6,3],['stachel',1,1,1.2]]],
   heli:[3,5,[['granate',2,3,2.5],['mhelm',1,1,3],['kampfh',1,1,3],['kampfst',1,1,3],['kugel',18,34,5],['medkit',1,2,4],['pulver',5,9,3],['teile',2,5,3],['karab',1,1,.5],['gewehr',1,1,.6],['mp',1,1,.6],['visier',1,1,.8],['lauf',1,1,.6],['daempf',1,1,.7],['schnell',1,1,.6],['platten',1,1,.35]]],
-  home:[2,3,[['saat',2,4,1.2],['jeans',1,1,1],['turnsch',1,1,.8],['muetze',1,1,.9],['bauh',1,1,.5],['regen',1,1,.5],['stoff',2,5,5],['dose',1,2,4],['wasser',1,1,4],['verband',1,1,3],['schrott',2,4,3],['holz',3,6,2],['flasche',1,1,1]]],
+  home:[2,3,[['skarte',1,1,.25],['saat',2,4,1.2],['jeans',1,1,1],['turnsch',1,1,.8],['muetze',1,1,.9],['bauh',1,1,.5],['regen',1,1,.5],['stoff',2,5,5],['dose',1,2,4],['wasser',1,1,4],['verband',1,1,3],['schrott',2,4,3],['holz',3,6,2],['flasche',1,1,1]]],
   crate:[2,3,[['benzin',1,1,.8],['schrott',3,7,5],['stein',4,8,2],['holz',5,9,2],['dose',1,2,3],['pulver',1,3,2],['stoff',2,4,3],['pfeil',4,8,2]]],
   labor:[2,3,[['teile',2,4,5],['jod',1,3,4],['metall',4,9,4],['pulver',3,6,4],['medkit',1,1,3],['schrott',8,14,4],['stoff',5,9,2],['kugel',8,16,3]]],
   stahl:[4,5,[['teile',5,9,5],['metall',20,34,5],['kugel',25,45,5],['medkit',2,3,4],['titan',4,8,2],['karab',1,1,1.2],['platten',1,1,1.2],['mp',1,1,1],['gewehr',1,1,1],['donner',1,1,.35],['glut',1,1,.35]]],
@@ -316,6 +320,16 @@ ob('krankenw',{n:'Krankenwagen',so:1,big:1});
 ob('jeep',{n:'Alter Geländewagen',so:1,inn:0,use:'jeep'});
 ob('zapf',{n:'Zapfsäule',so:1,inn:1,use:'zapf'});
 ob('koffer',{n:'Kofferraum',box:'own'});
+ob('kzelt',{n:'Altes Zelt',so:1,inn:0,box:'fund'});
+ob('asche',{n:'Kalte Feuerstelle',flat:1});
+ob('koff',{n:'Koffer',so:1,inn:2,box:'fund'});
+ob('hochs',{n:'Hochsitz',so:1,inn:2,big:1,use:'hochs'});
+ob('brunnen',{n:'Brunnen',so:1,inn:1,use:'brunnen'});
+ob('biene',{n:'Bienenstock',so:1,inn:2,use:'biene'});
+ob('heu',{n:'Heuballen',so:1,inn:1,hp:7,tl:'axe',dr:[['saat',1,3]],re:4});
+ob('vogels',{n:'Vogelscheuche',so:1,inn:5,hp:6,tl:'axe',dr:[['holz',2,3],['stoff',1,3]],re:4});
+ob('xstelle',{n:'Kreuz am Boden',flat:1,use:'graben'});
+ob('schatzk',{n:'Vergrabener Schatz',so:1,inn:1,box:'schatz',once:1,lt:[46,'#ffcf5a']});
 ob('mine',{n:'Landmine',hp:30,bd:{metall:2,pulver:3},st:1,flat:1,d:'Explodiert unter dem ersten Gegner und trifft alle rundherum. Dir tut sie nichts.'});
 ob('verwerter',{n:'Verwerter',so:1,inn:0,use:'verw'});
 ob('strahlf',{n:'Strahlendes Fass',so:1,inn:3,lt:[46,'#8fe05a'],pulse:1});

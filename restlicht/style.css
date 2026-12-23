@@ -61,3 +61,5 @@ body.panel #big,body.panel #done{visibility:hidden}body:has(#boss:not([hidden]))
 .puls{animation:puls .8s infinite alternate}@keyframes puls{to{box-shadow:0 0 0 4px #ffcf5a,0 0 18px #ffcf5a}}
 @media(orientation:landscape) and (max-height:560px){#weis{bottom:calc(60px + var(--b));left:calc(60px + var(--l))}#weis span{left:calc(100% + 10px);top:40px}}
 @media(prefers-reduced-motion:reduce){#weis i,.puls{animation:none}.puls{box-shadow:0 0 0 4px #ffcf5a}}
+
+.map i.fo{position:absolute;width:7px;height:7px;margin:-3px 0 0 -3px;background:#ffe08a;border:1px solid #1b1a1f;transform:rotate(45deg)}

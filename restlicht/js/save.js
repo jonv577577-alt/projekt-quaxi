@@ -5,10 +5,12 @@
 // Schlüssel und Feldnamen NIE umbenennen, nur Felder ergänzen. Format ändern = SAVE_V erhöhen + migrate().
 'use strict';
 const SAVE_V=1, LK='restlicht1:';
-const ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+,-./:;<=>?@[]^_{|}~';
+const ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+,-./:;<=>?@[]^_{|}~'+String.fromCharCode(...Array.from({length:256},(_,k)=>256+k)); // Zeichen je Art auf einer Karte: nur hinten ergänzen
 const GN=Object.fromEntries(Object.entries(G).map(([k,v])=>[v,k]));
 function packArr(a,name){const pal=[],ix={};let s='',i=0;while(i<a.length){const v=a[i];let n=1;while(i+n<a.length&&a[i+n]===v)n++;if(!(v in ix)){ix[v]=pal.length;pal.push(name(v))}s+=ABC[ix[v]]+(n>1?n:'');i+=n}return{p:pal,s}}
-function unpackArr(o,len,val){const a=new Uint8Array(len);let i=0;const re=/([^0-9])([0-9]*)/g;let m;while((m=re.exec(o.s))){const v=val(o.p[ABC.indexOf(m[1])]),n=m[2]?+m[2]:1;a.fill(v,i,i+n);i+=n}if(i!==len)throw Error('Karte unvollständig');return a}
+// Bis Fassung 22 gab es nur 80 Zeichen; jede weitere Art wurde als „undefined“ geschrieben. Solche Stände werden hier gerettet.
+function rette(o){const n=o.s.split('undefined').length-1,zu=o.p.length-80;if(n<1||zu<1)return o;let k=0;return{p:o.p,s:o.s.replace(/undefined/g,()=>{const j=n===zu||k===0?80+k:o.p.indexOf('');k++;return ABC[j<0?0:j]})}}
+function unpackArr(o,len,val){if(o.p.length>80)o=rette(o);const a=new Uint8Array(len);let i=0;const re=/([^0-9])([0-9]*)/g;let m;while((m=re.exec(o.s))){const v=val(o.p[ABC.indexOf(m[1])]),n=m[2]?+m[2]:1;a.fill(v,i,i+n);i+=n}if(i!==len)throw Error('Karte unvollständig');return a}
 const okItems=l=>(l||[]).map(e=>e&&I[e.i]&&e.q>0?{i:e.i,q:Math.floor(e.q)}:null);
 function packZone(z){const{g,o,...r}=z;delete r.chunks;delete r.live;delete r.tur;delete r.sta;delete r.std;delete r.el;delete r.pr;return{...r,g:packArr(g,v=>GN[v]),o:packArr(o,v=>v?O[v].id:'')}}
 function unpackZone(r){const z={...r},n=r.w*r.h;z.g=unpackArr(r.g,n,k=>G[k]??G.GRASS);z.o=unpackArr(r.o,n,k=>k?OID[k]||0:0);for(const k in z.box)z.box[k]=okItems(z.box[k]).filter(Boolean);z.gone=(z.gone||[]).filter(e=>OID[e[1]]);z.mobs=(z.mobs||[]).filter(m=>MOB[m.k]);return z}

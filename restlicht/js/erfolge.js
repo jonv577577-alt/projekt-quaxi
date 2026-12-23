@@ -17,6 +17,7 @@ const ERF=[
  ['job','teile','Geschäftspartner','Aufträge erledigt',()=>ZA('job'),[2,10,30]],
  ['rett','verband','Schutzengel','Überlebende gerettet',()=>ZA('rett'),[1,2,4]],
  ['heli','karab','Bergung','Abwürfe und Absturzstellen geplündert',()=>ZA('air')+ZA('heli'),[2,8,25]],
+ ['orte','skarte','Entdecker','kleine Orte entdeckt',()=>ZA('orte'),[4,10,16]],
  ['buch','stoff','Sammler','verschiedene Dinge gefunden',()=>fundN(),[30,60,90]]];
 const EST=['Bronze','Silber','Gold'],ELO=[15,40,90],EFA=['#c98a52','#c9d2da','#ffcf5a'];
 const erfStufe=e=>{const n=e[4]();return e[5].filter(z=>n>=z).length};

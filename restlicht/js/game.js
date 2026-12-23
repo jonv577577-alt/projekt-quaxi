@@ -19,7 +19,7 @@ function newState(seed){const over=genWorld(seed);const s={gid:Math.random().toS
 const zone=f=>f?S.ups[f-1]:S.over;
 const onZ=(z,f)=>{const o=Z;Z=z;try{return f()}finally{Z=o}};
 const oben=f=>{S.ups=S.ups||[];while(S.ups.length<f)S.ups.push(newZone(S.over.w,S.over.h,G.VOID));return S.ups[f-1]};
-function enter(fahrt){if(S.in)S.fz=0;if(!fahrt&&S.raft){if(S.raft.sail){Z=S.over;P=S.p;ankern(1)}TG=[];FI=null}decks();S.fz=S.fz||0;dunTausch();Z=S.in?S.dun:zone(S.fz);P=S.p;zielUmzug();nachbau();postenBau();hoehleBau();klinikBau();autoBau();lavaWege();FLS.length=0;FLOW=flo(0);if(!S.in)for(const z of[S.over,...(S.ups||[])])z.live=onZ(z,buildLights);E=[];SH=[];DR=[];FX=[];TX=[];TEL=[];FALL=[];DEAD=[];LTS=[];PLANE=null;FLOW.t=0;REN.reset();if(S.in){for(const m of Z.mobs)spawn(m.k,m.x,m.y,m)}Z.live=buildLights()}
+function enter(fahrt){if(S.in)S.fz=0;if(!fahrt&&S.raft){if(S.raft.sail){Z=S.over;P=S.p;ankern(1)}TG=[];FI=null}decks();S.fz=S.fz||0;dunTausch();Z=S.in?S.dun:zone(S.fz);P=S.p;zielUmzug();nachbau();postenBau();hoehleBau();klinikBau();autoBau();orteBau();lavaWege();FLS.length=0;FLOW=flo(0);if(!S.in)for(const z of[S.over,...(S.ups||[])])z.live=onZ(z,buildLights);E=[];SH=[];DR=[];FX=[];TX=[];TEL=[];FALL=[];DEAD=[];LTS=[];PLANE=null;FLOW.t=0;REN.reset();if(S.in){for(const m of Z.mobs)spawn(m.k,m.x,m.y,m)}Z.live=buildLights()}
 function buildLights(){const l=[],t=[],u=[],w=[],v=[];for(let i=0;i<Z.o.length;i++){const o=O[Z.o[i]];if(o&&o.el)v.push(i);if(o&&o.lt)l.push(i);if(o&&o.tur)t.push(i);if(o&&o.id==='stair')u.push(i);if(o&&o.id==='stairo')w.push(i)}Z.tur=t;Z.el=v;Z.sta=u;Z.std=w;return l}
 function setObj(i,id){Z.o[i]=id?OID[id]:0;Z.live=buildLights();FLOW.t=0;REN.map=null;REN.lit.clear()}
 function setGround(i,g){Z.g[i]=g;REN.dirty(i)}
@@ -40,6 +40,7 @@ const station=s=>s===0||(s===3?nearObj('bench2'):s===1?nearObj('bench')||nearObj
 function craft(r){if(!gelernt(r)||!station(r.s)||!can(r.c)){SND.fx('no');return false}pay(r.c);add(r.o,r.q||1);S.st.made[r.o]=(S.st.made[r.o]||0)+1;SND.fx('craft');quest();SAVE.now(S);return true}
 function useItem(s){const e=P.inv[s];if(!e)return;const d=I[e.i];
   if(d.k==='eat'){if(d.bein&&!P.bein)return say('Dein Bein ist heil');if(d.h>0&&!d.f&&!d.w&&P.hp>=100&&!brauchtHilfe(d))return say('Du bist schon gesund');P.food=clamp(P.food+(d.f||0),0,100);P.water=clamp(P.water+(d.w||0),0,100);if(d.h)P.hp=clamp(P.hp+d.h,1,100);SND.fx(d.h>0&&!d.f?'heal':d.w>20?'drink':'eat');if(d.h>0)for(let i=0;i<8;i++)part(P.x,P.y-8,'#8ff0a0',20);const i=e.i;e.q--;if(!e.q)P.inv[s]=null;if(d.back)add(d.back,1,1);wirkung(i)}
+  else if(d.k==='les'){if(!karteLesen())return;take(e.i,1);if(UI.p)UI.close()}
   else if(d.k==='kl')anziehen(s);
   else if(d.k==='arm'){const o=P.arm;P.arm=e.i;P.inv[s]=o?{i:o,q:1}:null;SND.fx('craft')}
   else if(d.k==='aufs')return say('Im Rucksack antippen und einbauen');
@@ -116,7 +117,7 @@ function fell(i,o,fx){if(!['oak','pine','dead'].includes(o.id))return;const x=i%
 function context(){if(sail())return{t:'Anker werfen',see:1};if(faehrt())return autoKnopf();if(hundNah())return{t:'Füttern',hu:1};{const h=leutNah();if(h)return{t:'Ansprechen',le:h}}{const h=huhnNah();if(h)return{t:'Fangen',hf:h}}let b=null,bd=25;const X=tx(P.x),Y=tx(P.y);let water=false,wi=0;for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){if(!inZ(x,y))continue;const i=idx(x,y),dx=x*T+8-P.x,dy=y*T+8-P.y,d=hyp(dx,dy);if(d<27&&nass(i)){water=true;wi=i}const o=O[Z.o[i]];if(!o||!(o.box||o.use))continue;const big=o.id==='bunker'||o.id==='mast'||o.id==='stollen'?12:0;if(d-big<bd){bd=d-big;b={i,o}}}
   {const a=!b&&autoKnopf();if(a)return a}
   if(angelH()&&(water||FI))return{t:FI?(FI.b?'Ziehen!':'Warten …'):'Angeln',an:1};
-  if(b){const o=b.o;if(o.box)return{...b,t:o.box==='grave'?'Aufheben':'Öffnen'};return{...b,t:{door:o.tuer?'Tür auf':'Tür zu',fire:'Kochen',bench:'Herstellen',bed:'Schlafen',up:'Hinauf',down:'Hinunter',bunker:'Hinein',stollen:'Hinein',leute:'Ansehen',ladder:'Hinauf',bdoor:'Tür öffnen',notstrom:'Starten',jeep:'Reparieren',zapf:'Zapfen',kltuer:'Tür öffnen',mast:'Reparieren',ruder:'Ablegen',destille:'Wasser machen',tonne:o.id==='tonne'?'Noch leer':'Abfüllen',beet:o.id==='beet'?'Säen':o.id==='beetr'||o.id==='beetxr'?'Ernten':'Wächst noch',bench2:'Herstellen',verw:'Verwerten',handel:'Handeln',akku:'Strom',tresor:'Sprengen',turm:S.turm&&S.turm.an?'Ansehen':'Einsetzen'}[o.use]}}
+  if(b){const o=b.o;if(o.box)return{...b,t:o.box==='grave'?'Aufheben':'Öffnen'};return{...b,t:{door:o.tuer?'Tür auf':'Tür zu',fire:'Kochen',bench:'Herstellen',bed:'Schlafen',up:'Hinauf',down:'Hinunter',bunker:'Hinein',stollen:'Hinein',leute:'Ansehen',ladder:'Hinauf',bdoor:'Tür öffnen',notstrom:'Starten',jeep:'Reparieren',zapf:'Zapfen',hochs:'Umschauen',brunnen:'Schöpfen',biene:'Honig nehmen',graben:'Graben',kltuer:'Tür öffnen',mast:'Reparieren',ruder:'Ablegen',destille:'Wasser machen',tonne:o.id==='tonne'?'Noch leer':'Abfüllen',beet:o.id==='beet'?'Säen':o.id==='beetr'||o.id==='beetxr'?'Ernten':'Wächst noch',bench2:'Herstellen',verw:'Verwerten',handel:'Handeln',akku:'Strom',tresor:'Sprengen',turm:S.turm&&S.turm.an?'Ansehen':'Einsetzen'}[o.use]}}
   if(S.fz&&!b){const a=P.ang||0,x=tx(P.x+Math.cos(a)*15),y=tx(P.y+Math.sin(a)*15);if(inZ(x,y)&&Z.g[idx(x,y)]===G.VOID)return{t:'Springen',j:[x*T+8,y*T+8]}}
   if(water&&salzig(wi))return{t:'Meerwasser',w:3};
   if(water)return cnt('flasche')?{t:'Auffüllen',w:2}:{t:'Trinken',w:1};return null}
@@ -128,7 +129,7 @@ function interact(){const c=context();if(!c)return;if(c.au)return autoTun(c.au);
   if(o.box){openBox(i,o);return}
   switch(o.use){
     case'door':if(o.offen&&E.concat([P]).some(e=>Math.abs(e.x-((i%Z.w)*T+8))<12&&Math.abs(e.y-((i/Z.w|0)*T+8))<12))return say('Da steht jemand');zuTun(o,i);break;
-    case'fire':UI.open('craft',2);break;case'bench':UI.open('craft',1);break;case'bench2':UI.open('craft',3);break;case'verw':UI.open('verw');break;case'handel':UI.open('handel');break;case'akku':netzBau();UI.open('akku',c.i);break;case'tresor':tresorTun(c.i);break;case'notstrom':notstromTun();break;case'jeep':jeepTun(c.i);break;case'zapf':zapfTun();break;case'kltuer':SND.fx('no');say('Verriegelt. Im Technikraum steht ein Notstromgerät.');break;
+    case'fire':UI.open('craft',2);break;case'bench':UI.open('craft',1);break;case'bench2':UI.open('craft',3);break;case'verw':UI.open('verw');break;case'handel':UI.open('handel');break;case'akku':netzBau();UI.open('akku',c.i);break;case'tresor':tresorTun(c.i);break;case'notstrom':notstromTun();break;case'jeep':jeepTun(c.i);break;case'zapf':zapfTun();break;case'hochs':hochTun(c.i);break;case'brunnen':brunnenTun(c.i);break;case'biene':bieneTun(c.i);break;case'graben':grabenTun(c.i);break;case'kltuer':SND.fx('no');say('Verriegelt. Im Technikraum steht ein Notstromgerät.');break;
     case'up':if(!S.ups||!S.ups[S.fz]||S.ups[S.fz].o[i]!==OID.stairo)landung(S.fz,i);etage(S.fz+1,i);break;case'down':etage(S.fz-1,i);break;
     case'bed':{P.bed=i;P.bedz=S.fz;P.bedw=S.wo||0;const f=frac();if(o.id==='bed2'){nachtschlaf();SAVE.now(S);break}if(E.some(e=>!e.m.prey&&hyp(e.x-P.x,e.y-P.y)<130))say('Zu gefährlich zum Schlafen');else if(f<.22){S.t=Math.floor(S.t)+.24;P.hp=Math.min(100,P.hp+40);P.food=Math.max(8,P.food-12);P.water=Math.max(8,P.water-15);UI.fade();say('Aufwachpunkt gesetzt. Gut geschlafen!')}else say(f>.72?'Aufwachpunkt gesetzt. Schlafen geht ab Mitternacht.':'Aufwachpunkt gesetzt');SAVE.now(S);break}
     case'bunker':if(!S.dun||S.dun.lvl!==S.lvl)newBunker();S.back=[P.x,P.y+4];S.in=1;S.fz=0;P.x=S.dun.sx;P.y=S.dun.sy;UI.fade();SND.fx('door');enter();unstick(P,4);UI.big('Bunker','Stufe '+S.dun.lvl);S.st.bunk=1;quest();SAVE.now(S);break;
@@ -247,6 +248,10 @@ const Q16=Q.slice();
 // Fassung 22
 const Q17=Q.slice();
 {const nach=t=>Q.findIndex(q=>q[0].startsWith(t))+1;Q.splice(nach('Öffne die Apotheke'),0,['Repariere den Geländewagen',()=>[S.st.auto||0,1],'Er steht an der Tankstelle. Bring 12 Metall, 20 Schrott, 3 Elektroteile','gas'])}
+// Fassung 23
+const Q18=Q.slice();
+{const nach=t=>Q.findIndex(q=>q[0].startsWith(t))+1;Q.splice(nach('Finde den Handelsposten'),0,['Entdecke 4 kleine Orte',()=>[Math.min(4,S.st.orte||0),4],'Zelte, Hütten und Hochsitze liegen abseits der Straßen']);
+ Q.splice(nach('Baue 10 Kohle ab'),0,['Grab einen Schatz aus',()=>[S.st.schatz||0,1],'Lies eine Schatzkarte. Sie steckt in Koffern, Zelten und Schränken'])}
 function curQ(){const w=wahlQ();if(w)return w;if(S.q<Q.length)return Q[S.q];return['Bunker Stufe '+S.lvl+' räumen und Funkmast verstärken',()=>[cnt('kern')?1:0,2],'Jede Stufe wird härter',cnt('kern')?'mast':'bunker']}
 function quest(){UI.dirty=1;let n=0;const w=wahlQ();if(!w)S.zw=null;else if(w!==Q[S.q]){const[a,b]=w[1]();if(a>=b){(S.zd=S.zd||[]).push(w[0]);S.zw=null;SND.fx('quest');UI.done(w[0])}}while(S.q<Q.length&&n++<60){if(S.zd&&S.zd.includes(Q[S.q][0])){S.q++;continue}const[a,b]=Q[S.q][1]();if(a<b)break;S.q++;SND.fx('quest');UI.done(Q[S.q-1][0]);if(S.q<=8)add('verband',1)}}
 
@@ -266,7 +271,7 @@ function update(dt){if(hitstop>0){hitstop-=dt;return}S.play+=dt;const f0=frac();
   if(IN.act&&!build)act();if(IN.fix&&!build)flicken();
   // Hunger und Durst: rund 10 Minuten bis leer
   huT+=dt;if(huT>1){huT=0;{const g=1-.1*fae('magen');P.food=Math.max(0,P.food-.13*g);P.water=Math.max(0,P.water-.17*g)}if(P.food<=0||P.water<=0){P.hp-=1.2;if(P.hp<=0)return die(P.food<=0?'Hunger':'Durst')}else if(P.food>45&&P.water>45&&P.hp<100&&!(P.blut>0)&&!(P.krank>0))P.hp=Math.min(100,P.hp+.7);UI.bars=1}
-  lebenTakt(dt);if(dead)return;kleidTakt(dt);leuteTakt(dt);klinikTakt(dt);erfolgTakt(dt);kampfTakt(dt);autoTakt(dt);einstiegTakt(dt);technikTakt(dt);if(dead)return;stromTakt(dt);raubTakt(dt);tuerTakt(dt);postenTakt(dt);
+  lebenTakt(dt);if(dead)return;kleidTakt(dt);leuteTakt(dt);klinikTakt(dt);erfolgTakt(dt);kampfTakt(dt);autoTakt(dt);orteTakt(dt);einstiegTakt(dt);technikTakt(dt);if(dead)return;stromTakt(dt);raubTakt(dt);tuerTakt(dt);postenTakt(dt);
   // Wegsuche
   if(S.in){FLOW.t-=dt;if(FLOW.t<=0){FLOW.t=.35;flow()}for(const e of E)mobAI(e,dt)}else{onZ(S.over,()=>S.wo?meerSpawner(dt):spawner(dt));ebenen(dt);if(!dead&&S.fz&&Z.g[idx(tx(P.x),tx(P.y))]===G.VOID)fallen()}E=E.filter(e=>e.hp>0&&!e.gone);
   // Geschosse
