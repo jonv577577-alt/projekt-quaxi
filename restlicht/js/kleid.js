@@ -11,7 +11,7 @@ function ausziehen(k){const id=k==='koerper'?P.arm:P.kl&&P.kl[k];if(!id)return U
 function klHTML(){const z=(k,n,id)=>`<button data-a="aus:${k}" style="--r:${id?RAR[I[id].r||0]:'#5a4b55'}">${id?pic(id):''}<span>${n}</span></button>`;return`<div class="kl">${z('kopf','Kopf',P.kl&&P.kl.kopf)}${z('koerper','Körper',P.arm)}${z('beine','Beine',P.kl&&P.kl.beine)}${z('fuss','Füße',P.kl&&P.kl.fuss)}</div><p class="dim klz">Schutz ${Math.round(schutzK()*100)} % · Wärme ${Math.round(waermeK()*100)} % · Regenschutz ${Math.round(trockenK()*100)} %</p>`}
 // Figur passend zur Kleidung, einmal gemalt und gemerkt
 const LOOKP={};let figN=0;
-function figur(){const b='p'+(P.arm?I[P.arm].look:0),l=P.kl;if(!l||!(l.kopf||l.beine||l.fuss))return b;const k=b+'_'+(l.kopf||'')+'_'+(l.beine||'')+'_'+(l.fuss||'');if(!CH[k]){if(++figN>14){for(const q in CH)if(/^p\d+_/.test(q))delete CH[q];figN=1}const p=Object.assign({},LOOKP[b]);if(l.kopf)Object.assign(p,{cap:0,helm:0,visor:0,fur:0,beanie:0},I[l.kopf].pal);if(l.beine)Object.assign(p,I[l.beine].pal);if(l.fuss)Object.assign(p,I[l.fuss].pal);makeSet(k,p)}return k}
+function figur(){const b='p'+(P.arm?I[P.arm].look:0),l=P.kl;if((!l||!(l.kopf||l.beine||l.fuss))&&!S.farb)return b;const k=b+'_'+(l&&l.kopf||'')+'_'+(l&&l.beine||'')+'_'+(l&&l.fuss||'')+'_'+(S.farb||0);if(!CH[k]){if(++figN>14){for(const q in CH)if(/^p\d+_/.test(q))delete CH[q];figN=1}const p=farbPal(Object.assign({},LOOKP[b]),b);if(l){if(l.kopf)Object.assign(p,{cap:0,helm:0,visor:0,fur:0,beanie:0},I[l.kopf].pal);if(l.beine)Object.assign(p,I[l.beine].pal);if(l.fuss)Object.assign(p,I[l.fuss].pal)}makeSet(k,p)}return k}
 
 // ---------- Nässe und Kälte ----------
 // Unter Dach: auf der Etage darunter oder in einem Raum mit Holzboden und Wänden ringsum
