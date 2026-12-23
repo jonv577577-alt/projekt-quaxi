@@ -14,8 +14,10 @@ const GER=[
  ['bergp','Bergmannspastete',{weizen:2,fleisch:1,pilz:1},'abbau',62,0,10,'Teig, gefüllt mit Fleisch und Pilz.'],
  ['wintt','Wintereintopf',{fleisch:1,mais:1,weizen:1,wasser:1},'warm',60,24,14,'Fleisch, beide Sorten vom Feld und Wasser.'],
  ['kokosf','Kokosfisch',{fisch:2,kokos:1},'see',48,18,12,'Nur auf der Palmeninsel zu Hause.'],
+ ['muscht','Muscheltopf',{muschel:2,minze:1,wasser:1},'zaeh',46,26,14,'Zwei vom Strand, ein grünes Kraut und Wasser.'],
+ ['kraeutp','Kräuterpfanne',{ei:2,pilz:1,minze:1},'heil',44,8,16,'Wie ein Omelett, nur mit etwas Grünem dazu.'],
  ['festm','Festmahl',{fleisch:1,fisch:1,ei:1,honig:1},'fest',85,20,40,'Aus Wald, Meer, Stall und Bienenstock je das Beste.']];
-const GERI=Object.fromEntries(GER.map(g=>[g[0],g])),ZUT=['fleisch','fisch','ei','pilz','beere','mais','weizen','honig','kokos','wasser'],ZF={fleisch:16,fisch:14,ei:12,pilz:9,beere:8,mais:12,weizen:9,honig:14,kokos:12,wasser:1};
+const GERI=Object.fromEntries(GER.map(g=>[g[0],g])),ZUT=['fleisch','fisch','ei','pilz','beere','mais','weizen','honig','kokos','minze','muschel','wasser'],ZF={fleisch:16,fisch:14,ei:12,pilz:9,beere:8,mais:12,weizen:9,honig:14,kokos:12,minze:5,muschel:10,wasser:1};
 GER.forEach(([k,n,,b,f,w,h],i)=>{I[k]={n,m:5,k:'eat',r:k==='festm'?3:i>6?2:1,f,w,h,mahl:b,d:MAHL[b]+(b==='fest'?', sieben Minuten lang.':', fünf Minuten lang.')}});
 I.allerl={n:'Allerlei',m:5,k:'eat',f:30,w:10,h:4,d:'Sieht komisch aus, macht aber satt.'};
 ob('herd',{n:'Kochherd',so:1,inn:1,hp:220,bd:{stein:16,schrott:12,metall:2},st:1,use:'koch',big:1,lt:[74,'#ff9a42'],d:'Vier Zutaten in den Topf: Jedes entdeckte Gericht gibt dir fünf Minuten lang einen Vorteil.'});
