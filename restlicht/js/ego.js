@@ -63,7 +63,7 @@ schmutz(i){const X=i%Z.w,Y=i/Z.w|0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){co
 halme(){const N=new Netz();for(let k=0;k<3;k++){const a=k*Math.PI/3+.3,c=Math.cos(a)*.42,s=Math.sin(a)*.42;N.quad([-c,0,-s],[c,0,s],[c,.5,s],[-c,.5,-s],[0,1,0],undefined,[[.55,.55,.55],[.55,.55,.55],[1.1,1.1,1.1],[1.1,1.1,1.1]])}this.topf('gras',N.fertig(),stoff(glattT(halmF()),{at:.32,ds:1,wind:.16}),{st:1,sch:0,max:2600})},
 // ---------- Modelle je Objektart ----------
 teile(id,v=0,fern=0){const K=id+v+(fern?'f':'');let t=M3[K];if(t!==undefined)return t;return M3[K]=this.teil0(id,v,fern)},
-teil0(id,v,fern){const o=O[OID[id]]||{},nass=new Netz();const LAUB=['#2f5a28','#4c7f33','#6fa343','#97c25a'],NAD=['#16342c','#234f3c','#33704e','#4f9163'];
+teil0(id,v,fern){{const q=moebelM(id);if(q)return q}const o=O[OID[id]]||{},nass=new Netz();const LAUB=['#2f5a28','#4c7f33','#6fa343','#97c25a'],NAD=['#16342c','#234f3c','#33704e','#4f9163'];
   const rinde=M3.rinde||(M3.rinde=stoff(glattT(rindeF(),{wdh:1}))),blatt=(n,F,a)=>M3['s'+n]||(M3['s'+n]=stoff(glattT(a===2?nadelF(F):laubF(F)),{at:.38,ds:1,wind:.018,ab:1.2}));
   if(id==='oak'){const[a,b]=eiche(v,fern);return[{g:a,s:rinde},{g:b,s:blatt('laub',LAUB,1)}]}if(id==='pine'||id==='eistanne'){const[a,b]=kiefer(v,fern);return[{g:a,s:rinde},{g:b,s:id==='pine'?blatt('nadel',NAD,2):blatt('schnee',['#3d6470','#8fb8c4','#dcecf0','#ffffff'],2)}]}
   if(id==='dead')return[{g:kahl(v),s:rinde}];if(id==='palme'){const[a,b]=palmeM(v);return[{g:a,s:rinde},{g:b,s:blatt('palm',['#2c6a34','#46923f','#74b84c','#a4d766'],2)}]}
