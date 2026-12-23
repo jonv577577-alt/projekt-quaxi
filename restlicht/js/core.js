@@ -216,6 +216,7 @@ const BUILDS=BGRUPPEN.flatMap(g=>g[1]);
 const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter. Auf dem Wasser: vergrößert dein Floß.'};
 
 const LOOT={
+  fest:[4,6,[['metall',14,26,5],['schrott',18,34,5],['kugel',20,40,4],['teile',4,8,4],['pulver',6,12,3],['titan',3,7,3],['gold',3,7,3],['medkit',1,3,3],['granate',2,4,2.5],['spreng',1,1,1.6],['karab',1,1,.8],['mp',1,1,.8],['gewehr',1,1,.8],['platten',1,1,.8],['donner',1,1,.35],['visier',1,1,.8],['lauf',1,1,.7],['schnell',1,1,.7],['daempf',1,1,.7],['glut',1,1,.3]]],
   waffk:[2,3,[['kugel',14,26,5],['granate',1,3,3],['pulver',4,8,3],['metall',5,10,3],['teile',2,4,3],['molo',1,3,2],['mp',1,1,.8],['gewehr',1,1,.6],['karab',1,1,.4],['platten',1,1,.4],['visier',1,1,.6],['lauf',1,1,.6],['schnell',1,1,.6],['daempf',1,1,.5]]],
   panzer:[5,6,[['granate',3,6,5],['metall',18,30,5],['teile',5,9,5],['kugel',25,45,4],['titan',5,9,3],['medkit',2,3,3],['spreng',1,2,2],['karab',1,1,1.2],['gewehr',1,1,1],['platten',1,1,1.2],['lauf',1,1,1],['schnell',1,1,1]]],
   fund:[2,3,[['skarte',1,1,.55],['dose',1,2,4],['stoff',2,5,4],['schrott',3,8,5],['wasser',1,1,2.5],['verband',1,2,3],['pfeil',4,9,2],['leder',1,3,2],['pulver',1,3,2],['kugel',3,8,1.6],['jod',1,1,1],['benzin',1,1,.7],['molo',1,1,.8],['krach',1,1,.8],['muetze',1,1,.5],['bauh',1,1,.4],['teile',1,1,.8],['saat',2,4,1]]],
@@ -359,6 +360,14 @@ ob('duese',{n:'Flammendüse',flat:1});
 ob('leck',{n:'Gasleitung',flat:1});
 ob('etagb',{n:'Etagenbett',so:1,inn:1,hp:6,tl:'axe',dr:[['stoff',2,4],['holz',1,3]]});
 ob('probe',{n:'Probenbehälter',so:1,inn:2,hp:4,tl:'pick',dr:[['flasche',1,2],['schrott',1,3]],lt:[44,'#6dffa0']});
+// Festung der Plünderer. Immer nur anhängen
+ob('fwand',{n:'Festungswand',so:1,wall:1,opq:1,use:'fest',fw:1,hp:300});
+ob('ftor',{n:'Festungstor',so:1,wall:1,opq:1,use:'fest',fw:1,hp:420});
+ob('ftoro',{n:'Offenes Tor'});
+ob('fkiste',{n:'Beutekiste',so:1,inn:1,box:'fest',once:1,lt:[24,'#ffcf5a']});
+ob('fturm',{n:'Geschütz der Plünderer',so:1,inn:3,hp:18,tl:'pick',dr:[['teile',1,3],['schrott',6,10]],lt:[26,'#ff5a4a']});
+ob('fbett',{n:'Feldbett',flat:1});
+ob('ffahne',{n:'Fahne der Plünderer',so:1,inn:6});
 ob('pzwrack',{n:'Panzerwrack',so:1,inn:0,big:1,box:'panzer',once:1});
 ob('stahlo',{n:'Aufgesprengter Tresor',so:1,inn:0,box:'stahl',once:1});
 // Strom

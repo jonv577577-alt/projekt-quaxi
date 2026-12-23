@@ -133,7 +133,7 @@ function makeObjects(){
   SP.bed=[(()=>{const c=cv(18,20);R(c,3,3,12,15,'#3f6a7e');R(c,3,3,12,1,'#5a8ba1');R(c,4,3,10,5,'#ddd3ba');R(c,4,7,10,1,'#b3a98f');R(c,3,12,12,1,'#2e5060');R(c,8,9,1,9,'#5a8ba1');return outline(c)})()];
   // 2,5D: Wände bekommen Höhe, unten einen Schattenverlauf und oben eine Lichtkante
   tuerBilder();const tall=(w,door)=>{const c=cv(16,36),d=(sy,h,y)=>c.x.drawImage(w,0,sy,16,h,0,y,16,h);if(door){d(0,14,0);d(6,8,14);d(12,14,22)}else{d(0,26,0);d(17,9,26);d(25,1,35)}for(let i=0;i<4;i++)R(c,0,35-i,16,1,`rgba(10,10,24,${.42-i*.1})`);if(!door)R(c,0,16,16,1,'rgba(255,240,210,.22)');return c};
-  klinikBilder(wall,tall,boxs);autoBilder();orteBilder(boxs);wohnBilder(wall,boxs);panzerBilder();bunkerBilder(boxs);
+  klinikBilder(wall,tall,boxs);autoBilder();orteBilder(boxs);wohnBilder(wall,boxs);panzerBilder();bunkerBilder(boxs);festBilder(boxs,tall);
   for(const k of['rwall','wall1','wall2','wall3','dwall'])SP[k]=SP[k].map(w=>tall(w));for(const k of['rwin','fenster','door','dooro','btuer','btuero','gtor','gtoro','stuer','stuero','ddoor','wktor'])SP[k]=SP[k].map(w=>tall(w,1));
   SP.stair=[(()=>{const c=cv(20,40);for(let i=0;i<8;i++){const y=34-i*3.6|0;R(c,2,y,16,4,i%2?'#a77a50':'#b98a5c');R(c,2,y,16,1,'#d9ab78');R(c,2,y+3,16,1,'#5b3d26')}R(c,1,6,2,31,'#7d5535');R(c,17,6,2,31,'#6b4424');R(c,1,5,2,2,'#c99a6a');R(c,17,5,2,2,'#c99a6a');return withShadow(outline(c),9,2)})()];
   SP.stairo=[(()=>{const c=cv(18,24);R(c,1,7,16,15,'#1a1418');for(let i=0;i<4;i++){R(c,3,9+i*3,12,2,['#94693f','#74502e','#553821','#38241a'][i])}R(c,1,3,2,8,'#8a6038');R(c,15,3,2,8,'#7d5535');R(c,1,3,16,2,'#b98a5c');return outline(c)})()];
