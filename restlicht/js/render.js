@@ -40,7 +40,7 @@ const REN={cv:null,x:null,lc:null,ch:new Map(),q:new Set(),cx:0,cy:0,map:null,t:
     this.tels(X,ox,oy);
     this.ent(L,ox,oy,0,me);
     if(!S.in&&S.ups)if(me===0)for(let f=1;f<=S.ups.length;f++)this.level(L,f,me,ox,oy,vw,vh);
-    if(me===0){for(const f of FALL)L.push([f.y,4,f]);if(!dead)L.push([P.y+3,3,P])}
+    if(me===0){for(const f of FALL)L.push([f.y,4,f]);if(!dead)L.push([P.y+3,3,P])}if(!S.in)dachMal(L,ox,oy,me);
     this.shadows(X,L,ox,oy);for(const d of DEAD)if((d.z||0)===0)this.corpse(X,d,ox,oy);
     this.paint(X,L,ox,oy);return[x0,x1,y0,y1]};
     if(!S.in)Z=S.over;const gy=o1-20*me;let v4;try{v4=below(gy)}finally{Z=CZ}const[x0,x1,y0,y1]=v4;
@@ -67,6 +67,7 @@ const REN={cv:null,x:null,lc:null,ch:new Map(),q:new Set(),cx:0,cy:0,map:null,t:
   paint(X,L,ox,oy){L.sort((a,b)=>a[0]-b[0]);for(const l of L)switch(l[1]){
     case 0:this.obj(X,l[2],l[3],l[4],l[5],ox,oy);break;case 1:this.mob(X,l[2],ox,oy);break;case 3:this.player(X,ox,oy);break;case 4:this.falling(X,l[2],ox,oy);break;case 5:X.drawImage(TUFT,l[2],l[3],TW,TH,l[4],l[5],TW,TH);break;
     case 6:if(l[2])X.globalAlpha=this.ua;X.drawImage(l[3],l[4],l[5]);if(l[6])X.drawImage(FT.ed,l[4],l[5]+16);X.globalAlpha=1;break;
+    case 12:X.globalAlpha=l[5];X.drawImage(l[2],l[3],l[4]);X.globalAlpha=1;break;
     case 10:this.mob(X,l[2],ox,oy);break;case 11:malWagen(X,l[2],ox,oy);break;
     case 9:malBau(X,l,ox,oy);break;
     case 8:this.corpse(X,l[2],ox,oy);break;

@@ -21,7 +21,7 @@ const onZ=(z,f)=>{const o=Z;Z=z;try{return f()}finally{Z=o}};
 const oben=f=>{S.ups=S.ups||[];while(S.ups.length<f)S.ups.push(newZone(S.over.w,S.over.h,G.VOID));return S.ups[f-1]};
 function enter(fahrt){if(S.in)S.fz=0;if(!fahrt&&S.raft){if(S.raft.sail){Z=S.over;P=S.p;ankern(1)}TG=[];FI=null}decks();S.fz=S.fz||0;dunTausch();Z=S.in?S.dun:zone(S.fz);P=S.p;zielUmzug();nachbau();postenBau();hoehleBau();klinikBau();autoBau();orteBau();lavaWege();FLS.length=0;FLOW=flo(0);if(!S.in)for(const z of[S.over,...(S.ups||[])])z.live=onZ(z,buildLights);E=[];SH=[];DR=[];FX=[];TX=[];TEL=[];FALL=[];DEAD=[];LTS=[];PLANE=null;FLOW.t=0;REN.reset();if(S.in){for(const m of Z.mobs)spawn(m.k,m.x,m.y,m)}Z.live=buildLights()}
 function buildLights(){const l=[],t=[],u=[],w=[],v=[];for(let i=0;i<Z.o.length;i++){const o=O[Z.o[i]];if(o&&o.el)v.push(i);if(o&&o.lt)l.push(i);if(o&&o.tur)t.push(i);if(o&&o.id==='stair')u.push(i);if(o&&o.id==='stairo')w.push(i)}Z.tur=t;Z.el=v;Z.sta=u;Z.std=w;return l}
-function setObj(i,id){Z.o[i]=id?OID[id]:0;Z.live=buildLights();FLOW.t=0;REN.map=null;REN.lit.clear()}
+function setObj(i,id){drT=Math.min(drT,.05);Z.o[i]=id?OID[id]:0;Z.live=buildLights();FLOW.t=0;REN.map=null;REN.lit.clear()}
 function setGround(i,g){Z.g[i]=g;REN.dirty(i)}
 
 // ---------- Rucksack ----------
@@ -100,7 +100,7 @@ function act(){if(P.cd>0||P.roll>0)return;if(faehrt()&&weapon().k!=='gun'&&!wurf
   if(w.k==='gun'){const e=nearestMob(w.rg,1);if(e&&w.gr)return rohr(w,e);if(e){const a=Math.atan2(e.y-6-(P.y-6),e.x-P.x);face(Math.cos(a),Math.sin(a));P.ang=a;take(w.am,1);P.cd=w.cd;P.sw=.16;P.shot=1;const n=w.pel||1;for(let i=0;i<n;i++){const b=a+(n>1?(i-(n-1)/2)*.11:(Math.random()-.5)*(w.spr||.05));SH.push({z:S.fz,hi:e.z<S.fz?1:0,dz:S.fz-e.z,l0:w.rg/w.sp*1.3,pi:w.pierce,x:P.x+Math.cos(a)*9,y:P.y-6+Math.sin(a)*9,vx:Math.cos(b)*w.sp,vy:Math.sin(b)*w.sp,d:w.dmg*adrK()*(1+.08*fae('kraft')),l:w.rg/w.sp*1.3,me:1,ar:w.am==='pfeil'})}SND.fx(w.am==='pfeil'?'bow':w.leise?'leise':'shot');if(w.am==='kugel'){LTS.push({x:P.x+Math.cos(a)*14,y:P.y-6+Math.sin(a)*14,r:95,l:.07,c:'#ffd98a'});shake=Math.max(shake,3);FX.push({x:P.x+Math.cos(a)*14,y:P.y-6+Math.sin(a)*14,vx:0,vy:0,c:'#ffe08a',l:.06,z:6});for(const m of E)if(m.st==='idle'&&hyp(m.x-P.x,m.y-P.y)<(w.leise?55:230))m.st='chase'}UI.dirty=1;return}}
   const mw=w.k==='gun'?best(d=>d.k==='wep'||d.k==='tool')||FIST:w,near=nearestMob(mw.rg+16);
   if(near){const a=Math.atan2(near.y-P.y,near.x-P.x);face(Math.cos(a),Math.sin(a));P.ang=a;P.cd=mw.cd;P.sw=P.sw0=Math.min(.24,mw.cd*.6);P.shot=0;P.held=mw.id;SND.fx('swing');P.kx+=Math.cos(a)*50;P.ky+=Math.sin(a)*50;
-    for(const e of E){if(e.hp<=0||e.z!==S.fz)continue;const dx=e.x-P.x,dy=e.y-P.y,d=hyp(dx,dy)-e.m.r;if(d>mw.rg+8)continue;let q=Math.abs(((Math.atan2(dy,dx)-a+Math.PI*3)%TAU)-Math.PI);if(q>(mw.stab?.5:1.15)&&d>8)continue;if(mw.leech&&!e.m.prey)P.hp=Math.min(100,P.hp+mw.leech),UI.bars=1;hurtMob(e,mw.dmg*adrK()*(1+.08*fae('kraft')),Math.cos(a)*(mw.kb||80),Math.sin(a)*(mw.kb||80),mw.burn);hitstop=.035}return}
+    for(const e of E){if(e.hp<=0||e.z!==S.fz)continue;const dx=e.x-P.x,dy=e.y-P.y,d=hyp(dx,dy)-e.m.r;if(d>mw.rg+8)continue;let q=Math.abs(((Math.atan2(dy,dx)-a+Math.PI*3)%TAU)-Math.PI);if(q>(mw.stab?.5:1.15)&&d>8)continue;if(mw.leech&&!e.m.prey)P.hp=Math.min(100,P.hp+mw.leech),UI.bars=1;hurtMob(e,mw.dmg*ueberK(e)*adrK()*(1+.08*fae('kraft')),Math.cos(a)*(mw.kb||80),Math.sin(a)*(mw.kb||80),mw.burn);hitstop=.035}return}
   const i=harvestTarget();
   if(i>=0){const o=O[Z.o[i]],X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+8,t=o.tl&&toolFor(o.tl);face(X-P.x,Y-P.y);P.cd=o.pk?.22:t?t.cd:.46;P.sw=P.sw0=.2;P.shot=0;P.held=t?t.id:null;hitObj(i,o,t?t.pw*(1):1,X,Y);return}
   P.cd=mw.cd;P.sw=P.sw0=.2;P.shot=0;P.held=mw.id;SND.fx('swing')}
@@ -276,7 +276,7 @@ function update(dt){if(hitstop>0){hitstop-=dt;return}S.play+=dt;const f0=frac();
   if(IN.act&&!build)act();if(IN.fix&&!build)flicken();
   // Hunger und Durst: rund 10 Minuten bis leer
   huT+=dt;if(huT>1){huT=0;{const g=(1-.1*fae('magen'))*gemZehr();P.food=Math.max(0,P.food-.13*g);P.water=Math.max(0,P.water-.17*g)}if(P.food<=0||P.water<=0){P.hp-=1.2;if(P.hp<=0)return die(P.food<=0?'Hunger':'Durst')}else if(P.food>45&&P.water>45&&P.hp<100&&!(P.blut>0)&&!(P.krank>0))P.hp=Math.min(100,P.hp+.7*gemHeil());UI.bars=1}
-  lebenTakt(dt);if(dead)return;kleidTakt(dt);leuteTakt(dt);klinikTakt(dt);erfolgTakt(dt);kampfTakt(dt);autoTakt(dt);orteTakt(dt);festTakt(dt);gefTakt(dt);weltTakt(dt);wohnTakt(dt);panzerTakt(dt);bunkerTakt(dt);einstiegTakt(dt);technikTakt(dt);if(dead)return;stromTakt(dt);raubTakt(dt);tuerTakt(dt);postenTakt(dt);
+  lebenTakt(dt);if(dead)return;kleidTakt(dt);leuteTakt(dt);klinikTakt(dt);erfolgTakt(dt);kampfTakt(dt);autoTakt(dt);orteTakt(dt);festTakt(dt);gefTakt(dt);weltTakt(dt);dachTakt(dt);schleichTakt(dt);wohnTakt(dt);panzerTakt(dt);bunkerTakt(dt);einstiegTakt(dt);technikTakt(dt);if(dead)return;stromTakt(dt);raubTakt(dt);tuerTakt(dt);postenTakt(dt);
   // Wegsuche
   if(S.in){FLOW.t-=dt;if(FLOW.t<=0){FLOW.t=.35;flow()}for(const e of E)mobAI(e,dt)}else{onZ(S.over,()=>S.wo?meerSpawner(dt):spawner(dt));ebenen(dt);if(!dead&&S.fz&&Z.g[idx(tx(P.x),tx(P.y))]===G.VOID)fallen()}E=E.filter(e=>e.hp>0&&!e.gone);
   // Geschosse
@@ -314,7 +314,7 @@ function mobAI(e,dt){if(e.hp<=0)return;if(e.k==='hai')return haiAI(e,dt);if(e.k=
   else if(e.k==='fuerst')return fuerstAI(e,dt,dx,dy,d);
   else if(e.k==='wolf'&&!S.in&&lit(e.x,e.y)){vx=-dx/d;vy=-dy/d;e.wu=0}
   else{
-    if(dead){e.st='idle'}else if(e.st==='idle'){const see=(e.hz?56:m.see)*(isNight()&&!S.in?1.9:1);if(d<see&&los(e.x,e.y-4,P.x,P.y-4)){e.st='chase';if(Math.random()<.5)SND.fx('growl')}}else if(d>300)e.st='idle';
+    if(dead){e.st='idle'}else if(e.st==='idle'){const see=(e.hz?56:m.see)*sichtK()*(isNight()&&!S.in?1.9:1);if(d<see&&los(e.x,e.y-4,P.x,P.y-4)){e.st='chase';if(Math.random()<.5)SND.fx('growl')}}else if(d>300)e.st='idle';
     if(!S.in&&!m.beast&&!m.mensch&&lit(e.x,e.y))sp*=.62;if(e.wild>0){e.wild-=dt;sp*=1.35}
     if(e.wu>0){e.wu-=dt;if(e.wu<=0){if(e.sti>=0){hitStruct(e)}else if(m.rng&&e.sh){const a=Math.atan2(dy,dx);const v=m.mensch?165:105;SH.push({z:e.z,b:m.mensch,x:e.x,y:e.y-10,vx:Math.cos(a)*v,vy:Math.sin(a)*v,d:e.dmg,l:m.mensch?1.1:1.6});SND.fx(m.mensch?'shot':'spit')}else{{const L=m.beast?190:m.hv?70:130;e.lx=dx/d*L;e.ly=dy/d*L}e.kx+=e.lx;e.ky+=e.ly;e.bite=.16}}return}
     if(e.bite>0){e.bite-=dt;if(d<m.r+(m.hv?16:10)){hurt(e.dmg,e.x,e.y,(e.k==='brutm'?'eine ':'ein ')+m.n);e.bite=0}}
