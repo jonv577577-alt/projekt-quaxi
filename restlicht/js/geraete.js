@@ -28,4 +28,4 @@ function geraet(k){let g=GERM.get(k);if(g!==undefined)return g;const lose=k.ends
     angel:()=>{R1([0,-.12,.01],[0,.1,0],.017,.015,LEDER3);R1([0,.1,0],[0,.95,-.03],.009,.003,HOLZ3);R1([.02,.06,0],[.055,.06,0],.028,.028,EISEN3,10);R1([0,.95,-.03],[0,.3,-.3],.0015,.0015,'#e8e0c8',3)},
     hammer:()=>{stiel(.36);B(-.026,.33,-.075,.026,.4,.06,'#7d868e');B(-.031,.322,-.1,.031,.408,-.07,'#aeb9c2')},
     bogen:()=>{let p=null;for(let i=-6;i<=6;i++){const t=i/6,q=[0,t*.48,-.02+t*t*.17];if(p)R1(p,q,.0145*(1-Math.abs(t)*.45),.0145*(1-Math.abs(t)*.45),Math.abs(i)<2?LEDER3:HOLZ3,6);p=q}if(!lose)R1([0,-.48,.15],[0,.48,.15],.0025,.0025,'#e8e0c8',4)}};
-  if(!M[k1]){GERM.set(k,null);return null}M[k1]();g={g:N.fertig(),s:M3.geraet||(M3.geraet=stoff(glattT(flaeche(64,64,(x,y)=>{const n=vnoise(x*.08,y*.5,3)*.5+vnoise(x*.4,y*.4,4)*.3,v=196+n*70;return[v,v,v,n*1.6]},.2),{wdh:1})))};GERM.set(k,g);return g}
+  if(!M[k1]){GERM.set(k,null);return null}M[k1]();g={g:N.fertig(),s:M3.geraet||(M3.geraet=glanzStoff(glattT(flaeche(64,64,(x,y)=>{const n=vnoise(x*.08,y*.5,3)*.5+vnoise(x*.4,y*.4,4)*.3,v=196+n*70;return[v,v,v,n*1.6]},.2),{wdh:1}),1))};GERM.set(k,g);return g}
