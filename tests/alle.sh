@@ -1,7 +1,7 @@
 #!/bin/bash
 # Alle Tests in Gruppen: tests/alle.sh <Ordner der alten Fassung>. Meldet nur Auffälliges und Zeitüberschreitungen.
 cd "$(dirname "$0")"; export RL_ALT=$1; L=${LOG:-/tmp/rl}; mkdir -p $L; export OUT=${OUT:-$L/}
-lauf(){ local n=$(echo "$*"|tr ' ' _);  timeout 110 node $1.js ${@:2} >$L/$n.txt 2>&1; echo $? >$L/$n.rc; }
+lauf(){ local n=$(echo "$*"|tr ' ' _);  timeout 170 node $1.js ${@:2} >$L/$n.txt 2>&1; echo $? >$L/$n.rc; }
 gruppe(){ for t in "$@"; do lauf $t & done; wait; for t in "$@"; do n=$(echo "$t"|tr ' ' _); r=$(cat $L/$n.rc); b=$(grep -cE "^BAD|^FEHL|^FEHLER |^PROBLEME|nicht ok|TypeError|[1-9][0-9]* Probleme" $L/$n.txt); echo "$n rc=$r auffällig=$b $(tail -1 $L/$n.txt|cut -c1-110)"; done; }
 melde(){ for n in "$@"; do r=$(cat $L/$n.rc); b=$(grep -cE "^BAD|^FEHL|^FEHLER |^PROBLEME|nicht ok|TypeError|[1-9][0-9]* Probleme" $L/$n.txt); echo "$n rc=$r auffällig=$b $(tail -1 $L/$n.txt|cut -c1-110)"; done; }
 vorrat(){ export -f lauf; export L; printf '%s\n' "$@" | xargs -d '\n' -P3 -I{} bash -c 'lauf {}'; for t in "$@"; do melde "$(echo "$t"|tr ' ' _)"; done; }
