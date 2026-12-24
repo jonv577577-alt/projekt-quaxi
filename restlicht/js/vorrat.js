@@ -5,20 +5,20 @@ const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker
   // Neue Stoffe merken: ihr Programm und ihr Bild kommen einzeln dran, nicht beim ersten Anblick
   merk(m){for(const s of[].concat(m.material)){if(!s||this.bek.has(s))continue;this.bek.add(s);this.stoffe.push(m);const t=s.map;if(t&&!this.bild.has(t)){this.bild.add(t);if(t.image)this.bilder.push(t)}}},
   ding(id,v,fern){const z=EGO.bauZ;EGO.bauZ=0;let t=null;try{t=EGO.teile(id,v,fern)}finally{EGO.bauZ=z}
-    if(t)t.forEach((q,k)=>{if(q&&q.g&&q.s)this.merk(EGO.topf('o:'+id+v+(fern?'f':'')+k,q.g,q.s,{st:1,sch:q.sch,max:24}).m)})},
+    if(t)t.forEach((q,k)=>{if(q&&q.g&&q.s)this.merk(EGO.topf('o:'+id+v+(fern?fern>1?'g':'f':'')+k,q.g,q.s,{st:1,sch:q.sch,max:24}).m)})},
   mensch(k,n){if(!LEUTE3.da||RIESEN[k])return false;const kk=k+aussehen(k,n).K;if(EGO.l3.has(kk))return false;const q=EGO.mensch3(k,n);q.p.n--;q.p.t=REN.t;q.m.visible=false;this.merk(q.m);return true},
   istMensch(k){const s=CH[k];if(!s||RIESEN[k]||VIEH.da(k)||k==='spzr')return false;return s[0][0].height===39&&s[0]!==s[2]&&s[0][0].width===28||k==='kriech'},
   // Das Nächste aus der Umgebung, was noch fehlt
   such(){const R=(Z.lvl?20:EGO.R)+9,px=P.x/T,py=P.y/T;let b=null,bd=1e9;
     for(const e of E){if(e.hp<=0||(e.z||0)!==(S.fz||0)||!this.istMensch(e.k))continue;const d=hyp(e.x/T-px,e.y/T-py);if(d<R&&d<bd&&!EGO.l3.has(e.k+aussehen(e.k,EGO.l3Nr(e)).K)){bd=d;b=()=>this.mensch(e.k,EGO.l3Nr(e))}}
     for(let y=Math.max(0,py-R|0);y<=Math.min(Z.h-1,py+R|0);y++)for(let x=Math.max(0,px-R|0);x<=Math.min(Z.w-1,px+R|0);x++){const o=O[Z.o[y*Z.w+x]];if(!o||WANDT[o.id])continue;const d=hyp(x-px,y-py);if(d>R||d>=bd)continue;const v=dingV(o,x,y);
-      for(const f of o.big&&/^(oak|pine|eistanne)$/.test(o.id)||o.id==='bush'?[1,0]:[0])if(M3[o.id+v+(f?'f':'')]===undefined){bd=d;b=()=>this.ding(o.id,v,f);break}}
+      for(const f of o.big&&/^(oak|pine|eistanne)$/.test(o.id)||o.id==='bush'?[1,0]:GROB3.gibt(o,M3[o.id+v])?[0,2]:[0])if(M3[o.id+v+(f?f>1?'g':'f':'')]===undefined){bd=d;b=()=>this.ding(o.id,v,f);break}}
     return b},
   programm(m){EGO.r.compile(m,EGO.k,EGO.sz)},
   // Ein kleiner Schritt; sagt, ob es noch etwas zu tun gibt
   schritt(titel){let f;
     if(f=this.stoffe.shift()){this.programm(f);return true}if(f=this.bilder.shift()){if(f.image)EGO.r.initTexture(f);return true}
-    if(titel&&FOTO.da){if(!this.heli&&typeof SCHRB==='object'&&SCHRB.form()){this.heli=1;return true}if(f=this.frueh.shift()){const[i,v]=f.split('.');if(O[OID[i]])this.ding(i,+v||0,0);return true}if(LEUTE3.da&&(f=this.leute.shift())){this.mensch(f,0);return true}}
+    if(titel&&FOTO.da){if(!this.heli&&typeof SCHRB==='object'&&SCHRB.form()){this.heli=1;return true}if(f=this.frueh.shift()){const[i,v]=f.split('.');const o=O[OID[i]],w=+v||0;if(o){if(M3[i+w]===undefined)this.ding(i,w,0);else this.ding(i,w,2);if(M3[i+w+'g']===undefined&&GROB3.gibt(o,M3[i+w]))this.frueh.unshift(f)}return true}if(LEUTE3.da&&(f=this.leute.shift())){this.mensch(f,0);return true}}
     if(S&&!paused&&!dead&&EGO.on&&FOTO.da&&(f=this.such())){f();return true}return false},
   los(){const n=()=>{let w=500;try{if(EGO.da&&!EGO.weg&&!document.hidden){const titel=!$('vor').hidden||!S;if(this.schritt(titel))w=titel?30:90}}catch(e){if(!this.gem){this.gem=1;console.warn('Vorrat',e)}}setTimeout(n,w)};setTimeout(n,600)}};
 // Das Programm für den Boden bleibt erhalten, auch wenn beim Betreten eines Bunkers alle Bodenstücke verschwinden
