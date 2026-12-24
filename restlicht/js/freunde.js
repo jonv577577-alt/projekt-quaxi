@@ -5,7 +5,7 @@
 const NET={n:0,rolle:null,ich:'',id:0,modus:'mit',code:'',name:'',V:new Map(),sp:new Map(),q:0,nid:1,sch:null,tot:[],drK:new Map(),ab:[]};
 const NABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',NPRE='restlicht1-',NVOR=[['axt',1],['hacke',1],['verband',3],['wasser',2],['beere',5]];
 // Zum Stand der Welt gehört nur das hier; alles andere ist Sache der Figur
-const NWELT=['seed','over','ups','t','name','mod','fl','ro','rl','of','sm','mast','sch'],NDICT=['hp','box','bt','lock','ow'],NSD=['fl','ro','rl','of','sm'];
+const NWELT=['seed','over','ups','t','name','mod','fl','ro','rl','of','sm','mast','sch'],NDICT=['hp','box','bt','lock','ow','tr'],NSD=['fl','ro','rl','of','sm'];
 const nName=()=>{try{return(localStorage.getItem(LK+'spname')||'').slice(0,14)}catch{return''}};
 const nSauber=(s,n=14)=>String(s||'').replace(/[<>&"'`]/g,'').slice(0,n);
 MOB.spieler={hp:100,sp:0,dmg:0,r:5,dr:[],prey:1,mensch:1,fo:5,n:'Spieler'};

@@ -1,6 +1,6 @@
 // Restlicht – Start
 'use strict';
-function play(){$('title').hidden=true;$('hud').hidden=false;dead=false;build=null;enter();REN.first=1;unstick(P,4);P.inv0=1.5;P.roll=0;UI.dirty=1;UI.p=null;$('sheet').hidden=true;document.body.classList.remove('panel','bld');$('bb').hidden=true;paused=false;quest()}
+function play(){$('title').hidden=true;$('hud').hidden=false;dead=false;build=null;enter();REN.first=1;unstick(P,4);P.inv0=1.5;P.roll=0;UI.dirty=1;UI.p=null;$('sheet').hidden=true;document.body.classList.remove('panel','bld');$('bb').hidden=true;paused=false;quest();vfN=0;if(!NET.n)abwesend()}
 function startNew(fromGame,o){inselStart(o);SAVE.dayKept=null;if(!SAVE.ref||SAVE.cloud==='ok')SAVE.ready=true;if(fromGame&&SAVE.cloud==='ok')SAVE.b=SAVE.b||null;S.fresh=1;S.an={s:0};play();SAVE.now(S);SAVE.now(S);auftakt();const g=S.gid;setTimeout(()=>{if(S&&S.gid===g&&!S.tp)UI.big(S.name,weltMod().n+' · Tag 1. Halte durch.')},4300)}
 // Stand laden. Ein geladener alter Stand wird zum neuesten, damit er nicht wieder überschrieben wird.
 function loadRec(r,make){const d=unpackState(r);d.rev=Math.max(d.rev||0,r.rev||0,make&&S?S.rev+1:0);S=d;play();if(make)SAVE.now(S);if(!S.tp)setTimeout(()=>{if(S&&!S.tp)tagLohn()},900)}
