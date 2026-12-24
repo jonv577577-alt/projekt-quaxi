@@ -38,7 +38,9 @@ function kopfBild(k,s,t){let d=P.dir,b=s;const still=t-PH.r;if(PH.r>t)PH.r=t;if(
   if(!(P.fl>0)&&(t%3.7<.13||t%9.1<.12)){const l=lider(b,d);if(l){l.nurKopf=d!==P.dir?d:0;b=l}}return b===s?null:b}
 // ---------- Ton: woher kommt es? ----------
 let ORT=null;
-SND.ziel=function(){const c=this.ctx;if(!ORT||!P||!c)return this.out;const dx=ORT.x-P.x,d=hyp(dx,ORT.y-P.y);if(d<34)return this.out;const g=c.createGain();g.gain.value=clamp(1.15-d/300,.1,1)*((ORT.z||0)!==(S.fz||0)?.6:1);let z=g;if(c.createStereoPanner){z=c.createStereoPanner();z.pan.value=clamp(dx/170,-.85,.85);g.connect(z)}z.connect(this.out);return g};
+// Aus Blickrichtung gehört: [rechts -1..1, vorn -1..1, Abstand]
+function ohr(x,y){const dx=x-P.x,dy=y-P.y,d=hyp(dx,dy);if(typeof EGO!=='object'||!EGO.on)return[clamp(dx/170,-1,1),0,d];const c=Math.cos(EGO.yaw),s=Math.sin(EGO.yaw),n=Math.min(1,d/22)/(d||1);return[(-dx*s+dy*c)*n,(dx*c+dy*s)*n,d]}
+SND.ziel=function(){const c=this.ctx;if(!ORT||!P||!c)return this.out;const[re,vo,d]=ohr(ORT.x,ORT.y);if(d<7)return this.out;const g=c.createGain();g.gain.value=clamp(1.15-d/300,.1,1)*((ORT.z||0)!==(S.fz||0)?.6:1);let z=g;/* hinten und fern klingt es dumpfer */const hell=15000*Math.exp(-d/330)*(vo<0?1+vo*.72:1);if(hell<11000){const b=c.createBiquadFilter();b.type='lowpass';b.Q.value=.3;b.frequency.value=Math.max(700,hell);g.connect(b);z=b}if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=clamp(re*.88,-.88,.88);z.connect(p);z=p}z.connect(this.out);return g};
 SND.bei=function(o,n){const a=ORT;ORT=o;try{this.fx(n)}finally{ORT=a}};
 function mobAI(e,dt){ORT=e;try{if(!gefechtMob(e,dt))mobKI(e,dt)}finally{ORT=null}}
 // Stimmen der Infizierten: ein Kehllaut, dessen Klangfarbe wandert. f Tonhöhe, d Dauer, a und b Klangfarbe

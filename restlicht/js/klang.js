@@ -26,10 +26,10 @@ Object.assign(SND,{
   // Alle halbe Sekunde: Umgebung mischen
   klangwelt(mode){const c=this.ctx;if(!c||c.state!=='running'||!P||!S)return;const t=c.currentTime,rn=REN.rn||0,innen=!!S.in,da=!innen&&!!dach(),nah=klangNah(),R=Math.random,boe=.6+.4*Math.sin(t*.21)+.25*Math.sin(t*.57+1);
     const F=bett(c,'feuer',this.fb||(this.fb=schleife(c,'feuer')),'lowpass',6200,.3),G=bett(c,'grillen',this.gb||(this.gb=schleife(c,'grillen')),'highpass',2600,.4),D=bett(c,'dach',this.db||(this.db=schleife(c,'dach')),'lowpass',1700,.4),W=bett(c,'welle',null,'lowpass',420,.4),L=bett(c,'laub',null,'bandpass',3300,.45),B=bett(c,'brumm',null,'bandpass',100,14);
-    bettAuf(F,feuN&&feuN.d<112?.34*Math.pow(1-feuN.d/118,1.4):0,t,.35,feuN?clamp((feuN.x-P.x)/130,-.7,.7):0);
+    bettAuf(F,feuN&&feuN.d<112?.34*Math.pow(1-feuN.d/118,1.4):0,t,.35,feuN?ohr(feuN.x,feuN.y)[0]*.75:0);
     const nacht=(mode==='nacht'||mode==='blut')&&!innen,warm=!S.wo;bettAuf(G,nacht&&warm&&rn<.3?(mode==='blut'?.035:.09)*(da?.45:1)*(this.z>.3?.4:1):0,t,1.6);
     bettAuf(D,da&&!S.in&&rn>.05?.5*rn:0,t,.6);
-    const see=innen?0:mode==='meer'||S.raft&&anDeck()?1:kueste;W.b.frequency.setTargetAtTime(330+420*Math.max(0,Math.sin(t*.9)),t,.7);bettAuf(W,see*(da?.5:1)*(.13+.14*Math.max(0,Math.sin(t*.9-.4))),t,.7);
+    const see=innen?0:mode==='meer'||S.raft&&anDeck()?1:kueste;W.b.frequency.setTargetAtTime(330+420*Math.max(0,Math.sin(t*.9)),t,.7);bettAuf(W,see*(da?.5:1)*(.13+.14*Math.max(0,Math.sin(t*.9-.4))),t,.7,see&&kueX!=null&&!anDeck()?ohr(P.x+kueX,P.y+kueY)[0]*.6:0);
     const wald=!innen&&inZ(tx(P.x),tx(P.y))&&Z.g[idx(tx(P.x),tx(P.y))]===G_WALD;bettAuf(L,innen||da?0:(wald?.034:.011)*Math.max(.2,boe),t,1.1);bettAuf(B,nah*.3,t,.4);
     if(this.rg)this.rg.gain.setTargetAtTime(rn*(innen?0:da?.03:.11),t,.6);
     // Nach dem Kampf atmet die Musik auf
@@ -74,6 +74,6 @@ Object.assign(TON,{
 {const t0=SND.tick;SND.tick=function(m){t0.call(this,m);this.klangwelt(m)};
  const m0=SND.musik;SND.musik=function(mode,t){const l=liedVon(mode),alt=this.lied;if(alt&&l!==alt&&this.musOn){if(['boss','blut'].includes(l)){this.noise(1.3,300,{v:.12,to:2600,q:.9});this.tone(55,1.5,{v:.26,to:31,t:'sine',w:1.3});this.noise(.7,240,{v:.26,t:'lowpass',to:70,w:1.3})}else if(LIED[alt]&&!LIED[alt].puls&&!['boss','blut'].includes(alt))for(const n of[0,2,4])this.tone(stufe(LIED[alt],n),2.6,{v:.03,t:'sine',a:.3,e:1})}return m0.call(this,l,t)}}
 // Schritte der Gegner: höchstens die drei nächsten, damit es klar bleibt
-let gsT=0,gsL=[];
-function klangTakt(dt){SND.herz(dt);if(!SND.ctx||SND.ctx.state!=='running')return;if((gsT-=dt)<=0){gsT=.3;gsL=E.filter(e=>e.hp>0&&!e.m.sea&&e.k!=='spzr'&&(e.z||0)===(S.fz||0)&&hyp(e.x-P.x,e.y-P.y)<135).sort((a,b)=>hyp(a.x-P.x,a.y-P.y)-hyp(b.x-P.x,b.y-P.y)).slice(0,3)}
+let gsT=0,gsL=[],panT=0;
+function klangTakt(dt){SND.herz(dt);if(!SND.ctx||SND.ctx.state!=='running')return;/* Feuer und Brandung bleiben beim Umsehen an ihrem Ort */if((panT-=dt)<=0){panT=.1;const t=SND.ctx.currentTime,d=(b,x,y,v)=>{if(b&&b.p&&b.c===SND.ctx&&b.v>.005)b.p.pan.setTargetAtTime(ohr(x,y)[0]*v,t,.06)};if(feuN)d(BETT.feuer,feuN.x,feuN.y,.75);if(kueX!=null&&!S.raft)d(BETT.welle,P.x+kueX,P.y+kueY,.6)}if((gsT-=dt)<=0){gsT=.3;gsL=E.filter(e=>e.hp>0&&!e.m.sea&&e.k!=='spzr'&&(e.z||0)===(S.fz||0)&&hyp(e.x-P.x,e.y-P.y)<135).sort((a,b)=>hyp(a.x-P.x,a.y-P.y)-hyp(b.x-P.x,b.y-P.y)).slice(0,3)}
   for(const e of gsL){if(!e.mv||e.hp<=0||e.dash>0)continue;const s=Math.floor((e.an||0)/2);if(SCHR.get(e)===s)continue;const neu=!SCHR.has(e);SCHR.set(e,s);if(neu||e.m.prey&&Math.random()<.5)continue;const a=ORT;ORT=e;try{const g=S.fz?G.WOOD:Z.g[idx(clamp(tx(e.x),0,Z.w-1),clamp(tx(e.y),0,Z.h-1))];if(e.m.big||e.m.hv){SND.tone(52,.16,{v:.34,to:32,t:'sine'});SND.noise(.08,300,{v:.18,t:'lowpass'})}SND.tritt(g,{v:e.m.prey?.35:.8,li:s%2,schwer:e.k==='ramme'||e.k==='chef'||e.k==='schild'});if(!e.m.mensch&&!e.m.beast&&!e.m.prey&&s%2)SND.noise(.16,620,{v:.03,to:380,q:1.2,w:.05})}finally{ORT=a}}}
