@@ -29,7 +29,9 @@ function trittH(){const A=hoeheP(),m=flaecheAn(P.x,P.y,A,1),t=aufTreppe();if(t&&
     const Z0=Z;Z=z;let r;try{r=s0(px,py,mob)}finally{Z=Z0}if(!r||!o||z.g[i]===G.VOID||z.g[i]===G.WATER&&!deck(i))return r;const h=niedrig(o);return h&&A-L*EH>=h-.14?false:r}}
 // Nur für die eigene Figur gelten Höhe, Treppen und Dachkanten. Auf der Treppe geht es langsamer, das Geländer führt.
 {const m0=move;move=function(e,dx,dy,r,m){if(e!==P||!EGO.on||!S||faehrt()||reitet()||sail())return m0(e,dx,dy,r,m);const t=aufTreppe(),w=SPR.wer;if(t){dx*=.52;dy*=.52}SPR.wer=P;try{const k=m0(e,dx,dy,r,m),n=aufTreppe();if(n){const q=lerp(8,3.6,clamp((n.t-.05)/.3,0,1)),X=(n.i%S.over.w)*T+8,Y=(n.i/S.over.w|0)*T+8;if(TRI[n.d][0])P.y=clamp(P.y,Y-q,Y+q);else P.x=clamp(P.x,X-q,X+q)}return k}finally{SPR.wer=w}}}
-const hopp=()=>{if(!EGO.on||dead||paused||UI.p||faehrt()||reitet()||sail()||P.roll>0)return false;if(P.bein){say('Mit dem gebrochenen Bein geht das nicht');return false}if(SPR.luft>.12||SPR.v>0)return false;if(P.stam<8){say('Du bist außer Atem');return false}P.stam-=8;SPR.v=5.8;SPR.luft=1;SPR.h+=.01;SPR.vl-=.5;SND.noise(.09,900,{v:.07,to:1700});schrittStaub();return true};
+// Ducken: leiser, langsamer, ruhigere Hand. Unter einer niedrigen Decke gibt es nichts zu beachten, Räume sind hoch genug.
+function ducken(v){if(!EGO.on||dead||faehrt()||reitet()||sail())v=0;v=v?1:0;if((P.du||0)===v)return;P.du=v;SPR.re=0;SND.noise(.08,700,{v:.05,to:380})}
+const hopp=()=>{if(!EGO.on||dead||paused||UI.p||faehrt()||reitet()||sail()||P.roll>0)return false;if(P.du){ducken(0);return false}if(P.bein){say('Mit dem gebrochenen Bein geht das nicht');return false}if(SPR.luft>.12||SPR.v>0)return false;if(P.stam<8){say('Du bist außer Atem');return false}P.stam-=8;SPR.v=5.8;SPR.luft=1;SPR.h+=.01;SPR.vl-=.5;SND.noise(.09,900,{v:.07,to:1700});schrittStaub();return true};
 // Etage wechseln, ohne dass man etwas davon merkt
 function etageStill(n){const d=n-(S.fz||0);if(!d)return;S.fz=n;Z=zone(n);SPR.h-=d*EH;if(EGO.hy!=null)EGO.hy+=d*EH;flo(n).t=0;REN.lit.clear();UI.dirty=1}
 const klemmt=()=>{const w=SPR.wer;SPR.wer=P;try{return boxHit(P.x,P.y,4)}finally{SPR.wer=w}};
@@ -45,13 +47,15 @@ function sprungTakt(dt){if(dead||faehrt()||reitet()||sail()||!EGO.on){SPR.h=SPR.
   SPR.h=A-(S.fz||0)*EH;if(!S.in){etageStill(clamp(Math.floor((A+.3)/EH),0,etagen()))}if(Math.abs(SPR.h)<1e-6)SPR.h=0;if(SPR.auf){SPR.auf=0;freiRuecken()}}
 {const f0=fallen;fallen=function(){if(!EGO.on)f0()}}
 // Laufen: rasch, aber nicht sofort auf Tempo, in der Luft kaum lenkbar
-EGO.schwung=function(dt,x,y){if(faehrt()||reitet()||sail()){SPR.vx=x;SPR.vy=y;IN.x=x;IN.y=y;return}const l=hyp(x,y),q=1-Math.exp(-dt*(SPR.luft>.05?3.4:l>.05?12:14));SPR.vx+=(x-SPR.vx)*q;SPR.vy+=(y-SPR.vy)*q;if(l<.05&&hyp(SPR.vx,SPR.vy)<.13)SPR.vx=SPR.vy=0;const vor=x*Math.cos(EGO.yaw)+y*Math.sin(EGO.yaw),re=l>.97&&vor>.72*l&&!P.bein&&!(IN.act&&!build)&&!(ZIEL.q>.2)&&ZIELN.q<=0;SPR.re=clamp((SPR.re||0)+(re?dt*3.5:-dt*6),0,1);P.renn=SPR.re>.5;SPR.tk=l>.05?lerp(vor<-.2*l?.8:.94,1.2,SPR.re):1;IN.x=SPR.vx;IN.y=SPR.vy};
+EGO.schwung=function(dt,x,y){if(faehrt()||reitet()||sail()){SPR.vx=x;SPR.vy=y;IN.x=x;IN.y=y;return}const l=hyp(x,y),q=1-Math.exp(-dt*(SPR.luft>.05?3.4:l>.05?12:14));SPR.vx+=(x-SPR.vx)*q;SPR.vy+=(y-SPR.vy)*q;if(l<.05&&hyp(SPR.vx,SPR.vy)<.13)SPR.vx=SPR.vy=0;const vor=x*Math.cos(EGO.yaw)+y*Math.sin(EGO.yaw),re=l>.97&&vor>.72*l&&!P.bein&&!P.du&&!(IN.act&&!build)&&!(ZIEL.q>.2)&&ZIELN.q<=0;SPR.re=clamp((SPR.re||0)+(re?dt*3.5:-dt*6),0,1);P.renn=SPR.re>.5;SPR.tk=l>.05?lerp(vor<-.2*l?.8:.94,1.2,SPR.re)*(P.du?.55:1):1;IN.x=SPR.vx;IN.y=SPR.vy};
 {const u0=update;update=function(dt){u0(dt);sprungTakt(dt)};const e0=enter;enter=function(...a){SPR.h=SPR.v=SPR.luft=SPR.s=SPR.vx=SPR.vy=0;return e0.apply(this,a)}}
 // ---------- Blick und Hände ----------
 {const h0=EGO.hand;EGO.hand=function(dt){h0.call(this,dt);const q=Math.min(dt,.05),k=this.k,h=this.ha,c=Math.cos(this.yaw),s=Math.sin(this.yaw),vor=P.mov?SPR.vx*c+SPR.vy*s:0,seit=P.mov?-SPR.vx*s+SPR.vy*c:0,zu=!faehrt()&&!reitet()&&!dead&&!sail(),e=1-Math.exp(-q*8);
   SPR.ne+=((zu?seit:0)-SPR.ne)*e;SPR.vo+=((zu?vor:0)-SPR.vo)*(1-Math.exp(-q*6));for(let i=0;i<3;i++){const t=q/3;SPR.vl+=(-150*SPR.land-15*SPR.vl)*t;SPR.land+=SPR.vl*t}
   // Treffer reißen den Kopf zur Seite
   if((P.fl||0)>SPR.fl+.05){const a=Math.atan2(P.ky||0,P.kx||0)-this.yaw;SPR.kz=(SPR.kz||0)-Math.sin(a)*.09;SPR.kn=(SPR.kn||0)-Math.cos(a)*.06}SPR.fl=P.fl||0;const ab=Math.exp(-q*7);SPR.kz=(SPR.kz||0)*ab;SPR.kn=(SPR.kn||0)*ab;
+  // Leere Hände sieht man nur, wenn sie etwas tun
+  {const o=h.userData,leer=!(o&&o.id)&&!build,tut=!leer||P.sw>0||this.hz<1||typeof BEW==='object'&&BEW;SPR.hz=tut?1.1:Math.max(0,(SPR.hz??0)-q);SPR.hs=(SPR.hs??0)+((SPR.hz>0?1:0)-(SPR.hs??0))*(1-Math.exp(-q*(SPR.hz>0?26:7)));if(leer){h.position.y-=(1-SPR.hs)*.55;if(SPR.hs<.04)h.visible=false}}
   if(!zu)return;const g=P.mov&&SPR.luft<.05&&P.roll<=0?hyp(SPR.vx,SPR.vy):0;SPR.g+=(Math.min(1,g)-SPR.g)*e;const A=(P.an||0)*.8,w=Math.sin(A)*SPR.g,atem=Math.sin(REN.t*1.5)*(1-SPR.g);
   k.position.y+=SPR.h+(SPR.s||0)+Math.max(-.32,SPR.land);k.position.x+=-s*w*.022;k.position.z+=c*w*.022;k.rotation.z+=-SPR.ne*.02+w*.0045+SPR.kz;k.rotation.x+=-SPR.vo*.008+SPR.land*.22+SPR.kn+Math.cos(A*2)*.0035*SPR.g+atem*.0022;
   const a=SCH.a;h.position.x+=(-SPR.ne*.018+w*.016)*(1-a);h.position.y+=(-Math.abs(SPR.vo)*.016-SPR.land*.22-clamp(SPR.v,-5,5)*.011*(SPR.luft>.05?1:0)+atem*.004)*(1-a*.8);h.rotation.z+=(-SPR.ne*.055+w*.02)*(1-a*.8);h.rotation.x+=SPR.land*.35-(SPR.luft>.05?clamp(SPR.v,-4,4)*.018:0)}}
@@ -63,4 +67,5 @@ EGO.fallR=d=>{if(d.g0==null){const v=hyp(d.vx||0,d.vy||0);d.g0=v>6?Math.atan2(-d
 EGO.fallQ=l=>{const t=9-l;if(t<.42)return Math.pow(t/.42,2);const u=t-.42;return u<.22?1-Math.sin(u/.22*Math.PI)*.07:u<.36?1-Math.sin((u-.22)/.14*Math.PI)*.02:1};
 // Beute springt heraus und hüpft aus
 EGO.huepf=d=>{if(d.t9==null)d.t9=REN.t;const t=REN.t-d.t9;if(t>1.05||t<0)return 0;return t<.5?Math.sin(t/.5*Math.PI)*.62:t<.82?Math.sin((t-.5)/.32*Math.PI)*.2:Math.sin((t-.82)/.23*Math.PI)*.06};
+{const d=$('duk');d.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();SND.start();ducken(!P.du)});addEventListener('keydown',e=>{if(e.key==='c'&&!e.repeat&&S&&!UI.p&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))ducken(!P.du)});let v=-1;const u1=update;update=function(dt){u1(dt);if(P.du&&(faehrt()||reitet()||sail()||P.roll>0))ducken(0);if(v!==P.du)d.classList.toggle('an',!!(v=P.du))}}
 {const b=$('jmp');b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();SND.start();hopp()});addEventListener('keydown',e=>{if(e.key==='Shift'&&!e.repeat&&S&&!UI.p)hopp()})}

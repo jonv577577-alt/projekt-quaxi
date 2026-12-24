@@ -117,7 +117,7 @@ body:not(.ego) #bhut{display:none}#bhut.on{background:var(--hot2)}
 #jmp{right:calc(191px + var(--r0));bottom:calc(128px + var(--b));width:56px;height:56px;background:#4d5a4aee}#jmp svg{width:26px;height:26px;fill:currentColor}#jmp:active{transform:scale(.93)}body:not(.ego) #jmp,body.bld #jmp{display:none}
 @media(orientation:landscape) and (max-height:560px){#jmp{bottom:calc(74px + var(--b));right:calc(152px + var(--r0))}}
 
-.px.sy{background-image:url(symbole.webp?v=70);background-size:1600% auto;image-rendering:auto}
+.px.sy{background-image:url(symbole.webp?v=71);background-size:1600% auto;image-rendering:auto}
 
 .nf{display:block;margin:0 0 12px}.nf input{display:block;width:100%;margin-top:5px;padding:12px;font:inherit;font-size:18px;color:#f4ead6;background:#15181a;border:1px solid #4a5054;border-radius:3px}.ncode{font-size:40px;letter-spacing:.14em;text-align:center;margin:4px 0 10px;user-select:text;-webkit-user-select:text}#fm{min-height:1.3em;color:#ffcf5a}
 #jmp .fl,#rol .fl{display:none}body.flug #jmp svg,body.flug #rol svg{display:none}body.flug #jmp .fl,body.flug #rol .fl{display:block;width:36px;height:36px;fill:#fff}body.flug #act,body.flug #bot,body.flug #weis2,body.flug #wwx,body.flug #ql{display:none}body.flug #jmp,body.flug #rol{width:70px;height:70px;bottom:calc(16px + var(--b));touch-action:none}body.flug #jmp{right:calc(14px + var(--r0))}body.flug #rol{right:calc(94px + var(--r0))}body.flug #use{right:auto;left:calc(16px + var(--l));bottom:calc(26px + var(--b))}
@@ -128,3 +128,7 @@ body:not(.ego) #bhut{display:none}#bhut.on{background:var(--hot2)}
 body.ego.bld #act{bottom:calc(var(--bbh,222px) + 22px + var(--b))}
 @media(orientation:landscape) and (max-height:560px){body.ego.bld #act{bottom:calc(16px + var(--b));right:calc(14px + var(--r0));width:82px;height:82px}body.ego.bld:not(.ham) #bb{right:calc(108px + var(--r0))}}
 @media(orientation:landscape) and (max-width:620px){#bot{width:224px}#hot{max-width:190px}}
+#duk{position:absolute;right:calc(198px + var(--r0));bottom:calc(256px + var(--b));width:50px;height:50px;border-radius:50%;padding:0;background:#15181ab8;box-shadow:inset 0 0 0 2px #ffffff2e,0 2px 8px #0007;display:grid;place-items:center;touch-action:none}#duk svg{width:30px;height:30px;fill:#f1ede4}#duk.an{background:#b4562be0}#duk:active{transform:scale(.93)}body:not(.ego) #duk,body.bld #duk,body.flug #duk{display:none}
+@media(orientation:landscape) and (max-height:560px){#duk{right:calc(214px + var(--r0));bottom:calc(136px + var(--b))}}
+@media not all and (orientation:landscape) and (max-height:560px){#ziel{bottom:calc(390px + var(--b))}}
+@media(orientation:landscape) and (max-height:560px) and (max-width:760px){#heil{right:calc(213px + var(--r0));bottom:calc(194px + var(--b))}}
