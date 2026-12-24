@@ -1,7 +1,7 @@
-diff --git a/repoalt/restlicht/index.html b/t98/restlicht/index.html
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/index.html b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/index.html
 index 8fd0d8d..0c4e672 100644
---- a/repoalt/restlicht/index.html
-+++ b/t98/restlicht/index.html
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/index.html
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/index.html
 @@ -1,11 +1,12 @@
  <!DOCTYPE html>
 -<html lang="de" data-v="98"><head><meta charset="utf-8">
@@ -42,10 +42,10 @@ index 8fd0d8d..0c4e672 100644
 +<script src="js/wacht.js?v=99"></script>
 +<script src="js/wegpunkt.js?v=99"></script><script src="js/schuetze.js?v=99"></script><script src="js/web.js?v=99"></script>
  </body></html>
-diff --git a/repoalt/restlicht/js/anfang.js b/t98/restlicht/js/anfang.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/anfang.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/anfang.js
 index 53776f6..ed900e8 100644
---- a/repoalt/restlicht/js/anfang.js
-+++ b/t98/restlicht/js/anfang.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/anfang.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/anfang.js
 @@ -3,10 +3,10 @@
  'use strict';
  const ANW=()=>{const b=S.st.built;return Math.min(4,(b.wall1||0)+(b.wall2||0)+(b.wall3||0))+Math.min(1,(b.door||0)+(b.door2||0))};
@@ -59,10 +59,10 @@ index 53776f6..ed900e8 100644
    ['Überlebe die erste Nacht',()=>[S.st.dawn||0,1],'Ab Mitternacht kannst du im Schlafsack bis zum Morgen schlafen']];
  // Was oben links steht: solange die erste Nacht das Ziel ist, führt der erste Tag
  function anZiel(q){const a=S.an;return a&&a.s>0&&!S.wo&&!S.in&&q&&q[0].startsWith('Überlebe die erste')?ANF[a.s]||q:q}
-diff --git a/repoalt/restlicht/js/core.js b/t98/restlicht/js/core.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/core.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/core.js
 index 72e35f5..c4fb877 100644
---- a/repoalt/restlicht/js/core.js
-+++ b/t98/restlicht/js/core.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/core.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/core.js
 @@ -1,7 +1,7 @@
  // Restlicht – Grundlagen: Zufall, Rauschen, Gegenstände, Rezepte, Objekte
  'use strict';
@@ -81,10 +81,10 @@ index 72e35f5..c4fb877 100644
    benzin:{n:'Benzinkanister',r:1,m:5,k:'mat',d:'Füllt den halben Tank des Geländewagens. Gibt es an der Zapfsäule, in Kisten oder aus Kohle.'},
    flasche:{n:'Leere Flasche',m:10,k:'mat',d:'Am Wasser auffüllen.'},
    verband:{n:'Verband',m:20,k:'eat',f:0,w:0,h:35,d:'Heilt 35 Leben.'},
-diff --git a/repoalt/restlicht/js/dach.js b/t98/restlicht/js/dach.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/dach.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/dach.js
 index 03c89cb..860c6ed 100644
---- a/repoalt/restlicht/js/dach.js
-+++ b/t98/restlicht/js/dach.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/dach.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/dach.js
 @@ -5,7 +5,7 @@ let DR_=[],drT=0,drN=0;const DACHB=new Map();
  const dZu=o=>!!o&&(o.wall&&o.so||o.use==='door');
  function dachRaeume(){DR_=[];if(S.in||S.wo||!S.over)return;const W=S.over.w;
@@ -94,10 +94,10 @@ index 03c89cb..860c6ed 100644
        for(const s of t.use==='door'?[i-1,i+1,i-W,i+W]:[i]){if(seen.has(s)||dZu(O[z.o[s]]))continue;const q=[s],reg=new Set(q);let ok=1;
          for(let n=0;n<q.length&&ok;n++){const j=q[n],x=j%W;if(q.length>150||x<2||x>W-3||j<W*2||j>=z.o.length-W*2||z.g[j]===G.VOID||z.g[j]===G.WATER||f===0&&RD.has(j)){ok=0;break}const o=O[z.o[j]];if(o&&(o.id==='windrad'||o.id==='solar'||o.big&&!o.st)){ok=0;break}
            for(const d of[1,-1,W,-W]){const k=j+d;if(reg.has(k)||dZu(O[z.o[k]]))continue;reg.add(k);q.push(k)}}
-diff --git a/repoalt/restlicht/js/ego.js b/t98/restlicht/js/ego.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/ego.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/ego.js
 index 2bdeba6..fdd5ebb 100644
---- a/repoalt/restlicht/js/ego.js
-+++ b/t98/restlicht/js/ego.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/ego.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/ego.js
 @@ -102,7 +102,7 @@ teil0(id,v,fern){{const q=moebelM(id,v);if(q)return q}const o=O[OID[id]]||{},nas
    const W=bi.width,gr={kutter:[8,14,19,22],heli:[3,8,13],krankenw:[13,14],car:[9,11],pzwrack:[10,15],wrack:[8,14,18],bunker:[20,22],stollen:[14,20,25],hochs:[10],mast:[5,9],zelt:[3,6,9,12,14],kzelt:[2,4,6,8,10,11],schlund:[14,17],ttor:[7],ttoro:[7],segel:[1.2,2],windrad:[2,3],ezaun:[2],tleiter:[1.5],ladder:[1.5],vogels:[2,4],jeep:[8,10],solar:[2,3],troph:[2,3]}[id]||(o.box||o.use||o.st?[5.6,6.2]:[W*.16,W*.27]);
    return[{g:relief(c,gr,o.big||W>30?.0625:.056),s:st(),zb:id==='bunker'||id==='stollen'?-1:0}]},
@@ -134,11 +134,11 @@ index 2bdeba6..fdd5ebb 100644
      if(HM&&!SKR.ist){const p=this.punkt(HM.x,HM.y+8,fz+1.4+Math.sin(REN.t*5)*.12);if(p&&p[0]>0&&p[0]<W){X.fillStyle='#15141a';X.beginPath();X.moveTo(p[0]-13,p[1]-15);X.lineTo(p[0]+13,p[1]-15);X.lineTo(p[0],p[1]+3);X.fill();X.fillStyle='#ffcf5a';X.beginPath();X.moveTo(p[0]-9,p[1]-13);X.lineTo(p[0]+9,p[1]-13);X.lineTo(p[0],p[1]-1);X.fill()}}
      // Was habe ich vor mir?
      if(this.name){X.font='19px "Kopf",sans-serif';X.lineWidth=4;X.strokeStyle='#15141acc';X.strokeText(this.name,cx,cy+36);X.fillStyle='#fff6e4';X.fillText(this.name,cx,cy+36);if(this.nameB!=null){X.fillStyle='#15141acc';X.fillRect(cx-31,cy+42,62,6);X.fillStyle='#9fd06a';X.fillRect(cx-30,cy+43,60*this.nameB,4)}}
-diff --git a/t98/restlicht/js/fallschirm.js b/t98/restlicht/js/fallschirm.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/fallschirm.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/fallschirm.js
 new file mode 100644
 index 0000000..0172375
 --- /dev/null
-+++ b/t98/restlicht/js/fallschirm.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/fallschirm.js
 @@ -0,0 +1,33 @@
 +// Restlicht: Aus dem Hubschrauber abspringen, Fallschirm öffnen und gleiten. Der Schirm bleibt im Rucksack und wird immer wieder neu gepackt.
 +'use strict';
@@ -173,10 +173,10 @@ index 0000000..0172375
 +   for(const[p,q,r,s]of[[A,C,C2,A2],[C,D,D2,C2]]){let k=n(p,q,r);const auf=k[1]>0;if(!auf)k=k.map(t=>-t);if(auf)o.C.quad(p,q,r,s,k,undefined,f);else o.C.quad(s,r,q,p,k,undefined,f);const K=k.map(t=>-t);if(auf)o.C.quad(s,r,q,p,K,undefined,fu);else o.C.quad(p,q,r,s,K,undefined,fu)}}}
 + for(const s of[-1,1]){for(const u of[.02,.16,.3,.44])for(const v of[.08,.62]){const p=P0(s<0?u:1-u,v);o.r(p,[lerp(-.06,.1,v),1.95,s*.3],.007,.007,'#2c2a26',4)}o.r([.02,1.95,s*.3],[0,1.42,s*.2],.018,.018,'#3f4634',6)}};
 +{const g0=EGO.geist;EGO.geist=function(...a){const r=g0.apply(this,a);try{if(!FS.an){if(FS.m)FS.m.visible=false}else{if(!FS.m){const t=moebelM('gleitschirm');FS.m=new THREE.Group();for(const q of t){const m=new THREE.Mesh(q.g,q.s);m.castShadow=true;m.frustumCulled=false;FS.m.add(m)}}if(FS.m.parent!==this.sz)this.sz.add(FS.m);const q=FS.q,w=Math.sin(REN.t*1.3)*.05;FS.m.visible=true;FS.m.position.set(P.x/T,hoeheP()-.1,P.y/T);FS.m.rotation.set(w-SPR.ne*.12,-this.yaw,w*.6,'YXZ');FS.m.scale.set(.35+.65*q,.5+.5*q,.12+.88*q)}}catch(e){reportError(e)}return r}}
-diff --git a/repoalt/restlicht/js/festung.js b/t98/restlicht/js/festung.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/festung.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/festung.js
 index 31b3b8b..973b3c4 100644
---- a/repoalt/restlicht/js/festung.js
-+++ b/t98/restlicht/js/festung.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/festung.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/festung.js
 @@ -9,7 +9,7 @@ const FID={'#':'fwand',K:'fkiste',L:'lampr',T:'fturm',D:'ftor',b:'fbett',R:'wsch
  const FTEIL=['fwand','ftor','ftoro','fkiste','lampr','fturm','fbett','wschrank','sandbag','lagerf','ffahne'];
  const FKNACK=11,FHP={fwand:300,ftor:420};let fsT=0,fsK=0;const FSC={};
@@ -204,11 +204,11 @@ index 31b3b8b..973b3c4 100644
      const m=FHP[o.id];if(!m)continue;const h=(S.over.hp[i]??m)-d*(1-.4*q/r);if(h>0){S.over.hp[i]=Math.round(h);continue}onZ(S.over,()=>{delete Z.hp[i];setObj(i,o.id==='ftor'?'ftoro':0)});for(let k=0;k<14;k++)part(X,Y-8,['#8a5a3a','#77838a','#4a3220'][k%3],95,.8)}}
  function festTot(e){const f=S.fst;if(!e.fst||!f)return;f.w=f.w.filter(w=>w!==e.fst);if(!f.al)festAlarm();if(!f.w.length){UI.big('Alle Wachen besiegt','Die Beutekammer gehört dir');SND.fx('quest');xp(30);SAVE.now(S)}}
  function malFest(X,o,i,x,y,ox,oy,t){const cx=x*16+8-ox,b=y*16+16-oy;
-diff --git a/t98/restlicht/js/flaechen3.js b/t98/restlicht/js/flaechen3.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/flaechen3.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/flaechen3.js
 new file mode 100644
 index 0000000..8e2d6e9
 --- /dev/null
-+++ b/t98/restlicht/js/flaechen3.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/flaechen3.js
 @@ -0,0 +1,34 @@
 +// Restlicht: Oberseiten großer Dinge (Schiffe, Fahrzeuge, Container, Bunker). Aus dem gezeichneten Modell wird ein Höhenraster,
 +// darauf kann man stehen und mit dem Hubschrauber landen. Nichts davon wird gespeichert.
@@ -244,10 +244,10 @@ index 0000000..8e2d6e9
 +  const ok=!baum&&nass<=5;return{h,ok,m:baum?Math.max(h,5.6):nass>5?Math.max(h,.7):h,un:lo>1e8?0:h-lo,nass,baum}}
 +// Bester Landeplatz in der Nähe: nah und möglichst eben
 +function heliPlatz(w,R=26){let b=null,bk=1e9;const u=heliStand(w.x,w.y).h;for(let r=0;r<=R&&r<bk;r++){const n=r?Math.max(8,r*4):1;for(let k=0;k<n;k++){const a=k/n*TAU,x=w.x+Math.cos(a)*r*T,y=w.y+Math.sin(a)*r*T;if(x<64||y<64||x>(S.over.w-4)*T||y>(S.over.h-4)*T)continue;const s=heliStand(x,y);if(!s.ok||s.h>w.h+.4)continue;const q=r+s.un*7+(s.un>.6?6:0)+Math.max(0,u-s.h)*.4+s.nass*.6;if(q<bk){bk=q;b={x,y,h:s.h}}}}return b}
-diff --git a/repoalt/restlicht/js/freunde.js b/t98/restlicht/js/freunde.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/freunde.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/freunde.js
 index 9fd0556..565a4fe 100644
---- a/repoalt/restlicht/js/freunde.js
-+++ b/t98/restlicht/js/freunde.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/freunde.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/freunde.js
 @@ -70,7 +70,7 @@ NET.schau=function(){this.sch=[S.over,...(S.ups||[])].map(nKopie);this.sD=Object
  NET.unter=function(a,b,l){for(const i in a){const s=JSON.stringify(a[i]);if(s!==b[i]){l.push([i,a[i]]);b[i]=s}}for(const i in b)if(!(i in a)){l.push([i]);delete b[i]}return l};
  // Eigene Änderungen seit dem letzten Mal sammeln und verschicken
@@ -266,10 +266,10 @@ index 9fd0556..565a4fe 100644
  NET.pruefe=function(c){this.falsch=this.falsch||{};c.forEach((s,i)=>{const z=[S.over,...(S.ups||[])][i];if(z&&nSumme(z)===s){this.falsch[i]=0;return}if((this.falsch[i]=(this.falsch[i]||0)+1)>2){this.falsch[i]=0;this.an({a:'zw',i})}})};
  // ---------- Gegner ----------
  const NEX=['ta','ph','ha','salv','schl','burn','gift','dash'];
-diff --git a/repoalt/restlicht/js/game.js b/t98/restlicht/js/game.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/game.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/game.js
 index 4946472..9f36913 100644
---- a/repoalt/restlicht/js/game.js
-+++ b/t98/restlicht/js/game.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/game.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/game.js
 @@ -13,15 +13,22 @@ const nightNo=()=>frac()>.5?dayNo():dayNo()-1;
  const blood=()=>!!S&&!S.in&&isNight()&&nightNo()>0&&nightNo()%5===0;
  const isNight=()=>{const f=frac();return f>.79||f<.21};
@@ -338,10 +338,10 @@ index 4946472..9f36913 100644
  let turT=0;const TURC={};
  function turrets(dt){turT-=dt;if(turT>0||S.in||!E.length)return;turT=.1;for(const zn of[S.over,...(S.ups||[])])for(const i of zn.tur||[]){if((TURC[i]||0)>S.play&&TURC[i]<S.play+3)continue;const X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+2;if(Math.abs(X-P.x)>320||Math.abs(Y-P.y)>320)continue;const l=zn.box[i],k=l&&l.find(e=>e.i==='kugel');if(!k)continue;
      let b=null,bd=125;for(const e of E){if(e.hp<=0||e.m.prey)continue;const d=hyp(e.x-X,e.y-6-Y);if(d<bd&&onZ(S.over,()=>frei(X,Y,e.x,e.y-6))){bd=d;b=e}}if(!b)continue;
-diff --git a/repoalt/restlicht/js/halbwand.js b/t98/restlicht/js/halbwand.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/halbwand.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/halbwand.js
 index 5b1ada4..901b53d 100644
---- a/repoalt/restlicht/js/halbwand.js
-+++ b/t98/restlicht/js/halbwand.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/halbwand.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/halbwand.js
 @@ -16,7 +16,7 @@ function hwTeil(id,t){const K='hwt'+id+t;if(M3[K])return M3[K];const st=id==='ha
  EGO.hwK=t=>{MOEBB.hwtmp=o=>o.m(t==='o'?0:-.5,HWH-.08,-.2,t==='o'?.5:0,HWH,.2,'#a5a199',.02);const r=moebelM('hwtmp');delete MOEBB.hwtmp;return r};
  {const t0=EGO.teile;EGO.teile=function(id,...r){if(id!=='halbs')return t0.call(this,id,...r);return[...hwTeil('halbs','o'),...hwTeil('halbs','w')]};
@@ -351,10 +351,10 @@ index 5b1ada4..901b53d 100644
    F.forEach((v,k)=>v&&rein(W[k][1],W[k][0]));if(!(F[0]&&F[1]&&!F[2]&&!F[3]||F[2]&&F[3]&&!F[0]&&!F[1])||o.id==='halbw')rein('p',0);
    const hp=z.hp[i];if(hp!=null&&hp/o.hp<.97&&SP.riss){const q=hp/o.hp,k=q<.34?2:q<.67?1:0,dk=o.id==='halbs'?.23:.125;F.forEach((v,j)=>{if(!v)return;const e=j%2?-.5:0;this.rein(this.topf('hwriss'+k+j%2+o.id,()=>new Netz().box(e,0,-dk,e+.5,HWH,dk,{r:0,l:0,u:0,o:0}).fertig(),()=>stoff(glattT(feinB(sauber(SP.riss[k]),.1)),{at:.5}),{st:1,sch:0}),this.dreh(W[j][0],x+.5,y0,y+.5))})}};
   const g0=EGO.geist;EGO.geist=function(...r){g0.apply(this,r);const id=build&&build.id,g=REN.g;if(!g||!id||!OID[id]||!hwIst(O[OID[id]])||!this.gm)return;const F=hwForm(Z,idx(g.x,g.y)),a=!F[0]&&!F[1]?-Math.PI/2:0;for(const k in this.gm)if(k.startsWith('g'+id))this.gm[k].rotation.y=a};
-diff --git a/repoalt/restlicht/js/handel.js b/t98/restlicht/js/handel.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/handel.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/handel.js
 index 3355747..c121c77 100644
---- a/repoalt/restlicht/js/handel.js
-+++ b/t98/restlicht/js/handel.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/handel.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/handel.js
 @@ -14,7 +14,7 @@ function postenBau(){if(S.wo||!S.over||S.over.hd)return;const z=S.over,W=z.w,r=R
    for(let a=-7;a<=7;a++)for(const b of[-6,6])if(!(b>0&&Math.abs(a)<2))put(a,b,Math.abs(a)===7?'wache':'fence');for(let b=-5;b<=5;b++)for(const a of[-7,7])if(Math.abs(b)>1||a>0)put(a,b,'fence');
    put(-2,6,'wache');put(2,6,'wache');put(-7,-2,'wache');put(-7,2,'wache');put(0,-3,'haendler');for(const a of[-3,-2,2,3])put(a,-3,'ware');put(0,1,'lagerf');put(-5,-4,'zelt');put(5,-4,'zelt');put(-5,3,'barrel');put(5,3,'ware');put(-6,4,'laterne');put(6,4,'laterne');put(-4,-1,'laterne');put(4,-1,'laterne');
@@ -364,10 +364,10 @@ index 3355747..c121c77 100644
  const posten=()=>!S.wo&&!S.in&&S.over.poi.find(p=>p.k==='post');
  // Wächter schießen auf alles, was sich nähert
  let wacT=0;
-diff --git a/repoalt/restlicht/js/heli.js b/t98/restlicht/js/heli.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/heli.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/heli.js
 index 7a2e168..0190b4a 100644
---- a/repoalt/restlicht/js/heli.js
-+++ b/t98/restlicht/js/heli.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/heli.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/heli.js
 @@ -1,46 +1,48 @@
  // Restlicht: Hubschrauber zum Selberfliegen. Er steht am Handelsposten zum Verkauf, fliegt mit Benzin und hat ein Cockpit mit Flugmonitor und Navi.
  // S.heli={x,y,h Höhe in Metern,a Richtung,hp 0-100,t Tank 0-100,k gekauft,f sitzt der Spieler drin,vx,vy}
@@ -472,20 +472,20 @@ index 7a2e168..0190b4a 100644
  {const l0=EGO.lebend;EGO.lebend=function(dt){l0.call(this,dt);const da=!S.in&&!S.wo&&!Z.lvl;if(da&&S.heli&&hyp(S.heli.x-P.x,S.heli.y-P.y)<this.R*T*1.3)this.heliBild(S.heli,fliegt()?HST.rp:0,fliegt());if(da&&NET.n)for(const q of NET.sp.values())if(q.heli&&!q.e.weg&&hyp(q.heli.x-P.x,q.heli.y-P.y)<this.R*T*1.3)this.heliBild(q.heli,q.heli.f?1:0,false);for(const f of this.hf||[])f.g.visible=f.t===REN.bildN;if(this.hc)this.hc.visible=false};
 - const h0=EGO.hand;EGO.hand=function(dt){h0.call(this,dt);if(!fliegt()||dead||S.heli.h<1){if(WEIT.an){WEIT.an=0;WEIT.g.visible=false}if(!fliegt()||dead)return}const w=S.heli;this.heliAuge(w);this.ha.visible=false;if(w.h>=1)this.weit(w);this.heliInnen(w)}}
 + const h0=EGO.hand;EGO.hand=function(dt){h0.call(this,dt);if(!fliegt()&&!dead&&!S.in&&!S.wo&&S.over&&hoeheP()>5){this.weit({x:P.x,y:P.y,h:hoeheP()});return}if(!fliegt()||dead||S.heli.h<1){if(WEIT.an){WEIT.an=0;WEIT.g.visible=false}if(!fliegt()||dead)return}const w=S.heli;this.heliAuge(w);this.ha.visible=false;if(w.h>=1)this.weit(w);this.heliInnen(w)}}
-diff --git a/repoalt/restlicht/js/hund.js b/t98/restlicht/js/hund.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/hund.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/hund.js
 index da71437..d225d53 100644
---- a/repoalt/restlicht/js/hund.js
-+++ b/t98/restlicht/js/hund.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/hund.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/hund.js
 @@ -27,4 +27,4 @@ function hundHTML(){const h=S.hund;if(!h||h.wild)return'';const l=hdLv(),n=Objec
    return`<div class="hd"><h3>${pic(h.we?'hundw':'hund')}${ESC(hdName())} <small>Stufe ${l}</small></h3><div class="bar h"><u style="width:${clamp(h.hp/hdMax()*100,0,100)}%;background:#e8665a"></u></div><div class="bar x"><u style="width:${l>=HDMAX?100:Math.min(100,(h.xp||0)/hdNoetig()*100)}%;background:#8fe08a"></u></div><p class="dim">${h.vb>0?`Schwer verletzt. Verbinde ihn, sonst stirbt er in ${Math.ceil(h.vb)} Sekunden.`:hundMatt()?'Verletzt. Er kämpft nicht, bis es ihm besser geht. Futter hilft.':l>=HDMAX?'Mehr kann er nicht lernen.':n?`Ab Stufe ${n}: ${HDT[n]}.`:'Lernt beim Kämpfen, Finden und Streicheln.'}</p><div class="row"><button data-a="hund:wa">${h.wa?'Komm mit':'Bleib hier'}</button><button data-a="hund:fu">Füttern</button>${h.we||cnt('hweste')?`<button data-a="hund:we">${h.we?'Weste ausziehen':'Weste anlegen'}</button>`:''}${h.hb||cnt('halsband')?`<button data-a="hund:name">${h.hb?'Neuer Name':'Halsband anlegen'}</button>`:''}</div></div>`}
  // ---------- Bilder ----------
  function hundFiguren(tier){const alt=CH.hund;const an=(c,f)=>{const o=cv(c.width,c.height),y=f%2;o.x.drawImage(c,0,0);R(o,7,8+y,11,6,'#4f6a55');R(o,7,8+y,11,1,'#7f9f84');R(o,7,13+y,11,1,'#33473a');R(o,11,8+y,1,6,'#22252b');R(o,13,10+y,3,2,'#e8a03c');return o};tier('hundw',f=>an(alt[0][f%alt[0].length],f))}
 -function hundSymbole(mk){mk('halsband',c=>{R(c,3,4,10,2,'#a8321f');R(c,2,6,2,4,'#a8321f');R(c,12,6,2,4,'#a8321f');R(c,4,10,8,2,'#c23a26');R(c,7,11,2,3,'#d9a63c')});mk('hweste',c=>{R(c,2,5,12,7,'#4f6a55');R(c,2,5,12,1,'#7f9f84');R(c,2,11,12,1,'#33473a');R(c,5,5,2,7,'#22252b');R(c,10,5,2,7,'#22252b');R(c,7,7,3,2,'#e8a03c');R(c,3,12,2,2,'#7d5535');R(c,11,12,2,2,'#7d5535')})}
 +function hundSymbole(mk){mk('schirm',c=>{R(c,3,2,10,12,'#59633f');R(c,4,3,8,4,'#c9551f');R(c,3,13,10,1,'#3f4630');R(c,4,8,8,4,'#6d7850');R(c,2,3,1,9,'#2e2a22');R(c,13,3,1,9,'#2e2a22');R(c,12,7,3,2,'#d9dde0')});mk('halsband',c=>{R(c,3,4,10,2,'#a8321f');R(c,2,6,2,4,'#a8321f');R(c,12,6,2,4,'#a8321f');R(c,4,10,8,2,'#c23a26');R(c,7,11,2,3,'#d9a63c')});mk('hweste',c=>{R(c,2,5,12,7,'#4f6a55');R(c,2,5,12,1,'#7f9f84');R(c,2,11,12,1,'#33473a');R(c,5,5,2,7,'#22252b');R(c,10,5,2,7,'#22252b');R(c,7,7,3,2,'#e8a03c');R(c,3,12,2,2,'#7d5535');R(c,11,12,2,2,'#7d5535')})}
-diff --git a/repoalt/restlicht/js/kapitel.js b/t98/restlicht/js/kapitel.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/kapitel.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/kapitel.js
 index 9e1ed22..8b9a7a0 100644
---- a/repoalt/restlicht/js/kapitel.js
-+++ b/t98/restlicht/js/kapitel.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/kapitel.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/kapitel.js
 @@ -19,7 +19,7 @@ const KAP=[
   {n:'Herr der Insel',t:'Bleibt nur noch, was bei rotem Mond aus dem Nebel kommt.',l:[['karab',1],['granate',5],['gold',10]],z:['Überlebe einen Blutmond','Besiege den Koloss']}];
  {const l=[];for(const k of KAP)k.q=k.z.map(a=>{const q=QALLE.find(q=>q[0].startsWith(a));if(q)l.push(q);return q}).filter(Boolean);for(const q of QALLE)if(!l.includes(q)){l.push(q);KAP[KAP.length-1].q.push(q)}Q22.push(...l.filter(q=>Q21.includes(q)));Q23.push(...l.filter(q=>q[0]!==Q23N));Q.splice(0,Q.length,...l)}
@@ -495,11 +495,11 @@ index 9e1ed22..8b9a7a0 100644
    ['Flicke den Rumpf der „Heimkehr“',()=>[Math.min(1,schN()),1],'Bring Holz, Metall und Stoff nach und nach zum Kutter','kutter'],
    ['Bring den Kutter auf Stufe 3',()=>[Math.min(3,schN()),3],'Maschine, dann Strom und Funk. Der Lärm lockt Plünderer an','kutter'],
    ['Mach die „Heimkehr“ seeklar',()=>[Math.min(6,schN()),6],'Segel, Proviant und drei Überlebende, die ein Bett bei dir haben','kutter'],
-diff --git a/t98/restlicht/js/karte.js b/t98/restlicht/js/karte.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/karte.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/karte.js
 new file mode 100644
 index 0000000..b872aab
 --- /dev/null
-+++ b/t98/restlicht/js/karte.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/karte.js
 @@ -0,0 +1,109 @@
 +// Restlicht: Die große Karte. Die alte Insel (genWorld, 160 × 160) liegt unverändert in der Nordwestecke, alle ihre Orte behalten also x und y.
 +// Südöstlich schließt das Festland an. Gleiche Saat und gleiche Fassung ergeben IMMER dieselbe Karte: gespeichert werden nur Abweichungen davon.
@@ -610,10 +610,10 @@ index 0000000..b872aab
 +function abseits(x,y,r){if(!Z.kf||x<KA&&y<KA)return hyp(x-80,y-80)>r;if(x<20||y<20||x>Z.w-21||y>Z.h-21)return true;for(const[a,b]of[[9,0],[-9,0],[0,9],[0,-9],[6,6],[-6,6],[6,-6],[-6,-6]])if(Z.g[(y+b)*Z.w+x+a]===G.WATER)return true;return false}
 +// Unterschiede zweier Kopien, vier Felder auf einmal verglichen
 +function kWort(a,b,f){const A=new Uint32Array(a.buffer,a.byteOffset,a.length>>2),B=new Uint32Array(b.buffer,b.byteOffset,b.length>>2);for(let w=0;w<A.length;w++)if(A[w]!==B[w])for(let i=w<<2,e=i+4;i<e;i++)if(a[i]!==b[i])f(i);for(let i=A.length<<2;i<a.length;i++)if(a[i]!==b[i])f(i)}
-diff --git a/repoalt/restlicht/js/kleid.js b/t98/restlicht/js/kleid.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/kleid.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/kleid.js
 index 67bbe7c..877a728 100644
---- a/repoalt/restlicht/js/kleid.js
-+++ b/t98/restlicht/js/kleid.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/kleid.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/kleid.js
 @@ -33,12 +33,12 @@ function schienen(){P.bein=0;P.schT=50;say('Geschient. Bald läufst du wieder no
  
  // ---------- Absturzstelle: alle vier Tage ein Hubschrauber mit Militärbeute ----------
@@ -630,10 +630,10 @@ index 67bbe7c..877a728 100644
        for(let b=-3;b<4;b++)for(let c=-4;c<5;c++){const i=idx(x+c,y+b);delete Z.hp[i];if(Z.o[i])setObj(i,0)}const l=[];const p=(c,b,id)=>{const i=idx(x+c,y+b);setObj(i,id);l.push(i);return i};const i=p(0,0,'heli');p(-2,0,'sperr');p(-1,0,'sperr');p(1,0,'sperr');p(2,0,'sperr');p(-3,1,'heliki');p(2,2,'heliki');S.ab={i,l,t:S.t};SND.fx('thunder');shake=5;UI.big('Hubschrauber abgestürzt','Folge dem Rauch');SAVE.now(S);return}})}
  
  // ---------- Bilder ----------
-diff --git a/repoalt/restlicht/js/klinik.js b/t98/restlicht/js/klinik.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/klinik.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/klinik.js
 index c40411e..75b15e4 100644
---- a/repoalt/restlicht/js/klinik.js
-+++ b/t98/restlicht/js/klinik.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/klinik.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/klinik.js
 @@ -21,7 +21,7 @@ function klinikBau(){if(S.wo||!S.over||S.over.kh)return;const z=S.over,W=z.w,r=R
    for(const[a,b]of[[-3,-4],[-7,0],[4,0],[-2,2],[4,2]])put(a,b,'neon');
    put(-6,6,'krankenw');for(const a of[-7,-5])put(a,6,'sperr');put(7,6,'car');put(-2,6,'sandbag');put(3,6,'sandbag');put(4,6,'sandbag');
@@ -652,10 +652,10 @@ index c40411e..75b15e4 100644
    if((khT-=dt)<=0){khT=3.1;if(E.filter(e=>e.hp>0&&!e.m.prey&&!e.m.sea).length<9)klKommt(Math.random()<.35&&dayNo()>1?'renner':'schlurf',1)}
    if(!khA&&k.n<18){khA=1;const e=klKommt('arzt');if(e){UI.big('Der Oberarzt','Weich seinen Spritzen aus');SND.fx('roar')}else khA=0}
    if(vor!==Math.ceil(k.n)&&vor%15===0&&vor<KL_ZEIT)say('Noch '+vor+' Sekunden');
-diff --git a/repoalt/restlicht/js/leben.js b/t98/restlicht/js/leben.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/leben.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/leben.js
 index 34288de..daf63c5 100644
---- a/repoalt/restlicht/js/leben.js
-+++ b/t98/restlicht/js/leben.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/leben.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/leben.js
 @@ -42,7 +42,7 @@ function beetTun(i,o){
    else return say('Es wächst noch');SAVE.now(S)}
  function tonneTun(i,o){if(o.id==='tonne')return say('Noch leer. Bei Regen füllt sie sich schnell.');const n=Math.min(4,cnt('flasche'));if(!n&&P.water>=98)return say('Bring leere Flaschen mit');if(n){take('flasche',n);add('wasser',n)}else P.water=Math.min(100,P.water+60);setObj(i,'tonne');SND.fx('drink');UI.dirty=1;SAVE.now(S)}
@@ -676,10 +676,10 @@ index 34288de..daf63c5 100644
      const i=idx(x,y),f=idx(x+1,y+1);setObj(i,'lagerk');setObj(f,'lagerf');S.lag={i,f,n:3+Math.min(3,Math.floor(d/4)),t:S.t};UI.big('Rauch am Horizont','Plünderer sind auf der Insel');SND.fx('howl');SAVE.now(S);return}})}
  function lagerTot(e){if(!e.lag||!S.lag)return;S.lag.n--;if(S.lag.n<=0){UI.big('Lager geräumt','Ihre Beute gehört dir');SND.fx('quest');xp(20);S.st.lager=(S.st.lager||0)+1;SAVE.now(S)}}
  const lagerOffen=i=>!(S.lag&&S.lag.i===i&&S.lag.n>0);
-diff --git a/repoalt/restlicht/js/leute.js b/t98/restlicht/js/leute.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/leute.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/leute.js
 index 1703438..fd5da8a 100644
---- a/repoalt/restlicht/js/leute.js
-+++ b/t98/restlicht/js/leute.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/leute.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/leute.js
 @@ -3,14 +3,14 @@
  const NAMEN=['Mira','Tarek','Jule','Oskar','Lene','Boris','Ayla','Fiete','Nora','Milo'];
  const ROLLEN={sammler:['Holz sammeln','Bringt jeden Tag Holz und Steine.',[['holz',16],['stein',10]]],jaeger:['Jagen','Bringt Fleisch und Leder.',[['fleisch',4],['leder',2]]],bauer:['Felder bestellen','Bringt Mais, Weizen und Beeren.',[['mais',3],['weizen',4],['beere',5]]],bastler:['Schrott suchen','Bringt Schrott und Schwarzpulver.',[['schrott',9],['pulver',2]]],wache:['Wache halten','Schießt auf alles, was deiner Basis zu nahe kommt.',[]]};
@@ -707,10 +707,10 @@ index 1703438..fd5da8a 100644
        const weg=(S.le||[]).map(s=>s.n),nam=NAMEN.filter(q=>!weg.includes(q)),k=Math.floor(Math.random()*nam.length);S.not={x:x*T+8,y:y*T+8,t:S.t,n:nam[k],c:NAMEN.indexOf(nam[k])%5,q:3+Math.min(5,Math.floor(d/2))};S.notN=d+3;UI.big('Hilferuf',nam[k]+' ist von Infizierten umzingelt');SND.fx('quest');SAVE.now(S);return}S.notN=d+1});return}
    if(S.t>n.t+(n.ok?2.4:1.3)&&hyp(n.x-P.x,n.y-P.y)>300){S.not=null;UI.toast(n.n+' ist weitergezogen');return}
    if(!n.g&&!S.fz&&hyp(n.x-P.x,n.y-P.y)<250){n.g=1;for(let k=0;k<n.q;k++){const w=k*TAU/n.q,e=spawn(k%3===2?'renner':'schlurf',n.x+Math.cos(w)*42,n.y+Math.sin(w)*34);unstick(e,5);e.not=1}}
-diff --git a/repoalt/restlicht/js/nacht.js b/t98/restlicht/js/nacht.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/nacht.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/nacht.js
 index a861191..4711312 100644
---- a/repoalt/restlicht/js/nacht.js
-+++ b/t98/restlicht/js/nacht.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/nacht.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/nacht.js
 @@ -13,7 +13,7 @@ function nachtTakt(dt){if((naT-=dt)>0||S.tp||S.wo||S.in)return;naT=.8;const a=S.
    if(!a){if(isNight()&&night>.6&&frac()>.7&&nachtGeht(n)){S.nlD=n;onZ(S.over,()=>{const q=nachtPlatz();if(!q)return;const i=idx(q[0],q[1]),f=idx(q[0]+1,q[1]+1);setObj(i,'nkiste');setObj(f,'lagerf');S.nl={i,f,n:2+Math.min(2,dayNo()/6|0),d:n};UI.big('Ein Feuer an der Küste','Schmuggler! Bei Sonnenaufgang sind sie fort');SND.fx('howl');SAVE.now(S)})}return}
    const leer=a.o&&S.over.box[a.i]&&!S.over.box[a.i].length&&!UI.p;if(!isNight()||leer||S.over.o[a.i]!==OID.nkiste){nachtEnde(!isNight()&&!a.o);return}
@@ -720,10 +720,10 @@ index a861191..4711312 100644
    if(a.n>0&&hyp(X-P.x,Y-P.y)<240&&!E.some(e=>e.nl))onZ(S.over,()=>{for(let k=0;k<a.n;k++){const w=k*2.2+.5,e=spawn(k%3===1?'schuetze':'pluend',X+Math.cos(w)*28,Y+Math.sin(w)*24);unstick(e,5);e.nl=1}})}
  function nachtEnde(weg0){const a=S.nl;if(!a)return;S.nl=null;onZ(S.over,()=>{if(Z.o[a.i]===OID.nkiste){delete Z.box[a.i];delete Z.bt[a.i];setObj(a.i,0)}if(Z.o[a.f]===OID.lagerf)setObj(a.f,0)});for(const e of E)if(e.nl)e.gone=1;if(weg0)say('Die Schmuggler haben abgelegt')}
  function nachtTot(e){if(!e.nl||!S.nl)return;S.nl.n--;if(S.nl.n<=0){UI.big('Die Ware gehört dir','Beeil dich, bevor es hell wird');SND.fx('quest');xp(12)}}
-diff --git a/repoalt/restlicht/js/natur.js b/t98/restlicht/js/natur.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/natur.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/natur.js
 index f996528..7ebfca1 100644
---- a/repoalt/restlicht/js/natur.js
-+++ b/t98/restlicht/js/natur.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/natur.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/natur.js
 @@ -20,10 +20,10 @@ ob('schilf',{n:'Schilf',hp:1,pk:1,dr:[['stoff',1,2]],re:1.5});
  ob('stamm',{n:'Umgestürzter Stamm',so:1,hp:10,tl:'axe',inn:2,dr:[['holz',6,9],['pilz',0,2]],re:3});
  ob('muschp',{n:'Muscheln',hp:1,pk:1,dr:[['muschel',1,2],['perle',0,0]],re:1});
@@ -737,10 +737,10 @@ index f996528..7ebfca1 100644
      const nah=[i-1,i+1,i-W,i+W].some(j=>z.g[j]===G.WATER);let k='';
      if(g===G.GRASS)k=nah&&q<.4?'schilf':nah&&q<.5?'minzp':fbm(x*.13,y*.13,S.seed+61)>.56&&q<.1?'kamp':q<.006?'kamp':q<.011?'stamm':'';
      else if(g===G.FOREST)k=nah&&q<.25?'schilf':q<.1?'farn':q<.112?'minzp':q<.128?'mondp':q<.19?'stamm':'';
-diff --git a/repoalt/restlicht/js/navi.js b/t98/restlicht/js/navi.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/navi.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/navi.js
 index d6f8a72..02b9c07 100644
---- a/repoalt/restlicht/js/navi.js
-+++ b/t98/restlicht/js/navi.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/navi.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/navi.js
 @@ -1,14 +1,33 @@
  // Restlicht: genaue Karte für Navi und Kartenfenster, dazu der auslaufende Rotor nach dem Aussteigen
  'use strict';
@@ -800,10 +800,10 @@ index d6f8a72..02b9c07 100644
      X.fillStyle=c;X.strokeStyle='#0b0d0e';X.lineWidth=4;X.beginPath();X.arc(X1,Y1,fern?6:8,0,TAU);X.stroke();X.fill();if(!n)continue;const gr=fern?28:37,s=fern?n+' '+Math.round(q.d)+' m':n;F(gr,700);const b=X.measureText(s).width+8,h=gr;let ok=null;for(const[u,v1]of[[-b/2,-h-10],[-b/2,12],[14,-h/2],[-b-14,-h/2],[-b/2,-2*h-10],[-b/2,h+12]]){const a1=clamp(X1+u,x0+4,x0+B-b-4),b1=clamp(Y1+v1,y0+4,y0+Q-h-4);if(frei(a1,b1,b,h)){ok=[a1,b1];break}}if(!ok)continue;L.push([ok[0],ok[1],b,h]);X.textAlign='left';X.lineWidth=7;X.lineJoin='round';X.strokeStyle='#0b0d0ee0';X.strokeText(s,ok[0]+4,ok[1]+h*.82);X.fillStyle=fern?'#e6dcc0':c==='#ffcf5a'?'#fff':c;X.fillText(s,ok[0]+4,ok[1]+h*.82)}
    X.restore();X.fillStyle='#fff';X.strokeStyle='#0b0d0e';X.lineWidth=4;X.beginPath();X.moveTo(mx,my-19);X.lineTo(mx+13,my+15);X.lineTo(mx,my+7);X.lineTo(mx-13,my+15);X.closePath();X.stroke();X.fill();
    const wa=w.t<=0?'TANK LEER':w.t<15?'WENIG BENZIN':w.hp<35?'SCHADEN':H.lan?'LANDUNG':H.rp<.85?'ROTOR LÄUFT AN':'';if(wa&&(REN.t*2.4%2<1.4)){R(8,8,176,36,/LAND|ROTOR/.test(wa)?'#c98a1e':'#c8352c');t(wa,96,34,wa.length>12?22:25,'#fff','center')}};
-diff --git a/repoalt/restlicht/js/orte.js b/t98/restlicht/js/orte.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/orte.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/orte.js
 index 2a60da4..22a78da 100644
---- a/repoalt/restlicht/js/orte.js
-+++ b/t98/restlicht/js/orte.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/orte.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/orte.js
 @@ -12,7 +12,7 @@ const FOL=['zelt','hoch','brunn','unfall','huett','biene','jagd','unfall','hoch'
  function orteBau(){if(S.wo||!S.over||S.over.fo)return;const z=S.over,W=z.w,at=(x,y)=>y*W+x,r=RNG((S.seed^0x41c3)>>>0),fo=z.fo=[];
    const tabu=new Set((S.graves||[]).filter(g=>!g[0]).map(g=>g[1]));for(const q of[S.air,S.vst])if(q)tabu.add(q.i);if(S.lag){tabu.add(S.lag.i);tabu.add(S.lag.f)}if(S.ab)for(const i of S.ab.l)tabu.add(i);if(P&&P.bed!=null)tabu.add(P.bed);
@@ -835,10 +835,10 @@ index 2a60da4..22a78da 100644
  // ---------- Bilder ----------
  function orteBilder(boxs){
    const zelt=(a,a2,a3)=>{const c=cv(30,26);for(let y=0;y<17;y++){const w=2+y*.72|0;for(let x=-w;x<=w;x++)R(c,15+x,5+y,1,1,x<-w+2?a2:x>w*.35?a3:(x+y)%7?a:a2)}for(let y=7;y<17;y++){const w=(y-6)*.42|0;R(c,13-w,5+y,w*2+1,1,'#1d191e')}R(c,12,18,3,4,'#3c4b56');R(c,14,2,2,4,'#7d5535');line(c,3,22,1,24,'#7d5535');line(c,27,22,29,24,'#7d5535');R(c,20,13,3,3,mul(a,.6));return withShadow(outline(c),12,3)};
-diff --git a/repoalt/restlicht/js/palis.js b/t98/restlicht/js/palis.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/palis.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/palis.js
 index f4e6e07..7fdaada 100644
---- a/repoalt/restlicht/js/palis.js
-+++ b/t98/restlicht/js/palis.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/palis.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/palis.js
 @@ -25,7 +25,7 @@ const palN=o=>!!o&&(o.hoch||PALM.includes(o.id)||istWd(o));
  function palForm(z,i){const W=z.w,x=i%W,n=k=>palN(O[z.o[k]]);return[x<W-1&&n(i+1),x>0&&n(i-1),n(i+W),n(i-W)]}
  const palQuer=(z,i)=>{const[a,b,c,d]=palForm(z,i);return!a&&!b&&(c||d)};
@@ -848,11 +848,11 @@ index f4e6e07..7fdaada 100644
    if(o.id==='stachb'){const n=j=>{const p=O[z.o[j]];return p&&(p.id==='stachb'||palN(p))},a=!(n(i-1)||n(i+1))&&(n(i-z.w)||n(i+z.w))?-Math.PI/2:0;(this.teile(o.id,0)||[]).forEach((q,k)=>rein(o.id+k,q,a));return}
    if(o.use==='door'){const a=palQuer(z,i)?-Math.PI/2:0;(this.teile(o.id,0)||[]).forEach((q,k)=>rein(o.id+k,q,a));return}
    let F=palForm(z,i);if(!F.some(Boolean))F=[1,1,0,0];const W=[[0,'o'],[0,'w'],[-Math.PI/2,'o'],[-Math.PI/2,'w']],ecke=!(F[0]&&F[1]&&!F[2]&&!F[3]||F[2]&&F[3]&&!F[0]&&!F[1]);
-diff --git a/t98/restlicht/js/quer.js b/t98/restlicht/js/quer.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/quer.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/quer.js
 new file mode 100644
 index 0000000..37f7083
 --- /dev/null
-+++ b/t98/restlicht/js/quer.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/quer.js
 @@ -0,0 +1,10 @@
 +// Restlicht: Das Spiel wird quer gespielt. Hochkant am Handy erscheint nur der Hinweis, das Spiel wartet so lange (mit Freunden läuft es weiter).
 +'use strict';
@@ -864,10 +864,10 @@ index 0000000..37f7083
 + // Android darf das Querformat festhalten, das iPhone erlaubt es Webseiten nicht
 + addEventListener('click',()=>{try{const p=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');p&&p.catch&&p.catch(()=>{})}catch{}},{once:true});
 + DREH.pruef()}
-diff --git a/repoalt/restlicht/js/raub.js b/t98/restlicht/js/raub.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/raub.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/raub.js
 index fc6099e..380239d 100644
---- a/repoalt/restlicht/js/raub.js
-+++ b/t98/restlicht/js/raub.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/raub.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/raub.js
 @@ -4,7 +4,7 @@
  const RFM=new Map;let razT=0,razWeg=0,razNix=0;
  const EIGENE=['chest','bench','bench2','ofen','ofena','bed','bed2','akku','turret','spule'];
@@ -897,10 +897,10 @@ index fc6099e..380239d 100644
      if(m.rng&&see&&d<m.rng&&d>24){if(e.cd<=0){e.cd=m.atk;e.wu=.5;e.sh=1;e.sti=-1;return}if(d<50){vx=-dx/d;vy=-dy/d}else if(e.k==='schuetze')return stehen(e,dx,dy)}
      if(!klau&&see&&d<m.r+15){if(e.cd<=0){e.cd=m.atk;e.wu=.32;e.sh=0;e.sti=-1}return stehen(e,dx,dy)}
      if(!vx&&!vy){if(!klau&&see&&d<64&&e.k!=='sprenger'&&e.k!=='ramme'){vx=dx/d;vy=dy/d}
-diff --git a/repoalt/restlicht/js/render.js b/t98/restlicht/js/render.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/render.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/render.js
 index a839024..89a56d0 100644
---- a/repoalt/restlicht/js/render.js
-+++ b/t98/restlicht/js/render.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/render.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/render.js
 @@ -7,7 +7,7 @@ class LichtMap extends Map{clear(){super.clear();REN.lv++}}
  const REN={lv:0,cv:null,x:null,lc:null,ch:new Map(),q:new Set(),cx:0,cy:0,map:null,t:0,lit:new LichtMap(),rn:0,bolt:0,lift:0,ua:1,dr:[],
    init(el){this.cv=el;this.x=el.getContext('2d',{alpha:false});this.lc=cv(4,4);this.sc=cv(4,4);this.fc=cv(256,256);this.resize()},
@@ -935,10 +935,10 @@ index a839024..89a56d0 100644
  };
  // Regen: hängt nur von Spielzeit und Welt ab, ist nach dem Laden also gleich. Nie an Tag 1 und nie beim Blutmond.
  function rainNow(){if(!S||S.in||S.t<2.1||blood())return 0;return clamp((vnoise(S.t*3.4,.5,(S.seed&4095)+17)-.66)*7,0,1)}
-diff --git a/repoalt/restlicht/js/ruine.js b/t98/restlicht/js/ruine.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/ruine.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/ruine.js
 index 457235b..eb5d73f 100644
---- a/repoalt/restlicht/js/ruine.js
-+++ b/t98/restlicht/js/ruine.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/ruine.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/ruine.js
 @@ -1,16 +1,16 @@
  // Restlicht: Dächer für Ruinen (Altstadt, Tankstelle, Krankenhaus, Kraftwerk, Hütten) und ruhigere Wegweiser am Bildrand.
  // Beides wird nur gezeichnet und nie gespeichert.
@@ -960,10 +960,10 @@ index 457235b..eb5d73f 100644
    for(const r of RUI){const dx=Math.max(r.x0*T-P.x,0,P.x-(r.x1+1)*T),dy=Math.max(r.y0*T-P.y,0,P.y-(r.y1+1)*T),d=Math.max(dx,dy);if(d>400)continue;let z=1;
      if(S.fz>0)z=0;else if(!dx&&!dy)z=0;else if(build)z=.15;else if(d<18||!dx&&P.y<r.y0*T&&dy<62)z=.35;else for(const e of E)if(e.hp>0&&!e.m.prey&&e.st==='chase'&&r.reg.has(idx(tx(e.x),tx(e.y)))){z=.2;break}
      r.a+=(z-r.a)*Math.min(1,dt*7);if(Math.abs(z-r.a)<.02)r.a=z}}
-diff --git a/repoalt/restlicht/js/sachen.js b/t98/restlicht/js/sachen.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/sachen.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/sachen.js
 index 71c1d95..59a33a5 100644
---- a/repoalt/restlicht/js/sachen.js
-+++ b/t98/restlicht/js/sachen.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/sachen.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/sachen.js
 @@ -93,6 +93,7 @@ const SACHEN={
    perle:o=>{for(const s of[-1,1])o._('keramik','#b7a894').an([0,-.12,-.08],[s>0?-.25:1.35,0,0],1,()=>o.tuch((u,v)=>{const l=Math.max(Math.abs(u),Math.abs(v)),h=Math.hypot(u,v)||1,x=u/h*l,z=v/h*l;return[x*.55,-.18*(1-l*l),z*.42+.3]},20,p=>mixF('#efe6ee','#8a7a68',Math.hypot(p[0],p[2]-.3)*1.5-.1),.04));o._('perl','#f6eef2').ku([.02,.02,.2],.17,null,28)},
    zahn:o=>{zahnF(o,'#efe6cf',bogenP(t=>[-.28+t*.5-t*t*.1,.45-t*1.0+t*t*.12,0]),.17)},
@@ -972,10 +972,10 @@ index 71c1d95..59a33a5 100644
    halsband:o=>{o._('leder','#7d2a1c').rohr(bogenP(t=>{const a=t*TAU;return[Math.sin(a)*.24,Math.cos(a)*.03,Math.cos(a)*.21]},40),.026,10);o._('metall','#b9bec4').kiste(-.05,-.045,.185,.05,.045,.235,.012);o._('gold','#d9a63c').ku([0,-.095,.235],[.05,.055,.012],null,18)},
    hweste:o=>{o._('stoff','#5d6a42').tuch((u,v)=>[v*.52,.2-Math.abs(u)**2*.55,u*.34],24,null,.09);for(const x of[-.3,.25]){o._('leder','#2f2a24').rohr(bogenP(t=>{const a=-2.6+t*5.2;return[x,-.12+Math.cos(a)*.36,Math.sin(a)*.4]},24),.028,8)}for(const s of[-1,1])o._('stoff','#4a5535').kiste(-.18,-.24,s*.36-.05,.14,-.02,s*.36+.05,.03);o._('metall','#c9943a').kiste(.2,.21,-.05,.3,.26,.05,.01)},
    // Essen und Medizin
-diff --git a/repoalt/restlicht/js/save.js b/t98/restlicht/js/save.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/save.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/save.js
 index 6becf1a..2e96bdb 100644
---- a/repoalt/restlicht/js/save.js
-+++ b/t98/restlicht/js/save.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/save.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/save.js
 @@ -12,7 +12,7 @@ function packArr(a,name){const pal=[],ix={};let s='',i=0;while(i<a.length){const
  function rette(o){const n=o.s.split('undefined').length-1,zu=o.p.length-80;if(n<1||zu<1)return o;let k=0;return{p:o.p,s:o.s.replace(/undefined/g,()=>{const j=n===zu||k===0?80+k:o.p.indexOf('');k++;return ABC[j<0?0:j]})}}
  function unpackArr(o,len,val){if(o.p.length>80)o=rette(o);const a=new Uint8Array(len);let i=0;const re=/([^0-9])([0-9]*)/g;let m;while((m=re.exec(o.s))){const v=val(o.p[ABC.indexOf(m[1])]),n=m[2]?+m[2]:1;a.fill(v,i,i+n);i+=n}if(i!==len)throw Error('Karte unvollständig');return a}
@@ -985,10 +985,10 @@ index 6becf1a..2e96bdb 100644
  function unpackZone(r){const z={...r},n=r.w*r.h;z.g=unpackArr(r.g,n,k=>G[k]??G.GRASS);z.o=unpackArr(r.o,n,k=>k?OID[k]||0:0);for(const k in z.box)z.box[k]=okItems(z.box[k]).filter(Boolean);z.gone=(z.gone||[]).filter(e=>OID[e[1]]);z.mobs=(z.mobs||[]).filter(m=>MOB[m.k]);return z}
  function packState(S){return JSON.stringify({...S,over:packZone(S.over),dun:S.dun?packZone(S.dun):null,hoe:S.hoe?packZone(S.hoe):undefined,bun:S.bun?packZone(S.bun):undefined,tie:S.tie?packZone(S.tie):undefined,ups:(S.ups||[]).map(packZone),far:S.far?{...S.far,over:packZone(S.far.over),ups:(S.far.ups||[]).map(packZone)}:undefined})}
  function migrate(d,v){return d} // spätere Formate: if(v<2){…}
-diff --git a/repoalt/restlicht/js/schiff.js b/t98/restlicht/js/schiff.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/schiff.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/schiff.js
 index 875e43b..e077f03 100644
---- a/repoalt/restlicht/js/schiff.js
-+++ b/t98/restlicht/js/schiff.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/schiff.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/schiff.js
 @@ -30,7 +30,7 @@ let scT=0,scR=null;
  function schiffTakt(dt){if(scR){scR.t-=dt;if(scR.t<=0){const n=scR.n;scR=null;schiffLocken(n)}}
    if((scT-=dt)>0)return;scT=.7;const c=S.sch;if(!c||!c.x||S.tp)return;
@@ -998,10 +998,10 @@ index 875e43b..e077f03 100644
    if(c.f&&S.t>=c.f.b){const f=FAHRT[c.f.z]||FAHRT.kueste,r=Math.random;c.l=[...(c.l||[]),...f.l.map(([i,a,b])=>({i,q:a+Math.floor(r()*(b-a+1))}))];c.f=null;S.st.fahrt=(S.st.fahrt||0)+1;schiffSetzen();REN.first=1;SND.fx('horn');UI.big('Die „'+SCHN+'“ ist zurück','Fracht an Bord: '+f.t);xp(40);SAVE.now(S)}}
  const schiffPfeil=()=>{const c=S.sch;return c&&c.x&&!S.wo&&!S.in&&!S.tp&&(c.h&&!c.g||(c.l||[]).length)?[{x:c.x*T+8,y:c.y*T+20,c:'#8fc8ff',n:c.g?SCHN:'Altes Schiff'}]:[]};
  // Lärm lockt eine Handvoll Plünderer an, keine Masse
-diff --git a/repoalt/restlicht/js/schlafsack.js b/t98/restlicht/js/schlafsack.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/schlafsack.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/schlafsack.js
 index cf4f750..cc76a2d 100644
---- a/repoalt/restlicht/js/schlafsack.js
-+++ b/t98/restlicht/js/schlafsack.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/schlafsack.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/schlafsack.js
 @@ -3,7 +3,7 @@
  'use strict';
  const SCHLAF={
@@ -1011,10 +1011,10 @@ index cf4f750..cc76a2d 100644
      if(P.bed!=null)this.merk(P.bed,P.bedz||0,P.bedw||0);return P.sb.filter(b=>this.ist(b)).reverse()},
    merk(i,f,w){const L=P.sb||(P.sb=[]),k=L.findIndex(b=>b[0]===i&&b[1]===f&&(b[2]||0)===w);if(k>=0){if(k===L.length-1)return;L.splice(k,1)}L.push([i,f,w]);
      if(L.length>20){const q=L.findIndex(b=>(b[2]||0)===(S.wo||0)&&!this.ist(b));L.splice(q<0?0:q,1)}},
-diff --git a/repoalt/restlicht/js/schrank.js b/t98/restlicht/js/schrank.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/schrank.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/schrank.js
 index df7e8d0..170eb8a 100644
---- a/repoalt/restlicht/js/schrank.js
-+++ b/t98/restlicht/js/schrank.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/schrank.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/schrank.js
 @@ -17,7 +17,7 @@ function wsKosten(w){let h=0,s=0,m=0;for(const z of[S.over,...(S.ups||[])])for(l
  // ---------- Zerfall ----------
  const VFL=o=>{const b=(o.offen?O[OID[o.offen]]:o).bd||{};return b.metall||b.teile?8:b.stein?5:3},vfTeil=o=>!!o&&o.st&&!!(o.wall||o.win||o.hoch||o.use==='door'||o.offen||o.brst||o.id==='stair');
@@ -1024,10 +1024,10 @@ index df7e8d0..170eb8a 100644
  // Zeit, in der niemand gespielt hat: Der Schrank zahlt, solange Material da ist
  function abwesend(){const j=Date.now();if(S.vfT==null){S.vfT=j;S.vfG=j+3*864e5;S.vfD=dayNo()+4;return}if(S.wo||S.gast||S.in)return;const von=Math.max(S.vfT,S.vfG||0),n=(j-von)/864e5;S.vfT=j;if(!(n>.007))return;
    const zahlt=schraenke().map(w=>{const c=wsKosten(w),k=w.f+':'+w.i,a=(S.wsT=S.wsT||{})[k]||(S.wsT[k]={d:0,ok:0});let r=(a.r||0)+n,p=0;while(r>=1&&(!Object.keys(c).length||wsHat(w,c))){wsNimm(w,c);r--;p++}const offen=r>=1?r:0;a.r=offen?0:r;if(offen)a.ok=0;return{w,d:n-offen}}),e=zerfallen(n,(x,y)=>zahlt.reduce((m,q)=>hyp(q.w.x-x,q.w.y-y)<=WSR?Math.max(m,q.d):m,0));
-diff --git a/repoalt/restlicht/js/schuetze.js b/t98/restlicht/js/schuetze.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/schuetze.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/schuetze.js
 index 43d91da..a8eaeea 100644
---- a/repoalt/restlicht/js/schuetze.js
-+++ b/t98/restlicht/js/schuetze.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/schuetze.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/schuetze.js
 @@ -25,7 +25,8 @@ const GRA={L:[],an:0,z:0,V:15,G:13,
     if(wurfDa()){if(!GRA.darf())return;if(!GRA.an){GRA.an=1;GRA.z=0;SND.fx('ui')}return}
     const id=GRA.waffe();if(!id||schwimmt())return a0();const w=weapon();if(cnt(w.am)<=0)return GRA.klick(w);if(laedt(w))return;
@@ -1038,10 +1038,10 @@ index 43d91da..a8eaeea 100644
   const u0=update;update=function(dt){u0(dt);if(S&&P===S.p)GRA.takt(dt)};
   const e0=enter;enter=function(...a){GRA.L=[];GRA.an=0;return e0.apply(this,a)};
   const g0=EGO.geist;EGO.geist=function(...a){const r=g0.apply(this,a);for(const g of GRA.L){const D=dingM(IC[g.k]?g.k:'granate');this.rein(this.topf('d:'+g.k,D.g,D.s,{max:8}),this.dreh(g.ru?g.a:g.t*11,g.x/T,g.h+.02,g.y/T,.4))}return r}}
-diff --git a/repoalt/restlicht/js/schwung.js b/t98/restlicht/js/schwung.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/schwung.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/schwung.js
 index bc9300d..fee6d8a 100644
---- a/repoalt/restlicht/js/schwung.js
-+++ b/t98/restlicht/js/schwung.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/schwung.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/schwung.js
 @@ -17,6 +17,7 @@ function trFrei(f,i){const z=zone(f),u=(S.ups||[])[f],d=trRicht(f,i);if(d<0||!u|
  function dachH(r,px,py){const W=S.over.w,x=px>>4,y=py>>4,st=r.art===3?0:1;let a=y,b=y;while(r.T.has((a-1)*W+x))a--;while(r.T.has((b+1)*W+x))b++;const n=b-a+1,mi=n/2,q=py/T-a;return(r.f+1)*EH+.02+st*Math.min(1.7,mi*.55)*Math.min(q,n-q)/mi}
  // Worauf steht ein Punkt? Höchste Fläche, die nicht höher liegt als A
@@ -1059,10 +1059,10 @@ index bc9300d..fee6d8a 100644
  // Etage wechseln, ohne dass man etwas davon merkt
  function etageStill(n){const d=n-(S.fz||0);if(!d)return;S.fz=n;Z=zone(n);SPR.h-=d*EH;if(EGO.hy!=null)EGO.hy+=d*EH;flo(n).t=0;REN.lit.clear();UI.dirty=1}
  const klemmt=()=>{const w=SPR.wer,n=WAS.an;SPR.wer=P;/* Wasser ist kein Hindernis, dort landet man und schwimmt */WAS.an=wasGeht()?1:0;try{return boxHit(P.x,P.y,4)}finally{SPR.wer=w;WAS.an=n}};
-diff --git a/repoalt/restlicht/js/see.js b/t98/restlicht/js/see.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/see.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/see.js
 index e9153a7..230d836 100644
---- a/repoalt/restlicht/js/see.js
-+++ b/t98/restlicht/js/see.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/see.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/see.js
 @@ -78,7 +78,7 @@ function segeln(dt,mx,my){const r=S.raft,n=Object.keys(r.t).length;segel=hatAuf(
    const s=hyp(r.vx,r.vy);wakeT-=dt*s;if(s>12&&wakeT<0){wakeT=9;for(let j=0;j<2;j++)part(r.px+8-r.vx/s*26+(Math.random()-.5)*34,r.py+8-r.vy/s*26+(Math.random()-.5)*34,'#cfeef2',14,.9)}
    // Kartenrand: hinüber in die andere Welt
@@ -1090,10 +1090,10 @@ index e9153a7..230d836 100644
    if(S.turm&&S.turm.an){const p=Z.poi[3],X=p.x*16+8,Y=p.y*16-86;put(X,Y,120,'#ffe9b0',d);glu.push([X,Y,46,'#ffe9b0',.7])}}
  function malStrahl(X,ox,oy){if(!Z.meer||!S.turm||!S.turm.an||night<.2)return;const p=Z.poi[3],x=p.x*16+8-ox,y=p.y*16-86-oy;if(hyp(x-REN.vw/2,y-REN.vh/2)>1000)return;X.save();X.globalCompositeOperation='lighter';for(const o of[0,Math.PI]){const a=REN.t*.5+o;for(const[w,q]of[[.11,.1],[.05,.12]]){X.globalAlpha=q*night;X.fillStyle='#ffe9b0';X.beginPath();X.moveTo(x,y);X.lineTo(x+Math.cos(a-w)*900,y+Math.sin(a-w)*900);X.lineTo(x+Math.cos(a+w)*900,y+Math.sin(a+w)*900);X.fill()}}X.restore()}
  function malWetter(X,ox,oy){if(!Z.meer||S.in)return;const vw=REN.vw,vh=REN.vh,t=REN.t,p=Z.poi[1],v=Z.poi[2],n=clamp(1.9-hyp(p.x*16-P.x,p.y*16-P.y)/(p.r*16),0,1),a=clamp(1.7-hyp(v.x*16-P.x,v.y*16-P.y)/(v.r*16),0,1);
-diff --git a/repoalt/restlicht/js/seil.js b/t98/restlicht/js/seil.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/seil.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/seil.js
 index 730d7ac..0334717 100644
---- a/repoalt/restlicht/js/seil.js
-+++ b/t98/restlicht/js/seil.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/seil.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/seil.js
 @@ -6,7 +6,7 @@ ob('seilm',{n:'Seilmast',so:1,inn:4,hp:260,bd:{holz:14,stoff:4,metall:2},st:1,d:
  BUILDS.push('seilm');{const g=BGRUPPEN.find(g=>g[0]==='Haus');if(g)g[1].push('seilm')}
  const SEIL={l:[],m:[],t:0,an:null,s:null};
@@ -1103,10 +1103,10 @@ index 730d7ac..0334717 100644
  // Passt ein hängender Mensch überall unter dem Seil durch?
  function seilFrei(m,n){const l=hyp(m.x-n.x,m.y-n.y),Zs=[S.over,...(S.ups||[])];for(const e of[m,n]){const u=Zs[e.f+1];if(u&&u.g[e.i]!==G.VOID)return'Über dem Mast ist ein Stockwerk im Weg'}
    for(let s=.9;s<l-.9;s+=.4){const q=s/l,x=lerp(m.x,n.x,q)|0,y=lerp(m.y,n.y,q)|0,h=seilH(m,n,q),u=h-SEILF+.1;for(let f=0;f<Zs.length;f++){const z=Zs[f],i=y*z.w+x,o=O[z.o[i]],b=f*EH;if(f&&z.g[i]!==G.VOID&&b>u&&b-.2<h)return'Ein Stockwerk ist im Weg';if(!o||!o.so)continue;const t=b+(o.hoch?3.3:o.tl==='axe'&&!o.st&&o.big?5.6:o.wall||o.win||o.use==='door'||o.big?EH:1.3);if(t>u&&b<h)return o.tl==='axe'&&!o.st?'Ein Baum ist im Weg':'Eine Wand ist im Weg'}}return''}
-diff --git a/repoalt/restlicht/js/steg.js b/t98/restlicht/js/steg.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/steg.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/steg.js
 index 5ed9ddf..fb1dc71 100644
---- a/repoalt/restlicht/js/steg.js
-+++ b/t98/restlicht/js/steg.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/steg.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/steg.js
 @@ -1,6 +1,6 @@
  // Restlicht: Fundamente im flachen Wasser. Stege und Häuser auf Pfählen, vom Ufer aus gebaut.
  'use strict';
@@ -1115,18 +1115,18 @@ index 5ed9ddf..fb1dc71 100644
  // Was liegt unter dem Fundament? Ein Steg zählt für Boden und Tiefe weiter als Wasser
  function grundG(z,i){const g=z.g[i];return g===G.WOOD&&S&&z===S.over&&S.fl&&S.fl[i]===G.WATER?G.WATER:g}
  const stegG=(z,i)=>{const g=z.g[i];return g===G.WOOD&&grundG(z,i)===G.WATER?G.WATER:g};
-diff --git a/repoalt/restlicht/js/symbole.js b/t98/restlicht/js/symbole.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/symbole.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/symbole.js
 index ed6ca98..a358353 100644
---- a/repoalt/restlicht/js/symbole.js
-+++ b/t98/restlicht/js/symbole.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/symbole.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/symbole.js
 @@ -1,2 +1,2 @@
  // Reihenfolge der Bilder in symbole.webp, 16 je Zeile. Erzeugt mit tests/symbole.sh
 -const SYMB='holz,stein,schrott,stoff,leder,pulver,beere,pilz,fleisch,braten,suppe,dose,wasser,flasche,verband,medkit,brocken,fackel,axt,eaxt,hacke,ehacke,keule,speer,machete,glut,bogen,pistole,donner,pfeil,kugel,weste,panzer,waechter,wolfm,gewehr,mp,blutaxt,ruck,karte,kern,kokos,fisch,bfisch,fell,titan,obsidian,linse,frostk,glutherz,angel,harpune,taxt,thacke,obsk,asche,mantel,titanp,leucht,omel,maisb,honigb,beerb,fischs,jagdt,nachtt,pfannk,bergp,wintt,kokosf,festm,allerl,kamille,minze,mondb,muschel,bmuschel,perle,salbe,msud,muscht,kraeutp,zahn,kralle,wolfk,perlk,baerk,goldk,mondk,windk,gangel,halsband,hweste,nglas,tklinge,tkrone,tpanz,r_kraft,r_haut,r_lauf,r_blut,r_hast,r_funke,r_licht,r_glueck,rohw,tee,mais,gmais,erz,metall,spreng,jod,karab,schutz,platten,teile,holo,fern8,laser,lampe,magazin,bremse,visier,lauf,schnell,daempf,leg,wfell,wmantel,tarn,regen,muetze,fellm,bauh,mhelm,jeans,lederh,kampfh,turnsch,stiefel,kampfst,schiene,kohle,gold,kristall,stirn,stachel,huhn,ei,spiegel,saat,weizen,brot,kuchen,molo,granate,krach,adren,serum,benzin,sattel,bfell,baerm,honig,skarte,werfer,schloss_key,schloss_code,schloss_zu,b_fire,b_herd,b_bench,b_ofen,b_bench2,b_chest,b_bed,b_bed2,b_tonne,b_beet,b_stall,b_pritsche,b_wall1,b_wall2,b_wall3,b_fenster,b_stair,b_floor,b_tisch,b_stuhl,b_sofa,b_regal,b_teppr,b_teppb,b_topf,b_kerze,b_kamin,b_troph,b_radio,b_kweg,b_zaunh,b_blumb,b_laternb,b_brunnenb,b_door,b_btuer,b_gtor,b_stuer,b_torch,b_spike,b_mine,b_turret,b_akku,b_windrad,b_solar,b_lampe,b_ezaun,b_spule,b_floss,b_segel,b_netz,b_destille,b_wschr,b_wleiter,b_seilm,b_palis,b_palist,b_paltor,b_stachb,b_luke,b_halbw,b_halbs,hund,hundw';
 +const SYMB='holz,stein,schrott,stoff,leder,pulver,beere,pilz,fleisch,braten,suppe,dose,wasser,flasche,verband,medkit,brocken,fackel,axt,eaxt,hacke,ehacke,keule,speer,machete,glut,bogen,pistole,donner,pfeil,kugel,weste,panzer,waechter,wolfm,gewehr,mp,blutaxt,ruck,karte,kern,kokos,fisch,bfisch,fell,titan,obsidian,linse,frostk,glutherz,angel,harpune,taxt,thacke,obsk,asche,mantel,titanp,leucht,omel,maisb,honigb,beerb,fischs,jagdt,nachtt,pfannk,bergp,wintt,kokosf,festm,allerl,kamille,minze,mondb,muschel,bmuschel,perle,salbe,msud,muscht,kraeutp,zahn,kralle,wolfk,perlk,baerk,goldk,mondk,windk,gangel,schirm,halsband,hweste,nglas,tklinge,tkrone,tpanz,r_kraft,r_haut,r_lauf,r_blut,r_hast,r_funke,r_licht,r_glueck,rohw,tee,mais,gmais,erz,metall,spreng,jod,karab,schutz,platten,teile,holo,fern8,laser,lampe,magazin,bremse,visier,lauf,schnell,daempf,leg,wfell,wmantel,tarn,regen,muetze,fellm,bauh,mhelm,jeans,lederh,kampfh,turnsch,stiefel,kampfst,schiene,kohle,gold,kristall,stirn,stachel,huhn,ei,spiegel,saat,weizen,brot,kuchen,molo,granate,krach,adren,serum,benzin,sattel,bfell,baerm,honig,skarte,werfer,schloss_key,schloss_code,schloss_zu,b_fire,b_herd,b_bench,b_ofen,b_bench2,b_chest,b_bed,b_bed2,b_tonne,b_beet,b_stall,b_pritsche,b_wall1,b_wall2,b_wall3,b_fenster,b_stair,b_floor,b_tisch,b_stuhl,b_sofa,b_regal,b_teppr,b_teppb,b_topf,b_kerze,b_kamin,b_troph,b_radio,b_kweg,b_zaunh,b_blumb,b_laternb,b_brunnenb,b_door,b_btuer,b_gtor,b_stuer,b_torch,b_spike,b_mine,b_turret,b_akku,b_windrad,b_solar,b_lampe,b_ezaun,b_spule,b_floss,b_segel,b_netz,b_destille,b_wschr,b_wleiter,b_seilm,b_palis,b_palist,b_paltor,b_stachb,b_luke,b_halbw,b_halbs,hund,hundw';
-diff --git a/repoalt/restlicht/js/tag.js b/t98/restlicht/js/tag.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/tag.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/tag.js
 index 520fb3a..5e24ed4 100644
---- a/repoalt/restlicht/js/tag.js
-+++ b/t98/restlicht/js/tag.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/tag.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/tag.js
 @@ -30,7 +30,7 @@ const tpSaat=n=>(tagHeute(S.tp.d).saat+n*7919)%2147483646+1;
  function tagStart(){const alt=tagLauf();if(S&&!S.tp&&!dead)SAVE.now(S);const h=tagHeute(),r=alt&&(()=>{try{return unpackState(alt)}catch{return null}})();TPR=h.reg;UI.p=null;
    if(r&&r.tp){S=r;play();UI.big('Weiter geht’s','Ebene '+Z.tf+' · '+S.tp.p+' Punkte');return}
@@ -1136,10 +1136,10 @@ index 520fb3a..5e24ed4 100644
    S.tf={m:1,r:{},f:{tklinge:1,tkrone:1,tpanz:1}};S.tie=genTiefe(1,tpSaat(1));S.in=3;P.x=S.tie.sx;P.y=S.tie.sy;play();UI.mq=[];UI.big(h.reg.n,h.reg.t);SND.fx('door');SAVE.now(S)}
  function tagBuchSichern(b){const k=Object.keys(b.b).sort();while(k.length>30)delete b.b[k.shift()];try{localStorage.setItem(LK+'pruefung',JSON.stringify(b))}catch{}}
  const tpPlus=(n,x,y,t)=>{if(!S.tp)return;n=Math.round(n);S.tp.p+=n;if(x!=null)num(x,y,(t||'')+'+'+n,'#ffe08a')};
-diff --git a/repoalt/restlicht/js/technik.js b/t98/restlicht/js/technik.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/technik.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/technik.js
 index 6fa5dca..7ee5d60 100644
---- a/repoalt/restlicht/js/technik.js
-+++ b/t98/restlicht/js/technik.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/technik.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/technik.js
 @@ -58,7 +58,7 @@ function verwerte(s){const e=P.inv[s];if(!e||!['wep','gun','tool','arm','kl'].in
  function tresorTun(i){if(!cnt('spreng')){SND.fx('no');return say('Dicker Stahl. Dafür brauchst du einen Sprengsatz.')}if(TEL.some(t=>t.tr))return;take('spreng',1);const x=(i%Z.w)*T+8,y=(i/Z.w|0)*T+10,z=Z;say('Zündschnur brennt. Weg hier!');SND.fx('chain');
    TEL.push({tr:1,k:'circ',x,y,r:58,l:3.2,max:3.2,f(){if(Z!==z||Z.o[i]!==OID.stahlt)return;SND.fx('thunder');SND.fx('slam');shake=16;for(let k=0;k<60;k++)part(x+Math.random()*40-20,y+Math.random()*30-15,['#ffe08a','#ff7a2e','#6b665c'][k%3],120,.9);LTS.push({x,y,r:190,l:.35,c:'#ffb060'});hundKnall(x,y,64,160);for(const e of E)if(hyp(e.x-x,e.y-y)<64)hurtMob(e,160,(e.x-x)*3,(e.y-y)*3);if(hyp(P.x-x,P.y-y)<58)hurt(70,x,y,'die eigene Sprengung');setObj(i,'stahlo');delete Z.box[i];delete Z.bt[i];S.kwT=S.t;S.kwI=i;S.st.tresor=(S.st.tresor||0)+1;for(const e of E)e.st='chase';UI.big('Tresor offen','Der Knall lockt alles in der Nähe an');xp(40);quest();SAVE.now(S)}})}
@@ -1149,10 +1149,10 @@ index 6fa5dca..7ee5d60 100644
  // Landmine
  function mine(e){const i=idx(tx(e.x),tx(e.y));if(Z.o[i]!==OID.mine)return;const x=(i%Z.w)*T+8,y=(i/Z.w|0)*T+8;delete Z.hp[i];setObj(i,0);SND.fx('slam');shake=Math.max(shake,8);LTS.push({x,y,r:110,l:.18,c:'#ffb060'});for(let k=0;k<26;k++)part(x,y,['#ffe08a','#ff7a2e','#6b665c'][k%3],90,.7);for(const q of E)if(q.hp>0&&!q.m.prey&&hyp(q.x-x,q.y-y)<44)hurtMob(q,110,(q.x-x)*4,(q.y-y)*4)}
  function technikTakt(dt){strahlung(dt);if(dead)return;ofenTakt(dt);tresorTakt()}
-diff --git a/repoalt/restlicht/js/tiefe.js b/t98/restlicht/js/tiefe.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/tiefe.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/tiefe.js
 index e30e02a..bafa824 100644
---- a/repoalt/restlicht/js/tiefe.js
-+++ b/t98/restlicht/js/tiefe.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/tiefe.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/tiefe.js
 @@ -47,7 +47,7 @@ function ebene(n){const alt=S.in===3?S.dun:S.tie,mit=[];if(alt)for(const i in al
    if(S.in===3)S.dun=z;else{if(S.in===2)S.tb=[P.x,P.y+3];S.tie=z}t.m=Math.max(t.m||1,n);t.a=null;S.st.tief=Math.max(S.st.tief||0,n);tiefHin(z,n)}
  function tiefHin(z,n){S.in=3;S.fz=0;P.x=z.sx;P.y=z.sy;UI.fade();SND.fx('door');enter();unstick(P,4);P.inv0=1.2;UI.big('Ebene '+n+': '+tArt(n).n,TZIEL[z.za][0]+'. '+TZIEL[z.za][1]);UI.dirty=1;SAVE.now(S)}
@@ -1162,10 +1162,10 @@ index e30e02a..bafa824 100644
  function rufWelle(n,X,Y){const A=tArt(Z.tf);for(let k=0,t=0;k<n&&t<60;t++){const a=Math.random()*TAU,q=54+Math.random()*50,x=X+Math.cos(a)*q,y=Y+Math.sin(a)*q;if(!inZ(tx(x),tx(y))||Z.g[idx(tx(x),tx(y))]===G.VOID||boxHit(x,y,5)||!los(x,y-4,X,Y+10)&&t<40)continue;const e=spawn(A.m[Math.random()*A.m.length|0],x,y);e.st='chase';e.add=1;for(let i=0;i<10;i++)part(x+Math.random()*12-6,y-Math.random()*16,A.f,24,.7);k++}}
  function tiefeTun(u,i){const z=Z,X=i%z.w*T+8,Y=(i/z.w|0)*T+8;
    if(u==='schlund'){if(nestZu()){SND.fx('no');return say('Erst die Brutmutter besiegen')}UI.open('schlund')}
-diff --git a/repoalt/restlicht/js/tuer.js b/t98/restlicht/js/tuer.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/tuer.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/tuer.js
 index 4157d82..8d997dd 100644
---- a/repoalt/restlicht/js/tuer.js
-+++ b/t98/restlicht/js/tuer.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/tuer.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/tuer.js
 @@ -16,7 +16,7 @@ function tuerMensch(e,i,dt){const o=O[Z.o[i]];if(!o||o.use!=='door')return 0;if(
    if(l&&l.k&&(e.ks||0)<S.play){e.ks=S.play+1.6;SND.fx(l.k==='key'?'lock':'beep');num(X,Y-22,l.k==='key'?'knackt das Schloss':'rät den Code','#ffcf5a')}
    if(e.kt>=n){e.kt=0;e.kn=-1;zuTun(o,i);if(raz&&!raz.tu){raz.tu=1;UI.big('Sie sind drin!',!l||!l.k?'Deine Tür hat kein Schloss':l.k==='key'?'Das Schlüsselschloss ist geknackt':'Dein Code war zu leicht: '+l.c)}}
@@ -1175,10 +1175,10 @@ index 4157d82..8d997dd 100644
  // Türschließer
  let tzT=0;
  function tuerTakt(dt){if((tzT-=dt)>0)return;tzT=.4;if(S.in||!Z.lock)return;for(const k in Z.lock){const i=+k,o=O[Z.o[i]];if(!o||o.use!=='door'){delete Z.lock[k];continue}if(!Z.lock[k].z||!o.offen)continue;const X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+8;if(hyp(P.x-X,P.y-Y)<21||E.some(e=>e.z===S.fz&&hyp(e.x-X,e.y-Y)<15))continue;zuTun(o,i)}}
-diff --git a/repoalt/restlicht/js/ui.js b/t98/restlicht/js/ui.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/ui.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/ui.js
 index 3596906..552de69 100644
---- a/repoalt/restlicht/js/ui.js
-+++ b/t98/restlicht/js/ui.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/ui.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/ui.js
 @@ -30,9 +30,9 @@ const UI={dirty:1,bars:1,p:null,arg:null,sel:null,
      if(this.p==='box'){const l=Z.box[this.arg]=Z.box[this.arg]||[],o=O[Z.o[this.arg]],own=o&&o.box==='own';h=this.head(o?o.n:'Kiste')+`<div class="bag"><section><div class="grid">${[...l,...Array(Math.max(0,(own?20:5)-l.length)).fill(null)].slice(0,own?24:10).map((e,i)=>this.slot(e,'out:'+i)).join('')}</div><div class="row"><button class="go" data-a="all">Alles nehmen</button>${own?`<button data-a="stash">${istStall(this.arg)?'Hühner und Futter einlegen':istOfen(this.arg)?'Erz und Brennstoff einlegen':'Material einlagern'}</button>${istStall(this.arg)||istOfen(this.arg)?'':'<button data-a="ord">Sortieren</button>'}`:''}</div>${istOfen(this.arg)?'<p class="dim">1 Erz und 1 Holz werden zu 1 Metall. Kohle reicht für 4. Der Ofen arbeitet auch, wenn du weg bist.</p>':istStall(this.arg)?'<p class="dim">Jedes Ei kostet ein Futter. Ab zwei Hühnern schlüpfen auch Küken.</p>':''}</section><section><h3>Dein Rucksack</h3><div class="grid">${P.inv.map((e,i)=>this.slot(e,'in:'+i)).join('')}</div></section></div>`}
      if(this.p==='ziel')h=zielHTML()+bandeKarte()+schiffKarte();if(this.p==='schiff')h=schiffHTML();if(this.p==='gefahr')h=gefHTML();if(this.p==='leute')h=leuteHTML(this.arg);if(this.p==='notiz')h=notizHTML();if(this.p==='erfolg')h=erfolgHTML();if(this.p==='handel')h=handelHTML();if(this.p==='tuer')h=tuerHTML(this.arg);if(this.p==='akku')h=stromHTML(this.arg);
@@ -1209,11 +1209,30 @@ index 3596906..552de69 100644
    win(n){this.dialog(n===1?'Das Signal steht':'Das Signal wird stärker',n===1?`<p>Zum ersten Mal seit Jahren rauscht eine Stimme aus dem Funkgerät: „Wir hören euch. Draußen im Meer steht ein Leuchtturm. Wenn er brennt, finden wir euch.“</p><p>Tag ${dayNo()}, ${dur(S.play)} gespielt, ${S.st.kill} Infizierte besiegt.</p><p>Tief unten im Bunker hat sich ein neuer Bereich geöffnet. Dort warten stärkere Gegner und bessere Beute.</p><p>Als Nächstes baust du die <b>Werkbank Stufe 2</b>. Damit kommst du an viel bessere Sachen, später auch auf das Meer.</p>`:`<p>Bunker Stufe ${S.lvl} ist jetzt offen.</p>`,[['Weiter']])},
    saveLine(){const t=SAVE.blocked?'Eine neuere Fassung des Spiels ist da. Bitte neu laden.':!SAVE.localOk&&SAVE.cloud!=='ok'?'Achtung: Speichern klappt gerade nicht. Nutze den Sicherungs-Code.':'Gespeichert auf diesem Gerät'+(SAVE.cloud==='ok'?(SAVE.lastCloud||!SAVE.dirty?' und in der Cloud':'. Cloud ist verbunden'):'');const e=$('svl');if(e)e.textContent=t+(t.endsWith('.')||t.endsWith('…')?'':'.');$('sav').dataset.s=SAVE.blocked||!SAVE.localOk?'bad':SAVE.cloud==='ok'?'ok':'ok'},
    hud(){if(this.bars||this.dirty){this.bars=0;$('hp').style.width=P.hp+'%';$('fo').style.width=P.food+'%';$('wa').style.width=P.water+'%';$('fo').parentNode.classList.toggle('low',P.food<20);$('wa').parentNode.classList.toggle('low',P.water<20)}
-diff --git a/t98/restlicht/js/wegpunkt.js b/t98/restlicht/js/wegpunkt.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/vorrat.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/vorrat.js
+index 278c213..4657046 100644
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/vorrat.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/vorrat.js
+@@ -19,9 +19,13 @@ const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker
+   // Häufige Beute: liegt sonst erst als Modell bereit, wenn ein Gegner sie fallen lässt
+   beute:'verband kugel schrott teile stoff metall leder pulver medkit fleisch holz stein dose wasser granate pistole gold fell'.split(' '),
+   // Grafikprogramme, die sonst erst mitten im Kampf oder beim ersten Bau entstehen: Wände, Dielen, Dächer, Waffen in fremder Hand, Bosse, Funken, Blut, Splitter, Risse
+-  probe:['wand','diele','dach','waffe','glanz','boss','hell','funk','blut','splitter','riss'],
++  probe:['bau','wand','diele','dach','waffe','glanz','boss','hell','funk','blut','splitter','riss'],
+   pr(w){const K=()=>new Netz().box(-.01,-90,-.01,.01,-89.9,.01).fertig(),bild=()=>texAus(cv(4,4)),I3=(g,s,o={})=>this.merk(EGO.topf('vp:'+w+(o.n||''),g,s,{sch:0,max:1,...o}).m),flach=(add)=>new THREE.MeshBasicMaterial({map:bild(),transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:1,vertexColors:false,opacity:1,fog:!add});
+     if(w==='wand')for(const id of['wall1','fwand']){const q=wandTeil(id,'o');this.merk(EGO.topf('w:'+id+'o',q.g,q.s,{st:1,max:64}).m)}
++    // Baumodus: Vorschau in Blau und Rot, Bauplan und Hammer in der Hand. Sonst ruckt es beim ersten Öffnen
++    else if(w==='bau'){if(!S||!P||dead||build){this.probe.push(w);if(this.probe.length>1)return;this.probe.length=0;setTimeout(()=>this.probe.push('bau'),1500);return}
++      const g=REN.g;try{build={id:'wall1'};EGO.geist()}finally{build=null;REN.g=g;EGO.zv=null}for(const k in EGO.gm){EGO.gm[k].visible=false;this.merk(EGO.gm[k])}
++      for(const d of['plan','hammer']){const h=new THREE.Group();haendeBau(h,d,'wep',LOOKP[/^p\d+/.exec(figur())[0]]||PAL.p0);h.traverse(m=>{if(m.isMesh)this.merk(m)})}}
+     else if(w==='diele')I3(K(),FOTO.stoff('diele',{rx:.5,ry:.5,vs:1}));
+     else if(w==='dach'){for(const f of[M3.dach0||stoff(bild()),stoff(bild())]){const m=new THREE.Mesh(K(),f);m.receiveShadow=true;this.merk(m)}}
+     else if(w==='waffe'){I3(K(),WAF.stoff());I3(WAF.netz('brecher.auge'),M3.glutM||(M3.glutM=new THREE.MeshBasicMaterial({vertexColors:true})),{n:'g'})}
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/wegpunkt.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/wegpunkt.js
 new file mode 100644
 index 0000000..e9c62ea
 --- /dev/null
-+++ b/t98/restlicht/js/wegpunkt.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/wegpunkt.js
 @@ -0,0 +1,23 @@
 +// Restlicht: eigene Wegpunkte wie in Rust. Im Spielbild stehen nur noch sie im Kompass; Zuhause, Orte und Ereignisse zeigt allein die Karte.
 +'use strict';
@@ -1238,10 +1257,10 @@ index 0000000..e9c62ea
 +  // Knapp daneben zählt auch: Fingerspitzen sind breit
 +  let b=-1,bd=24;l.forEach((w,i)=>{const d=hyp(r.left+(w.x+.5)/W.w*r.width-e.clientX,r.top+(w.y+.5)/W.h*r.height-e.clientY);if(d<bd){bd=d;b=i}});
 +  if(b>=0)wpWeg(b);else wpSetz((e.clientX-r.left)/r.width*W.w-.5,(e.clientY-r.top)/r.height*W.h-.5);wpNeu()})}
-diff --git a/repoalt/restlicht/js/welt.js b/t98/restlicht/js/welt.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/welt.js b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/welt.js
 index 4324ddb..c9e7638 100644
---- a/repoalt/restlicht/js/welt.js
-+++ b/t98/restlicht/js/welt.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/js/welt.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/welt.js
 @@ -11,7 +11,7 @@ function weltTakt(dt){
    if(weG!==S.gid){weG=S.gid;weltReset()}
    const draus=!S.in&&!S.wo&&!sail();
@@ -1283,17 +1302,17 @@ index 4324ddb..c9e7638 100644
  // ---------- Bilder ----------
  function weltBilder(){const c=cv(44,34);for(let y=0;y<34;y++)for(let x=0;x<44;x++){const q=Math.hypot((x-22)/21,(y-22)/11.5);if(q<1){const z=q+hash(x>>1,y>>1,3)*.16;R(c,x,y,1,1,z>.93?'#7a6248':z>.8?'#5b4636':z>.6?'#3f3029':'#2a2024')}}
    blobs(c,[[22,18,9,8],[16,20,5,5],[28,20,5,4]],['#1f2430','#2f3748','#465268','#647490','#9fb4d0'],311,.6);for(const[x,y]of[[18,14],[24,12],[21,19],[27,18],[15,19],[23,23]]){R(c,x,y,2,1,'#9fe4ff');R(c,x+(x%3)-1,y+1,2,1,'#5fc0f0');R(c,x,y,1,1,'#ffffff')}SP.meteor=[c]}
-diff --git a/t98/restlicht/manifest.webmanifest b/t98/restlicht/manifest.webmanifest
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/manifest.webmanifest b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/manifest.webmanifest
 new file mode 100644
 index 0000000..3bcb84c
 --- /dev/null
-+++ b/t98/restlicht/manifest.webmanifest
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/manifest.webmanifest
 @@ -0,0 +1 @@
 +{"name":"Restlicht","short_name":"Restlicht","id":"./","start_url":"./","scope":"./","display":"fullscreen","orientation":"landscape","background_color":"#15141a","theme_color":"#15141a","lang":"de","icons":[{"src":"icon.png","sizes":"180x180","type":"image/png"}]}
-diff --git a/repoalt/restlicht/style.css b/t98/restlicht/style.css
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/style.css b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/style.css
 index 23e70da..eb1c1ee 100644
---- a/repoalt/restlicht/style.css
-+++ b/t98/restlicht/style.css
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/style.css
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/style.css
 @@ -32,7 +32,7 @@ h2{margin:0;font-size:29px;line-height:1.1}h3{margin:14px 0 8px;font-size:23px;f
  #toast,#big,#done{position:fixed;left:50%;transform:translateX(-50%);pointer-events:none;opacity:0;text-align:center;z-index:8}#toast{top:calc(58% + 0px);background:#15141ae0;padding:7px 13px;max-width:84vw}#toast.on{animation:to 2.4s}@keyframes to{0%{opacity:0}8%,80%{opacity:1}}
  #big{top:27%;width:92vw;text-shadow:0 3px #15141a}#big b{display:block;font-size:52px;line-height:1.05}#big span{font-size:19px}#big.on{animation:to 3.4s}#done{top:calc(118px + var(--t));background:#3d5a34f2;padding:8px 16px;max-width:86vw;box-shadow:0 0 0 2px #15141a;z-index:9}#done span{display:block;color:#cfe8b8}#done b{font-size:22px;font-weight:500}#done.on{animation:to 3s .2s}
@@ -1338,7 +1357,7 @@ index 23e70da..eb1c1ee 100644
  
  /* Nachladen und Rolle: getrennt. Nachladen liegt groß neben dem Schussknopf, die Rolle weiter weg */
  #nal{right:calc(122px + var(--r0));bottom:calc(126px + var(--b));width:62px;height:62px}#rol{right:calc(202px + var(--r0));bottom:calc(192px + var(--b));width:50px;height:50px}#rol svg{width:30px;height:30px}#nal.voll{opacity:.45}
-diff --git a/repoalt/restlicht/symbole.webp b/t98/restlicht/symbole.webp
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/symbole.webp b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/symbole.webp
 index 7985d7c999fab82542632ef8111b072a129488fb..000b842b257e63536453286b6f5482c743b4814f 100644
 GIT binary patch
 literal 741900
@@ -29784,10 +29803,10 @@ z#_RQ@Tt88>O#i`%J|ICU0#q6F>>6vPz}BXx+Xn#Tb%u$7nq<5V-IBvecQJ{;9?@2v
 z71)_v&8fz+bfo8+Wot`UB)CqOdm*2>+S+cQ`!b8uLMxad5FdwN`!vbmj4A1Qgyb|U
 xFFJ(u(+V+7`VL+!iXh6NP)9%!LSio|ai}g`>CVwQP#?1Z0000000000001`so-qIb
 
-diff --git a/repoalt/restlicht/version.txt b/t98/restlicht/version.txt
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/version.txt b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/version.txt
 index 6529ff8..3ad5abd 100644
---- a/repoalt/restlicht/version.txt
-+++ b/t98/restlicht/version.txt
+--- a/tmp/claude-0/s/955239040323/scratchpad/repoalt/restlicht/version.txt
++++ b/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/version.txt
 @@ -1 +1 @@
 -98
 +99

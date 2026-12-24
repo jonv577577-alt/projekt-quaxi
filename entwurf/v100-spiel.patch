@@ -1,7 +1,7 @@
-diff --git a/t98/restlicht/index.html b/n/restlicht/index.html
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/index.html b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/index.html
 index 0c4e672..8ac7c5f 100644
---- a/t98/restlicht/index.html
-+++ b/n/restlicht/index.html
+--- a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/index.html
++++ b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/index.html
 @@ -1,10 +1,10 @@
  <!DOCTYPE html>
 -<html lang="de" data-v="99"><head><meta charset="utf-8">
@@ -40,10 +40,10 @@ index 0c4e672..8ac7c5f 100644
 +<script src="js/wacht.js?v=97"></script>
 +<script src="js/wegpunkt.js?v=97"></script><script src="js/schuetze.js?v=97"></script><script src="js/sprengung.js?v=97"></script><script src="js/web.js?v=97"></script>
  </body></html>
-diff --git a/t98/restlicht/js/bauen.js b/n/restlicht/js/bauen.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/bauen.js b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/bauen.js
 index 41878a7..c8dc534 100644
---- a/t98/restlicht/js/bauen.js
-+++ b/n/restlicht/js/bauen.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/bauen.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/bauen.js
 @@ -1,7 +1,7 @@
  // Restlicht: Bauen mit dem Finger. Tippen setzt ein Teil, Ziehen eine Reihe oder ein ganzes Rechteck. Der Stick hat dabei seinen festen Platz.
  'use strict';
@@ -54,10 +54,10 @@ index 41878a7..c8dc534 100644
  let bau=null,bForm=0,RUECK=[],POP=[];
  const bKost=id=>id==='x'?null:id==='floor'?FLOOR.bd:O[OID[id]].bd;
  // Holzboden auf dem Wasser vergrößert das Floß und kostet mehr
-diff --git a/t98/restlicht/js/core.js b/n/restlicht/js/core.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/core.js b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/core.js
 index c4fb877..c2a4917 100644
---- a/t98/restlicht/js/core.js
-+++ b/n/restlicht/js/core.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/core.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/core.js
 @@ -18,6 +18,7 @@ const I={
    stein:{n:'Stein',m:99,k:'mat',d:'Liegt am Boden und steckt in Felsen.'},
    erz:{n:'Metallerz',m:99,k:'mat',d:'Aus Erzbrocken. Im Ofen wird daraus Metall.'},
@@ -119,10 +119,10 @@ index c4fb877..c2a4917 100644
  ob('obsid',{n:'Obsidian',so:1,hp:40,tl:'pick',inn:1,min:8,mt:'Titanhacke',dr:[['obsidian',3,5]],re:2.4});
  ob('eisblock',{n:'Eisblock',so:1,hp:12,tl:'pick',inn:1,dr:[['stein',2,5]],re:1.6});
  ob('eiskiste',{n:'Kühlkammer',so:1,inn:1,box:'eis',once:1,lt:[52,'#58c8ff']});
-diff --git a/t98/restlicht/js/dach.js b/n/restlicht/js/dach.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/dach.js b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/dach.js
 index 860c6ed..77e58e7 100644
---- a/t98/restlicht/js/dach.js
-+++ b/n/restlicht/js/dach.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/dach.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/dach.js
 @@ -10,11 +10,11 @@ function dachRaeume(){DR_=[];if(S.in||S.wo||!S.over)return;const W=S.over.w;
          for(let n=0;n<q.length&&ok;n++){const j=q[n],x=j%W;if(q.length>150||x<2||x>W-3||j<W*2||j>=z.o.length-W*2||z.g[j]===G.VOID||z.g[j]===G.WATER||f===0&&RD.has(j)){ok=0;break}const o=O[z.o[j]];if(o&&(o.id==='windrad'||o.id==='solar'||o.big&&!o.st)){ok=0;break}
            for(const d of[1,-1,W,-W]){const k=j+d;if(reg.has(k)||dZu(O[z.o[k]]))continue;reg.add(k);q.push(k)}}
@@ -154,10 +154,10 @@ index 860c6ed..77e58e7 100644
          else{const br=r.art===1?7:8,v=(gx+(reihe%2)*(br>>1))%br,t=q%5;m=(t===4?.62:v===0?.7:t===0?1.2:1)*(.88+hash((gx+(reihe%2)*(br>>1))/br|0,reihe,9)*.24)}
          m*=nord?1.12:1;if(k<0||k>15)m*=.62;px(X0+k,Y,C,m)}vor=yy}
      // First, Traufe und Schatten darunter
-diff --git a/t98/restlicht/js/effekte.js b/n/restlicht/js/effekte.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/effekte.js b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/effekte.js
 index 05b582b..8682c64 100644
---- a/t98/restlicht/js/effekte.js
-+++ b/n/restlicht/js/effekte.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/effekte.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/effekte.js
 @@ -13,7 +13,7 @@ function brocken(x,y,cs,n,sp,o={}){if(REN.spar)n=n>>1;for(let k=0;k<n&&BR.length
  const ring=(x,y,r,l,c)=>RI.push({x,y,r,l,l0:l,c});
  // ---------- Stoffe ----------
@@ -167,10 +167,10 @@ index 05b582b..8682c64 100644
  const feldOrt=i=>[(i%Z.w)*T+8,(i/Z.w|0)*T+8];
  // ---------- Bauen ----------
  function aufstell(i,id,n){const o=O[OID[id]]||{id,st:1,bd:FLOOR.bd};SETZ.set(i,{z:Z,t:REN.t+(n||0)*.035,s:stoffVon(o),f:o.flat||o.tepp||id==='floor',e:n||0})}
-diff --git a/t98/restlicht/js/ego.js b/n/restlicht/js/ego.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/ego.js b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/ego.js
 index fdd5ebb..b682938 100644
---- a/t98/restlicht/js/ego.js
-+++ b/n/restlicht/js/ego.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/ego.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/ego.js
 @@ -106,8 +106,9 @@ statik(){if(POP.length||this.pops){this.pops=null;for(const p of POP)if(!p.b&&p.
    this.leer(true);this.tuerN=[];const M=this.M||(this.M=new THREE.Matrix4()),fx=Math.cos(this.yaw),fy=Math.sin(this.yaw),R0=Z.lvl?20:this.R,gr=this.bat.get('gras'),grw=this.bat.get('grasw')||gr,GRR=REN.spar>1?7:REN.spar?10:13,GRF=REN.spar>1?9:REN.spar?14:21;
    const dreh=(a,x,y,z,s=1,h=s)=>{const c=Math.cos(a),q=Math.sin(a);M.set(c*s,0,q*s,x,0,h,0,y,-q*s,0,c*s,z,0,0,0,1);return M};this.dreh=dreh;
@@ -201,10 +201,10 @@ index fdd5ebb..b682938 100644
    if(z.hp[i]!=null&&(o.st||o.erde||o.fw)&&o.wall){const q=z.hp[i]/o.hp,k=q<.34?2:q<.67?1:0;if(q<.97&&SP.riss)this.rein(this.topf('riss'+k,()=>new Netz().box(-.505,0,-.505,.505,EH,.505,{u:0,o:0}).fertig(),()=>stoff(texAus(sauber(SP.riss[k])),{at:.5}),{st:1,sch:0}),this.dreh(0,px,y0,pz))}},
  wand(o,z,i,x,y,y0){const wob=WOB[i]?Math.sin(WOB[i]*60)*.04:0,F=wandForm(z,i),hp=z.hp[i],k=hp==null?-1:hp/o.hp<.34?2:hp/o.hp<.67?1:hp/o.hp<.97?0:-1;for(const[t,a]of F){const q=wandTeil(o.id,t);this.rein(this.topf('w:'+o.id+t,q.g,q.s,{st:1,max:64}),this.dreh(a+wob,x+.5,y0,y+.5));if(k>=0&&t!=='p'){const d=WANDT[o.id]&&wandBild(o.id)[1][0]+.034,e=t==='o'?0:-.5;this.rein(this.topf('riss'+k+t+o.id,()=>new Netz().box(e,0,-d,e+.5,EH,d,{v:[e+.5,0,e+1,1],h:[.5-e-.5,0,1-e-.5,1],r:0,l:0,u:0,o:0}).fertig(),()=>stoff(glattT(feinB(sauber(SP.riss[k]),.1)),{at:.5}),{st:1,sch:0}),this.dreh(a+wob,x+.5,y0,y+.5))}}},
  // ---------- Dächer ----------
-diff --git a/t98/restlicht/js/erfolge.js b/n/restlicht/js/erfolge.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/erfolge.js b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/erfolge.js
 index 8643fe7..8b60f3e 100644
---- a/t98/restlicht/js/erfolge.js
-+++ b/n/restlicht/js/erfolge.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/erfolge.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/erfolge.js
 @@ -6,7 +6,7 @@ const ERF=[
   ['nacht','stirn','Durchgehalten','Nächte überlebt',()=>ZA('dawn'),[3,10,30]],
   ['kiste','schrott','Plünderer','Kisten durchsucht',()=>ZA('box'),[10,60,200]],
@@ -214,10 +214,10 @@ index 8643fe7..8b60f3e 100644
   ['blut','medkit','Blutmond','Blutmonde überstanden',()=>ZA('moon'),[1,3,8]],
   ['kol','fleisch','Riesentöter','Kolosse besiegt',()=>ZA('kol'),[1,3,8]],
   ['panz','werfer','Panzerknacker','Spähpanzer zerstört',()=>ZA('panz'),[1,3,8]],
-diff --git a/t98/restlicht/js/flaechen.js b/n/restlicht/js/flaechen.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/flaechen.js b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/flaechen.js
 index 4191e0e..59cc7af 100644
---- a/t98/restlicht/js/flaechen.js
-+++ b/n/restlicht/js/flaechen.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/flaechen.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/flaechen.js
 @@ -37,7 +37,7 @@ function feinB(c0,korn=.13,al=0){let W=c0.width,H=c0.height,s=new Uint32Array(c0
    for(let k=0;k<2;k++){const n=new Uint32Array(W*H*4),w=W*2;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,p=s[i],a=y?s[i-W]:p,d=y<H-1?s[i+W]:p,l=x?s[i-1]:p,r=x<W-1?s[i+1]:p,j=y*2*w+x*2;n[j]=l===a&&l!==d&&a!==r?a:p;n[j+1]=a===r&&a!==l&&r!==d?r:p;n[j+w]=d===l&&d!==r&&l!==a?l:p;n[j+w+1]=r===d&&r!==a&&d!==l?d:p}s=n;W=w;H*=2}
    const c=cv(W,H),im=c.x.createImageData(W,H),d=im.data,o=new Uint8Array(s.buffer),ur=new Uint8Array(O1.buffer);for(let i=0;i<W*H;i++){const x=i%W,y=i/W|0,m=1-korn/2+(vnoise(x*.55,y*.55,7)*.6+hash(x,y,5)*.4)*korn;for(let q=0;q<3;q++)d[i*4+q]=o[i*4+q]*m;d[i*4+3]=al?o[i*4+3]:ur[((y>>2)*W0+(x>>2))*4+3]}c.x.putImageData(im,0,0);return c}
@@ -236,10 +236,10 @@ index 4191e0e..59cc7af 100644
      for(const[e,f]of[[0,.13],[EH-.13,EH]])N.box(a,e,-d-.03,a+.5,f,d+.03,{a:[a+.5,.02,a+1,.075],r:0,l:0},id==='wall1'?[.66,.62,.58]:dz)}return M3[K]={g:N.fertig(),s:wandStoff(id)}}
  // Welche Teile stehen auf diesem Feld?
  const istWd=o=>!!o&&!!(o.wall||o.use==='door'||o.offen||o.win||o.id==='rwin'||o.id==='ftor'||o.id==='ftoro');
-diff --git a/t98/restlicht/js/freunde.js b/n/restlicht/js/freunde.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/freunde.js b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/freunde.js
 index 565a4fe..386f65d 100644
---- a/t98/restlicht/js/freunde.js
-+++ b/n/restlicht/js/freunde.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/freunde.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/freunde.js
 @@ -5,7 +5,7 @@
  const NET={n:0,rolle:null,ich:'',id:0,modus:'mit',code:'',name:'',V:new Map(),sp:new Map(),q:0,nid:1,sch:null,tot:[],drK:new Map(),ab:[]};
  const NABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',NPRE='restlicht1-',NVOR=[['axt',1],['hacke',1],['verband',3],['wasser',2],['beere',5]];
@@ -249,10 +249,10 @@ index 565a4fe..386f65d 100644
  const nName=()=>{try{return(localStorage.getItem(LK+'spname')||'').slice(0,14)}catch{return''}};
  const nSauber=(s,n=14)=>String(s||'').replace(/[<>&"'`]/g,'').slice(0,n);
  MOB.spieler={hp:100,sp:0,dmg:0,r:5,dr:[],prey:1,mensch:1,fo:5,n:'Spieler'};
-diff --git a/t98/restlicht/js/game.js b/n/restlicht/js/game.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/game.js b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/game.js
 index 9f36913..237582a 100644
---- a/t98/restlicht/js/game.js
-+++ b/n/restlicht/js/game.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/game.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/game.js
 @@ -107,7 +107,7 @@ function face(dx,dy){P.ang=Math.atan2(dy,dx);P.dir=Math.abs(dx)>Math.abs(dy)*.9?
  function nearestMob(r,see){let b=null,d=r;for(const e of E){if(e.hp<=0||e.z>S.fz||(!see&&e.z!==S.fz))continue;const q=hyp(e.x-P.x,e.y-P.y)-e.m.r;if(q<d&&(!see||(e.z<S.fz?frei(P.x,P.y-4,e.x,e.y-4):los(P.x,P.y-4,e.x,e.y-4)))){d=q;b=e}}return b}
  function harvestTarget(){let b=-1,bd=30;const X=tx(P.x),Y=tx(P.y);for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){const o=objAt(x,y);if(!o||!o.dr||o.st)continue;const dx=x*T+8-P.x,dy=y*T+8-P.y,d=hyp(dx,dy)-(Math.cos(Math.atan2(dy,dx)-(P.ang||0))*5);if(d<bd){bd=d;b=idx(x,y)}}return b}
@@ -291,10 +291,10 @@ index 9f36913..237582a 100644
  // Alles in der Nähe auf einmal, über alle Etagen
  function schadenListe(){const l=[];if(S.in)return l;for(const z of[S.over,...(S.ups||[])])for(const k in z.hp){const i=+k,o=O[z.o[i]];if(!o||!o.st||z.hp[i]>=o.hp*.97)continue;if(hyp((i%z.w)*T+8-P.x,(i/z.w|0)*T+8-P.y)<260)l.push({z,i,o,q:z.hp[i]/o.hp})}return l.sort((a,b)=>a.q-b.q)}
  function schadenKosten(l){const c={};for(const s of l){const k=heilK(s.o,1-s.q);for(const m in k)c[m]=(c[m]||0)+k[m]}return c}
-diff --git a/t98/restlicht/js/huette.js b/n/restlicht/js/huette.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/huette.js b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/huette.js
 index c4aa660..4a124cb 100644
---- a/t98/restlicht/js/huette.js
-+++ b/n/restlicht/js/huette.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/huette.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/huette.js
 @@ -2,7 +2,7 @@
  // Außerdem merkt sich das Spiel, wie fein dieses Gerät zeichnen kann.
  'use strict';
@@ -304,10 +304,10 @@ index c4aa660..4a124cb 100644
  // Ring aus 5 mal 5 Feldern, innen bleiben 3 mal 3 frei. Die Tür sitzt dort, wohin man schaut.
  function hutPlan(){const x=tx(P.x),y=tx(P.y),c=Math.cos(EGO.yaw),s=Math.sin(EGO.yaw),q=Math.abs(c)>Math.abs(s),t=q?[x+2*Math.sign(c),y]:[x,y+2*Math.sign(s)],w=[],zu=[];let da=0,tuer=null;for(let b=-2;b<3;b++)for(let a=-2;a<3;a++){if(Math.abs(a)<2&&Math.abs(b)<2)continue;const X=x+a,Y=y+b;if(!inZ(X,Y)){zu.push([X,Y]);continue}const i=idx(X,Y),o=O[Z.o[i]];if(o&&(o.wall||o.use==='door'||o.win)){da++;continue}if(X===t[0]&&Y===t[1]){tuer=[X,Y];continue}w.push([X,Y])}
    const alt=build.id,gut=[],pr=(id,p)=>{build.id=id;const g=pruef(p[0],p[1]);return g&&(g.ok||!g.why&&!O[Z.o[idx(p[0],p[1])]]&&Z.g[idx(p[0],p[1])]!==G.WATER)};const id=hutWand();try{for(const p of w)(pr(id,p)?gut:zu).push(p);if(tuer&&!pr('door',tuer)){zu.push(tuer);tuer=null}}finally{build.id=alt}
-diff --git a/t98/restlicht/js/schrank.js b/n/restlicht/js/schrank.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/schrank.js b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/schrank.js
 index 170eb8a..c802987 100644
---- a/t98/restlicht/js/schrank.js
-+++ b/n/restlicht/js/schrank.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/schrank.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/schrank.js
 @@ -37,7 +37,7 @@ const wsSchutz=i=>{const w=wsNah(i,Z.w),a=w&&wsTag(w);return a&&a.ok?.7:1};
   const g0=ghost;ghost=function(){const r=g0();if(r&&r.ok&&build){if(build.id==='wschr'&&!r.rep&&schraenke().some(w=>hyp(w.x-r.x,w.y-r.y)<=WSR)){r.ok=false;r.why='Hier steht schon ein Werkzeugschrank in der Nähe'}else if(S.gast&&NET.modus==='gegen'&&wsNah(r.i,Z.w)&&((Z.ow||{})[wsNah(r.i,Z.w).i]||'h')!==NET.wer()){r.ok=false;r.why='Dieses Gebiet gehört jemand anderem'}}return r};
   const r0=UI.render;UI.render=function(...a){const r=r0.apply(this,a);if(this.p==='box'&&O[Z.o[this.arg]]?.id==='wschr'){const w=schraenke().find(w=>w.z===Z&&w.i===this.arg);if(w){const c=wsKosten(w),an=wsTag(w),e=document.createElement('p');e.className='dim wst';e.innerHTML=`${an&&an.ok?'<b class="gut">Dein Haus ist geschützt.</b>':'<b class="no">Dein Haus zerfällt: Es fehlt Material.</b>'} Unterhalt am Tag: <span class="cost">${Object.keys(c).length?Object.entries(c).map(([k,n])=>`<em>${pic(k)}${n}</em>`).join(''):'nichts'}</span>${Object.keys(c).length?' Reicht noch für '+(wsTage(w)===1?'einen Tag':wsTage(w)+' Tage')+'.':''} Spielst du nicht, zählt jeder echte Tag.`;const s=$('sheet').querySelector('.bag section');if(s)s.prepend(e)}}return r}}
@@ -317,10 +317,10 @@ index 170eb8a..c802987 100644
  function hamHeb(i,still){const o=O[Z.o[i]],n=o&&HOEHER[o.id];if(!n||!can(O[OID[n]].bd))return 0;pay(O[OID[n]].bd);delete Z.hp[i];setObj(i,n);S.st.built[n]=(S.st.built[n]||0)+1;POP.push({x:(i%Z.w)*T+8,y:(i/Z.w|0)*T+8,z:S.fz,t:REN.t+still*.05,i});if(!still||still<5){burst((i%Z.w)*T+8,(i/Z.w|0)*T+4,['#c9b796','#848a92'],12,45)}return 1}
  // Alle gleichen Wände, die zusammenhängen, auch über Türen und Fenster hinweg
  function hamGleich(i){const id=O[Z.o[i]].id,q=[i],da=new Set(q),l=[];while(q.length&&da.size<400){const j=q.shift(),o=O[Z.o[j]];if(o.id===id)l.push(j);for(const d of[1,-1,Z.w,-Z.w]){const k=j+d,p=O[Z.o[k]];if(da.has(k)||!p||!p.st||!(p.wall||p.win||p.hoch||p.brst||p.use==='door'||p.offen))continue;da.add(k);q.push(k)}}return l}
-diff --git a/t98/restlicht/js/schuss.js b/n/restlicht/js/schuss.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/schuss.js b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/schuss.js
 index e19794d..70af062 100644
---- a/t98/restlicht/js/schuss.js
-+++ b/n/restlicht/js/schuss.js
+--- a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/js/schuss.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/schuss.js
 @@ -53,6 +53,6 @@ function huelse(E3,w){const g=M3.huelg||(M3.huelg=(()=>{const N=new Netz();N.roh
  {const s0=schussTreffer;schussTreffer=function(e,s,v){const v0=e.hp;s0(e,s,v);if(s.me&&e.hp<v0){SCH.tr=.24;SCH.tk=e.hp<=0?2:s.kr?1:0;if(!s.kr)SND.noise(.018,3400,{v:.12,q:2.5})}}}
  {const o0=EGO.oben;EGO.oben=function(dt){o0.call(this,dt);if(SCH.tr<=0||UI.p||dead)return;SCH.tr-=dt;const X=this.x2,q=clamp(SCH.tr/.24,0,1),cx=innerWidth/2,cy=innerHeight/2,a=7+(1-q)*4,b=a+8;X.globalAlpha=Math.min(1,q*2);for(const[w,c]of[[5,'#15141a'],[2.4,SCH.tk===2?'#ff5a3a':SCH.tk?'#ffcf5a':'#fff6e4']]){X.lineWidth=w;X.strokeStyle=c;X.beginPath();for(const[x,y]of[[1,1],[1,-1],[-1,1],[-1,-1]]){X.moveTo(cx+x*a,cy+y*a);X.lineTo(cx+x*b,cy+y*b)}X.stroke()}X.globalAlpha=1}}
@@ -329,11 +329,11 @@ index e19794d..70af062 100644
 +function einschlag(s,o){const v=hyp(s.vx,s.vy)||1,x=s.x-s.vx/v*5,y=s.y-s.vy/v*5,m=/wall[34]|stahl|metall|tank|auto|spind/.test(o.id)?2:o.tl==='hacke'||/stein|fels|wall2|beton|rock/.test(o.id)?1:0;for(let k=0;k<3;k++)wolke(x+Math.random()*4-2,y-10,['#c2ab88','#b7b4ae','#a8abb0'][m],{vx:-s.vx/v*(14+k*8),vy:-s.vy/v*12-8,g:.3+k*.16,l:.45+k*.12,a:.6});for(let k=0;k<(m?7:5);k++)part(x,y-6,m?['#fff4c0','#ffb545','#8f979f'][k%3]:['#ad7f52','#8a5f3a','#d9b98a'][k%3],m?70:42,.35)}
  // Pulverrauch steigt an der Mündung auf, nicht am Boden
  {const r0=schussRauch,V=new THREE.Vector3();schussRauch=function(a,w){const t=EGO.on&&P===S.p&&EGO.ha&&EGO.ha.visible&&EGO.ha.userData.t,s=t&&t.feu&&SCHW[w.id];if(!s)return EGO.on?0:r0(a,w);t.feu.updateWorldMatrix(true,false);V.setFromMatrixPosition(t.feu.matrixWorld);const fz=(S.fz||0)*EH,n=REN.spar?2:w.id==='donner'||w.id==='gewehr'?5:3;for(let k=0;k<n;k++){const q=k*2.6,g0=(V.z+Math.sin(a)*q*.045)*T;wolke(V.x*T+Math.cos(a)*q*.7,g0-(V.y-fz-.35)*T,'#c9c6be',{vx:Math.cos(a)*(26-k*4)+(Math.random()-.5)*7,vy:-3-Math.random()*5,g:.13+k*.05+s.f*.12,l:.55+k*.12});WO[WO.length-1]&&(WO[WO.length-1].g0=g0)}}}
-diff --git a/n/restlicht/js/sprengung.js b/n/restlicht/js/sprengung.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/sprengung.js b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/sprengung.js
 new file mode 100644
 index 0000000..ef2df99
 --- /dev/null
-+++ b/n/restlicht/js/sprengung.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/sprengung.js
 @@ -0,0 +1,116 @@
 +// Restlicht: Raiden wie in Rust. C4, Sprengsätze, Raketen und Sprengmunition. Wie viele Treffer ein Bauteil aushält, steht in RAID.
 +// S.spl=[{k,x,y,h,f,i,a,t}]: Ladungen, die gerade ticken. Sie bleiben im Spielstand.
@@ -451,11 +451,11 @@ index 0000000..ef2df99
 +   for(const t of SPG.D)this.wuerfel(t.x/T,t.h,t.y/T,t.s*1.6,t.s*.5,t.s*t.q*1.6,t.a,t.c);return r};
 + // Beim Zielen auf eine Wand zeigt die Ladung, wie viele es noch braucht
 + const o0=EGO.oben;let t=0,txt=null;EGO.oben=function(dt){o0.call(this,dt);if(!S||dead||UI.p||build||S.in||S.wo)return;const e=P.inv[P.sel],w=e&&I[e.i],k=!w?null:w.haft?e.i:w.rk?'rakete':null;if(!k)return;if((t-=dt)<=0){t=.15;const q=SPG.blick(w.rk?16:2.9);txt=q&&q.o&&!q.boden&&SPG.ziel_(q.o)?[q.o.use==='door'?'':q.o.n,'noch '+SPG.rest(k,q.o,q.z,q.i)+' × '+I[k].n]:null}if(!txt)return;const X=this.x2,x=innerWidth/2,y=innerHeight/2+44;X.save();X.textAlign='center';X.lineWidth=4;X.lineJoin='round';X.strokeStyle='rgba(12,12,14,.8)';X.font='17px "Kopf",sans-serif';for(const[i,s]of txt.entries()){X.fillStyle=i?'#ffb35c':'#f2ece0';X.strokeText(s,x,y+i*18);X.fillText(s,x,y+i*18)}X.restore()}}
-diff --git a/n/restlicht/js/stufen.js b/n/restlicht/js/stufen.js
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/stufen.js b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/stufen.js
 new file mode 100644
 index 0000000..8576f9d
 --- /dev/null
-+++ b/n/restlicht/js/stufen.js
++++ b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/js/stufen.js
 @@ -0,0 +1,47 @@
 +// Restlicht: Ausbaustufen wie in Rust. Holz, Stein, Metall, Hochwertiges Metall für Wände, halbe Wände, Fenster, Treppen, Böden; Dächer folgen den Wänden.
 +// Wände wechseln das Objekt (wall1 bis wall4). Alles andere merkt sich die Stufe: z.bs[Feld]=Stufe des Objekts, z.sf[Feld]=Stufe des Bodens (2 bis 4, sonst Holz).
@@ -504,10 +504,10 @@ index 0000000..8576f9d
 +   const ref=e.querySelector('[data-h=ab]'),L=hamGanz?stufHaus(Z,f.i):null;let h=`<i data-stf="${key}" hidden></i><button data-h="ganz" class="hk stf gz${hamGanz?' on':''}"><b>${hamGanz?'Etage':'Einzeln'}</b><span>${hamGanz?L.length+' Teile':f.b?'Boden':O[Z.o[f.i]].n}</span></button>`;
 +   for(let t=2;t<5;t++){let c=stufKost(Z,f.i,t,f.b),n=1;if(L)[c,n]=kostSumme(Z,L,t);const da=L?n===0:f.s>=t;if(da)continue;h+=`<button data-h="u${t}" class="hk stf st${t}${(L?Object.keys(c).some(k=>cnt(k)>0):can(c))?'':' off'}"><b>${t===4?'HQ':STN[t]}</b><span class="kk">${Object.entries(c).map(([k,n])=>`<em class="${cnt(k)<n?'no':''}">${pic(k)}${n}</em>`).join('')}</span></button>`}
 +   ref?ref.insertAdjacentHTML('afterend',h):e.insertAdjacentHTML('afterbegin',h);e.querySelector('[data-h=st]')?.classList.add('alt')}}
-diff --git a/t98/restlicht/style.css b/n/restlicht/style.css
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/style.css b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/style.css
 index eb1c1ee..a93dd8a 100644
---- a/t98/restlicht/style.css
-+++ b/n/restlicht/style.css
+--- a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/style.css
++++ b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/style.css
 @@ -32,7 +32,7 @@ h2{margin:0;font-size:29px;line-height:1.1}h3{margin:14px 0 8px;font-size:23px;f
  #toast,#big,#done{position:fixed;left:50%;transform:translateX(-50%);pointer-events:none;opacity:0;text-align:center;z-index:8}#toast{top:calc(58% + 0px);background:#15141ae0;padding:7px 13px;max-width:84vw}#toast.on{animation:to 2.4s}@keyframes to{0%{opacity:0}8%,80%{opacity:1}}
  #big{top:27%;width:92vw;text-shadow:0 3px #15141a}#big b{display:block;font-size:52px;line-height:1.05}#big span{font-size:19px}#big.on{animation:to 3.4s}#done{top:calc(118px + var(--t));background:#3d5a34f2;padding:8px 16px;max-width:86vw;box-shadow:0 0 0 2px #15141a;z-index:9}#done span{display:block;color:#cfe8b8}#done b{font-size:22px;font-weight:500}#done.on{animation:to 3s .2s}
@@ -540,10 +540,10 @@ index eb1c1ee..a93dd8a 100644
  @media(orientation:landscape) and (max-height:560px){#nal{right:calc(113px + var(--r0));bottom:calc(13px + var(--b));width:62px;height:62px}#rol{right:calc(216px + var(--r0));bottom:calc(95px + var(--b));width:46px;height:46px}body:not(.flug) #duk{bottom:calc(143px + var(--b))}}
  @media(orientation:portrait){body:not(.flug) #duk{bottom:calc(250px + var(--b))}}
 +#nal.xpl path{fill:#ff8a5c}
-diff --git a/t98/restlicht/version.txt b/n/restlicht/version.txt
+diff --git a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/version.txt b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/version.txt
 index 3ad5abd..c4fbb1c 100644
---- a/t98/restlicht/version.txt
-+++ b/n/restlicht/version.txt
+--- a/tmp/claude-0/s/955239040323/scratchpad/t98/restlicht/version.txt
++++ b/tmp/claude-0/s/955239040323/scratchpad/n/restlicht/version.txt
 @@ -1 +1 @@
 -99
 +97
