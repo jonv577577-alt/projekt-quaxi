@@ -12,7 +12,7 @@ const R=await p.evaluate(async()=>{const o=[],t=(n,g,x)=>o.push([n,!!g,x??'']);$
  let lag=0;for(let k=0;k<20;k++){neu();EGO.nick=-.12;IN.act=true;lauf(50);IN.act=false;lauf(90);lag+=DR.some(d=>d.i==='pfeil')||cnt('pfeil')>29?1:0}t('die meisten Pfeile liegen noch da',lag>8&&lag<20,lag);
  neu();P.inv.forEach((e,i)=>{if(e&&e.i==='pfeil')P.inv[i]=null});IN.act=true;lauf(60);t('ohne Pfeile kein Spannen',!BOG.an&&!SH.length);
  neu();IN.act=true;lauf(20);add('axt',1);P.sel=P.inv.findIndex(e=>e&&e.i==='axt');lauf(2);t('Waffenwechsel bricht ab',!BOG.an);
- neu();Z.o[idx(81,84)]=OID.pine;IN.act=true;lauf(4);t('am Baum wird geerntet statt gespannt',!BOG.an);IN.act=false;Z.o[idx(81,84)]=0;
+ neu();Z.o[idx(81,84)]=OID.pine;IN.act=true;lauf(4);t('auch vor dem Baum wird gespannt, nicht gehackt',!!BOG.an);IN.act=false;Z.o[idx(81,84)]=0;
  neu();puppe(80);IN.act=true;lauf(55);for(let i=0;i<8;i++)REN.draw(.05);t('Sehne ist gezogen',SCH.zug>.3,SCH.zug);return o});
 let bad=0;for(const[n,g,x]of R){console.log((g?'ok   ':'BAD  ')+n+' '+x);if(!g)bad++}if(process.env.OUT)await p.screenshot({path:process.env.OUT+'bogen2.png'});
 await p.evaluate(()=>{IN.act=false;EGO.nick=.05;for(let i=0;i<14;i++){paused=false;update(1/60);paused=true}for(let i=0;i<3;i++)REN.draw(.02)});if(process.env.OUT)await p.screenshot({path:process.env.OUT+'bogen3.png'});
