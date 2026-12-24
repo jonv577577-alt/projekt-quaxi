@@ -152,7 +152,7 @@ function openBox(i,o){if(o.id==='hnest'&&nestZu()){SND.fx('no');return say('Erst
 function ghost(){const a=P.ang||0;let x=build.tx,y=build.ty;if(x==null||hyp(x*T+8-P.x,y*T+8-P.y)>BWEIT){build.tx=null;x=tx(P.x+Math.cos(a)*18);y=tx(P.y-2+Math.sin(a)*18);if(x===tx(P.x)&&y===tx(P.y)){x+=Math.abs(Math.cos(a))>=Math.abs(Math.sin(a))?Math.sign(Math.cos(a)):0;y+=Math.abs(Math.cos(a))<Math.abs(Math.sin(a))?Math.sign(Math.sin(a)):0}}
   if(!inZ(x,y))return null;const i=idx(x,y),o=O[Z.o[i]],g=Z.g[i],r={x,y,i,ok:false,t:'Bauen'},up=S.fz>0;if(up&&build.id!=='floor'&&build.id!=='x'&&g===G.VOID){r.why='Hier fehlt der Boden';return r}
   if(build.id==='x'){r.ok=!!(o&&o.st&&o.id!=='stairo')||(!o&&(up?g===G.WOOD&&i!==idx(tx(P.x),tx(P.y)):deck(i)?!KERN(x-S.raft.x,y-S.raft.y)&&haelt(relK(x,y))&&i!==idx(tx(P.x),tx(P.y)):S.fl&&S.fl[i]!=null));r.t='Abreißen';return r}
-  if(build.id==='floor'){if(up){if(g===G.VOID&&!stuetze(S.fz,i))r.why='Zu weit weg von Wänden oder Treppe darunter';r.ok=g===G.VOID&&!r.why&&can(FLOOR.bd);return r}if(g===G.WATER){if(!amFloss(x,y)||deck(i)){r.why=deck(i)?'Hier ist schon Floß':'Auf dem Wasser geht das nur direkt am Floß';return r}if(Math.abs(x-S.raft.x)>5||Math.abs(y-S.raft.y)>5){r.why='Größer kann dein Floß nicht werden';return r}r.t='Floß erweitern';r.ok=can(FLOSSB);if(!r.ok)r.why='Ein Floßfeld kostet 5 Holz';return r}r.ok=!o&&g!==G.WOOD&&g!==G.LAVA&&can(FLOOR.bd);return r}
+  if(build.id==='floor'){if(up){if(g===G.VOID&&!stuetze(S.fz,i))r.why='Zu weit weg von Wänden oder Treppe darunter';r.ok=g===G.VOID&&!r.why&&can(FLOOR.bd);return r}if(g===G.WATER){if(!deck(i)&&!amFloss(x,y)&&stegPruef(x,y,r))return r;if(!amFloss(x,y)||deck(i)){r.why=deck(i)?'Hier ist schon Floß':r.why||'Beginne am Ufer oder direkt am Floß';return r}if(Math.abs(x-S.raft.x)>5||Math.abs(y-S.raft.y)>5){r.why='Größer kann dein Floß nicht werden';return r}r.t='Floß erweitern';r.ok=can(FLOSSB);if(!r.ok)r.why='Ein Floßfeld kostet 5 Holz';return r}r.ok=!o&&g!==G.WOOD&&g!==G.LAVA&&can(FLOOR.bd);return r}
   const d=O[OID[build.id]],sc=S.raft&&!S.raft.sail&&!up&&deck(i);
   if(d.id==='floss'){if(S.raft){r.why='Du hast schon ein Floß';return r}if(S.fz){r.why='Geh hinunter ans Meer';return r}const b=platzFloss();if(!b){r.why='Geh an die Küste. Das Floß braucht offenes Meer.';return r}r.x=b[0];r.y=b[1];r.i=idx(r.x,r.y);r.ok=can(d.bd);return r}
   if(d.fl&&!sc&&!(o&&o.id===d.id)){r.why='Das geht nur auf deinem Floß';return r}if(sc&&d.id==='stair'){r.why='Das Floß trägt keine zweite Etage';return r}if(sc&&x===S.raft.x&&y===S.raft.y+1&&d.so){r.why='Hier steht der Steuermann';return r}
@@ -164,8 +164,9 @@ const half=c=>Object.fromEntries(Object.entries(c).map(([k,n])=>[k,Math.ceil(n/2
 const bKlang=()=>{if(!build||!build.still)SND.fx('build')};
 function doBuild(){if(!build)return;if(S.in&&!(S.in===2&&['torch','x'].includes(build.id))){say('Hier kannst du das nicht bauen');return}const g=ghost();if(!g||!g.ok){SND.fx('no');if(g&&g.why)return say(g.why);const c=build.id==='floor'?FLOOR.bd:build.id!=='x'?O[OID[build.id]].bd:null;if(c&&!can(c))say('Dir fehlt '+fehltT(c));return}
   const X=g.x*T+8,Y=g.y*T+8,o=O[Z.o[g.i]];
-  if(build.id==='x'){if(o){if(o.box&&(Z.box[g.i]||[]).length){say('Die Kiste ist nicht leer');return}delete Z.box[g.i];delete Z.hp[g.i];const b=O[OID[tuerZu(o)]].bd;for(const k in b)add(k,Math.floor(b[k]/2)||1);weg(g.i)}else if(S.fz){Z.g[g.i]=G.VOID;add('holz',1)}else if(deck(g.i)){abFeld(relK(g.x,g.y));add('holz',2)}else{setGround(g.i,S.fl[g.i]);delete S.fl[g.i];add('holz',1)}SND.fx('fall')}
+  if(build.id==='x'){if(o){if(o.box&&(Z.box[g.i]||[]).length){say('Die Kiste ist nicht leer');return}delete Z.box[g.i];delete Z.hp[g.i];const b=O[OID[tuerZu(o)]].bd;for(const k in b)add(k,Math.floor(b[k]/2)||1);weg(g.i)}else if(S.fz){Z.g[g.i]=G.VOID;add('holz',1)}else if(deck(g.i)){abFeld(relK(g.x,g.y));add('holz',2)}else{const w=S.fl[g.i]===G.WATER;setGround(g.i,S.fl[g.i]);delete S.fl[g.i];add('holz',w?2:1);if(w)stegNeu()}SND.fx('fall')}
   else if(build.id==='floor'&&S.fz){pay(FLOOR.bd);Z.g[g.i]=G.WOOD;S.st.up=(S.st.up||0)+1;bKlang()}
+  else if(g.steg)stegBau(g.i);
   else if(build.id==='floor'&&Z.g[g.i]===G.WATER){pay(FLOSSB);S.raft.t[relK(g.x,g.y)]=1;S.st.feld=Object.keys(S.raft.t).length;decks();FLOW.t=0;bKlang();SND.fx('splash')}
   else if(build.id==='floss'){pay(O[OID.floss].bd);S.st.built.floss=1;bauFloss(g.x,g.y);UI.endBuild();UI.dirty=1;quest();SAVE.now(S);return}
   else if(build.id==='floor'){pay(FLOOR.bd);(S.fl=S.fl||{})[g.i]=Z.g[g.i];setGround(g.i,G.WOOD);bKlang()}
@@ -212,7 +213,7 @@ Q.splice(12,0,
   ['Segle aufs offene Meer',()=>[S.st.meer||0,1],'Ans Ruder, dann immer geradeaus','see'],
   ['Erreiche die Palmeninsel',()=>insel('palme'),'Sammle unterwegs Treibgut','palme'],
   ['Durchsuche das Schiffswrack',()=>teil('linse'),'Im Rumpf glänzt etwas','palme'],
-  ['Vergrößere dein Floß auf 12 Felder',()=>[Math.max(9,S.st.feld||0),12],'Holzboden direkt am Floß bauen'],
+  ['Vergrößere dein Floß auf 12 Felder',()=>[Math.max(9,S.st.feld||0),12],'Fundament direkt am Floß bauen'],
   ['Erreiche das Frostkap',()=>insel('frost'),'Nimm Holz und Steine für ein Feuer mit','frost'],
   ['Stelle einen Pelzmantel her',()=>[M('mantel'),1],'Robben und Eiswölfe geben Fell','frost'],
   ['Hole den Frostkristall aus der Station',()=>teil('frostk'),'Er liegt in der Kühlkammer','frost'],

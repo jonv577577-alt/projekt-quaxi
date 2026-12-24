@@ -217,7 +217,7 @@ ob('beetxr',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet'});
 ob('pritsche',{n:'Pritsche',so:1,inn:2,hp:140,bd:{holz:12,stoff:8},st:1,use:'leute',d:'Schlafplatz für einen Überlebenden. Wer hier wohnt, arbeitet für deine Basis.'});
 const BGRUPPEN=[['Leben und Herstellen',['fire','herd','bench','ofen','bench2','chest','bed','bed2','tonne','beet','stall']],['Überlebende',['pritsche']],['Haus',['wall1','wall2','wall3','fenster','stair','floor']],['Möbel und Deko',['tisch','stuhl','sofa','regal','teppr','teppb','topf','kerze','kamin','troph','radio']],['Draußen',['kweg','zaunh','blumb','laternb','brunnenb']],['Türen',['door','btuer','gtor','stuer']],['Verteidigung',['torch','spike','mine','turret']],['Strom',['akku','windrad','solar','lampe','ezaun','spule']],['Floß und Meer',['floss','segel','netz','destille']]];
 const BUILDS=BGRUPPEN.flatMap(g=>g[1]);
-const FLOOR={id:'floor',n:'Holzboden',bd:{holz:2},d:'Oben: Boden für die nächste Etage. Braucht Wände oder Treppe in der Nähe darunter. Auf dem Wasser: vergrößert dein Floß.'};
+const FLOOR={id:'floor',n:'Fundament',bd:{holz:2},d:'Boden aus Holz. Oben trägt er die nächste Etage und braucht Wände oder eine Treppe in der Nähe. Im flachen Wasser steht er auf Pfählen, vom Ufer aus bis 6 Felder weit (5 Holz je Feld). Am Floß vergrößert er dein Floß.'};
 
 const LOOT={
   fest:[4,6,[['fern8',1,1,.5],['laser',1,1,.6],['leg',1,2,4],['metall',14,26,5],['schrott',18,34,5],['kugel',20,40,4],['teile',4,8,4],['pulver',6,12,3],['titan',3,7,3],['gold',3,7,3],['medkit',1,3,3],['granate',2,4,2.5],['spreng',1,1,1.6],['karab',1,1,.8],['mp',1,1,.8],['gewehr',1,1,.8],['platten',1,1,.8],['donner',1,1,.35],['visier',1,1,.8],['lauf',1,1,.7],['schnell',1,1,.7],['daempf',1,1,.7],['glut',1,1,.3]]],
