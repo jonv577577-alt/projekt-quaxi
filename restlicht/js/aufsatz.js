@@ -54,3 +54,10 @@ function blickWeite(k,ya,ni){const c=Math.cos(ni),dx=Math.cos(ya)*c,dy=Math.sin(
 // Bilder für den Rucksack: dieselben Teile, groß aufgenommen
 if(typeof SACHEN!=='undefined')for(const x of['holo','fern8','laser','lampe','bremse'])SACHEN[x]=o=>{const k=x==='fern8'?3:x==='holo'?9:9;const W=c=>(o._(/fff6|ff2a/.test(c)?'licht':'metall',c),o);o.an([0,0,0],[0,-1.2,0],k,()=>AUFM[x]((a,b,c,d,e,f,h)=>W(h).kiste(a,b,c,d,e,f,.002),(a,b,r0,r1,c)=>W(c).st(a,b,r0,r1,22)));if(x==='holo')o._('licht','#ff4a30').an([0,0,0],[0,-1.2,0],k,()=>o.rohr(bogenP(t=>[Math.cos(t*TAU)*.009,.014+Math.sin(t*TAU)*.009,.004],24),.0009,6))};
 if(typeof SACHEN!=='undefined')SACHEN.magazin=o=>{for(let i=0;i<7;i++)o._('metall',i%2?'#363c43':'#2c3137').kiste(-.16-i*i*.006,.42-i*.16,-.1,.16-i*i*.006,.42-i*.16+.165,.1,.012);o._('metall','#22262b').kiste(-.42,-.62,-.12,-.03,-.54,.12,.02);o._('gold','#d9a63c').an([-.02,.62,0],[0,0,1.45],1,()=>o.dreh([[0,-.14],[.055,-.14],[.055,.06],[.03,.13],[0,.16]],16))};
+
+// Treffermarke wie in Rust: Kreuz im Fadenkreuz und kurzes Ticken, beim Kopfschuss rot und heller, beim letzten Treffer größer
+const TMK={el:null,n:0};
+function trefferMarke(kopf,tot){TMK.n++;if(!EGO.on)return;let d=TMK.el;if(!d){d=TMK.el=document.createElement('div');d.id='tmarke';d.setAttribute('aria-hidden','true');for(let i=0;i<4;i++)d.appendChild(document.createElement('i'));document.body.appendChild(d)}
+ d.className='';void d.offsetWidth;d.className='an'+(kopf?' kopf':'')+(tot?' tot':'');SND.tone(kopf?2350:1650,.035,{v:.13,to:kopf?1900:1300,t:'triangle',w:0});if(tot)SND.tone(900,.09,{v:.1,to:620,t:'triangle',w:.045})}
+{const s0=schussTreffer;schussTreffer=function(e,s,v){const h=e.hp;s0(e,s,v);if('kr' in s&&!s.gast&&e.hp<h)trefferMarke(s.kr,e.hp<=0)};
+ const n0=nahTreffer;nahTreffer=function(e,...a){const h=e.hp;n0(e,...a);if(e.hp<h)trefferMarke(a[4]&&a[4].k,e.hp<=0)}}

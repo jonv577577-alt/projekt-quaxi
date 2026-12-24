@@ -71,3 +71,14 @@ EGO.fallQ=l=>{const t=9-l;if(t<.42)return Math.pow(t/.42,2);const u=t-.42;return
 EGO.huepf=d=>{if(d.t9==null)d.t9=REN.t;const t=REN.t-d.t9;if(t>1.05||t<0)return 0;return t<.5?Math.sin(t/.5*Math.PI)*.62:t<.82?Math.sin((t-.5)/.32*Math.PI)*.2:Math.sin((t-.82)/.23*Math.PI)*.06};
 {const d=$('duk');d.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();SND.start();ducken(!P.du)});addEventListener('keydown',e=>{if(e.key==='c'&&!e.repeat&&S&&!UI.p&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))ducken(!P.du)});let v=-1;const u1=update;update=function(dt){u1(dt);if(P.du&&(faehrt()||reitet()||sail()||P.roll>0))ducken(0);if(v!==P.du)d.classList.toggle('an',!!(v=P.du))}}
 {const b=$('jmp');b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();SND.start();hopp()});addEventListener('keydown',e=>{if(e.key==='Shift'&&!e.repeat&&S&&!UI.p)hopp()})}
+
+// Körpergrenze: Kein Gegner steht in der eigenen Figur, sonst sieht man ihn beim Kämpfen nicht mehr
+{const k0=mobKI;mobKI=function(e,dt){const r=k0(e,dt);if(EGO.on&&e.hp>0&&!dead&&e.z===S.fz&&!faehrt()&&!sail()&&!(P.roll>0)&&!(SPR.h>1)){const dx=e.x-P.x,dy=e.y-P.y,d=hyp(dx,dy),m=Math.min(e.m.r,16)+(e.m.beast?18:8);if(d<m&&!(e.dash>0)){const a=d>.5?Math.atan2(dy,dx):EGO.yaw,w=Math.min(m-d,150*dt);move(e,Math.cos(a)*w,Math.sin(a)*w,Math.min(e.m.r,4),1)}}return r}}
+
+// Niedrige Tiere im Nahkampf: Der Blick senkt sich sanft zu ihnen und geht danach zurück. Wer selbst umsieht, behält immer die Hand darüber
+const NBL={t:0,n0:null,ziel:null,an:0};
+{const d0=EGO.dreh2;EGO.dreh2=function(...a){const n=this.nick;d0.apply(this,a);if(Math.abs(this.nick-n)>.002){NBL.t=.8;NBL.n0=null}};
+ const u0=update;update=function(dt){u0(dt);if(!EGO.on||dead||paused||build||faehrt()||sail()||NBL.t>0){NBL.t-=dt;return}
+  let b=null,bd=38;for(const e of E)if(e.hp>0&&e.z===S.fz&&(e.m.beast||e.k==='baer'||e.k==='krabbe')&&!e.m.prey&&!e.m.sea&&(e.st==='chase'||e.wut>0||e.zorn>0)){const d=hyp(e.x-P.x,e.y-P.y);if(d<bd&&EGO.winkel(e.x,e.y)<.7){bd=d;b=e}}
+  if(b){const w=Math.max(-.78,-Math.atan2(EGO.augen-(b.m.r>7?.7:.4),Math.max(.6,bd/T-.35)));if(EGO.nick>w+.01){if(NBL.n0==null)NBL.n0=EGO.nick;EGO.nick+=(w-EGO.nick)*Math.min(1,dt*5)}NBL.an=.7}
+  else if(NBL.n0!=null&&(NBL.an-=dt)<0){EGO.nick+=(NBL.n0-EGO.nick)*Math.min(1,dt*4);if(Math.abs(NBL.n0-EGO.nick)<.01)NBL.n0=null}}}

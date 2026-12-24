@@ -331,12 +331,12 @@ function mobKI(e,dt){if(e.hp<=0)return;if(e.k==='hai')return haiAI(e,dt);if(e.k=
     if(dead){e.st='idle'}else if(e.st==='idle'){const see=(e.hz?56:m.see)*sichtK()*(isNight()&&!S.in?1.15:1);if(d<see&&los(e.x,e.y-4,P.x,P.y-4)){e.st='chase';if(Math.random()<.5)SND.fx('growl')}}else if(d>300)e.st='idle';
     if(!S.in&&!m.beast&&!m.mensch&&lit(e.x,e.y))sp*=.62;if(e.wild>0){e.wild-=dt;sp*=1.35}
     if(e.wu>0){e.wu-=dt;if(e.wu<=0){if(e.sti>=0){hitStruct(e)}else if(m.rng&&e.sh){const a=Math.atan2(dy,dx);const v=m.mensch?165:105;SH.push({z:e.z,b:m.mensch,x:e.x,y:e.y-10,vx:Math.cos(a)*v,vy:Math.sin(a)*v,d:e.dmg,l:m.mensch?1.1:1.6});SND.fx(m.mensch?'shot':'spit')}else{{const L=m.beast?190:m.hv?70:130;e.lx=dx/d*L;e.ly=dy/d*L}e.kx+=e.lx;e.ky+=e.ly;e.bite=.16}}return}
-    if(e.bite>0){e.bite-=dt;if(d<m.r+(m.hv?16:10)){hurt(e.dmg,e.x,e.y,(e.k==='brutm'?'eine ':'ein ')+m.n);e.bite=0;gegriffen(e)}}
+    if(e.bite>0){e.bite-=dt;if(d<m.r+(m.beast?22:m.hv?16:10)){hurt(e.dmg,e.x,e.y,(e.k==='brutm'?'eine ':'ein ')+m.n);e.bite=0;gegriffen(e)}}
     if(e.st==='chase')spurWeg(e,dt,d);
     if(e.st==='chase'){
       const see=d<150&&los(e.x,e.y-4,P.x,P.y-4);
       if(P.px&&d<30&&!(e.sti>=0)){vx=dx/d;vy=dy/d}else if(!P.px&&m.rng&&see&&d<m.rng&&d>26){if(e.cd<=0){e.cd=m.atk;e.wu=.45;e.sh=1;e.sti=-1}if(d<46){vx=-dx/d;vy=-dy/d}}
-      else if(!P.px&&d<m.r+15&&see){if(e.cd<=0){e.cd=m.atk;e.wu=.32;e.sh=0;e.sti=-1}}
+      else if(!P.px&&d<m.r+(m.beast?22:15)&&see){if(e.cd<=0){e.cd=m.atk;e.wu=.32;e.sh=0;e.sti=-1}}
       else{const f=flowDir(e);if(f){const l=hyp(f.x,f.y)||1;vx=f.x/l;vy=f.y/l;if(m.mensch&&f.st>=0&&l<17){const q=tuerMensch(e,f.st,dt);if(q===1){e.mv=0;return}if(q===2)f.st=-1}if(f.st>=0&&l<17&&e.cd<=0){e.cd=m.wall?2.1:1.35;e.wu=m.wall?.7:.3;e.sti=f.st;return}}else if(d>2){vx=dx/d;vy=dy/d}
         if(see&&d<60&&!(f&&f.st>=0)){vx=dx/d;vy=dy/d}}
     }else{sp*=.45;wander(e,dt);vx=e.wx;vy=e.wy}}
