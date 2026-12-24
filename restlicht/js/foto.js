@@ -1,6 +1,8 @@
 // Restlicht 3D: die Welt aus Fotos. Boden, Wände, Dächer, Rinde, Pflanzen und Felsen stammen aus freien Aufnahmen von Poly Haven (CC0).
 // Kommt ein Bild nicht an, bleibt die gemalte Fassung stehen.
 'use strict';
+// Enger Umriss der Bilder [links, rechts], untere und obere Linie: durchsichtige Ränder kosten sonst Rechenzeit
+const UMRISS={"ftanne":[[0.048,1.0],[0.15,0.093,0.0,-0.0,0.035,0.157],[0.425,1.0,1.0,1.0,0.879,0.498]],"ftanne2":[[0.024,0.919],[0.042,0.042,0.0,-0.0,0.035,0.158],[0.176,0.804,1.0,1.0,0.87,0.265]],"fbirke":[[0.012,0.988],[0.551,0.475,0.0,-0.0,0.436,0.522],[1.0,1.0,1.0,1.0,1.0,0.759]],"fkahl":[[0.0,1.0],[0.508,-0.0,0.0,-0.0,0.37,0.401],[0.636,0.82,0.786,0.812,0.769,0.818]],"feiche":[[0.0,1.0],[0.511,-0.0,0.0,-0.0,0.352,0.42],[0.624,0.824,0.788,0.806,0.779,0.813]],"farn":[[0.0,0.992],[0.0,-0.0,0.005,0.071],[0.193,0.622,0.92,0.549]],"strauch":[[0.0,1.0],[-0.0,0.0,-0.0,0.098],[0.141,1.0,1.0,0.616]]};
 const FOTO={da:false,W:{},K:{},
   // Reihenfolge der Flächen in den Bildstreifen
   WN:['eichenrinde','kiefernrinde','wall1','wall2','wall3','rwall','kwand','fwand','dwall','diele','dach0','dach1','dach2','dachz','fels1','fels2','totholz','stumpf','stamm'],
@@ -32,7 +34,7 @@ diffuseColor.rgb*=.62+.38*smoothstep(-.02,.2,vR.y);`).replace('#include <normal_
   gruen(o){const K='gr3'+[o.wind,o.ab||0,o.at||.4,o.schnee||0].join();if(M3[K])return M3[K];const m=stoff(this.gr,{at:o.at||.4,ds:1,wind:o.wind,ab:o.ab}),a=m.onBeforeCompile;m.userData.laub=o.ab===1.2;m.onBeforeCompile=s=>{a(s);s.fragmentShader=s.fragmentShader.replace('#include <alphatest_fragment>',(o.wind===.16?'diffuseColor.a*=1.+clamp((length(vViewPosition)-1.5)*.16,0.,1.4);':`{vec2 aq=vMapUv*2048.,ax=dFdx(aq),ay=dFdy(aq);float al=max(0.,.5*log2(max(dot(ax,ax),dot(ay,ay))));diffuseColor.a*=1.+min(al,5.)*.32;}`)+(o.schnee?'\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.91,.97)*(.55+dot(sampledDiffuseColor.rgb,vec3(1.1))),.72);':'')+'\n#include <alphatest_fragment>')
       // Licht scheint durch die Blätter
       .replace('#include <opaque_fragment>','outgoingLight+=diffuseColor.rgb*reflectedLight.directDiffuse*.45+diffuseColor.rgb*reflectedLight.indirectDiffuse*.55;\n#include <opaque_fragment>')};m.customProgramCacheKey=()=>K;return M3[K]=m},
-  karte(N,tile,m,u,v,n,c0,c1){const[a,b,c,d]=this.B[tile],q=(x,y)=>[m[0]+u[0]*x+v[0]*y,m[1]+u[1]*x+v[1]*y,m[2]+u[2]*x+v[2]*y];N.quad(q(-1,-1),q(1,-1),q(1,1),q(-1,1),n,[a,b,c,b,c,d,a,d],[c0,c0,c1,c1])},
+  karte(N,tile,m,u,v,n,c0,c1){const[a,b,c,d]=this.B[tile],q=(x,y)=>[m[0]+u[0]*x+v[0]*y,m[1]+u[1]*x+v[1]*y,m[2]+u[2]*x+v[2]*y],U=UMRISS[tile];if(U){const[[x0,x1],lo,hi]=U,K=lo.length-1,far=t=>c0.map((k,i)=>k+(c1[i]-k)*t),uv=(s,t)=>[a+(c-a)*s,b+(d-b)*t];for(let k=0;k<K;k++){const s0=x0+(x1-x0)*k/K,s1=x0+(x1-x0)*(k+1)/K,p=(s,t)=>q(s*2-1,t*2-1);N.quad(p(s0,lo[k]),p(s1,lo[k+1]),p(s1,hi[k+1]),p(s0,hi[k]),n,[...uv(s0,lo[k]),...uv(s1,lo[k+1]),...uv(s1,hi[k+1]),...uv(s0,hi[k])],[far(lo[k]),far(lo[k+1]),far(hi[k+1]),far(hi[k])])}return}N.quad(q(-1,-1),q(1,-1),q(1,1),q(-1,1),n,[a,b,c,b,c,d,a,d],[c0,c0,c1,c1])},
   skal(g,s,dy=0,dx=0,dz=0){const q=g.clone();q.scale(s,s,s);if(dy||dx||dz)q.translate(dx,dy,dz);return q}};
 const GRAU3=(v)=>[v,v,v];
 // ---------- Bäume ----------
@@ -55,7 +57,7 @@ function fotoFels(v,s,F){const k=v%2?'fels2':'fels1',g=FOTO.K[k].clone();g.compu
   const FE={rock:[.62,['#9aa0a8']],ore:[.62,['#7d7d84','#d08a48','#e0a565']],titanerz:[.56,['#6f7c90','#8fe0ff','#c8f2ff']],obsid:[.56,['#2a2036','#6a3fb0','#3b2c52']],meteor:[.8,['#3a4152','#7fc4ff','#4d5870']],pebble:[.2,['#9298a0']]}[id];if(FE)return fotoFels(v,FE[0],id==='rock'||id==='pebble'?null:FE[1]);
   return t0.call(this,id,v,fern)}}
 // ---------- Gras ----------
-{const h0=EGO.halme;EGO.halme=function(){if(!FOTO.da)return h0.call(this);const N=new Netz(),T=['grasa','grasc','grasb','grasa'];for(let k=0;k<3;k++){const a=k*1.05+.3,c=Math.cos(a),s=Math.sin(a),o=(k%2-.5)*.26;FOTO.karte(N,T[k],[-s*o,.27,c*o],[c*.56,0,s*.56],[0,.29,0],[0,1,0],GRAU3(.72),GRAU3(1.3))}this.topf('gras',N.fertig(),FOTO.gruen({wind:.16,at:.3}),{st:1,sch:0,max:2600})}}
+{const h0=EGO.halme;EGO.halme=function(){if(!FOTO.da)return h0.call(this);const N=new Netz(),T=['grasa','grasc','grasb','grasa'];for(let k=0;k<3;k++){const a=k*1.05+.3,c=Math.cos(a),s=Math.sin(a),o=(k%2-.5)*.26;FOTO.karte(N,T[k],[-s*o,.27,c*o],[c*.56,0,s*.56],[0,.29,0],[0,1,0],GRAU3(.72),GRAU3(1.3))}this.topf('gras',N.fertig(),FOTO.gruen({wind:.16,at:.3}),{st:1,sch:0,max:2600});const W=new Netz();for(let k=0;k<2;k++){const a=k*1.57+.3;FOTO.karte(W,k?'grasc':'grasa',[0,.27,0],[Math.cos(a)*.62,0,Math.sin(a)*.62],[0,.29,0],[0,1,0],GRAU3(.72),GRAU3(1.3))}this.topf('grasw',W.fertig(),FOTO.gruen({wind:.16,at:.3}),{st:1,sch:0,max:2600})}}
 const UNTERH=['farn','nessel','loewen','busch'];
 function unterholz(k){const n=UNTERH[k],N=new Netz(),[w,h]=[[.58,.27],[.34,.24],[.26,.17],[.42,.28]][k];for(let q=0;q<3;q++){const a=q*1.05+.2;FOTO.karte(N,n,[0,h-.02,0],[Math.cos(a)*w,0,Math.sin(a)*w],[0,h,0],[0,1,0],GRAU3(.62),GRAU3(1.1))}return N.fertig()}
 // ---------- Wände und Böden aus Holz ----------
