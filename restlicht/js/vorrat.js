@@ -1,6 +1,6 @@
 // Restlicht: Vorrat. Baut Modelle und Figuren aus der Umgebung, bevor sie ins Bild kommen, und übersetzt Grafikprogramme schon beim Laden.
 'use strict';
-const VORRAT={frueh:'wache haendler lagerf fire bunker stollen minzp sandbag crate chest mil rock.0 rock.1 ore.0 pebble bush.0 bush.1 car.0 car.1 barrel tonne bench stamm.0 stamm.1 treibh'.split(' '),
+const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker stollen minzp sandbag crate chest mil rock.0 rock.1 ore.0 pebble bush.0 bush.1 barrel tonne bench stamm.0 stamm.1 treibh brunnen'.split(' '),
   leute:['schlurf','renner','zarbeiter','pluend','schuetze'],bek:new WeakSet(),bild:new WeakSet(),stoffe:[],bilder:[],n:0,
   // Neue Stoffe merken: ihr Programm und ihr Bild kommen einzeln dran, nicht beim ersten Anblick
   merk(m){for(const s of[].concat(m.material)){if(!s||this.bek.has(s))continue;this.bek.add(s);this.stoffe.push(m);const t=s.map;if(t&&!this.bild.has(t)){this.bild.add(t);if(t.image)this.bilder.push(t)}}},
@@ -18,7 +18,7 @@ const VORRAT={frueh:'wache haendler lagerf fire bunker stollen minzp sandbag cra
   // Ein kleiner Schritt; sagt, ob es noch etwas zu tun gibt
   schritt(titel){let f;
     if(f=this.stoffe.shift()){this.programm(f);return true}if(f=this.bilder.shift()){if(f.image)EGO.r.initTexture(f);return true}
-    if(titel&&FOTO.da){if(f=this.frueh.shift()){const[i,v]=f.split('.');if(O[OID[i]])this.ding(i,+v||0,0);return true}if(LEUTE3.da&&(f=this.leute.shift())){this.mensch(f,0);return true}}
+    if(titel&&FOTO.da){if(!this.heli&&typeof SCHRB==='object'&&SCHRB.form()){this.heli=1;return true}if(f=this.frueh.shift()){const[i,v]=f.split('.');if(O[OID[i]])this.ding(i,+v||0,0);return true}if(LEUTE3.da&&(f=this.leute.shift())){this.mensch(f,0);return true}}
     if(S&&!paused&&!dead&&EGO.on&&FOTO.da&&(f=this.such())){f();return true}return false},
   los(){const n=()=>{let w=500;try{if(EGO.da&&!EGO.weg&&!document.hidden){const titel=!$('vor').hidden||!S;if(this.schritt(titel))w=titel?30:90}}catch(e){if(!this.gem){this.gem=1;console.warn('Vorrat',e)}}setTimeout(n,w)};setTimeout(n,600)}};
 // Das Programm für den Boden bleibt erhalten, auch wenn beim Betreten eines Bunkers alle Bodenstücke verschwinden
