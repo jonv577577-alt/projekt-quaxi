@@ -17,7 +17,7 @@ class Netz{constructor(){this.p=[];this.n=[];this.u=[];this.c=[];this.i=[]}
     for(let k=0;k<n;k++){const u0=uv[0]+(uv[2]-uv[0])*k/n,u1=uv[0]+(uv[2]-uv[0])*(k+1)/n;this.quad(P(a,k,r0),P(a,k+1,r0),P(b,k+1,r1),P(b,k,r1),[N(k),N(k+1),N(k+1),N(k)],[u0,uv[1],u1,uv[1],u1,uv[3],u0,uv[3]],col)}return this}
   fertig(){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(this.n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(this.u,2));g.setAttribute('color',new THREE.Float32BufferAttribute(this.c,3));g.setIndex(this.i);return g}}
 // ---------- Bilder und Stoffe ----------
-const texAus=(c,o={})=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.magFilter=THREE.NearestFilter;t.minFilter=o.mip===0?THREE.NearestFilter:THREE.LinearMipmapLinearFilter;t.anisotropy=o.an||2;if(o.wdh)t.wrapS=t.wrapT=THREE.RepeatWrapping;return t};
+const texAus=(c,o={})=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;/* große Bilder weich, nur kleine Pixelbilder bleiben hart */t.magFilter=(c.width||0)>=64?THREE.LinearFilter:THREE.NearestFilter;t.minFilter=o.mip===0?THREE.NearestFilter:THREE.LinearMipmapLinearFilter;t.anisotropy=o.an||2;if(o.wdh)t.wrapS=t.wrapT=THREE.RepeatWrapping;return t};
 const WIND={value:0},WSTARK={value:1};
 // Lambert-Stoff; wind = wie stark sich die Spitzen neigen
 function stoff(tex,o={}){const m=new THREE.MeshLambertMaterial({map:tex||null,vertexColors:o.vc!==0,alphaTest:o.at??0,side:o.ds?THREE.DoubleSide:THREE.FrontSide,transparent:!!o.tr,opacity:o.op??1,emissive:o.em||0,emissiveMap:o.em?tex:null,depthWrite:o.dw!==0});

@@ -91,4 +91,6 @@ function bindInput(){const pad=$('pad'),R0=46;
   haltenBinden();$('sheet').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)UI.act(b.dataset.a)});$('dlg').addEventListener('cancel',e=>e.preventDefault());
   addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;const k=e.key.toLowerCase();if(!S||$('dlg').open||!$('title').hidden)return;if(e.repeat){if(k===' ')e.preventDefault();return}SND.start();if(k==='escape'){if(UI.p)UI.close();else if(build)UI.endBuild();else UI.open('menu');return}const pn={i:'bag',c:'craft',b:'build',m:'map'}[k];if(pn){UI.p===pn?UI.close():UI.open(pn);return}if(UI.p)return;keys[k]=1;keyMove();if(k===' '){e.preventDefault();if(build){REN.fin=false;doBuild()}else IN.act=true}if(k==='shift')IN.roll=true;if(k==='e')interact();if(k>='1'&&k<='5')useItem(+k-1)});
   addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k===' ')IN.act=false;if(keys[k]){keys[k]=0;keyMove()}});
-  addEventListener('resize',()=>{REN.resize();resetIn()})}
+  const neuM=()=>{REN.resize();resetIn()};addEventListener('resize',neuM);
+  // Das iPhone meldet beim Drehen kurz noch die alten Maße: nachmessen, bis alles passt
+  for(const n of['resize','orientationchange','pageshow'])addEventListener(n,()=>{for(const t of[60,250,600,1200])setTimeout(()=>{if(EGO.da){const[w,h]=EGO.masse();if(w!==EGO.gw||h!==EGO.gh)neuM()}},t)});setInterval(()=>{if(!EGO.da)return;const[w,h]=EGO.masse();if(w!==EGO.gw||h!==EGO.gh)neuM()},1000)}

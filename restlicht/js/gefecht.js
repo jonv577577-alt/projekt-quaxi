@@ -44,7 +44,7 @@ function gefechtTakt(dt){nalKnopf();if(gfG!==S.gid){gfG=S.gid;KOM={n:0,t:-9};KRZ
   else if(gun&&magK(w)&&S.play-letzS>5&&magDa(w)<Math.min(magK(w),cnt(w.am))&&!E.some(e=>e.st==='chase'&&e.hp>0&&!e.m.prey&&hyp(e.x-P.x,e.y-P.y)<170))nachladen(w);
   if(gun&&!w.gr&&!dead){ZIEL.t-=dt;if(ZIEL.t<=0){ZIEL.t=.1;const e=nearestMob(w.rg,1);if(e!==ZIEL.e){ZIEL.e=e;ZIEL.q=0}}if(ZIEL.e&&ZIEL.e.hp<=0){ZIEL.e=null;ZIEL.q=0}
     const v=ZIEL.q;if(P.mov||NLAD||P.roll>0)ZIEL.q=Math.max(0,ZIEL.q-dt*2.5);else if(ZIEL.e)ZIEL.q=Math.min(1,ZIEL.q+dt*(ZIELN.on?1.7:1)/(w.spr&&w.spr<.04?.5:.7));
-    if(ZIEL.e&&!ZIEL.e.m.prey&&!(S.gfT&2)&&S.st.kill>2){S.gfT=(S.gfT||0)|2;UI.toast('Bleib stehen, bis der Rahmen golden ist: Das trifft viel härter')}if(v<1&&ZIEL.q>=1)SND.fx('ziel');if(zielt())face(ZIEL.e.x-P.x,ZIEL.e.y-P.y)}
+    if(ZIEL.e&&!ZIEL.e.m.prey&&!(S.gfT&2)&&S.st.kill>2){S.gfT=(S.gfT||0)|2;UI.toast('Ziele auf den Kopf: Das trifft doppelt so hart. Bleib kurz stehen, dann streut der Schuss kaum.')}if(v<1&&ZIEL.q>=1)SND.fx('ziel');if(zielt())face(ZIEL.e.x-P.x,ZIEL.e.y-P.y)}
   else{ZIEL.e=null;ZIEL.q=0}
   for(const d of DEAD)if(d.vx&&Math.abs(d.vx)+Math.abs(d.vy)>8&&(d.z||0)===S.fz){const x=d.x+d.vx*dt,y=d.y+d.vy*dt;if(boxHit(x,y,4)){d.vx=d.vy=0;continue}d.x=x;d.y=y;const k=Math.pow(.012,dt);d.vx*=k;d.vy*=k}}
 // Wer oft getroffen wird, bekommt einmal den Tipp zum Ausweichen
