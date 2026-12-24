@@ -4,7 +4,7 @@
 const ZON={
   // Fuß, Kopfmitte, halbe Kopfhöhe und Scheitel in Metern; k=0: ohne eigenen Kopf
   mass(e){const k=e.k,r=RIESEN[k];let b=(e.z||0)*EH+(e.hoch||0)/16;if(!Z.lvl&&!e.z)b+=EGO.bh(e.x/T,e.y/T);if(e===PHBZ())return{b,k:0,o:99,q:0,t:1};
-    if(r)return{b,k:1.9*r[2],q:.24*r[2],o:2.15*r[2],b0:.3*r[2],t:0};
+    if(r&&typeof BOSS3!=='undefined'&&BOSS3.da(k))return{b,k:2.03*r[2],q:.19*r[2],o:2.25*r[2],b0:.24*r[2],t:0};if(r)return{b,k:1.9*r[2],q:.24*r[2],o:2.15*r[2],b0:.3*r[2],t:0};
     if(VIEH.da(k)){const v=VIER[VK(k)],c=KRAB[VK(k)];if(v&&v.ha)return{b,k:v.H+v.ha[0],q:Math.max(.09,v.k.a*1.25),o:v.H+v.ha[0]+.12,b0:Math.max(.07,v.k.a),t:1};return{b,k:0,o:c?c.h*c.s*1.9:.8,t:1}}
     if(k==='spzr')return{b,k:0,o:2.4,t:1};if(e.schl)return{b,k:.95,q:.17,o:1.2,b0:.15,t:0};if(k==='kriech'||e.duk)return{b,k:.62,q:.2,o:.95,b0:.17,t:0};
     return{b,k:1.58,q:.19,o:1.8,b0:.15,t:0}},
