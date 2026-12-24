@@ -158,7 +158,7 @@ function ghost(){const a=P.ang||0;let x=build.tx,y=build.ty;if(x==null||hyp(x*T+
   if(d.fl&&!sc&&!(o&&o.id===d.id)){r.why='Das geht nur auf deinem Floß';return r}if(sc&&d.id==='stair'){r.why='Das Floß trägt keine zweite Etage';return r}if(sc&&x===S.raft.x&&y===S.raft.y+1&&d.so){r.why='Hier steht der Steuermann';return r}
   if(d.id==='brunnenb'&&(S.fz||sc)){r.why='Ein Brunnen braucht festen Boden';return r}
   if(d.id==='stair'&&S.fz>=2){r.why='Höher geht es nicht';return r}if(o&&(o.id===d.id||o.offen===d.id)&&Z.hp[i]!=null){r.t='Reparieren';r.rep=1;r.ok=can(heilK(o,1-Z.hp[i]/o.hp));return r}
-  if(o&&(o.use==='door'&&d.tuer&&d.hp>o.hp||(o.id==='wall1'||o.id==='wall2')&&d.id==='fenster'||o.id==='fenster'&&(d.id==='wall2'||d.id==='wall3')||o.id==='wall1'&&d.id==='wall2'||(o.id==='wall1'||o.id==='wall2')&&d.id==='wall3')){r.t=d.win||o.win?'Umbauen':'Verstärken';r.ok=can(d.bd);return r}
+  if(o&&(o.use==='door'&&d.tuer&&d.hp>o.hp&&!d.hoch===!/^paltor/.test(o.id)||(o.id==='wall1'||o.id==='wall2')&&d.id==='fenster'||o.id==='fenster'&&(d.id==='wall2'||d.id==='wall3')||o.id==='wall1'&&d.id==='wall2'||(o.id==='wall1'||o.id==='wall2')&&d.id==='wall3')){r.t=d.win||o.win?'Umbauen':'Verstärken';r.ok=can(d.bd);return r}
   if(autoBlock(x*T+8,y*T+8,6)){r.why='Hier steht dein Wagen';return r}const body=e=>Math.abs(e.x-(x*T+8))<8+(e.m?.r||4)&&Math.abs(e.y-(y*T+8))<8+(e.m?.r||4);r.ok=!o&&!nass(i)&&g!==G.LAVA&&can(d.bd)&&!(d.so&&(body(P)||E.some(body)));if(!r.ok&&!o&&d.so&&body(P))r.why='Du stehst im Weg';else if(!r.ok&&!o&&nass(i))r.why='Auf dem Wasser geht das nicht';return r}
 const half=c=>Object.fromEntries(Object.entries(c).map(([k,n])=>[k,Math.ceil(n/2)]));
 const bKlang=()=>{if(!build||!build.still)SND.fx('build')};

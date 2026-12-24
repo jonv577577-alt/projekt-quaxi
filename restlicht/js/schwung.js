@@ -18,7 +18,7 @@ function dachH(r,px,py){const W=S.over.w,x=px>>4,y=py>>4,st=r.art===3?0:1;let a=
 // Worauf steht ein Punkt? Höchste Fläche, die nicht höher liegt als A
 function flaecheAn(px,py,A,mitte){const x=px>>4,y=py>>4;if(!inZ(x,y))return 0;const i=idx(x,y);for(let f=etagen();f>=0;f--){const z=S.in?Z:zone(f),o=O[z.o[i]],y0=f*EH;if(!S.in){if(!(S.wo||f===etagen()&&A<y0+EH-.6))for(const r of DR_)if(r.f===f&&r.T.has(i)){const h=dachH(r,px,py);if(h<=A+.45)return h}
       if(o&&(dZu(o)||o.win)&&y0+EH<=A+.3)return y0+EH;if(o&&o.id==='stair'&&mitte){const d=trRicht(f,i);if(d>=0){const h=y0+trT(d,i,z.w,px,py)*EH;if(h<=A+.6)return h}}
-      if(f&&(z.g[i]===G.VOID||o&&o.id==='stairo'))continue}
+      if(f&&(z.g[i]===G.VOID||o&&(o.id==='stairo'||o.id==='lukeo')))continue}
     if(o&&o.so){const n=o.inn||0,u=px&15,v=py&15;if(!n||u>=n&&u<16-n&&v>=n&&v<16-n){const q=niedrig(o);if(q&&y0+q<=A+.2)return y0+q}}if(!f||y0<=A+.35)return y0}return 0}
 const aufTreppe=()=>{if(S.in)return null;const x=P.x>>4,y=P.y>>4;if(!inZ(x,y))return null;const i=idx(x,y),A=hoeheP();for(let f=Math.min(etagen()-1,1);f>=0;f--){const z=zone(f);if(O[z.o[i]]?.id==='stair'){const d=trRicht(f,i);if(d<0)continue;const t=trT(d,i,z.w,P.x,P.y),h=(f+t)*EH;if(A<h+.7&&A>h-.9)return{f,i,d,t,h}}}return null};
 function trittH(){const A=hoeheP(),m=flaecheAn(P.x,P.y,A,1),t=aufTreppe();if(t&&Math.abs(t.h-m)<.01)return m;let h=m;for(const[a,b]of[[-4,-4],[4,-4],[-4,4],[4,4]])h=Math.max(h,flaecheAn(P.x+a,P.y+b,A));return h}
@@ -41,7 +41,7 @@ function aufprall(w){if(w<=10.2)return;const d=Math.round((w-9.6)*9);P.inv0=0;P.
 function sprungTakt(dt){if(dead||faehrt()||reitet()||sail()||!EGO.on){SPR.h=SPR.v=SPR.luft=SPR.s=0;return}
   let A=hoeheP();const b=trittH(),E0=A;SPR.s=(SPR.s||0)*Math.exp(-dt*13);
   if(SPR.v>0||A>b+.5||SPR.luft>0&&A>b+.001){SPR.luft+=dt;SPR.v-=17*dt;A+=SPR.v*dt;
-    if(SPR.v>0&&!S.in){const i=idx(tx(P.x),tx(P.y));for(let f=S.fz||0;f<=etagen();f++){const u=f<etagen()&&zone(f+1),zu=u&&u.g[i]!==G.VOID&&O[u.o[i]]?.id!=='stairo'||DR_.some(r=>r.f===f&&r.reg.has(i)&&r.art!==0);if(!zu)continue;const c=(f+1)*EH-1.74;if(E0<c+1.2&&A>c){A=Math.max(b,c);SPR.v=Math.min(0,SPR.v)}break}}
+    if(SPR.v>0&&!S.in){const i=idx(tx(P.x),tx(P.y));for(let f=S.fz||0;f<=etagen();f++){const u=f<etagen()&&zone(f+1),zu=u&&u.g[i]!==G.VOID&&!/^(stairo|lukeo)$/.test(O[u.o[i]]?.id)||DR_.some(r=>r.f===f&&r.reg.has(i)&&r.art!==0);if(!zu)continue;const c=(f+1)*EH-1.74;if(E0<c+1.2&&A>c){A=Math.max(b,c);SPR.v=Math.min(0,SPR.v)}break}}
     if(SPR.v<=0&&A<=b){const w=-SPR.v;A=b;SPR.v=0;SPR.luft=0;SPR.vl-=Math.min(4.2,w*.42);if(w>1.6){SND.schritt();for(let k=0;k<(w>3?5:2);k++)schrittStaub()}SPR.h=A-(S.fz||0)*EH;aufprall(w);if(dead)return;SPR.auf=1}}
   else{SPR.s=clamp(SPR.s+A-b,-.6,.6);A=b;SPR.v=0;SPR.luft=0}
   SPR.h=A-(S.fz||0)*EH;if(!S.in){etageStill(clamp(Math.floor((A+.3)/EH),0,etagen()))}if(Math.abs(SPR.h)<1e-6)SPR.h=0;if(SPR.auf){SPR.auf=0;freiRuecken()}}

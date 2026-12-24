@@ -3,7 +3,7 @@
 'use strict';
 const SCHLOSS={key:{n:'Schlüsselschloss',bd:{schrott:6},d:'Hält auf, lässt sich aber nach einer Weile knacken.'},code:{n:'Codeschloss',bd:{schrott:15,metall:2},d:'Vier Ziffern. Mit einem guten Code hilft nur noch Gewalt.'},zu:{n:'Türschließer',bd:{schrott:5},d:'Macht die Tür hinter dir von selbst zu.'}};
 const TUEREN=['door','btuer','gtor','stuer'];
-const tuerZu=o=>o.offen||o.id,lockVon=i=>(Z.lock||{})[i],zuTun=(o,i)=>{setObj(i,o.offen||o.auf);SND.fx(o.id.startsWith('gtor')?'chain':o.id.startsWith('door')?'door':'metal')};
+const tuerZu=o=>o.offen||o.id,lockVon=i=>(Z.lock||{})[i],zuTun=(o,i)=>{setObj(i,o.offen||o.auf);SND.fx(o.id.startsWith('gtor')?'chain':/^(door|pal)/.test(o.id)?'door':'metal')};
 // 0000, 1234, 9876, 1212: Solche Codes probieren Plünderer zuerst
 function schwach(c){const d=[1,2,3].map(k=>(+c[k]- +c[k-1]+10)%10);return d.every(x=>x===d[0]&&(x===0||x===1||x===9))||c.slice(0,2)===c.slice(2)}
 const sicher=i=>{const l=lockVon(i);return!!l&&(l.k==='key'||l.k==='code')};
@@ -30,7 +30,7 @@ function tuerHTML(i){const o=O[Z.o[i]];if(!o||o.use!=='door')return UI.head('Tü
   h+=l.k?`<p>${l.k==='key'?'Schlüsselschloss: hält Plünderer etwa zehn Sekunden auf.':'Codeschloss '+l.c+(schwach(l.c)?': Dieser Code ist zu leicht, Plünderer erraten ihn.':': Hier hilft nur Gewalt.')}</p>`:'<p class="warn">Kein Schloss. Plünderer machen diese Tür einfach auf.</p>';
   h+='<div class="list"><h3>Schloss</h3>';if(l.k==='code')h+=kn('neu','schloss_code','Code ändern','Kostet nichts');else{if(!l.k)h+=kn('key','schloss_key',SCHLOSS.key.n,SCHLOSS.key.d,SCHLOSS.key.bd);h+=kn('code','schloss_code',SCHLOSS.code.n,SCHLOSS.code.d,SCHLOSS.code.bd)}
   h+=l.z?`<div class="rec">${pic('schloss_zu','l')}<span><b>Türschließer</b><small>Eingebaut. Die Tür fällt hinter dir zu.</small></span></div>`:kn('zu','schloss_zu',SCHLOSS.zu.n,SCHLOSS.zu.d,SCHLOSS.zu.bd);if(l.k)h+=kn('ab','schloss_'+l.k,'Schloss ausbauen','Du bekommst die Hälfte zurück');
-  const b=TUEREN.slice(TUEREN.indexOf(z)+1);if(b.length)h+='<h3>Bessere Tür einbauen</h3>'+b.map(k=>kn('t_'+k,'b_'+k,O[OID[k]].n,O[OID[k]].d,O[OID[k]].bd)).join('');return h+'</div>'}
+  const b=TUEREN.includes(z)?TUEREN.slice(TUEREN.indexOf(z)+1):[];if(b.length)h+='<h3>Bessere Tür einbauen</h3>'+b.map(k=>kn('t_'+k,'b_'+k,O[OID[k]].n,O[OID[k]].d,O[OID[k]].bd)).join('');return h+'</div>'}
 const fehlt=c=>{SND.fx('no');UI.toast('Dir fehlt '+fehltT(c))};
 function setzLock(i,x){Z.lock=Z.lock||{};const l=Object.assign(Z.lock[i]||{},x);if(!l.k&&!l.z)delete Z.lock[i];else Z.lock[i]=l;REN.lit.clear()}
 function tuerTun(v){const i=UI.arg,o=O[Z.o[i]];if(!o||o.use!=='door')return UI.close();const l=lockVon(i)||{};
