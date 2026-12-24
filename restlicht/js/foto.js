@@ -73,7 +73,7 @@ function unterholz(k){const n=UNTERH[k],N=new Netz(),[w,h]=[[.58,.27],[.34,.24],
 {const w0=wandStoff;wandStoff=function(id){return FOTO.da&&FOTO.W[id]?M3['ws'+id]||(M3['ws'+id]=FOTO.stoff(id,{rx:.5,ry:1.15,vs:1,hub:.03})):w0(id)}}
 // ---------- Boden ----------
 const BGLSL=`uniform highp sampler2DArray la;uniform sampler2D ty;uniform vec2 og;uniform float na;varying vec2 bo;vec2 bdx,bdy;
-const int LA[18]=int[18](0,1,2,3,3,4,5,6,7,8,12,9,10,11,12,7,13,11);
+const int LA[18]=int[18](0,1,2,3,3,4,5,6,6,8,12,9,10,11,12,7,13,11);
 uniform sampler2D nz;float bN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return textureLod(nz,(i+f+.5)/64.,0.).r;}vec2 bN2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return textureLod(nz,(i+f+.5)/64.,0.).rg;}
 int tf(ivec2 c){return int(texelFetch(ty,clamp(c-ivec2(og)+2,ivec2(0),ivec2(19)),0).r*255.+.5);}
 bool ha(int t){return t>=15||t==6||t==7||t==8||t==10;}
