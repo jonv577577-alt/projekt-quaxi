@@ -13,8 +13,8 @@ async function boot(){
   SAVE.init();try{SND.on=localStorage.getItem(LK+'ton')!=='0';SND.musOn=localStorage.getItem(LK+'musik')!=='0'}catch{}
   makeObjects();makeChars();makeIcons();balkenBilder();REN.init($('game'));egoInit();bindInput();egoVorrat();VORRAT.los();titleArt();
   let last=performance.now(),acc=0,seeT=0;const loop=t=>{requestAnimationFrame(loop);let dt=Math.min(.1,(t-last)/1000);last=t;if(!S||!Z){return}
-    if(!paused||NET.n&&!dead&&$('title').hidden){if(paused){IN.x=IN.y=0;IN.act=IN.fix=false}acc+=dt;let n=0;while(acc>=1/60&&n++<6){update(1/60);acc-=1/60;if(paused&&!NET.n)break}if(n>=6)acc=0;seeT-=dt;if(seeT<0){seeT=.5;REN.see();SND.tick(musikWahl())}}
-    if($('title').hidden){try{REN.draw(paused?0:dt)}catch(e){reportError(e)}UI.hud()}};requestAnimationFrame(loop);
+    if(!paused||NET.n&&!dead&&$('title').hidden){if(paused){IN.x=IN.y=0;IN.act=IN.fix=false}acc+=dt;let n=0;while(acc>=1/60&&n++<6){acc-=1/60;try{update(1/60)}catch(e){WACHT.fehler(e);break}if(paused&&!NET.n)break}if(n>=6)acc=0;seeT-=dt;if(seeT<0){seeT=.5;try{REN.see();SND.tick(musikWahl())}catch(e){reportError(e)}}}
+    if($('title').hidden){try{REN.draw(paused?0:dt)}catch(e){reportError(e)}try{UI.hud()}catch(e){reportError(e)}}};requestAnimationFrame(loop);
   const L=SAVE.local(),go=$('go'),nw=$('nw'),inf=$('inf');let cloud,late=false;
   const hot=window.claude?.hot;const flush=()=>{if(S&&!dead){SAVE.now(S);SAVE.push(true)}};
   hot?.snapshot?.(()=>{if(S&&!dead)SAVE.now(S);return{weiter:1}});
@@ -31,7 +31,7 @@ async function boot(){
   if(use){inf.textContent=`Tag ${+use.day||1} · ${dur(+use.play||0)} gespielt`;go.textContent='Weiterspielen';go.onclick=()=>{SND.start();load(use)};nw.hidden=false;nw.onclick=()=>weltenFenster(use)}
   else{inf.textContent=settled||!window.claude?'Dein Fortschritt wird von selbst gespeichert.':'Die Cloud antwortet noch nicht. Falls dort ein Stand liegt, fragt dich das Spiel später.';go.textContent='Spiel starten';go.onclick=()=>{SND.start();startNew()};nw.hidden=false;nw.textContent=ABLAGE.liste().length?'Welten':'Neue Welt';nw.onclick=()=>ABLAGE.liste().length?weltenFenster(null):weltNeuFenster(null)}
   go.disabled=false;tagKnopf();
-  const auto=d=>{if(d?.weiter&&use&&!$('title').hidden)load(use)};hot?.ready?hot.ready(auto):auto(hot?.data);
+  const auto=d=>{if(d?.weiter&&use&&!$('title').hidden)load(use)};hot?.ready?hot.ready(auto):auto(hot?.data);try{if(sessionStorage.getItem('rl-weiter')){sessionStorage.removeItem('rl-weiter');auto({weiter:1})}}catch(e){reportError(e)}
   // Antwort der Cloud kommt erst während des Spiels
   async function lateCloud(c){if(SAVE.cloud!=='ok')return;if(c?.newer)return SAVE.onConflict('newer');if(!c){SAVE.ready=true;return}if(!S){SAVE.accept(c);const p=SAVE.pick(L,c);if(p==='cloud'||p==='ask'){const u=p==='ask'?(await choose(L,c)==='cloud'?c:L):c;go.onclick=()=>{SND.start();load(u)};go.textContent='Weiterspielen';inf.textContent=describe(u)}return}
     const cur=SAVE.now(S),p=SAVE.pick(cur,c);if(p==='local'){SAVE.accept(c);S.rev=Math.max(S.rev,c.rev);SAVE.now(S)}else SAVE.onConflict('ask',c)}

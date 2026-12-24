@@ -47,26 +47,25 @@ function wachsen(){const d=wachsS==null?0:S.t-wachsS;wachsS=S.t;if(!(d>0)||d>3)r
 // ---------- Hund ----------
 let DOG=null;
 function hundTakt(dt){
-  if(!S.hund){if(S.wo||S.in)return;const p=S.over.poi.find(p=>p.k==='farm');if(!p)return;let x=p.x*T+8,y=(p.y+2)*T;onZ(S.over,()=>{const q={x,y};unstick(q,4);x=q.x;y=q.y});S.hund={wild:1,x,y,hp:60}}
-  const h=S.hund;if(h.wild&&(S.wo||S.in||S.fz)||!hdHier()){DOG=null;return}const wa=h.wa;
+  if(!S.hund){if(S.wo||S.in||S.t<(S.hundT||0))return;const p=S.over.poi.find(p=>p.k==='farm');if(!p)return;let x=p.x*T+8,y=(p.y+2)*T;onZ(S.over,()=>{const q={x,y};unstick(q,4);x=q.x;y=q.y});S.hund={wild:1,x,y,hp:60,nr:S.hundZ||0}}
+  const h=S.hund;if(h.vb>0)return hundLiegt(dt);if(h.wild&&(S.wo||S.in||S.fz)||!hdHier()){DOG=null;return}const wa=h.wa;
   if(!DOG||DOG.h!==h||DOG.wo!==(S.wo||0)||DOG.in!==S.in){DOG={k:'hund',m:MOB.hund,h,wo:S.wo||0,in:S.in,x:h.wild?h.x:wa?wa.x:P.x+8,y:h.wild?h.y:wa?wa.y:P.y+4,z:S.fz,max:60,dir:2,an:0,fl:0,cd:0,wu:0,st:0,wt:0,sr:60};if(!h.wild)unstick(DOG,3)}
-  const D=DOG;D.fl=Math.max(0,D.fl-dt);D.cd-=dt;D.hp=h.hp;D.mv=0;
+  const D=DOG;D.fl=Math.max(0,D.fl-dt);D.cd-=dt;D.hp=h.hp;D.mv=0;D.lieg=Math.max(0,(D.lieg||0)-dt*1.6);D.ruhe=(D.ruhe||0)+dt;if(hundAngst(dt))return;
   if(h.wild){const d=hyp(P.x-D.x,P.y-D.y);D.dir=P.x>D.x?2:3;if(d<120&&!h.hi){h.hi=1;UI.big('Ein Hund','Gib ihm Fleisch, dann kommt er mit');SND.fx('quest')}return}
-  if(h.ko>0){h.ko-=dt;if(h.ko<=0){h.hp=hdMax();say(hdName()+' ist wieder auf den Beinen')}}
-  else h.hp=Math.min(hdMax(),h.hp+dt*.8);D.max=hdMax();D.fr=Math.max(0,(D.fr||0)-dt);
+  if(h.ko>0){h.ko=0;h.hp=Math.max(20,h.hp)}if(D.ruhe>6)h.hp=Math.min(hdMax(),h.hp+dt*.3);D.max=hdMax();D.fr=Math.max(0,(D.fr||0)-dt);
   if(!wa&&sail()){D.x=P.x+13;D.y=P.y+3;D.z=S.fz;D.dir=3;return}
   const dp=hyp(P.x-D.x,P.y-D.y);if(!wa&&(dp>190||D.z!==S.fz||D.st>2.2)){D.x=P.x-Math.cos(P.ang||0)*9;D.y=P.y-Math.sin(P.ang||0)*9;D.z=S.fz;D.st=0;unstick(D,3);return}
-  if(h.ko>0||D.fr>0)return;if(wa&&D.st>3){D.x=wa.x;D.y=wa.y;D.st=0;unstick(D,3)}
+  if(D.fr>0)return;if(wa&&D.st>3){D.x=wa.x;D.y=wa.y;D.st=0;unstick(D,3)}
   let z=null,b=95;for(const e of E){if(e.hp<=0||e.m.prey||e.m.sea||e.z!==D.z||(e.st==='idle'&&!e.on&&(!wa||e.hz)))continue;const q=wa?hyp(e.x-wa.x,e.y-wa.y):hyp(e.x-P.x,e.y-P.y);if(q<b){b=q;z=e}}
-  let gx=wa?wa.x:P.x,gy=wa?wa.y:P.y,halt=wa?5:24;if(z){gx=z.x;gy=z.y;halt=z.m.r+9}const dx=gx-D.x,dy=gy-D.y,d=hyp(dx,dy)||1;
-  if(z&&d<=halt+3){D.dir=dx>0?2:3;if(D.cd<=0){D.cd=.9;hurtMob(z,hdZahn(),dx/d*40,dy/d*40);SND.fx('bite');hdBiss(z);if(Math.random()<.45){h.hp-=z.dmg*(h.we?.25:.5);D.fl=.12;if(h.hp<=0){h.ko=45;h.hp=1;say(hdName()+' ist erschöpft und ruht sich aus')}}}}
+  if(hundMatt()&&!wa)z=null;let gx=wa?wa.x:P.x,gy=wa?wa.y:P.y,halt=wa?5:24;if(z){gx=z.x;gy=z.y;halt=z.m.r+9}const dx=gx-D.x,dy=gy-D.y,d=hyp(dx,dy)||1;
+  if(z&&d<=halt+3){D.dir=dx>0?2:3;if(D.cd<=0){D.cd=.9;hurtMob(z,hdZahn(),dx/d*40,dy/d*40);SND.fx('bite');hdBiss(z);if(Math.random()<.45)hundWeh(z.dmg*.5,z)}}
   else if(d>halt){const v=Math.min(z?98:d>70?96:68,d*4)*dt,ox=D.x,oy=D.y;move(D,dx/d*v,dy/d*v,3,1);const w=hyp(D.x-ox,D.y-oy);D.mv=w>v*.2?1:0;D.an+=w*.14;if(w<v*.3)D.st+=dt;else D.st=0;D.dir=Math.abs(dx)<4?D.dir:dx>0?2:3}
   // Warnen und schnüffeln
   if((D.wt-=dt)<=0){D.wt=9;if(!z&&!wa&&!S.in&&E.some(e=>e.hp>0&&!e.m.prey&&!e.m.sea&&hyp(e.x-P.x,e.y-P.y)<210)){SND.fx('growl');SND.wuff(.6);num(D.x,D.y-16,'Wuff!','#ffcf5a')}}
   if(!S.in&&!wa&&P.mov&&(D.sr-=dt)<=0){D.sr=(110+Math.random()*80)*(hdLv()>6?.5:1);const q=hdFund();hdXp(3);drop(q[0],q[1],D.x,D.y);num(D.x,D.y-16,'Fund!','#8ff0a0')}}
 const hundNah=()=>DOG&&S.hund&&S.hund.wild&&!S.in&&!S.fz&&hyp(DOG.x-P.x,DOG.y-P.y)<32;
-function hundFuettern(){const f=['fleisch','braten','bfisch','fisch'].find(k=>cnt(k));if(!f){SND.fx('no');return say('Er hat Hunger. Bring ihm Fleisch von einem Hasen oder Hirsch.')}take(f,1);S.hund.wild=0;S.hund.hp=60;S.hund.sT=S.t;for(let i=0;i<14;i++)part(DOG.x,DOG.y-10,'#ff8a9a',26,1);SND.fx('quest');UI.big('Das ist '+hdName(),'Er kämpft mit, warnt dich und lernt dazu. Mehr im Rucksack');xp(20);SAVE.now(S)}
-function malHund(L){if(!DOG||!S.hund||DOG.z!==S.fz||DOG.wo!==(S.wo||0)||DOG.in!==S.in)return;DOG.k=S.hund.we?'hundw':'hund';L.push([DOG.y+3,10,DOG])}
+function hundFuettern(){const f=['fleisch','braten','bfisch','fisch'].find(k=>cnt(k));if(!f){SND.fx('no');return say('Er hat Hunger. Bring ihm Fleisch von einem Hasen oder Hirsch.')}take(f,1);S.hund.wild=0;S.hund.hp=60;S.hund.sT=S.t;hdName();for(let i=0;i<14;i++)part(DOG.x,DOG.y-10,'#ff8a9a',26,1);SND.fx('quest');UI.big('Der Hund kommt mit','Mit einem Halsband kannst du ihm einen Namen geben');xp(20);SAVE.now(S)}
+function malHund(L){if(!DOG||!S.hund||DOG.z!==S.fz||DOG.wo!==(S.wo||0)||DOG.in!==S.in)return;DOG.k=S.hund.we?'hundw':'hund';DOG.band=S.hund.hb?1:0;L.push([DOG.y+3,10,DOG])}
 
 // ---------- Plünderer: jeden dritten Tag ein Lager mit guter Beute ----------
 let lagT=0;
