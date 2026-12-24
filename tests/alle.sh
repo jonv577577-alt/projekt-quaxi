@@ -8,7 +8,7 @@ vorrat(){ export -f lauf; export L; printf '%s\n' "$@" | xargs -d '\n' -P3 -I{} 
 if [ "${2:-a}" = ab ]; then gruppe(){ V+=("$@"); }; V=(); eval "$(sed -n 's/^[ab]) \(.*\);;$/\1/p' alle.sh)"; vorrat "${V[@]}"; exit; fi
 case ${2:-a} in
 a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
-b) gruppe "affe 8901 891" "affe 8902 892" "affe 8905 777 mine" "affe 8906 552 tief" "tplay 8903 1573" tuer; gruppe "meer 8904 563" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand;;
+b) gruppe "affe 8901 901" "affe 8902 902" "affe 8905 787 mine" "affe 8906 562 tief" "tplay 8903 1583" tuer; gruppe "meer 8904 573" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht;;
 c1) gruppe endg finger schwung knoepfe; gruppe ego; gruppe sim3 ev tboss tperf;;
 c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
 s) gruppe tsave strom technik leben etagen;;
