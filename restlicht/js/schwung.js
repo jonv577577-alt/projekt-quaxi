@@ -44,7 +44,9 @@ function sprungTakt(dt){if(dead||faehrt()||reitet()||sail()||!EGO.on){SPR.h=SPR.
     if(SPR.v>0&&!S.in){const i=idx(tx(P.x),tx(P.y));for(let f=S.fz||0;f<=etagen();f++){const u=f<etagen()&&zone(f+1),zu=u&&u.g[i]!==G.VOID&&!/^(stairo|lukeo)$/.test(O[u.o[i]]?.id)||DR_.some(r=>r.f===f&&r.reg.has(i)&&r.art!==0);if(!zu)continue;const c=(f+1)*EH-1.74;if(E0<c+1.2&&A>c){A=Math.max(b,c);SPR.v=Math.min(0,SPR.v)}break}}
     if(SPR.v<=0&&A<=b){const w=-SPR.v;A=b;SPR.v=0;SPR.luft=0;SPR.vl-=Math.min(4.2,w*.42);if(w>1.6){SND.schritt();for(let k=0;k<(w>3?5:2);k++)schrittStaub()}SPR.h=A-(S.fz||0)*EH;aufprall(w);if(dead)return;SPR.auf=1}}
   else{SPR.s=clamp(SPR.s+A-b,-.6,.6);A=b;SPR.v=0;SPR.luft=0}
-  SPR.h=A-(S.fz||0)*EH;if(!S.in){etageStill(clamp(Math.floor((A+.3)/EH),0,etagen()))}if(Math.abs(SPR.h)<1e-6)SPR.h=0;if(SPR.auf){SPR.auf=0;freiRuecken()}}
+  SPR.h=A-(S.fz||0)*EH;if(!S.in){etageStill(clamp(Math.floor((A+.3)/EH),0,etagen()))}if(Math.abs(SPR.h)<1e-6)SPR.h=0;if(SPR.auf){SPR.auf=0;freiRuecken()}
+  // Sicherung: Wer trotzdem irgendwo klemmt, gleitet gleich wieder frei
+  if(!LEI.an&&!SEIL.an&&!(P.roll>0)&&klemmt()){if((SPR.kt=(SPR.kt||0)+dt)>.1){SPR.kt=0;freiRuecken()}}else SPR.kt=0}
 {const f0=fallen;fallen=function(){if(!EGO.on)f0()}}
 // Laufen: rasch, aber nicht sofort auf Tempo, in der Luft kaum lenkbar
 EGO.schwung=function(dt,x,y){if(faehrt()||reitet()||sail()){SPR.vx=x;SPR.vy=y;IN.x=x;IN.y=y;return}const l=hyp(x,y),q=1-Math.exp(-dt*(SPR.luft>.05?3.4:l>.05?12:14));SPR.vx+=(x-SPR.vx)*q;SPR.vy+=(y-SPR.vy)*q;if(l<.05&&hyp(SPR.vx,SPR.vy)<.13)SPR.vx=SPR.vy=0;const vor=x*Math.cos(EGO.yaw)+y*Math.sin(EGO.yaw),re=l>.97&&vor>.72*l&&!P.bein&&!P.du&&!(IN.act&&!build)&&!(ZIEL.q>.2)&&ZIELN.q<=0;SPR.re=clamp((SPR.re||0)+(re?dt*3.5:-dt*6),0,1);P.renn=SPR.re>.5;SPR.tk=l>.05?lerp(vor<-.2*l?.8:.94,1.2,SPR.re)*(P.du?.55:1):1;IN.x=SPR.vx;IN.y=SPR.vy};
