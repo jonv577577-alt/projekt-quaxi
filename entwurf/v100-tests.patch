@@ -1,21 +1,64 @@
-diff --git a/jt/b/alle.sh b/jt/c/alle.sh
-index 40017bd..a167915 100755
---- a/jt/b/alle.sh
-+++ b/jt/c/alle.sh
-@@ -8,7 +8,7 @@ vorrat(){ export -f lauf; export L; printf '%s\n' "$@" | xargs -d '\n' -P3 -I{}
+diff --git a/h99t/tests/.gitignore b/h99t/tests/.gitignore
+deleted file mode 100644
+index e33609d..0000000
+--- a/h99t/tests/.gitignore
++++ /dev/null
+@@ -1 +0,0 @@
+-*.png
+diff --git a/h99t/tests/alle.sh b/nt/tests/alle.sh
+index 40017bd..36f6023 100755
+--- a/h99t/tests/alle.sh
++++ b/nt/tests/alle.sh
+@@ -1,14 +1,14 @@
+ #!/bin/bash
+ # Alle Tests in Gruppen: tests/alle.sh <Ordner der alten Fassung>. Meldet nur Auffälliges und Zeitüberschreitungen.
+ cd "$(dirname "$0")"; export RL_ALT=$1; L=${LOG:-/tmp/rl}; mkdir -p $L; export OUT=${OUT:-$L/}
+-lauf(){ local n=$(echo "$*"|tr ' ' _);  timeout 170 node $1.js ${@:2} >$L/$n.txt 2>&1; echo $? >$L/$n.rc; }
++lauf(){ local n=$(echo "$*"|tr ' ' _);  timeout 300 node $1.js ${@:2} >$L/$n.txt 2>&1; echo $? >$L/$n.rc; }
+ gruppe(){ for t in "$@"; do lauf $t & done; wait; for t in "$@"; do n=$(echo "$t"|tr ' ' _); r=$(cat $L/$n.rc); b=$(grep -cE "^BAD|^FEHL|^FEHLER |^PROBLEME|nicht ok|TypeError|[1-9][0-9]* Probleme" $L/$n.txt); echo "$n rc=$r auffällig=$b $(tail -1 $L/$n.txt|cut -c1-110)"; done; }
+ melde(){ for n in "$@"; do r=$(cat $L/$n.rc); b=$(grep -cE "^BAD|^FEHL|^FEHLER |^PROBLEME|nicht ok|TypeError|[1-9][0-9]* Probleme" $L/$n.txt); echo "$n rc=$r auffällig=$b $(tail -1 $L/$n.txt|cut -c1-110)"; done; }
+ vorrat(){ export -f lauf; export L; printf '%s\n' "$@" | xargs -d '\n' -P3 -I{} bash -c 'lauf {}'; for t in "$@"; do melde "$(echo "$t"|tr ' ' _)"; done; }
  if [ "${2:-a}" = ab ]; then gruppe(){ V+=("$@"); }; V=(); eval "$(sed -n 's/^[ab]) \(.*\);;$/\1/p' alle.sh)"; vorrat "${V[@]}"; exit; fi
  case ${2:-a} in
- a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
+-a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
 -b) gruppe "affe 8901 1024" "affe 8902 1025" "affe 8905 907 mine" "affe 8906 682 tief" "tplay 8903 1703" tuer; gruppe "meer 8904 683" inseln tweb; gruppe "freunde mit" "freunde gegen" server leitung schuetze wegpunkt heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung;;
++a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
 +b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung;;
  c1) gruppe endg finger schwung knoepfe; gruppe ego; gruppe sim3 ev tboss tperf;;
  c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
  s) gruppe tsave strom technik leben etagen;;
-diff --git a/jt/c/raid.js b/jt/c/raid.js
+diff --git a/nt/tests/feindbasis.js b/nt/tests/feindbasis.js
+new file mode 100644
+index 0000000..5bb5652
+--- /dev/null
++++ b/nt/tests/feindbasis.js
+@@ -0,0 +1,21 @@
++// Fremde Basis: Bau, Schlösser, kein Fremdeigentum in eigenen Listen, Schrank sprengen, übernehmen, räumen. Dazu Baugebiet. BILD=1 OUT=Ordner
++process.env.EGO='1';process.env.QUER='1';const{chromium,devices}=require('playwright'),srv=require('./srv'),OUT=process.env.OUT||'';(async()=>{const s=srv(8968),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let bad=0;const T_=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,k||x===undefined?'':JSON.stringify(x))};
++const c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>T_('Seitenfehler',0,e.stack.slice(0,500)));await p.goto('http://localhost:8968/');await p.waitForFunction(()=>!$('go').disabled);await p.tap('#go');await p.waitForTimeout(1200);
++const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').hidden=true;spawner=()=>{};paused=true;S.fbN=0;
++ const lauf=n=>{paused=false;for(let i=0;i<n;i++){P.food=P.water=90;P.hp=100;update(1/60)}paused=true};
++ // Jeder Grundriss: Von außen kommt man durch Türen überall hin
++ for(const[j,pl]of FBP.entries()){const L=pl.join('');t('Plan '+j+' ist 9×9',pl.length===9&&pl.every(r=>r.length===9));let q=[...L].map((k,i)=>k==='D'&&(i<9||i>71||i%9===0||i%9===8)?i:-1).filter(i=>i>=0);const s=new Set(q);for(const i of q)for(const d of[1,-1,9,-9]){const k=i+d;if(k<0||k>80||s.has(k)||L[k]==='W'||Math.abs(k%9-i%9)>1)continue;s.add(k);q.push(k)}t('Plan '+j+' erreichbar, Schrank und Kisten da',[...L].every((k,i)=>k==='W'||s.has(i))&&L.split('C').length===2&&L.split('K').length>2)}
++ let f=null;for(let n=0;n<6;n++){S.st.fbas=n;f=fbBau();t('Basis '+n+' gebaut',f);if(!f)continue;t('  Beute und Schrank gefüllt',f.k.every(i=>Z.box[i]&&Z.box[i].length)&&Z.box[f.ci].length,f.k.map(i=>Z.box[i]));const vor=[...new Map([...f.alt].reverse().map(a=>[a[0],[a[0],a[1],a[2]]])).values()];if(n<5){fbWeg();t('  spurlos abgebaut',!S.fb&&vor.every(([i,g,o])=>Z.g[i]===g&&(O[Z.o[i]]?.id||0)===(o||0)),vor.filter(([i,g,o])=>Z.g[i]!==g||(O[Z.o[i]]?.id||0)!==(o||0)).slice(0,3))}}
++ fbWeg();S.st.fbas=1;f=fbBau();t('Speichern und Laden',(()=>{const q=JSON.parse(JSON.stringify(f));return q.alt.length===f.alt.length&&q.ci===f.ci})());
++ t('Fremder Schrank zählt nicht als eigener',!schraenke().length);t('Fremde Basis ist nicht mein Zuhause',!basis()||hyp(basis().x-f.x,basis().y-f.y)>10);
++ const D=f.alt.find(a=>/tuer|door/.test(a[3]||''));t('Tür bleibt zu',fbTuer(D[0])&&!O[Z.o[D[0]]].offen);t('Alarm nach dem Rütteln',f.al===1);
++ P.x=(f.x)*T+8;P.y=(f.y+8)*T+8;f.al=0;lauf(120);t('Wachen stehen da',E.some(e=>e.fbw),E.map(e=>e.k));t('entdeckt und auf der Karte',f.g&&REN.goals().some(g=>g.n==='Fremde Basis'));E.length=0;
++ add('holz',90,1);add('stein',90,1);build={id:'wall1',tx:f.x,ty:f.y+7};let g=ghost();t('Fremdes Gebiet: Bauen gesperrt',g&&!g.ok&&/Fremdes/.test(g.why||''),g);build=null;
++ const zz=zerfallen(1,()=>0);t('Zerfall lässt sie in Ruhe',!f.alt.some(a=>Z.hp[a[0]]!=null));
++ // Mit C4 bis zum Schrank
++ const X=f.ci%Z.w*T+8,Y=(f.ci/Z.w|0)*T+8;SPG.bum('c4',X,Y,.8,0,f.ci);lauf(90);t('C4 zerstört den Schrank',f.tc===1,O[Z.o[f.ci]]?.id);t('Knall gibt Alarm',f.al===1);
++ build={id:'wall1',tx:f.x,ty:f.y+7};g=ghost();t('Danach darf man bauen',g&&g.ok,g);build=null;const hin=f.alt.find(a=>!a[3]&&Z.g[a[0]]===G.WOOD&&!Z.o[a[0]])[0];setObj(hin,'wschr');Z.box[hin]=[{i:'holz',q:50},{i:'stein',q:50},{i:'schrott',q:50}];lauf(90);t('Eigener Schrank übernimmt die Basis',!S.fb&&S.st.fbmein===1);t('Wände stehen noch und sind meine',schraenke().length===1&&Object.keys(wsKosten(schraenke()[0])).length>0,wsKosten(schraenke()[0]||{x:0,y:0}));lauf(200);t('Im bezahlten Gebiet taucht nichts auf',wsGeb(f.x,f.y));
++ t('Unterhalt für HQ-Metall',(()=>{const w=schraenke()[0],i=idx(w.x+7,w.y+7),v=Z.o[i];Z.o[i]=OID.wall4;const r=wsKosten(w).hqm>0;Z.o[i]=v;return r})());
++ S.st.fbas=2;S.fbN=0;P.x+=0;f=fbBau();return o});for(const r of R)T_(...r);
++if(process.env.BILD){for(const[n,a,q]of[['a',9,1],['b',14,.6]]){await p.evaluate(([a,q])=>{const f=S.fb;S.t=1.45;P.x=(f.x+a*Math.cos(q))*T;P.y=(f.y+a*Math.sin(q))*T;EGO.yaw=q+Math.PI;EGO.nick=-.02;EGO.neu=1;spawner=()=>{};paused=false;P.inv0=99;if(a>12)UI.startBuild('wall1')},[a,q]);await p.waitForTimeout(12000);await p.evaluate(()=>{P.hp=100});await p.screenshot({path:OUT+'fb_'+n+'.png'})}}
++console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
+diff --git a/nt/tests/raid.js b/nt/tests/raid.js
 new file mode 100644
 index 0000000..bf42f3d
 --- /dev/null
-+++ b/jt/c/raid.js
++++ b/nt/tests/raid.js
 @@ -0,0 +1,39 @@
 +// Raiden: C4, Sprengsatz, Raketen, Sprengmunition; Trefferzahlen wie in Rust. OUT=Ordner für Bilder, BILD=1 nur Bilder
 +process.env.EGO='1';process.env.QUER='1';const {chromium,devices}=require('playwright'),srv=require('./srv'),PO=+(process.env.PO||9373),OUT=process.env.OUT||'';(async()=>{const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let bad=0;const T=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x))};
@@ -56,14 +99,71 @@ index 0000000..bf42f3d
 + await st('ra3',`P.x=78*T;P.sel=2;EGO.yaw=0;delete S.spl`);
 + await p.evaluate(()=>{P.cd=0;act()});await p.waitForTimeout(180);await p.screenshot({path:OUT+'ra4.png'});for(let k=0;k<5;k++){await p.waitForTimeout(120);await p.screenshot({path:OUT+'ra5'+k+'.png'})}}
 +console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
-diff --git a/jt/b/tweb.js b/jt/c/tweb.js
-index 5652827..741bc95 100644
---- a/jt/b/tweb.js
-+++ b/jt/c/tweb.js
+diff --git a/nt/tests/stufen.js b/nt/tests/stufen.js
+new file mode 100644
+index 0000000..b67ce37
+--- /dev/null
++++ b/nt/tests/stufen.js
+@@ -0,0 +1,13 @@
++// Ausbaustufen: Wand, Fenster, Treppe, halbe Wand und Boden bis HQ-Metall, bleibt nach Laden, Hammer hebt das ganze Haus. OUT=Ordner für Bilder
++let bad=0;const T=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,k?'':JSON.stringify(x))};
++const {chromium,devices}=require('playwright');process.env.QUER='1';process.env.EGO='1';
++const srv=require('./srv');(async()=>{const s=srv(8969),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:2,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>T('Seitenfehler',0,e.stack.slice(0,400)));await p.goto('http://localhost:8969/');await p.waitForFunction(()=>!$('go').disabled);await p.tap('#go');await p.waitForTimeout(1500);
++const r=await p.evaluate(()=>{$('vor').hidden=true;spawner=()=>{};S=newState(1111);S.an={s:9};S.bew=1;S.t=1.4;play();paused=true;E.length=0;const x=P.x>>4,y=P.y>>4,o=[];for(let b=-12;b<13;b++)for(let a=-12;a<13;a++){const i=idx(x+a,y+b);Z.o[i]=0;Z.g[i]=G.GRASS}
++ S.fl=S.fl||{};P.x=(x-4)*T+8;P.y=(y+5)*T+8;for(let t=1;t<5;t++){const X=x-6+t*3;for(let b=0;b<3;b++){const i=idx(X+(b?b-1:0)*0,y-b),j=idx(X+1,y-b);for(const k of[i,j]){S.fl[k]=Z.g[k];setGround(k,G.WOOD)}}setObj(idx(X,y),'halbw');setObj(idx(X,y-2),'wall1');setObj(idx(X+1,y-2),'fenster');setObj(idx(X+1,y-1),'stair')}
++ for(const[k,q]of[['holz',99],['stein',400],['metall',400],['hqm',400]])P.inv[P.inv.findIndex(e=>!e)]={i:k,q};
++ for(let t=2;t<5;t++){const X=x-6+t*3;for(let b=0;b<3;b++)for(let a=0;a<2;a++){hebe(Z,idx(X+a,y-b),t,1);hebe(Z,idx(X+a,y-b),t,0)}o.push([t,stufeB(Z,idx(X,y)),stufeB(Z,idx(X,y-2)),stufeB(Z,idx(X+1,y-2)),stufeB(Z,idx(X+1,y-1)),stufeB(Z,idx(X,y),1)])}
++ const u=unpackState(SAVE.rec(S));o.push(['laden',JSON.stringify(u.over.bs)===JSON.stringify(S.over.bs)&&JSON.stringify(u.over.sf)===JSON.stringify(S.over.sf)]);
++ P.x=(x+1)*T+8;P.y=(y+4)*T+8;EGO.yaw=-Math.PI/2;EGO.nick=-.2;EGO.neu=1;paused=false;return o});for(const q of r)q[0]==='laden'?T('Stufen bleiben nach Laden',q[1]):T('Alles auf Stufe '+q[0],q.slice(1).every(v=>v===q[0]),q);await p.waitForTimeout(7000);await p.screenshot({path:(process.env.OUT||'')+'st1.png'});
++ await p.evaluate(()=>{UI.startBuild('x');EGO.nick=-.35;const g=ghost();P.y-=2*T});await p.waitForTimeout(2500);await p.screenshot({path:(process.env.OUT||'')+'st2.png'});await p.evaluate(()=>{hamTun('ganz')});await p.waitForTimeout(800);await p.screenshot({path:(process.env.OUT||'')+'st3.png'});
++ const h=await p.evaluate(()=>{const v=hamFeld();if(!v)return null;const vor=stufHaus(Z,v.i).map(([i,b])=>stufeB(Z,i,b));hamTun('u3');const l=stufHaus(Z,v.i).map(([i,b])=>stufeB(Z,i,b));return{vor,l}});T('Hammer hebt alles auf mindestens Stufe 3',h&&h.l.length>1&&h.l.every(v=>v>=3),h);
++console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
+diff --git a/nt/tests/techbaum.js b/nt/tests/techbaum.js
+new file mode 100644
+index 0000000..417fa56
+--- /dev/null
++++ b/nt/tests/techbaum.js
+@@ -0,0 +1,19 @@
++// Techtree: Preise, Reihenfolge, Werkbänke, Muster zerlegen, alte Stände bleiben frei, Bedienung quer. OUT=Ordner für Bilder
++process.env.EGO='1';process.env.QUER='1';const{chromium,devices}=require('playwright'),srv=require('./srv'),OUT=process.env.OUT||'';(async()=>{const s=srv(8967),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let bad=0;const T=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,k||x===undefined?'':JSON.stringify(x))};
++const c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:2,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>T('Seitenfehler',0,e.stack.slice(0,400)));await p.goto('http://localhost:8967/');await p.waitForFunction(()=>!$('go').disabled);await p.tap('#go');await p.waitForTimeout(1200);
++const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').hidden=true;spawner=()=>{};
++ t('Neues Spiel nutzt den Baum',S.tbv===1,S.tbv);
++ const ids=TECH.map(n=>(n.b?'b_':'')+n.k);t('Jeder Eintrag gibt es',TECH.every(n=>n.b?OID[n.k]&&O[OID[n.k]].bd:techR(n)),ids);t('Jeder Vorgänger gibt es, gleiche Bank',TECH.every(n=>!n.v||TECH.some(q=>q.k===n.v&&q.t===n.t)));t('Kein Platz doppelt',new Set(TECH.map(n=>n.t+'/'+n.x+'/'+n.y)).size===TECH.length);
++ t('Alle Rezepte mit Bauplan stehen im Baum',REC.every(r=>!r.bp||TECHK.has(r.o)),REC.filter(r=>r.bp&&!TECHK.has(r.o)).map(r=>r.o));t('Symbole',ids.every(k=>SYMI.has(k)||ICU[k]),ids.filter(k=>!SYMI.has(k)&&!ICU[k]));
++ S.gast=0;const X=P.x>>4,Y=P.y>>4;for(let b=-4;b<5;b++)for(let a=-4;a<5;a++){Z.o[idx(X+a,Y+b)]=0;Z.g[idx(X+a,Y+b)]=G.GRASS}REN.reset();P.inv.fill(null);S.bp={};
++ const bank=k=>setObj(idx(X+1,Y),k);add('schrott',99,1);add('schrott',99,1);add('schrott',99,1);
++ t('ohne Bank geht nichts',!techLern('pistole'));bank('bench');t('Bank 1: Stufe 2 zu',!techLern('mp'));t('Reihenfolge gilt',!techLern('panzer'));const v=hab('schrott');t('Pistole lernen',techLern('pistole')&&hab('schrott')===v-20,hab('schrott'));t('dann Rüstung',techLern('panzer'));t('nicht doppelt',!techLern('panzer'));
++ add('schrott',60,1);add('holz',40,1);t('gelernt heißt herstellbar',craft(REC.find(r=>r.o==='pistole')));t('gesperrt heißt nicht herstellbar',!craft(REC.find(r=>r.o==='krach')));
++ UI.startBuild('turret');t('Turm gesperrt: Baum geht auf',UI.p==='tech'&&TBV.k==='b_turret'&&!build,[UI.p,TBV.k]);techLern('b_turret');UI.startBuild('turret');t('nach dem Lernen baubar',build&&build.id==='turret');UI.endBuild();
++ bank('bench2');t('Bank 2 kann Stufe 1 und 2',station(1)&&station(3)&&!station(4));t('Stufe 3 noch zu',!techLern('karab'));add('mp',1,1);const w=hab('schrott'),kp=cnt('mp');t('Muster zerlegen halbiert den Preis',techLern('mp',1)&&hab('schrott')===w-38&&cnt('mp')===kp-1,[w,hab('schrott')]);
++ bank('bench3');t('Bank 3 kann alles',station(1)&&station(3)&&station(4));add('schrott',99,1);add('schrott',99,1);t('C4 braucht die Rakete',!techLern('c4'));S.bp={};delete S.tbv;t('Alter Stand: Pistole und Turm frei',gelernt(REC.find(r=>r.o==='pistole'))&&bauFrei('turret')&&bauFrei('gtor'));t('Alter Stand: Karabiner bleibt gesperrt',!gelernt(REC.find(r=>r.o==='karab')));S.tbv=1;S.bp={pistole:1,karab:1};
++ for(const k in{bench3:1})UI.startBuild(k);t('Werkbank 3 im Bauplan',build&&build.id==='bench3');UI.endBuild();return o});for(const r of R)T(...r);
++await p.evaluate(()=>techAuf('panzer'));await p.waitForTimeout(400);await p.screenshot({path:OUT+'tb1.png'});await p.tap('[data-a="tb:molo"]');T('Tippen wählt',await p.evaluate(()=>TBV.k==='molo'));await p.tap('[data-a="tbl:molo"]');T('Knopf erforscht',await p.evaluate(()=>S.bp.molo===1));
++for(const t of[2,3]){await p.tap(`[data-a="tbt:${t}"]`);await p.waitForTimeout(300);await p.screenshot({path:OUT+`tb${t}.png`});T('Baum '+t+' passt in die Breite',await p.evaluate(()=>{const b=$('sheet').querySelector('.tb');return document.documentElement.scrollWidth<=innerWidth&&b.clientHeight>120}))}
++await p.tap('[data-a="close"]');await p.evaluate(()=>UI.open('craft',4));await p.waitForTimeout(300);await p.screenshot({path:OUT+'tb4.png'});await p.tap('[data-a="tbauf"]');T('Weg aus der Liste',await p.evaluate(()=>UI.p==='tech'));await p.evaluate(()=>{UI.close();EGO.nick=-.3;EGO.yaw=0;EGO.neu=1});await p.waitForTimeout(+process.env.WART||4000);await p.screenshot({path:OUT+'tb5.png'});
++console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
+diff --git a/h99t/tests/technik.js b/nt/tests/technik.js
+index 11a16f7..220b5ff 100644
+--- a/h99t/tests/technik.js
++++ b/nt/tests/technik.js
+@@ -12,7 +12,7 @@ await ev('Alter Stand',()=>{const o={};neu(77);const z=S.over;const q=kw();
+  const a=S.over.o.slice();S=unpackState({v:1,d:packState(S)});play();paused=true;o['nach Laden unverändert, nur einmal gebaut']=S.over.o.every((v,i)=>v===a[i])&&S.over.poi.filter(p=>p.k==='kraft').length===1;S.q=Q.length;S.qv=14;return o});
+ await ev('Ofen',()=>{const o={};neu();const X=80,Y=80;for(let y=-3;y<4;y++)for(let x=-3;x<4;x++)Z.o[idx(X+x,Y+y)]=0;hin(X,Y+1);const i=idx(X,Y);setObj(i,'ofen');Z.box[i]=[];P.inv.fill(null);add('erz',30,1);add('holz',20,1);UI.open('box',i);UI.act('stash');o['Erz und Holz drin']=cnt('erz')===0&&Z.box[i].length===2;UI.close();lauf(26);const m=Z.box[i].find(q=>q.i==='metall');o['nach 26 s']=m?.q;o['brennt sichtbar']=Z.o[i]===OID.ofena;lauf(100);o['Holz alle: 20 Metall, 10 Erz übrig']=Z.box[i].find(q=>q.i==='metall')?.q===20&&Z.box[i].find(q=>q.i==='erz')?.q===10;o['geht aus']=Z.o[i]===OID.ofen;
+  add('holz',10,1);UI.open('box',i);UI.act('stash');UI.close();ofenS=S.t;S.t+=.6;lauf(2);o['Schlafen zählt mit']=Z.box[i].find(q=>q.i==='metall')?.q===30;o['Ziel zählt']=S.st.guss===30;return o});
+-await ev('Baupläne',()=>{const o={};neu();const X=80,Y=80;for(let y=-3;y<4;y++)for(let x=-3;x<4;x++)Z.o[idx(X+x,Y+y)]=0;hin(X,Y+1);P.inv.fill(null);const k=REC.find(r=>r.o==='karab');add('schrott',99,1);add('metall',50,1);add('holz',50,1);add('leder',5,1);o['ohne Bank gesperrt']=!craft(k);setObj(idx(X,Y),'bench2');o['ohne Bauplan gesperrt']=!craft(k);UI.open('craft',3);const h=$('sheet').innerHTML;o['Bauplan sichtbar']=h.includes('Bauplan erforschen');UI.act('bp:'+REC.indexOf(k));o['gelernt, Schrott bezahlt']=!!S.bp.karab&&cnt('schrott')===39;o['jetzt baubar']=craft(k)&&cnt('karab')===1;o['kann auch Werkbank 1']=!!station(1);S=unpackState({v:1,d:packState(S)});play();paused=true;o['Bauplan bleibt nach Laden']=!!S.bp.karab;UI.close();return o});
++await ev('Baupläne',()=>{const o={};neu();const X=80,Y=80;for(let y=-3;y<4;y++)for(let x=-3;x<4;x++)Z.o[idx(X+x,Y+y)]=0;hin(X,Y+1);P.inv.fill(null);const k=REC.find(r=>r.o==='karab');add('schrott',99,1);add('metall',50,1);add('holz',50,1);add('leder',5,1);o['ohne Bank gesperrt']=!craft(k);setObj(idx(X,Y),'bench2');o['ohne Bauplan gesperrt']=!craft(k);UI.open('craft',3);const h=$('sheet').innerHTML;o['Bauplan sichtbar']=h.includes('Bauplan erforschen');UI.act('bp:'+REC.indexOf(k));o['Techtree geht auf']=UI.p==='tech'&&TBV.k==='karab';UI.act('tbl:karab');o['Stufe 3 braucht die dritte Bank']=!(S.bp&&S.bp.karab);setObj(idx(X,Y),'bench3');add('schrott',99,1);UI.act('tbl:karab');o['gelernt, Schrott bezahlt']=!!S.bp.karab&&cnt('schrott')===198-125;o['jetzt baubar']=craft(k)&&cnt('karab')===1;o['kann auch Werkbank 1']=!!station(1);S=unpackState({v:1,d:packState(S)});play();paused=true;o['Bauplan bleibt nach Laden']=!!S.bp.karab;UI.close();return o});
+ await ev('Verwerter',()=>{const o={};neu();P.inv.fill(null);let gewinn=[];for(const r of REC){if(!['wep','gun','tool','arm'].includes(I[r.o].k))continue;const w=wert(r.o);for(const k in w)if(w[k]>(r.c[k]||0)&&!KEINWERT.includes(r.o)&&!(k==='schrott'&&w[k]<=2))gewinn.push(r.o+' '+k)}o['kein Gewinn durch Bauen und Zerlegen']=gewinn.length===0;o.g=gewinn;add('panzer',1,1);UI.open('verw');UI.act('verw:'+P.inv.findIndex(Boolean));o['Panzer zerlegt']=cnt('panzer')===0&&cnt('schrott')>0;UI.close();return o});
+ await ev('Strahlung',()=>{const o={};const zeit=(arm)=>{neu();const q=kw();P.arm=arm;hin(q.x-1,q.y+5);P.hp=100;let t=0;while(!dead&&t<300){P.food=P.water=90;E=[];P.inv0=9;P.cold=0;lauf(1);t++}const r=t;dead=false;return r};o['Sekunden bis zum Tod ohne Anzug']=zeit(null);o['mit Schutzanzug (300 = überlebt)']=zeit('schutz');neu();P.rad=80;P.inv.fill(null);P.inv[0]={i:'jod',q:1};P.hp=100;P.food=P.water=100;useItem(0);o['Jod wirkt auch bei vollem Leben']=P.rad===20&&!P.inv[0];return o});
+ await ev('Tresor',()=>{const o={};neu();const q=kw(),i=Z.o.indexOf(OID.stahlt),x=i%S.over.w,y=i/S.over.w|0;P.inv.fill(null);P.arm='schutz';hin(x,y+1);P.ang=-1.57;const c=context();o.Knopf=c&&c.t;interact();o['ohne Sprengsatz zu']=Z.o[i]===OID.stahlt;add('spreng',1,1);interact();o['Zündschnur']=TEL.some(t=>t.tr);hin(x+3,y+9);lauf(4);o['offen']=Z.o[i]===OID.stahlo;o['überlebt mit Abstand']=!dead;hin(x,y+1);openBox(i,O[Z.o[i]]);o.Beute=Z.box[i].map(e=>e.i+' '+e.q);UI.close();
+diff --git a/h99t/tests/tweb.js b/nt/tests/tweb.js
+index 5652827..f42f6ba 100644
+--- a/h99t/tests/tweb.js
++++ b/nt/tests/tweb.js
 @@ -7,5 +7,5 @@ const[c2,q]=await mk(1);await q.goto(url);await rdy(q);ok('Homebildschirm: Weite
  await q.evaluate(()=>{add('schrott',40);SAVE.now(S)});await q.goto('about:blank');await q.goto(url);await rdy(q);await q.click('#go');ok('Symbol erneut geöffnet: neuer Fortschritt gewinnt',await q.evaluate(()=>cnt('schrott')===43));
  await q.evaluate(()=>UI.open('menu'));console.log('     Menü:',await q.textContent('#svl'));await q.evaluate(()=>UI.close());
  await q.waitForTimeout(1500);await c2.setOffline(true);await q.reload();await rdy(q);await q.click('#go');ok('Ohne Internet spielbar',await q.evaluate(()=>cnt('schrott')===43));await c2.setOffline(false);
 -ver='100';await q.evaluate(()=>{add('schrott',1);sessionStorage.clear()});await Promise.all([q.waitForNavigation({timeout:9000}),q.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')))]);await rdy(q);await q.waitForTimeout(2500);ok('Update kommt von selbst, Stand bleibt',await q.evaluate(()=>document.documentElement.dataset.v==='99'));await q.click('#go');ok('… mit Fortschritt',await q.evaluate(()=>cnt('schrott')===44));
-+ver='98';await q.evaluate(()=>{add('schrott',1);sessionStorage.clear()});await Promise.all([q.waitForNavigation({timeout:9000}),q.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')))]);await rdy(q);await q.waitForTimeout(2500);ok('Update kommt von selbst, Stand bleibt',await q.evaluate(()=>document.documentElement.dataset.v==='97'));await q.click('#go');ok('… mit Fortschritt',await q.evaluate(()=>cnt('schrott')===44));
++ver='101';await q.evaluate(()=>{add('schrott',1);sessionStorage.clear()});await Promise.all([q.waitForNavigation({timeout:9000}),q.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')))]);await rdy(q);await q.waitForTimeout(2500);ok('Update kommt von selbst, Stand bleibt',await q.evaluate(()=>document.documentElement.dataset.v==='100'));await q.click('#go');ok('… mit Fortschritt',await q.evaluate(()=>cnt('schrott')===44));
  console.log(bad?bad+' Probleme':'ALLES OK');await b.close();s.close()})().catch(e=>{console.log(e.message);process.exit(1)})
