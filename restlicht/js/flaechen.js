@@ -44,8 +44,13 @@ function wandStoff(id){return M3['ws'+id]||(M3['ws'+id]=stoff(glattT(wandBild(id
 // st: 'o' östliche Hälfte, 'w' westliche Hälfte, 'p' Pfosten, 'k' Fensterteile
 function wandTeil(id,st){const K='wt'+id+st;if(M3[K])return M3[K];const[d,pf]=wandBild(id)[1],N=new Netz(),dz=[.84,.84,.84];if(st==='p'){const q=d+.035;N.box(-q,0,-q,q,EH+.01,q,{a:[.1,0,.3,1],o:[.1,.4,.3,.5],u:0},id==='wall1'?[.72,.68,.64]:dz);return M3[K]={g:N.fertig(),s:wandStoff(id)}}
   const teil=(x0,x1,y0,y1)=>{const f={v:[x0+.5,y0/EH,x1+.5,y1/EH],h:[.5-x1,y0/EH,.5-x0,y1/EH],r:[.1,y0/EH,.3,y1/EH],l:[.1,y0/EH,.3,y1/EH],o:[x0+.5,.5,x1+.5,.56],u:[x0+.5,.5,x1+.5,.56]};N.box(x0,y0,-d,x1,y1,d,f)};
-  if(st==='k'){teil(-.5,.5,0,.82);teil(-.5,.5,1.78,EH);teil(-.5,-.36,.82,1.78);teil(.36,.5,.82,1.78);for(const[a,b,e,f]of[[-.4,.4,.78,.86],[-.4,.4,1.74,1.82],[-.42,-.34,.78,1.82],[.34,.42,.78,1.82],[-.025,.025,.84,1.76]])N.box(a,e,-d-.035,b,f,d+.035,{a:[.1,.1,.3,.16]},[.7,.6,.5])}
-  else{const a=st==='o'?0:-.5;teil(a,a+.5,0,EH);// Schwelle und Rähm geben Tiefe
+  // Ständer: senkrechte Balken mit senkrechter Maserung, bei Metall ein Winkel mit Schrauben
+  const holz=id==='wall1',staender=(x0,x1,y0,y1,t,cl)=>{const v0=.02+(x0<0?.111:.444),v1=v0+.085,Z1=d+t,fl=(P,n,w)=>N.quad(...P,n,holz?[0,v0,0,v0+(v1-v0)*w,1,v0+(v1-v0)*w,1,v0]:[.1,y0/EH,.1+.12*w,y0/EH,.1+.12*w,y1/EH,.1,y1/EH],[cl,cl,cl,cl]);
+    fl([[x0,y0,Z1],[x1,y0,Z1],[x1,y1,Z1],[x0,y1,Z1]],[0,0,1],1);fl([[x1,y0,-Z1],[x0,y0,-Z1],[x0,y1,-Z1],[x1,y1,-Z1]],[0,0,-1],1);
+    for(const q of[1,-1]){const a=q>0?d-.01:-Z1,b=q>0?Z1:-d+.01;fl([[x1,y0,b],[x1,y0,a],[x1,y1,a],[x1,y1,b]],[1,0,0],.5);fl([[x0,y0,a],[x0,y0,b],[x0,y1,b],[x0,y1,a]],[-1,0,0],.5)}
+    if(!holz)for(let k=0;k<5;k++)for(const q of[1,-1]){const y=.28+k*.435,x=(x0+x1)/2+(x0<0?.012:-.012);N.box(x-.014,y-.014,q>0?Z1-.004:-Z1-.012,x+.014,y+.014,q>0?Z1+.012:-Z1+.004,{a:[.12,.4,.16,.42]},[1.25,1.22,1.18])}};
+  if(st==='k'){teil(-.5,.5,0,.82);teil(-.5,.5,1.78,EH);teil(-.5,-.36,.82,1.78);teil(.36,.5,.82,1.78);for(const[a,b,e,f]of[[-.4,.4,.78,.86],[-.4,.4,1.74,1.82],[-.42,-.34,.78,1.82],[.34,.42,.78,1.82],[-.025,.025,.84,1.76]])N.box(a,e,-d-.035,b,f,d+.035,{a:[.1,.1,.3,.16]},[.7,.6,.5]);if(holz){staender(-.5,-.43,.02,EH-.02,.045,[.8,.74,.68]);staender(.43,.5,.02,EH-.02,.045,[.8,.74,.68])}}
+  else{const a=st==='o'?0:-.5;teil(a,a+.5,0,EH);if(holz||id==='wall3'){const w=holz?.07:.05,c=holz?[.8,.74,.68]:[.82,.84,.86];if(a)staender(-.5,-.5+w,.02,EH-.02,holz?.045:.022,c);else staender(.5-w,.5,.02,EH-.02,holz?.045:.022,c)}// Schwelle und Rähm geben Tiefe
     for(const[e,f]of[[0,.13],[EH-.13,EH]])N.box(a,e,-d-.03,a+.5,f,d+.03,{a:[a+.5,.02,a+1,.075],r:0,l:0},id==='wall1'?[.66,.62,.58]:dz)}return M3[K]={g:N.fertig(),s:wandStoff(id)}}
 // Welche Teile stehen auf diesem Feld?
 const istWd=o=>!!o&&!!(o.wall||o.use==='door'||o.offen||o.win||o.id==='rwin'||o.id==='ftor'||o.id==='ftoro');
