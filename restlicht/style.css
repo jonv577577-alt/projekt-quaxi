@@ -139,6 +139,6 @@ body.ego.bld #act{bottom:calc(var(--bbh,222px) + 22px + var(--b))}
 #tmarke.an{animation:tmarke .26s ease-out}#tmarke.tot{animation-duration:.42s}#tmarke.kopf i{background:#ff5a4a}#tmarke.tot i{width:13px;left:-6.5px}
 @keyframes tmarke{0%{opacity:1;transform:scale(1.35)}35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.95)}}
 
-@media(orientation:portrait){#duk{right:calc(125px + var(--r0));bottom:calc(196px + var(--b))}}
+@media(orientation:portrait){#duk{right:calc(200px + var(--r0));bottom:calc(191px + var(--b))}}
 @media(orientation:portrait){#weis span{width:120px;white-space:normal}}
 @media(orientation:landscape){#title{background-size:118% auto;background-position:0 58%}#title:before{background:linear-gradient(90deg,#0a0c14e0,#0a0c1499 34%,#0a0c1400 56%)}#title h1,#title div{left:calc(5% + var(--l));right:auto;transform:none;text-align:left}#title div{text-align:center}}
