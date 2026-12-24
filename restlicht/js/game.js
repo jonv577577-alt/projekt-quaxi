@@ -51,7 +51,9 @@ function useItem(s){const e=P.inv[s];if(!e)return;const d=I[e.i];
 const best=f=>{let b=null;for(const e of P.inv)if(e&&f(I[e.i])){const w=waffe(e.i);if(!b||w.dmg*(w.pw||1)>b.dmg*(b.pw||1))b=w,b.id=e.i}return b};
 const FIST={n:'Faust',dmg:5,cd:.42,rg:18,kb:60,pw:1};
 function weapon(){const e=P.inv[P.sel],d=e&&I[e.i];if(d&&(d.k==='wep'||d.k==='tool'||d.k==='gun')){d.id=e.i;if(d.k!=='gun'||cnt(d.am)>0){const w=waffe(e.i);w.id=e.i;return w}}return best(d=>d.k==='wep'||d.k==='tool')||FIST}
-const toolFor=t=>best(d=>d.k==='tool'&&d.tool===t);
+const toolFor=t=>best(d=>d.k==='tool'&&d.tool===t)||best(d=>d.tool==='beide');
+// Wie am ersten Tag: Wer gar kein Werkzeug hat, hebt einen Felsbrocken auf
+function brockenGeben(){if(S.tp||P.inv.some(e=>e&&(I[e.i].k==='tool'||I[e.i].k==='wep')))return;const f=P.inv.findIndex(e=>!e);if(f>=0){P.inv[f]={i:'brocken',q:1};if(!P.inv[P.sel])P.sel=Math.min(f,4);UI.dirty=1}}
 
 // ---------- Kollision ----------
 function solidAt(px,py,mob){const x=px>>4,y=py>>4;if(!inZ(x,y))return true;const i=idx(x,y),g=Z.g[i];if(g===G.VOID||(g===G.WATER&&!deck(i))||(mob&&g===G.LAVA))return true;const o=O[Z.o[i]];if(mob&&o&&o.offen)return mob!==2;if(!o||!o.so)return false;const n=o.inn||0;if(!n)return true;const a=px&15,b=py&15;return a>=n&&a<16-n&&b>=n&&b<16-n}
@@ -88,7 +90,7 @@ function die(why){if(S.tp)return tpEnde(why);if(sail())ankern(1);if(S.auto&&S.au
     if(ok)for(let i=5;i<P.inv.length;i++)P.inv[i]=null}
   UI.death(why,lost.length);respawnState();SAVE.now(S)}
 // Der gespeicherte Stand ist schon der neue Morgen: Neuladen im Todesbild kostet nichts zusätzlich
-function respawnState(){S.in=0;const bz=P.bed!=null&&(P.bedw||0)===(S.wo||0)?zone(P.bedz||0):null,b=bz&&[OID.bed,OID.bed2].includes(bz.o[P.bed])?P.bed:null;S.fz=b!=null?P.bedz||0:0;P.x=b!=null?(b%S.over.w)*T+8:S.over.sx;P.y=b!=null?(b/S.over.w|0)*T+8:S.over.sy;if(b==null&&S.wo&&S.raft){P.x=S.raft.x*T+8;P.y=S.raft.y*T+23}P.hp=70;P.food=Math.max(P.food,45);P.water=Math.max(P.water,45);P.stam=100;P.du=0}
+function respawnState(){S.in=0;const bz=P.bed!=null&&(P.bedw||0)===(S.wo||0)?zone(P.bedz||0):null,b=bz&&[OID.bed,OID.bed2].includes(bz.o[P.bed])?P.bed:null;S.fz=b!=null?P.bedz||0:0;P.x=b!=null?(b%S.over.w)*T+8:S.over.sx;P.y=b!=null?(b/S.over.w|0)*T+8:S.over.sy;if(b==null&&S.wo&&S.raft){P.x=S.raft.x*T+8;P.y=S.raft.y*T+23}P.hp=70;P.food=Math.max(P.food,45);P.water=Math.max(P.water,45);P.stam=100;P.du=0;brockenGeben()}
 function respawn(){dead=false;enter();unstick(P,4);P.inv0=2;UI.dirty=1;paused=false}
 
 // ---------- Handeln ----------

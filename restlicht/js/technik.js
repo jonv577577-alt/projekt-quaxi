@@ -48,7 +48,7 @@ const gelernt=r=>!r.bp||!!(S.bp&&S.bp[r.o]);
 function erforsche(r){if(!station(3))return UI.toast('Dafür brauchst du die Werkbank Stufe 2');if(hab('schrott')<r.bp){SND.fx('no');return UI.toast('Zum Erforschen fehlt Schrott')}zahle('schrott',r.bp);(S.bp=S.bp||{})[r.o]=1;SND.fx('quest');xp(10);UI.toast('Bauplan gelernt: '+I[r.o].n);SAVE.now(S)}
 
 // ---------- Verwerter ----------
-const KEINWERT=['axt','hacke','keule','speer'];
+const KEINWERT=['brocken','axt','hacke','keule','speer'];
 function wert(id){if(KEINWERT.includes(id))return{schrott:1};const r=REC.find(r=>r.o===id),w={};if(r){for(const k in r.c)if(['schrott','metall','titan','leder','stoff','obsidian'].includes(k)){const n=Math.floor(r.c[k]*.6);if(n)w[k]=n}}else{const s=I[id].r||0;w.schrott=8+s*8;if(s>1)w.metall=s*3;if(s&&I[id].k==='gun')w.teile=s}if(!Object.keys(w).length)w.schrott=2;return w}
 const verwertbar=()=>P.inv.map((e,s)=>({e,s})).filter(({e})=>e&&['wep','gun','tool','arm','kl'].includes(I[e.i].k));
 function verwHTML(){const l=verwertbar();return UI.head('Verwerter')+'<div class="list"><p>Zerlegt Waffen, Werkzeug und Rüstung in Rohstoffe.</p>'+(l.length?l.map(({e,s})=>`<button class="rec" data-a="verw:${s}" style="--r:${RAR[I[e.i].r||0]}">${pic(e.i,'l')}<span><b>${I[e.i].n}</b><small>Zerlegen gibt:</small></span><span class="cost">${Object.entries(wert(e.i)).map(([k,n])=>`<em>${pic(k)}${n}</em>`).join('')}</span></button>`).join(''):'<p>Du hast nichts zum Zerlegen dabei.</p>')+'</div>'}

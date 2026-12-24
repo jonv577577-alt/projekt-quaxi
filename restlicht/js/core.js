@@ -47,6 +47,7 @@ const I={
   adren:{n:'Adrenalin',m:3,k:'eat',r:2,f:0,w:0,d:'25 Sekunden lang schneller, stärker und nie außer Atem. Danach bist du erschöpft.'},
   serum:{n:'Serum',m:3,k:'eat',r:3,f:0,w:0,d:'Drei Minuten lang heilst du von selbst, blutest nicht und wirst nicht krank.'},
   medkit:{kur:1,n:'Notfallkoffer',m:5,k:'eat',r:1,f:0,w:0,h:100,d:'Heilt komplett.'},
+  brocken:{n:'Felsbrocken',k:'tool',tool:'beide',pw:1,dmg:8,cd:.46,rg:19,d:'Schlägt Holz und Stein, nur langsam. Stell dir bald eine Axt und eine Hacke her.'},
   axt:{n:'Steinaxt',k:'tool',tool:'axe',pw:2,dmg:9,cd:.5,rg:21,d:'Fällt Bäume doppelt so schnell.'},
   hacke:{n:'Steinhacke',k:'tool',tool:'pick',pw:2,dmg:9,cd:.52,rg:21,d:'Für Felsen und Wracks.'},
   eaxt:{n:'Metallaxt',r:1,k:'tool',tool:'axe',pw:4,dmg:16,cd:.46,rg:22,d:'Fällt Bäume in wenigen Schlägen.'},
