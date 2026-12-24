@@ -130,7 +130,7 @@ const I={
 const RAR=['#cfd3c6','#7fc4e8','#d79bf0','#ffb545'];
 
 // ---------- Herstellen ----------  s: 0 Hand, 1 Werkbank, 2 Feuer
-const REC=[{o:'fackel',c:{holz:2,stoff:1}},
+const REC=[{o:'fackel',c:{holz:2,stoff:1},s:0},
   {o:'axt',c:{holz:5,stein:3},s:0},{o:'hacke',c:{holz:5,stein:4},s:0},{o:'keule',c:{holz:9},s:0},{o:'speer',c:{holz:7,stein:4},s:0},{o:'verband',c:{stoff:3},s:0},
   {o:'braten',c:{fleisch:1},s:2},{o:'suppe',c:{pilz:3},s:2},{o:'wasser',c:{rohw:1},s:2},{o:'tee',c:{rohw:1,pilz:1,beere:2},s:2},{o:'gmais',c:{mais:1},s:2},
   {o:'bogen',c:{holz:12,stoff:4},s:1},{o:'pfeil',q:8,c:{holz:4,stein:2},s:1},{o:'eaxt',c:{schrott:8,holz:6},s:1},{o:'ehacke',c:{schrott:8,holz:6},s:1},
