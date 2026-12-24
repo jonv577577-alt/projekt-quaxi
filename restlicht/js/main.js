@@ -11,7 +11,7 @@ SAVE.onConflict=async(k,C)=>{if(k==='newer'){UI.dialog('Neue Fassung verfügbar'
   const L=SAVE.now(S),r=await choose(L,C);SAVE.accept(C);if(r==='cloud')loadRec(C,1);else{S.rev=Math.max(S.rev,C.rev);SAVE.now(S)}SAVE.push(true)};
 async function boot(){
   SAVE.init();try{SND.on=localStorage.getItem(LK+'ton')!=='0';SND.musOn=localStorage.getItem(LK+'musik')!=='0'}catch{}
-  makeObjects();makeChars();makeIcons();balkenBilder();REN.init($('game'));egoInit();bindInput();egoVorrat();titleArt();
+  makeObjects();makeChars();makeIcons();balkenBilder();REN.init($('game'));egoInit();bindInput();egoVorrat();VORRAT.los();titleArt();
   let last=performance.now(),acc=0,seeT=0;const loop=t=>{requestAnimationFrame(loop);let dt=Math.min(.1,(t-last)/1000);last=t;if(!S||!Z){return}
     if(!paused||NET.n&&!dead&&$('title').hidden){if(paused){IN.x=IN.y=0;IN.act=IN.fix=false}acc+=dt;let n=0;while(acc>=1/60&&n++<6){update(1/60);acc-=1/60;if(paused&&!NET.n)break}if(n>=6)acc=0;seeT-=dt;if(seeT<0){seeT=.5;REN.see();SND.tick(musikWahl())}}
     if($('title').hidden){try{REN.draw(paused?0:dt)}catch(e){reportError(e)}UI.hud()}};requestAnimationFrame(loop);
