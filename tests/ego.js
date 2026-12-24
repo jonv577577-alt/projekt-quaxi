@@ -10,6 +10,7 @@ await p.evaluate(()=>{$('vor').hidden=true;S=newState(1111);play();S.t=1.42;S.an
  window.wiese=()=>{E.length=0;const X=tx(P.x),Y=tx(P.y);for(let y=-9;y<=9;y++)for(let x=-9;x<=9;x++){Z.o[idx(X+x,Y+y)]=0;Z.g[idx(X+x,Y+y)]=G.GRASS}REN.reset();REN.lv++};wiese();EGO.yaw=0});
 ok('3D-Ansicht läuft',await p.evaluate(()=>EGO.on&&EGO.da&&!$('g3').hidden));
 // Umsehen
+{const a=await p.evaluate(()=>EGO.yaw);await ab(1,300,300);await zu(1,288,300);await p.evaluate(()=>dispatchEvent(new Event('resize')));for(let k=2;k<6;k++)await zu(1,300-k*12,300);await auf(1);const b=await p.evaluate(()=>EGO.yaw);ok('Adressleiste klappt ein: Wischen läuft weiter',Math.abs(((b-a+9.4248)%6.28318)-3.14159)>.3);await p.evaluate(()=>EGO.yaw=0)}
 const y0=await p.evaluate(()=>EGO.yaw);await ab(1,300,300);for(let k=1;k<6;k++)await zu(1,300-k*12,300);await auf(1);const y1=await p.evaluate(()=>EGO.yaw);ok('Wischen dreht den Blick',Math.abs(((y1-y0+9.4248)%6.28318)-3.14159)>.2);
 // Laufen in Blickrichtung, Umsehen dabei mit zweitem Finger
 const l=await p.evaluate(()=>{EGO.yaw=0;return[P.x,P.y]});await ab(1,80,440);await zu(1,80,390);await p.evaluate(()=>{paused=false;lauf(40)});const m=await p.evaluate(()=>[P.x,P.y]);ok('vorwärts geht nach vorn '+Math.round(m[0]-l[0])+'/'+Math.round(m[1]-l[1]),m[0]-l[0]>20&&Math.abs(m[1]-l[1])<6);
