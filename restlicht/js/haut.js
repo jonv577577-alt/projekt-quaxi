@@ -13,8 +13,9 @@ function hautStoff(){const m=new THREE.MeshPhongMaterial({vertexColors:true,spec
   .replace('#include <color_fragment>',`#include <color_fragment>
 {float kx=smoothstep(.3,.7,abs(vP.z)/(abs(vP.x)+abs(vP.z)+.001));vec2 a=vec2(vO.x,vO.y),c=vec2(vO.z+.37,vO.y);vec4 g=mix(texture2D(hB,c*1.3),texture2D(hB,a*1.3),kx),f=mix(texture2D(hB,c*6.),texture2D(hB,a*6.),kx);
 float haut=vS.x,sto=vS.y,krank=vS.w>1.5?0.:clamp(vS.w,0.,1.),fell=clamp(-vS.w,0.,1.);vec3 K=diffuseColor.rgb;hGl=vS.z;hLe=vec3(0.);
+if(vS.w<-1.5){/* Tierfell: Haare laufen am Körper entlang nach hinten, auch auf dem Rücken */float o1=smoothstep(.45,.75,abs(vP.y));vec2 s1=vec2(vO.y,vO.z+vO.x*.2),t1=vec2(vO.x,vO.z);vec4 fe=mix(texture2D(hB,s1*3.4),texture2D(hB,t1*3.4),o1),gr=mix(texture2D(hB,s1*1.1+.31),texture2D(hB,t1*1.1+.31),o1);f.a=fe.a*.62+gr.a*.38;g=gr;}
 float h=f.b*sto*.0011+f.g*(.0016*haut+.0012*sto+.001)+g.g*.004*(1.-haut*.4)+f.a*fell*.007;
-K*=mix(1.,.72+.5*f.b,sto*.55)*mix(1.,.55+.85*g.r,sto*.6)*mix(1.,.45+1.05*f.a,fell*.8);
+if(vS.w<-.5){float ra=1.-abs(normalize(vNormal).z);K*=mix(vec3(1.),vec3(1.3,1.26,1.2),ra*ra);}K*=mix(1.,.72+.5*f.b,sto*.55)*mix(1.,.55+.85*g.r,sto*.6)*mix(1.,.45+1.05*f.a,fell*.8);
 K=mix(K,K*vec3(1.16,.84,.82),haut*smoothstep(.45,.75,g.g)*.6);K*=mix(1.,.82+.34*f.g,haut);
 if(krank>.01){float ad=1.-smoothstep(.0,.035,abs(g.g-.5));K=mix(K,K*vec3(.52,.5,.66),haut*krank*ad*.75);K=mix(K,K*vec3(.62,.6,.5),haut*krank*smoothstep(.5,.72,g.r)*.7);
 float t=g.r*.72+g.g*.2+f.g*.08,ri=smoothstep(.655,.668,t)*sto*krank,ra=smoothstep(.61,.655,t)*sto*krank;K*=1.-ra*.55;K=mix(K,vec3(.17,.105,.075)*(.45+g.g),ri);h-=ri*.006;hGl=mix(hGl,.45,ri);
