@@ -14,7 +14,7 @@ function hilfeInit(){$('wwx').addEventListener('pointerdown',e=>{e.preventDefaul
 
 // ---------- Waffe wechseln: ein Knopf am Angriff zeigt die nächste Waffe, ein Tipp nimmt sie ----------
 let wwKey='';
-const wwGut=e=>{const d=e&&I[e.i];return!!d&&(d.k==='wep'||d.k==='wurf'||d.k==='gun'&&cnt(d.am)>0)};
+const wwGut=e=>{const d=e&&I[e.i];return!!d&&(d.k==='wep'&&e.i!=='fackel'||d.k==='wurf'||d.k==='gun'&&cnt(d.am)>0)};
 function waffenReihe(){const g=[];for(let s=0;s<P.inv.length;s++)if(wwGut(P.inv[s])&&!g.some(q=>P.inv[q].i===P.inv[s].i))g.push(s);const h=g.filter(s=>s<5);let r=h;
   if(h.length<2){const art=s=>I[P.inv[s].i].k,b=g.filter(s=>s>4&&!h.some(q=>art(q)===art(s))).sort((x,y)=>(I[P.inv[y].i].dmg||0)-(I[P.inv[x].i].dmg||0));r=[...h,...b.filter((s,n)=>b.findIndex(q=>art(q)===art(s))===n)]}
   if(!r.some(s=>I[P.inv[s].i].k==='wep')){let t=-1;for(let s=0;s<5;s++)if(P.inv[s]&&I[P.inv[s].i].k==='tool'&&(t<0||I[P.inv[s].i].dmg>I[P.inv[t].i].dmg))t=s;if(t>=0)r=[...r,t].sort((a,b)=>a-b)}return r}

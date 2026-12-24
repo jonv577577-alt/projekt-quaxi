@@ -53,7 +53,7 @@ const FIST={n:'Faust',dmg:5,cd:.42,rg:18,kb:60,pw:1};
 function weapon(){const e=P.inv[P.sel],d=e&&I[e.i];if(d&&(d.k==='wep'||d.k==='tool'||d.k==='gun')){d.id=e.i;if(d.k!=='gun'||cnt(d.am)>0){const w=waffe(e.i);w.id=e.i;return w}}return best(d=>d.k==='wep'||d.k==='tool')||FIST}
 const toolFor=t=>best(d=>d.k==='tool'&&d.tool===t)||best(d=>d.tool==='beide');
 // Wie am ersten Tag: Wer gar kein Werkzeug hat, hebt einen Felsbrocken auf
-function brockenGeben(){if(S.tp||P.inv.some(e=>e&&(I[e.i].k==='tool'||I[e.i].k==='wep')))return;const f=P.inv.findIndex(e=>!e);if(f>=0){P.inv[f]={i:'brocken',q:1};if(!P.inv[P.sel])P.sel=Math.min(f,4);UI.dirty=1}}
+function brockenGeben(){if(S.tp||P.inv.some(e=>e&&e.i!=='fackel'&&(I[e.i].k==='tool'||I[e.i].k==='wep')))return;const f=P.inv.findIndex(e=>!e);if(f>=0){P.inv[f]={i:'brocken',q:1};if(!P.inv[P.sel])P.sel=Math.min(f,4);if(!cnt('fackel'))add('fackel',1,1);UI.dirty=1}}
 
 // ---------- Kollision ----------
 function solidAt(px,py,mob){const x=px>>4,y=py>>4;if(!inZ(x,y))return true;const i=idx(x,y),g=Z.g[i];if(g===G.VOID||(g===G.WATER&&!deck(i))||(mob&&g===G.LAVA))return true;const o=O[Z.o[i]];if(mob&&o&&o.offen)return mob!==2;if(!o||!o.so)return false;const n=o.inn||0;if(!n)return true;const a=px&15,b=py&15;return a>=n&&a<16-n&&b>=n&&b<16-n}
@@ -269,7 +269,7 @@ function quest(){UI.dirty=1;if(S.tp)return;let n=0;const w=wahlQ();if(!w)S.zw=nu
 // ---------- Takt ----------
 let spT=0,svT=0,huT=0,reT=0,grT=0;
 function update(dt){if(hitstop>0){hitstop-=dt;return}dt=lupe(dt);S.play+=dt;const f0=frac();S.t+=dt/DAY*(isNight()?1.7:1);const f1=frac();if(!S.in){onZ(S.over,()=>tagwerk(f0,f1));if(!dead)meerTakt(dt)}if(dead)return;turrets(dt);
-  if(f0<.76&&f1>=.76){if(dayNo()%5===0){UI.big('Blutmond','Sie kommen von allen Seiten');SND.fx('roar')}else UI.big('Es wird dunkel','Bleib am Feuer');SND.fx('night')}
+  if(f0<.76&&f1>=.76){if(dayNo()%5===0){UI.big('Blutmond','Sie kommen von allen Seiten');SND.fx('roar')}else UI.big('Es wird dunkel',cnt('fackel')&&!FAK.halt()?'Nimm die Handfackel oder bleib am Feuer':'Bleib am Feuer');SND.fx('night')}
   if(f0<.24&&f1>=.24){if(S.t>2){S.st.dawn=(S.st.dawn||0)+1;if((dayNo()-1)%5===0&&dayNo()>1&&!S.in){S.st.moon=(S.st.moon||0)+1;add('medkit',1);add('kugel',12)}}UI.big('Tag '+dayNo(),'Du hast die Nacht überlebt');SND.fx('dawn');quest();SAVE.now(S)}
   night=f1>.72?clamp((f1-.72)/.09,0,1):f1<.28?clamp((.28-f1)/.08,0,1):0;
   // Spieler

@@ -52,6 +52,7 @@ const I={
   hacke:{n:'Steinhacke',k:'tool',tool:'pick',pw:2,dmg:9,cd:.52,rg:21,d:'Für Felsen und Wracks.'},
   eaxt:{n:'Metallaxt',r:1,k:'tool',tool:'axe',pw:4,dmg:16,cd:.46,rg:22,d:'Fällt Bäume in wenigen Schlägen.'},
   ehacke:{n:'Metallhacke',r:1,k:'tool',tool:'pick',pw:4,dmg:15,cd:.48,rg:22,d:'Bricht Felsen in wenigen Schlägen.'},
+  fackel:{n:'Handfackel',m:5,k:'wep',dmg:9,pw:.5,cd:.55,rg:20,kb:70,d:'In der Hand macht sie die Nacht hell. Eine Fackel brennt fünf Minuten.'},
   keule:{n:'Nagelkeule',k:'wep',dmg:12,cd:.5,rg:22,kb:130,d:'Schleudert Gegner zurück.'},
   speer:{n:'Speer',k:'wep',dmg:15,cd:.58,rg:32,stab:1,kb:90,d:'Trifft auf Abstand.'},
   machete:{n:'Machete',r:1,k:'wep',dmg:21,cd:.36,rg:24,kb:70,d:'Schnell und scharf.'},
@@ -129,7 +130,7 @@ const I={
 const RAR=['#cfd3c6','#7fc4e8','#d79bf0','#ffb545'];
 
 // ---------- Herstellen ----------  s: 0 Hand, 1 Werkbank, 2 Feuer
-const REC=[
+const REC=[{o:'fackel',c:{holz:2,stoff:1}},
   {o:'axt',c:{holz:5,stein:3},s:0},{o:'hacke',c:{holz:5,stein:4},s:0},{o:'keule',c:{holz:9},s:0},{o:'speer',c:{holz:7,stein:4},s:0},{o:'verband',c:{stoff:3},s:0},
   {o:'braten',c:{fleisch:1},s:2},{o:'suppe',c:{pilz:3},s:2},{o:'wasser',c:{rohw:1},s:2},{o:'tee',c:{rohw:1,pilz:1,beere:2},s:2},{o:'gmais',c:{mais:1},s:2},
   {o:'bogen',c:{holz:12,stoff:4},s:1},{o:'pfeil',q:8,c:{holz:4,stein:2},s:1},{o:'eaxt',c:{schrott:8,holz:6},s:1},{o:'ehacke',c:{schrott:8,holz:6},s:1},
