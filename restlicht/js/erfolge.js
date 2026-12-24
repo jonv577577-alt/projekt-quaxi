@@ -10,6 +10,7 @@ const ERF=[
  ['blut','medkit','Blutmond','Blutmonde überstanden',()=>ZA('moon'),[1,3,8]],
  ['kol','fleisch','Riesentöter','Kolosse besiegt',()=>ZA('kol'),[1,3,8]],
  ['panz','werfer','Panzerknacker','Spähpanzer zerstört',()=>ZA('panz'),[1,3,8]],
+ ['phub','fern8','Luftabwehr','Patrouillenhubschrauber abgeschossen',()=>ZA('phub'),[1,3,8]],
  ['raub','pistole','Festung','Überfälle abgewehrt',()=>ZA('raz'),[1,4,10]],
  ['bunk','karte','Tief unten','Bunkerstufen geschafft',()=>S.mast||0,[1,3,6]],
  ['brut','stachel','Kammerjäger','Brutmütter besiegt',()=>ZA('brut'),[1,3,8]],
