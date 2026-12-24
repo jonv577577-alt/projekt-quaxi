@@ -180,7 +180,7 @@ ob('fire',{n:'Lagerfeuer',so:1,inn:3,hp:50,bd:{holz:8,stein:4},st:1,use:'fire',l
 ob('torch',{n:'Fackel',so:1,inn:6,hp:25,bd:{holz:2,stoff:1},st:1,lt:[62,'#ffb055'],d:'Licht schwächt Infizierte.'});
 ob('bench',{n:'Werkbank',so:1,inn:1,hp:80,bd:{holz:20,stein:8},st:1,use:'bench',d:'Für bessere Waffen und Werkzeuge.'});
 ob('chest',{n:'Kiste',so:1,inn:1,hp:120,bd:{holz:14},st:1,box:'own',d:'Was hier liegt, bleibt dir, auch wenn du stirbst. Nur Plünderer können es stehlen.'});
-ob('bed',{n:'Schlafsack',hp:60,bd:{stoff:6},st:1,use:'bed',flat:1,d:'Hier wachst du auf, wenn du stirbst.'});
+ob('bed',{n:'Schlafsack',hp:60,bd:{stoff:6},st:1,use:'bed',flat:1,d:'Nach dem Tod wachst du direkt hier auf. Hast du mehrere, wählst du den Ort aus.'});
 // Bunker
 ob('dwall',{n:'Betonwand',so:1,wall:1,opq:1});
 ob('ddoor',{n:'Panzertür',so:1,wall:1,opq:1,use:'bdoor'});

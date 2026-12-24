@@ -20,7 +20,7 @@ const WACHT={f:0,weg:0,pa:0,tot:0,st:0,x:0,y:0,gut:null,
     if(!will||w>1||build||faehrt()||reitet()||sail()||SEIL.an)return this.st=0;
     if(++this.st>=4&&boxHit(P.x,P.y,3)){this.st=0;unstick(P,4);this.merk('Steckte fest')}},
   // Antippen, obwohl nichts offen ist: Dann soll es auch weitergehen
-  tipp(){if(!S||!P||!$('title').hidden)return;if(this.pa>2){this.pa=0;paused=false;this.merk('Pause ohne Fenster')}if(this.tot>4){this.tot=0;UI.dialog('Du bist gestorben','<p>Weiter geht es an deinem Bett oder am Strand.</p>',[['Aufwachen',()=>{respawn()}]])}}};
+  tipp(){if(!S||!P||!$('title').hidden)return;if(this.pa>2){this.pa=0;paused=false;this.merk('Pause ohne Fenster')}if(this.tot>4){this.tot=0;UI.dialog('Du bist gestorben','<p>Weiter geht es an deinem Bett oder am Strand.</p>',SCHLAF.knoepfe())}}};
 setInterval(()=>{try{WACHT.takt()}catch(e){reportError(e)}},500);
 addEventListener('error',e=>WACHT.merk((e.message||'')+' '+String(e.error?.stack||'').split('\n').slice(1,4).join(' ').replace(/https?:\/\/[^ ]*\//g,'')));
 addEventListener('unhandledrejection',e=>WACHT.merk(e.reason?.message||e.reason));
