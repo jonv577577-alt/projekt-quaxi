@@ -11,7 +11,7 @@ function warnT(g){return M3['wt3'+g]||(M3['wt3'+g]=(()=>{const N=128,c=cv(N,N),i
 const EGO={on:false,da:false,yaw:-Math.PI/2,nick:-.05,sx:0,sy:0,q:1,R:34,chs:new Map(),bat:new Map(),dach:new Map(),augen:1.55,neu:1,
 // ---------- Aufbau ----------
 start(){if(this.da)return true;if(!dreiDa())return false;try{const c=$('g3'),r=this.r=new THREE.WebGLRenderer({canvas:c,antialias:Math.min(devicePixelRatio||1,3)<2,powerPreference:'high-performance'});
-    r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.12;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;r.shadowMap.autoUpdate=false;
+    r.debug.checkShaderErrors=/^(localhost|127\.)/.test(location.hostname);/* das Nachfragen hält das Spiel an, nur beim Testen nötig */r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.12;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;r.shadowMap.autoUpdate=false;
     const s=this.sz=new THREE.Scene();s.fog=new THREE.Fog('#a8c4d4',12,40);this.k=new THREE.PerspectiveCamera(74,1,.06,400);this.k.rotation.order='YXZ';s.add(this.k);
     this.hem=new THREE.HemisphereLight('#cfe4ff','#5b5a3c',1.6);s.add(this.hem);const o=this.son=new THREE.DirectionalLight('#fff0d8',3);o.castShadow=true;o.shadow.mapSize.set(1536,1536);const k=o.shadow.camera;k.left=k.bottom=-19;k.right=k.top=19;k.near=1;k.far=90;o.shadow.bias=-.0008;o.shadow.normalBias=.05;s.add(o,o.target);
     this.pl=[0,1,2,3].map(()=>{const l=new THREE.PointLight('#ff9a42',0,9,1.6);s.add(l);return l});this.himmel();this.wasserBau();this.halme();

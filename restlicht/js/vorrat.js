@@ -14,12 +14,33 @@ const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker
     for(let y=Math.max(0,py-R|0);y<=Math.min(Z.h-1,py+R|0);y++)for(let x=Math.max(0,px-R|0);x<=Math.min(Z.w-1,px+R|0);x++){const o=O[Z.o[y*Z.w+x]];if(!o||WANDT[o.id])continue;const d=hyp(x-px,y-py);if(d>R||d>=bd)continue;const v=dingV(o,x,y);
       for(const f of o.big&&/^(oak|pine|eistanne)$/.test(o.id)||o.id==='bush'?[1,0]:GROB3.gibt(o,M3[o.id+v])?[0,2]:[0])if(M3[o.id+v+(f?f>1?'g':'f':'')]===undefined){bd=d;b=()=>this.ding(o.id,v,f);break}}
     return b},
+  // Übersetzte Programme auch fertigstellen, sonst wartet das Spiel beim ersten Anblick doch noch
+  fertig:new WeakSet(),ende(warten){for(const q of EGO.r.info.programs)if(!this.fertig.has(q)){if(!warten&&!q.isReady())continue;this.fertig.add(q);q.getUniforms();return true}return false},
+  // Häufige Beute: liegt sonst erst als Modell bereit, wenn ein Gegner sie fallen lässt
+  beute:'verband kugel schrott teile stoff metall leder pulver medkit fleisch holz stein dose wasser granate pistole gold fell'.split(' '),
+  // Grafikprogramme, die sonst erst mitten im Kampf oder beim ersten Bau entstehen: Wände, Dielen, Dächer, Waffen in fremder Hand, Bosse, Funken, Blut, Splitter, Risse
+  probe:['wand','diele','dach','waffe','glanz','boss','hell','funk','blut','splitter','riss'],
+  pr(w){const K=()=>new Netz().box(-.01,-90,-.01,.01,-89.9,.01).fertig(),bild=()=>texAus(cv(4,4)),I3=(g,s,o={})=>this.merk(EGO.topf('vp:'+w+(o.n||''),g,s,{sch:0,max:1,...o}).m),flach=(add)=>new THREE.MeshBasicMaterial({map:bild(),transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:1,vertexColors:false,opacity:1,fog:!add});
+    if(w==='wand')for(const id of['wall1','fwand']){const q=wandTeil(id,'o');this.merk(EGO.topf('w:'+id+'o',q.g,q.s,{st:1,max:64}).m)}
+    else if(w==='diele')I3(K(),FOTO.stoff('diele',{rx:.5,ry:.5,vs:1}));
+    else if(w==='dach'){for(const f of[M3.dach0||stoff(bild()),stoff(bild())]){const m=new THREE.Mesh(K(),f);m.receiveShadow=true;this.merk(m)}}
+    else if(w==='waffe'){I3(K(),WAF.stoff());I3(WAF.netz('brecher.auge'),M3.glutM||(M3.glutM=new THREE.MeshBasicMaterial({vertexColors:true})),{n:'g'})}
+    else if(w==='glanz')I3(K(),geraet('eaxt').s);
+    else if(w==='boss'){const q=BOSS3.figur(EGO,'brecher');q.p.n--;q.m.visible=false;this.merk(q.m)}
+    else if(w==='hell')I3(K(),new THREE.MeshBasicMaterial({vertexColors:true}));
+    else if(w==='funk')I3(new THREE.PlaneGeometry(.01,.01),flach(1));
+    else if(w==='blut')I3(new THREE.PlaneGeometry(.01,.01),flach(0));
+    else if(w==='splitter'){const s=stoff(null);s.side=THREE.DoubleSide;I3(K(),s)}
+    else I3(K(),stoff(bild(),{at:.5}))},
   programm(m){EGO.r.compile(m,EGO.k,EGO.sz)},
   // Ein kleiner Schritt; sagt, ob es noch etwas zu tun gibt
   schritt(titel){let f;
     if(f=this.stoffe.shift()){this.programm(f);return true}if(f=this.bilder.shift()){if(f.image)EGO.r.initTexture(f);return true}
-    if(titel&&FOTO.da){if(!this.heli&&typeof SCHRB==='object'&&SCHRB.form()){this.heli=1;return true}if(f=this.frueh.shift()){const[i,v]=f.split('.');const o=O[OID[i]],w=+v||0;if(o){if(M3[i+w]===undefined)this.ding(i,w,0);else this.ding(i,w,2);if(M3[i+w+'g']===undefined&&GROB3.gibt(o,M3[i+w]))this.frueh.unshift(f)}return true}if(LEUTE3.da&&(f=this.leute.shift())){this.mensch(f,0);return true}}
-    if(S&&!paused&&!dead&&EGO.on&&FOTO.da&&(f=this.such())){f();return true}return false},
+    if(titel&&FOTO.da){if(!this.heli&&typeof SCHRB==='object'&&SCHRB.form()){this.heli=1;return true}if(f=this.frueh.shift()){const[i,v]=f.split('.');const o=O[OID[i]],w=+v||0;if(o){if(M3[i+w]===undefined)this.ding(i,w,0);else this.ding(i,w,2);if(M3[i+w+'g']===undefined&&GROB3.gibt(o,M3[i+w]))this.frueh.unshift(f)}return true}if(LEUTE3.da&&(f=this.leute.shift())){this.mensch(f,0);return true}if(this.rest())return true;if(this.ende(1))return true}
+    else if(this.ende())return true;
+    if(S&&!paused&&!dead&&EGO.on&&FOTO.da){if(f=this.such()){f();return true}if(!titel&&this.rest())return true}return false},
+  // Was für jeden Kampf gebraucht wird; wer sofort losspielt, bekommt es nebenbei
+  rest(){let f;if(!LEUTE3.da)return false;if(f=this.probe.shift()){this.pr(f);return true}if(f=this.beute.shift()){if(I[f]){const d=dingM(f);this.merk(EGO.topf('d:'+f,d.g,d.s,{max:8}).m)}return true}return false},
   los(){const n=()=>{let w=500;try{if(EGO.da&&!EGO.weg&&!document.hidden){const titel=!$('vor').hidden||!S;if(this.schritt(titel))w=titel?30:90}}catch(e){if(!this.gem){this.gem=1;console.warn('Vorrat',e)}}setTimeout(n,w)};setTimeout(n,600)}};
 // Das Programm für den Boden bleibt erhalten, auch wenn beim Betreten eines Bunkers alle Bodenstücke verschwinden
 if(typeof EGO==='object'){const w0=EGO.chWeg;EGO.chWeg=function(c){const s=c.e.material;if(!this.bodenHalt&&s&&s.isMaterial){this.bodenHalt=c.e;this.sz.remove(c.e);c.e.geometry.dispose();return}w0.call(this,c)}}

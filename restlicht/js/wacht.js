@@ -9,17 +9,18 @@ const WACHT={f:0,weg:0,pa:0,tot:0,st:0,x:0,y:0,gut:null,
     if(!isFinite(P.x+P.y)){const g=this.gut;P.x=g?g.x:S.over.sx;P.y=g?g.y:S.over.sy;unstick(P,4)}},
   neu(){let l=0;try{l=+sessionStorage.getItem('rl-bild')||0;sessionStorage.setItem('rl-bild',Date.now())}catch{}if(!dead)SAVE.now(S);const los=()=>{try{sessionStorage.setItem('rl-weiter','1')}catch{}location.reload()};
     if(Date.now()-l>9e4)return los();UI.dialog('Das Bild ist stehen geblieben','<p>Dein Stand ist gesichert. Schließ am besten andere offene Apps, dann geht es hier weiter.</p>',[['Weiter',()=>{los();return true}]])},
-  takt(){if(!S||!P||!$('title').hidden||document.hidden){this.weg=0;return}
+  takt(){const jetzt=performance.now(),lag=jetzt-(this.lt||jetzt);this.lt=jetzt;if(!S||!P||!$('title').hidden||document.hidden){this.weg=0;this.lt=0;return}
+    if(lag>6000&&lag<6e4)this.merk('Stillstand '+(lag/1000).toFixed(1)+' s, '+E.length+' Figuren, '+(S.in?'innen':S.wo?'andere Insel':'draußen'));
     this.zahl();
-    if(EGO.on&&EGO.weg){if(++this.weg===6)this.neu();return}this.weg=0;
+    if(EGO.on&&EGO.weg){if(++this.weg===6){this.merk('Grafik verloren');this.neu()}return}this.weg=0;
     const zu=!UI.p&&!$('dlg').open;this.pa=paused&&zu&&!dead&&$('vor').hidden?this.pa+1:0;this.tot=dead&&zu&&!S.tp?this.tot+1:0;
     if(paused||dead)return this.st=0;
     const w=hyp(P.x-this.x,P.y-this.y),will=Math.abs(EGO.on?EGO.sx:IN.x)+Math.abs(EGO.on?EGO.sy:IN.y)>.4;this.x=P.x;this.y=P.y;
     if(w>2&&!boxHit(P.x,P.y,4))this.gut={x:P.x,y:P.y};
     if(!will||w>1||build||faehrt()||reitet()||sail()||SEIL.an)return this.st=0;
-    if(++this.st>=4&&boxHit(P.x,P.y,3)){this.st=0;unstick(P,4)}},
+    if(++this.st>=4&&boxHit(P.x,P.y,3)){this.st=0;unstick(P,4);this.merk('Steckte fest')}},
   // Antippen, obwohl nichts offen ist: Dann soll es auch weitergehen
-  tipp(){if(!S||!P||!$('title').hidden)return;if(this.pa>2){this.pa=0;paused=false}if(this.tot>4){this.tot=0;UI.dialog('Du bist gestorben','<p>Weiter geht es an deinem Bett oder am Strand.</p>',[['Aufwachen',()=>{respawn()}]])}}};
+  tipp(){if(!S||!P||!$('title').hidden)return;if(this.pa>2){this.pa=0;paused=false;this.merk('Pause ohne Fenster')}if(this.tot>4){this.tot=0;UI.dialog('Du bist gestorben','<p>Weiter geht es an deinem Bett oder am Strand.</p>',[['Aufwachen',()=>{respawn()}]])}}};
 setInterval(()=>{try{WACHT.takt()}catch(e){reportError(e)}},500);
 addEventListener('error',e=>WACHT.merk((e.message||'')+' '+String(e.error?.stack||'').split('\n').slice(1,4).join(' ').replace(/https?:\/\/[^ ]*\//g,'')));
 addEventListener('unhandledrejection',e=>WACHT.merk(e.reason?.message||e.reason));
