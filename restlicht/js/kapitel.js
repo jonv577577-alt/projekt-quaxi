@@ -19,7 +19,7 @@ const KAP=[
  {n:'Herr der Insel',t:'Bleibt nur noch, was bei rotem Mond aus dem Nebel kommt.',l:[['karab',1],['granate',5],['gold',10]],z:['Überlebe einen Blutmond','Besiege den Koloss']}];
 {const l=[];for(const k of KAP)k.q=k.z.map(a=>{const q=QALLE.find(q=>q[0].startsWith(a));if(q)l.push(q);return q}).filter(Boolean);for(const q of QALLE)if(!l.includes(q)){l.push(q);KAP[KAP.length-1].q.push(q)}Q22.push(...l.filter(q=>Q21.includes(q)));Q23.push(...l.filter(q=>q[0]!==Q23N));Q.splice(0,Q.length,...l)}
 // Neue Kapitel nur hinten anhängen: Dann bleibt jede gespeicherte Zielnummer gültig.
-{const q=[['Finde den alten Kutter',()=>[S.sch&&S.sch.g?1:0,1],'Er liegt am Strand. Der Pfeil zeigt hin','kutter'],
+{const q=[['Finde den alten Kutter',()=>[S.sch&&S.sch.g?1:0,1],'Er liegt am Strand. Die Karte zeigt ihn','kutter'],
   ['Flicke den Rumpf der „Heimkehr“',()=>[Math.min(1,schN()),1],'Bring Holz, Metall und Stoff nach und nach zum Kutter','kutter'],
   ['Bring den Kutter auf Stufe 3',()=>[Math.min(3,schN()),3],'Maschine, dann Strom und Funk. Der Lärm lockt Plünderer an','kutter'],
   ['Mach die „Heimkehr“ seeklar',()=>[Math.min(6,schN()),6],'Segel, Proviant und drei Überlebende, die ein Bett bei dir haben','kutter'],

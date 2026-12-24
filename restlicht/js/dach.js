@@ -5,7 +5,7 @@ let DR_=[],drT=0,drN=0;const DACHB=new Map();
 const dZu=o=>!!o&&(o.wall&&o.so||o.use==='door');
 function dachRaeume(){DR_=[];if(S.in||S.wo||!S.over)return;const W=S.over.w;
   for(let f=0;f<=(S.ups||[]).length;f++){const z=zone(f),oben=(S.ups||[])[f],seen=new Set();if(!z)continue;
-    for(let i=W;i<z.o.length-W;i++){const t=O[z.o[i]];if(!t||!t.st||!(t.use==='door'||t.id==='stair'||t.id==='stairo'))continue;
+    for(const i of besL(z)){if(i<W||i>=z.o.length-W)continue;const t=O[z.o[i]];if(!t||!t.st||!(t.use==='door'||t.id==='stair'||t.id==='stairo'))continue;
       for(const s of t.use==='door'?[i-1,i+1,i-W,i+W]:[i]){if(seen.has(s)||dZu(O[z.o[s]]))continue;const q=[s],reg=new Set(q);let ok=1;
         for(let n=0;n<q.length&&ok;n++){const j=q[n],x=j%W;if(q.length>150||x<2||x>W-3||j<W*2||j>=z.o.length-W*2||z.g[j]===G.VOID||z.g[j]===G.WATER||f===0&&RD.has(j)){ok=0;break}const o=O[z.o[j]];if(o&&(o.id==='windrad'||o.id==='solar'||o.big&&!o.st)){ok=0;break}
           for(const d of[1,-1,W,-W]){const k=j+d;if(reg.has(k)||dZu(O[z.o[k]]))continue;reg.add(k);q.push(k)}}

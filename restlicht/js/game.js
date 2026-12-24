@@ -13,15 +13,22 @@ const nightNo=()=>frac()>.5?dayNo():dayNo()-1;
 const blood=()=>!!S&&!S.in&&isNight()&&nightNo()>0&&nightNo()%5===0;
 const isNight=()=>{const f=frac();return f>.79||f<.21};
 
-function newState(seed){const over=genWorld(seed);const s={gid:Math.random().toString(36).slice(2,12),seed,rev:0,t:1.3,play:0,in:0,lvl:1,q:0,over,dun:null,st:{kill:0,wood:0,box:0,town:0,boss:0,died:0,built:{},made:{}},
+function newState(seed,klein){const over=klein?genWorld(seed):grosseWelt(seed);const s={gid:Math.random().toString(36).slice(2,12),seed,rev:0,t:1.3,play:0,in:0,lvl:1,q:0,over,dun:null,st:{kill:0,wood:0,box:0,town:0,boss:0,died:0,built:{},made:{}},
   p:{x:over.sx,y:over.sy,dir:0,hp:100,food:85,water:85,stam:100,inv:Array(25).fill(null),keys:{},sel:0,arm:null,bed:null}};return s}
 // Etagen: Z ist immer die Ebene, auf der gerade gerechnet wird. S.fz = Etage des Spielers (0 = Erdgeschoss)
 const zone=f=>f?S.ups[f-1]:S.over;
 const onZ=(z,f)=>{const o=Z;Z=z;try{return f()}finally{Z=o}};
-const oben=f=>{S.ups=S.ups||[];while(S.ups.length<f)S.ups.push(newZone(S.over.w,S.over.h,G.VOID));return S.ups[f-1]};
+const oben=f=>{S.ups=S.ups||[];while(S.ups.length<f)S.ups.push(kEbene(S.over.w,S.over.saat));return S.ups[f-1]};
 function enter(fahrt){if(S.in||S.wo||fahrt)pfRaus();if(S.in)S.fz=0;if(!fahrt&&S.raft){if(S.raft.sail){Z=S.over;P=S.p;ankern(1)}TG=[];FI=null}decks();S.fz=S.fz||0;dunTausch();Z=S.in?S.dun:zone(S.fz);P=S.p;zielUmzug();nachbau();postenBau();hoehleBau();schlundBau();klinikBau();autoBau();orteBau();naturBau();schiffBau();schiffSetzen();lavaWege();FLS.length=0;FLOW=flo(0);if(!S.in)for(const z of[S.over,...(S.ups||[])])z.live=onZ(z,buildLights);E=[];SH=[];DR=[];FX=[];TX=[];TEL=[];FALL=[];DEAD=[];LTS=[];PLANE=null;FLOW.t=0;REN.reset();effektWeg();if(S.in){for(const m of Z.mobs)spawn(m.k,m.x,m.y,m)}Z.live=buildLights()}
-function buildLights(){const l=[],t=[],u=[],w=[],v=[];for(let i=0;i<Z.o.length;i++){const o=O[Z.o[i]];if(o&&o.el)v.push(i);if(o&&o.lt)l.push(i);if(o&&o.tur)t.push(i);if(o&&o.id==='stair')u.push(i);if(o&&o.id==='stairo')w.push(i)}Z.tur=t;Z.el=v;Z.sta=u;Z.std=w;return l}
-function setObj(i,id){if(!id&&Z.o[i])zerfall(i,O[Z.o[i]]);drT=Math.min(drT,.05);Z.o[i]=id?OID[id]:0;Z.live=buildLights();FLOW.t=0;REN.map=null;REN.lit.clear()}
+// Was mehr ist als Natur und Ruine (Gebautes, Lichter, Strom, Geschütze, Treppen, Türen): z.bes. So muss auf der großen Karte niemand alle Felder durchsuchen
+let BESA=null;const nat=o=>!o.st&&!o.bd&&/^(mondp|hpilz|hkrist)$/.test(o.id),besArt=()=>BESA||(BESA=Uint8Array.from({length:256},(_,k)=>{const o=O[k];return o&&k?(o.lt&&!nat(o)?1:0)|(o.lt&&nat(o)?64:0)|(o.tur?2:0)|(o.el?4:0)|(o.id==='stair'?8:0)|(o.id==='stairo'?16:0)|(o.st||o.bd||o.use==='door'?32:0):0}));
+const LISTEN=[[1,'live'],[1,'lf'],[64,'live'],[2,'tur'],[4,'el'],[8,'sta'],[16,'std']];
+function buildLights(){const A=besArt(),o=Z.o,l=[],t=[],u=[],w=[],v=[],b=Z.bes=new Set();for(let i=0;i<o.length;i++){const a=A[o[i]];if(!a||a===64)continue;b.add(i);if(a&1)l.push(i);if(a&2)t.push(i);if(a&4)v.push(i);if(a&8)u.push(i);if(a&16)w.push(i)}Z.tur=t;Z.el=v;Z.sta=u;Z.std=w;Z.lf=l;Z.lk=null;return lichtNah(l)}
+// Leuchtende Pflanzen gibt es zu Tausenden: Nur die im Umkreis stehen in z.live
+function lichtNah(l){const q=S&&S.p||P;if(!q)return l;const X=tx(q.x),Y=tx(q.y),A=besArt(),n=[],w=Z.w;Z.lk=(X>>3)+','+(Y>>3);for(let y=Math.max(0,Y-40);y<=Math.min(Z.h-1,Y+40);y++)for(let x=Math.max(0,X-40);x<=Math.min(w-1,X+40);x++)if(A[Z.o[y*w+x]]===64)n.push(y*w+x);return n.length?l.concat(n):l.slice()}
+function lichtTakt(){const z=Z;if(z&&z.lf&&z.lk!==(tx(P.x)>>3)+','+(tx(P.y)>>3))z.live=lichtNah(z.lf)}
+const besL=z=>{if(!z.bes)z.live=onZ(z,buildLights);return[...z.bes]};
+function setObj(i,id){const A=besArt(),a=A[Z.o[i]];if(!id&&Z.o[i])zerfall(i,O[Z.o[i]]);drT=Math.min(drT,.05);Z.o[i]=id?OID[id]:0;if(!Z.bes||!Z.live)Z.live=buildLights();else{const n=A[Z.o[i]];for(const[b,k]of LISTEN){const l=Z[k];if((a|n)&b){const j=l.indexOf(i);if(n&b){if(j<0)l.push(i)}else if(j>=0)l.splice(j,1)}}if(n&~64)Z.bes.add(i);else Z.bes.delete(i)}FLOW.t=0;REN.map=null;REN.lit.clear()}
 function setGround(i,g){Z.g[i]=g;REN.dirty(i)}
 
 // ---------- Rucksack ----------
@@ -30,7 +37,8 @@ const cnt=k=>KEY(k)?P.keys[k]||0:P.inv.reduce((s,e)=>s+(e&&e.i===k?e.q:0),0);
 const cap=i=>I[i].m||1;
 function add(i,q,quiet){if(KEY(i)){P.keys[i]=(P.keys[i]||0)+q;if(!quiet)TX.push({x:P.x,y:P.y-20,t:'+'+q+' '+I[i].n,c:RAR[I[i].r],l:2,it:1});UI.dirty=1;return q}let n=q;for(const e of P.inv)if(e&&e.i===i&&e.q<cap(i)){const a=Math.min(n,cap(i)-e.q);e.q+=a;n-=a;if(!n)break}
   // Material zuerst in den Rucksack, Waffen und Essen gern in den Gürtel
-  const order=[...P.inv.keys()];if(I[i].k==='mat')order.sort((a,b)=>(a<5)-(b<5));for(const s of order){if(!n)break;if(!P.inv[s]){const a=Math.min(n,cap(i));P.inv[s]={i,q:a};n-=a}}
+  // Granaten und Sprengstoff kommen nie von selbst in die Leiste, die legt man selbst hinein
+  const order=[...P.inv.keys()].filter(s=>s>4||I[i].k!=='wurf');if(I[i].k==='mat')order.sort((a,b)=>(a<5)-(b<5));for(const s of order){if(!n)break;if(!P.inv[s]){const a=Math.min(n,cap(i));P.inv[s]={i,q:a};n-=a}}
   if(q-n&&!quiet)TX.push({x:P.x,y:Math.min(P.y-20,...TX.filter(t=>t.it&&t.l>.6).map(t=>t.y-9)),t:'+'+(q-n)+' '+I[i].n,c:RAR[I[i].r||0],l:1.5,it:1});
   if(n){DR.push({z:S.fz,i,q:n,x:P.x+Math.random()*16-8,y:P.y+8,l:0,wait:3});if(!quiet)say('Rucksack voll')}UI.dirty=1;return q-n}
 function take(i,q){if(KEY(i)){P.keys[i]=Math.max(0,(P.keys[i]||0)-q);UI.dirty=1;return}for(let s=P.inv.length-1;s>=0&&q>0;s--){const e=P.inv[s];if(e&&e.i===i){const a=Math.min(q,e.q);e.q-=a;q-=a;if(!e.q)P.inv[s]=null}}UI.dirty=1}
@@ -184,7 +192,7 @@ const Q=[
   ['Baue eine Werkbank',()=>[B('bench'),1],'Fälle Bäume für Holz'],
   ['Baue Schlafsack und Kiste',()=>[Math.min(1,B('bed'))+Math.min(1,B('chest')),2],'Stoff steckt in Büschen und alten Kisten'],
   ['Überlebe die erste Nacht',()=>[S.st.dawn||0,1],'Feuerlicht schwächt Infizierte'],
-  ['Durchsuche 3 Behälter in der Altstadt',()=>[S.st.town,3],'Folge dem Pfeil','town'],
+  ['Durchsuche 3 Behälter in der Altstadt',()=>[S.st.town,3],'Auf der Karte markiert','town'],
   ['Stelle Metallwerkzeug oder eine Machete her',()=>[M('eaxt')+M('ehacke')+M('machete'),1],'Schrott steckt in Wracks und Erz'],
   ['Trage eine Rüstung',()=>[P.arm?1:0,1],'Weste an der Werkbank'],
   ['Finde den Bunker und steige hinab',()=>[S.st.bunk||0,1],'Nimm Verbände mit','bunker'],
@@ -268,7 +276,7 @@ function quest(){UI.dirty=1;if(S.tp)return;let n=0;const w=wahlQ();if(!w)S.zw=nu
 
 // ---------- Takt ----------
 let spT=0,svT=0,huT=0,reT=0,grT=0;
-function update(dt){if(hitstop>0){hitstop-=dt;return}dt=lupe(dt);S.play+=dt;const f0=frac();S.t+=dt/DAY*(isNight()?1.7:1);const f1=frac();if(!S.in){onZ(S.over,()=>tagwerk(f0,f1));if(!dead)meerTakt(dt)}if(dead)return;turrets(dt);
+function update(dt){if(hitstop>0){hitstop-=dt;return}dt=lupe(dt);S.play+=dt;const f0=frac();S.t+=dt/DAY*(isNight()?1.7:1);const f1=frac();lichtTakt();if(!S.in){onZ(S.over,()=>tagwerk(f0,f1));if(!dead)meerTakt(dt)}if(dead)return;turrets(dt);
   if(f0<.76&&f1>=.76){if(dayNo()%5===0){UI.big('Blutmond','Sie kommen von allen Seiten');SND.fx('roar')}else UI.big('Es wird dunkel',cnt('fackel')&&!FAK.halt()?'Nimm die Handfackel oder bleib am Feuer':'Bleib am Feuer');SND.fx('night')}
   if(f0<.24&&f1>=.24){if(S.t>2){S.st.dawn=(S.st.dawn||0)+1;if((dayNo()-1)%5===0&&dayNo()>1&&!S.in){S.st.moon=(S.st.moon||0)+1;add('medkit',1);add('kugel',12)}}UI.big('Tag '+dayNo(),'Du hast die Nacht überlebt');SND.fx('dawn');quest();SAVE.now(S)}
   night=f1>.72?clamp((f1-.72)/.09,0,1):f1<.28?clamp((.28-f1)/.08,0,1):0;
@@ -366,10 +374,10 @@ function tagwerk(f0,f1){const d=dayNo();if(S.in)return;
   if(f0<.6&&f1>=.6&&d%5===0){UI.big('Heute Nacht: Blutmond','Verstärke deine Basis');SND.fx('night')}
   if(!S.wo&&d>=2&&d%2===0&&f1>.4&&f1<.7&&S.airD!==d){S.airD=d;abwurf()}
   const a=S.air;if(a&&(S.t>a.t+1.3||(a.o&&!(Z.box[a.i]||[]).length&&!UI.p))){if(Z.o[a.i]===OID.drop){delete Z.box[a.i];delete Z.bt[a.i];setObj(a.i,0)}S.air=null}}
-function abwurf(){for(let t=0;t<300;t++){const a=Math.random()*TAU,r=26+Math.random()*26,x=Math.round(tx(P.x)+Math.cos(a)*r),y=Math.round(tx(P.y)+Math.sin(a)*r);if(!inZ(x,y))continue;const i=idx(x,y);if(Z.o[i]||![G.GRASS,G.DIRT,G.FOREST].includes(Z.g[i])||hyp(x-80,y-80)>62)continue;
+function abwurf(){for(let t=0;t<300;t++){const a=Math.random()*TAU,r=26+Math.random()*26,x=Math.round(tx(P.x)+Math.cos(a)*r),y=Math.round(tx(P.y)+Math.sin(a)*r);if(!inZ(x,y))continue;const i=idx(x,y);if(Z.o[i]||![G.GRASS,G.DIRT,G.FOREST].includes(Z.g[i])||abseits(x,y,62))continue;
     // nur wo man auch hinkommt: ein paar freie Felder rundherum
     let fr=0;for(const[b,c]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1]])if(!solidAt((x+b)*T+8,(y+c)*T+8))fr++;if(fr<5)continue;
-    if(S.air&&Z.o[S.air.i]===OID.drop){delete Z.box[S.air.i];delete Z.bt[S.air.i];setObj(S.air.i,0)}setObj(i,'drop');S.air={i,t:S.t,o:0};const X=x*T-P.x,Y=y*T-P.y,l=hyp(X,Y)||1;PLANE={x:P.x-X/l*330,y:P.y-Y/l*330,vx:X/l*105,vy:Y/l*105,l:8};SND.fx('plane');UI.big('Abwurf','Folge dem roten Pfeil');SAVE.now(S);return}}
+    if(S.air&&Z.o[S.air.i]===OID.drop){delete Z.box[S.air.i];delete Z.bt[S.air.i];setObj(S.air.i,0)}setObj(i,'drop');S.air={i,t:S.t,o:0};const X=x*T-P.x,Y=y*T-P.y,l=hyp(X,Y)||1;PLANE={x:P.x-X/l*330,y:P.y-Y/l*330,vx:X/l*105,vy:Y/l*105,l:8};SND.fx('plane');UI.big('Abwurf','Auf der Karte rot markiert');SAVE.now(S);return}}
 let turT=0;const TURC={};
 function turrets(dt){turT-=dt;if(turT>0||S.in||!E.length)return;turT=.1;for(const zn of[S.over,...(S.ups||[])])for(const i of zn.tur||[]){if((TURC[i]||0)>S.play&&TURC[i]<S.play+3)continue;const X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+2;if(Math.abs(X-P.x)>320||Math.abs(Y-P.y)>320)continue;const l=zn.box[i],k=l&&l.find(e=>e.i==='kugel');if(!k)continue;
     let b=null,bd=125;for(const e of E){if(e.hp<=0||e.m.prey)continue;const d=hyp(e.x-X,e.y-6-Y);if(d<bd&&onZ(S.over,()=>frei(X,Y,e.x,e.y-6))){bd=d;b=e}}if(!b)continue;

@@ -21,7 +21,7 @@ function klinikBau(){if(S.wo||!S.over||S.over.kh)return;const z=S.over,W=z.w,r=R
   for(const[a,b]of[[-3,-4],[-7,0],[4,0],[-2,2],[4,2]])put(a,b,'neon');
   put(-6,6,'krankenw');for(const a of[-7,-5])put(a,6,'sperr');put(7,6,'car');put(-2,6,'sandbag');put(3,6,'sandbag');put(4,6,'sandbag');
   z.poi.push({k:'klinik',x:X,y:Y,r:11,n:'Krankenhaus'})}
-const klPoi=()=>S.over.poi.find(p=>p.k==='klinik'),khI=(p,a,b)=>(p.y+b)*160+p.x+a;
+const klPoi=()=>S.over.poi.find(p=>p.k==='klinik'),khI=(p,a,b)=>(p.y+b)*S.over.w+p.x+a;
 function klSchalte(an){const p=klPoi();if(!p)return;onZ(S.over,()=>{const g=khI(p,6,3);if(['notstrom','notstroma'].includes(O[Z.o[g]]?.id))setObj(g,an?'notstroma':'notstrom');for(const[a,b]of[[-3,-4],[-7,0],[4,0],[-2,2],[4,2]]){const i=khI(p,a,b);if(['neon','neona'].includes(O[Z.o[i]]?.id))setObj(i,an?'neona':'neon')}})}
 function notstromTun(){if(S.kl)return say(S.kl.auf!=null?'Der Strom läuft. Die Apotheke ist offen.':'Er läuft. Halte durch!');if(!S.klT&&cnt('teile')<2){SND.fx('no');return say('Kaputt. Dafür brauchst du 2 Elektroteile.')}
   if(!S.klT){take('teile',2);S.klT=1}S.kl={n:KL_ZEIT};khT=1.5;khA=0;klSchalte(1);SND.fx('chain');shake=4;UI.big('Notstrom läuft','Der Lärm lockt sie an. Halte 45 Sekunden durch!');SAVE.now(S)}
@@ -31,7 +31,7 @@ function klinikTakt(dt){koerperMittel(dt);const k=S.kl;if(S.wo||S.in)return;cons
   if(!k)return;
   if(k.auf!=null){if(S.t-k.auf>4&&!UI.p&&d>420){onZ(S.over,()=>{setObj(khI(p,5,-2),'kltuer');for(const[a,b]of[[6,-5],[4,-5],[7,-3]]){const i=khI(p,a,b);delete Z.box[i];delete Z.bt[i]}});S.kl=null;S.klT=0;klSchalte(0)}return}
   if(d>16*T){S.kl=null;klSchalte(0);say('Der Notstrom ist ausgegangen. Starte ihn noch einmal.');SAVE.now(S);return}
-  const vor=Math.ceil(k.n);k.n-=dt;if((khP-=dt)<=0){khP=2.4;SND.fx('piep')}if((khG-=dt)<=0){khG=.12;const i=khI(p,6,3);FX.push({x:(i%160)*T+4,y:(i/160|0)*T-8,vx:-6+Math.random()*6,vy:-22,c:['#55525a','#77737a'][Math.random()*2|0],l:1.1,z:3,sm:1})}
+  const vor=Math.ceil(k.n);k.n-=dt;if((khP-=dt)<=0){khP=2.4;SND.fx('piep')}if((khG-=dt)<=0){khG=.12;const i=khI(p,6,3);FX.push({x:(i%S.over.w)*T+4,y:(i/S.over.w|0)*T-8,vx:-6+Math.random()*6,vy:-22,c:['#55525a','#77737a'][Math.random()*2|0],l:1.1,z:3,sm:1})}
   if((khT-=dt)<=0){khT=3.1;if(E.filter(e=>e.hp>0&&!e.m.prey&&!e.m.sea).length<9)klKommt(Math.random()<.35&&dayNo()>1?'renner':'schlurf',1)}
   if(!khA&&k.n<18){khA=1;const e=klKommt('arzt');if(e){UI.big('Der Oberarzt','Weich seinen Spritzen aus');SND.fx('roar')}else khA=0}
   if(vor!==Math.ceil(k.n)&&vor%15===0&&vor<KL_ZEIT)say('Noch '+vor+' Sekunden');

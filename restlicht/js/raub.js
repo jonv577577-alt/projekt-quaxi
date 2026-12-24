@@ -4,7 +4,7 @@
 const RFM=new Map;let razT=0,razWeg=0,razNix=0;
 const EIGENE=['chest','bench','bench2','ofen','ofena','bed','bed2','akku','turret','spule'];
 // Mitte der Basis: das eigene Bauteil mit den meisten Wänden im Umkreis
-function basis(){const z=S.over,w=[],k=[];if(S.wo)return null;for(let i=0;i<z.o.length;i++){const o=O[z.o[i]];if(!o||!o.st)continue;if(o.wall||o.offen)w.push(i);else if(EIGENE.includes(o.id))k.push(i)}let b=null,bn=7;for(const i of k){let n=0;for(const j of w)if(Math.abs(j%z.w-i%z.w)<9&&Math.abs((j/z.w|0)-(i/z.w|0))<9)n++;if(n>bn){bn=n;b=i}}return b==null?null:{x:b%z.w,y:b/z.w|0,n:bn}}
+function basis(){const z=S.over,w=[],k=[];if(S.wo)return null;for(const i of besL(z)){const o=O[z.o[i]];if(!o||!o.st)continue;if(o.wall||o.offen)w.push(i);else if(EIGENE.includes(o.id))k.push(i)}let b=null,bn=7;for(const i of k){let n=0;for(const j of w)if(Math.abs(j%z.w-i%z.w)<9&&Math.abs((j/z.w|0)-(i/z.w|0))<9)n++;if(n>bn){bn=n;b=i}}return b==null?null:{x:b%z.w,y:b/z.w|0,n:bn}}
 const kisten=()=>{const r=S.raz,z=S.over,l=[];for(const k in z.box){const i=+k,o=O[z.o[i]];if(o&&o.st&&o.box==='own'&&z.box[k].length&&hyp(i%z.w-r.x,(i/z.w|0)-r.y)<13)l.push(i)}return l};
 const naechster=d=>{d+=3;while(d%5===0)d++;return d};
 function raubTakt(dt){const r=S.raz;versteckTakt(dt);
@@ -27,7 +27,7 @@ function razEnde(t){const r=S.raz;if(!r)return;for(const e of E)if(e.raz)e.flieh
   else{S.st.raz=(S.st.raz||0)+1;xp(35);SND.fx('quest');UI.big('Überfall abgewehrt',g.length?'Hol dir das Gestohlene aus dem Versteck':'Sie haben nichts bekommen')}quest();SAVE.now(S)}
 // Gestohlenes geht nie verloren: Es liegt im Versteck, oder notfalls in einem Beutel an der Basis
 function versteck(g,r){onZ(S.over,()=>{if(S.vst&&Z.o[S.vst.i]===OID.versteck){(Z.box[S.vst.i]=Z.box[S.vst.i]||[]).push(...g);S.vst.w=0;return}
-    for(let t=0;t<900;t++){const a=Math.random()*TAU,q=22+Math.random()*20,x=Math.round(r.x+Math.cos(a)*q),y=Math.round(r.y+Math.sin(a)*q);if(!inZ(x,y)||hyp(x-80,y-80)>62)continue;let ok=1;for(let b=-1;b<5&&ok;b++)for(let c=-2;c<3;c++){const i=idx(x+c,y+b);if(!inZ(x+c,y+b)){ok=0;break}if(b>1||Math.abs(c)>1){if(O[Z.o[i]]?.big)ok=0;continue}if(Z.o[i]||![G.GRASS,G.DIRT,G.FOREST].includes(Z.g[i])||(S.fl&&S.fl[i]!=null)){ok=0;break}}if(!ok)continue;
+    for(let t=0;t<900;t++){const a=Math.random()*TAU,q=22+Math.random()*20,x=Math.round(r.x+Math.cos(a)*q),y=Math.round(r.y+Math.sin(a)*q);if(!inZ(x,y)||abseits(x,y,62))continue;let ok=1;for(let b=-1;b<5&&ok;b++)for(let c=-2;c<3;c++){const i=idx(x+c,y+b);if(!inZ(x+c,y+b)){ok=0;break}if(b>1||Math.abs(c)>1){if(O[Z.o[i]]?.big)ok=0;continue}if(Z.o[i]||![G.GRASS,G.DIRT,G.FOREST].includes(Z.g[i])||(S.fl&&S.fl[i]!=null)){ok=0;break}}if(!ok)continue;
       const i=idx(x,y);if(!zuFuss(i,idx(r.x,r.y)))continue;setObj(i,'versteck');Z.box[i]=g.slice();S.vst={i,w:0};return}
     beutel(0,r.y*Z.w+r.x,g)})}
 function zuFuss(a,b){const q=[a],s=new Set(q);while(q.length&&s.size<9000){const i=q.pop();if(hyp(i%Z.w-b%Z.w,(i/Z.w|0)-(b/Z.w|0))<12)return true;for(const d of[1,-1,Z.w,-Z.w]){const j=i+d;if(s.has(j)||j<0||j>=Z.o.length||nass(j))continue;const o=O[Z.o[j]];if(o&&o.so&&!(o.inn>=4))continue;s.add(j);q.push(j)}}return false}
@@ -46,8 +46,8 @@ function razAI(e,dt,dx,dy,d){const r=S.raz,m=e.m;let vx=0,vy=0,sp=m.sp;
     const bx=(r?r.x:tx(P.x))*T+8,by=(r?r.y:tx(P.y))*T+8,a=e.fw??(e.fw=Math.atan2(e.y-by,e.x-bx)),q=hyp(e.x-bx,e.y-by);e.ft=(e.ft||0)+dt;if(q>300||e.ft>16){e.gone=1;if(r&&e.raz===1){r.n--;if(e.hat){e.hat=null;UI.big('Beute gestohlen','Ein Plünderer ist damit entkommen');SND.fx('no')}}return}
     vx=Math.cos(a);vy=Math.sin(a);sp*=1.12;const x=e.x,y=e.y;if(e.fx!=null&&hyp(x-e.fx,y-e.fy)<sp*dt*.3)e.fw+=.5;e.fx=x;e.fy=y}
   else{const see=!dead&&los(e.x,e.y-4,P.x,P.y-4)&&e.z===S.fz,l=e.k==='sprenger'?null:kisten();
-    let z=e.zi;if(z==null||!(S.over.box[z]||[]).length||!O[S.over.o[z]]?.st){z=null;if(l&&l.length){let b=1e9;for(const i of l){const q=hyp((i%160)*T+8-e.x,(i/160|0)*T+8-e.y);if(q<b){b=q;z=i}}}e.zi=z}
-    const klau=e.dieb&&z!=null;const Zx=z!=null?z%160:r.x,Zy=z!=null?z/160|0:r.y,q=hyp(Zx*T+8-e.x,Zy*T+8-e.y);
+    let z=e.zi;if(z==null||!(S.over.box[z]||[]).length||!O[S.over.o[z]]?.st){z=null;if(l&&l.length){let b=1e9;for(const i of l){const q=hyp((i%S.over.w)*T+8-e.x,(i/S.over.w|0)*T+8-e.y);if(q<b){b=q;z=i}}}e.zi=z}
+    const klau=e.dieb&&z!=null;const Zx=z!=null?z%S.over.w:r.x,Zy=z!=null?z/S.over.w|0:r.y,q=hyp(Zx*T+8-e.x,Zy*T+8-e.y);
     if(m.rng&&see&&d<m.rng&&d>24){if(e.cd<=0){e.cd=m.atk;e.wu=.5;e.sh=1;e.sti=-1;return}if(d<50){vx=-dx/d;vy=-dy/d}else if(e.k==='schuetze')return stehen(e,dx,dy)}
     if(!klau&&see&&d<m.r+15){if(e.cd<=0){e.cd=m.atk;e.wu=.32;e.sh=0;e.sti=-1}return stehen(e,dx,dy)}
     if(!vx&&!vy){if(!klau&&see&&d<64&&e.k!=='sprenger'&&e.k!=='ramme'){vx=dx/d;vy=dy/d}

@@ -70,7 +70,7 @@ NET.schau=function(){this.sch=[S.over,...(S.ups||[])].map(nKopie);this.sD=Object
 NET.unter=function(a,b,l){for(const i in a){const s=JSON.stringify(a[i]);if(s!==b[i]){l.push([i,a[i]]);b[i]=s}}for(const i in b)if(!(i in a)){l.push([i]);delete b[i]}return l};
 // Eigene Änderungen seit dem letzten Mal sammeln und verschicken
 NET.diff=function(voll){if(!this.sch){this.schau();return}const zs=[S.over,...(S.ups||[])],jetzt=performance.now();for(let i=this.sch.length;i<zs.length;i++){this.sch.push(nKopie(zs[i]));this.an({a:'zn',i,z:packZone({...zs[i],mobs:[]})})}
-  for(let f=0;f<zs.length;f++){const z=zs[f],b=this.sch[f],m={a:'d',i:f};let n=0;for(const k of['o','g']){const A=z[k],B=b[k],l=[];for(let i=0;i<A.length;i++)if(A[i]!==B[i]){l.push(i,A[i]);B[i]=A[i];this.zt[f+k+i]=jetzt}if(l.length){m[k]=l;n=1}}
+  for(let f=0;f<zs.length;f++){const z=zs[f],b=this.sch[f],m={a:'d',i:f};let n=0;for(const k of['o','g']){const A=z[k],B=b[k],l=[];kWort(A,B,i=>{l.push(i,A[i]);B[i]=A[i];this.zt[f+k+i]=jetzt});if(l.length){m[k]=l;n=1}}
     if(voll)for(const k of NDICT){const l=this.unter(z[k]||{},b.D[k],[]);if(l.length){(m.D=m.D||{})[k]=l;n=1;for(const q of l)this.zt[f+k+q[0]]=jetzt}}
     if(f===0&&z.gone&&this.rolle==='gast'){const l=z.gone.splice(0);if(l.length){m.gn=l;n=1}}if(n)this.an(m)}
   if(voll&&this.rolle==='host'){const m={a:'d',i:-1,D:{}};let n=0;for(const k of NSD){const l=this.unter(S[k]||{},this.sD[k],[]);if(l.length){m.D[k]=l;n=1}}if(n)this.an(m)}else if(voll){const l=this.unter(S.fl||{},this.sD.fl,[]);if(l.length)this.an({a:'d',i:-1,D:{fl:l}})}};
@@ -83,7 +83,7 @@ NET.welt=function(m,v,w){if(m.i===-1){for(const k in m.D)if(NSD.includes(k)&&(th
   if(m.gn&&host)for(const q of m.gn)if(OID[q[1]])z.gone.push(q);
   if(neu){z.live=onZ(z,buildLights);FLOW.t=0;REN.map=null;REN.lit?.clear();EGO.neu=1;if(typeof drT==='number')drT=Math.min(drT,.05)}if(host){if(zn)this.an(zur,v.c);this.weiter(m,w)}};
 NET.zone=function(m){const z=unpackZone(m.z);z.mobs=[];if(m.i===0)S.over=z;else{(S.ups=S.ups||[])[m.i-1]=z}z.live=onZ(z,buildLights);if(!S.in)Z=zone(S.fz)||S.over;if(this.sch)this.sch[m.i]=nKopie(z);REN.reset();EGO.frisch?.();if(this.rolle==='host')this.weiter({a:'zn',i:m.i,z:m.z},m.w)};
-const nSumme=z=>{let h=7;for(let i=0;i<z.o.length;i++)h=Math.imul(h^(z.o[i]+z.g[i]*256),16777619)+i|0;return h};
+const nSumme=z=>{let h=7;const n=z.o.length>>2,A=new Uint32Array(z.o.buffer,z.o.byteOffset,n),B=new Uint32Array(z.g.buffer,z.g.byteOffset,n);for(let i=0;i<n;i++)h=Math.imul(h^A[i]^Math.imul(B[i],2654435761),16777619)+i|0;return h};
 NET.pruefe=function(c){this.falsch=this.falsch||{};c.forEach((s,i)=>{const z=[S.over,...(S.ups||[])][i];if(z&&nSumme(z)===s){this.falsch[i]=0;return}if((this.falsch[i]=(this.falsch[i]||0)+1)>2){this.falsch[i]=0;this.an({a:'zw',i})}})};
 // ---------- Gegner ----------
 const NEX=['ta','ph','ha','salv','schl','burn','gift','dash'];

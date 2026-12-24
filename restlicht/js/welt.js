@@ -11,7 +11,7 @@ function weltTakt(dt){
   if(weG!==S.gid){weG=S.gid;weltReset()}
   const draus=!S.in&&!S.wo&&!sail();
   // Brennende Bäume nach einem Blitz
-  for(let k=BRAND.length-1;k>=0;k--){const b=BRAND[k],o=Z===S.over&&O[Z.o[b.i]];b.t-=dt;const x=b.i%160*T+8,y=(b.i/160|0)*T+8;if(Z!==S.over)continue;if(!o||o.id!==b.id){BRAND.splice(k,1);continue}
+  for(let k=BRAND.length-1;k>=0;k--){const b=BRAND[k],o=Z===S.over&&O[Z.o[b.i]];b.t-=dt;const x=b.i%S.over.w*T+8,y=(b.i/S.over.w|0)*T+8;if(Z!==S.over)continue;if(!o||o.id!==b.id){BRAND.splice(k,1);continue}
     for(let q=0;q<2;q++)if(Math.random()<dt*26)FX.push({x:x+Math.random()*18-9,y:y-8-Math.random()*26,vx:Math.random()*10-5,vy:-30,c:['#ffe08a','#ff9a2e','#e2562a','#3a3438'][Math.random()*4|0],l:.8,z:2+(Math.random()*2|0),sm:Math.random()<.2?1:0});
     if((b.l=(b.l||0)-dt)<=0){b.l=.1;LTS.push({x,y:y-14,r:78+Math.random()*12,l:.14,c:'#ff9a42'})}
     if(b.t<=0){BRAND.splice(k,1);fell(b.i,o,x-4);delete Z.hp[b.i];Z.gone.push([b.i,o.id,+(S.t+(o.re||2)).toFixed(2)]);setObj(b.i,0);SND.fx('fall');drop('kohle',2+Math.floor(Math.random()*3),x,y);drop('holz',5,x+7,y+4)}}
@@ -19,7 +19,7 @@ function weltTakt(dt){
   if((weT-=dt)>0)return;weT=.6;if(!draus)return;const w=WE(),d=dayNo(),n=nightNo(),f=frac();
   // Meteorit: alle vier Nächte
   if(!w.m&&!METE&&n>=3&&n%4===3&&f>.8&&f<.93&&w.mN!==n&&!blood()&&!UI.p){w.mN=n;const i=meteorPlatz();if(i>=0){METE={i,t:0,s:Math.random()<.5?1:-1};SND.fx('plane');SND.fx('thunder')}}
-  if(w.m){const x=w.m.i%160*T+8,y=(w.m.i/160|0)*T+8,q=hyp(x-P.x,y-P.y);
+  if(w.m){const x=w.m.i%S.over.w*T+8,y=(w.m.i/S.over.w|0)*T+8,q=hyp(x-P.x,y-P.y);
     if(Z.o[w.m.i]!==OID.meteor){Z.gone=Z.gone.filter(g=>g[0]!==w.m.i);w.m=null;S.st.meteor=(S.st.meteor||0)+1;xp(40);quest()}
     else if(q<210&&!w.m.g){w.m.g=1;for(let k=0;k<3+Math.min(3,d>>2);k++){const a=k*1.7+1,X=x+Math.cos(a)*34,Y=y+Math.sin(a)*28;if(!boxHit(X,Y,6)&&!nass(idx(tx(X),tx(Y))))spawn(k%3===2?'renner':'schlurf',X,Y)}}
     else if(S.t>w.m.t+2&&q>330){setObj(w.m.i,0);w.m=null}
@@ -30,10 +30,10 @@ function weltTakt(dt){
   if(d>=4&&d%6===4&&f>.36&&f<.6&&w.hD!==d&&!UI.p&&!S.raz&&!E.some(e=>!e.m.prey)){w.hD=d;horde(d)}
   if(w.ho&&!E.some(e=>e.hz))w.ho=null;
   // Weißer Hirsch
-  if(d>=5&&d%4===1&&f>.4&&f<.68&&w.wD!==d&&!UI.p){for(let t=0;t<40;t++){const a=Math.random()*TAU,x=P.x+Math.cos(a)*200,y=P.y+Math.sin(a)*190;if(!inZ(tx(x),tx(y))||boxHit(x,y,6)||![G.GRASS,G.FOREST].includes(Z.g[idx(tx(x),tx(y))]))continue;w.wD=d;spawn('whirsch',x,y);UI.big('Ein weißer Hirsch','Er ist scheu und sehr selten. Folge dem weißen Pfeil');break}}}
-function meteorPlatz(){for(let t=0;t<400;t++){const a=Math.random()*TAU,r=24+Math.random()*20,x=Math.round(tx(P.x)+Math.cos(a)*r),y=Math.round(tx(P.y)+Math.sin(a)*r);if(!inZ(x,y)||hyp(x-80,y-80)>62||Z.poi.some(p=>hyp(p.x-x,p.y-y)<p.r+3)||S.fst&&hyp(S.fst.x-x,S.fst.y-4-y)<13)continue;let ok=1;
+  if(d>=5&&d%4===1&&f>.4&&f<.68&&w.wD!==d&&!UI.p){for(let t=0;t<40;t++){const a=Math.random()*TAU,x=P.x+Math.cos(a)*200,y=P.y+Math.sin(a)*190;if(!inZ(tx(x),tx(y))||boxHit(x,y,6)||![G.GRASS,G.FOREST].includes(Z.g[idx(tx(x),tx(y))]))continue;w.wD=d;spawn('whirsch',x,y);UI.big('Ein weißer Hirsch','Er ist scheu und sehr selten. Auf der Karte weiß markiert');break}}}
+function meteorPlatz(){for(let t=0;t<400;t++){const a=Math.random()*TAU,r=24+Math.random()*20,x=Math.round(tx(P.x)+Math.cos(a)*r),y=Math.round(tx(P.y)+Math.sin(a)*r);if(!inZ(x,y)||abseits(x,y,62)||Z.poi.some(p=>hyp(p.x-x,p.y-y)<p.r+3)||S.fst&&hyp(S.fst.x-x,S.fst.y-4-y)<13)continue;let ok=1;
     for(let b=-3;b<4&&ok;b++)for(let c=-3;c<4;c++){const i=idx(x+c,y+b),o=O[Z.o[i]];if(![G.GRASS,G.DIRT,G.FOREST].includes(Z.g[i])||S.fl&&S.fl[i]!=null||o&&(o.st||o.box||o.use||o.wall||o.big&&Math.abs(b)<2&&Math.abs(c)<2)){ok=0;break}}if(ok&&!Z.o[idx(x,y)])return idx(x,y)}return-1}
-function meteorEin(m){const x=m.i%160*T+8,y=(m.i/160|0)*T+8;setObj(m.i,'meteor');WE().m={i:m.i,t:+S.t.toFixed(2)};SND.fx('thunder');SND.fx('slam');shake=Math.max(shake,13);flash=0;REN.bolt=.3;for(let k=0;k<30;k++)part(x,y,['#9fd8ff','#6b665c','#e2fbff'][k%3],90,1);UI.big('Meteoriteneinschlag','Darin steckt seltenes Metall. Folge dem blauen Pfeil');SAVE.now(S)}
+function meteorEin(m){const x=m.i%S.over.w*T+8,y=(m.i/S.over.w|0)*T+8;setObj(m.i,'meteor');WE().m={i:m.i,t:+S.t.toFixed(2)};SND.fx('thunder');SND.fx('slam');shake=Math.max(shake,13);flash=0;REN.bolt=.3;for(let k=0;k<30;k++)part(x,y,['#9fd8ff','#6b665c','#e2fbff'][k%3],90,1);UI.big('Meteoriteneinschlag','Darin steckt seltenes Metall. Auf der Karte blau markiert');SAVE.now(S)}
 function horde(d){for(let v=0;v<10;v++)if(hordeAb(d))return;WE().hD=0;weT=20}
 function hordeAb(d){const a=Math.random()*TAU,s=Math.random()<.5?1:-1,hx=Math.cos(a),hy=Math.sin(a),cx=P.x-hx*250-hy*s*140,cy=P.y-hy*250+hx*s*140;let n=0;const soll=7+Math.min(4,d>>2);for(let t=0;t<120&&n<soll;t++){const u=Math.random()*90-60,v=Math.random()*60-30,x=cx+hx*u-hy*v,y=cy+hy*u+hx*v;if(!inZ(tx(x),tx(y))||boxHit(x,y,6)||nass(idx(tx(x),tx(y))))continue;const e=spawn(n%6===5?'renner':n===4&&d>6?'schild':'schlurf',x,y);e.hz=[hx,hy];n++}
   if(n<7){E=E.filter(e=>!e.hz);return false}WE().ho={n,t:n};UI.big('Eine Horde zieht vorbei','Bleib ruhig und halte Abstand. Schüsse locken alle an');SND.fx('growl');return true}
@@ -70,7 +70,7 @@ function weltHimmel(X,ox,oy,dt){const vw=REN.vw,vh=REN.vh,t=REN.t;const b=BRAND.
   if(nlA>.02){if(!weltHimmel.s)weltHimmel.s=[['#5dffb0','#2a8fd8'],['#7af0ff','#7a5cff'],['#b6ff8a','#2fc8a0']].map(([a,c])=>{const q=cv(4,96),g=q.x.createLinearGradient(0,0,0,96);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.25,c+'55');g.addColorStop(.72,a);g.addColorStop(.86,a+'99');g.addColorStop(1,'rgba(0,0,0,0)');q.x.fillStyle=g;q.x.fillRect(0,0,4,96);return q});
     X.globalCompositeOperation='lighter';for(let r=0;r<3;r++){const s=weltHimmel.s[r],y0=vh*(.08+r*.27)-(oy*.12)%40;for(let x=0;x<vw;x+=4){const u=(x+ox*.35)*.013+r*2.1,y=y0+Math.sin(u*2+t*.22)*26+Math.sin(u*5.3-t*.35)*9,a=.5+.5*Math.sin(u*3.7+t*.6+r)*Math.sin(u*9.1-t*.9);X.globalAlpha=nlA*(.07+.2*a);X.drawImage(s,x,y|0,4,96+a*34|0)}}X.globalAlpha=1;X.globalCompositeOperation='source-over'}
   if(METE){const q=METE.t/1.5,s=METE.s,x=vw/2-s*vw*.75+s*q*vw*1.5,y=-20+q*vh*.75;X.globalCompositeOperation='lighter';for(let k=26;k>=0;k--){X.globalAlpha=(1-k/27)*.9;X.fillStyle=k<4?'#ffffff':k<12?'#9fe4ff':'#ff9a5a';const r=Math.max(1,7-k*.24);X.fillRect(x-s*k*7-r/2|0,y-k*4.2-r/2|0,r|0||1,r|0||1)}X.globalAlpha=.8;X.drawImage(glow('#9fe4ff'),x-60|0,y-60|0,120,120);X.globalAlpha=1;X.globalCompositeOperation='source-over'}}
-function weltPfeile(l){if(Z.lvl||S.wo)return;const w=S.we;if(S.nl)l.push({x:S.nl.i%160*16+8,y:(S.nl.i/160|0)*16+8,c:'#ffd070',n:'Schmuggler'});if(w&&w.m)l.push({x:w.m.i%160*16+8,y:(w.m.i/160|0)*16+8,c:'#8fd0ff',n:'Einschlag'});const h=E.find(e=>e.k==='whirsch'&&e.hp>0);if(h)l.push({x:h.x,y:h.y,c:'#ffffff',n:'Weißer Hirsch'})}
+function weltPfeile(l){if(Z.lvl||S.wo)return;const w=S.we;if(S.nl)l.push({x:S.nl.i%S.over.w*16+8,y:(S.nl.i/S.over.w|0)*16+8,c:'#ffd070',n:'Schmuggler'});if(w&&w.m)l.push({x:w.m.i%S.over.w*16+8,y:(w.m.i/S.over.w|0)*16+8,c:'#8fd0ff',n:'Einschlag'});const h=E.find(e=>e.k==='whirsch'&&e.hp>0);if(h)l.push({x:h.x,y:h.y,c:'#ffffff',n:'Weißer Hirsch'})}
 // ---------- Bilder ----------
 function weltBilder(){const c=cv(44,34);for(let y=0;y<34;y++)for(let x=0;x<44;x++){const q=Math.hypot((x-22)/21,(y-22)/11.5);if(q<1){const z=q+hash(x>>1,y>>1,3)*.16;R(c,x,y,1,1,z>.93?'#7a6248':z>.8?'#5b4636':z>.6?'#3f3029':'#2a2024')}}
   blobs(c,[[22,18,9,8],[16,20,5,5],[28,20,5,4]],['#1f2430','#2f3748','#465268','#647490','#9fb4d0'],311,.6);for(const[x,y]of[[18,14],[24,12],[21,19],[27,18],[15,19],[23,23]]){R(c,x,y,2,1,'#9fe4ff');R(c,x+(x%3)-1,y+1,2,1,'#5fc0f0');R(c,x,y,1,1,'#ffffff')}SP.meteor=[c]}

@@ -3,7 +3,7 @@
 'use strict';
 const SCHLAF={
   ist(b){if(!b||(b[2]||0)!==(S.wo||0))return false;const z=zone(b[1]||0);return!!z&&[OID.bed,OID.bed2].includes(z.o[b[0]])},
-  liste(){if(!P.sb){P.sb=[];if(!NET.n)for(let f=0;f<=(S.ups||[]).length;f++){const z=f?S.ups[f-1]:S.over;if(z)for(let i=0;i<z.o.length;i++)if(z.o[i]===OID.bed||z.o[i]===OID.bed2)P.sb.push([i,f,S.wo||0])}}
+  liste(){if(!P.sb){P.sb=[];if(!NET.n)for(let f=0;f<=(S.ups||[]).length;f++){const z=f?S.ups[f-1]:S.over;if(z)for(const i of besL(z))if(z.o[i]===OID.bed||z.o[i]===OID.bed2)P.sb.push([i,f,S.wo||0])}}
     if(P.bed!=null)this.merk(P.bed,P.bedz||0,P.bedw||0);return P.sb.filter(b=>this.ist(b)).reverse()},
   merk(i,f,w){const L=P.sb||(P.sb=[]),k=L.findIndex(b=>b[0]===i&&b[1]===f&&(b[2]||0)===w);if(k>=0){if(k===L.length-1)return;L.splice(k,1)}L.push([i,f,w]);
     if(L.length>20){const q=L.findIndex(b=>(b[2]||0)===(S.wo||0)&&!this.ist(b));L.splice(q<0?0:q,1)}},

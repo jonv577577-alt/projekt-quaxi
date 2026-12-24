@@ -19,9 +19,13 @@ const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker
   // Häufige Beute: liegt sonst erst als Modell bereit, wenn ein Gegner sie fallen lässt
   beute:'verband kugel schrott teile stoff metall leder pulver medkit fleisch holz stein dose wasser granate pistole gold fell'.split(' '),
   // Grafikprogramme, die sonst erst mitten im Kampf oder beim ersten Bau entstehen: Wände, Dielen, Dächer, Waffen in fremder Hand, Bosse, Funken, Blut, Splitter, Risse
-  probe:['wand','diele','dach','waffe','glanz','boss','hell','funk','blut','splitter','riss'],
+  probe:['bau','wand','diele','dach','waffe','glanz','boss','hell','funk','blut','splitter','riss'],
   pr(w){const K=()=>new Netz().box(-.01,-90,-.01,.01,-89.9,.01).fertig(),bild=()=>texAus(cv(4,4)),I3=(g,s,o={})=>this.merk(EGO.topf('vp:'+w+(o.n||''),g,s,{sch:0,max:1,...o}).m),flach=(add)=>new THREE.MeshBasicMaterial({map:bild(),transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:1,vertexColors:false,opacity:1,fog:!add});
     if(w==='wand')for(const id of['wall1','fwand']){const q=wandTeil(id,'o');this.merk(EGO.topf('w:'+id+'o',q.g,q.s,{st:1,max:64}).m)}
+    // Baumodus: Vorschau in Blau und Rot, Bauplan und Hammer in der Hand. Sonst ruckt es beim ersten Öffnen
+    else if(w==='bau'){if(!S||!P||dead||build){this.probe.push(w);if(this.probe.length>1)return;this.probe.length=0;setTimeout(()=>this.probe.push('bau'),1500);return}
+      const g=REN.g;try{build={id:'wall1'};EGO.geist()}finally{build=null;REN.g=g;EGO.zv=null}for(const k in EGO.gm){EGO.gm[k].visible=false;this.merk(EGO.gm[k])}
+      for(const d of['plan','hammer']){const h=new THREE.Group();haendeBau(h,d,'wep',LOOKP[/^p\d+/.exec(figur())[0]]||PAL.p0);h.traverse(m=>{if(m.isMesh)this.merk(m)})}}
     else if(w==='diele')I3(K(),FOTO.stoff('diele',{rx:.5,ry:.5,vs:1}));
     else if(w==='dach'){for(const f of[M3.dach0||stoff(bild()),stoff(bild())]){const m=new THREE.Mesh(K(),f);m.receiveShadow=true;this.merk(m)}}
     else if(w==='waffe'){I3(K(),WAF.stoff());I3(WAF.netz('brecher.auge'),M3.glutM||(M3.glutM=new THREE.MeshBasicMaterial({vertexColors:true})),{n:'g'})}

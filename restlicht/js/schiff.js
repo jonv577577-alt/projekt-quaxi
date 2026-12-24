@@ -30,7 +30,7 @@ let scT=0,scR=null;
 function schiffTakt(dt){if(scR){scR.t-=dt;if(scR.t<=0){const n=scR.n;scR=null;schiffLocken(n)}}
   if((scT-=dt)>0)return;scT=.7;const c=S.sch;if(!c||!c.x||S.tp)return;
   if(!c.g&&schNah(9)){c.g=1;S.seen=S.seen||{};SND.fx('quest');UI.big('Ein gestrandeter Kutter','Ihn wieder flott zu machen dauert Tage. Aber es lohnt sich');xp(15);SAVE.now(S)}
-  if(!c.g&&!c.h&&dayNo()>=3&&!isNight()&&!S.in&&!S.wo){c.h=1;say('Am Strand soll ein altes Schiff liegen. Der blaue Pfeil führt dich hin.')}
+  if(!c.g&&!c.h&&dayNo()>=3&&!isNight()&&!S.in&&!S.wo){c.h=1;say('Am Strand soll ein altes Schiff liegen. Auf der Karte ist es markiert.')}
   if(c.f&&S.t>=c.f.b){const f=FAHRT[c.f.z]||FAHRT.kueste,r=Math.random;c.l=[...(c.l||[]),...f.l.map(([i,a,b])=>({i,q:a+Math.floor(r()*(b-a+1))}))];c.f=null;S.st.fahrt=(S.st.fahrt||0)+1;schiffSetzen();REN.first=1;SND.fx('horn');UI.big('Die „'+SCHN+'“ ist zurück','Fracht an Bord: '+f.t);xp(40);SAVE.now(S)}}
 const schiffPfeil=()=>{const c=S.sch;return c&&c.x&&!S.wo&&!S.in&&!S.tp&&(c.h&&!c.g||(c.l||[]).length)?[{x:c.x*T+8,y:c.y*T+20,c:'#8fc8ff',n:c.g?SCHN:'Altes Schiff'}]:[]};
 // Lärm lockt eine Handvoll Plünderer an, keine Masse

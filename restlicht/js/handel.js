@@ -14,7 +14,7 @@ function postenBau(){if(S.wo||!S.over||S.over.hd)return;const z=S.over,W=z.w,r=R
   for(let a=-7;a<=7;a++)for(const b of[-6,6])if(!(b>0&&Math.abs(a)<2))put(a,b,Math.abs(a)===7?'wache':'fence');for(let b=-5;b<=5;b++)for(const a of[-7,7])if(Math.abs(b)>1||a>0)put(a,b,'fence');
   put(-2,6,'wache');put(2,6,'wache');put(-7,-2,'wache');put(-7,2,'wache');put(0,-3,'haendler');for(const a of[-3,-2,2,3])put(a,-3,'ware');put(0,1,'lagerf');put(-5,-4,'zelt');put(5,-4,'zelt');put(-5,3,'barrel');put(5,3,'ware');put(-6,4,'laterne');put(6,4,'laterne');put(-4,-1,'laterne');put(4,-1,'laterne');
   z.poi.push({k:'post',x:X,y:Y,r:8,n:'Handelsposten'})}
-function zuFussIn(z,a,b){const W=z.w,q=[a],s=new Uint8Array(z.o.length);s[a]=1;for(let n=0;n<q.length;n++){const i=q[n];if(hyp(i%W-b%W,(i/W|0)-(b/W|0))<4)return true;for(const d of[1,-1,W,-W]){const j=i+d;if(j<0||j>=s.length||s[j]||z.g[j]===G.WATER)continue;const o=O[z.o[j]];if(o&&o.so&&!o.st&&!(o.inn>=4))continue;s[j]=1;q.push(j)}}return false}
+function zuFussIn(z,a,b){const W=z.w,q=[a],s=new Uint8Array(z.o.length);s[a]=1;for(let n=0;n<q.length&&n<60000;n++){const i=q[n];if(hyp(i%W-b%W,(i/W|0)-(b/W|0))<4)return true;for(const d of[1,-1,W,-W]){const j=i+d;if(j<0||j>=s.length||s[j]||z.g[j]===G.WATER)continue;const o=O[z.o[j]];if(o&&o.so&&!o.st&&!(o.inn>=4))continue;s[j]=1;q.push(j)}}return false}
 const posten=()=>!S.wo&&!S.in&&S.over.poi.find(p=>p.k==='post');
 // Wächter schießen auf alles, was sich nähert
 let wacT=0;

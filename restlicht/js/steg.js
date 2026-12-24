@@ -1,6 +1,6 @@
 // Restlicht: Fundamente im flachen Wasser. Stege und Häuser auf Pfählen, vom Ufer aus gebaut.
 'use strict';
-const STEGW=6;
+const STEGW=14;
 // Was liegt unter dem Fundament? Ein Steg zählt für Boden und Tiefe weiter als Wasser
 function grundG(z,i){const g=z.g[i];return g===G.WOOD&&S&&z===S.over&&S.fl&&S.fl[i]===G.WATER?G.WATER:g}
 const stegG=(z,i)=>{const g=z.g[i];return g===G.WOOD&&grundG(z,i)===G.WATER?G.WATER:g};

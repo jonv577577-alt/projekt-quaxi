@@ -1,16 +1,16 @@
 // Restlicht: Dächer für Ruinen (Altstadt, Tankstelle, Krankenhaus, Kraftwerk, Hütten) und ruhigere Wegweiser am Bildrand.
 // Beides wird nur gezeichnet und nie gespeichert.
 'use strict';
-let RUI=[],ruiF=null,ruiT=0;
+let RUI=[],ruiF=null,ruiT=0,ruiX=0,ruiY=0;
 const RW=o=>!!o&&(o.id==='rwall'||o.id==='rwin'||o.id==='kwand');
-function ruinenSuche(){RUI=[];const z=S.over,W=z.w,k=[],at=(x,y)=>y*W+x;
-  for(let i=0;i<z.o.length;i++){if(!RW(O[z.o[i]]))continue;const x=i%W,y=i/W|0,g=z.g[i];
+function ruinenSuche(){RUI=[];const z=S.over,W=z.w,k=[],at=(x,y)=>y*W+x;/* nur die Umgebung, die Karte ist riesig */const mx=P?P.x>>4:80,my=P?P.y>>4:80,gr=W>KA,X0=gr?Math.max(0,mx-110):0,X1=gr?Math.min(W,mx+110):W,Y0=gr?Math.max(0,my-110):0,Y1=gr?Math.min(z.h,my+110):z.h;ruiX=mx;ruiY=my;
+  for(let y=Y0;y<Y1;y++)for(let x=X0;x<X1;x++){const i=y*W+x;if(!z.o[i]||!RW(O[z.o[i]]))continue;const g=z.g[i];
     for(const h of[5,6,7,8,11])for(let w=6;w<=17;w++){if(w>9&&w<17||(w===17)!==(h===11)||x+w>=W||y+h>=z.h)continue;if(!RW(O[z.o[at(x+w-1,y)]])||!RW(O[z.o[at(x,y+h-1)]])||!RW(O[z.o[at(x+w-1,y+h-1)]]))continue;
       let ok=1,n=0,q=0;for(let b=0;b<h&&ok;b++)for(let a=0;a<w;a++){const j=at(x+a,y+b),e=!a||!b||a===w-1||b===h-1;if(z.g[j]!==g&&!(w===9&&h===8&&[G.CONC,G.DIRT].includes(z.g[j]))||S.fl&&S.fl[j]!=null||(S.ups||[]).some(u=>u.g[j]!==G.VOID)){ok=0;break}if(e){q++;if(RW(O[z.o[j]]))n++}}
       if(ok&&n/q>.6)k.push([w*h,x,y,w,h,O[z.o[i]].id==='kwand'])}}
   k.sort((a,b)=>b[0]-a[0]);for(const[,x,y,w,h,kl]of k){if(RUI.some(r=>x<=r.x1&&x+w>r.x0&&y<=r.y1&&y+h>r.y0))continue;const T_=new Set();for(let b=0;b<h;b++)for(let a=0;a<w;a++)T_.add(at(x+a,y+b));
     RUI.push({f:0,x0:x,y0:y,x1:x+w-1,y1:y+h-1,all:T_,reg:T_,T:T_,feu:null,a:1,ruin:1,art:kl?3:w===9?2:hash(x,y,3)<.6?0:1,key:'r'+S.seed+'|'+(S.wo||0)+'|'+x+'|'+y+'|'+w+'|'+h,s:hash(x,y,7)*1e6|0})}}
-function ruinenTakt(dt){if(S.in||!S.over)return;const k=S.over;if(ruiF!==k){ruiF=k;ruiT=15;ruinenSuche()}else if((ruiT-=dt)<=0){ruiT=15;const alt=new Map(RUI.map(r=>[r.key,r.a]));ruinenSuche();for(const r of RUI)r.a=alt.get(r.key)??1}
+function ruinenTakt(dt){if(S.in||!S.over)return;const k=S.over;if(ruiF!==k||hyp((P.x>>4)-ruiX,(P.y>>4)-ruiY)>55){ruiF=k;ruiT=15;ruinenSuche()}else if((ruiT-=dt)<=0){ruiT=15;const alt=new Map(RUI.map(r=>[r.key,r.a]));ruinenSuche();for(const r of RUI)r.a=alt.get(r.key)??1}
   for(const r of RUI){const dx=Math.max(r.x0*T-P.x,0,P.x-(r.x1+1)*T),dy=Math.max(r.y0*T-P.y,0,P.y-(r.y1+1)*T),d=Math.max(dx,dy);if(d>400)continue;let z=1;
     if(S.fz>0)z=0;else if(!dx&&!dy)z=0;else if(build)z=.15;else if(d<18||!dx&&P.y<r.y0*T&&dy<62)z=.35;else for(const e of E)if(e.hp>0&&!e.m.prey&&e.st==='chase'&&r.reg.has(idx(tx(e.x),tx(e.y)))){z=.2;break}
     r.a+=(z-r.a)*Math.min(1,dt*7);if(Math.abs(z-r.a)<.02)r.a=z}}

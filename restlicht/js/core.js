@@ -1,7 +1,7 @@
 // Restlicht – Grundlagen: Zufall, Rauschen, Gegenstände, Rezepte, Objekte
 'use strict';
 const T=16, TAU=Math.PI*2;
-const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, hyp=Math.hypot;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, hyp=(a,b,c=0)=>Math.sqrt(a*a+b*b+c*c); // Wurzel statt Math.hypot: überall aufs Bit gleich (große Karte) und schneller
 function RNG(s){s=s>>>0||1;const f=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   f.i=(a,b)=>a+Math.floor(f()*(b-a+1));f.p=a=>a[Math.floor(f()*a.length)];return f}
 const hash=(x,y,s=0)=>{let h=Math.imul(x|0,374761393)+Math.imul(y|0,668265263)+Math.imul(s|0,1274126177)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
@@ -40,7 +40,7 @@ const I={
   gmais:{n:'Gebratener Mais',m:20,k:'eat',f:30,w:2,h:6,d:'Süß und knusprig.'},
   wasser:{n:'Trinkwasser',m:10,k:'eat',f:0,w:45,back:'flasche',d:'Löscht den Durst.'},
   honig:{n:'Honig',m:10,k:'eat',f:18,w:4,h:12,d:'Macht satt und heilt etwas. Wird nie schlecht.'},
-  skarte:{n:'Schatzkarte',r:2,m:3,k:'les',d:'Lesen, dem gelben Pfeil folgen und mit einer Hacke graben. Der Lärm lockt sie an.'},
+  skarte:{n:'Schatzkarte',r:2,m:3,k:'les',d:'Lesen, die Stelle auf der Karte suchen und mit einer Hacke graben. Der Lärm lockt sie an.'},
   benzin:{n:'Benzinkanister',r:1,m:5,k:'mat',d:'Füllt den halben Tank des Geländewagens. Gibt es an der Zapfsäule, in Kisten oder aus Kohle.'},
   flasche:{n:'Leere Flasche',m:10,k:'mat',d:'Am Wasser auffüllen.'},
   verband:{n:'Verband',m:20,k:'eat',f:0,w:0,h:35,d:'Heilt 35 Leben.'},

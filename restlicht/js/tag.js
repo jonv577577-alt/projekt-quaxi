@@ -30,7 +30,7 @@ const tpSaat=n=>(tagHeute(S.tp.d).saat+n*7919)%2147483646+1;
 function tagStart(){const alt=tagLauf();if(S&&!S.tp&&!dead)SAVE.now(S);const h=tagHeute(),r=alt&&(()=>{try{return unpackState(alt)}catch{return null}})();TPR=h.reg;UI.p=null;
   if(r&&r.tp){S=r;play();UI.big('Weiter geht’s','Ebene '+Z.tf+' · '+S.tp.p+' Punkte');return}
   const b=tagBuch(),q=b.b[h.k]=b.b[h.k]||{p:0,e:0,k:0,n:0};q.n++;tagBuchSichern(b);
-  S=newState(h.saat);S.name='Tagesprüfung';S.mod={s:1};S.bew=1;S.t=4.5;S.tp={d:h.k,p:0,k:0,e:1,z:0};S.p.inv.fill(null);for(const[i,n]of h.kit.l)gibStart(i,n);if(h.kit.a&&I[h.kit.a].k==='kl')(S.p.kl=S.p.kl||{})[I[h.kit.a].sl]=h.kit.a;else S.p.arm=h.kit.a;S.p.hp=S.p.food=S.p.water=100;P=S.p;
+  S=newState(h.saat,1);S.name='Tagesprüfung';S.mod={s:1};S.bew=1;S.t=4.5;S.tp={d:h.k,p:0,k:0,e:1,z:0};S.p.inv.fill(null);for(const[i,n]of h.kit.l)gibStart(i,n);if(h.kit.a&&I[h.kit.a].k==='kl')(S.p.kl=S.p.kl||{})[I[h.kit.a].sl]=h.kit.a;else S.p.arm=h.kit.a;S.p.hp=S.p.food=S.p.water=100;P=S.p;
   S.tf={m:1,r:{},f:{tklinge:1,tkrone:1,tpanz:1}};S.tie=genTiefe(1,tpSaat(1));S.in=3;P.x=S.tie.sx;P.y=S.tie.sy;play();UI.mq=[];UI.big(h.reg.n,h.reg.t);SND.fx('door');SAVE.now(S)}
 function tagBuchSichern(b){const k=Object.keys(b.b).sort();while(k.length>30)delete b.b[k.shift()];try{localStorage.setItem(LK+'pruefung',JSON.stringify(b))}catch{}}
 const tpPlus=(n,x,y,t)=>{if(!S.tp)return;n=Math.round(n);S.tp.p+=n;if(x!=null)num(x,y,(t||'')+'+'+n,'#ffe08a')};

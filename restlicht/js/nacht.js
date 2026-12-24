@@ -13,7 +13,7 @@ function nachtTakt(dt){if((naT-=dt)>0||S.tp||S.wo||S.in)return;naT=.8;const a=S.
   if(!a){if(isNight()&&night>.6&&frac()>.7&&nachtGeht(n)){S.nlD=n;onZ(S.over,()=>{const q=nachtPlatz();if(!q)return;const i=idx(q[0],q[1]),f=idx(q[0]+1,q[1]+1);setObj(i,'nkiste');setObj(f,'lagerf');S.nl={i,f,n:2+Math.min(2,dayNo()/6|0),d:n};UI.big('Ein Feuer an der Küste','Schmuggler! Bei Sonnenaufgang sind sie fort');SND.fx('howl');SAVE.now(S)})}return}
   const leer=a.o&&S.over.box[a.i]&&!S.over.box[a.i].length&&!UI.p;if(!isNight()||leer||S.over.o[a.i]!==OID.nkiste){nachtEnde(!isNight()&&!a.o);return}
   if(!a.o&&S.over.box[a.i]){a.o=1;S.st.schm=(S.st.schm||0)+1;const l=S.over.box[a.i];if(S.st.schm===3&&!(S.fund||{}).nglas&&!l.some(e=>e.i==='nglas'))l.push({i:'nglas',q:1});xp(18);UI.dirty=1}
-  const X=(a.i%160)*T+8,Y=(a.i/160|0)*T+8;for(const e of E)if(e.nl&&e.st==='idle'){const l=hyp(X-e.x,Y-e.y);if(l>40){e.wx=(X-e.x)/l;e.wy=(Y-e.y)/l;e.wt=.8}}
+  const X=(a.i%S.over.w)*T+8,Y=(a.i/S.over.w|0)*T+8;for(const e of E)if(e.nl&&e.st==='idle'){const l=hyp(X-e.x,Y-e.y);if(l>40){e.wx=(X-e.x)/l;e.wy=(Y-e.y)/l;e.wt=.8}}
   if(a.n>0&&hyp(X-P.x,Y-P.y)<240&&!E.some(e=>e.nl))onZ(S.over,()=>{for(let k=0;k<a.n;k++){const w=k*2.2+.5,e=spawn(k%3===1?'schuetze':'pluend',X+Math.cos(w)*28,Y+Math.sin(w)*24);unstick(e,5);e.nl=1}})}
 function nachtEnde(weg0){const a=S.nl;if(!a)return;S.nl=null;onZ(S.over,()=>{if(Z.o[a.i]===OID.nkiste){delete Z.box[a.i];delete Z.bt[a.i];setObj(a.i,0)}if(Z.o[a.f]===OID.lagerf)setObj(a.f,0)});for(const e of E)if(e.nl)e.gone=1;if(weg0)say('Die Schmuggler haben abgelegt')}
 function nachtTot(e){if(!e.nl||!S.nl)return;S.nl.n--;if(S.nl.n<=0){UI.big('Die Ware gehört dir','Beeil dich, bevor es hell wird');SND.fx('quest');xp(12)}}

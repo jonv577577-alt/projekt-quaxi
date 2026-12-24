@@ -78,7 +78,7 @@ function segeln(dt,mx,my){const r=S.raft,n=Object.keys(r.t).length;segel=hatAuf(
   const s=hyp(r.vx,r.vy);wakeT-=dt*s;if(s>12&&wakeT<0){wakeT=9;for(let j=0;j<2;j++)part(r.px+8-r.vx/s*26+(Math.random()-.5)*34,r.py+8-r.vy/s*26+(Math.random()-.5)*34,'#cfeef2',14,.9)}
   // Kartenrand: hinüber in die andere Welt
   const w=S.over.w*T,h=S.over.h*T,rand=26;if(r.px<rand||r.py<rand||r.px>w-rand-T||r.py>h-rand-T){if(!S.wo)ueberfahrt(1);else if(r.py>h-rand-T)ueberfahrt(0);else{r.px=clamp(r.px,rand+3,w-rand-T-3);r.py=Math.max(r.py,rand+3);r.vx*=-.5;r.vy*=-.5;if(!(r.st>S.play)){r.st=S.play+6;say('Der Sturm drängt dich zurück')}}}}
-function ueberfahrt(w){const r=S.raft;weltTausch();r.w=S.wo;Z=S.over;const m=fahrbar(),X=80,Y=w?151:8;let b=null;for(let R=0;R<78&&!b;R++)for(let y=Y-R;y<=Y+R&&!b;y++)for(let x=X-R;x<=X+R;x++){if(Math.max(Math.abs(x-X),Math.abs(y-Y))!==R||x<5||y<5||x>154||y>154||!m[y*160+x]||!frei9(x,y))continue;b=[x,y];break}b=b||[X,Y];
+function ueberfahrt(w){const r=S.raft;weltTausch();r.w=S.wo;Z=S.over;const m=fahrbar(),X=80,Y=w?151:8;let b=null;for(let R=0;R<78&&!b;R++)for(let y=Y-R;y<=Y+R&&!b;y++)for(let x=X-R;x<=X+R;x++){if(Math.max(Math.abs(x-X),Math.abs(y-Y))!==R||x<5||y<5||x>154||y>154||!m[y*S.over.w+x]||!frei9(x,y))continue;b=[x,y];break}b=b||[X,Y];
   r.px=b[0]*T;r.py=b[1]*T;r.vx=0;r.vy=w?-50:50;P.x=r.px+8;P.y=r.py+23;P.inv0=2;enter(1);REN.first=1;TG=[];haiT=9;UI.fade();SND.fx('dawn');
   if(w){S.st.meer=1;UI.big('Das offene Meer',S.st.meerN?'Die Heimat liegt im Süden':'Vier Inseln warten im Nebel');S.st.meerN=1}else UI.big('Heimat','Die Küste ist in Sicht');quest();SAVE.now(S)}
 
@@ -87,7 +87,7 @@ const TGL={planke:[['holz',2,4]],fass:[['schrott',2,4],['dose',0,1]],kiste:[['st
 function meerTakt(dt){const r=S.raft,p=S.p;
   inT-=dt;if(inT<=0){inT=.5;if(S.wo){const q=S.over.poi.find(q=>hyp(q.x-p.x/T,q.y-p.y/T)<q.r+1);if(q&&!sail()){const l=S.st.insel=S.st.insel||{};if(!l[q.k]){l[q.k]=1;UI.big(q.n,{palme:'Hier liegt ein gestrandetes Schiff',frost:'Es ist bitterkalt. Bleib am Feuer oder trag Pelz.',vulkan:'Tritt nicht in die Lava',turm:'Er wartet auf Licht'}[q.k]);SND.fx('dawn');quest();SAVE.now(S)}}}}
   // Kälte
-  const kalt=S.wo&&!dead&&!sail()&&S.over.poi[1]&&hyp(S.over.poi[1].x-p.x/T,S.over.poi[1].y-p.y/T)<S.over.poi[1].r*1.25&&!anDeck(),wa=waermeK()+.8*mahl('warm'),c0=P.cold||0;
+  const kalt=S.wo&&!dead&&!sail()&&S.over.poi[1]&&hyp(S.over.poi[1].x-p.x/T,S.over.poi[1].y-p.y/T)<S.over.poi[1].r*1.25&&!anDeck()||!S.wo&&!S.in&&!dead&&!!S.over.kf&&!faehrt()&&!fliegt()&&S.over.g[tx(p.y)*S.over.w+tx(p.x)]===G.SNOW,wa=waermeK()+.8*mahl('warm'),c0=P.cold||0;
   if(kalt&&!lit(P.x,P.y)&&wa<1)P.cold=Math.min(100,c0+dt*(isNight()?2.6:1.7)*(1-wa));else if(c0&&(S.wo||S.in))P.cold=Math.max(0,c0-dt*(kalt?14:9));
   if(c0<45&&P.cold>=45)say('Dir wird kalt! Mach Feuer oder zieh dich warm an.');if(P.cold>=100&&!dead){p.ct=(p.ct||0)+dt;if(p.ct>1){p.ct=0;const kd=S.wo?4:2;p.hp-=kd;UI.bars=1;num(p.x,p.y-22,'-'+kd,'#a5dcf7');if(p.hp<=0)return die('Kälte')}}
   // Lava
@@ -154,7 +154,7 @@ function malHai(X,e,ox,oy){const x=Math.round(e.x-ox),y=Math.round(e.y-oy);if(e.
 // Lichter, die nicht im festen Raster stehen: Floß beim Segeln, Lava, Leuchtturm
 function seeLichter(put,glu,d,ox,oy){const r=S.raft;if(r&&r.sail)for(const k in r.o){const o=O[OID[r.o[k].id]];if(!o||!o.lt)continue;const[a,b]=RK(k),x=r.px+a*16+8,y=r.py+b*16+4;put(x,y,o.lt[0],o.lt[1],d);glu.push([x,y,o.lt[0]*.5,o.lt[1],.3*d])}
   if(r&&anDeck())put(flossX()+8,flossY(),58,'#ffb055',.7*d);
-  if(!Z.meer)return;const x0=Math.max(0,ox>>4),x1=Math.min(159,ox+REN.vw>>4),y0=Math.max(0,oy>>4),y1=Math.min(159,oy+REN.vh>>4);for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(Z.g[y*160+x]===G.LAVA&&(x+y*2)%3===0){const q=.75+Math.sin(REN.t*2+x*3+y)*.2;put(x*16+8,y*16+8,34,'#ff7a2e',q*d);glu.push([x*16+8,y*16+8,24,'#ff5a1e',.26*q])}
+  if(!Z.meer)return;const x0=Math.max(0,ox>>4),x1=Math.min(Z.w-1,ox+REN.vw>>4),y0=Math.max(0,oy>>4),y1=Math.min(Z.h-1,oy+REN.vh>>4);for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(Z.g[y*Z.w+x]===G.LAVA&&(x+y*2)%3===0){const q=.75+Math.sin(REN.t*2+x*3+y)*.2;put(x*16+8,y*16+8,34,'#ff7a2e',q*d);glu.push([x*16+8,y*16+8,24,'#ff5a1e',.26*q])}
   if(S.turm&&S.turm.an){const p=Z.poi[3],X=p.x*16+8,Y=p.y*16-86;put(X,Y,120,'#ffe9b0',d);glu.push([X,Y,46,'#ffe9b0',.7])}}
 function malStrahl(X,ox,oy){if(!Z.meer||!S.turm||!S.turm.an||night<.2)return;const p=Z.poi[3],x=p.x*16+8-ox,y=p.y*16-86-oy;if(hyp(x-REN.vw/2,y-REN.vh/2)>1000)return;X.save();X.globalCompositeOperation='lighter';for(const o of[0,Math.PI]){const a=REN.t*.5+o;for(const[w,q]of[[.11,.1],[.05,.12]]){X.globalAlpha=q*night;X.fillStyle='#ffe9b0';X.beginPath();X.moveTo(x,y);X.lineTo(x+Math.cos(a-w)*900,y+Math.sin(a-w)*900);X.lineTo(x+Math.cos(a+w)*900,y+Math.sin(a+w)*900);X.fill()}}X.restore()}
 function malWetter(X,ox,oy){if(!Z.meer||S.in)return;const vw=REN.vw,vh=REN.vh,t=REN.t,p=Z.poi[1],v=Z.poi[2],n=clamp(1.9-hyp(p.x*16-P.x,p.y*16-P.y)/(p.r*16),0,1),a=clamp(1.7-hyp(v.x*16-P.x,v.y*16-P.y)/(v.r*16),0,1);

@@ -12,5 +12,5 @@ await p.evaluate(()=>weg());await tod(1);ok('zwei: anderer wählbar',await p.eva
 await p.evaluate(()=>{weg();setObj(bA,0)});await tod(0);ok('gemerkter ist weg: anderer zählt',await p.evaluate(()=>ist(bB)));
 await p.evaluate(()=>weg());await tod(-1);ok('Strand wählbar',await p.evaluate(()=>hyp(P.x-S.over.sx,P.y-S.over.sy)<60));
 await p.evaluate(()=>{delete P.sb;P.bed=null;weg()});await tod(0);ok('alter Stand: Bett wird gefunden',await p.evaluate(()=>ist(bB)));
-await p.evaluate(()=>{weg();die('Test')});ok('Neuladen im Todesbild: wacht am Bett',await p.evaluate(()=>{const q=unpackState(SAVE.cur);return hyp(q.p.x/T-.5-bB%160,q.p.y/T-.5-(bB/160|0))<2.2&&q.p.sb.length>0}));
+await p.evaluate(()=>{weg();die('Test')});ok('Neuladen im Todesbild: wacht am Bett',await p.evaluate(()=>{const q=unpackState(SAVE.cur);return hyp(q.p.x/T-.5-bB%S.over.w,q.p.y/T-.5-(bB/S.over.w|0))<2.2&&q.p.sb.length>0}));
 ok('keine Fehler',!F.length,F);await b.close();s.close();process.exit(0)})()

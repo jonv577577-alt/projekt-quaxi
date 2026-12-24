@@ -8,6 +8,8 @@ const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').h
  // Gegner direkt vor der Nase
  feld(L,{pistole:6});let e=spawn('schlurf',P.x+20,P.y);e.hp=e.max=9999;let k0=kg();druck();t('Gegner direkt davor: schießt',kg()===k0-1&&P.shot===1,[k0-kg(),P.held]);
  feld(L,{pistole:0});e=spawn('schlurf',P.x+20,P.y);e.hp=e.max=9999;e.stun=99;lauf(1);NLAD=null;P.held=null;druck();t('leeres Magazin vor Gegner: lädt nur nach',NLAD&&NLAD.id==='pistole'&&P.held===null&&e.hp===9999);druck();t('  beim Laden kein Schlag',e.hp===9999&&P.held===null&&weapon().id==='pistole');lauf(200);t('  danach geladen und bereit',!NLAD&&magDa(weapon())>0,magText(weapon()));
+ feld([]);add('granate',3);t('Granaten landen nicht von selbst in der Leiste',P.inv.slice(0,5).every(e=>!e)&&cnt('granate')===3);useItem(P.inv.findIndex(Boolean));t('  ausgewählt: in der Leiste und in der Hand',P.sel<5&&wurfDa()?.i==='granate');
+ feld(L,{pistole:6});e=spawn('schlurf',P.x+200,P.y+9);e.hp=e.max=9999;druck();t('Kugel fliegt in Blickrichtung, nicht zum Gegner daneben',Math.abs(SH[0].vy/SH[0].vx)<.03,SH[0].vy/SH[0].vx);
  feld(L,{pistole:6});Z.o[idx(81,84)]=OID.oak;k0=kg();druck();t('Baum direkt davor: schießt statt zu hacken',kg()===k0-1&&!(Z.hp[idx(81,84)]<O[OID.oak].hp)&&P.shot===1);
  feld(L,{pistole:6});k0=kg();druck();t('freies Feld: schießt',kg()===k0-1);
  feld([['pistole'],['machete'],null,null,null,['kugel',1]],{pistole:1});druck();t('letzte Kugel: Pistole bleibt in der Hand',kg()===0&&P.sel===0&&weapon().id==='pistole');e=spawn('schlurf',P.x+20,P.y);e.hp=e.max=9999;druck();t('  ohne Munition klickt sie nur',e.hp===9999&&SH.length<=1&&weapon().id==='pistole',SH.length);

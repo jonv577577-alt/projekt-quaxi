@@ -25,7 +25,8 @@ const GRA={L:[],an:0,z:0,V:15,G:13,
    if(wurfDa()){if(!GRA.darf())return;if(!GRA.an){GRA.an=1;GRA.z=0;SND.fx('ui')}return}
    const id=GRA.waffe();if(!id||schwimmt())return a0();const w=weapon();if(cnt(w.am)<=0)return GRA.klick(w);if(laedt(w))return;
    const n1=nearestMob,h1=harvestTarget,f=w.gr?GRA.punkt(w.rg):{x:P.x+Math.cos(EGO.yaw)*w.rg,y:P.y+Math.sin(EGO.yaw)*w.rg,z:S.fz,hp:1,max:1,m:{r:0,big:0}};
-   nearestMob=(r,see)=>see?n1(r,see)||f:null;harvestTarget=()=>-1;try{return a0()}finally{nearestMob=n1;harvestTarget=h1}};
+   // Die Kugel fliegt genau in Blickrichtung, nichts zieht sie zum Gegner. Vom Gegner bleibt nur Stockwerk und (bei Granaten) die Entfernung
+   nearestMob=(r,see)=>{if(!see)return null;const e=n1(r,see);if(!e||e===PHBZ())return e||f;const d=w.gr?Math.max(24,hyp(e.x-P.x,e.y-P.y)):w.rg;f.x=P.x+Math.cos(EGO.yaw)*d;f.y=P.y+Math.sin(EGO.yaw)*d;f.z=e.z;if(ZIEL.e===e)ZIEL.e=f;return f};harvestTarget=()=>-1;try{return a0()}finally{nearestMob=n1;harvestTarget=h1}};
  const u0=update;update=function(dt){u0(dt);if(S&&P===S.p)GRA.takt(dt)};
  const e0=enter;enter=function(...a){GRA.L=[];GRA.an=0;return e0.apply(this,a)};
  const g0=EGO.geist;EGO.geist=function(...a){const r=g0.apply(this,a);for(const g of GRA.L){const D=dingM(IC[g.k]?g.k:'granate');this.rein(this.topf('d:'+g.k,D.g,D.s,{max:8}),this.dreh(g.ru?g.a:g.t*11,g.x/T,g.h+.02,g.y/T,.4))}return r}}

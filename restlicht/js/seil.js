@@ -6,7 +6,7 @@ ob('seilm',{n:'Seilmast',so:1,inn:4,hp:260,bd:{holz:14,stoff:4,metall:2},st:1,d:
 BUILDS.push('seilm');{const g=BGRUPPEN.find(g=>g[0]==='Haus');if(g)g[1].push('seilm')}
 const SEIL={l:[],m:[],t:0,an:null,s:null};
 const seilH=(m,n,q)=>{const l=hyp(m.x-n.x,m.y-n.y);return lerp(m.f,n.f,q)*EH+SEILM-Math.sin(q*Math.PI)*Math.min(.45,l*.011)};
-function seilMasten(){const r=[];if(!S||S.wo||!S.over)return r;const id=OID.seilm;[S.over,...(S.ups||[])].forEach((z,f)=>{for(let i=z.o.indexOf(id);i>=0;i=z.o.indexOf(id,i+1))r.push({f,i,x:i%z.w+.5,y:(i/z.w|0)+.5})});return r}
+function seilMasten(){const r=[];if(!S||S.wo||!S.over)return r;const id=OID.seilm;[S.over,...(S.ups||[])].forEach((z,f)=>{for(const i of besL(z).filter(i=>z.o[i]===id).sort((a,b)=>a-b))r.push({f,i,x:i%z.w+.5,y:(i/z.w|0)+.5})});return r}
 // Passt ein hängender Mensch überall unter dem Seil durch?
 function seilFrei(m,n){const l=hyp(m.x-n.x,m.y-n.y),Zs=[S.over,...(S.ups||[])];for(const e of[m,n]){const u=Zs[e.f+1];if(u&&u.g[e.i]!==G.VOID)return'Über dem Mast ist ein Stockwerk im Weg'}
   for(let s=.9;s<l-.9;s+=.4){const q=s/l,x=lerp(m.x,n.x,q)|0,y=lerp(m.y,n.y,q)|0,h=seilH(m,n,q),u=h-SEILF+.1;for(let f=0;f<Zs.length;f++){const z=Zs[f],i=y*z.w+x,o=O[z.o[i]],b=f*EH;if(f&&z.g[i]!==G.VOID&&b>u&&b-.2<h)return'Ein Stockwerk ist im Weg';if(!o||!o.so)continue;const t=b+(o.hoch?3.3:o.tl==='axe'&&!o.st&&o.big?5.6:o.wall||o.win||o.use==='door'||o.big?EH:1.3);if(t>u&&b<h)return o.tl==='axe'&&!o.st?'Ein Baum ist im Weg':'Eine Wand ist im Weg'}}return''}

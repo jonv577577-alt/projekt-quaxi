@@ -3,10 +3,10 @@
 'use strict';
 const ANW=()=>{const b=S.st.built;return Math.min(4,(b.wall1||0)+(b.wall2||0)+(b.wall3||0))+Math.min(1,(b.door||0)+(b.door2||0))};
 const ANF=[null,
-  ['Folge dem Rauch',()=>[0,1],'Der weiße Pfeil zeigt dir den Weg'],
+  ['Folge dem Rauch',()=>[0,1],'Die Karte zeigt dir den Weg'],
   ['Öffne den Koffer im Lager',()=>[0,1],'Wer hier war, ist noch nicht lange weg'],
   ['Baue 4 Wände und eine Tür',()=>[ANW(),5],'Am besten um deinen Schlafsack herum'],
-  ['Entdecke 3 Orte in der Nähe',()=>[(S.st.orte||0)-(S.an.o??(S.st.orte||0)),3],'Folge dem Pfeil. Vor der Dunkelheit wieder daheim sein!'],
+  ['Entdecke 3 Orte in der Nähe',()=>[(S.st.orte||0)-(S.an.o??(S.st.orte||0)),3],'Schau auf die Karte. Vor der Dunkelheit wieder daheim sein!'],
   ['Überlebe die erste Nacht',()=>[S.st.dawn||0,1],'Ab Mitternacht kannst du im Schlafsack bis zum Morgen schlafen']];
 // Was oben links steht: solange die erste Nacht das Ziel ist, führt der erste Tag
 function anZiel(q){const a=S.an;return a&&a.s>0&&!S.wo&&!S.in&&q&&q[0].startsWith('Überlebe die erste')?ANF[a.s]||q:q}

@@ -16,7 +16,7 @@ function tuerMensch(e,i,dt){const o=O[Z.o[i]];if(!o||o.use!=='door')return 0;if(
   if(l&&l.k&&(e.ks||0)<S.play){e.ks=S.play+1.6;SND.fx(l.k==='key'?'lock':'beep');num(X,Y-22,l.k==='key'?'knackt das Schloss':'rät den Code','#ffcf5a')}
   if(e.kt>=n){e.kt=0;e.kn=-1;zuTun(o,i);if(raz&&!raz.tu){raz.tu=1;UI.big('Sie sind drin!',!l||!l.k?'Deine Tür hat kein Schloss':l.k==='key'?'Das Schlüsselschloss ist geknackt':'Dein Code war zu leicht: '+l.c)}}
   return 1}
-const offeneTuer=()=>{const b=basis();if(!b)return false;for(let i=0;i<Z.o.length;i++){const o=O[Z.o[i]];if(o&&o.use==='door'&&!sicher(i)&&hyp(i%Z.w-b.x,(i/Z.w|0)-b.y)<12)return true}return false};
+const offeneTuer=()=>{const b=basis();if(!b)return false;for(const i of besL(Z)){const o=O[Z.o[i]];if(o&&o.use==='door'&&!sicher(i)&&hyp(i%Z.w-b.x,(i/Z.w|0)-b.y)<12)return true}return false};
 // Türschließer
 let tzT=0;
 function tuerTakt(dt){if((tzT-=dt)>0)return;tzT=.4;if(S.in||!Z.lock)return;for(const k in Z.lock){const i=+k,o=O[Z.o[i]];if(!o||o.use!=='door'){delete Z.lock[k];continue}if(!Z.lock[k].z||!o.offen)continue;const X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+8;if(hyp(P.x-X,P.y-Y)<21||E.some(e=>e.z===S.fz&&hyp(e.x-X,e.y-Y)<15))continue;zuTun(o,i)}}

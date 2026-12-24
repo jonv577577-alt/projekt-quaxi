@@ -25,7 +25,7 @@ const palN=o=>!!o&&(o.hoch||PALM.includes(o.id)||istWd(o));
 function palForm(z,i){const W=z.w,x=i%W,n=k=>palN(O[z.o[k]]);return[x<W-1&&n(i+1),x>0&&n(i-1),n(i+W),n(i-W)]}
 const palQuer=(z,i)=>{const[a,b,c,d]=palForm(z,i);return!a&&!b&&(c||d)};
 {const d0=EGO.ding;EGO.ding=function(o,z,i,x,y,y0,d,neu,f){if(S.in||!PALM.includes(o.id)&&o.id!=='stachb')return d0.call(this,o,z,i,x,y,y0,d,neu,f);
-  const pq=this.pops&&this.pops.get(f*1e6+i);if(pq!=null)y0+=(1-pq)*(1-pq)*.5;const wob=WOB[i]?Math.sin(WOB[i]*60)*.03:0,rein=(k,q,a)=>this.rein(this.topf('pl:'+k,q.g,q.s,{st:1,max:64}),this.dreh(a+wob,x+.5,y0,y+.5));
+  const pq=this.pops&&this.pops.get(f*1e8+i);if(pq!=null)y0+=(1-pq)*(1-pq)*.5;const wob=WOB[i]?Math.sin(WOB[i]*60)*.03:0,rein=(k,q,a)=>this.rein(this.topf('pl:'+k,q.g,q.s,{st:1,max:64}),this.dreh(a+wob,x+.5,y0,y+.5));
   if(o.id==='stachb'){const n=j=>{const p=O[z.o[j]];return p&&(p.id==='stachb'||palN(p))},a=!(n(i-1)||n(i+1))&&(n(i-z.w)||n(i+z.w))?-Math.PI/2:0;(this.teile(o.id,0)||[]).forEach((q,k)=>rein(o.id+k,q,a));return}
   if(o.use==='door'){const a=palQuer(z,i)?-Math.PI/2:0;(this.teile(o.id,0)||[]).forEach((q,k)=>rein(o.id+k,q,a));return}
   let F=palForm(z,i);if(!F.some(Boolean))F=[1,1,0,0];const W=[[0,'o'],[0,'w'],[-Math.PI/2,'o'],[-Math.PI/2,'w']],ecke=!(F[0]&&F[1]&&!F[2]&&!F[3]||F[2]&&F[3]&&!F[0]&&!F[1]);
