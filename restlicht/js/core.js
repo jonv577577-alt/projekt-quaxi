@@ -60,7 +60,7 @@ const I={
   blutaxt:{n:'Blutaxt',r:3,k:'wep',dmg:59,cd:.5,rg:27,kb:170,leech:3,d:'Vom Koloss. Jeder Treffer heilt dich ein wenig.'},
   gewehr:{n:'Jagdgewehr',r:2,k:'gun',dmg:78,cd:1.05,rg:340,am:'kugel',sp:620,pierce:1,d:'Sehr weit, sehr stark. Durchschlägt mehrere Gegner.'},
   mp:{n:'Ratterbüchse',r:2,k:'gun',dmg:16,cd:.13,rg:175,am:'kugel',sp:440,spr:.16,d:'Schießt rasend schnell. Frisst Kugeln.'},
-  bogen:{n:'Bogen',k:'gun',dmg:19,cd:.62,rg:190,am:'pfeil',sp:260,d:'Leise. Braucht Pfeile.'},
+  bogen:{n:'Bogen',k:'gun',dmg:19,cd:.62,rg:190,am:'pfeil',sp:260,d:'Halten spannt, Loslassen schießt. Leise, braucht Pfeile.'},
   pistole:{n:'Rohrpistole',r:1,k:'gun',dmg:30,cd:.48,rg:205,am:'kugel',sp:420,d:'Selbst gebaut. Braucht Kugeln.'},
   werfer:{n:'Granatwerfer',r:3,k:'gun',gr:1,dmg:120,cd:1.15,rg:190,am:'granate',sp:500,d:'Verschießt Granaten weit und genau. Halte Abstand zum Einschlag!'},
   donner:{n:'Donnerbüchse',r:3,k:'gun',dmg:23,cd:.85,rg:105,am:'kugel',sp:380,pel:6,d:'Sechs Geschosse auf einmal.'},
