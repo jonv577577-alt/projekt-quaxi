@@ -144,7 +144,7 @@ mensch(k,x,y,z,ga,o){const wt=hyp(x-P.x/T,z-P.y/T)>(REN.spar?5:9)||!feinDa(k),F=
 richt:new WeakMap(),
 wend(e,dt){let r=this.richt.get(e);if(!r)this.richt.set(e,r={x:e.x,y:e.y,a:[Math.PI/2,-Math.PI/2,0,Math.PI][e.dir||0]??0});const dx=e.x-r.x,dy=e.y-r.y;let z=r.a;if(e.np)z=e.ri||0;else if(!e.gh&&(e.st==='chase'&&hyp(P.x-e.x,P.y-e.y)<70||e.wu>0))z=Math.atan2(P.y-e.y,P.x-e.x);else if(hyp(dx,dy)>.12)z=Math.atan2(dy,dx);r.x=e.x;r.y=e.y;let d=((z-r.a+Math.PI*3)%TAU)-Math.PI;r.a+=d*Math.min(1,dt*9);return r.a},
 tierM(k,f,px,dick){const K='tier'+k+f;return M3[K]||(M3[K]=(()=>{const c=ohneRand(CH[k][2][f]);return{g:relief(c,dick,px),s:stoff(glattT(feinB(c)),{at:.5})}})())},
-figur(e,dt,L){const k=e.k,s=CH[k];if(!s||e.gone)return;const x=e.x/T,z=e.y/T,d=hyp(e.x-P.x,e.y-P.y)/T;if(d>this.R)return;const y=(e.z||0)*EH+((e.hoch||0)/16)+(Z.lvl||e.z?0:this.bh(x,z)),a=this.wend(e,dt),c=e.fl>0?[3.2,1.1,1]:e.gift?[.7,1.3,.6]:null,m=e.m||{};
+figur(e,dt,L){const k=e.k,s=CH[k];if(!s||e.gone)return;const x=e.x/T,z=e.y/T,d=hyp(e.x-P.x,e.y-P.y)/T;if(d>this.R)return;const y=(e.z||0)*EH+((e.hoch||0)/16)+(Z.lvl||e.z?0:this.bh(x,z)),a=this.wend(e,dt),c=e.fl>0?[1.5,1.04,1]:e.gift?[.7,1.3,.6]:null,m=e.m||{};
   if(k==='hai'){VIEH.mal(this,k,x,-1.0+Math.sin(REN.t*2)*.08,z,Math.PI/2-a,{c});return}
   const h=s[0][0].height,mensch=h===39&&s[0]!==s[2]&&s[0][0]!==s[2][0]&&s[0][0].width===28,riese=!!RIESEN[k]||s[0][0].width===s[0][0].height&&s[0][0].width>=38&&s[0]!==s[2];
   if(mensch||riese||k==='kriech'){const zb=!m.mensch&&e.m&&mensch,wu=e.wu>0?1:0,A=REN.t*2.2+x*3;let o={an:e.an,geh:e.mv?1:0,c,s:riese?1:.98+(hash(e.x0||0,k.length,3)*.06),e};
