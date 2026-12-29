@@ -1,14 +1,22 @@
-diff --git a/h99t/tests/.gitignore b/h99t/tests/.gitignore
-deleted file mode 100644
-index e33609d..0000000
---- a/h99t/tests/.gitignore
-+++ /dev/null
-@@ -1 +0,0 @@
--*.png
-diff --git a/h99t/tests/alle.sh b/nt/tests/alle.sh
-index 40017bd..36f6023 100755
---- a/h99t/tests/alle.sh
-+++ b/nt/tests/alle.sh
+diff --git a/tt/a/abbau.js b/tt/b/abbau.js
+index c500718..c0d20a5 100644
+--- a/tt/a/abbau.js
++++ b/tt/b/abbau.js
+@@ -6,8 +6,8 @@ const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').h
+  let falsch=[],proSchlag=0;for(const id of['oak','pine','rock','ore'])for(const pw of[1,2,3.5,7,99])for(let k=0;k<4;k++){const i=finde(id,k);if(i<0)continue;const o0=O[Z.o[i]],soll=o0.dr.map(([q,a,b],n)=>[q,ernteMenge(i,n,a,b)]);P.inv.fill(null);DR.length=0;Z.hp[i]=undefined;delete Z.hp[i];let n=0,vor=0;while(O[Z.o[i]]===o0&&n<200){hitObj(i,o0,pw,0,0);n++;if(n===3&&pw===1)S=unpackState(SAVE.rec(S)),play(),paused=true;if(O[Z.o[i]]===o0)vor=cnt(soll[0][0])}if(pw===1&&vor)proSchlag++;for(const[q,m]of soll)if(cnt(q)!==m)falsch.push([id,pw,q,cnt(q),m]);setObj(i,id)}
+  t('Summe stimmt immer',!falsch.length,falsch.slice(0,4));t('Ertrag schon beim Schlagen',proSchlag>8,proSchlag);
+  // Treffpunkt
+- const i=finde('oak',2),o1=O[Z.o[i]];for(let y=-3;y<4;y++)for(let x=-3;x<4;x++)if(x||y)Z.o[i+y*Z.w+x]=0;P.x=(i%Z.w)*T+8;P.y=(i/Z.w|0)*T+30;P.inv[0]={i:'axt',q:1};EGO.yaw=-Math.PI/2;EGO.nick=0;REN.draw(1/60);const z=treffZiel();t('Baum im Blick',z&&z.i===i,z&&z.i);
+- if(z){const q=treffOrt(i,o1);const zielen=()=>{for(let n=0;n<40;n++){const q=treffOrt(i,o1),p=EGO.punkt(...q);if(!p)break;EGO.yaw+=(p[0]-innerWidth/2)*.0015;EGO.nick-=(p[1]-innerHeight/2)*.0015;REN.draw(1/60)}};zielen();delete Z.hp[i];const h=TREFF.h;hitObj(i,o1,1,0,0);t('Treffer zählt doppelt',o1.hp-Z.hp[i]===2,o1.hp-Z.hp[i]);t('Treffpunkt wandert',TREFF.h!==h&&TREFF.n===1);EGO.yaw+=.6;REN.draw(1/60);const v=Z.hp[i];hitObj(i,o1,1,0,0);t('daneben zählt einfach und beendet die Reihe',v-Z.hp[i]===1&&TREFF.n===0,[v-Z.hp[i],TREFF.n])}
++ const i=finde('oak',2),o1=O[Z.o[i]];for(let y=-3;y<4;y++)for(let x=-3;x<4;x++)if(x||y)Z.o[i+y*Z.w+x]=0;P.x=(i%Z.w)*T+8;P.y=(i/Z.w|0)*T+30;P.inv[0]={i:'axt',q:1};EGO.yaw=-Math.PI/2;EGO.nick=0;REN.draw(1/60);t('vor dem ersten Schlag kein Kreuz',!treffZiel());Z.hp[i]=o1.hp;REN.draw(1/60);const z=treffZiel();t('Baum im Blick',z&&z.i===i,z&&z.i);
++ if(z){const q=treffOrt(i,o1);const zielen=()=>{for(let n=0;n<40;n++){const q=treffOrt(i,o1),p=EGO.punkt(...q);if(!p)break;EGO.yaw+=(p[0]-innerWidth/2)*.0015;EGO.nick-=(p[1]-innerHeight/2)*.0015;REN.draw(1/60)}};zielen();Z.hp[i]=o1.hp;const h=TREFF.h;hitObj(i,o1,1,0,0);t('Treffer zählt doppelt',o1.hp-Z.hp[i]===2,o1.hp-Z.hp[i]);t('Treffpunkt wandert',TREFF.h!==h&&TREFF.n===1);EGO.yaw+=.6;REN.draw(1/60);const v=Z.hp[i];hitObj(i,o1,1,0,0);t('daneben zählt einfach und beendet die Reihe',v-Z.hp[i]===1&&TREFF.n===0,[v-Z.hp[i],TREFF.n])}
+  t('Fels schrumpft',ernteGr(O[OID.rock],2)<ernteGr(O[OID.rock],14));
+  // Bauplan
+  for(let y=-6;y<7;y++)for(let x=-6;x<7;x++){const j=i+y*Z.w+x;Z.o[j]=0;Z.g[j]=G.GRASS}P.x=(i%Z.w)*T+8;P.y=(i/Z.w|0)*T+8;P.inv.fill(null);P.inv[6]={i:'holz',q:99};E.length=0;EGO.nick=-.4;EGO.yaw=0;EGO.neu=1;paused=false;UI.dirty=1;return o});for(const r of R)T(...r);
+diff --git a/tt/a/alle.sh b/tt/b/alle.sh
+index 40017bd..7240f49 100755
+--- a/tt/a/alle.sh
++++ b/tt/b/alle.sh
 @@ -1,14 +1,14 @@
  #!/bin/bash
  # Alle Tests in Gruppen: tests/alle.sh <Ordner der alten Fassung>. Meldet nur Auffälliges und Zeitüberschreitungen.
@@ -22,26 +30,65 @@ index 40017bd..36f6023 100755
  case ${2:-a} in
 -a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
 -b) gruppe "affe 8901 1024" "affe 8902 1025" "affe 8905 907 mine" "affe 8906 682 tief" "tplay 8903 1703" tuer; gruppe "meer 8904 683" inseln tweb; gruppe "freunde mit" "freunde gegen" server leitung schuetze wegpunkt heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung;;
-+a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
++a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe faellen techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
 +b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung;;
  c1) gruppe endg finger schwung knoepfe; gruppe ego; gruppe sim3 ev tboss tperf;;
  c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
  s) gruppe tsave strom technik leben etagen;;
-diff --git a/nt/tests/feindbasis.js b/nt/tests/feindbasis.js
+diff --git a/tt/a/dach.js b/tt/b/dach.js
+index 7438010..e0d597d 100644
+--- a/tt/a/dach.js
++++ b/tt/b/dach.js
+@@ -1,7 +1,7 @@
+ // Dächer über eigenen Räumen, Schleichen, Tarnanzug. OUT=Ordner für Bilder
+ const {chromium,devices}=require('playwright'),srv=require('./srv'),PO=8915,OUT=process.env.OUT||'/tmp/';
+ (async()=>{const s=srv(PO),b=await chromium.launch();let err=0;const auf=async q=>{const c=await b.newContext({...devices['iPhone 13'+(q?' landscape':'')],deviceScaleFactor:2,serviceWorkers:'block'});const p=await c.newPage();p.on('pageerror',e=>{if(err++<4)console.log('BAD FEHLER',e.stack.slice(0,600))});await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.click('#go');await p.evaluate(()=>{UI.death=()=>{};spawner=()=>{};
+- window.neu=t=>{dead=false;S=newState(4242);S.t=t;S.lagD=S.airD=S.razN=S.fsN=99;S.we={mN:99,hD:4,wD:5};play();paused=true;S.bew=1;P.inv.fill(null);P.hp=100;E=[];TEL=[]};
++ window.neu=t=>{dead=false;S=newState(4242);S.t=t;S.fbaN=99;S.lagD=S.airD=S.razN=S.fsN=99;S.we={mN:99,hD:4,wD:5};play();paused=true;S.bew=1;P.inv.fill(null);P.hp=100;E=[];TEL=[]};
+  // Haus mit linker oberer Ecke x,y
+  window.haus=(x,y,w,h,m='wall1',t='door',extra=[])=>{for(let b=-3;b<h+4;b++)for(let a=-2;a<w+2;a++){const i=idx(x+a,y+b);Z.o[i]=0;if(Z.g[i]===G.WATER)Z.g[i]=G.GRASS}for(let b=0;b<h;b++)for(let a=0;a<w;a++){const i=idx(x+a,y+b);(S.fl=S.fl||{})[i]=Z.g[i];Z.g[i]=G.WOOD;if(a===0||b===0||a===w-1||b===h-1)Z.o[i]=OID[b===h-1&&a===(w>>1)?t:m]}for(const[a,b,k]of extra)Z.o[idx(x+a,y+b)]=OID[k];setObj(idx(x,y),m);Z.bes=null;REN.ch.clear();drT=0;return idx(x+(w>>1),y+h-1)};
+  window.lauf=(s,f)=>{for(let n=0;n<s*60&&!dead;n++){hitstop=0;P.food=P.water=90;f&&f(n);update(1/60)}}});return p};
+diff --git a/tt/b/faellen.js b/tt/b/faellen.js
 new file mode 100644
-index 0000000..5bb5652
+index 0000000..f980ee5
 --- /dev/null
-+++ b/nt/tests/feindbasis.js
++++ b/tt/b/faellen.js
+@@ -0,0 +1,20 @@
++// Baum fällen und Schießen: Schlag zählt beim Auftreffen, Kreuz sofort am neuen Platz, Stamm kippt weg vom Spieler, Kegel und Kugelflug
++process.env.EGO='1';const{chromium,devices}=require('playwright'),srv=require('./srv'),OUT=process.env.OUT||'/tmp/';(async()=>{const s=srv(8970),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1,serviceWorkers:'block'}),p=await c.newPage();let bad=0;const T=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x))};p.on('pageerror',e=>T('Seitenfehler',0,e.stack.slice(0,300)));await p.goto('http://localhost:8970/');await p.waitForFunction(()=>!$('go').disabled);await p.tap('#go');await p.waitForTimeout(1500);
++const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').hidden=true;spawner=()=>{};S=newState(1111);S.an={s:9};S.bew=1;S.t=1.42;play();paused=true;E.length=0;
++ window.feld=(id,X=80)=>{const Y=84;for(let y=-12;y<=12;y++)for(let x=-12;x<=12;x++){const i=idx(X+x,Y+y);Z.o[i]=0;delete Z.hp[i];Z.g[i]=G.GRASS}setObj(idx(X,Y),id);P.x=X*T+8;P.y=(Y+1)*T+14;P.inv.fill(null);P.inv[0]={i:'eaxt',q:1};P.sel=0;P.cd=0;EGO.yaw=-Math.PI/2;EGO.nick=-.1;REN.reset();EGO.frisch();for(let k=0;k<30;k++)REN.draw(1/60);return idx(X,Y)};
++ window.lauf=(s,f)=>{for(let n=0;n<s*60;n++){hitstop=LUPE=0;P.stam=100;P.food=P.water=90;f&&f(n);update(1/60)}};
++ window.ziel=()=>{const k=SKR.ist;if(!k)return 0;for(let n=0;n<60;n++){const q=EGO.punkt(k.p[0]*T,k.p[2]*T,k.p[1]);if(!q)return 0;EGO.yaw+=(q[0]-innerWidth/2)*.0014;EGO.nick-=(q[1]-innerHeight/2)*.0014;REN.draw(1/600)}return 1};
++ for(const[id,X]of[['oak',80],['oak',83],['oak',86],['pine',80],['pine',84],['dead',80]]){const i=feld(id,X),O1=O[Z.o[i]];t(id+': noch kein Kreuz',!SKR.ist);act();t(id+': Klinge ist noch unterwegs',Z.hp[i]==null);let n=0;while(Z.hp[i]==null&&n++<40)update(1/60);t(id+': Treffer nach 0,1 bis 0,2 s',n>=6&&n<=13,n);
++  // Kreuz erscheint im selben Bild
++  let q=performance.now();REN.draw(1/60);q=performance.now()-q;let k=SKR.ist;t(id+': Kreuz sofort da',!!k&&k.i===i);const z0=performance.now();for(let r=0;r<5;r++)SKR.form(i,O1);t(id+': Kreuz kostet unter 12 ms',(performance.now()-z0)/5<12,+((performance.now()-z0)/5).toFixed(1));
++  // Das Kreuz muss auf dem Stamm liegen, so wie er wirklich gemalt wird: Strahl gegen das gedrehte Modell
++  if(k){const x=i%Z.w,y=i/Z.w|0,G=FAEL.stamm(EGO.teile(id,dingV(O1,x,y),0)).g.clone(),s9=.86+hash(x,y,33)*.34,M=EGO.dreh(-hash(x,y,31)*TAU,x+.5+(hash(x,y,7)*5-2)/16,EGO.bh(x+.5+(hash(x,y,7)*5-2)/16,y+.5),y+.5,s9).clone();G.applyMatrix4(M);const A=k.m.geometry.attributes.position.array,I9=k.m.geometry.index.array,cx=-Math.cos(k.a),cz=-Math.sin(k.a);let mx=0,fehl=0;for(const j of new Set(I9)){const d=SKR.strahl(G,A[j*3]-cx,A[j*3+1],A[j*3+2]-cz,cx,0,cz);if(d>1e8)fehl++;else mx=Math.max(mx,Math.abs(d-1))}t(id+': Kreuz liegt auf der gemalten Rinde',mx<.05&&fehl<4,[+mx.toFixed(3),fehl])}
++  if(k){t(id+': Kreuz anzielbar',ziel());P.cd=0;const h=Z.hp[i],m=k.m;act();lauf(.3);t(id+': gutes Kreuz zählt doppelt',Math.abs(h-(Z.hp[i]??0)-2*toolFor('axe').pw)<.01||Z.hp[i]==null,[h,Z.hp[i],toolFor('axe').pw]);if(Z.hp[i]!=null){REN.draw(1/60);t(id+': Kreuz gewandert',SKR.ist&&SKR.ist.m!==m)}}
++  Z.hp[i]=.5;P.cd=0;act();lauf(.25);t(id+': gefällt',!Z.o[i]&&FAEL.L.length===1);const f=FAEL.L[0];if(!f)continue;const w=Math.cos(f.w-Math.atan2(f.pz-P.y/T,f.px-P.x/T));t(id+': fällt vom Spieler weg',w>.7,+w.toFixed(2));let u=0;while(!f.ru&&u++<900)update(1/60);t(id+': Fall dauert 1,8 bis 5 s',u>100&&u<310,+(u/60).toFixed(2));t(id+': liegt flach',f.th>1.2,+f.th.toFixed(2));t(id+': Stumpf steht',FAEL.St.length>0);lauf(9);t(id+': Stamm ist weg',!FAEL.L.length)}
++ // Schießen
++ feld(0);const schuss=(w,n,m)=>{P.inv.fill(null);P.inv[0]={i:w,q:1};P.inv[1]={i:'kugel',q:900};P.sel=0;P.mg={};EGO.yaw=0;EGO.nick=0;ZIELN.on=m?1:0;ZIELN.q=m?1:0;KUG.bl=0;RUE.n=RUE.y=0;let g=0;const A=[];for(let k=0;k<n;k++){SH=[];P.cd=0;P.mg={};NLAD=null;ZIELN.q=m?1:0;KUG.bl=0;act();for(const s of SH)A.push(Math.hypot(Math.atan2(s.vy,s.vx),Math.atan(s.tn)))}ZIELN.on=0;ZIELN.q=0;return A.sort((a,b)=>a-b)[A.length*.9|0]};
++ for(const w of['pistole','mp','karab','gewehr']){const h=schuss(w,40,0),z=schuss(w,40,1);t(w+': Zielen viel genauer als Hüfte',z<h*.3&&z<.01,[+h.toFixed(4),+z.toFixed(4)])}
++ for(const[w,m]of[['pistole',20],['karab',40],['gewehr',60]]){let tr=0,zeit=0;for(let k=0;k<20;k++){E.length=0;SH=[];P.x=40*T;P.y=84*T;if(!k)for(let x=38;x<110;x++)for(let y=80;y<89;y++){Z.o[idx(x,y)]=0;Z.g[idx(x,y)]=G.GRASS}const e=spawn('schlurf',P.x+m*T,P.y);e.m={...e.m,sp:0};e.stun=99;e.hp=e.max=9999;P.inv.fill(null);P.inv[0]={i:w,q:1};P.inv[1]={i:'kugel',q:90};P.sel=0;P.mg={};P.cd=0;NLAD=null;EGO.yaw=0;REN.draw(1/600);EGO.nick=-Math.atan2(ZON.auge()-ZON.mass(e).b-1.1,m);ZIELN.on=1;ZIELN.q=1;KUG.bl=0;RUE.n=RUE.y=0;act();ZIELN.on=0;let n=0;while(e.hp>9998.9&&n++<40)update(1/60);if(n<40){tr++;zeit+=n/60}}t(w+' trifft auf '+m+' m beim Zielen',tr>=17,[tr,+(zeit/Math.max(1,tr)).toFixed(3)]);E.length=0}
++ return o});for(const r of R)T(...r);
++if(process.env.BILD)for(const id of['oak','pine']){await p.evaluate(id=>{ZIELN.q=0;window.I9=feld(id);S.t=1.42;act();lauf(.3);REN.draw(1/60);paused=true},id);await p.waitForTimeout(2500);await p.screenshot({path:OUT+'fa_'+id+'0.png'});await p.evaluate(()=>{Z.hp[I9]=.5;P.cd=0;act();lauf(.22)});let k=1;for(const n of[.8,.9,.5,1.5]){await p.evaluate(n=>{lauf(n);EGO.nick=-.02;REN.draw(1/60)},n);await p.waitForTimeout(400);await p.screenshot({path:OUT+'fa_'+id+(k++)+'.png'})}}
++console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
+diff --git a/tt/b/feindbasis.js b/tt/b/feindbasis.js
+new file mode 100644
+index 0000000..9837626
+--- /dev/null
++++ b/tt/b/feindbasis.js
 @@ -0,0 +1,21 @@
 +// Fremde Basis: Bau, Schlösser, kein Fremdeigentum in eigenen Listen, Schrank sprengen, übernehmen, räumen. Dazu Baugebiet. BILD=1 OUT=Ordner
 +process.env.EGO='1';process.env.QUER='1';const{chromium,devices}=require('playwright'),srv=require('./srv'),OUT=process.env.OUT||'';(async()=>{const s=srv(8968),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let bad=0;const T_=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,k||x===undefined?'':JSON.stringify(x))};
 +const c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>T_('Seitenfehler',0,e.stack.slice(0,500)));await p.goto('http://localhost:8968/');await p.waitForFunction(()=>!$('go').disabled);await p.tap('#go');await p.waitForTimeout(1200);
-+const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').hidden=true;spawner=()=>{};paused=true;S.fbN=0;
++const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').hidden=true;spawner=()=>{};paused=true;S.fbaN=0;
 + const lauf=n=>{paused=false;for(let i=0;i<n;i++){P.food=P.water=90;P.hp=100;update(1/60)}paused=true};
 + // Jeder Grundriss: Von außen kommt man durch Türen überall hin
 + for(const[j,pl]of FBP.entries()){const L=pl.join('');t('Plan '+j+' ist 9×9',pl.length===9&&pl.every(r=>r.length===9));let q=[...L].map((k,i)=>k==='D'&&(i<9||i>71||i%9===0||i%9===8)?i:-1).filter(i=>i>=0);const s=new Set(q);for(const i of q)for(const d of[1,-1,9,-9]){const k=i+d;if(k<0||k>80||s.has(k)||L[k]==='W'||Math.abs(k%9-i%9)>1)continue;s.add(k);q.push(k)}t('Plan '+j+' erreichbar, Schrank und Kisten da',[...L].every((k,i)=>k==='W'||s.has(i))&&L.split('C').length===2&&L.split('K').length>2)}
-+ let f=null;for(let n=0;n<6;n++){S.st.fbas=n;f=fbBau();t('Basis '+n+' gebaut',f);if(!f)continue;t('  Beute und Schrank gefüllt',f.k.every(i=>Z.box[i]&&Z.box[i].length)&&Z.box[f.ci].length,f.k.map(i=>Z.box[i]));const vor=[...new Map([...f.alt].reverse().map(a=>[a[0],[a[0],a[1],a[2]]])).values()];if(n<5){fbWeg();t('  spurlos abgebaut',!S.fb&&vor.every(([i,g,o])=>Z.g[i]===g&&(O[Z.o[i]]?.id||0)===(o||0)),vor.filter(([i,g,o])=>Z.g[i]!==g||(O[Z.o[i]]?.id||0)!==(o||0)).slice(0,3))}}
-+ fbWeg();S.st.fbas=1;f=fbBau();t('Speichern und Laden',(()=>{const q=JSON.parse(JSON.stringify(f));return q.alt.length===f.alt.length&&q.ci===f.ci})());
++ S.fb={hecht:[2,61]};let f=null;for(let n=0;n<6;n++){S.st.fbraid=n;f=fbBau();t('Basis '+n+' gebaut',f);if(!f)continue;t('  Beute und Schrank gefüllt',f.k.every(i=>Z.box[i]&&Z.box[i].length)&&Z.box[f.ci].length,f.k.map(i=>Z.box[i]));const vor=[...new Map([...f.alt].reverse().map(a=>[a[0],[a[0],a[1],a[2]]])).values()];if(n<5){fbWeg();t('  spurlos abgebaut',!S.fba&&vor.every(([i,g,o])=>Z.g[i]===g&&(O[Z.o[i]]?.id||0)===(o||0)),vor.filter(([i,g,o])=>Z.g[i]!==g||(O[Z.o[i]]?.id||0)!==(o||0)).slice(0,3))}}
++ fbWeg();S.st.fbraid=1;f=fbBau();t('Speichern und Laden',(()=>{const q=JSON.parse(JSON.stringify(f));return q.alt.length===f.alt.length&&q.ci===f.ci})());
 + t('Fremder Schrank zählt nicht als eigener',!schraenke().length);t('Fremde Basis ist nicht mein Zuhause',!basis()||hyp(basis().x-f.x,basis().y-f.y)>10);
 + const D=f.alt.find(a=>/tuer|door/.test(a[3]||''));t('Tür bleibt zu',fbTuer(D[0])&&!O[Z.o[D[0]]].offen);t('Alarm nach dem Rütteln',f.al===1);
 + P.x=(f.x)*T+8;P.y=(f.y+8)*T+8;f.al=0;lauf(120);t('Wachen stehen da',E.some(e=>e.fbw),E.map(e=>e.k));t('entdeckt und auf der Karte',f.g&&REN.goals().some(g=>g.n==='Fremde Basis'));E.length=0;
@@ -49,16 +96,31 @@ index 0000000..5bb5652
 + const zz=zerfallen(1,()=>0);t('Zerfall lässt sie in Ruhe',!f.alt.some(a=>Z.hp[a[0]]!=null));
 + // Mit C4 bis zum Schrank
 + const X=f.ci%Z.w*T+8,Y=(f.ci/Z.w|0)*T+8;SPG.bum('c4',X,Y,.8,0,f.ci);lauf(90);t('C4 zerstört den Schrank',f.tc===1,O[Z.o[f.ci]]?.id);t('Knall gibt Alarm',f.al===1);
-+ build={id:'wall1',tx:f.x,ty:f.y+7};g=ghost();t('Danach darf man bauen',g&&g.ok,g);build=null;const hin=f.alt.find(a=>!a[3]&&Z.g[a[0]]===G.WOOD&&!Z.o[a[0]])[0];setObj(hin,'wschr');Z.box[hin]=[{i:'holz',q:50},{i:'stein',q:50},{i:'schrott',q:50}];lauf(90);t('Eigener Schrank übernimmt die Basis',!S.fb&&S.st.fbmein===1);t('Wände stehen noch und sind meine',schraenke().length===1&&Object.keys(wsKosten(schraenke()[0])).length>0,wsKosten(schraenke()[0]||{x:0,y:0}));lauf(200);t('Im bezahlten Gebiet taucht nichts auf',wsGeb(f.x,f.y));
++ {const j=idx(f.x,f.y+7);if(!fbEig(j,Z)&&Z.o[j])setObj(j,0);Z.g[j]=G.GRASS;P.x=f.x*T+8;P.y=(f.y+9)*T+8;E.length=0}build={id:'wall1',tx:f.x,ty:f.y+7};g=ghost();t('Danach darf man bauen',g&&g.ok,g);build=null;const hin=f.alt.find(a=>!a[3]&&Z.g[a[0]]===G.WOOD&&!Z.o[a[0]])[0];setObj(hin,'wschr');Z.box[hin]=[{i:'holz',q:50},{i:'stein',q:50},{i:'schrott',q:50}];lauf(90);t('Eigener Schrank übernimmt die Basis',!S.fba&&S.st.fbmein===1);t('Wände stehen noch und sind meine',schraenke().length===1&&Object.keys(wsKosten(schraenke()[0])).length>0,wsKosten(schraenke()[0]||{x:0,y:0}));lauf(200);t('Im bezahlten Gebiet taucht nichts auf',wsGeb(f.x,f.y));
 + t('Unterhalt für HQ-Metall',(()=>{const w=schraenke()[0],i=idx(w.x+7,w.y+7),v=Z.o[i];Z.o[i]=OID.wall4;const r=wsKosten(w).hqm>0;Z.o[i]=v;return r})());
-+ S.st.fbas=2;S.fbN=0;P.x+=0;f=fbBau();return o});for(const r of R)T_(...r);
-+if(process.env.BILD){for(const[n,a,q]of[['a',9,1],['b',14,.6]]){await p.evaluate(([a,q])=>{const f=S.fb;S.t=1.45;P.x=(f.x+a*Math.cos(q))*T;P.y=(f.y+a*Math.sin(q))*T;EGO.yaw=q+Math.PI;EGO.nick=-.02;EGO.neu=1;spawner=()=>{};paused=false;P.inv0=99;if(a>12)UI.startBuild('wall1')},[a,q]);await p.waitForTimeout(12000);await p.evaluate(()=>{P.hp=100});await p.screenshot({path:OUT+'fb_'+n+'.png'})}}
++ S.st.fbraid=2;S.fbaN=0;f=fbBau();t('Angelbuch bleibt unberührt',JSON.stringify(S.fb)==='{"hecht":[2,61]}',S.fb);return o});for(const r of R)T_(...r);
++if(process.env.BILD){for(const[n,a,q]of[['a',9,1],['b',14,.6]]){await p.evaluate(([a,q])=>{const f=S.fba;S.t=1.45;P.x=(f.x+a*Math.cos(q))*T;P.y=(f.y+a*Math.sin(q))*T;EGO.yaw=q+Math.PI;EGO.nick=-.02;EGO.neu=1;spawner=()=>{};paused=false;P.inv0=99;if(a>12)UI.startBuild('wall1')},[a,q]);await p.waitForTimeout(12000);await p.evaluate(()=>{P.hp=100});await p.screenshot({path:OUT+'fb_'+n+'.png'})}}
 +console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
-diff --git a/nt/tests/raid.js b/nt/tests/raid.js
+diff --git a/tt/a/leben.js b/tt/b/leben.js
+index 5a4ca9f..fe2ea69 100644
+--- a/tt/a/leben.js
++++ b/tt/b/leben.js
+@@ -11,8 +11,8 @@ await ev('Wasser',()=>{const o={};neu();
+  let k=0;for(let i=0;i<200;i++){P.krank=0;P.water=10;interact();if(P.krank>0)k++}o['krank bei 200× roh trinken']=k;
+  P.krank=90;P.water=80;P.food=80;const w=P.water;lauf(20);o['krank kostet mehr Wasser']=w-P.water>5;P.inv[0]={i:'tee',q:1};useItem(0);o['Tee heilt']=P.krank===0;return o});
+ await ev('Blutung',()=>{const o={};neu();let n=0;for(let i=0;i<400;i++){P.hp=100;P.inv0=0;P.blut=0;hurt(9,P.x+9,P.y,'ein Schlurfer');if(P.blut>0)n++}o['blutet bei 400 Treffern']=n;P.hp=100;P.blut=26;P.inv0=0;lauf(5);o['verliert Leben']=P.hp<97;P.hp=100;P.inv[0]={i:'verband',q:2};useItem(0);o['Verband stoppt auch bei vollem Leben']=P.blut===0&&P.inv[0].q===1;P.blut=26;P.hp=100;lauf(30);o['hört von selbst auf, Leben']=Math.round(P.hp);return o});
+-await ev('Wand',()=>{const o={};neu();const X=80,Y=80;for(let y=-4;y<5;y++)for(let x=-4;x<5;x++)Z.o[idx(X+x,Y+y)]=0;hin(X,Y+1);setObj(idx(X,Y),'wall1');P.ang=-1.57;add('stein',60,1);add('holz',60,1);add('schrott',60,1);add('metall',60,1);UI.hud();o['Knopf sichtbar']=!$('fix').hidden;o.Knopf=$('fix').textContent;
+- Z.hp[idx(X,Y)]=200;UI.hud();o['beschädigt: zuerst Reparieren']=$('fix').textContent.startsWith('Reparieren');IN.fix=true;IN.fixN=1;lauf(4);o['gehalten: repariert, nicht verstärkt']=Z.o[idx(X,Y)]===OID.wall1&&Z.hp[idx(X,Y)]===undefined;IN.fix=true;IN.fixN=1;lauf(.1);o['Tippen: Steinwand']=Z.o[idx(X,Y)]===OID.wall2;IN.fix=true;IN.fixN=1;lauf(.1);o['noch mal: Metallwand']=Z.o[idx(X,Y)]===OID.wall3;UI.hud();o['danach kein Knopf']=$('fix').hidden;return o});
++await ev('Wand',()=>{const o={};neu();const X=80,Y=80;for(let y=-4;y<5;y++)for(let x=-4;x<5;x++)Z.o[idx(X+x,Y+y)]=0;hin(X,Y+1);setObj(idx(X,Y),'wall1');P.ang=-1.57;add('stein',60,1);add('holz',60,1);add('schrott',60,1);add('metall',60,1);UI.hud();o['Knopf sichtbar']=!$('fix').hidden;
++ Z.hp[idx(X,Y)]=200;UI.hud();o['beschädigt: zuerst Reparieren']=$('fix').textContent.startsWith('Reparieren');IN.fix=true;IN.fixN=1;lauf(4);o['gehalten: repariert, nicht verstärkt']=Z.o[idx(X,Y)]===OID.wall1&&Z.hp[idx(X,Y)]===undefined;IN.fix=true;IN.fixN=1;lauf(.1);o['Tippen: Steinwand']=Z.o[idx(X,Y)]===OID.wall2;IN.fix=true;IN.fixN=1;lauf(.1);o['noch mal: Metallwand']=Z.o[idx(X,Y)]===OID.wall3;UI.hud();o['danach HQ-Metall angeboten']=!$('fix').hidden&&/^Verstärken/.test($('fix').textContent);add('hqm',20,1);IN.fix=true;IN.fixN=1;lauf(.1);o['HQ-Wand']=stufeB(Z,idx(X,Y))===4;UI.hud();o['dann kein Knopf mehr']=$('fix').hidden;return o});
+ await p.evaluate(()=>{const X=80,Y=80;for(let x=-3;x<4;x++)setObj(idx(X+x,Y),x<0?'wall1':x<2?'wall2':'wall3');setObj(idx(X-2,Y+2),'beet');setObj(idx(X-1,Y+2),'beetw');setObj(idx(X-2,Y+3),'beetr');setObj(idx(X+2,Y+2),'tonne');setObj(idx(X+3,Y+2),'tonnev');hin(X-1,Y+1);P.ang=-1.57;S.hund={wild:0,hp:60};P.blut=9;P.krank=20;P.hp=80;REN.first=1;REN.snap=1;E=[];paused=false});await shot('basis');
+ await ev('Beet und Tonne',()=>{const o={};paused=true;P.blut=P.krank=0;const i=idx(78,82);hin(78,83);setObj(idx(78,83),0);setObj(idx(79,82),0);Z.box={};add('beere',4,1);const c=context();o.Knopf=c?.t;beetTun(i,O[OID.beet]);o.gesät=Z.o[i]===OID.beetw;let t=0;wachsS=S.t;for(;t<6&&Z.o[i]!==OID.beetr;t+=.05){S.t+=.05;wachsen()}o['reif nach Tagen']=+t.toFixed(2);beetTun(i,O[OID.beetr]);o.Mais=cnt('mais')>1;const j=idx(82,82);t=0;for(;t<6&&Z.o[j]!==OID.tonnev;t+=.05){S.t+=.05;wachsen()}o['Tonne voll nach Tagen']=+t.toFixed(2);add('flasche',5,1);const w=cnt('wasser');tonneTun(j,O[OID.tonnev]);o['4 Flaschen sauber']=cnt('wasser')===w+4&&Z.o[j]===OID.tonne;return o});
+ await ev('Hund',()=>{const o={};neu();lauf(.1);o['wartet am Hof']=!!S.hund?.wild;P.x=S.hund.x+14;P.y=S.hund.y;unstick(P,4);lauf(.2);o.Knopf=context()?.t;interact();o['ohne Futter bleibt wild']=S.hund.wild===1;add('fleisch',1,1);interact();o.zahm=!S.hund.wild;
+diff --git a/tt/b/raid.js b/tt/b/raid.js
 new file mode 100644
 index 0000000..bf42f3d
 --- /dev/null
-+++ b/nt/tests/raid.js
++++ b/tt/b/raid.js
 @@ -0,0 +1,39 @@
 +// Raiden: C4, Sprengsatz, Raketen, Sprengmunition; Trefferzahlen wie in Rust. OUT=Ordner für Bilder, BILD=1 nur Bilder
 +process.env.EGO='1';process.env.QUER='1';const {chromium,devices}=require('playwright'),srv=require('./srv'),PO=+(process.env.PO||9373),OUT=process.env.OUT||'';(async()=>{const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let bad=0;const T=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x))};
@@ -99,11 +161,22 @@ index 0000000..bf42f3d
 + await st('ra3',`P.x=78*T;P.sel=2;EGO.yaw=0;delete S.spl`);
 + await p.evaluate(()=>{P.cd=0;act()});await p.waitForTimeout(180);await p.screenshot({path:OUT+'ra4.png'});for(let k=0;k<5;k++){await p.waitForTimeout(120);await p.screenshot({path:OUT+'ra5'+k+'.png'})}}
 +console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
-diff --git a/nt/tests/stufen.js b/nt/tests/stufen.js
+diff --git a/tt/a/schwung.js b/tt/b/schwung.js
+index ab06f32..47dbcbf 100644
+--- a/tt/a/schwung.js
++++ b/tt/b/schwung.js
+@@ -15,5 +15,5 @@ wiese();P.inv.fill(null);P.sel=0;lauf(150);o['leere Hand nicht im Bild']=!EGO.ha
+ wiese();const h0=S.st.built.wall1||0;P.inv.fill(null);add('holz',120);UI.startBuild('wall1');hutTippen();lauf(8);o['Hütte zeigt Plan']=!!HUT&&HUT.gut.length===15&&!!HUT.tuer;hutTippen();o['Hütte steht']=(S.st.built.wall1||0)-h0===15&&objAt(tx(P.x)+2,tx(P.y))?.use==='door';const hz=cnt('holz');lauf(8);bauZurueck();o['Zurück nimmt die ganze Hütte weg']=!objAt(tx(P.x)+2,tx(P.y))&&!objAt(tx(P.x)-2,tx(P.y))&&cnt('holz')>hz;UI.endBuild();
+ wiese();P.inv.fill(null);add('holz',20);UI.startBuild('wall1');hutTippen();hutTippen();o['Zu wenig Holz: nichts gebaut, nichts bezahlt']=cnt('holz')===20&&!objAt(tx(P.x)-2,tx(P.y));UI.endBuild();
+ // Jede Schusswaffe: schießen, nachladen
+-for(const w of Object.keys(I).filter(k=>I[k].k==='gun')){wiese();P.inv.fill(null);add(w,1);add(I[w].am,60);P.sel=0;P.mg={};const e=spawn('schlurf',P.x+70,P.y);e.m={...e.m,sp:0,dmg:0};e.hp=e.max=9999;lauf(200,()=>{P.hp=100;act()});o[w+' trifft']=e.hp<9999;o[w+' Bildwerte endlich']=[SCH.z,SCH.p,SCH.c,EGO.ha.position.x,EGO.ha.position.y,EGO.ha.rotation.x].every(v=>Number.isFinite(v)&&Math.abs(v)<4)}
++for(const w of Object.keys(I).filter(k=>I[k].k==='gun')){wiese();EGO.nick=0;P.inv.fill(null);add(w,1);add(I[w].am,60);P.sel=0;P.mg={};const e=spawn('schlurf',P.x+70,P.y);e.m={...e.m,sp:0,dmg:0};e.hp=e.max=9999;lauf(200,()=>{P.hp=100;act()});o[w+' trifft']=e.hp<9999;o[w+' Bildwerte endlich']=[SCH.z,SCH.p,SCH.c,EGO.ha.position.x,EGO.ha.position.y,EGO.ha.rotation.x].every(v=>Number.isFinite(v)&&Math.abs(v)<4)}
+ return o});for(const k in q)ok(k,q[k]);await b.close();s.close();console.log(bad?'FEHLER '+bad:'ALLES OK')})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,500));process.exit(1)})
+diff --git a/tt/b/stufen.js b/tt/b/stufen.js
 new file mode 100644
 index 0000000..b67ce37
 --- /dev/null
-+++ b/nt/tests/stufen.js
++++ b/tt/b/stufen.js
 @@ -0,0 +1,13 @@
 +// Ausbaustufen: Wand, Fenster, Treppe, halbe Wand und Boden bis HQ-Metall, bleibt nach Laden, Hammer hebt das ganze Haus. OUT=Ordner für Bilder
 +let bad=0;const T=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,k?'':JSON.stringify(x))};
@@ -118,11 +191,11 @@ index 0000000..b67ce37
 + await p.evaluate(()=>{UI.startBuild('x');EGO.nick=-.35;const g=ghost();P.y-=2*T});await p.waitForTimeout(2500);await p.screenshot({path:(process.env.OUT||'')+'st2.png'});await p.evaluate(()=>{hamTun('ganz')});await p.waitForTimeout(800);await p.screenshot({path:(process.env.OUT||'')+'st3.png'});
 + const h=await p.evaluate(()=>{const v=hamFeld();if(!v)return null;const vor=stufHaus(Z,v.i).map(([i,b])=>stufeB(Z,i,b));hamTun('u3');const l=stufHaus(Z,v.i).map(([i,b])=>stufeB(Z,i,b));return{vor,l}});T('Hammer hebt alles auf mindestens Stufe 3',h&&h.l.length>1&&h.l.every(v=>v>=3),h);
 +console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
-diff --git a/nt/tests/techbaum.js b/nt/tests/techbaum.js
+diff --git a/tt/b/techbaum.js b/tt/b/techbaum.js
 new file mode 100644
 index 0000000..417fa56
 --- /dev/null
-+++ b/nt/tests/techbaum.js
++++ b/tt/b/techbaum.js
 @@ -0,0 +1,19 @@
 +// Techtree: Preise, Reihenfolge, Werkbänke, Muster zerlegen, alte Stände bleiben frei, Bedienung quer. OUT=Ordner für Bilder
 +process.env.EGO='1';process.env.QUER='1';const{chromium,devices}=require('playwright'),srv=require('./srv'),OUT=process.env.OUT||'';(async()=>{const s=srv(8967),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let bad=0;const T=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,k||x===undefined?'':JSON.stringify(x))};
@@ -143,10 +216,10 @@ index 0000000..417fa56
 +for(const t of[2,3]){await p.tap(`[data-a="tbt:${t}"]`);await p.waitForTimeout(300);await p.screenshot({path:OUT+`tb${t}.png`});T('Baum '+t+' passt in die Breite',await p.evaluate(()=>{const b=$('sheet').querySelector('.tb');return document.documentElement.scrollWidth<=innerWidth&&b.clientHeight>120}))}
 +await p.tap('[data-a="close"]');await p.evaluate(()=>UI.open('craft',4));await p.waitForTimeout(300);await p.screenshot({path:OUT+'tb4.png'});await p.tap('[data-a="tbauf"]');T('Weg aus der Liste',await p.evaluate(()=>UI.p==='tech'));await p.evaluate(()=>{UI.close();EGO.nick=-.3;EGO.yaw=0;EGO.neu=1});await p.waitForTimeout(+process.env.WART||4000);await p.screenshot({path:OUT+'tb5.png'});
 +console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
-diff --git a/h99t/tests/technik.js b/nt/tests/technik.js
+diff --git a/tt/a/technik.js b/tt/b/technik.js
 index 11a16f7..220b5ff 100644
---- a/h99t/tests/technik.js
-+++ b/nt/tests/technik.js
+--- a/tt/a/technik.js
++++ b/tt/b/technik.js
 @@ -12,7 +12,7 @@ await ev('Alter Stand',()=>{const o={};neu(77);const z=S.over;const q=kw();
   const a=S.over.o.slice();S=unpackState({v:1,d:packState(S)});play();paused=true;o['nach Laden unverändert, nur einmal gebaut']=S.over.o.every((v,i)=>v===a[i])&&S.over.poi.filter(p=>p.k==='kraft').length===1;S.q=Q.length;S.qv=14;return o});
  await ev('Ofen',()=>{const o={};neu();const X=80,Y=80;for(let y=-3;y<4;y++)for(let x=-3;x<4;x++)Z.o[idx(X+x,Y+y)]=0;hin(X,Y+1);const i=idx(X,Y);setObj(i,'ofen');Z.box[i]=[];P.inv.fill(null);add('erz',30,1);add('holz',20,1);UI.open('box',i);UI.act('stash');o['Erz und Holz drin']=cnt('erz')===0&&Z.box[i].length===2;UI.close();lauf(26);const m=Z.box[i].find(q=>q.i==='metall');o['nach 26 s']=m?.q;o['brennt sichtbar']=Z.o[i]===OID.ofena;lauf(100);o['Holz alle: 20 Metall, 10 Erz übrig']=Z.box[i].find(q=>q.i==='metall')?.q===20&&Z.box[i].find(q=>q.i==='erz')?.q===10;o['geht aus']=Z.o[i]===OID.ofen;
@@ -156,10 +229,10 @@ index 11a16f7..220b5ff 100644
  await ev('Verwerter',()=>{const o={};neu();P.inv.fill(null);let gewinn=[];for(const r of REC){if(!['wep','gun','tool','arm'].includes(I[r.o].k))continue;const w=wert(r.o);for(const k in w)if(w[k]>(r.c[k]||0)&&!KEINWERT.includes(r.o)&&!(k==='schrott'&&w[k]<=2))gewinn.push(r.o+' '+k)}o['kein Gewinn durch Bauen und Zerlegen']=gewinn.length===0;o.g=gewinn;add('panzer',1,1);UI.open('verw');UI.act('verw:'+P.inv.findIndex(Boolean));o['Panzer zerlegt']=cnt('panzer')===0&&cnt('schrott')>0;UI.close();return o});
  await ev('Strahlung',()=>{const o={};const zeit=(arm)=>{neu();const q=kw();P.arm=arm;hin(q.x-1,q.y+5);P.hp=100;let t=0;while(!dead&&t<300){P.food=P.water=90;E=[];P.inv0=9;P.cold=0;lauf(1);t++}const r=t;dead=false;return r};o['Sekunden bis zum Tod ohne Anzug']=zeit(null);o['mit Schutzanzug (300 = überlebt)']=zeit('schutz');neu();P.rad=80;P.inv.fill(null);P.inv[0]={i:'jod',q:1};P.hp=100;P.food=P.water=100;useItem(0);o['Jod wirkt auch bei vollem Leben']=P.rad===20&&!P.inv[0];return o});
  await ev('Tresor',()=>{const o={};neu();const q=kw(),i=Z.o.indexOf(OID.stahlt),x=i%S.over.w,y=i/S.over.w|0;P.inv.fill(null);P.arm='schutz';hin(x,y+1);P.ang=-1.57;const c=context();o.Knopf=c&&c.t;interact();o['ohne Sprengsatz zu']=Z.o[i]===OID.stahlt;add('spreng',1,1);interact();o['Zündschnur']=TEL.some(t=>t.tr);hin(x+3,y+9);lauf(4);o['offen']=Z.o[i]===OID.stahlo;o['überlebt mit Abstand']=!dead;hin(x,y+1);openBox(i,O[Z.o[i]]);o.Beute=Z.box[i].map(e=>e.i+' '+e.q);UI.close();
-diff --git a/h99t/tests/tweb.js b/nt/tests/tweb.js
+diff --git a/tt/a/tweb.js b/tt/b/tweb.js
 index 5652827..f42f6ba 100644
---- a/h99t/tests/tweb.js
-+++ b/nt/tests/tweb.js
+--- a/tt/a/tweb.js
++++ b/tt/b/tweb.js
 @@ -7,5 +7,5 @@ const[c2,q]=await mk(1);await q.goto(url);await rdy(q);ok('Homebildschirm: Weite
  await q.evaluate(()=>{add('schrott',40);SAVE.now(S)});await q.goto('about:blank');await q.goto(url);await rdy(q);await q.click('#go');ok('Symbol erneut geöffnet: neuer Fortschritt gewinnt',await q.evaluate(()=>cnt('schrott')===43));
  await q.evaluate(()=>UI.open('menu'));console.log('     Menü:',await q.textContent('#svl'));await q.evaluate(()=>UI.close());
@@ -167,3 +240,16 @@ index 5652827..f42f6ba 100644
 -ver='100';await q.evaluate(()=>{add('schrott',1);sessionStorage.clear()});await Promise.all([q.waitForNavigation({timeout:9000}),q.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')))]);await rdy(q);await q.waitForTimeout(2500);ok('Update kommt von selbst, Stand bleibt',await q.evaluate(()=>document.documentElement.dataset.v==='99'));await q.click('#go');ok('… mit Fortschritt',await q.evaluate(()=>cnt('schrott')===44));
 +ver='101';await q.evaluate(()=>{add('schrott',1);sessionStorage.clear()});await Promise.all([q.waitForNavigation({timeout:9000}),q.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')))]);await rdy(q);await q.waitForTimeout(2500);ok('Update kommt von selbst, Stand bleibt',await q.evaluate(()=>document.documentElement.dataset.v==='100'));await q.click('#go');ok('… mit Fortschritt',await q.evaluate(()=>cnt('schrott')===44));
  console.log(bad?bad+' Probleme':'ALLES OK');await b.close();s.close()})().catch(e=>{console.log(e.message);process.exit(1)})
+diff --git a/tt/a/zonen.js b/tt/b/zonen.js
+index b4f58c0..46c70d8 100644
+--- a/tt/a/zonen.js
++++ b/tt/b/zonen.js
+@@ -22,7 +22,7 @@ const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').h
+  S.t=1.4;t('zählt beim Unterhalt',vfTeil(O[OID.halbw]));t('mit dem Hammer zu Stein',(()=>{const i=idx(83,84);hamHeb(i);return O[Z.o[i]].id==='halbs'})());return o});
+ for(const[n,k,x]of R)T(n,k,x);
+ // Gesprühtes Kreuz: sitzt auf der Rinde, zählt dort, wandert nach dem Treffer. Schärfe wechseln ohne schwarzes Bild
+-await p.evaluate(()=>{feld();E.length=0;S.t=1.4;Z.o[idx(82,84)]=OID.oak;Z.o[idx(82,88)]=OID.pine;REN.reset();P.x=80*T+10;P.y=84*T+8;P.inv[0]={i:'axt',q:1};P.sel=0;EGO.yaw=0;EGO.nick=0;paused=false});/* Spielzeit statt Uhrzeit: langsame Rechner schaffen weniger Bilder */const T0=await p.evaluate(()=>REN.t);await p.waitForFunction(t=>SKR.ist&&SKR.ist.i===idx(82,84)||REN.t-t>2.5,T0,{timeout:60000});
++await p.evaluate(()=>{feld();E.length=0;S.t=1.4;Z.o[idx(82,84)]=OID.oak;Z.o[idx(82,88)]=OID.pine;REN.reset();P.x=80*T+10;P.y=84*T+8;P.inv[0]={i:'axt',q:1};P.sel=0;EGO.yaw=0;EGO.nick=0;/* Kreuz kommt mit dem ersten Schlag */Z.hp[idx(82,84)]=O[OID.oak].hp;Z.hp[idx(82,88)]=O[OID.pine].hp;paused=false});/* Spielzeit statt Uhrzeit: langsame Rechner schaffen weniger Bilder */const T0=await p.evaluate(()=>REN.t);await p.waitForFunction(t=>SKR.ist&&SKR.ist.i===idx(82,84)||REN.t-t>2.5,T0,{timeout:60000});
+ const K=await p.evaluate(async()=>{const o=[],w=async n=>{const t=REN.t,e=performance.now()+4e4;while(REN.t-t<n/1000&&performance.now()<e)await new Promise(r=>setTimeout(r,20))};const i=idx(82,84),k=SKR.ist;o.push(['Kreuz am Baum',!!k&&k.i===i]);if(!k)return o;const q=treffOrt(i,O[OID.oak]);o.push(['Treffpunkt liegt auf der Rinde',hyp(q[0]-(82*T+8),q[1]-(84*T+8))<14,q]);const d=hyp(q[0]-P.x,q[1]-P.y)/T;EGO.yaw=Math.atan2(q[1]-P.y,q[0]-P.x);EGO.nick=Math.atan2(q[2]-EGO.k.position.y,d);await w(300);o.push(['Zielen auf das Kreuz zählt',treffSitzt(i,O[OID.oak])]);const h=Z.hp[i]??O[OID.oak].hp;hitObj(i,O[OID.oak],1,82*T+8,84*T+8);o.push(['doppelter Schlag',h-Z.hp[i]===2,h-Z.hp[i]]);await w(400);o.push(['Kreuz wandert',SKR.ist&&SKR.ist!==k]);await w(1200);o.push(['altes Kreuz ist weg',SKR.L.length===1,SKR.L.length]);
+  let schwarz=0;const c=$('g3'),t=document.createElement('canvas');t.width=t.height=8;const X=t.getContext('2d',{willReadFrequently:true}),d0=EGO.draw;EGO.draw=function(...a){const r=d0.apply(this,a);X.drawImage(c,0,0,8,8);const v=X.getImageData(0,0,8,8).data;let m=0;for(let j=0;j<256;j+=4)m+=v[j]+v[j+1]+v[j+2];if(m<900)schwarz++;return r};const pr0=EGO.pr;for(const q9 of[.7,1.2,.9]){EGO.q=q9;EGO.gn=1;await w(350)}delete EGO.draw;EGO.draw=d0;o.push(['Schärfewechsel ohne schwarzes Bild',!schwarz&&EGO.pr!==pr0,[schwarz,pr0,EGO.pr]]);paused=true;return o});for(const[n,k,x]of K)T(n,k,x);
+ if(OUT){const B=async(n,f)=>{await p.evaluate(f);await p.waitForTimeout(900);await p.screenshot({path:OUT+n+'.png'})};
