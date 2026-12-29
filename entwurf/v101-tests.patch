@@ -1,0 +1,62 @@
+diff --git a/tt/b/bauteile.js b/tt/b/bauteile.js
+new file mode 100644
+index 0000000..01d22eb
+--- /dev/null
++++ b/tt/b/bauteile.js
+@@ -0,0 +1,20 @@
++// Weitere Bauteile: bauen, einsetzen, durchgehen oder nicht, durchschießen oder nicht, Läden, Speichern, Kosten je Bild. OUT=Ordner für Bilder
++process.env.EGO='1';const {chromium,devices}=require('playwright'),srv=require('./srv'),OUT=process.env.OUT||'',PO=8971;(async()=>{const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let bad=0;const T=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x))};
++const c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1.5,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>T('Seitenfehler',0,e.stack.slice(0,400)));await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.tap('#go');await p.waitForTimeout(1500);
++const R=await p.evaluate(()=>{$('vor').hidden=true;spawner=()=>{};const o=[],t=(n,k,x)=>o.push([n,!!k,x]),X=80,Y=84,W=()=>idx(X+3,Y);
++ window.feld=()=>{S=newState(1111);S.an={s:9};S.bew=1;S.heN=1;S.t=1.42;play();paused=true;E.length=0;for(let b=-12;b<13;b++)for(let a=-12;a<16;a++){const i=idx(X+a,Y+b);Z.o[i]=0;delete Z.hp[i];Z.g[i]=G.GRASS}REN.reset();P.inv.fill(null);P.x=X*T+8;P.y=Y*T+8;P.hp=100;SPR.h=0;EGO.yaw=0;EGO.nick=0;for(const k of['holz','stein','metall','hqm','teile','schrott'])add(k,300,1)};
++ window.setz=(id,x,y)=>{build={id,tx:x,ty:y};const g=ghost();if(g&&g.ok)doBuild();build=null;return g};
++ const lauf=(n)=>{paused=false;EGO.sy=-1;for(let i=0;i<n;i++){P.food=P.water=90;update(1/60)}EGO.sy=0;paused=true};
++ const reihe=id=>{feld();for(let y=-4;y<5;y++)if(y)setObj(idx(X+3,Y+y),'wall2');P.x=(X+1)*T+8;return setz(id,X+3,Y)};
++ for(const id of BTN){const g=reihe(id);t(id+' gebaut',g.ok&&O[Z.o[W()]].id===id,g.why);t('  hat Form und Symbol',EGO.teile(id,0).length&&pic(id)&&O[Z.o[W()]].d);
++  P.x=X*T+8;SPR.h=0;lauf(120);const durch=P.x>(X+4)*T;t('  '+(id==='rahmen'?'man geht hindurch':'man kommt nicht durch'),durch===(id==='rahmen'),(P.x/T-X).toFixed(1));
++  // Schuss durch das Bauteil
++  feld();for(let y=-4;y<5;y++)if(y)setObj(idx(X+3,Y+y),'wall2');setObj(W(),id);SH.length=0;E.length=0;P.inv[0]={i:'karab',q:1,m:30};P.sel=0;SH.push({x:X*T+8,y:Y*T+2,vx:900,vy:0,l:.2,dmg:5,me:1,z:0});let mx=0;paused=false;for(let k=0;k<30&&SH.length;k++){update(1/60);for(const s of SH)mx=Math.max(mx,s.x)}paused=true;const off=mx>(X+4)*T,soll=['rahmen','gittw','gittf','fscha'].includes(id);t('  Kugel '+(soll?'fliegt durch':'bleibt stecken'),off===soll,(mx/T-X).toFixed(1))}
++ let g=reihe('rahmen');P.x=(X+1)*T+8;for(const id of['gtor','btuer','gittw','glasw']){setObj(W(),'rahmen');g=setz(id,X+3,Y);t('in den Rahmen: '+id,g.ok&&O[Z.o[W()]].id===id,g.why||g.t)}
++ for(const id of['gittf','fscha','flade']){setObj(W(),'fenster');g=setz(id,X+3,Y);t('ins Fenster: '+id,g.ok&&O[Z.o[W()]].id===id,g.why||g.t)}
++ P.x=(X+2)*T;P.y=Y*T+8;Z.hp[W()]=200;const k0=context();t('Knopf für die Läden',k0&&k0.au==='laden'&&/auf/.test(k0.t),k0);autoTun('laden');t('  offen',O[Z.o[W()]].id==='fladeo'&&Z.hp[W()]===200);autoTun('laden');t('  wieder zu',O[Z.o[W()]].id==='flade');
++ S=unpackState(SAVE.rec(S));play();paused=true;t('gespeichert und geladen',O[Z.o[W()]].id==='flade');P.x=(X+1)*T+8;g=setz('x',X+3,Y);t('abreißen gibt Holz zurück',g.ok&&!Z.o[W()]);
++ reihe('gittw');let n=0;while(Z.o[W()]===OID.gittw&&n<9){SPG.schaden(Z,W(),'c4');n++}t('C4 sprengt die Gitterwand',n===1,n);
++ S.tbv=1;S.tp=0;S.bp={};t('Techtree: Gitter, Scharte und Panzerglas sind zu erforschen',!bauFrei('gittf')&&!bauFrei('fscha')&&!bauFrei('glasw')&&bauFrei('rahmen')&&bauFrei('gittw'));t('höchstens 255 Objektarten',O.length<=255,O.length);return o});for(const q of R)T(...q);
++if(OUT){for(const[k,yaw,px,py]of[['a',0,-1.5,0],['b',.5,0,-3]]){await p.evaluate(([yaw,px,py])=>{feld();for(let j=0;j<6;j++)setObj(idx(83,81+j),BTN[j]);setObj(idx(83,87),'fladeo');setObj(idx(83,80),'wall1');setObj(idx(83,88),'wall2');EGO.neu=1;P.x=(80.5+px)*T;P.y=(84.5+py)*T;EGO.yaw=yaw;EGO.nick=.03;paused=false;hitstop=1e9;EGO.tempo=()=>{};REN.spar=0;EGO.q=1;EGO.groesse()},[yaw,px,py]);await p.waitForTimeout(4500);await p.screenshot({path:OUT+'bt_'+k+'.png'});await p.evaluate(()=>{hitstop=0;paused=true})}}
++console.log(bad?bad+' PROBLEME':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})();
+diff --git a/tt/a/steg.js b/tt/b/steg.js
+index a73ba88..dbd9a58 100644
+--- a/tt/a/steg.js
++++ b/tt/b/steg.js
+@@ -5,9 +5,11 @@ const R=await p.evaluate(()=>{$('vor').hidden=true;spawner=()=>{};const o=[],t=(
+  window.CX=0;window.CY=0;window.see=()=>{S=newState(1111);S.an={s:9};S.bew=1;S.heN=1;S.t=1.42;play();paused=true;E.length=0;CX=80;CY=84;for(let b=-24;b<25;b++)for(let a=-14;a<45;a++){const i=idx(CX+a,CY+b);Z.o[i]=0;Z.g[i]=a<1?G.SAND:G.WATER}REN.reset();P.inv.fill(null);P.x=CX*T+8;P.y=CY*T+8;P.hp=100;addOnly('holz',300);addOnly('stein',50)};
+  window.setz=(id,x,y)=>{build={id,tx:x,ty:y};const g=ghost();if(g&&g.ok)doBuild();build=null;return g};
+  window.lauf=(n,yaw,f)=>{EGO.yaw=yaw;paused=false;EGO.sy=-1;for(let i=0;i<n;i++){P.food=P.water=90;update(1/60);f&&f()}EGO.sy=0;paused=true};
+- see();let g=setz('floor',CX+3,CY);t('mitten im Wasser ohne Anschluss geht es nicht',!g.ok&&/Ufer/.test(g.why),g.why);
++ see();let g=setz('floor',CX+3,CY);t('mitten im Wasser beginnen geht',g.ok&&g.steg&&Z.g[idx(CX+3,CY)]===G.WOOD,g.why);
++ see();P.x=(CX+20)*T+8;P.y=CY*T+8;g=setz('floor',CX+22,CY);t('weit draußen: schwimmendes Fundament',g.ok&&/Schwimmend/.test(g.t)&&stegTief(Z,idx(CX+22,CY)),g);t('nahe am Ufer: Pfähle',!stegTief(Z,idx(CX+3,CY)));P.x=(CX+20.5)*T;SPR.h=0;let hoch=0;lauf(120,0,()=>{if(P.x>=(CX+22)*T&&P.x<(CX+23)*T&&!wasserTiefe(P.x|0,P.y|0))hoch=1});t('  schwimmend erreicht und betreten',hoch&&P.hp>50,(P.x/T-CX).toFixed(1));P.x=(CX+22)*T+8;P.y=CY*T+8;g=setz('wall1',CX+22,CY);const g8=setz('floor',CX+23,CY);t('  dort weiterbauen',g8.ok&&setz('wall1',CX+23,CY).ok,g8.why);
++ see();
+  const h0=cnt('holz');g=setz('floor',CX+1,CY);t('erstes Feld am Ufer',g.ok&&g.steg&&Z.g[idx(CX+1,CY)]===G.WOOD&&S.fl[idx(CX+1,CY)]===G.WATER,g.t);t('  kostet 5 Holz',h0-cnt('holz')===5,h0-cnt('holz'));
+- let n=1;for(let k=2;k<20;k++){P.x=(CX+k-1)*T+8;const q=setz('floor',CX+k,CY);if(!q.ok){t('Ende im tiefen Wasser',/tief/.test(q.why),[n,q.why]);break}n++}t('Steg wird so lang wie erlaubt',n===STEGW,n);
++ let n=1;for(let k=2;k<20;k++){P.x=(CX+k-1)*T+8;if(setz('floor',CX+k,CY).ok)n++}t('Steg reicht bis über das tiefe Wasser',n===19,n);
+  P.x=CX*T+8;P.y=CY*T+8;SPR.h=0;let nass=0,hp=P.hp;lauf(150,0,()=>{if(P.x<(CX+6.6)*T)nass=Math.max(nass,wasserTiefe(P.x|0,P.y|0))});t('auf dem Steg laufen, ohne nass zu werden',P.x>(CX+5)*T&&!nass&&P.hp===hp,[(P.x/T-CX).toFixed(1),nass]);t('  Boden darunter bleibt Seegrund',EGO.hoehe(CX+4,CY)<-.5&&grundG(Z,idx(CX+3,CY))===G.WATER,EGO.hoehe(CX+4,CY));t('  Gegner finden den Weg',!solidAt((CX+3)*T+8,CY*T+8,1));
+  see();for(let y=-1;y<2;y++)for(let x=1;x<5;x++){P.x=(CX+Math.max(0,x-2))*T+8;setz('floor',CX+x,CY+y)}t('Fläche für ein Haus',[1,2,3,4].every(x=>[-1,0,1].every(y=>Z.g[idx(CX+x,CY+y)]===G.WOOD)));P.x=(CX+2)*T+8;P.y=CY*T+8;g=setz('wall1',CX+4,CY-1);t('Wand auf dem Steg',g.ok&&O[Z.o[idx(CX+4,CY-1)]].id==='wall1',g.why);g=setz('brunnenb',CX+3,CY+1);t('Brunnen auf dem Steg geht nicht',!g.ok,g.why);
+  S=unpackState(SAVE.rec(S));play();paused=true;t('gespeichert und geladen',Z.g[idx(CX+3,CY)]===G.WOOD&&grundG(Z,idx(CX+3,CY))===G.WATER&&O[Z.o[idx(CX+4,CY-1)]]?.id==='wall1');
+@@ -18,5 +20,5 @@ const R=await p.evaluate(()=>{$('vor').hidden=true;spawner=()=>{};const o=[],t=(
+  // Nichts in der Welt ist noch ein flaches Bild
+  const r0=relief;let hit=0;relief=function(...a){hit=1;return r0.apply(this,a)};const fl=[];for(let i=1;i<O.length;i++){const q=O[i];if(!q||['sperr','koffer','stasche'].includes(q.id))continue;hit=0;for(const k in M3)if(k.startsWith(q.id)&&/^\d*f?$/.test(k.slice(q.id.length)))delete M3[k];EGO.bauZ=0;try{EGO.teile(q.id,0)}catch(e){fl.push(q.id+' '+e.message)}if(hit)fl.push(q.id)}relief=r0;t('jedes Ding hat eine räumliche Form',!fl.length,fl);
+  t('Steine und Erz mit echtem Gestein',['rock','ore','titanerz','obsid'].every(k=>EGO.teile(k,0)[0].s.customProgramCacheKey().startsWith('fels3')));return o});for(const q of R)T(...q);
+-if(OUT){for(const[k,f]of[['steg',()=>{see();for(let x=1;x<7;x++){P.x=(CX+x-1)*T+8;setz('floor',CX+x,CY)}P.x=(CX-1)*T;P.y=(CY+2.6)*T;EGO.yaw=-.42;EGO.nick=-.16}],['haus',()=>{see();for(let y=-1;y<3;y++)for(let x=1;x<6;x++){P.x=(CX+Math.max(0,x-2))*T+8;setz('floor',CX+x,CY+y)}for(let y=-1;y<3;y++)for(let x=2;x<6;x++)if(x===2||x===5||y===-1||y===2)Z.o[idx(CX+x,CY+y)]=OID[x===2&&y===1?'door':x===4&&y===2?'fenster':'wall1'];dachRaeume();P.x=(CX-1.5)*T;P.y=(CY+5.5)*T;EGO.yaw=-.62;EGO.nick=-.05}],['geist',()=>{see();P.x=CX*T+8;P.y=CY*T+8;for(let x=1;x<3;x++)setz('floor',CX+x,CY);P.x=(CX+1)*T;build={id:'floor',tx:CX+3,ty:CY};EGO.yaw=0;EGO.nick=-.45}]]){await p.evaluate(f);await p.evaluate(()=>{paused=false;hitstop=1e9;EGO.tempo=()=>{};REN.spar=0;EGO.q=1;EGO.groesse()});await p.waitForTimeout(3500);await p.screenshot({path:OUT+'s_'+k+'.png'});await p.evaluate(()=>{hitstop=0;paused=true;build=null})}}
++if(OUT){for(const[k,f]of[['steg',()=>{see();for(let x=1;x<7;x++){P.x=(CX+x-1)*T+8;setz('floor',CX+x,CY)}P.x=(CX-1)*T;P.y=(CY+2.6)*T;EGO.yaw=-.42;EGO.nick=-.16}],['haus',()=>{see();for(let y=-1;y<3;y++)for(let x=1;x<6;x++){P.x=(CX+Math.max(0,x-2))*T+8;setz('floor',CX+x,CY+y)}for(let y=-1;y<3;y++)for(let x=2;x<6;x++)if(x===2||x===5||y===-1||y===2)Z.o[idx(CX+x,CY+y)]=OID[x===2&&y===1?'door':x===4&&y===2?'fenster':'wall1'];dachRaeume();P.x=(CX-1.5)*T;P.y=(CY+5.5)*T;EGO.yaw=-.62;EGO.nick=-.05}],['frei',()=>{see();P.x=(CX+20)*T+8;P.y=CY*T+8;for(let y=0;y<3;y++)for(let x=22;x<25;x++)setz('floor',CX+x,CY-1+y);P.x=(CX+19)*T;P.y=(CY+3)*T;EGO.yaw=-.5;EGO.nick=-.2}],['geist',()=>{see();P.x=CX*T+8;P.y=CY*T+8;for(let x=1;x<3;x++)setz('floor',CX+x,CY);P.x=(CX+1)*T;build={id:'floor',tx:CX+3,ty:CY};EGO.yaw=0;EGO.nick=-.45}]]){await p.evaluate(f);await p.evaluate(()=>{paused=false;hitstop=1e9;EGO.tempo=()=>{};REN.spar=0;EGO.q=1;EGO.groesse()});await p.waitForTimeout(3500);await p.screenshot({path:OUT+'s_'+k+'.png'});await p.evaluate(()=>{hitstop=0;paused=true;build=null})}}
+ console.log(bad?bad+' PROBLEME':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})();
+diff --git a/tt/a/tweb.js b/tt/b/tweb.js
+index f42f6ba..c026a43 100644
+--- a/tt/a/tweb.js
++++ b/tt/b/tweb.js
+@@ -7,5 +7,5 @@ const[c2,q]=await mk(1);await q.goto(url);await rdy(q);ok('Homebildschirm: Weite
+ await q.evaluate(()=>{add('schrott',40);SAVE.now(S)});await q.goto('about:blank');await q.goto(url);await rdy(q);await q.click('#go');ok('Symbol erneut geöffnet: neuer Fortschritt gewinnt',await q.evaluate(()=>cnt('schrott')===43));
+ await q.evaluate(()=>UI.open('menu'));console.log('     Menü:',await q.textContent('#svl'));await q.evaluate(()=>UI.close());
+ await q.waitForTimeout(1500);await c2.setOffline(true);await q.reload();await rdy(q);await q.click('#go');ok('Ohne Internet spielbar',await q.evaluate(()=>cnt('schrott')===43));await c2.setOffline(false);
+-ver='101';await q.evaluate(()=>{add('schrott',1);sessionStorage.clear()});await Promise.all([q.waitForNavigation({timeout:9000}),q.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')))]);await rdy(q);await q.waitForTimeout(2500);ok('Update kommt von selbst, Stand bleibt',await q.evaluate(()=>document.documentElement.dataset.v==='100'));await q.click('#go');ok('… mit Fortschritt',await q.evaluate(()=>cnt('schrott')===44));
++ver='102';await q.evaluate(()=>{add('schrott',1);sessionStorage.clear()});await Promise.all([q.waitForNavigation({timeout:9000}),q.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')))]);await rdy(q);await q.waitForTimeout(2500);ok('Update kommt von selbst, Stand bleibt',await q.evaluate(()=>document.documentElement.dataset.v==='101'));await q.click('#go');ok('… mit Fortschritt',await q.evaluate(()=>cnt('schrott')===44));
+ console.log(bad?bad+' Probleme':'ALLES OK');await b.close();s.close()})().catch(e=>{console.log(e.message);process.exit(1)})
