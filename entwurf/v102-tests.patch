@@ -10,6 +10,20 @@ diff -ruN '--exclude=*.png' n101/tests/alle.sh n102/tests/alle.sh
  c1) gruppe endg finger schwung knoepfe; gruppe ego; gruppe sim3 ev tboss tperf;;
  c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
  s) gruppe tsave strom technik leben etagen;;
+diff -ruN '--exclude=*.png' n101/tests/bosse.js n102/tests/bosse.js
+--- n101/tests/bosse.js	2026-12-29 23:26:13.874843487 +0000
++++ n102/tests/bosse.js	2026-12-30 03:46:01.039600354 +0000
+@@ -11,8 +11,8 @@
+       EGO.on=false;paused=false;e.next=99;e.bn=99;e.eg=99;e.cd=99;update(1/60);EGO.on=true;if(P.hp<h)w+=h-P.hp;P.hp=100;if(i%25===0)REN.draw(.05)}
+     paused=true;return{w:Math.round(w),rest:[TEL.length,BA.fl.length,BA.st.length,BA.ke?1:0,e.strahl||0,e.dreh>0?1:0,e.spg?1:0,e.hoch||0],nan:isNaN(e.x+e.y+P.x+P.y),lebt:e.hp>0}}});
+ await p.waitForFunction(()=>LEUTE3.da);
+-for(const[k,a,d]of[['boss','haken',80],['boss','wirbel',40],['koloss','fels',90],['koloss','sprung',90],['fuerst','regen',90],['fuerst','atem',70],['hueter','strahl',90],['brutm','netz',80],['brutm','saeure',68]]){const A=await p.evaluate(([k,a,d])=>lauf(k,a,0,d),[k,a,d]),B=await p.evaluate(([k,a,d])=>{const r=[0,1,2].map(()=>lauf(k,a,2,d));return{...r[0],w:Math.round(r.reduce((s,q)=>s+q.w,0)/3)}},[k,a,d]);
+-  if(a==='netz')ok(k+' '+a+': hält fest',await p.evaluate(()=>{BA.leer();BA.pfuetze(E[0],'netz',P.x,P.y,27,6);BA.welt(.01);const v=tempoK();BA.leer();BA.welt(.01);return v<tempoK()*.5}));else ok(k+' '+a+': trifft, wer stehen bleibt',A.w>0,A.w);
++for(const[k,a,d]of[['boss','haken',80],['boss','wirbel',40],['koloss','fels',90],['koloss','sprung',90],['fuerst','regen',90],['fuerst','atem',70],['hueter','strahl',90],['brutm','pranke',44],['brutm','geroell',68]]){const A=await p.evaluate(([k,a,d])=>lauf(k,a,0,d),[k,a,d]),B=await p.evaluate(([k,a,d])=>{const r=[0,1,2].map(()=>lauf(k,a,2,d));return{...r[0],w:Math.round(r.reduce((s,q)=>s+q.w,0)/3)}},[k,a,d]);
++  ok(k+' '+a+': trifft, wer stehen bleibt',A.w>0,A.w);
+   ok(k+' '+a+': Ausweichen lohnt sich',B.w<=A.w*.6+(a==='netz'?1:0),A.w+' gegen '+B.w);ok(k+' '+a+': danach aufgeräumt',!A.nan&&A.lebt&&A.rest.every(v=>!v),A.rest.join())}
+ const V=await p.evaluate(()=>{const o={};for(const k of['boss','koloss','fuerst','hueter']){E.length=0;TEL.length=0;BA.leer();S.t=NT;const e=spawn(k,P.x+70,P.y);const s=new Set(),alt={};for(const a of['haken','wirbel','fels','sprung','regen','atem','strahl']){alt[a]=BA[a];BA[a]=()=>s.add(a)}Z.lvl=k==='boss'||k==='hueter'?2:0;for(let i=0;i<12;i++){e.ket=0;BA.wahl(e,70)}Z.lvl=0;Object.assign(BA,alt);o[k]=[...s].join('+')}return o});
+ ok('jeder Boss nutzt seine Angriffe',V.boss==='haken+wirbel'&&V.koloss==='fels+sprung'&&V.fuerst==='regen+atem'&&V.hueter==='strahl',JSON.stringify(V));
 diff -ruN '--exclude=*.png' n101/tests/greifen.js n102/tests/greifen.js
 --- n101/tests/greifen.js	1970-01-01 00:00:00.000000000 +0000
 +++ n102/tests/greifen.js	2026-12-30 03:40:01.806616572 +0000
