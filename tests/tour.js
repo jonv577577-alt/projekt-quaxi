@@ -1,0 +1,11 @@
+// Losziehen, heimkommen, wegschließen: Rückmeldung, Bestwert, Tod, Speichern
+const {chromium}=require('playwright'),srv=require('./srv');(async()=>{const s=srv(9851),b=await chromium.launch(),p=await(await b.newContext({serviceWorkers:'block'})).newPage();let bad=0;const ok=(n,v)=>{if(!v)bad++;console.log((v?'ok   ':'BAD  ')+n)};p.on('pageerror',e=>{bad++;console.log('BAD Fehler '+e.message)});
+await p.goto('http://localhost:9851/');await p.waitForFunction(()=>!$('go').disabled);const r=await p.evaluate(()=>{$('go').click();S=newState(77);play();paused=true;const o={},L=[];UI.toast=t=>L.push(t);const letzt=()=>L.splice(0).join(' | '),tk=()=>{TOUR.t=0;TOUR.takt(.1)};
+ const x=tx(P.x),y=tx(P.y),bi=idx(x,y),ki=idx(x+1,y);setObj(bi,'bed');setObj(ki,'chest');P.bed=bi;P.bedz=0;P.bedw=0;Z.box[ki]=[];P.inv=P.inv.map(()=>null);add('holz',10,1);
+ const hx=P.x,hy=P.y;tk();o.daheim=!S.tour;P.x+=30*T;tk();o.los=!!S.tour;add('holz',20,1);add('stoff',4,1);S.play+=20;P.x=hx;tk();o.kurz=!S.tour&&!letzt();
+ const tour=n=>{P.x=hx+30*T;tk();S.play+=200;add('schrott',n,1);tk()};tour(12);letzt();S=unpackState({v:1,d:packState(S)});P=S.p||P;o.gesp=!!S.tour;P.x=hx+3*T;tk();o.zurueck=letzt();
+ UI.open('box',ki);const legen=k=>{P.inv.forEach((e,i)=>{if(e&&e.i===k&&UI.store(e))P.inv[i]=null})};legen('schrott');letzt();UI.close();o.sicher=letzt();o.fertig=!S.tour&&S.st.touren===1;
+ tour(30);P.x=hx;tk();letzt();UI.open('box',ki);legen('schrott');letzt();UI.close();o.best=letzt();
+ tour(400);o.viel=letzt();tk();o.einmal=letzt();P.inv0=0;die('Test');o.tod=!S.tour;return o});console.log(JSON.stringify(r));
+ok('zu Hause keine Tour',r.daheim);ok('weit weg beginnt sie',r.los);ok('kurzer Ausflug bleibt still',r.kurz);ok('übersteht Speichern',r.gesp);ok('Heimkommen nennt die Beute',r.zurueck.includes('12 Schrott')&&!r.zurueck.includes('Holz'));ok('Wegschließen zählt',r.sicher.startsWith('In Sicherheit: 12 Schrott')&&!r.sicher.includes('beste'));ok('Tour abgeschlossen',r.fertig);ok('Bestwert',r.best.includes('beste Tour'));ok('Warnung bei viel Beute, nur einmal',r.viel.includes('trägst viel')&&!r.einmal);ok('Tod beendet die Tour',r.tod);
+console.log(bad?bad+' Probleme':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()

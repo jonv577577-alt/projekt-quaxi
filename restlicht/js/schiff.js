@@ -40,7 +40,7 @@ const schRest=()=>{const c=S.sch,s=SCHIFF[c.n],l=[];if(!s)return l;for(const k i
 function schiffTun(k,v){const c=S.sch,s=SCHIFF[c.n];
   if(k==='sfa'){let n=0;for(const i in s.c){const q=Math.min(cnt(i),s.c[i]-(c.a[i]||0));if(q>0){take(i,q);c.a[i]=(c.a[i]||0)+q;n+=q}}if(n){SND.fx('build');xp(Math.min(12,Math.ceil(n/8)))}if(!schRest().length)return schiffStufe();if(!n){SND.fx('no');UI.toast('Du hast nichts Passendes dabei')}else UI.toast(n+' Teile verladen');SAVE.now(S)}
   if(k==='sfr'){if(c.r===dayNo()||c.n<1)return;c.r=dayNo();P.hp=100;P.food=Math.max(P.food,70);P.water=Math.max(P.water,70);P.blut=P.cold=P.nass=P.schT=0;P.stam=100;UI.close();UI.fade();SND.fx('heal');say('Du hast dich in der Kajüte ausgeruht');SAVE.now(S)}
-  if(k==='sff'){if(c.k===dayNo()||c.n<3)return;c.k=dayNo();UI.close();SND.fx('ziel');abwurf();SAVE.now(S)}
+  if(k==='sff'){if(c.k===dayNo()||c.n<3)return;c.k=dayNo();UI.close();SND.fx('ziel');EVG.ruf=1;abwurf();EVG.ruf=0;SAVE.now(S)}
   if(k==='sfw'){UI.close();return UI.open('craft',3)}
   if(k==='sfl'){const l=c.l||[];for(let i=l.length-1;i>=0;i--){l[i].q-=addOnly(l[i].i,l[i].q);if(!l[i].q)l.splice(i,1)}SND.fx('pick');if(l.length)UI.toast('Rucksack voll');SAVE.now(S)}
   if(k==='sfg'){const f=FAHRT[v];if(!f||c.f||c.n<6)return;if((c.l||[]).length)return UI.toast('Lade erst die Fracht aus');if(!can(FKOST)){SND.fx('no');return UI.toast('Dir fehlt '+fehltT(FKOST))}pay(FKOST);c.f={z:v,b:+(S.t+f.d).toFixed(3)};UI.close();schiffAus();SAVE.now(S)}

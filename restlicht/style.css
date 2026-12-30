@@ -213,3 +213,6 @@ body.knedit #hud{z-index:31;pointer-events:none}body.knedit #hud *{pointer-event
 /* Schmale Handys: Leiste rückt nach links, der Nachladeknopf bleibt frei */
 @media(orientation:landscape) and (max-height:560px) and (max-width:700px){#bot{transform:translateX(-62%)}}
 @media(orientation:landscape) and (max-height:560px) and (max-width:620px){#bot{transform:translateX(-73%);width:auto}}
+@media(orientation:landscape) and (max-height:560px){body:not(.flug) #jmp{right:calc(144px + var(--r0));bottom:calc(78px + var(--b))}body:not(.flug) #ziel,body:not(.flug) #werf{right:calc(142px + var(--r0));bottom:calc(141px + var(--b));width:54px;height:54px}body:not(.flug) #duk{right:calc(94px + var(--r0));bottom:calc(202px + var(--b))}body:not(.flug) #rol{right:calc(34px + var(--r0));bottom:calc(203px + var(--b));width:48px;height:48px}#wwx{bottom:calc(88px + var(--b));right:calc(92px + var(--r0))}}
+@media(orientation:landscape) and (max-height:560px){#fix{right:calc(156px + var(--r0));bottom:calc(204px + var(--b))}}
+@media(orientation:landscape) and (max-height:560px) and (max-width:760px){#heil{right:calc(206px + var(--r0));bottom:calc(138px + var(--b))}}
