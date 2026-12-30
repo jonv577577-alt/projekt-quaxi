@@ -1,12 +1,12 @@
 diff -ruN '--exclude=*.webp' n106/restlicht/index.html n107/restlicht/index.html
 --- n106/restlicht/index.html	2026-12-30 11:40:06.710073972 +0000
-+++ n107/restlicht/index.html	2026-12-30 11:51:48.530112275 +0000
++++ n107/restlicht/index.html	2026-12-30 11:53:40.361297752 +0000
 @@ -33,5 +33,5 @@
  <script src="js/stufen.js?v=106"></script><script src="js/quer.js?v=106"></script>
  <script src="js/wacht.js?v=106"></script>
  <script src="js/wegpunkt.js?v=106"></script><script src="js/schuetze.js?v=106"></script><script src="js/sprengung.js?v=106"></script><script src="js/techbaum.js?v=106"></script><script src="js/feindbasis.js?v=106"></script><script src="js/faellen.js?v=106"></script><script src="js/feuer.js?v=106"></script><script src="js/bauteile.js?v=106"></script>
 -<script src="js/treppen.js?v=106"></script><script src="js/decke.js?v=106"></script><script src="js/einsturz.js?v=106"></script><script src="js/ziehen.js?v=106"></script><script src="js/waffen4.js?v=106"></script><script src="js/waffen5.js?v=106"></script><script src="js/material.js?v=106"></script><script src="js/bodenstaendig.js?v=106"></script><script src="js/greifen.js?v=106"></script><script src="js/essen.js?v=106"></script><script src="js/kleider3.js?v=106"></script><script src="js/physik.js?v=106"></script><script src="js/vorhang.js?v=106"></script><script src="js/rohstoffe.js?v=106"></script><script src="js/mitspieler.js?v=106"></script><script src="js/begegnung.js?v=106"></script><script src="js/web.js?v=106"></script>
-+<script src="js/treppen.js?v=106"></script><script src="js/decke.js?v=106"></script><script src="js/einsturz.js?v=106"></script><script src="js/ziehen.js?v=106"></script><script src="js/waffen4.js?v=106"></script><script src="js/waffen5.js?v=106"></script><script src="js/material.js?v=106"></script><script src="js/bodenstaendig.js?v=106"></script><script src="js/greifen.js?v=106"></script><script src="js/essen.js?v=106"></script><script src="js/kleider3.js?v=106"></script><script src="js/physik.js?v=106"></script><script src="js/vorhang.js?v=106"></script><script src="js/rohstoffe.js?v=106"></script><script src="js/mitspieler.js?v=106"></script><script src="js/begegnung.js?v=106"></script><script src="js/presse.js?v=106"></script><script src="js/ziele.js?v=106"></script><script src="js/web.js?v=106"></script>
++<script src="js/treppen.js?v=106"></script><script src="js/decke.js?v=106"></script><script src="js/einsturz.js?v=106"></script><script src="js/ziehen.js?v=106"></script><script src="js/waffen4.js?v=106"></script><script src="js/waffen5.js?v=106"></script><script src="js/material.js?v=106"></script><script src="js/bodenstaendig.js?v=106"></script><script src="js/greifen.js?v=106"></script><script src="js/essen.js?v=106"></script><script src="js/kleider3.js?v=106"></script><script src="js/physik.js?v=106"></script><script src="js/vorhang.js?v=106"></script><script src="js/rohstoffe.js?v=106"></script><script src="js/mitspieler.js?v=106"></script><script src="js/begegnung.js?v=106"></script><script src="js/presse.js?v=106"></script><script src="js/ziele.js?v=106"></script><script src="js/fern.js?v=106"></script><script src="js/web.js?v=106"></script>
  </body></html>
 diff -ruN '--exclude=*.webp' n106/restlicht/js/begegnung.js n107/restlicht/js/begegnung.js
 --- n106/restlicht/js/begegnung.js	2026-12-30 11:40:02.873249158 +0000
@@ -20,9 +20,30 @@ diff -ruN '--exclude=*.webp' n106/restlicht/js/begegnung.js n107/restlicht/js/be
    frei(){return S.ms.l.filter(m=>!MS.e.has(m.id)&&!(m.to>S.t))},
    luft(){const a=S.air;if(!a||a.o||S.over.o[a.i]!==OID.drop)return null;const w=S.over.w;return{i:a.i,x:(a.i%w)*T+8,y:(a.i/w|0)*T+8,a}},
    takt(dt){if(!MS.da()||S.fz||S.raz||dead||(this.t-=dt)>0)return;this.t=1;
+diff -ruN '--exclude=*.webp' n106/restlicht/js/fern.js n107/restlicht/js/fern.js
+--- n106/restlicht/js/fern.js	1970-01-01 00:00:00.000000000 +0000
++++ n107/restlicht/js/fern.js	2026-12-30 11:54:03.633474581 +0000
+@@ -0,0 +1,17 @@
++// Restlicht: Die Insel lebt auch außer Sicht. Fremde Gruppen überfallen sich gegenseitig, man hört es aus der Ferne und findet später eine beschädigte Basis.
++// Und niemand erscheint vor den Augen des Spielers: Wer neu dazukommt, steht weit weg oder verdeckt.
++'use strict';
++const FERNK={t:200,l:[],
++  takt(dt){if(!MS.da()||S.tp||dead)return;for(const e of this.l)if((e.t-=dt)<=0&&!e.d){e.d=1;this.knall(e)}if(this.l.length)this.l=this.l.filter(e=>!e.d);
++    if((this.t-=dt)>0)return;this.t=420+Math.random()*360;if(S.t<3.2||S.raz||S.fz)return;this.ueberfall()},
++  // Dumpf und leise, aus der richtigen Richtung
++  knall(e){const dx=e.x-P.x,dy=e.y-P.y,d=hyp(dx,dy)||1,v=clamp(1-d/(T*620),.12,.8),q=150+(1-v)*140,o=ORT;ORT={x:P.x+dx/d*q,y:P.y+dy/d*q,z:S.fz||0};try{SND.noise(1.5,300,{v:.75*v,to:45,t:'lowpass'});SND.tone(52,.9,{v:.6*v,to:27,t:'sine'});SND.noise(.5,130,{v:.35*v,to:60,t:'lowpass'})}finally{ORT=o}},
++  ueberfall(){const l=S.ms.l.filter(m=>m.k===m.id&&!(m.to>S.t)),d=m=>hyp(m.x-P.x/T,m.y-P.y/T),op=l.filter(m=>m.st>1&&!m.b&&!MS.e.has(m.id)&&d(m)>70&&d(m)<520);if(!op.length)return null;
++    const m=op[Math.random()*op.length|0],a=l.filter(q=>q!==m&&q.st>2&&q.st>=m.st-1&&!q.b).sort((p,q)=>hyp(p.x-m.x,p.y-m.y)-hyp(q.x-m.x,q.y-m.y))[0];if(!a)return null;
++    // Ungefähr die Hälfte wechselt den Besitzer, nichts entsteht neu
++    const weg=[];for(const e of m.l){const n=Math.ceil(e.q*(.35+Math.random()*.3));e.q-=n;weg.push([e.i,n])}m.l=m.l.filter(e=>e.q>0);for(const[i,n]of weg)MS.geb(a,i,n);m.bf=.55;m.p=Math.max(1,m.p-.3);
++    const X=m.x*T,Y=m.y*T,n=3+Math.random()*4|0;let t=1;for(let k=0;k<n;k++){this.l.push({t,x:X,y:Y});t+=2+Math.random()*7}if(!S.fernN){S.fernN=1;setTimeout(()=>{if(S&&S.fernN)UI.toast('In der Ferne knallt es. Da wird eine Basis überfallen.')},2500)}return[m,a]}
++};
++// Abstand für neue Gegner in der Ego-Ansicht: im Blickfeld weit weg oder hinter etwas, sonst mindestens zwölf Felder
++function erscheintFrei(x,y){if(!EGO.on||S.in)return true;const dx=x-P.x,dy=y-P.y,d=hyp(dx,dy);let w=Math.atan2(dy,dx)-EGO.yaw;w=Math.abs(Math.atan2(Math.sin(w),Math.cos(w)));if(w>1.05)return d>195;return d>400||d>195&&!los(P.x,P.y-4,x,y-4)}
++{const u0=update;update=function(dt){u0(dt);if(S&&P&&S.ms&&!S.gast)FERNK.takt(dt)}}
 diff -ruN '--exclude=*.webp' n106/restlicht/js/game.js n107/restlicht/js/game.js
 --- n106/restlicht/js/game.js	2026-12-30 10:12:04.083737973 +0000
-+++ n107/restlicht/js/game.js	2026-12-30 11:46:59.712688466 +0000
++++ n107/restlicht/js/game.js	2026-12-30 11:53:40.348169944 +0000
 @@ -146,7 +146,7 @@
    if(o.box){openBox(i,o);return}
    switch(o.use){
@@ -32,6 +53,17 @@ diff -ruN '--exclude=*.webp' n106/restlicht/js/game.js n107/restlicht/js/game.js
      case'up':if(!S.ups||!S.ups[S.fz]||S.ups[S.fz].o[i]!==OID.stairo)landung(S.fz,i);etage(S.fz+1,i);break;case'down':etage(S.fz-1,i);break;
      case'bed':{P.bed=i;P.bedz=S.fz;P.bedw=S.wo||0;SCHLAF.liste();const f=frac();if(o.id==='bed2'){nachtschlaf();SAVE.now(S);break}if(E.some(e=>!e.m.prey&&hyp(e.x-P.x,e.y-P.y)<130))say('Zu gefährlich zum Schlafen');else if(f<.22){S.t=Math.floor(S.t)+.2399;P.hp=Math.min(100,P.hp+40);P.food=Math.max(8,P.food-12);P.water=Math.max(8,P.water-15);UI.fade();say('Aufwachpunkt gesetzt. Gut geschlafen!')}else say(f>.72?'Aufwachpunkt gesetzt. Schlafen geht ab Mitternacht.':'Aufwachpunkt gesetzt');SAVE.now(S);break}
      case'bunker':if(!S.dun||S.dun.lvl!==S.lvl)newBunker();S.back=[P.x,P.y+4];S.in=1;S.fz=0;P.x=S.dun.sx;P.y=S.dun.sy;UI.fade();SND.fx('door');enter();unstick(P,4);UI.big('Bunker',bunkerSatz());S.st.bunk=1;quest();SAVE.now(S);break;
+@@ -318,8 +318,8 @@
+ // Wer dich lange nicht sieht, verliert die Spur
+ function spurWeg(e,dt,d){if(!e.lo||e.raz)return;if(d<e.m.see*1.15&&los(e.x,e.y-4,P.x,P.y-4))e.sv=0;else if((e.sv=(e.sv||0)+dt)>10){e.sv=0;e.st='idle';e.wu=0;num(e.x,e.y-26,'?','#c9c4b8')}}
+ function spawner(dt){if(sail()&&!E.length)return;spT-=dt;if(spT>0||S.in)return;spT=2;monT-=2;const mon=E.filter(e=>e.ms==null&&!e.m.prey&&!e.m.sea).length,ha=E.filter(e=>e.m.prey&&e.ms==null).length,ni=isNight(),d=dayNo(),bl=blood();let max=ni?Math.min(1+Math.ceil(d/3),5):0,kind='schlurf';if(bl)max=Math.min(7+nightNo()*.3,12);else if(nordl())max=Math.min(max,1);const X=tx(P.x),Y=tx(P.y);const poi=Z.poi.find(p=>p.k!=='start'&&hyp(p.x-X,p.y-Y)<p.r+9)||(S.air&&!S.air.o&&hyp(S.air.i%Z.w-X,(S.air.i/Z.w|0)-Y)<16?{k:'camp'}:0);if(poi&&!bl)max=Math.max(ni?max:0,ortRest(poi));else if(!ni)max=hyp(X-80,Y-84)>24?1:0;
+-  for(const e of E)if(!e.sp&&!e.m.sea&&e.k!=='spzr'&&(hyp(e.x-P.x,e.y-P.y)>330||(!ni&&frac()>.24&&frac()<.3&&!e.m.prey&&!poi)))e.gone=1;
+-  const pos=()=>{for(let t=0;t<14;t++){const a=Math.random()*TAU,r=175+Math.random()*70,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(inZ(tx(x),tx(y))&&!boxHit(x,y,6)&&!lit(x,y)&&!wsGeb(tx(x),tx(y))&&!(S.fl&&S.fl[idx(tx(x),tx(y))]!=null))return[x,y]}};
++  for(const e of E)if(!e.sp&&!e.m.sea&&e.k!=='spzr'&&(hyp(e.x-P.x,e.y-P.y)>(EGO.on?520:330)||(!ni&&frac()>.24&&frac()<.3&&!e.m.prey&&!poi)))e.gone=1;
++  const pos=()=>{for(let t=0;t<(EGO.on?26:14);t++){const a=Math.random()*TAU,r=EGO.on?200+Math.random()*240:175+Math.random()*70,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(erscheintFrei(x,y)&&inZ(tx(x),tx(y))&&!boxHit(x,y,6)&&!lit(x,y)&&!wsGeb(tx(x),tx(y))&&!(S.fl&&S.fl[idx(tx(x),tx(y))]!=null))return[x,y]}};
+   if(mon<max&&(monT<=0||poi&&!bl&&mon<ortRest(poi))){const p=pos();if(p){monT=bl?3:ni?14+Math.random()*16:26+Math.random()*24;const r=Math.random();if(poi&&(poi.k==='camp'||poi.k==='kraft'||poi.k==='klinik')||d>=3)kind=r<.5?'schlurf':'renner';else if(d>=2||poi)kind=r<.75?'schlurf':'renner';if(d>=4&&ni&&!E.some(e=>e.k==='brecher')&&r<(bl?.5:.22))kind='brecher';kind=ortArt(artWahl(kind),poi,...p);const e=spawn(kind,...p);if(bl)e.st='chase';else{e.lo=1;schlafen(e,poi);if(poi&&poi.x!=null)e.ort=ortK(poi)}}}
+   if(bl&&frac()>.86&&S.kolN!==nightNo()&&!E.some(e=>e.k==='koloss')){const p=pos();if(p){const e=spawn('koloss',...p);e.on=1;e.st='chase';UI.big('Der Koloss','Triff ihn hart, während er ausholt');SND.fx('roar');shake=8}}
+   if(d>=2&&!E.some(e=>e.k==='wolf')&&Z.g[idx(X,Y)]===G.FOREST&&Math.random()<(ni?.02:.008)){const p=pos();if(p){SND.fx('howl');for(let k=0;k<(d>5?3:2);k++){const x=p[0]+k*9-9,y=p[1]+(k%2)*8;if(!boxHit(x,y,5))spawn('wolf',x,y).st='chase'}}}
 diff -ruN '--exclude=*.webp' n106/restlicht/js/presse.js n107/restlicht/js/presse.js
 --- n106/restlicht/js/presse.js	1970-01-01 00:00:00.000000000 +0000
 +++ n107/restlicht/js/presse.js	2026-12-30 11:49:35.464610816 +0000

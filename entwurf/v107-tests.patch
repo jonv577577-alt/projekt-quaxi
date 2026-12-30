@@ -1,15 +1,31 @@
 diff -ruN '--exclude=*.png' n106/tests/alle.sh n107/tests/alle.sh
 --- n106/tests/alle.sh	2026-12-30 11:45:19.391516656 +0000
-+++ n107/tests/alle.sh	2026-12-30 11:52:49.863715387 +0000
++++ n107/tests/alle.sh	2026-12-30 11:54:04.141838773 +0000
 @@ -8,7 +8,7 @@
  if [ "${2:-a}" = ab ]; then gruppe(){ V+=("$@"); }; V=(); eval "$(sed -n 's/^[ab]) \(.*\);;$/\1/p' alle.sh)"; vorrat "${V[@]}"; exit; fi
  case ${2:-a} in
  a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe faellen handschlag techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
 -b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke einsturz start echt loch greifen umbau sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung physik vorhang rohstoffe mitspieler begegnung "mitlang 42 9592";;
-+b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke einsturz start echt loch greifen umbau sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung physik vorhang rohstoffe mitspieler begegnung presse ziele "mitlang 42 9592";;
++b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke einsturz start echt loch greifen umbau sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung physik vorhang rohstoffe mitspieler begegnung presse ziele fern "mitlang 42 9592";;
  c1) gruppe endg finger schwung knoepfe; gruppe ego; gruppe sim3 ev tboss tperf;;
  c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
  s) gruppe tsave strom technik leben etagen;;
+diff -ruN '--exclude=*.png' n106/tests/fern.js n107/tests/fern.js
+--- n106/tests/fern.js	1970-01-01 00:00:00.000000000 +0000
++++ n107/tests/fern.js	2026-12-30 11:54:04.137026805 +0000
+@@ -0,0 +1,12 @@
++// Überfälle in der Ferne: Beute wechselt den Besitzer ohne Verlust; niemand erscheint vor den Augen des Spielers
++process.env.EGO='1';process.env.QUER='1';const {chromium,devices}=require('playwright'),srv=require('./srv'),PO=+process.env.PO||9605;(async()=>{const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let bad=0;const T=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x))};
++const p=await(await b.newContext({...devices['iPhone 13 landscape'],serviceWorkers:'block'})).newPage();p.on('pageerror',e=>T('Seitenfehler',0,e.stack.slice(0,500)));await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.evaluate(()=>$('go').click());await p.waitForTimeout(1200);
++const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').hidden=true;UI.death=()=>{};S=newState(1111);S.an={s:9};S.bew=1;S.t=6.45;S.nz=1;play();paused=true;if(typeof VORH==='object')VORH.ende();E.length=0;MS.takt(1);
++ t('Ego-Ansicht an',EGO.on);
++ // Überfall
++ const sum=()=>{let n=0;for(const m of S.ms.l)for(const l of MS.lager(m))for(const e of l)n+=e.q;return n};for(const m of S.ms.l)if(m.k===m.id){m.p=3.4;m.st=3;m.l=[{i:'holz',q:90},{i:'schrott',q:40},{i:'metall',q:20}]}const v=sum();let r=null;for(let k=0;k<6&&!r;k++)r=FERNK.ueberfall();t('Überfall findet statt',r,r&&r.map(m=>m.n));if(r){const n=sum();t('Beute wird nicht mehr',n<=v&&n>v*.93,[v,n]);t('Opfer behält etwas, Basis beschädigt',r[0].l.length>0&&r[0].bf<1);t('Knalle geplant',FERNK.l.length>=3);let kn=0;const k0=FERNK.knall;FERNK.knall=function(e){kn++;return k0.call(this,e)};const n0=FERNK.l.length;for(let k=0;k<60*30;k++)FERNK.takt(1/30);t('alle gehört',kn===n0&&!FERNK.l.length,[kn,n0]);FERNK.knall=k0}
++ const z=unpackState(SAVE.rec(S));t('nichts davon im Spielstand außer Lagern',!('fern' in z));
++ // Erscheinen: viele Male, bei Tag im Ort und bei Nacht
++ const messen=(zeit,ort,yaw)=>{S.t=zeit;EGO.yaw=yaw;P.x=ort[0]*T+8;P.y=ort[1]*T+8;let n=0,nah=0,sicht=0,mi=1e9;for(let k=0;k<40;k++){E.length=0;monT=0;spT=0;S.ro={};S.rl={};spawner(1);for(const e of E){if(e.ms!=null||e.m.sea)continue;n++;const d=hyp(e.x-P.x,e.y-P.y);mi=Math.min(mi,d);let w=Math.atan2(e.y-P.y,e.x-P.x)-EGO.yaw;w=Math.abs(Math.atan2(Math.sin(w),Math.cos(w)));if(d<170&&!e.m.prey)nah++;if(w<1&&d<395&&!e.m.prey&&los(P.x,P.y-4,e.x,e.y-4))sicht++}}return[n,nah,sicht,Math.round(mi)]};
++ const st=S.over.poi.find(q=>q.k==='town')||S.over.poi[1];let g=[0,0,0];const alle=[];for(const[a,q]of[[6.45,[st.x-st.r-3,st.y]],[6.95,[st.x-st.r-3,st.y]],[7.02,[S.over.sx/T|0,(S.over.sy/T|0)-20]]])for(const y of[0,2,4]){const m=messen(a,q,y);alle.push(m);for(let k=0;k<3;k++)g[k]+=m[k]}t('es erscheinen genug',g[0]>60,alle);t('keiner nah',!g[1],g[1]);t('keiner im Blickfeld',!g[2],g[2]);
++ return o});for(const r of R)T(...r);console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
 diff -ruN '--exclude=*.png' n106/tests/presse.js n107/tests/presse.js
 --- n106/tests/presse.js	1970-01-01 00:00:00.000000000 +0000
 +++ n107/tests/presse.js	2026-12-30 11:48:59.372419200 +0000
