@@ -1,6 +1,6 @@
 diff -ruN '--exclude=*.webp' n111/restlicht/index.html n113/restlicht/index.html
 --- n111/restlicht/index.html	2026-12-30 21:54:28.260236743 +0000
-+++ n113/restlicht/index.html	2026-12-30 22:27:06.007719510 +0000
++++ n113/restlicht/index.html	2026-12-30 22:41:36.240218965 +0000
 @@ -1,10 +1,10 @@
  <!DOCTYPE html>
 -<html lang="de" data-v="112"><head><meta charset="utf-8">
@@ -44,13 +44,13 @@ diff -ruN '--exclude=*.webp' n111/restlicht/index.html n113/restlicht/index.html
 +<script src="js/wacht.js?v=113"></script>
 +<script src="js/wegpunkt.js?v=113"></script><script src="js/schuetze.js?v=113"></script><script src="js/sprengung.js?v=113"></script><script src="js/techbaum.js?v=113"></script><script src="js/feindbasis.js?v=113"></script><script src="js/faellen.js?v=113"></script><script src="js/feuer.js?v=113"></script><script src="js/bauteile.js?v=113"></script>
 +<script src="js/treppen.js?v=113"></script><script src="js/decke.js?v=113"></script><script src="js/einsturz.js?v=113"></script><script src="js/ziehen.js?v=113"></script><script src="js/waffen4.js?v=113"></script><script src="js/waffen5.js?v=113"></script><script src="js/material.js?v=113"></script><script src="js/bodenstaendig.js?v=113"></script><script src="js/greifen.js?v=113"></script><script src="js/essen.js?v=113"></script><script src="js/kleider3.js?v=113"></script><script src="js/physik.js?v=113"></script><script src="js/vorhang.js?v=113"></script><script src="js/rohstoffe.js?v=113"></script><script src="js/mitspieler.js?v=113"></script><script src="js/begegnung.js?v=113"></script><script src="js/presse.js?v=113"></script><script src="js/ziele.js?v=113"></script><script src="js/fern.js?v=113"></script><script src="js/technikraum.js?v=113"></script><script src="js/jagd.js?v=113"></script><script src="js/leiste.js?v=113"></script><script src="js/knopfplatz.js?v=113"></script><script src="js/ruhe.js?v=113"></script><script src="js/schritte.js?v=113"></script><script src="js/vorlad.js?v=113"></script><script src="js/tour.js?v=113"></script><script src="js/suess.js?v=113"></script><script src="js/mahnung.js?v=113"></script><script src="js/taktik.js?v=113"></script>
-+<script src="js/frieden.js?v=113"></script><script src="js/wege.js?v=113"></script><script src="js/zeitkiste.js?v=113"></script><script src="js/bogen2.js?v=113"></script><script src="js/still.js?v=113"></script><script src="js/stand.js?v=113"></script><script src="js/spur.js?v=113"></script><script src="js/boden.js?v=113"></script><script src="js/baufach.js?v=113"></script>
++<script src="js/frieden.js?v=113"></script><script src="js/wege.js?v=113"></script><script src="js/zeitkiste.js?v=113"></script><script src="js/bogen2.js?v=113"></script><script src="js/still.js?v=113"></script><script src="js/stand.js?v=113"></script><script src="js/spur.js?v=113"></script><script src="js/boden.js?v=113"></script><script src="js/team.js?v=113"></script><script src="js/baufach.js?v=113"></script>
 +<script src="js/leib.js?v=113"></script><script src="js/web.js?v=113"></script>
  </body></html>
 diff -ruN '--exclude=*.webp' n111/restlicht/js/boden.js n113/restlicht/js/boden.js
 --- n111/restlicht/js/boden.js	1970-01-01 00:00:00.000000000 +0000
-+++ n113/restlicht/js/boden.js	2026-12-30 22:24:29.378724485 +0000
-@@ -0,0 +1,55 @@
++++ n113/restlicht/js/boden.js	2026-12-30 22:37:46.358239834 +0000
+@@ -0,0 +1,62 @@
 +// Restlicht: Am Boden. Wer im Kampf umfällt, ist nicht sofort tot. Er liegt, blutet, kann kriechen und wird hochgeholt,
 +// steht mit Glück von selbst auf oder stirbt. Das gilt für einen selbst, für Freunde und für andere Menschen auf der Insel.
 +// P.bod={r Rest in s, w Grund, v von selbst aufgestanden?}; e.bod=Rest in s bei anderen; über das Netz nur die Restzeit.
@@ -74,7 +74,7 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/boden.js n113/restlicht/js/boden.
 +  // Sofort tot bei Kopfschuss, Feuer oder viel zu viel Schaden, sonst liegt er meistens erst
 +  faellt(e){if(!e.m.mensch||e.m.big||e.gh||e.bod||e.bodW||MS.bot||KRIT>1||e.burn>0||S.tp||e.hp<-Math.max(12,e.max*.4)||Math.random()>=this.q)return false;
 +    e.hp=this.HPE;e.bod=this.TE;e.stun=0;e.wu=0;e.zielT=0;e.st='idle';e.jagd=null;SND.bei(e,'die');burst(e.x,e.y-4,['#7c2a2a','#4b1f1f'],8,40);MS.sag(e,['Nicht schießen!','Ich gebe auf!','Hilfe!'][Math.random()*3|0]);return true},
-+  mob(e,dt){e.fl=Math.max(0,e.fl-dt);e.cd=1;e.st='idle';e.wu=0;const da=this.h&&this.h.e===e;if(!da)e.bod-=dt;
++  mob(e,dt){e.fl=Math.max(0,e.fl-dt);if(e.ms==null&&e.blase&&(e.blase.t-=dt)<=0)e.blase=null;e.cd=1;e.st='idle';e.wu=0;const da=this.h&&this.h.e===e;if(!da)e.bod-=dt;
 +    if(e.bod<=0){e.bod=0;e.bodW=1;if(e.ms!=null&&Math.random()<.2){e.hp=25;MS.ruhig(e);return}const v=MS.bot;hurtMob(e,999,0,0);MS.bot=v;return}
 +    if((e.bt2=(e.bt2||0)+dt)>1.3){e.bt2=0;part(e.x,e.y+3,'#6b1d1d',7,.9)}
 +    // Er kriecht vom Spieler weg, mit Pausen
@@ -82,21 +82,27 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/boden.js n113/restlicht/js/boden.
 +  // Liegt der Spieler, lassen viele von ihm ab. Nur wer es ernst meint, setzt nach
 +  gnade(e){if(!P.bod||!e.m.mensch||e.raz||e.st!=='chase')return false;e.gna??=Math.random()<.65?1:0;if(!e.gna)return false;if(e.ms!=null)MS.ruhig(e);else{e.zo=0;e.heim=1;e.whp=e.hp;e.st='idle'}e.wz=-6;return true},
 +  // ---------- Hochholen ----------
-+  nah(){if(P.bod||dead||build||faehrt()||sail()||reitet())return null;let b=null,bd=30;for(const e of E)if(e.bod>0&&e.hp>0&&(e.z||0)===S.fz&&(BOD.fr(e)||e.ms!=null&&!e.raz&&!e.gh)){const d=hyp(e.x-P.x,e.y-P.y);if(d<bd){bd=d;b=e}}return b},
++  nah(){if(P.bod||dead||build||faehrt()||sail()||reitet())return null;let b=null,bd=34;for(const e of E)if(e.bod>0&&e.hp>0&&(e.z||0)===S.fz&&(BOD.fr(e)||e.m.mensch&&!e.gh)){const d=hyp(e.x-P.x,e.y-P.y);if(d<bd){bd=d;b=e}}return b},
 +  los(e){if(this.h){this.h=null;return}if(!this.fr(e)&&!cnt('verband'))return say('Dafür brauchst du einen Verband');this.h={e,t:0,n:0,x:P.x,y:P.y};SND.fx('heal');if(!this.fr(e))MS.sag(e,'Du hilfst mir?')},
 +  hilfe(dt){const h=this.h;if(!h)return;const e=h.e;if(P.bod||dead||e.gone||!(e.bod>0)||e.hp<=0||IN.act||build||UI.p||hyp(e.x-P.x,e.y-P.y)>40||hyp(h.x-P.x,h.y-P.y)>16){this.h=null;return}
 +    h.t+=dt;if(this.fr(e)&&(h.n-=dt)<=0){h.n=.4;NET.zu(e.id,{a:'bh',w:NET.id})}
 +    if(h.t<5)return;this.h=null;SND.fx('heal');if(this.fr(e)){NET.zu(e.id,{a:'ba',w:NET.id});UI.toast(e.name+' ist wieder auf den Beinen');return}
-+    take('verband',1);e.bod=0;e.hp=Math.round(e.max*.4);const m=S.ms&&S.ms.l[e.ms];MS.ruhig(e);if(m){m.gr=0;m.ve=Math.min(9,(m.ve||0)+2);MS.sag(e,'Danke. Das vergesse ich dir nicht.');for(const q of MS.bande(m)){const o=MS.e.get(q.id);if(o&&o!==e&&o.st==='chase'&&!o.raz)MS.ruhig(o)}}UI.dirty=1},
++    take('verband',1);e.bod=0;e.hp=Math.round(e.max*.4);S.st.hoch=(S.st.hoch||0)+1;UI.dirty=1;if(e.ms==null)return this.ergeben(e);const m=S.ms&&S.ms.l[e.ms];if(e.raz){/* Wer die Base überfallen hat, zieht nach der Hilfe ab */e.raz=2;e.flieh=1;if(m){m.gr=0;m.ve=Math.min(9,(m.ve||0)+1)}MS.sag(e,'Schon gut, ich verschwinde.');return}MS.ruhig(e);if(m){m.gr=0;m.ve=Math.min(9,(m.ve||0)+2);MS.sag(e,'Danke. Das vergesse ich dir nicht.');for(const q of MS.bande(m)){const o=MS.e.get(q.id);if(o&&o!==e&&o.st==='chase'&&!o.raz)MS.ruhig(o)}}UI.dirty=1},
++  // Eine Wache oder ein Plünderer gibt nach der Hilfe auf: lässt etwas da, geht weg und kommt nicht wieder. Für den Ort zählt er als besiegt
++  ergeben(e){e.erg=26;e.ergH=e.hp;e.st='idle';e.wache=0;e.stun=0;e.jagd=null;MS.sag(e,['Danke. Ich will keinen Ärger mehr.','Du hättest mich liegen lassen können.','Hier, nimm das. Ich bin weg.'][Math.random()*3|0]);const g=[['kugel',6+Math.random()*8|0],['schrott',4+Math.random()*8|0],['dose',1]];for(const[i,q]of g.slice(Math.random()*2|0,2+(Math.random()<.4?1:0)))drop(i,q,e.x+6,e.y+6);ortTot(e);e.ort=null},
++  weg(e,dt){e.fl=Math.max(0,e.fl-dt);if(e.blase&&(e.blase.t-=dt)<=0)e.blase=null;if(e.hp<e.ergH){e.erg=0;e.st='chase';MS.sag(e,'Das war ein Fehler!');return false}
++    e.erg-=dt;e.cd=1;e.st='idle';e.mv=0;const dx=e.x-P.x,dy=e.y-P.y,d=hyp(dx,dy)||1;if(e.erg>23.5)return true;if(d>420||e.erg<=0&&(d>200||!los(P.x,P.y-4,e.x,e.y-4))){e.gone=1;e.hp=0;E=E.filter(q=>q!==e);return true}e.erg=Math.max(e.erg,.01);
++    // Weicht seitlich aus, wenn er hängt
++    const x=e.x,y=e.y,a=Math.atan2(dy,dx)+(e.ergA||0);e.mv=1;e.an+=dt*6;move(e,Math.cos(a)*42*dt,Math.sin(a)*42*dt,4,1);MS.dreh(e,Math.cos(a),Math.sin(a),dt);if(hyp(e.x-x,e.y-y)<20*dt)e.ergA=(e.ergA||0)+.7;else if(e.ergA)e.ergA*=1-dt;return true},
 +  // ---------- Anzeige ----------
 +  bild(){const k=$('bod'),b=S&&P&&P.bod&&!dead?P.bod:null,h=!b&&this.h,s=b?1:h?2:0;if(s!==this.kn){this.kn=s;k.hidden=!s;document.body.classList.toggle('bod',s===1);k.className=s===2?'hilft':'';this.tx=''}if(!s)return;
 +    let a,t,q,v=0;if(b){q=clamp(b.r/this.T,0,1);v=Math.ceil(b.r);a=b.hi>0?(b.hn||'Jemand')+' hilft dir auf':'Du liegst am Boden';t=b.hi>0?'Bleib liegen':b.st&&this.medi()<0?`Du kannst dich nicht bewegen. Chance aufzustehen: ${Math.round(this.chance()*100)} %`:this.medi()>=0?'Dein Medikit bringt dich gleich wieder hoch':`Chance aufzustehen: ${Math.round(this.chance()*100)} %`}
-+    else{q=clamp(h.t/5,0,1);a=(this.fr(h.e)?h.e.name:(S.ms&&S.ms.l[h.e.ms]||{}).n||'Überlebender')+' wird versorgt';t='Bleib dicht dabei'}
++    else{q=clamp(h.t/5,0,1);a=(this.fr(h.e)?h.e.name:(S.ms&&S.ms.l[h.e.ms]||{}).n||h.e.m.n)+' wird versorgt';t='Bleib dicht dabei'}
 +    const x=a+t+v;if(x!==this.tx){this.tx=x;$('boda').textContent=a;$('bodt').textContent=t;$('bodz').textContent=b?v:''}$('bodq').style.transform=`scaleX(${q.toFixed(3)})`}};
 +{const d=document.createElement('div');d.id='bod';d.hidden=true;d.innerHTML='<b id="boda" role="status"></b><span id="bodz"></span><i><u id="bodq"></u></i><p id="bodt"></p><button id="bodx">Aufgeben</button>';$('hud').append(d);
 + let t=0;$('bodx').addEventListener('click',()=>{if(!P||!P.bod)return;const n=performance.now();if(n-t<4000){t=0;$('bodx').textContent='Aufgeben';BOD.tot()}else{t=n;$('bodx').textContent='Wirklich?';setTimeout(()=>{$('bodx').textContent='Aufgeben'},4000)}});
 + BOD.d0=die;die=function(w){if(BOD.darf(w))return BOD.legen(w);if(P&&P.bod)delete P.bod;return BOD.d0(w)};
-+ const a0=mobAI;mobAI=function(e,dt){if(e.bod>0&&!e.gh&&e.hp>0)return BOD.mob(e,dt);if(!e.gh&&BOD.gnade(e))return;return a0(e,dt)};
++ const a0=mobAI;mobAI=function(e,dt){if(e.bod>0&&!e.gh&&e.hp>0)return BOD.mob(e,dt);if(e.erg>0&&!e.gh&&e.hp>0&&BOD.weg(e,dt))return;if(!e.gh&&BOD.gnade(e))return;return a0(e,dt)};
 + const u0=update;update=function(dt){if(P&&P.bod&&!paused)BOD.selbst(dt);if(BOD.h)BOD.hilfe(dt);return u0(dt)};
 + const c0=context;context=function(){/* Türen gehen auch im Liegen */if(P.bod){const c=c0();return c&&c.o&&c.o.use==='door'?c:null}const e=BOD.nah();return e?{t:BOD.h?'Abbrechen':BOD.fr(e)?e.name+' hochholen':'Aufhelfen',bo:e}:c0()};
 + const i0=interact;interact=function(...a){if(P.bod&&!context())return;const e=BOD.nah();return e?BOD.los(e):i0.apply(this,a)};
@@ -105,7 +111,20 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/boden.js n113/restlicht/js/boden.
 + // Liegend ruht die Waffe, der Blick ist tief und leicht gekippt
 + const g0=EGO.hand;EGO.hand=function(dt){g0.call(this,dt);if(!P)return;this.boN=(this.boN||0)+((P.bod?1:0)-(this.boN||0))*(1-Math.exp(-Math.min(dt,.05)*6));if(this.boN>.01){this.k.rotation.z+=this.boN*(.16+(P.mov?Math.sin(REN.t*5)*.035:Math.sin(REN.t*1.1)*.012));if(P.bod)this.ha.visible=false}};
 + const p0=EGO.koerper;EGO.koerper=function(e,o,dt){p0.call(this,e,o,dt);if(e.bod>0){const s=Math.sin((e.an||0)*1.6)*(e.mv?1:.1);o.liegt=1;o.geh=0;o.wf=null;o.ziel=0;o.neig=1.42;o.duck=2.3;o.la=-2.2+s*.55;o.ra=-2.2-s*.55;o.kn=-1.1;o.kr=0}};
++ const n0=EGO.oben;EGO.oben=function(dt){n0.call(this,dt);if(UI.p)return;const X=this.x2;for(const e of E){if(e.ms!=null||e.gh||!e.blase||e.hp<=0||(e.z||0)!==S.fz)continue;const p=this.punkt(e.x,e.y,(e.z||0)*EH+(e.bod>0?.95:2.15));if(!p||p[0]<0||p[0]>innerWidth||hyp(e.x-P.x,e.y-P.y)>210)continue;X.textAlign='center';X.lineWidth=4;X.strokeStyle='rgba(12,14,18,.85)';X.font='15px "Kopf",sans-serif';X.fillStyle='#ffe9b0';X.strokeText(e.blase.s,p[0],p[1]);X.fillText(e.blase.s,p[0],p[1])}};
 + const b0=UI.hud||null;let n=0;(function lauf(){requestAnimationFrame(lauf);if(++n%2)return;try{BOD.bild()}catch(e){reportError(e)}})()}
+diff -ruN '--exclude=*.webp' n111/restlicht/js/decke.js n113/restlicht/js/decke.js
+--- n111/restlicht/js/decke.js	2026-12-30 20:32:32.504937019 +0000
++++ n113/restlicht/js/decke.js	2026-12-30 22:41:36.224167590 +0000
+@@ -16,7 +16,7 @@
+ {const z0=EGO.zielFeld;EGO.zielFeld=function(){if(!dkZiel())return z0.call(this);const n=this.nick,d=n>.12?clamp((EH-this.augen)/Math.tan(n),.05,5):clamp(1.9-n*2,1.2,3.2),X=P.x/T+Math.cos(this.yaw)*d,Y=P.y/T+Math.sin(this.yaw)*d,a=Math.floor(X),b=Math.floor(Y);if(build.id==='x')return[a,b];
+    const v='d'+[a,b,build.id,S.fz,X*4|0,Y*4|0];if(this.zv===v&&this.zz>REN.t)return this.zf;let f=[a,b],m=1e9;const g=dkPruef(build.id,a,b);if(!(g&&g.ok))for(let y=-2;y<3;y++)for(let x=-2;x<3;x++){const l=hyp(a+x+.5-X,b+y+.5-Y);if(l>=m||l>2.1)continue;const q=dkPruef(build.id,a+x,b+y);if(q&&q.ok){m=l;f=[a+x,b+y]}}this.zv=v;this.zz=REN.t+.2;return this.zf=f};
+  const g0=ghost;ghost=function(){if(!build)return g0();const id=build.id;
+-   if(DKT[id]){if(S.in||S.wo)return{x:tx(P.x),y:tx(P.y),i:0,ok:false,why:'Hier kannst du das nicht bauen'};let x=build.tx,y=build.ty;if(x==null){x=tx(P.x);y=tx(P.y)}if(hyp(x*T+8-P.x,y*T+8-P.y)>BWEIT)return{x,y,i:idx(x,y),ok:false,why:'Zu weit weg. Geh näher heran.'};const r=dkPruef(id,x,y);if(r&&r.ok&&S.gast&&NET.modus==='gegen'&&wsNah(r.i,Z.w)&&((Z.ow||{})[wsNah(r.i,Z.w).i]||'h')!==NET.wer()){r.ok=false;r.why='Hier gehört das Gebiet jemand anderem'}return r}
++   if(DKT[id]){if(S.in||S.wo)return{x:tx(P.x),y:tx(P.y),i:0,ok:false,why:'Hier kannst du das nicht bauen'};let x=build.tx,y=build.ty;if(x==null){x=tx(P.x);y=tx(P.y)}if(hyp(x*T+8-P.x,y*T+8-P.y)>BWEIT)return{x,y,i:idx(x,y),ok:false,why:'Zu weit weg. Geh näher heran.'};const r=dkPruef(id,x,y);if(r&&r.ok&&NET.n&&wsNah(r.i,Z.w)&&!TEAM.gehoert((Z.ow||{})[wsNah(r.i,Z.w).i]||'h')){r.ok=false;r.why='Hier gehört das Gebiet jemand anderem'}return r}
+    if(id==='x'&&dkZiel()&&build.tx!=null){const x=build.tx,y=build.ty;if(inZ(x,y)){const i=idx(x,y),f=S.fz||0,u=dkOben(f),da=dkDach(f,i),bo=dkBoden(f,i)&&!u.o[i];if(da||bo)return{x,y,i,ok:true,t:'Abreißen',dk:da?'dachs':u.sf&&u.sf[i]===5?'gittb':'decke',n:da?'Dach':u.sf&&u.sf[i]===5?'Bodengitter':'Decke'}}return{x,y,i:inZ(x,y)?idx(x,y):0,ok:false,t:'Abreißen',why:dkBoden(S.fz||0,idx(x,y))?'Darauf steht noch etwas':'Hier ist nichts über dir',dk:'nix'}}
+    const r=g0();if(r&&r.ok&&!S.in&&!S.wo&&!r.rep){if(id==='floor'&&S.fz&&dkDach(S.fz-1,r.i)){r.ok=false;r.why='Reiß hier erst das Dach darunter ab'}else if(trBasis(id)==='stair'&&!r.um&&dkDach(S.fz||0,r.i)){r.ok=false;r.why='Darüber liegt dein Dach. Reiß es dort zuerst ab.'}}return r};
+  const d0=doBuild;doBuild=function(){const g=build&&(DKT[build.id]||build.id==='x'&&dkZiel())&&ghost();if(!g||!g.dk)return d0.apply(this,arguments);
 diff -ruN '--exclude=*.webp' n111/restlicht/js/ego.js n113/restlicht/js/ego.js
 --- n111/restlicht/js/ego.js	2026-12-30 20:41:46.897873785 +0000
 +++ n113/restlicht/js/ego.js	2026-12-30 22:20:15.827290997 +0000
@@ -120,7 +139,47 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/ego.js n113/restlicht/js/ego.js
    // Ohne Schatten bleibt das Licht wie es ist, sonst müssten alle Grafikprogramme neu übersetzt werden. Die Schattenmatrix zeigt dann ins Leere, das Lesen entfällt.
 diff -ruN '--exclude=*.webp' n111/restlicht/js/freunde.js n113/restlicht/js/freunde.js
 --- n111/restlicht/js/freunde.js	2026-12-30 19:45:21.025428197 +0000
-+++ n113/restlicht/js/freunde.js	2026-12-30 22:33:07.923949314 +0000
++++ n113/restlicht/js/freunde.js	2026-12-30 22:41:56.315160808 +0000
+@@ -2,7 +2,7 @@
+ // Die Insel gehört dem Gastgeber und wird nur bei ihm gespeichert. Gäste haben je Insel eine eigene Figur (LK+'gast:'+gid). S.gast markiert den Gast: SAVE.now schreibt dann NIE in a/b.
+ // Wer einen Gegner erzeugt, rechnet ihn; bei den anderen läuft er als Geist (e.gh). Geteilt werden Oberwelt und Stockwerke, Bunker und Höhlen betritt jeder für sich.
+ 'use strict';
+-const NET={n:0,rolle:null,ich:'',id:0,modus:'mit',code:'',name:'',V:new Map(),sp:new Map(),q:0,nid:1,sch:null,tot:[],drK:new Map(),ab:[]};
++const NET={n:0,rolle:null,ich:'',id:0,code:'',name:'',V:new Map(),sp:new Map(),q:0,nid:1,sch:null,tot:[],drK:new Map(),ab:[]};
+ const NABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',NPRE='restlicht1-',NVOR=[['axt',1],['hacke',1],['verband',3],['wasser',2],['beere',5]];
+ // Zum Stand der Welt gehört nur das hier; alles andere ist Sache der Figur
+ const NWELT=['seed','over','ups','t','name','mod','fl','ro','rl','of','sm','mast','sch'],NDICT=['sf','bs','hp','box','bt','lock','ow','tr','ts','da','ds','dh'],NSD=['fl','ro','rl','of','sm'];
+@@ -24,24 +24,24 @@
+ // Nachricht an einen bestimmten Spieler; Gäste schicken alles über den Gastgeber
+ NET.zu=function(id,o){if(this.rolle==='host'){const v=[...this.V.values()].find(v=>v.id===id);if(v)this.an(o,v.c)}else this.an({...o,an:id})};
+ // ---------- Gastgeber ----------
+-NET.host=async function(modus){if(!S||S.tp||S.gast)return;if(S.wo||S.in)throw new Error('Öffne die Insel an der Oberfläche deiner Heimatinsel');let e;for(let k=0;k<4;k++){const c=Array.from({length:5},()=>NABC[Math.random()*NABC.length|0]).join('');try{await this.oeffnen(NPRE+c,v=>this.klopf(v));this.code=c;e=null;break}catch(x){e=x;if(x.message!=='belegt')break}}if(e)throw e;
+-  this.beginn('host',modus);this.id=1;this.nz=2;this.S0=S;UI.big('Dein Server läuft','Code '+this.code)};
++NET.host=async function(){if(!S||S.tp||S.gast)return;if(S.wo||S.in)throw new Error('Öffne die Insel an der Oberfläche deiner Heimatinsel');let e;for(let k=0;k<4;k++){const c=Array.from({length:5},()=>NABC[Math.random()*NABC.length|0]).join('');try{await this.oeffnen(NPRE+c,v=>this.klopf(v));this.code=c;e=null;break}catch(x){e=x;if(x.message!=='belegt')break}}if(e)throw e;
++  this.beginn('host');this.id=1;this.nz=2;this.S0=S;UI.big('Dein Server läuft','Code '+this.code)};
+ NET.klopf=function(c){const v={c,id:0,da:0};this.V.set(c.id,v);c.rx=d=>{try{this.rein(JSON.parse(d),v)}catch(e){reportError(e)}};c.weg=()=>this.ging(v)};
+ NET.hallo=function(m,v){if(m.v!==document.documentElement.dataset.v)return this.an({a:'nein',t:'Ihr habt verschiedene Fassungen. Ladet beide das Spiel neu.'},v.c),0;if([...this.V.values()].filter(q=>q.da).length>=3)return this.an({a:'nein',t:'Der Server ist voll. Es können vier zusammen spielen.'},v.c),0;
+-  v.id=this.nz++;v.name=nSauber(m.name)||'Gast '+(v.id-1);const w={};for(const k of NWELT)if(S[k]!==undefined)w[k]=S[k];this.schau();const p={...newP(S.over),inv:Array(25).fill(null)};this.an({a:'welt',id:v.id,modus:this.modus,gid:S.gid,d:packState({...w,st:{},in:0,lvl:1,q:0,dun:null,p}),sp:this.liste()},v.c);v.da=1;this.drAlle(v);this.weiter({a:'neu',id:v.id,name:v.name},v.id);this.dazu(v.id,v.name)};
++  v.id=this.nz++;v.name=nSauber(m.name)||'Gast '+(v.id-1);const w={};for(const k of NWELT)if(S[k]!==undefined)w[k]=S[k];this.schau();const p={...newP(S.over),inv:Array(25).fill(null)};this.an({a:'welt',id:v.id,gid:S.gid,d:packState({...w,st:{},in:0,lvl:1,q:0,dun:null,p}),sp:this.liste()},v.c);v.da=1;this.drAlle(v);this.weiter({a:'neu',id:v.id,name:v.name},v.id);this.dazu(v.id,v.name)};
+ const newP=o=>({x:o.sx,y:o.sy,dir:0,hp:100,food:85,water:85,stam:100,inv:Array(25).fill(null),keys:{},sel:0,arm:null,bed:null});
+ NET.liste=function(){return[[1,this.name],...[...this.V.values()].filter(v=>v.da).map(v=>[v.id,v.name])]};
+ NET.ging=function(v){if(!this.V.has(v.c.id))return;this.V.delete(v.c.id);if(this.rolle==='gast'){this.ende('Die Verbindung zum Server ist weg.');return}if(v.da){this.fort(v.id);this.an({a:'weg',id:v.id})}};
+ // ---------- Gast ----------
+-NET.bei=async function(code){code=code.toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==5)throw new Error('Der Code hat fünf Zeichen');await this.oeffnen(null,()=>{});return new Promise((ok,nein)=>{const c=this.pe.ruf(NPRE+code),uhr=setTimeout(()=>aus(new Error('Der Server antwortet nicht. Stimmt der Code, und hat dein Freund das Spiel offen?')),16000),aus=e=>{clearTimeout(uhr);this.fehl=null;try{this.pe.destroy()}catch{}this.pe=null;this.V.clear();nein(e)};this.fehl=aus;const v={c,id:1,da:1};this.V.set(c.id,v);c.ja=()=>this.an({a:'hallo',v:document.documentElement.dataset.v,name:this.name},c);
++NET.bei=async function(code){code=code.toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==5)throw new Error('Der Code hat fünf Zeichen');await this.oeffnen(null,()=>{});return new Promise((ok,nein)=>{const c=this.pe.ruf(NPRE+code),uhr=setTimeout(()=>aus(new Error('Der Server antwortet nicht. Stimmt der Code, und hat dein Freund das Spiel offen?')),16000),aus=e=>{clearTimeout(uhr);this.fehl=null;try{this.pe.destroy()}catch{}this.pe=null;this.V.clear();nein(e)};this.fehl=aus;const v={c,id:1,da:1};this.V.set(c.id,v);c.ja=()=>this.an({a:'hallo',v:document.documentElement.dataset.v,name:this.name,k:this.wer()},c);
+   c.weg=()=>{if(!this.n)aus(new Error('Die Verbindung kam nicht zustande'));else this.ging(v)};c.rx=d=>{let m;try{m=JSON.parse(d)}catch{return}if(!this.n){if(m.a==='nein')aus(new Error(nSauber(m.t,90)));else if(m.a==='welt'){clearTimeout(uhr);this.fehl=null;try{this.code=code;this.betreten(m);ok()}catch(e){reportError(e);aus(new Error('Die Insel konnte nicht geladen werden'))}}return}try{this.rein(m,v)}catch(e){reportError(e)}}})};
+ NET.betreten=function(m){if(S&&!S.tp&&!S.gast&&!dead)SAVE.now(S);const w=unpackState({v:SAVE_V,d:m.d}),gid=nSauber(m.gid,20);let c=null;try{c=JSON.parse(localStorage.getItem(LK+'gast:'+gid));if(c&&c.c!==sum(c.d))c=null}catch{}
+   const n={st:{kill:0,wood:0,box:0,town:0,boss:0,died:0,built:{},made:{}},q:0,lvl:1,play:0,bew:1,an:{s:9},p:newP(w.over)};let s=n;if(c)try{s={...n,...JSON.parse(c.d)}}catch{s=n}for(const k of NWELT)if(w[k]!==undefined)s[k]=w[k];else delete s[k];s.in=0;s.fz=0;s.dun=null;s.gid='g'+gid;s.gast={gid};s.rev=0;const p=s.p;p.inv=okItems(p.inv);while(p.inv.length<25)p.inv.push(null);if(!I[p.arm])p.arm=null;if(!(p.hp>0))p.hp=60;
+   if(!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.y<0||p.x>s.over.w*16||p.y>s.over.h*16){p.x=s.over.sx;p.y=s.over.sy}if(!c)NVOR.forEach(([i,q],k)=>p.inv[k]={i,q});
+-  S=s;UI.p=null;if($('dlg').open)$('dlg').close();this.beginn('gast',m.modus);this.id=m.id;this.S0=S;play();for(const[id,name]of m.sp)if(id!==this.id)this.dazu(id,nSauber(name),1);UI.big(weltName(),this.modus==='mit'?'Ihr seid ein Team':'Jeder gegen jeden');UI.dirty=1;gastSichern(S)};
++  S=s;UI.p=null;if($('dlg').open)$('dlg').close();this.beginn('gast');this.id=m.id;this.S0=S;play();for(const[id,name]of m.sp)if(id!==this.id)this.dazu(id,nSauber(name),1);UI.big(weltName(),'Schau jemanden an, um ihn ins Team einzuladen');UI.dirty=1;gastSichern(S)};
+ function gastSichern(S){const o={...S};for(const k of[...NWELT,'dun','hoe','bun','tie','gast'])delete o[k];if(S.in){o.p={...S.p};[o.p.x,o.p.y]=S.back||[S.over.sx,S.over.sy]}o.in=0;const d=JSON.stringify(o);try{localStorage.setItem(LK+'gast:'+S.gast.gid,JSON.stringify({d,c:sum(d),at:Date.now()}))}catch{}}
+ // ---------- Beginn und Ende ----------
+-NET.beginn=function(rolle,modus){this.n=1;this.rolle=rolle;this.modus=modus==='gegen'?'gegen':'mit';this.sp.clear();this.drK.clear();this.sch=null;this.zt={};this.eig=new Map();this.lz=0;document.body.classList.add('netz')};
++NET.beginn=function(rolle){this.n=1;this.rolle=rolle;this.sp.clear();this.drK.clear();this.sch=null;this.zt={};this.eig=new Map();this.lz=0;document.body.classList.add('netz')};
+ NET.ende=function(t){if(!this.n)return;const gast=this.rolle==='gast';if(gast&&S&&S.gast)gastSichern(S);this.n=0;for(const v of this.V.values())try{v.c.close()}catch{}this.V.clear();try{this.pe&&this.pe.destroy()}catch{}this.pe=null;for(const e of E)if(e.gh)e.gone=1;E=E.filter(e=>!e.gh);this.sp.clear();this.rolle=null;reT=0;document.body.classList.remove('netz');
+   if(gast){const r=SAVE.local();S=null;Z=null;if($('dlg').open)$('dlg').close();if(!r){location.reload();return}loadRec(r);if(t)UI.dialog('Wieder auf deiner Insel',`<p>${t} Deine Figur auf der anderen Insel ist gesichert. Mit dem Code kommst du zurück.</p>`,[['Verstanden']])}else if(t)UI.toast(t)};
+ NET.dazu=function(id,name,still){this.sp.set(id,{id,name,v:{netz:id,x:-999,y:-999,hp:100,food:80,water:80,stam:100,roll:0,inv0:0,mov:0,sel:0,inv:Array(25).fill(null),keys:{},arm:null},e:{np:1,k:'p0',m:MOB.spieler,x:-999,y:-999,tx:-999,ty:-999,z:0,dir:0,an:0,mv:0,hp:100,max:100,fl:0,wu:0,cd:9,st:'idle',wa:0,wt:0,kx:0,ky:0,gh:id,sp:1,id,name}});if(!still){UI.toast(name+' ist da');SND.fx('quest')}};
 @@ -50,7 +50,9 @@
  NET.rein=function(m,v){if(this.rolle==='host'){if(m.a==='hallo')return v.da?0:this.hallo(m,v);if(!v.da)return;m.w=v.id;if(m.an){if(m.an!==1){const z=m.an;delete m.an;return this.zu(z,m)}delete m.an}else if(['p','e','s','dr','tot','rf'].includes(m.a))this.weiter(m,v.id)}
    const w=m.w||1,s=this.sp.get(w);
@@ -141,7 +200,7 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/freunde.js n113/restlicht/js/freu
  NET.eigene=function(){const L=[];for(const e of E){if(e.gh||e.gone||e.hp<=0||e.m.sea)continue;let nah=0;for(const s of this.sp.values())if(!s.e.weg&&hyp(s.v.x-e.x,s.v.y-e.y)<640)nah=1;if(!nah)continue;if(!e.nid)e.nid=this.nid++;const x={};let n=0;for(const k of NEX)if(e[k]){x[k]=typeof e[k]==='number'?+e[k].toFixed(2):1;n=1}L.push([e.nid,e.k,Math.round(e.x*4)/4,Math.round(e.y*4)/4,e.z|0,Math.round(e.hp),e.max,+(e.dir||0).toFixed(2),e.st==='chase'?1:e.st==='flee'?2:0,e.wu>0?+e.wu.toFixed(2):0,e.mv?1:0,n?x:0])}return L};
  NET.geister=function(l,w){if(S.in||S.wo)return;const da=new Set();for(const q of l){const[nid,k,x,y,z,hp,max,dir,st,wu,mv,ex]=q;if(!MOB[k]||!(max>0))continue;da.add(nid);let e=E.find(e=>e.gh===w&&e.nid===nid);if(!e){e={k,m:MOB[k],x,y,z,hp,max,dmg:0,dir,an:Math.random()*4,cd:9,st:'idle',wa:0,wt:0,kx:0,ky:0,fl:0,gh:w,nid};E.push(e)}e.tx=x;e.ty=y;e.z=z;if(!(e.wh>performance.now()))e.hp=Math.max(1,hp);e.max=max;e.dir=dir;e.st=st===1?'chase':st===2?'flee':'idle';e.wu=wu;e.mv=mv;for(const f of NEX)if(ex&&ex[f]!=null)e[f]=ex[f];else delete e[f];if(e.burn)e.burn=0}for(const e of E)if(e.gh===w&&!e.sp&&!da.has(e.nid))e.gone=1};
  NET.gleit=function(e,dt){const dx=e.tx-e.x,dy=e.ty-e.y,l=hyp(dx,dy);if(l>90){e.x=e.tx;e.y=e.ty}else{const q=1-Math.pow(.0004,dt);e.x+=dx*q;e.y+=dy*q}if(e.mv)e.an=(e.an+dt*7)%400;e.fl=Math.max(0,(e.fl||0)-dt);if(e.sw>0)e.sw=Math.max(0,e.sw-dt)};
-@@ -99,7 +101,7 @@
+@@ -99,15 +101,15 @@
  NET.beute=function(m){if(S.in||S.wo)return;for(const[nid,i,q,x,y,z]of m.l){if(!I[i]||!(q>0))continue;const d=DR.find(d=>d.nid===nid);if(d)d.q=q;else DR.push({nid,i,q:Math.min(999,q|0),x,y,z,l:0,wait:.8});this.drK.set(nid,q)}for(const k of m.x){const d=DR.find(d=>d.nid===k);if(d)d.q=0;this.drK.delete(k)}DR=DR.filter(d=>d.q>0)};
  // ---------- Takt ----------
  NET.zeit=0;NET.takt=function(){if(!this.n)return;if(!S||S!==this.S0||S.wo){this.ende(this.rolle==='host'?'Deine Insel ist wieder geschlossen':'');return}const t=performance.now(),dt=t-(this.lt0||t);this.lt0=t;this.z1=(this.z1||0)-dt;this.z2=(this.z2||0)-dt;this.z3=(this.z3||0)-dt;const stau=[...this.V.values()].some(v=>v.c.voll&&v.c.voll());
@@ -150,15 +209,37 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/freunde.js n113/restlicht/js/freu
      if(!S.in&&!S.wo){const L=[];for(const s of SH)if(!s.nt){s.nt=1;L.push([s.z||0,s.b?1:0,s.x|0,s.y|0,Math.round(s.vx),Math.round(s.vy),s.d,+s.l.toFixed(2),s.me?1:0])}if(L.length)this.an({a:'s',w:this.id,l:L});this.drSenden()}
      for(const s of this.sp.values())if(performance.now()-(s.e.mt||0)>6000&&s.e.mt)s.e.weg=1}
    if(this.z2<=0&&!stau){this.z2=160;this.ru=(this.ru||0)+1;this.an({a:'e',w:this.id,l:S.in||S.wo?[]:this.eigene()});this.diff(this.ru%2===0)}
-@@ -132,7 +134,7 @@
+   if(this.z3<=0){this.z3=2000;if(this.rolle==='host'){this.pz=(this.pz||0)+1;this.an({a:'T',t:+S.t.toFixed(5),c:this.pz%3?0:[S.over,...(S.ups||[])].map(nSumme)})}}};
+ setInterval(()=>{try{NET.takt()}catch(e){reportError(e)}},50);
+-// Wem etwas gehört: Z.ow[i]=Kennung, ohne Eintrag dem Gastgeber. Zählt nur „gegeneinander“.
++// Wem etwas gehört: Z.ow[i]=Kennung, ohne Eintrag dem Gastgeber. Dem eigenen Team gehört es mit (js/team.js).
+ NET.wer=function(){if(this.rolle==='host')return'h';try{let k=localStorage.getItem(LK+'kenn');if(!k){k=Math.random().toString(36).slice(2,10);localStorage.setItem(LK+'kenn',k)}return k}catch{return'g'+this.id}};
+-NET.auf=new Set();const fremd=i=>NET.n&&NET.modus==='gegen'&&!!(O[Z.o[i]]&&O[Z.o[i]].st)&&((Z.ow||{})[i]||'h')!==NET.wer();
++NET.auf=new Set();const fremd=i=>NET.n&&!!(O[Z.o[i]]&&O[Z.o[i]].st)&&!TEAM.gehoert((Z.ow||{})[i]||'h');
+ function codeFrage(i,l){UI.dialog('Codeschloss','<label class="nf">Vier Ziffern<input id="fcd" inputmode="numeric" maxlength="4" autocomplete="off"></label><p id="fm" role="status"></p>',[['Öffnen',()=>{if($('fcd').value===l.c){NET.auf.add(i+l.c);SND.fx('beep');const o=O[Z.o[i]];if(o&&o.use==='door'&&!o.offen)zuTun(o,i);return}SND.fx('no');$('fm').textContent='Falscher Code';$('fcd').value='';if(P&&!dead)hurt(5,P.x,P.y+4,'Codeschloss');return true}],['Abbrechen']])}
+ // ---------- Einbau ins Spiel ----------
+ {const gast=()=>NET.n&&NET.rolle==='gast';
+@@ -131,15 +133,15 @@
+  const ab0=ablegen;ablegen=function(...a){if(NET.n){say('Mit Freunden bleibt ihr auf dieser Insel');return}return ab0.apply(this,a)};
   const u0=update;update=function(dt){if(gast())reT=-1e9;if(NET.n)for(const s of NET.sp.values()){const e=s.e,q=s.heli;if(q){const l=1-Math.pow(.002,dt);q.x+=(q.zx-q.x)*l;q.y+=(q.zy-q.y)*l;q.h+=(q.zh-q.h)*l;q.a+=(((q.za-q.a+Math.PI*3)%TAU)-Math.PI)*l}NET.gleit(e,dt);const im=E.includes(e),soll=!e.weg&&!S.in&&!S.wo&&e.hp>0;if(soll){e.gone=0;if(!im)E.push(e)}else if(!soll&&im)E=E.filter(q=>q!==e)}u0(dt)};
   const l0=malLeute;malLeute=function(L){l0(L);if(NET.n&&!S.in&&!S.wo)for(const s of NET.sp.values()){const e=s.e;if(!e.weg&&e.hp>0&&e.tx!==-999&&!(EGO.on&&s.heli&&s.heli.f)&&(EGO.on||e.z===S.fz)&&!E.includes(e))L.push([e.y+3,10,e])}};
-  // Name über dem Kopf, am Bildrand ein Pfeil
+- // Name über dem Kopf, am Bildrand ein Pfeil
 - const o0=EGO.oben;EGO.oben=function(dt){o0.call(this,dt);if(!NET.n||S.in||S.wo||UI.p)return;const X=this.x2;X.textAlign='center';for(const s of NET.sp.values()){const e=s.e;if(e.weg||e.hp<=0||e.tx===-999)continue;const d=hyp(e.x-P.x,e.y-P.y)/T,p=this.punkt(e.x,e.y,(e.z||0)*EH+2.2),c=NET.modus==='mit'?'#9be38a':'#ff9a7a';if(p&&p[0]>0&&p[0]<innerWidth){if(NET.modus==='gegen'&&d>14)continue;X.font='17px "Kopf",sans-serif';const t=s.name+(d>12?' '+Math.round(d)+' m':'');X.lineWidth=4;X.strokeStyle='#15141a';X.strokeText(t,p[0],p[1]);X.fillStyle=c;X.fillText(t,p[0],p[1]);if(NET.modus==='mit'){X.fillStyle='#15141acc';X.fillRect(p[0]-23,p[1]+4,46,5);X.fillStyle='#d8483a';X.fillRect(p[0]-22,p[1]+5,44*clamp(e.hp/100,0,1),3)}}else if(NET.modus==='mit'){const a=Math.atan2(e.y-P.y,e.x-P.x)-this.yaw,li=Math.sin(a)<0,x=li?18:innerWidth-18,y=innerHeight*.42;X.fillStyle=c;X.beginPath();X.moveTo(x+(li?-9:9),y);X.lineTo(x+(li?5:-5),y-9);X.lineTo(x+(li?5:-5),y+9);X.fill();X.font='14px "Kopf",sans-serif';X.textAlign=li?'left':'right';X.lineWidth=3;X.strokeStyle='#15141a';const t=s.name+' '+Math.round(d)+' m';X.strokeText(t,li?8:innerWidth-8,y+26);X.fillText(t,li?8:innerWidth-8,y+26);X.textAlign='center'}}};
-+ const o0=EGO.oben;EGO.oben=function(dt){o0.call(this,dt);if(!NET.n||S.in||S.wo||UI.p)return;const X=this.x2;X.textAlign='center';for(const s of NET.sp.values()){const e=s.e;if(e.weg||e.hp<=0||e.tx===-999)continue;const d=hyp(e.x-P.x,e.y-P.y)/T,p=this.punkt(e.x,e.y,(e.z||0)*EH+(e.bod>0?1:2.2)),c=NET.modus==='mit'?'#9be38a':'#ff9a7a';if(p&&p[0]>0&&p[0]<innerWidth){if(NET.modus==='gegen'&&d>14)continue;X.font='17px "Kopf",sans-serif';const t=s.name+(e.bod>0?' liegt am Boden, '+e.bod+' s':'')+(d>12?' '+Math.round(d)+' m':'');X.lineWidth=4;X.strokeStyle='#15141a';X.strokeText(t,p[0],p[1]);X.fillStyle=c;X.fillText(t,p[0],p[1]);if(NET.modus==='mit'){X.fillStyle='#15141acc';X.fillRect(p[0]-23,p[1]+4,46,5);X.fillStyle='#d8483a';X.fillRect(p[0]-22,p[1]+5,44*clamp(e.hp/100,0,1),3)}}else if(NET.modus==='mit'){const a=Math.atan2(e.y-P.y,e.x-P.x)-this.yaw,li=Math.sin(a)<0,x=li?18:innerWidth-18,y=innerHeight*.42;X.fillStyle=c;X.beginPath();X.moveTo(x+(li?-9:9),y);X.lineTo(x+(li?5:-5),y-9);X.lineTo(x+(li?5:-5),y+9);X.fill();X.font='14px "Kopf",sans-serif';X.textAlign=li?'left':'right';X.lineWidth=3;X.strokeStyle='#15141a';const t=s.name+' '+Math.round(d)+' m';X.strokeText(t,li?8:innerWidth-8,y+26);X.fillText(t,li?8:innerWidth-8,y+26);X.textAlign='center'}}};
++ // Name über dem Kopf: das Team immer, andere nur aus der Nähe und wenn man sie sieht
++ const o0=EGO.oben;EGO.oben=function(dt){o0.call(this,dt);if(!NET.n||S.in||S.wo||UI.p)return;const X=this.x2;X.textAlign='center';for(const s of NET.sp.values()){const e=s.e;if(e.weg||e.hp<=0||e.tx===-999)continue;const d=hyp(e.x-P.x,e.y-P.y)/T,p=this.punkt(e.x,e.y,(e.z||0)*EH+(e.bod>0?1:2.2)),tm=TEAM.im(e.id),c=tm?'#9be38a':'#f2efe6';if(p&&p[0]>0&&p[0]<innerWidth){if(!tm&&(d>14||!los(e.x,e.y-4,P.x,P.y-4)))continue;X.font='17px "Kopf",sans-serif';const t=s.name+(e.bod>0?' liegt am Boden, '+e.bod+' s':'')+(tm&&d>12?' '+Math.round(d)+' m':'');X.lineWidth=4;X.strokeStyle='#15141a';X.strokeText(t,p[0],p[1]);X.fillStyle=c;X.fillText(t,p[0],p[1]);if(tm){X.fillStyle='#15141acc';X.fillRect(p[0]-23,p[1]+4,46,5);X.fillStyle='#d8483a';X.fillRect(p[0]-22,p[1]+5,44*clamp(e.hp/100,0,1),3)}}}};
   const n0=SAVE.now;SAVE.now=function(S){if(S&&S.gast){gastSichern(S);return this.cur}return n0.call(this,S)};const p0=SAVE.push;SAVE.push=function(...a){if(S&&S.gast)return;return p0.apply(this,a)};
   const pz=packZone;packZone=function(z){return z.mobs&&z.mobs.some(m=>m.gh)?pz({...z,mobs:z.mobs.filter(m=>!m.gh)}):pz(z)}}
  // ---------- Fenster ----------
+ const NRUF=['Hierher!','Achtung!','Danke!','Ich brauche Hilfe'];
+ const nLink=()=>location.origin+location.pathname+'#f='+NET.code;
+ function freundeFenster(code){const feld=`<label class="nf">Dein Name<input id="fn" maxlength="14" autocomplete="off" value="${ESC(nName()||'')}" placeholder="Name im Spiel"></label>`,merk=()=>{NET.name=nSauber($('fn').value.trim())||'Überlebender';try{localStorage.setItem(LK+'spname',NET.name)}catch{}},fehl=e=>{const q=$('fm');if(q)q.textContent=e.message||'Das hat nicht geklappt'};
+-  if(NET.n){const h=NET.rolle==='host',l=[...NET.sp.values()].map(s=>ESC(s.name));UI.dialog(h?'Deine Insel ist offen':'Zu Gast',`<p class="ncode">${ESC(NET.code)}</p><p>${NET.modus==='mit'?'Ihr spielt zusammen.':'Jeder gegen jeden.'} ${l.length?'Dabei: '+l.join(', '):'Noch ist niemand da.'}</p><p class="klein">${h?'Gib den Code oder die Einladung weiter. Die Insel bleibt offen, solange dein Spiel läuft.':'Deine Figur auf dieser Insel wird von selbst gesichert.'}</p>`,[['Weiterspielen'],['Einladung teilen',async()=>{try{if(navigator.share)await navigator.share({text:'Komm auf meine Insel in Restlicht. Code '+NET.code,url:nLink()});else{await navigator.clipboard.writeText(nLink());UI.toast('Einladung kopiert')}}catch{}return true}],['Rufen',()=>{setTimeout(()=>UI.dialog('Rufen','',NRUF.map((t,i)=>[t,()=>{NET.an({a:'rf',w:NET.id,i})}])),30)}],[h?'Insel schließen':'Insel verlassen',()=>{setTimeout(()=>NET.ende(h?'Deine Insel ist wieder geschlossen':''),30)}]]);return}
+-  const kann=S&&!S.tp&&$('title').hidden;UI.dialog('Mit Freunden',feld+(kann?'':`<p class="klein">Um deine eigene Insel zu öffnen, spiel sie weiter und tippe im Menü auf „Mit Freunden“.</p>`)+`<label class="nf">Code der Insel<input id="fc" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${ESC(code||'')}" placeholder="5 Zeichen"></label><p id="fm" role="status"></p><p class="klein">Eure Geräte verbinden sich direkt. Dafür sehen sie gegenseitig ihre Internetadresse. Spiel deshalb nur mit Leuten, die du kennst.</p>`,[['Beitreten',async()=>{merk();SND.start();$('fm').textContent='Verbinde …';try{await NET.bei($('fc').value)}catch(e){fehl(e)}return true}],...(kann?[['Insel öffnen: zusammen',()=>auf('mit')],['Insel öffnen: gegeneinander',()=>auf('gegen')]]:[]),['Schließen']]);
+-  const auf=async m=>{merk();$('fm').textContent='Insel wird geöffnet …';try{await NET.host(m);setTimeout(()=>freundeFenster(),60)}catch(e){fehl(e);return true}}}
++  if(NET.n){const h=NET.rolle==='host',l=[...NET.sp.values()].map(s=>ESC(s.name));UI.dialog(h?'Deine Insel ist offen':'Zu Gast',`<p class="ncode">${ESC(NET.code)}</p><p>${l.length?'Dabei: '+l.join(', '):'Noch ist niemand da.'}</p><p class="klein">${h?'Gib den Code oder die Einladung weiter. Die Insel bleibt offen, solange dein Spiel läuft.':'Deine Figur auf dieser Insel wird von selbst gesichert.'}</p>`,[['Weiterspielen'],['Einladung teilen',async()=>{try{if(navigator.share)await navigator.share({text:'Komm auf meine Insel in Restlicht. Code '+NET.code,url:nLink()});else{await navigator.clipboard.writeText(nLink());UI.toast('Einladung kopiert')}}catch{}return true}],['Rufen',()=>{setTimeout(()=>UI.dialog('Rufen','',NRUF.map((t,i)=>[t,()=>{NET.an({a:'rf',w:NET.id,i})}])),30)}],[h?'Insel schließen':'Insel verlassen',()=>{setTimeout(()=>NET.ende(h?'Deine Insel ist wieder geschlossen':''),30)}]]);return}
++  const kann=S&&!S.tp&&$('title').hidden;UI.dialog('Mit Freunden',feld+(kann?'':`<p class="klein">Um deine eigene Insel zu öffnen, spiel sie weiter und tippe im Menü auf „Mit Freunden“.</p>`)+`<label class="nf">Code der Insel<input id="fc" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${ESC(code||'')}" placeholder="5 Zeichen"></label><p id="fm" role="status"></p><p class="klein">Eure Geräte verbinden sich direkt. Dafür sehen sie gegenseitig ihre Internetadresse. Spiel deshalb nur mit Leuten, die du kennst.</p>`,[['Beitreten',async()=>{merk();SND.start();$('fm').textContent='Verbinde …';try{await NET.bei($('fc').value)}catch(e){fehl(e)}return true}],...(kann?[['Insel öffnen',()=>auf()]]:[]),['Schließen']]);
++  const auf=async()=>{merk();$('fm').textContent='Insel wird geöffnet …';try{await NET.host();setTimeout(()=>freundeFenster(),60)}catch(e){fehl(e);return true}}}
+ {const k0=tagKnopf;tagKnopf=function(){k0();const b=document.createElement('button');b.id='frb';b.textContent='Mit Freunden';b.onclick=()=>freundeFenster();$('nw').after(b);const m=location.hash.match(/^#f=([A-Za-z0-9]{5})$/);if(m){history.replaceState(null,'',location.pathname+location.search);freundeFenster(m[1].toUpperCase())}}}
 diff -ruN '--exclude=*.webp' n111/restlicht/js/game.js n113/restlicht/js/game.js
 --- n111/restlicht/js/game.js	2026-12-30 21:54:01.144690085 +0000
 +++ n113/restlicht/js/game.js	2026-12-30 22:20:15.815232329 +0000
@@ -180,6 +261,18 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/game.js n113/restlicht/js/game.js
  function respawn(){dead=false;enter();unstick(P,4);P.inv0=2;UI.dirty=1;paused=false}
  
  // ---------- Handeln ----------
+diff -ruN '--exclude=*.webp' n111/restlicht/js/heli.js n113/restlicht/js/heli.js
+--- n111/restlicht/js/heli.js	2026-12-30 21:54:01.147373160 +0000
++++ n113/restlicht/js/heli.js	2026-12-30 22:41:36.230280237 +0000
+@@ -92,7 +92,7 @@
+  const wa=w.t<=0?'TANK LEER':w.t<15?'WENIG BENZIN':w.hp<35?'SCHADEN':H.lan?'LANDUNG':H.rp<.85?'ROTOR LÄUFT AN':'';if(wa&&(REN.t*2.4%2<1.4)){R(92,22,200,34,/LAND|ROTOR/.test(wa)?'#c98a1e':'#c8352c');t(wa,192,47,22,'#fff','center')}
+  // Navi: Karte dreht mit, oben ist vorn
+  X.save();X.beginPath();X.roundRect(394,10,364,300,12);X.clip();R(394,10,364,300,'#16201f');X.translate(576,186);X.rotate(-w.a-Math.PI/2);const g=6.2,M=REN.mapCanvas();X.imageSmoothingEnabled=false;X.drawImage(M,-w.x/T*g,-w.y/T*g,M.width*g,M.height*g);X.imageSmoothingEnabled=true;let nah=null,nd=1e9;const pk=(x,y,c,n)=>{const dx=(x-w.x/T)*g,dy=(y-w.y/T)*g,l=hyp(dx,dy),q=l>118?118/l:1;X.save();X.translate(dx*q,dy*q);X.rotate(w.a+Math.PI/2);X.fillStyle=c;X.strokeStyle='#0b0d0e';X.lineWidth=3;X.beginPath();X.arc(0,0,7,0,TAU);X.fill();X.stroke();if(n&&q===1){X.lineWidth=5;X.font='600 18px "Barlow Semi Condensed",sans-serif';X.textAlign='center';X.strokeText(n,0,-13);X.fillStyle='#fff';X.fillText(n,0,-13)}X.restore()};
+- for(const o of S.over.poi)if((S.seen||{})[(o.y>>3)*(S.over.w>>3)+(o.x>>3)]||o.k==='post'){const d=hyp(o.x-w.x/T,o.y-w.y/T);if(d<nd){nd=d;nah=o}if(d<30)pk(o.x,o.y,'#ffcf5a',o.n)}if(P.bed!=null&&!P.bedw)pk(P.bed%S.over.w,P.bed/S.over.w|0,'#6fd08a','Zuhause');for(const z of REN.goals())pk(z.x/T,z.y/T,z.c||'#ff8a3a');if(NET.n)for(const q of NET.sp.values())if(!q.e.weg)pk(q.e.x/T,q.e.y/T,'#7fc8ff',q.name);X.restore();
++ for(const o of S.over.poi)if((S.seen||{})[(o.y>>3)*(S.over.w>>3)+(o.x>>3)]||o.k==='post'){const d=hyp(o.x-w.x/T,o.y-w.y/T);if(d<nd){nd=d;nah=o}if(d<30)pk(o.x,o.y,'#ffcf5a',o.n)}if(P.bed!=null&&!P.bedw)pk(P.bed%S.over.w,P.bed/S.over.w|0,'#6fd08a','Zuhause');for(const z of REN.goals())pk(z.x/T,z.y/T,z.c||'#ff8a3a');if(NET.n)for(const q of NET.sp.values())if(!q.e.weg&&TEAM.im(q.id))pk(q.e.x/T,q.e.y/T,'#7fc8ff',q.name);X.restore();
+  X.fillStyle='#fff';X.strokeStyle='#0b0d0e';X.lineWidth=4;X.beginPath();X.moveTo(576,168);X.lineTo(589,200);X.lineTo(576,192);X.lineTo(563,200);X.closePath();X.stroke();X.fill();R(394,10,364,36,'#0b0d0ed8');const gr=((Math.round(w.a*180/Math.PI)+90)%360+360)%360;t(['N','NO','O','SO','S','SW','W','NW'][Math.round(gr/45)%8]+' '+gr+'°',406,36,24,'#ffcf5a');if(nah)t(nah.n+' '+Math.round(nd)+' m',748,36,20,'#fff','right')};
+ // Fernsicht: die ganze Insel in drei Zeichenaufrufen, nur aus der Luft. Nahe Stellen bleiben frei, dort steht die echte Welt
+ const WEIT={s:null,p:{value:new THREE.Vector3()}};
 diff -ruN '--exclude=*.webp' n111/restlicht/js/kleid.js n113/restlicht/js/kleid.js
 --- n111/restlicht/js/kleid.js	2026-12-30 21:54:01.147054365 +0000
 +++ n113/restlicht/js/kleid.js	2026-12-30 22:24:29.379306069 +0000
@@ -212,6 +305,85 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/mitspieler.js n113/restlicht/js/m
 + const o0=EGO.oben;EGO.oben=function(dt){o0.call(this,dt);if(!MS.da()||UI.p||!MS.e.size)return;const X=this.x2;X.textAlign='center';for(const e of MS.e.values()){if(e.hp<=0||e.z!==S.fz)continue;const d=hyp(e.x-P.x,e.y-P.y)/T;if(d>13||!los(e.x,e.y-4,P.x,P.y-4))continue;const p=this.punkt(e.x,e.y,(e.z||0)*EH+(e.bod>0?.95:2.15));if(!p||p[0]<0||p[0]>innerWidth)continue;X.lineWidth=4;X.strokeStyle='rgba(12,14,18,.85)';X.font='16px "Kopf",sans-serif';X.fillStyle=e.st==='chase'||e.raz?'#ff8a6a':'#f2efe6';X.strokeText(e.name,p[0],p[1]);X.fillText(e.name,p[0],p[1]);if(e.blase){X.font='15px "Kopf",sans-serif';X.fillStyle='#ffe9b0';X.strokeText(e.blase.s,p[0],p[1]-20);X.fillText(e.blase.s,p[0],p[1]-20)}}};
   // Aussehen: einfache Kleidung bis gute Ausrüstung
   const f1=bandeFiguren;bandeFiguren=function(){f1();const L=[{coat:'#56604a',coat2:'#3d4534',coat3:'#76826a',hair:'#5a3a22',hair3:'#80573a',pants:'#4a4438',pants2:'#35302a'},{coat:'#7a3f34',coat2:'#572c25',coat3:'#a05a4c',beanie:'#3a3f48',beanie2:'#282c33',beanie3:'#565d68',pants:'#39424e',pants2:'#29303a'},{coat:'#41566b',coat2:'#2e3e4e',coat3:'#5f7890',hair:'#1f1a1c',hair3:'#3d3438',skin:'#a87450',skin2:'#85583a'},{coat:'#8a7a5a',coat2:'#665a42',coat3:'#ab9a78',cap:'#4a4f3c',cap2:'#34382b',cap3:'#6a7058',pants:'#4f4636',pants2:'#3a3328'},{coat:'#3a3f38',coat2:'#292d28',coat3:'#565d53',helm:'#6d6a5a',helm2:'#4c4a3e',helm3:'#98947e',plate:'#5d6570',plate3:'#a8b1bb'},{coat:'#5b4a6a',coat2:'#41354d',coat3:'#7b6790',hair:'#a85a2a',hair3:'#d08448',scarf:'#c9b27a'}];L.forEach((q,i)=>makeSet('ms'+i,Object.assign({},PAL.p0,{pack:i%2?PAL.p0.pack:0,cap:0,beanie:0,scarf:q.coat2},q)))}}
+diff -ruN '--exclude=*.webp' n111/restlicht/js/navi.js n113/restlicht/js/navi.js
+--- n111/restlicht/js/navi.js	2026-12-30 19:45:21.027754005 +0000
++++ n113/restlicht/js/navi.js	2026-12-30 22:41:36.227832732 +0000
+@@ -40,7 +40,7 @@
+   X.save();X.beginPath();X.roundRect(x0,y0,B,Q,10);X.clip();
+   // Namen: nahe zuerst, nie übereinander. Was außerhalb liegt, steht am Rand mit Entfernung
+   const L=[],frei=(a,b,c,d)=>!L.some(q=>a<q[0]+q[2]&&a+c>q[0]&&b<q[1]+q[3]&&b+d>q[1]);L.push([mx-16,my-22,32,42]);const Z1=[];
+-  for(const o of NAVI.orte())Z1.push([o.x,o.y,'#ffcf5a',o.n,o.klein?1:0]);if(P.bed!=null&&!P.bedw)Z1.push([P.bed%S.over.w,P.bed/S.over.w|0,'#7ff0a0','Deine Base',-1]);for(const z of REN.kompass())Z1.push([z.x/T,z.y/T,z.c,'Wegpunkt',-1]);if(NET.n)for(const q of NET.sp.values())if(!q.e.weg)Z1.push([q.e.x/T,q.e.y/T,'#7fc8ff',q.name,-1]);
++  for(const o of NAVI.orte())Z1.push([o.x,o.y,'#ffcf5a',o.n,o.klein?1:0]);if(P.bed!=null&&!P.bedw)Z1.push([P.bed%S.over.w,P.bed/S.over.w|0,'#7ff0a0','Deine Base',-1]);for(const z of REN.kompass())Z1.push([z.x/T,z.y/T,z.c,'Wegpunkt',-1]);if(NET.n)for(const q of NET.sp.values())if(!q.e.weg&&TEAM.im(q.id))Z1.push([q.e.x/T,q.e.y/T,'#7fc8ff',q.name,-1]);
+   for(const z of Z1)z.d=hyp(z[0]-w.x/T,z[1]-w.y/T);Z1.sort((a,b)=>a[4]-b[4]||a.d-b.d);
+   for(const[ax,ay,c,n,,]of Z1){const q=Z1.find(e=>e[0]===ax&&e[1]===ay&&e[3]===n),dx=(ax-w.x/T)*g,dy=(ay-w.y/T)*g;let X1=mx+dx*C1-dy*S1,Y1=my+dx*S1+dy*C1;const f=Math.min(1,X1<x0+16?(mx-x0-16)/(mx-X1):X1>x0+B-16?(x0+B-16-mx)/(X1-mx):1,Y1<y0+16?(my-y0-16)/(my-Y1):Y1>y0+Q-16?(y0+Q-16-my)/(Y1-my):1),fern=f<1;if(fern){if(!n||q.d>700&&c==='#ffcf5a')continue;X1=mx+(X1-mx)*f;Y1=my+(Y1-my)*f}
+     X.fillStyle=c;X.strokeStyle='#0b0d0e';X.lineWidth=4;X.beginPath();X.arc(X1,Y1,fern?6:8,0,TAU);X.stroke();X.fill();if(!n)continue;const gr=fern?28:37,s=fern?n+' '+Math.round(q.d)+' m':n;F(gr,700);const b=X.measureText(s).width+8,h=gr;let ok=null;for(const[u,v1]of[[-b/2,-h-10],[-b/2,12],[14,-h/2],[-b-14,-h/2],[-b/2,-2*h-10],[-b/2,h+12]]){const a1=clamp(X1+u,x0+4,x0+B-b-4),b1=clamp(Y1+v1,y0+4,y0+Q-h-4);if(frei(a1,b1,b,h)){ok=[a1,b1];break}}if(!ok)continue;L.push([ok[0],ok[1],b,h]);X.textAlign='left';X.lineWidth=7;X.lineJoin='round';X.strokeStyle='#0b0d0ee0';X.strokeText(s,ok[0]+4,ok[1]+h*.82);X.fillStyle=fern?'#e6dcc0':c==='#ffcf5a'?'#fff':c;X.fillText(s,ok[0]+4,ok[1]+h*.82)}
+diff -ruN '--exclude=*.webp' n111/restlicht/js/schrank.js n113/restlicht/js/schrank.js
+--- n111/restlicht/js/schrank.js	2026-12-30 19:45:21.025676874 +0000
++++ n113/restlicht/js/schrank.js	2026-12-30 22:41:36.226999350 +0000
+@@ -34,7 +34,7 @@
+ const wsSchutz=i=>{const w=wsNah(i,Z.w),a=w&&wsTag(w);return a&&a.ok?.7:1};
+ {const u0=update;update=function(dt){u0(dt);if(!dead)schrankTakt(dt)};
+  const d0=doBuild;doBuild=function(){const g=build&&build.id==='wschr'&&ghost(),i=g&&g.ok&&!g.rep?g.i:-1;d0();if(i>=0&&O[Z.o[i]]?.id==='wschr'){Z.box[i]=Z.box[i]||[];say('Lege Holz und Stein hinein, dann hält er dein Haus instand')}};
+- const g0=ghost;ghost=function(){const r=g0();if(r&&r.ok&&build){if(build.id==='wschr'&&!r.rep&&schraenke().some(w=>hyp(w.x-r.x,w.y-r.y)<=WSR)){r.ok=false;r.why='Hier steht schon ein Werkzeugschrank in der Nähe'}else if(S.gast&&NET.modus==='gegen'&&wsNah(r.i,Z.w)&&((Z.ow||{})[wsNah(r.i,Z.w).i]||'h')!==NET.wer()){r.ok=false;r.why='Dieses Gebiet gehört jemand anderem'}}return r};
++ const g0=ghost;ghost=function(){const r=g0();if(r&&r.ok&&build){if(build.id==='wschr'&&!r.rep&&schraenke().some(w=>hyp(w.x-r.x,w.y-r.y)<=WSR)){r.ok=false;r.why='Hier steht schon ein Werkzeugschrank in der Nähe'}else if(NET.n&&wsNah(r.i,Z.w)&&!TEAM.gehoert((Z.ow||{})[wsNah(r.i,Z.w).i]||'h')){r.ok=false;r.why='Dieses Gebiet gehört jemand anderem'}}return r};
+  const r0=UI.render;UI.render=function(...a){const r=r0.apply(this,a);if(this.p==='box'&&O[Z.o[this.arg]]?.id==='wschr'){const w=schraenke().find(w=>w.z===Z&&w.i===this.arg);if(w){const c=wsKosten(w),an=wsTag(w),e=document.createElement('p');e.className='dim wst';e.innerHTML=`${an&&an.ok?'<b class="gut">Dein Haus ist geschützt.</b>':'<b class="no">Dein Haus zerfällt: Es fehlt Material.</b>'} Unterhalt am Tag: <span class="cost">${Object.keys(c).length?Object.entries(c).map(([k,n])=>`<em>${pic(k)}${n}</em>`).join(''):'nichts'}</span>${Object.keys(c).length?' Reicht noch für '+(wsTage(w)===1?'einen Tag':wsTage(w)+' Tage')+'.':''} Spielst du nicht, zählt jeder echte Tag.`;const s=$('sheet').querySelector('.bag section');if(s)s.prepend(e)}}return r}}
+ // ---------- Hammer ----------
+ let hamZiel=()=>{if(!build||build.id!=='x'||dead)return null;const g=ghost();if(!g||g.dk)return null;const o=O[Z.o[g.i]];return o&&o.st?{i:g.i,o}:null};
+diff -ruN '--exclude=*.webp' n111/restlicht/js/server.js n113/restlicht/js/server.js
+--- n111/restlicht/js/server.js	2026-12-30 19:45:21.027798045 +0000
++++ n113/restlicht/js/server.js	2026-12-30 22:41:36.239003774 +0000
+@@ -1,25 +1,25 @@
+ // Restlicht: Server-Fenster. Erstellen und Beitreten nebeneinander, alles ohne Rollen im Querformat sichtbar; auch vom Startbildschirm aus.
+ // Der Gastgeber bleibt unter seinem Code erreichbar, auch wenn er kurz in eine andere App wechselt.
+ 'use strict';
+-let srvArt='mit',srvLos=0;
++let srvLos=0;
+ const srvName=()=>{const f=$('fn');NET.name=nSauber((f?f.value:nName()).trim())||'Überlebender';try{localStorage.setItem(LK+'spname',NET.name)}catch{}};
+ const srvMeld=(t,rot)=>{const q=$('fm');if(q){q.textContent=t;q.classList.toggle('rot',!!rot)}};
+ async function srvTeilen(){const text='Komm auf meinen Server in Restlicht. Code '+NET.code;try{if(navigator.share)await navigator.share({text,url:nLink()});else{await navigator.clipboard.writeText(text+' '+nLink());srvMeld('Einladung kopiert. Füge sie in eine Nachricht ein.')}}catch(e){if(e&&e.name!=='AbortError')srvMeld('Teilen ging nicht. Sag deinem Freund den Code.',1)}}
+ // Vom Startbildschirm: erst die eigene Welt laden, dann öffnen
+ async function srvWelt(){if(S&&$('title').hidden)return;$('go').click();for(let k=0;k<60&&!(S&&$('title').hidden);k++)await new Promise(r=>setTimeout(r,100));if(!S||!$('title').hidden)throw new Error('Deine Welt konnte nicht geladen werden')}
+ async function srvAuf(){if(srvLos)return;srvLos=1;srvName();SND.start();srvMeld('Server wird erstellt …');const k=$('srva');if(k)k.disabled=true;
+-  try{await srvWelt();if(S.tp||S.gast)throw new Error('Das geht nur in deiner eigenen Welt');if(S.wo||S.in)throw new Error('Geh erst nach draußen auf deine Heimatinsel, dann geht es');await NET.host(srvArt);freundeFenster()}
++  try{await srvWelt();if(S.tp||S.gast)throw new Error('Das geht nur in deiner eigenen Welt');if(S.wo||S.in)throw new Error('Geh erst nach draußen auf deine Heimatinsel, dann geht es');await NET.host();freundeFenster()}
+   catch(e){if(!$('dlg').open)freundeFenster();srvMeld(e.message||'Das hat nicht geklappt',1)}finally{srvLos=0;const q=$('srva');if(q)q.disabled=false}}
+ async function srvRein(){if(srvLos)return;const c=$('fc').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==5)return srvMeld('Der Code hat fünf Zeichen',1);srvLos=1;srvName();SND.start();srvMeld('Verbinde …');$('srvb').disabled=true;$('fc').blur();
+   try{for(let k=1;;k++)try{await NET.bei(c);break}catch(e){if(k>2||!/zustande|antwortet nicht|Keine Antwort/.test(e.message||''))throw e;srvMeld('Noch ein Versuch …');await new Promise(r=>setTimeout(r,900))}const d=$('dlg');if(d.open)d.close();if(S&&!dead&&!UI.p)paused=false}catch(e){srvMeld(e.message||'Das hat nicht geklappt',1)}finally{srvLos=0;const q=$('srvb');if(q)q.disabled=false}}
+ {const d0=UI.dialog;UI.dialog=function(t,h,b){$('dlg').classList.toggle('srvd',h.includes('class="srv'));const r=d0.call(this,t,h,b);if(h.includes('class="srv')){const x=$('dlg').querySelector('.btns button');x.textContent='✕';x.className='zu';x.setAttribute('aria-label','Schließen')}return r}}
+ freundeFenster=function(code){
+-  if(NET.n){const h=NET.rolle==='host',l=[...NET.sp.values()].map(s=>ESC(s.name));
+-    UI.dialog(h?'Dein Server läuft':'Du bist auf einem Server',`<div class="srv an"><section><p class="ncode">${ESC(NET.code)}</p><p>${NET.modus==='mit'?'Im Team':'Jeder gegen jeden'}. ${l.length?'Dabei: '+l.join(', '):'Noch ist niemand da.'}</p></section><section>${h?'<button id="srvt" class="go">Einladung schicken</button>':''}<button id="srvw">Weiterspielen</button><button id="srvr">Kurz rufen</button><button id="srvz">${h?'Server schließen':'Server verlassen'}</button></section></div><p id="fm" role="status">${h?'Der Server läuft, solange dein Spiel offen ist. Ihr könnt euch gegenseitig treffen.':'Deine Figur hier wird von selbst gesichert.'}</p>`,[['Schließen']]);
+-    const zu=()=>$('dlg').querySelector('.btns button').click();if(h)$('srvt').onclick=srvTeilen;$('srvw').onclick=zu;$('srvr').onclick=()=>UI.dialog('Rufen','',NRUF.map((t,i)=>[t,()=>{NET.an({a:'rf',w:NET.id,i})}]));$('srvz').onclick=()=>{zu();setTimeout(()=>NET.ende(h?'Dein Server ist geschlossen':''),30)};return}
++  if(NET.n){const h=NET.rolle==='host';
++    UI.dialog(h?'Dein Server läuft':'Du bist auf einem Server',`<div class="srv an"><section><p class="ncode">${ESC(NET.code)}</p><div id="tliste"></div></section><section>${h?'<button id="srvt" class="go">Einladung schicken</button>':''}<button id="srvw">Weiterspielen</button><button id="srvr">Kurz rufen</button><button id="srvz">${h?'Server schließen':'Server verlassen'}</button></section></div><p id="fm" role="status">${h?'Der Server läuft, solange dein Spiel offen ist. Auch im Team könnt ihr euch treffen.':'Deine Figur hier wird von selbst gesichert.'}</p>`,[['Schließen']]);
++    TEAM.liste();const zu=()=>$('dlg').querySelector('.btns button').click();if(h)$('srvt').onclick=srvTeilen;$('srvw').onclick=zu;$('srvr').onclick=()=>UI.dialog('Rufen','',NRUF.map((t,i)=>[t,()=>{NET.an({a:'rf',w:NET.id,i})}]));$('srvz').onclick=()=>{zu();setTimeout(()=>NET.ende(h?'Dein Server ist geschlossen':''),30)};return}
+   const kann=!(S&&(S.tp||S.gast));
+-  UI.dialog('Zusammen spielen',`<label class="nf snm">Dein Name<input id="fn" maxlength="14" autocomplete="off" value="${ESC(nName()||'')}" placeholder="Name im Spiel"></label><div class="srv"><section><h3>Server erstellen</h3><div class="swahl" role="group" aria-label="Spielart"><button data-w="mit">Im Team</button><button data-w="gegen">Jeder gegen jeden</button></div><button id="srva" class="go"${kann?'':' disabled'}>Server erstellen</button></section><section><h3>Server beitreten</h3><input id="fc" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Code des Servers" value="${ESC(code||'')}" placeholder="Code, 5 Zeichen"><button id="srvb" class="go">Beitreten</button></section></div><p id="fm" role="status"></p><p class="klein">Ihr könnt euch immer gegenseitig treffen. Im Team seht ihr eure Namen. Eure Handys verbinden sich direkt und sehen dabei gegenseitig ihre Internetadresse. Spiel nur mit Leuten, die du kennst.</p>`,[['Schließen']]);
+-  const d=$('dlg'),mal=()=>d.querySelectorAll('[data-w]').forEach(b=>{b.classList.toggle('on',b.dataset.w===srvArt);b.setAttribute('aria-pressed',b.dataset.w===srvArt)});d.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{srvArt=b.dataset.w;mal()});mal();$('srva').onclick=srvAuf;$('srvb').onclick=srvRein;$('fc').onkeydown=e=>{if(e.key==='Enter')srvRein()};document.activeElement?.blur?.();if(code)srvMeld('Tippe auf „Beitreten“.')};
++  UI.dialog('Zusammen spielen',`<label class="nf snm">Dein Name<input id="fn" maxlength="14" autocomplete="off" value="${ESC(nName()||'')}" placeholder="Name im Spiel"></label><div class="srv"><section><h3>Server erstellen</h3><p class="klein">Bis zu vier Leute auf deiner Insel. Der Server läuft, solange dein Spiel offen ist.</p><button id="srva" class="go"${kann?'':' disabled'}>Server erstellen</button></section><section><h3>Server beitreten</h3><input id="fc" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Code des Servers" value="${ESC(code||'')}" placeholder="Code, 5 Zeichen"><button id="srvb" class="go">Beitreten</button></section></div><p id="fm" role="status"></p><p class="klein">Jeder kann jeden treffen. Im Spiel ladet ihr euch ins Team ein und seht euch dann auf der Karte. Eure Handys verbinden sich direkt und sehen dabei gegenseitig ihre Internetadresse. Spiel nur mit Leuten, die du kennst.</p>`,[['Schließen']]);
++  $('srva').onclick=srvAuf;$('srvb').onclick=srvRein;$('fc').onkeydown=e=>{if(e.key==='Enter')srvRein()};document.activeElement?.blur?.();if(code)srvMeld('Tippe auf „Beitreten“.')};
+ {const k0=tagKnopf;tagKnopf=function(){k0();$('frb').textContent='Server'}}
+ // ---------- Erreichbar bleiben ----------
+ // Beim Wechsel in eine andere App kappt das Handy die Anmeldung. Danach meldet sich der Gastgeber unter demselben Code neu an.
+@@ -29,14 +29,14 @@
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)srvWeg=Date.now();else if(srvWeg&&Date.now()-srvWeg>4000)srvWach(1)});addEventListener('online',()=>srvWach(1));
+ // Reißt die Leitung beim Gast ab, steht der Code zum Wiederkommen schon da
+ {const e0=NET.ende;NET.ende=function(t){const c=this.n&&this.rolle==='gast'&&/Verbindung/.test(t||'')?this.code:'',r=e0.call(this,t);if(c)setTimeout(()=>{if(!NET.n){freundeFenster(c);srvMeld('Die Verbindung ist abgerissen. Tippe auf „Beitreten“, um zurückzukommen.',1)}},600);return r}}
+-// Wer neu dazukommt, landet beim Miteinander in der Nähe des Gastgebers, sonst am Startstrand; nie genau in einer anderen Figur und nie in einem Haus
++// Wer neu dazukommt, landet beim ersten Mal in der Nähe des Gastgebers, damit man sich auf der großen Insel findet; nie genau in einer anderen Figur und nie in einem Haus
+ function srvPlatz(x,y){const X=x>>4,Y=y>>4,gut=(a,b)=>inZ(a,b)&&![G.WOOD,G.CONC,G.LAVA].includes(Z.g[idx(a,b)])&&!Z.o[idx(a,b)]&&[[2,2],[14,2],[2,14],[14,14]].every(([u,v])=>!solidAt(a*T+u,b*T+v));
+   for(let r=2;r<22;r++)for(let k=0;k<r*6;k++){const w=k/(r*6)*TAU,a=X+Math.round(Math.cos(w)*r),b=Y+Math.round(Math.sin(w)*r);if(gut(a,b))return[a*T+8,b*T+8]}return null}
+-{const h0=NET.hallo;NET.hallo=function(m,v){const a0=this.an,q=this;this.an=function(o,c){if(o&&o.a==='welt'&&q.modus==='mit'){const im=S.in||S.wo,x=im?S.back&&S.back[0]:P.x,y=im?S.back&&S.back[1]:P.y;if(Number.isFinite(x)&&Number.isFinite(y)&&!S.wo)o.hin=[Math.round(x),Math.round(y)]}return a0.call(q,o,c)};try{return h0.call(this,m,v)}finally{this.an=a0}};
++{const h0=NET.hallo;NET.hallo=function(m,v){const a0=this.an,q=this;this.an=function(o,c){if(o&&o.a==='welt'){const im=S.in||S.wo,x=im?S.back&&S.back[0]:P.x,y=im?S.back&&S.back[1]:P.y;if(Number.isFinite(x)&&Number.isFinite(y)&&!S.wo)o.hin=[Math.round(x),Math.round(y)]}return a0.call(q,o,c)};try{return h0.call(this,m,v)}finally{this.an=a0}};
+  const b0=NET.betreten;NET.betreten=function(m){let neu=1;try{neu=!localStorage.getItem(LK+'gast:'+nSauber(m.gid,20))}catch{}b0.call(this,m);if(!neu)return;const h=Array.isArray(m.hin)&&m.hin.every(Number.isFinite)?m.hin:[P.x,P.y],p=srvPlatz(h[0],h[1])||srvPlatz(P.x,P.y);if(p){P.x=p[0];P.y=p[1];if(EGO.on)EGO.yaw=Math.atan2(h[1]-P.y,h[0]-P.x)}gastSichern(S)}}
+ // ---------- Schaden untereinander ----------
+-// Es treffen sich auch Freunde gegenseitig. Im Team aber nur, wer wirklich im Fadenkreuz ist, nicht aus Versehen beim Holzhacken.
+-{const n0=nearestMob;nearestMob=function(r,see){if(!NET.n||NET.modus!=='mit'||!E.some(e=>e.sp))return n0(r,see);const alle=E;E=E.filter(e=>!e.sp||(EGO.on?EGO.winkel(e.x,e.y)<Math.atan2(e.m.r+4,hyp(e.x-P.x,e.y-P.y)):hyp(e.x-P.x,e.y-P.y)<r));try{return n0(r,see)}finally{E=alle}}}
++// Jeder kann jeden treffen, auch im Team. Aber nur, wer wirklich im Fadenkreuz ist, nicht aus Versehen beim Holzhacken.
++{const n0=nearestMob;nearestMob=function(r,see){if(!NET.n||!E.some(e=>e.sp))return n0(r,see);const alle=E;E=E.filter(e=>!e.sp||(EGO.on?EGO.winkel(e.x,e.y)<Math.atan2(e.m.r+4,hyp(e.x-P.x,e.y-P.y)):hyp(e.x-P.x,e.y-P.y)<r));try{return n0(r,see)}finally{E=alle}}}
+ // ---------- Ganzer Bildschirm ----------
+ // Nach dem Eintippen des Codes lässt die iPhone-Tastatur die Seite verschoben zurück: gerade rücken. Android spielt im echten Vollbild; das iPhone kann das nur als App vom Home-Bildschirm.
+ const VBILD={tippt:()=>/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||''),
 diff -ruN '--exclude=*.webp' n111/restlicht/js/spur.js n113/restlicht/js/spur.js
 --- n111/restlicht/js/spur.js	1970-01-01 00:00:00.000000000 +0000
 +++ n113/restlicht/js/spur.js	2026-12-30 22:27:05.943315375 +0000
@@ -301,10 +473,56 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/stand.js n113/restlicht/js/stand.
 + const t0=MS.tick;MS.tick=function(e,dt){if(e.kd&&e.st!=='chase'&&!(e.jagd&&e.jagd.hp>0)&&VKS.kunde(e,dt))return;return t0.call(this,e,dt)};
 + // Wird der Stand zerstört oder abgebaut, fällt alles heraus
 + const s0=setObj;setObj=function(i,id,...r){if(S&&S.vk&&S.vk[i]&&Z===S.over&&id!=='stand'&&Z.o[i]===OID.stand){const m=S.vk[i];delete S.vk[i];const X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+18;for(const w of m.w){const{p,...e}=w;drop(e.i,e.q,X,Y)}if(m.k)drop('schrott',m.k,X,Y)}return s0.call(this,i,id,...r)}}
+diff -ruN '--exclude=*.webp' n111/restlicht/js/team.js n113/restlicht/js/team.js
+--- n111/restlicht/js/team.js	1970-01-01 00:00:00.000000000 +0000
++++ n113/restlicht/js/team.js	2026-12-30 22:41:36.240551062 +0000
+@@ -0,0 +1,42 @@
++// Restlicht: Ein Server für alle, Teams entstehen im Spiel. Wer im Team ist, sieht die anderen immer auf der Karte, teilt Türen und Baugebiet
++// und kann sie trotzdem verletzen. Der Gastgeber führt die Liste: S.tms={Kennung:Teamnummer}, sie bleibt mit der Welt gespeichert.
++// Nachrichten: te Einladung, tj angenommen, tl verlassen, tm neue Liste vom Gastgeber
++'use strict';
++const TEAM={l:new Map(),k:{},ein:new Set(),fr:null,
++  kenn(id){if(id===1)return'h';const v=[...NET.V.values()].find(v=>v.id===id);return v&&v.k||''},
++  ich(){return this.l.get(NET.id)||0},
++  im(id){const t=this.ich();return !!t&&id!==NET.id&&this.l.get(id)===t},
++  gehoert(k){if(k===NET.wer())return true;const t=this.k[NET.wer()];return !!t&&this.k[k]===t},
++  // ---------- Beim Gastgeber ----------
++  lade(von,an){if(von===an||!this.kenn(an)||!this.kenn(von))return;const t=S.tms||{},a=t[this.kenn(von)];if(a&&t[this.kenn(an)]===a)return;this.ein.add(von+'>'+an);if(an===1)this.frage(von);else NET.zu(an,{a:'te',w:von})},
++  bei(wer,von){if(!this.ein.delete(von+'>'+wer))return;const t=S.tms=S.tms||{},a=this.kenn(von),b=this.kenn(wer);if(!a||!b)return;if(!t[a])t[a]=1+Math.max(0,...Object.values(t));const alt=t[b];t[b]=t[a];this.rest(alt);this.sende()},
++  raus(id){const t=S.tms||{},k=this.kenn(id),a=t[k];if(!a)return;delete t[k];this.rest(a);this.sende()},
++  // Einer allein ist kein Team
++  rest(a){const t=S.tms||{},l=Object.keys(t).filter(k=>t[k]===a);if(a&&l.length<2)for(const k of l)delete t[k]},
++  sende(){const t=S.tms||{},l=NET.liste().map(([id])=>[id,t[this.kenn(id)]||0]),m={a:'tm',l,k:t};NET.an(m);this.setz(m);SAVE.now(S)},
++  // ---------- Bei allen ----------
++  setz(m){const vor=new Set([...NET.sp.keys()].filter(id=>this.im(id))),t0=this.ich();this.l=new Map((Array.isArray(m.l)?m.l:[]).map(q=>[q[0]|0,q[1]|0]));this.k={...m.k};for(const[id,s]of NET.sp){const j=this.im(id);if(j&&!vor.has(id)){UI.toast(s.name+' ist in deinem Team');SND.fx('quest')}else if(!j&&vor.has(id)&&this.ich())UI.toast(s.name+' hat das Team verlassen')}if(t0&&!this.ich())UI.toast('Du bist in keinem Team mehr');this.liste()},
++  einladen(id){const s=NET.sp.get(id);if(!s||this.im(id))return;if(NET.rolle==='host')this.lade(1,id);else NET.an({a:'te',an:id});UI.toast('Einladung an '+s.name+' geschickt');SND.fx('beep')},
++  verlassen(){if(NET.rolle==='host')this.raus(1);else NET.an({a:'tl'})},
++  frage(von){const s=NET.sp.get(von);if(!s)return;this.fr={von,t:performance.now()+30000};$('teit').textContent=s.name+' lädt dich ins Team ein';$('tei').hidden=false;SND.fx('quest')},
++  antwort(ja){const f=this.fr;this.fr=null;$('tei').hidden=true;if(!f||!ja||!NET.n)return;if(NET.rolle==='host')this.bei(1,f.von);else NET.an({a:'tj',von:f.von})},
++  leer(){this.l=new Map();this.k={};this.ein.clear();this.fr=null;$('tei').hidden=true},
++  // Wen man gerade anschaut
++  blick(){if(!NET.n||S.in||S.wo||dead||build||!EGO.on||fliegt())return null;let b=null,bd=62;for(const e of E){if(!e.sp||!e.gh||e.weg||e.hp<=0||e.bod>0||this.im(e.id)||(e.z||0)!==S.fz)continue;const d=hyp(e.x-P.x,e.y-P.y);if(d<bd&&EGO.winkel(e.x,e.y)<.3){bd=d;b=e}}return b},
++  // Spielerliste im Server-Fenster
++  zeilen(){return [...NET.sp.values()].map(s=>`<div class="tz"><b>${ESC(s.name)}</b>${this.im(s.id)?'<span>Im Team</span>':`<button data-te="${+s.id}">Ins Team einladen</button>`}</div>`).join('')||'<p>Noch ist niemand da.</p>'},
++  liste(){const q=$('tliste');if(!q||!NET.n)return;q.innerHTML=this.zeilen()+(this.ich()?'<button id="tweg">Team verlassen</button>':'');q.querySelectorAll('[data-te]').forEach(b=>b.onclick=()=>{this.einladen(+b.dataset.te);b.textContent='Eingeladen';b.disabled=true});const w=$('tweg');if(w)w.onclick=()=>this.verlassen()}};
++{const d=document.createElement('div');d.id='tei';d.hidden=true;d.setAttribute('role','status');d.innerHTML='<b id="teit"></b><button id="teij" class="go">Annehmen</button><button id="tein">Ablehnen</button>';$('hud').append(d);$('teij').onclick=()=>TEAM.antwort(1);$('tein').onclick=()=>TEAM.antwort(0);
++ setInterval(()=>{if(TEAM.fr&&(performance.now()>TEAM.fr.t||!NET.n||!NET.sp.has(TEAM.fr.von)))TEAM.antwort(0)},1000);
++ const r0=NET.rein;NET.rein=function(m,v){if(!m||!/^t[emjl]$/.test(m.a))return r0.call(this,m,v);if(this.rolle==='host'){if(!v.da)return;if(m.a==='te')TEAM.lade(v.id,m.an|0);else if(m.a==='tj')TEAM.bei(v.id,m.von|0);else if(m.a==='tl')TEAM.raus(v.id);return}if(m.a==='te')TEAM.frage(m.w|0);else if(m.a==='tm')TEAM.setz(m)};
++ const h0=NET.hallo;NET.hallo=function(m,v){const k=nSauber(m.k,12);v.k=k&&k!=='h'?k:'';const r=h0.call(this,m,v);if(v.da){if(!v.k)v.k='g'+v.id;TEAM.sende()}return r};
++ const b0=NET.beginn;NET.beginn=function(...a){TEAM.leer();return b0.apply(this,a)};const e0=NET.ende;NET.ende=function(...a){const r=e0.apply(this,a);TEAM.leer();return r};
++ const f0=NET.fort;NET.fort=function(id){f0.call(this,id);for(const x of[...TEAM.ein])if(x.split('>').includes(String(id)))TEAM.ein.delete(x);TEAM.l.delete(id);TEAM.liste()};const d0=NET.dazu;NET.dazu=function(...a){d0.apply(this,a);TEAM.liste()};
++ const c0=context;context=function(){const c=c0();if(c||P.bod)return c;const e=TEAM.blick();return e?{t:'Einladen',te:e}:c};
++ const i0=interact;interact=function(...a){const c=NET.n&&!P.bod?context():null;if(c&&c.te)return TEAM.einladen(c.te.id);return i0.apply(this,a)}}
++ 
++// ---------- Auf der Karte ----------
++{const ort=e=>`left:${(e.x/T/S.over.w*100).toFixed(3)}%;top:${(e.y/T/S.over.h*100).toFixed(3)}%`,da=s=>TEAM.im(s.id)&&!s.e.weg&&s.e.tx!==-999&&s.e.hp>0;
++ const k0=karteFenster;karteFenster=function(){let h=k0();if(!NET.n||!wpDa())return h;const l=[...NET.sp.values()].filter(da).map(s=>`<b class="tm${s.e.bod>0?' bo':''}" data-tm="${s.id}" style="${ort(s.e)}"><i></i>${ESC(s.name)}</b>`).join('');return h.replace('<i class="me"',l+'<i class="me"')};
++ // Die Punkte laufen mit, solange die Karte offen ist
++ setInterval(()=>{if(!NET.n||UI.p!=='map'||!S)return;for(const b of document.querySelectorAll('[data-tm]')){const s=NET.sp.get(+b.dataset.tm);if(!s||!da(s)){b.hidden=true;continue}b.hidden=false;b.style.left=(s.e.x/T/S.over.w*100).toFixed(3)+'%';b.style.top=(s.e.y/T/S.over.h*100).toFixed(3)+'%';b.classList.toggle('bo',s.e.bod>0)}},300)}
 diff -ruN '--exclude=*.webp' n111/restlicht/style.css n113/restlicht/style.css
 --- n111/restlicht/style.css	2026-12-30 21:49:42.775182035 +0000
-+++ n113/restlicht/style.css	2026-12-30 22:29:21.458998039 +0000
-@@ -232,3 +232,16 @@
++++ n113/restlicht/style.css	2026-12-30 22:41:36.240551062 +0000
+@@ -232,3 +232,21 @@
  body.ego.bld.ham #ble{justify-content:center}body.ego.bld.ham #bb{justify-content:center}}
  @media(orientation:landscape) and (max-height:560px){#bb>#bund:disabled{display:none}}
  body:not(.ego) #bwa{display:none}
@@ -321,6 +539,11 @@ diff -ruN '--exclude=*.webp' n111/restlicht/style.css n113/restlicht/style.css
 +.vks>.vkk,.vks>h3,.vks>p,.vks>.vki{grid-column:1/-1}.vkk,.vkw{display:grid;align-items:center;gap:6px 8px;background:rgba(255,255,255,.05);padding:7px 10px}.vkk{grid-template-columns:auto auto 1fr auto}.vkk b{font-size:22px}
 +.vkw{grid-template-columns:52px 44px 1fr 44px auto}.vkw>:first-child{grid-row:1/3;width:52px;height:52px}.vkw>span{grid-column:2/-1;display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-width:0}.vkw b{font-weight:500;white-space:nowrap}.vkw small{color:#b9b0a0;white-space:nowrap}.vkw em{font-style:normal;text-align:center;font-size:19px;font-variant-numeric:tabular-nums}.vks button{min-height:44px}
 +.vki{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}.vki button{position:relative;padding:6px;display:grid;place-items:center;height:64px;overflow:hidden}.vki button>:first-child{width:48px;height:48px}.vki i{position:absolute;right:5px;bottom:2px;font-style:normal;font-size:13px}
++/* Team */
++.map .tm,.gki .tm{position:absolute;z-index:3;transform:translate(-50%,-6px);display:grid;justify-items:center;gap:1px;font-size:14px;font-weight:600;color:#9be38a;text-shadow:0 0 3px #0b0d0e,0 0 3px #0b0d0e,0 1px 2px #0b0d0e;white-space:nowrap;pointer-events:none}.tm[hidden]{display:none}
++.tm i{width:12px;height:12px;border-radius:50%;background:#6fd06a;border:2px solid #0b0d0e}.tm.bo{color:#ff8a7a}.tm.bo i{background:#d8483a}
++#tei{position:absolute;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:8px;max-width:min(520px,60vw);padding:8px 10px 8px 14px;background:rgba(18,16,14,.88);border-left:4px solid #6fae5a;color:#efe9dd;pointer-events:auto}#tei[hidden]{display:none}#tei b{font-weight:600;font-size:16px;min-width:0}#tei button{min-height:44px;padding:0 14px;pointer-events:auto}
++#tliste{display:grid;gap:6px;max-height:44vh;overflow:auto}.tz{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}.tz span{color:#9be38a}#dlg .srv .tz button{width:auto;padding:0 12px}
 diff -ruN '--exclude=*.webp' n111/restlicht/version.txt n113/restlicht/version.txt
 --- n111/restlicht/version.txt	2026-12-30 21:40:14.071148229 +0000
 +++ n113/restlicht/version.txt	2026-12-30 22:20:15.831290997 +0000

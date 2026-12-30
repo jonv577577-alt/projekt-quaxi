@@ -12,8 +12,8 @@ diff -ruN '--exclude=*.png' n111/tests/alle.sh n113/tests/alle.sh
  c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
 diff -ruN '--exclude=*.png' n111/tests/boden.js n113/tests/boden.js
 --- n111/tests/boden.js	1970-01-01 00:00:00.000000000 +0000
-+++ n113/tests/boden.js	2026-12-30 22:34:20.106328028 +0000
-@@ -0,0 +1,28 @@
++++ n113/tests/boden.js	2026-12-30 22:38:58.304859286 +0000
+@@ -0,0 +1,34 @@
 +// Am Boden: umfallen statt sterben, kriechen, nichts benutzen, aufstehen, sterben, Medikit, Sperre; andere Menschen fallen, kriechen, verbluten, werden hochgeholt
 +process.env.EGO='1';process.env.QUER='1';const {chromium,devices}=require('playwright');const srv=require('./srv');const PO=+process.env.PO||9641,OUT=(process.env.OUT||'.')+'/';
 +(async()=>{const s=srv(PO),b=await chromium.launch(),c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1,serviceWorkers:'block'}),p=await c.newPage();let bad=0;const er=[];p.on('pageerror',e=>er.push(e.message));
@@ -41,23 +41,58 @@ diff -ruN '--exclude=*.png' n111/tests/boden.js n113/tests/boden.js
 + r=await p.evaluate(()=>{const e=spawn('schuetze',P.x+90,P.y);e.st='chase';e.zo=1;e.gna=1;P.hp=5;P.inv0=0;hurt(9,P.x+9,P.y,'Test');BOD.gnade(e);const a=e.st;e.gna=0;e.st='chase';const g=BOD.gnade(e);return{a,g}});ok('manche lassen von einem ab',r.a==='idle'&&!r.g,r);
 + // Aufgeben: zwei Tipper
 + await w(300);await p.click('#bodx');const t=await p.textContent('#bodx');await p.evaluate(()=>{if($('bodx').textContent!=='Wirklich?')$('bodx').click();$('bodx').click()});r=await p.evaluate(()=>({dead,bod:P.bod}));ok('Aufgeben fragt nach und beendet',t==='Wirklich?'&&r.dead&&!r.bod,[t,r]);
++ // Abgeschossene Feinde: Wache gibt auf und geht, Verrat macht sie wieder böse, Räuber zieht ab
++ r=await p.evaluate(()=>{const q0=BOD.q;BOD.q=1;delete P.bod;dead=false;const o={};const neu=()=>{E=[];MS.e.clear();DR=[];S.ro={};S.rl={};P.hp=100;BOD.h=null;P.x=S.over.sx;P.y=S.over.sy;unstick(P,4);const e=spawn('pluend',P.x+18,P.y);e.wache=1;e.ort='test';e.os=6;e.st='chase';hurtMob(e,e.hp*1.12+1,0,0);return e},hilf=()=>{add('verband',1);interact();for(let i=0;i<320;i++)BOD.hilfe(1/60)};
++  {const e=neu();o.lag=e.bod>0;o.t=context()&&context().t;hilf();o.auf=!e.bod&&e.hp>15&&e.st==='idle';o.gabe=DR.length;o.zaehlt=S.ro.test===1;const d0=hyp(e.x-P.x,e.y-P.y);let i=0;for(;i<60*24&&E.includes(e);i++){hitstop=0;P.food=P.water=90;update(1/60);if(e.st==='chase'){o.boes=1;break}}o.weit=Math.round(hyp(e.x-P.x,e.y-P.y)-d0);o.weg=!E.includes(e);o.hp=P.hp}
++  {const e=neu();hilf();const h=e.hp;hurtMob(e,3,0,0);mobAI(e,1/60);o.verrat=e.st==='chase'&&!e.erg&&e.hp<h}
++  {E=[];MS.e.clear();const m=S.ms.l.find(m=>!(m.to>S.t)),e=MS.koerper(m,P.x+18,P.y);e.raz=1;e.st='chase';hurtMob(e,e.hp*1.12+1,0,0);o.rl=e.bod>0;hilf();o.raz=e.raz===2&&e.flieh===1&&!e.bod}
++  E=[];MS.e.clear();BOD.q=q0;return o});ok('Wache hochgeholt: gibt auf, lässt etwas da, geht weg',r.lag&&r.t==='Aufhelfen'&&r.auf&&r.gabe>0&&r.zaehlt&&!r.boes&&r.hp===100&&(r.weg||r.weit>60),r);ok('Verrat macht wieder böse, Räuber zieht ab',r.verrat&&r.rl&&r.raz,r);
 + ok('ohne Fehler',!er.length,er.join(' | ').slice(0,600));await b.close();s.close();console.log(bad?'FEHLER '+bad:'ALLES OK');process.exit()})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,500));process.exit(1)});
 diff -ruN '--exclude=*.png' n111/tests/freunde.js n113/tests/freunde.js
 --- n111/tests/freunde.js	2026-12-30 19:45:21.039458417 +0000
-+++ n113/tests/freunde.js	2026-12-30 22:24:01.580221546 +0000
-@@ -27,6 +27,12 @@
++++ n113/tests/freunde.js	2026-12-30 22:43:18.486135231 +0000
+@@ -10,7 +10,7 @@
+  for(const p of[A,B])await p.evaluate(()=>{$('vor').hidden=true;S.bew=1;spawner=()=>{};S.t=1.4;S.an={s:9};SAVE.now(S)});
+  const heim=await B.evaluate(()=>({gid:S.gid,x:P.x}));
+  await A.evaluate(()=>{const i=idx(tx(P.x)+3,tx(P.y));setObj(i,'chest');Z.box[i]=[{i:'gold',q:7}];window.K=i;setObj(idx(tx(P.x)+3,tx(P.y)+2),'door');S.ups=[];for(let y=-9;y<10;y++)for(let x=-14;x<8;x++){const j=idx(tx(P.x)+x,tx(P.y)+y);if(!Z.o[j]||!O[Z.o[j]].st)Z.o[j]=0;Z.g[j]=G.GRASS}Z.live=buildLights();setInterval(()=>{for(const e of E)if(e.m.prey&&!e.sp)e.gone=1},50)});
+- const code=await A.evaluate(async m=>{NET.name='Anna';await NET.host(m);return NET.code},modus);ok(modus+' Code',/^[A-Z2-9]{5}$/.test(code),code);
++ const code=await A.evaluate(async m=>{NET.name='Anna';await NET.host();return NET.code});ok(modus+' Code',/^[A-Z2-9]{5}$/.test(code),code);
+  const f=await B.evaluate(async()=>{NET.name='Ben';try{await NET.bei('ZZZZZ')}catch(e){return e.message}}).catch(e=>e.message);ok(modus+' falscher Code meldet sich',/antwortet nicht/.test(f),f);
+  await B.evaluate(async c=>{NET.name='Ben';await NET.bei(c)},code);await w(1500);
+  const g=()=>Promise.all([A,B].map(p=>p.evaluate(()=>({n:NET.n,sp:[...NET.sp.values()].map(s=>[s.name,Math.round(s.e.x),Math.round(s.e.y),s.e.weg]),x:P.x,y:P.y,sum:[S.over,...(S.ups||[])].map(nSumme),t:S.t,E:E.map(e=>[e.k,e.gh||0,e.nid,Math.round(e.hp)]),DR:DR.map(d=>[d.i,d.q]),hp:P.hp}))));
+@@ -27,6 +27,21 @@
   await B.evaluate(()=>{/* weg von der Testkiste, die sonst den Weg versperrt */P.x=S.over.sx;P.y=S.over.sy});await w(900);await A.evaluate(()=>{spawn('schlurf',NET.sp.values().next().value.v.x-30,NET.sp.values().next().value.v.y);P.x=S.over.sx-200;P.y=S.over.sy;E.forEach(e=>{e.st='chase';e.schl=0})});await B.evaluate(()=>{P.hp=100;P.arm=null});let min=100;for(let k=0;k<24&&min>99;k++){await w(500);min=await B.evaluate(()=>P.hp)}ok(modus+' Gegner greift den Gast an',min<100,min);await A.evaluate(()=>{for(const e of E)if(!e.sp)e.gone=1});
   // Spieler treffen
   await A.evaluate(()=>{P.hp=100;P.inv0=0});await B.evaluate(()=>{const e=NET.sp.values().next().value.e;hurtMob(e,40,0,0)});await w(500);const pv=await A.evaluate(()=>P.hp);ok(modus+' Schaden unter Spielern',pv<95,pv);
++ // Team: erst fremd, dann einladen, annehmen, auf der Karte sehen, Türen teilen; Schaden bleibt
++ {const kk=await A.evaluate(()=>K);await B.evaluate(k=>{window.K=k},kk);const vor=await Promise.all([A,B].map(p=>p.evaluate(()=>{const s=NET.sp.values().next().value;return[TEAM.im(s.id),fremd(K),karteFenster().includes('data-tm')]})));ok(modus+' ohne Team: nicht auf der Karte, fremde Kiste',!vor[0][0]&&!vor[1][0]&&!vor[0][1]&&vor[1][1]&&!vor[0][2]&&!vor[1][2],JSON.stringify(vor));
++ if(modus==='mit'){await B.evaluate(()=>{const e=NET.sp.values().next().value.e;P.x=e.x+26;P.y=e.y;EGO.yaw=Math.PI;E=E.filter(q=>q.sp)});await w(700);const kn=await B.evaluate(()=>{const c=context();const t=c&&c.t;TEAM.einladen(1);return t});await w(700);
++  const fr=await A.evaluate(()=>[$('tei').hidden,$('teit').textContent]);ok('Einladung kommt an',!fr[0]&&fr[1]==='Ben lädt dich ins Team ein',JSON.stringify([kn,fr]));if(process.env.EGO)await A.screenshot({path:(process.env.OUT||'')+'fr_einl.png'});await A.evaluate(()=>TEAM.antwort(1));await w(900);
++  const n=await Promise.all([A,B].map(p=>p.evaluate(()=>{const s=NET.sp.values().next().value;return[TEAM.im(s.id),fremd(K),karteFenster().includes('data-tm'),TEAM.blick()===null]})));ok('im Team: auf der Karte, gemeinsame Kiste',n.every(q=>q[0]&&!q[1]&&q[2]&&q[3]),JSON.stringify(n));
++  await B.evaluate(()=>UI.open('map'));await w(500);if(process.env.EGO)await B.screenshot({path:(process.env.OUT||'')+'fr_karte.png'});const km=await B.evaluate(()=>{const b=document.querySelector('[data-tm]'),r=b&&b.getBoundingClientRect();UI.close();return[!!b,b&&b.textContent,r&&r.width>10]});ok('Freund auf der offenen Karte',km[0]&&km[1]==='Anna'&&km[2],JSON.stringify(km));
++  await A.evaluate(()=>{P.hp=100;P.inv0=0});await B.evaluate(()=>{const e=NET.sp.values().next().value.e;hurtMob(e,40,0,0)});await w(500);const h=await A.evaluate(()=>P.hp);ok('Schaden auch im Team',h<95,h);
++  await B.evaluate(()=>TEAM.verlassen());await w(700);const r=await Promise.all([A,B].map(p=>p.evaluate(()=>TEAM.im(NET.sp.keys().next().value))));ok('Team verlassen',!r[0]&&!r[1]);await A.evaluate(()=>TEAM.einladen(NET.sp.keys().next().value));await w(700);await B.evaluate(()=>TEAM.antwort(1));await w(700);const t=await Promise.all([A,B].map(p=>p.evaluate(()=>TEAM.im(NET.sp.keys().next().value))));ok('Gastgeber lädt ein',t[0]&&t[1]);const sv=await A.evaluate(()=>Object.keys(unpackState({v:SAVE_V,d:packState(S)}).tms||{}).length);ok('Team bleibt gespeichert',sv===2,sv)}
++ else{await B.evaluate(()=>{NET.an({a:'tj',von:1})});await w(500);const r=await A.evaluate(()=>TEAM.im(NET.sp.keys().next().value));ok('ohne Einladung kommt niemand ins Team',!r)}}
 + // Am Boden: A fällt um, B sieht es, holt ihn hoch
 + await A.evaluate(()=>{P.x=S.over.sx-60;P.y=S.over.sy;P.bodZ=0;P.hp=4;P.inv0=0;hurt(20,P.x+9,P.y,'Test')});await B.evaluate(()=>{P.x=S.over.sx-46;P.y=S.over.sy;P.hp=100;P.kx=P.ky=0;IN.act=false});await w(1300);
-+ const b1=await Promise.all([A.evaluate(()=>[!!P.bod,dead,P.hp]),B.evaluate(()=>{const e=NET.sp.values().next().value.e,c=context();return[e.bod>0,e.hp,c&&c.t]})]);ok(modus+' Freund liegt am Boden',b1[0][0]&&!b1[0][1]&&b1[1][0]&&/hochholen/.test(b1[1][2]||''),JSON.stringify(b1));
++ const b1=await Promise.all([A.evaluate(()=>[!!P.bod,dead,P.hp]),B.evaluate(()=>{const e=NET.sp.values().next().value.e;P.x=e.x+14;P.y=e.y;const c=context();return[e.bod>0,e.hp,c&&c.t,Math.round(hyp(e.x-P.x,e.y-P.y)),e.z,S.fz,!!build,faehrt()?1:0,E.includes(e),!!e.gh,!!e.sp,!!P.bod,dead]})]);ok(modus+' Freund liegt am Boden',b1[0][0]&&!b1[0][1]&&b1[1][0]&&/hochholen/.test(b1[1][2]||''),JSON.stringify(b1));
 + if(process.env.EGO){await B.evaluate(()=>{const e=NET.sp.values().next().value.e;P.x=e.x+30;P.y=e.y;EGO.yaw=Math.PI;EGO.pitch=-.45});await w(700);await B.screenshot({path:(process.env.OUT||'')+'fr_boden'+modus+'.png'});await B.evaluate(()=>{const e=NET.sp.values().next().value.e;P.x=e.x+14;P.y=e.y});await w(300)}
 + await B.evaluate(()=>interact());await w(900);const b2=await A.evaluate(()=>[P.bod&&P.bod.hn,$('boda').textContent]);ok(modus+' Hilfe wird angezeigt',b2[0]==='Ben'&&/hilft dir auf/.test(b2[1]),JSON.stringify(b2));
 + await B.evaluate(()=>{if(BOD.h)BOD.h.t=4.9});await w(1500);const b3=await Promise.all([A.evaluate(()=>[!!P.bod,dead,P.hp]),B.evaluate(()=>NET.sp.values().next().value.e.bod)]);ok(modus+' Freund ist hochgeholt',!b3[0][0]&&!b3[0][1]&&b3[0][2]>=25&&!b3[1],JSON.stringify(b3));
   if(modus==='gegen'){const q=await A.evaluate(i=>{const v=[fremd(i),fremd(K)];return v},bau);ok('fremdes Eigentum erkannt',q[0]&&!q[1],q.join())}
   // Gast speichert nie in a/b, Rückkehr nach Hause
   const sp=await B.evaluate(()=>{SAVE.now(S);SAVE.push(true);return[SAVE.local().gid,!!localStorage.getItem(LK+'gast:'+S.gast.gid)]});ok(modus+' eigener Stand unberührt',sp[0]===heim.gid&&sp[1],sp.join());
+diff -ruN '--exclude=*.png' n111/tests/server.js n113/tests/server.js
+--- n111/tests/server.js	2026-12-30 19:45:21.040050187 +0000
++++ n113/tests/server.js	2026-12-30 22:41:56.315884867 +0000
+@@ -10,6 +10,6 @@
+ await B.tap('#frb');await B.fill('#fn','Zwei');await B.tap('#srvb');T('leerer Code: Hinweis',/fünf/.test(await B.evaluate(()=>$('fm').textContent)));await B.fill('#fc',code.toLowerCase());await B.tap('#srvb');await B.waitForFunction(()=>NET.n&&!$('dlg').open,null,{timeout:45000}).catch(()=>{});T('Freund ist drin',await B.evaluate(()=>NET.n===1&&S.gast&&!paused),await B.evaluate(()=>$('fm')?.textContent));T('steht neben, nicht im Gastgeber',await A.evaluate(()=>[P.x,P.y]).then(async a=>{const b=await B.evaluate(()=>[P.x,P.y]),d=Math.hypot(a[0]-b[0],a[1]-b[1]);return d>20&&d<120}));await A.waitForTimeout(2500);T('Gastgeber sieht ihn',await A.evaluate(()=>[...NET.sp.values()].some(s=>s.name==='Zwei')));await B.screenshot({path:(process.env.OUT||'/tmp/')+'c3.png'});
+ await A.evaluate(()=>{$('dlg').open&&$('dlg').querySelector('.btns button').click()});await A.setViewportSize({width:300,height:160});await B.setViewportSize({width:300,height:160});await B.waitForTimeout(1500);
+ // Schaden: wer hinschaut und zuschlägt, trifft auch den Freund; wer wegschaut, nicht
+-const sl=await B.evaluate(async()=>{spawner=()=>{};const e=NET.sp.values().next().value.e;for(let k=0;k<100&&!E.includes(e);k++)await new Promise(r=>setTimeout(r,100));P.x=e.x-18;P.y=e.y;EGO.yaw=Math.atan2(e.y-P.y,e.x-P.x);const hin=nearestMob(40)===e;EGO.yaw+=1.2;const weg=nearestMob(40)!==e;EGO.yaw-=1.2;return[hin,weg,E.includes(e),{weg:e.weg,alt:performance.now()-e.mt|0,hp:e.hp,paused,dead,dreh:innerWidth,t:S.play,in:S.in,modus:NET.modus,x:e.x|0,tx:e.tx}]});T('Freund wird nur beim Hinschauen getroffen',sl[0]&&sl[1],sl);
++const sl=await B.evaluate(async()=>{spawner=()=>{};const e=NET.sp.values().next().value.e;for(let k=0;k<100&&!E.includes(e);k++)await new Promise(r=>setTimeout(r,100));P.x=e.x-18;P.y=e.y;EGO.yaw=Math.atan2(e.y-P.y,e.x-P.x);const hin=nearestMob(40)===e;EGO.yaw+=1.2;const weg=nearestMob(40)!==e;EGO.yaw-=1.2;return[hin,weg,E.includes(e),{weg:e.weg,alt:performance.now()-e.mt|0,hp:e.hp,paused,dead,dreh:innerWidth,t:S.play,in:S.in,x:e.x|0,tx:e.tx}]});T('Freund wird nur beim Hinschauen getroffen',sl[0]&&sl[1],sl);
+ const v0=await A.evaluate(()=>{P.hp=100;P.inv0=0;return P.hp});await B.evaluate(()=>{IN.act=true});await B.waitForTimeout(5000);await B.evaluate(()=>{IN.act=false});const v1=await A.evaluate(()=>P.hp);T('Axthieb verletzt den Freund',v1<v0,[v0,v1]);
+ await b.close();s.close();console.log(bad?bad+' FEHLER':'ALLES OK');process.exit(bad?1:0)})()
 diff -ruN '--exclude=*.png' n111/tests/stand.js n113/tests/stand.js
 --- n111/tests/stand.js	1970-01-01 00:00:00.000000000 +0000
 +++ n113/tests/stand.js	2026-12-30 22:29:03.863193015 +0000
