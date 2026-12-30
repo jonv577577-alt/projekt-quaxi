@@ -128,6 +128,18 @@ diff -ruN '--exclude=*.png' n/tests/leiter.js n101/tests/leiter.js
    window.stell=(x,y)=>{build={id:'wleiter',tx:x,ty:y};const g=ghost();doBuild();const i=idx(x,y);build=null;return{ok:g.ok,why:g.why,da:O[Z.o[i]]?.id==='wleiter',tr:Z.tr&&Z.tr[i]}}});return p};
  const p=await auf('iPhone 13');const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);
   for(let d=0;d<4;d++){const[x,y,dx,dy]=haus(d),r=stell(x,y);t('Richtung '+d+': Leiter steht an der Wand',r.da&&r.tr===d,r);const yaw=Math.atan2(dy,dx);let la=0,sp=0;lauf(110,yaw,1,()=>{const A=hoeheP();sp=Math.max(sp,Math.abs(A-la));la=A});t('  ohne Knopf aufs Dach',hoeheP()>=EH-.05,[+hoeheP().toFixed(2),(P.x/T-CX).toFixed(1),(P.y/T-CY).toFixed(1)]);t('  gleichmäßig',sp<.4,+sp.toFixed(2));
+diff -ruN '--exclude=*.png' n/tests/server.js n101/tests/server.js
+--- n/tests/server.js	2026-12-24 20:47:18.209781922 +0000
++++ n101/tests/server.js	2026-12-30 00:52:03.451853688 +0000
+@@ -6,7 +6,7 @@
+ await A.tap('#frb');await A.waitForTimeout(300);T('A vom Startbildschirm: alles sichtbar',!(await sicht(A)).length,await sicht(A));await A.screenshot({path:(process.env.OUT||'/tmp/')+'c1.png'});await A.setViewportSize({width:568,height:320});T('auch 568x320',!(await sicht(A)).length,await sicht(A));await A.setViewportSize({width:750,height:342});
+ await A.tap('#srva');await A.waitForFunction(()=>NET.n&&$('srvt'),null,{timeout:25000}).catch(()=>{});const code=await A.evaluate(()=>NET.code);T('Server erstellt',code.length===5,await A.evaluate(()=>$('fm')?.textContent));T('Fenster mit Code: alles sichtbar',!(await sicht(A)).length,await sicht(A));await A.screenshot({path:(process.env.OUT||'/tmp/')+'c2.png'});
+ // Wechsel in eine andere App: Anmeldung weg, dann wieder da
+-await A.evaluate(()=>{NET.pe.p.disconnect()});await A.waitForTimeout(4500);T('nach App-Wechsel wieder angemeldet',await A.evaluate(()=>NET.pe.p.open&&!NET.pe.p.disconnected));
++await A.evaluate(()=>{NET.pe.p.disconnect()});{const t=Date.now();await A.waitForFunction(()=>NET.pe.p.open&&!NET.pe.p.disconnected,null,{timeout:25000}).catch(()=>{});console.log('wieder da nach ms',Date.now()-t)}T('nach App-Wechsel wieder angemeldet',await A.evaluate(()=>NET.pe.p.open&&!NET.pe.p.disconnected));
+ await B.tap('#frb');await B.fill('#fn','Zwei');await B.tap('#srvb');T('leerer Code: Hinweis',/fünf/.test(await B.evaluate(()=>$('fm').textContent)));await B.fill('#fc',code.toLowerCase());await B.tap('#srvb');await B.waitForFunction(()=>NET.n&&!$('dlg').open,null,{timeout:45000}).catch(()=>{});T('Freund ist drin',await B.evaluate(()=>NET.n===1&&S.gast&&!paused),await B.evaluate(()=>$('fm')?.textContent));T('steht neben, nicht im Gastgeber',await A.evaluate(()=>[P.x,P.y]).then(async a=>{const b=await B.evaluate(()=>[P.x,P.y]),d=Math.hypot(a[0]-b[0],a[1]-b[1]);return d>20&&d<120}));await A.waitForTimeout(2500);T('Gastgeber sieht ihn',await A.evaluate(()=>[...NET.sp.values()].some(s=>s.name==='Zwei')));await B.screenshot({path:(process.env.OUT||'/tmp/')+'c3.png'});
+ await A.evaluate(()=>{$('dlg').open&&$('dlg').querySelector('.btns button').click()});await A.setViewportSize({width:300,height:160});await B.setViewportSize({width:300,height:160});await B.waitForTimeout(1500);
+ // Schaden: wer hinschaut und zuschlägt, trifft auch den Freund; wer wegschaut, nicht
 diff -ruN '--exclude=*.png' n/tests/sparsich.js n101/tests/sparsich.js
 --- n/tests/sparsich.js	1970-01-01 00:00:00.000000000 +0000
 +++ n101/tests/sparsich.js	2026-12-29 23:34:23.402150296 +0000
