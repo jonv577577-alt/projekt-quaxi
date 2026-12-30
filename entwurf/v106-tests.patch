@@ -12,7 +12,7 @@ diff -ruN '--exclude=*.png' n104/tests/abbau.js n106/tests/abbau.js
   const i=finde('oak',2),o1=O[Z.o[i]];for(let y=-3;y<4;y++)for(let x=-3;x<4;x++)if(x||y)Z.o[i+y*Z.w+x]=0;P.x=(i%Z.w)*T+8;P.y=(i/Z.w|0)*T+30;P.inv[0]={i:'axt',q:1};EGO.yaw=-Math.PI/2;EGO.nick=0;REN.draw(1/60);t('vor dem ersten Schlag kein Kreuz',!treffZiel());Z.hp[i]=o1.hp;REN.draw(1/60);const z=treffZiel();t('Baum im Blick',z&&z.i===i,z&&z.i);
 diff -ruN '--exclude=*.png' n104/tests/alle.sh n106/tests/alle.sh
 --- n104/tests/alle.sh	2026-12-30 07:46:29.752416177 +0000
-+++ n106/tests/alle.sh	2026-12-30 10:08:30.371663068 +0000
++++ n106/tests/alle.sh	2026-12-30 11:45:19.391516656 +0000
 @@ -7,8 +7,8 @@
  vorrat(){ export -f lauf; export L; printf '%s\n' "$@" | xargs -d '\n' -P3 -I{} bash -c 'lauf {}'; for t in "$@"; do melde "$(echo "$t"|tr ' ' _)"; done; }
  if [ "${2:-a}" = ab ]; then gruppe(){ V+=("$@"); }; V=(); eval "$(sed -n 's/^[ab]) \(.*\);;$/\1/p' alle.sh)"; vorrat "${V[@]}"; exit; fi
@@ -20,10 +20,39 @@ diff -ruN '--exclude=*.png' n104/tests/alle.sh n106/tests/alle.sh
 -a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe faellen techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
 -b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke einsturz start echt loch greifen umbau sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung physik vorhang;;
 +a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe faellen handschlag techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
-+b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke einsturz start echt loch greifen umbau sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung physik vorhang rohstoffe;;
++b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke einsturz start echt loch greifen umbau sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung physik vorhang rohstoffe mitspieler begegnung "mitlang 42 9592";;
  c1) gruppe endg finger schwung knoepfe; gruppe ego; gruppe sim3 ev tboss tperf;;
  c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
  s) gruppe tsave strom technik leben etagen;;
+diff -ruN '--exclude=*.png' n104/tests/bande.js n106/tests/bande.js
+--- n104/tests/bande.js	2026-12-30 07:07:48.611826488 +0000
++++ n106/tests/bande.js	2026-12-30 11:45:19.388305865 +0000
+@@ -1,20 +1,14 @@
+-// Banden: Auftauchen, Schwächen, Hauptquartier, Anführer, Vorteile, Freikaufen, Rammbock, Würfe, Speichern. OUT=Ordner für Bilder
++// Kämpfer der Festungen: Schild, Brandflasche, Nebel, Mauern. Die Banden selbst gibt es nicht mehr (siehe raub.js). OUT=Ordner für Bilder
+ const {chromium,devices}=require('playwright'),srv=require('./srv'),PO=8983,OUT=process.env.OUT||'/tmp/';
+ (async()=>{const s=srv(PO),b=await chromium.launch();let err=0;const auf=async q=>{const c=await b.newContext({...devices[q?'iPhone 13 landscape':'iPhone 13'],deviceScaleFactor:2,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>{if(err++<4)console.log('BAD FEHLER',e.stack.slice(0,600))});await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.click('#go');
+  await p.evaluate(()=>{spawner=()=>{};UI.death=()=>{};window.MEL=[];UI.toast=t=>MEL.push(t);window.gross=UI.big;UI.big=(a,b)=>MEL.push(a+' – '+b);window.neu=(t=8.4,n)=>{dead=false;S=newState(4242);S.t=t;S.bew=1;S.airD=S.lagD=S.abD=dayNo();S.razN=99;S.fsN=99;play();paused=true;E=[];TEL=[];SH=[];FEU=[];GAS=[];MEL.length=0;P.inv.fill(null);P.arm='platten';P.hp=100;P.inv0=0;for(let y=-11;y<12;y++)for(let x=-11;x<12;x++){Z.o[idx(80+x,84+y)]=0;Z.g[idx(80+x,84+y)]=G.GRASS}REN.reset();P.x=80*16+8;P.y=84*16+8;if(n!=null){neueBande(n);MEL.length=0}};window.lauf=(s,f)=>{for(let i=0;i<s*60;i++){hitstop=LUPE=0;P.food=P.water=90;paused=false;if(f&&f(i)===false)break;update(1/60)}paused=true};window.wand=()=>{for(let y=-2;y<3;y++)for(let x=-3;x<4;x++)if(Math.abs(x)===3||Math.abs(y)===2)setObj(idx(80+x,84+y),x===0&&y===2?'door':'wall2');setObj(idx(78,83),'chest');Z.box[idx(78,83)]=[{i:'schrott',q:80},{i:'gewehr',q:1}];setObj(idx(82,83),'bed')}});return p};
+ const zeig=async(n,p,f)=>{const r=await p.evaluate(f);for(const k in r)console.log(r[k]===true?'ok  ':r[k]===false?'BAD ':'    ',n+':',k,typeof r[k]==='boolean'?'':JSON.stringify(r[k]))};
+-const[p,h,q]=await Promise.all([auf(0),auf(1),auf(0)]);
+-await Promise.all([zeig('Ablauf',p,()=>{const o={};neu(7.4);lauf(2);o['vor Tag 8 keine Bande']=!S.bd;neu(8.4);lauf(2);o['ab Tag 8 eine Bande']=S.bd?.m===6&&MEL.some(m=>m.includes('Rostkrähen'));o['kein Name undefined']=!MEL.join().includes('undefined');
+-  S.st.lager=(S.st.lager||0)+1;lauf(1.5);o['Lager schwächt um 1']=S.bd.m===5;S.st.raz=(S.st.raz||0)+1;lauf(1.5);o['Überfall schwächt um 3']=S.bd.m===2;S.st.schm=(S.st.schm||0)+2;lauf(1.5);o['am Ende: Hauptquartier fällig']=S.bd.m===0&&S.bd.hq===1;
+-  S.t=9.4;lauf(3);o['Festung wird Hauptquartier']=!!(S.fst&&S.fst.hq);o['Pfeil heißt Hauptquartier']=REN.goals().some(g=>g.n==='Hauptquartier');const V=S.bd.n;S=unpackState(SAVE.rec(S));play();paused=true;o['bleibt nach Laden']=S.bd.hq===1&&S.fst.hq===1;
+-  P.x=S.fst.x*16+8;P.y=S.fst.y*16+60;P.inv0=99;lauf(1);const c=E.find(e=>e.k==='chef'&&e.fst);o['Anführer ist da']=!!c&&c.bdc===1;o['Leben des Anführers']=c&&c.max;const pk=S.pkt||0;hurtMob(c,9999,0,0);o['Bande zerschlagen']=S.st.bande===1&&S.pkt>=pk+2&&S.bd.p===dayNo()+3;o['Beute']=['gold','leg','teile'].every(k=>DR.some(d=>d.i===k));o['Vorteil gilt']=bandSieg(0);lauf(1);o['Friede hält']=!!S.bd.p;S.t=S.bd.p+.4;S.fst=null;P.x=80*16;P.y=84*16;lauf(2);o['nächste Bande ist stärker']=S.bd.n===1&&S.bd.m===7;return o}),
+-zeig('Freikaufen',h,()=>{const o={};neu(11.31,1);wand();S.razN=11;lauf(2);o['Warnung nennt die Bande']=MEL.some(m=>m.includes('Aschebrüder kommen'));o['Karte zeigt Freikaufen']=bandeKarte().includes('Freikaufen');bandeTun('bdz');o['ohne Bezahlung geht es nicht']=!!S.raz;S.bd.m=4;const pr=bandPreis();for(const k in pr)add(k,pr[k],1);bandeTun('bdz');o['bezahlt: kein Überfall']=!S.raz&&S.razN>11;o['Bande wird stärker']=S.bd.m===6;o['Preis weg']=Object.keys(pr).every(k=>cnt(k)===0);neu(8.4,0);bandeTun('bdh');o['Herausfordern: morgen']=S.razN===9;neu(9.4,0);bandeTun('bdh');o['nie am Blutmond']=S.razN===11;S.wo=1;o['auf anderer Insel aus']=!bandAn();S.wo=0;return o}),
+-zeig('Kämpfer',q,()=>{const o={};const m=k=>{const e=spawn(k,P.x+70,P.y);e.st='chase';return e};neu(8.4,0);let e=m('ramme');e.dir=3;let v=e.hp;hurtMob(e,20,1,0);const vo=v-e.hp;e.dir=2;v=e.hp;hurtMob(e,20,1,0);const hi=v-e.hp;o['Schild schützt vorn']=vo*3<hi;o['vorn und hinten']=[vo,hi];
++const q=await auf(0);
++await zeig('Kämpfer',q,()=>{const o={};const m=k=>{const e=spawn(k,P.x+70,P.y);e.st='chase';return e};neu(8.4,0);let e=m('ramme');e.dir=3;let v=e.hp;hurtMob(e,20,1,0);const vo=v-e.hp;e.dir=2;v=e.hp;hurtMob(e,20,1,0);const hi=v-e.hp;o['Schild schützt vorn']=vo*3<hi;o['vorn und hinten']=[vo,hi];
+   const wf=(k,n)=>{neu(8.4,n);const e=m(k);e.wt=.05;const x=e.x;bandeKampf(.1);const t=TEL.find(t=>t.wf);const hp=P.hp;let da=0;for(let i=0;i<150;i++){TEL.length&&0;hitstop=LUPE=0;paused=false;e.x=P.x+70;e.cd=9;e.wu=0;update(1/60);if(FEU.length+GAS.length)da=1}paused=true;return[!!t,da,P.hp<hp]};o['Brandstifter wirft und trifft']=wf('brenner',1).every(Boolean);o['Nebelwerfer wirft und trifft']=wf('nebler',2).every(Boolean);
+   neu(8.4,1);e=m('brenner');e.wt=.05;bandeKampf(.1);P.x-=70;lauf(1.2,()=>{e.cd=9;e.x=P.x+140;return true});o['wer weggeht, bleibt heil']=P.hp===100;
+   const z={};for(let n=0;n<4;n++){neu(12.4,n);const r={tot:7},da=[{k:'pluend'}];z[n]=[0,1,2,3,4].map(()=>{const k=raubArt('pluend',r,da);da.push({k});return k})}o['eigene Leute je Bande']=z[0].includes('ramme')&&z[1].includes('brenner')&&z[2].includes('nebler')&&new Set(z[3]).size===3;o['höchstens zwei Sonderleute']=[0,1,2].every(n=>z[n].filter(k=>k!=='pluend').length<=2);
+   neu(8.4,0);wand();const dm=()=>{const i=idx(83,84);delete Z.hp[i];hitStruct({sti:i,dmg:15,x:P.x+80,y:P.y,m:MOB.ramme});return O[OID.wall2].hp-Z.hp[i]};const a=dm();S.bd.s=[0];const c=dm();o['Vorteil Feste Mauern']=c<a*.8;S.bd.s=[];
+-  neu(12.505,0);wand();setObj(idx(80,86),'wall2');S.raz={d:12,st:'on',n:7,tot:7,w:0,a:0,x:78,y:83,g:[]};P.inv0=999;let mx=0,ra=0;lauf(40,()=>{P.hp=100;const l=E.filter(e=>e.raz);mx=Math.max(mx,l.length);if(l.some(e=>e.k==='ramme'))ra=1});o['Rammbock kommt mit']=ra===1;o['Menge bleibt']=mx<=7;o['Wände beschädigt']=Object.keys(Z.hp).length>0;return o})]);
+-await Promise.all([[p,'h',0],[h,'q',3]].map(async([p,n,k])=>{await p.evaluate(k=>{neu(12.4,k);const l=['ramme','brenner','nebler','ramme'];l.forEach((k,i)=>{const e=spawn(k,P.x-60+i*40,P.y-46);e.dir=i===3?3:i?0:2;e.st='idle'});const c=spawn('chef',P.x+10,P.y+52);c.bdc=1;c.hp=c.max*.6;const e=spawn('brenner',P.x-70,P.y+20);wurfAuf(e,P.x+30,P.y+12,'feuer');wurfAuf(e,P.x-20,P.y+50,'gas');TEL.forEach(t=>t.l=.5);GAS.push({x:P.x+70,y:P.y+30,r:36,l:5,t:9,z:0});REN.snap=REN.first=1;for(let k=0;k<30;k++)REN.draw(1/60)},k);await p.waitForTimeout(150);await p.screenshot({path:OUT+'bd_'+n+'1.png'});
+- await p.evaluate(k=>{S.raz={d:12,st:'warn',n:0,tot:0,w:0,a:0,x:78,y:83,g:[]};S.bd.s=[0];S.bd.m=4;add('schrott',300,1);add('gold',20,1);UI.open('ziel');const k2=[...document.querySelectorAll('.kapi')].find(e=>e.textContent.includes('Bande'));k2.scrollIntoView({block:'center'})},k);await p.waitForTimeout(250);await p.screenshot({path:OUT+'bd_'+n+'2.png'})}));
++  return o});
++await Promise.all([[q,'h',0]].map(async([p,n,k])=>{await p.evaluate(k=>{neu(12.4,k);const l=['ramme','brenner','nebler','ramme'];l.forEach((k,i)=>{const e=spawn(k,P.x-60+i*40,P.y-46);e.dir=i===3?3:i?0:2;e.st='idle'});const c=spawn('chef',P.x+10,P.y+52);c.bdc=1;c.hp=c.max*.6;const e=spawn('brenner',P.x-70,P.y+20);wurfAuf(e,P.x+30,P.y+12,'feuer');wurfAuf(e,P.x-20,P.y+50,'gas');TEL.forEach(t=>t.l=.5);GAS.push({x:P.x+70,y:P.y+30,r:36,l:5,t:9,z:0});REN.snap=REN.first=1;for(let k=0;k<30;k++)REN.draw(1/60)},k);await p.waitForTimeout(150);await p.screenshot({path:OUT+'bd_'+n+'1.png'});}));
+ console.log(err?'BAD Fehler '+err:'Fehlerfrei');await b.close();s.close()})()
 diff -ruN '--exclude=*.png' n104/tests/bauen.js n106/tests/bauen.js
 --- n104/tests/bauen.js	2026-12-30 07:07:48.611836996 +0000
 +++ n106/tests/bauen.js	2026-12-30 10:08:30.365967456 +0000
@@ -59,6 +88,28 @@ diff -ruN '--exclude=*.png' n104/tests/bauteile.js n106/tests/bauteile.js
   for(const id of['gittf','fscha','flade']){setObj(W(),'fenster');g=setz(id,X+3,Y);t('ins Fenster: '+id,g.ok&&O[Z.o[W()]].id===id,g.why||g.t)}
   P.x=(X+2)*T;P.y=Y*T+8;Z.hp[W()]=200;const k0=context();t('Knopf für die Läden',k0&&k0.au==='laden'&&/auf/.test(k0.t),k0);autoTun('laden');t('  offen',O[Z.o[W()]].id==='fladeo'&&Z.hp[W()]===200);autoTun('laden');t('  wieder zu',O[Z.o[W()]].id==='flade');
   S=unpackState(SAVE.rec(S));play();paused=true;t('gespeichert und geladen',O[Z.o[W()]].id==='flade');P.x=(X+1)*T+8;g=setz('x',X+3,Y);t('abreißen gibt Holz zurück',g.ok&&!Z.o[W()]);
+diff -ruN '--exclude=*.png' n104/tests/begegnung.js n106/tests/begegnung.js
+--- n104/tests/begegnung.js	1970-01-01 00:00:00.000000000 +0000
++++ n106/tests/begegnung.js	2026-12-30 11:42:45.004401276 +0000
+@@ -0,0 +1,18 @@
++// Begegnungen: Wettlauf um den Abwurf, Streit zweier Gruppen, beides ohne dass der Spieler angegriffen wird
++process.env.EGO='1';process.env.QUER='1';const {chromium,devices}=require('playwright'),srv=require('./srv'),PO=+process.env.PO||9590;(async()=>{const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let bad=0;const T=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x))};
++const c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>T('Seitenfehler',0,e.stack.slice(0,500)));await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.evaluate(()=>$('go').click());await p.waitForTimeout(1500);
++for(const seed of[1111,42]){const R=await p.evaluate(seed=>{const o=[],t=(n,k,x)=>o.push([seed+' '+n,!!k,x]);$('vor').hidden=true;spawner=()=>{};UI.death=()=>{};
++ S=newState(seed);S.an={s:9};S.bew=1;S.t=4.45;S.airD=4;play();paused=true;E.length=0;if(typeof VORH==='object')VORH.ende();
++ let weh=0;const h0=hurt;hurt=function(...a){weh++;return h0(...a)};
++ const lauf=(s,f)=>{for(let n=0;n<s*30;n++){hitstop=LUPE=0;P.stam=P.hp=100;P.food=P.water=90;P.cold=0;S.t=Math.min(S.t,Math.floor(S.t)+.7);paused=false;update(1/30);if(f&&f())break}paused=true};
++ lauf(2);const r0=rollLoot;for(const m of S.ms.l){m.p=2.5;m.st=2}
++ // 1. Abwurf wird geholt
++ abwurf();const i=S.air&&S.air.i;t('Abwurf da',i!=null);let kam=0,min=1e9;lauf(200,()=>{for(const e of E)if(e.abw!=null||e.kab){e.kab=1;kam=1;min=Math.min(min,hyp(e.x-(i%Z.w*T+8),e.y-((i/Z.w|0)*T+8)))}return Z.box[i]&&E.some(e=>e.kab&&e.lad.length)});
++ t('jemand kommt',kam);t('und plündert ihn',Z.box[i]&&E.some(e=>e.kab&&e.lad.length),Math.round(min));const e=E.find(e=>e.kab&&e.lad.length);t('trägt die Beute',e&&e.lad.length,e&&e.lad.map(q=>q.i));t('Spieler bleibt unbehelligt',weh===0,weh);
++ if(e){const n=e.lad.map(q=>q.i),d0=S.st.msk||0;hurtMob(e,999,0,0);lauf(.3);t('wer ihn stellt, bekommt die Beute',(S.st.msk||0)>d0)}
++ // 2. Ist man schneller, kehren sie um
++ for(const q of E)q.gone=1;MS.e.clear();E.length=0;for(const m of S.ms.l){m.to=0;m.gr=0}abwurf();BEG.a=null;BEG.t=0;lauf(120,()=>E.some(e=>e.abw!=null));const da=E.filter(e=>e.abw!=null).length;Z.box[S.air.i]=[];lauf(3);t('zu spät: keiner läuft mehr hin',da>0&&!E.some(e=>e.abw!=null),da);
++ // 3. Streit
++ for(const q of E)q.gone=1;MS.e.clear();E.length=0;S.air=null;for(const m of S.ms.l){m.to=0;m.gr=0;m.p=3.5;m.st=3}weh=0;let g=null;for(let k=0;k<10&&!g;k++)g=BEG.streit();t('Streit entsteht',g);if(g){const v=g.map(e=>e.hp);let sch=0;lauf(60,()=>{sch=g.some((e,k)=>e.hp<v[k]);return g.some(e=>e.hp<=0)||g.every(e=>!e.jagd)});t('sie kämpfen wirklich',sch,g.map(e=>Math.round(e.hp)));t('Spieler wird nicht hineingezogen',weh===0,weh)}
++ hurt=h0;S.t=4.45;SAVE.now(S);t('Speichern ohne Reste',!JSON.stringify(S).match(/"(jagd|abw)":/));return o},seed);for(const r of R)T(...r)}
++console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
 diff -ruN '--exclude=*.png' n104/tests/decke.js n106/tests/decke.js
 --- n104/tests/decke.js	2026-12-30 07:07:48.611538302 +0000
 +++ n106/tests/decke.js	2026-12-30 10:08:30.365443671 +0000
@@ -112,6 +163,18 @@ diff -ruN '--exclude=*.png' n104/tests/handschlag.js n106/tests/handschlag.js
 + {feld('oak',[['pistole'],['eaxt'],['machete']]);P.cd=0;act();t('leere Pistole: klickt und bleibt',P.sel===0&&weapon().id==='pistole')}
 + {feld(0,[['holz',5],['machete']]);t('Holz in der Hand: Faust, nicht die Machete',!weapon().id)}
 + return o});for(const r of R)T(...r);console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
+diff -ruN '--exclude=*.png' n104/tests/handsicht.js n106/tests/handsicht.js
+--- n104/tests/handsicht.js	2026-12-30 08:39:16.989577374 +0000
++++ n106/tests/handsicht.js	2026-12-30 11:40:23.277250371 +0000
+@@ -3,7 +3,7 @@
+ for(const[n,w,h]of[['hoch',390,760],['quer',760,390]]){const p=await(await b.newContext({viewport:{width:w,height:h},serviceWorkers:'block'})).newPage();p.on('pageerror',e=>{console.log('BAD  Fehler',e.stack.slice(0,200));bad++});await p.goto('http://localhost:9240/');await p.waitForFunction(()=>!$('go').disabled);await p.click('#go',{timeout:60000});await p.waitForFunction(()=>HAND3.fertig,null,{timeout:60000});
+ const R=await p.evaluate(()=>{$('vor').hidden=true;S=newState(1111);play();if(typeof VORH==='object')VORH.ende();S.t=1.45;EGO.gz=EGO.gel=1;paused=true;const r=EGO.r,o=[],W=300,H=Math.round(300*innerHeight/innerWidth),rt=new THREE.WebGLRenderTarget(W,H),A=new THREE.MeshBasicMaterial({color:0xff0000}),B=new THREE.MeshBasicMaterial({color:0x00ff00,side:2}),C=new THREE.MeshBasicMaterial({color:0x0000ff}),px=new Uint8Array(W*H*4);
+  for(const it of['','axt','machete','speer','pistole','mp','gewehr','karab','bogen','beere']){P.inv.fill(null);if(it){add(it,1);if(I[it].am)add(I[it].am,20)}P.sel=0;EGO.hz=9;if(!it&&typeof SPR==='object')SPR.hz=SPR.hs=1;REN.reset();REN.draw(.03);if(it)for(let i=0;i<30;i++)EGO.hand(.05);REN.draw(.03);
+-  const ha=EGO.ha,alt=[],sz=new THREE.Scene(),k=EGO.k,hm=EGO.ha;ha.traverse(m=>{if(!m.isMesh)return;alt.push([m,m.material]);const M=[].concat(m.material)[0],K=Object.keys(M3).find(q=>M3[q]===M)||'';m.material=/^h3h/.test(K)?A:/^h3s/.test(K)?B:C});
++  const ha=EGO.ha,alt=[],sz=new THREE.Scene(),k=EGO.k,hm=EGO.ha;ha.traverse(m=>{if(!m.isMesh)return;alt.push([m,m.material]);const M=[].concat(m.material)[0],K=Object.keys(M3).find(q=>M3[q]===M)||'';m.material=/^h[34]h/.test(K)?A:/^h[34]s/.test(K)?B:C});
+   const vater=k.parent;sz.add(k);k.updateMatrixWorld(true);const aus=k.children.filter(c=>c!==hm&&c.visible);aus.forEach(c=>c.visible=false);r.setRenderTarget(rt);r.setClearColor(0,1);r.clear();r.render(sz,k);r.readRenderTargetPixels(rt,0,0,W,H,px);r.setRenderTarget(null);aus.forEach(c=>c.visible=true);if(vater)vater.add(k);else sz.remove(k);for(const[m,q]of alt)m.material=q;
+   let a=0,e=0;for(let i=0;i<px.length;i+=4){if(px[i]>120&&px[i+1]<90)a++;else if(px[i+1]>120&&px[i]<90)e++}o.push([it||'faust',a/(W*H)*1000,e/(W*H)*1000])}return o});
+ for(const[it,a,e]of R){const g=a>4&&a>e*.08;console.log((g?'ok   ':'BAD  ')+n+' '+it+' Hand '+a.toFixed(1)+' Ärmel '+e.toFixed(1)+' (Promille)');if(!g)bad++}await p.context().close()}
 diff -ruN '--exclude=*.png' n104/tests/klinik.js n106/tests/klinik.js
 --- n104/tests/klinik.js	2026-12-30 07:07:48.616149802 +0000
 +++ n106/tests/klinik.js	2026-12-30 10:23:51.540569663 +0000
@@ -205,6 +268,45 @@ diff -ruN '--exclude=*.png' n104/tests/mitspieler.js n106/tests/mitspieler.js
 + {const d=packState(S),n=S.ms.l.length;const u=unpackState({d,v:SAVE_V});t('Speichern und Laden',u.ms&&u.ms.l.length===n&&JSON.stringify(u.ms)===JSON.stringify(S.ms),Math.round(JSON.stringify(S.ms).length/1024)+' KB')}
 + {const q=performance.now();for(let k=0;k<200;k++)MS.takt(1/60);t('Takt billig',(performance.now()-q)/200<1.5,+((performance.now()-q)/200).toFixed(3))}
 + t('keine stillen Fehler',!Z9.length,Z9.slice(0,3));return o}).catch(e=>[['Ablauf',false,String(e).slice(0,700)]]);for(const r of R)T(...r);console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
+diff -ruN '--exclude=*.png' n104/tests/raub.js n106/tests/raub.js
+--- n104/tests/raub.js	2026-12-30 07:07:48.612469658 +0000
++++ n106/tests/raub.js	2026-12-30 11:44:36.979178596 +0000
+@@ -1,4 +1,4 @@
+-// Überfälle: Ankündigung, Ablauf, Diebstahl ohne Verlust, Versteck, Speichern mittendrin, Schwierigkeit
++// Raids der Mitspieler: alte Raid-Gruppe kommt nie mehr, Gestohlenes verschwindet nicht, alte Spielstände mit laufendem Überfall
+ const {chromium,devices}=require('playwright');const srv=require('./srv');const PO=8869,OUT=(process.env.OUT||'.')+'/';
+ (async()=>{const s=srv(PO),b=await chromium.launch();let err=0;const auf=async()=>{const c=await b.newContext({...devices['iPhone 13'],deviceScaleFactor:2,serviceWorkers:'block'});const p=await c.newPage();p.on('pageerror',e=>{if(err++<4)console.log('BAD FEHLER',e.stack.slice(0,600))});await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.click('#go');
+ await p.evaluate(()=>{UI.death=()=>{};
+@@ -6,20 +6,12 @@
+   for(let t=0;t<(o.turm||0);t++){const i=idx(cx+[-1,1][t],cy-1);setObj(i,'turret');Z.box[i]=[{i:'kugel',q:99}]}};
+  window.summe=k=>{let n=cnt(k);for(const z of[S.over,...(S.ups||[])])for(const b in z.box)if(z.o[b])for(const e of z.box[b])if(e.i===k)n+=e.q;for(const d of DR)if(d.i===k)n+=d.q;if(S.raz)for(const e of S.raz.g)if(e.i===k)n+=e.q;return n}});return p};
+ const ev=async(p,n,f,a)=>{const r=await p.evaluate(f,a);for(const[t,ok]of Object.entries(r))console.log(ok===true?'ok  ':ok===false?'BAD ':'    ',n+': '+t,typeof ok==='boolean'?'':JSON.stringify(ok))};
+-const spiel=(faelle)=>{const o={};for(const[name,wand,opt]of faelle){const r=[];for(let v=0;v<2;v++){haus(wand,{...opt,seed:11+v*7});{const D=opt.tag||7;S.t=D+.499;S.raz={d:D,st:'warn',n:0,tot:0,w:0,a:v*2.5,x:78,y:83,g:[]}}let me=0,n=0,off=null,ma=0;const st=S.st.raz||0;while(n<60*170){hitstop=0;P.food=P.water=90;IN.act=!!opt.k&&!dead;if(dead){r.push('TOT');break}if(P.hp<45&&!(me>S.play)){const q=P.inv.findIndex(e=>e&&e.i==='verband');if(q>=0){useItem(q);me=S.play+3}}update(1/60);n++;if(S.raz&&S.raz.st==='on'){off=off||n;ma=Math.max(ma,E.filter(e=>e.raz).length)}if(!S.raz&&off)break}IN.act=false;if(!dead)r.push((S.st.raz?'abgewehrt':'geplündert')+' nach '+Math.round((n-(off||n))/60)+' s, Leben '+(P.hp|0)+', gleichzeitig '+ma+', im Versteck '+(S.vst?S.over.box[S.vst.i].map(e=>e.q+' '+e.i).join('+'):'-')+', Wände '+Z.o.reduce((s,o)=>s+(o===OID[wand]),0)+'/19');dead=false}o[name]=r}return o};
+-const[p,q,r,u]=await Promise.all([auf(),auf(),auf(),auf()]);
+-await Promise.all([
+- ev(q,'Kampf',spiel,[['Tag 4, Holz, Machete, kämpft','wall1',{k:1,tag:4,w:'machete',arm:'weste'}],['Holz, Pistole, kämpft','wall1',{k:1}],['Stein, 1 Turm, Pistole','wall2',{k:1,turm:1}]]),
+- ev(r,'Kampf',spiel,[['Holz, tut nichts','wall1',{}],['Stein, tut nichts','wall2',{}]]),
+- ev(u,'Kampf',spiel,[['Tag 16, Stahl, 2 Türme, kämpft','wall3',{turm:2,k:1,tag:16,w:'karab',arm:'platten'}],['Stahl, 2 Türme, tut nichts','wall3',{turm:2}]]),
+- (async()=>{
+- await ev(p,'Ablauf',()=>{const o={};haus('wall2');for(let k=0;k<60*30&&!S.raz;k++)update(1/60);o['Warnung am Morgen']=S.raz?.st==='warn';o['Uhrzeit der Warnung']=(frac()*24).toFixed(1);S.t=Math.floor(S.t)+.499;for(let k=0;k<60*8&&S.raz.st!=='on';k++)update(1/60);o['mittags Beginn']=S.raz.st==='on';for(let k=0;k<120;k++)update(1/60);o['Plünderer da']=E.filter(e=>e.raz).length;o['Hinweis oben']=(kT=9,koerper(.1),$('sta').textContent.includes('Überfall'));
+-  haus('wall2');S.over.o.fill(0);for(let k=0;k<60*20;k++)update(1/60);o['ohne Basis kein Überfall']=!S.raz;haus('wall2',{t:10.29});for(let k=0;k<120;k++)update(1/60);o['nicht am Blutmond']=!S.raz&&true;return o});
+- await ev(p,'Diebstahl',()=>{const o={};haus('wall2');S.t=7.505;S.raz={d:7,st:'on',n:4,tot:4,w:0,a:0,x:78,y:83,g:[]};S.raz.d=dayNo();const G0=summe('gewehr'),M0=summe('metall'),i=idx(78,83);
+-  const e=spawn('pluend',78*16+8,84*16+8);e.raz=1;e.st='chase';stiehl(e,i);o['nimmt das Wertvollste']=e.hat.i==='gewehr';o['nichts verschwindet']=summe('gewehr')===G0;hurtMob(e,999,0,0);o['Dieb tot: Beute liegt da']=S.raz.g.length===0&&DR.some(d=>d.i==='gewehr');
+-  DR=DR.filter(d=>d.i!=='gewehr');P.inv[10]={i:'gewehr',q:1};const f=spawn('pluend',78*16+8,84*16+8);f.raz=1;f.st='chase';stiehl(f,i);const was=f.hat.i,W=summe(was);
+-  S=unpackState(SAVE.rec(S));play();paused=true;o['Neuladen mitten im Überfall: Gestohlenes noch da']=summe(was)===W&&S.raz.g.length===1;razEnde('Test');o['landet im Versteck']=!!S.vst&&S.over.box[S.vst.i].some(q=>q.i===was)&&summe(was)===W;o['auf der Karte']=REN.goals().some(g=>g.n==='Versteck');
+-  S=unpackState(SAVE.rec(S));play();paused=true;o['Versteck bleibt nach Laden']=summe(was)===W&&!!S.vst;const v=S.vst.i;P.x=(v%S.over.w)*16+8;P.y=(v/S.over.w|0)*16+24;P.inv0=99;update(1/60);o.Wachen=E.filter(e=>e.m.mensch).length;S.over.box[v]=[];update(1/60);o['leer: Versteck weg']=!S.vst&&!S.over.o[v];o['nächster Überfall Tag']=S.razN;return o});
+- await p.evaluate(()=>{haus('wall2',{turm:1});S.raz={d:dayNo(),st:'on',n:7,tot:7,w:1,a:1.4,x:78,y:83,g:[]};S.t=7.53;['chef','sprenger','pluend','schuetze'].forEach((k,n)=>{const e=spawn(k,(76+n*2.6)*16,89*16);e.raz=1;e.st='chase'});P.y=82*16+8;P.x=80*16+8;REN.first=1;paused=false;window.z=setInterval(()=>{P.hp=100;P.inv0=9},50)});await p.waitForTimeout(700);await p.screenshot({path:OUT+'r_a.png'});await p.waitForTimeout(3200);await p.screenshot({path:OUT+'r_b.png'});
+- await p.evaluate(()=>{clearInterval(z);E=[];S.raz=null;versteck([{i:'gewehr',q:1}],{x:80,y:84});const v=S.vst.i;P.x=(v%S.over.w)*16+34;P.y=(v/S.over.w|0)*16+22;S.vst.w=1;TEL=[]});await p.waitForTimeout(700);await p.screenshot({path:OUT+'r_c.png'})})()]);
+-console.log(err?'BAD '+err+' Fehler':'keine Fehler');await b.close();s.close()})()
++const p=await auf();
++await ev(p,'Alte Gruppe',()=>{const o={};for(const seed of[4242,11]){haus('wall2',{seed});if(typeof VORH==='object')VORH.ende();spawner=()=>{};MS.offline=()=>false;MS.live=()=>{};MS.schutz=()=>true;let da=0,bd=0;for(let d=4;d<16;d++)for(const f of[.3,.33,.5,.6]){S.t=d+f;for(let k=0;k<40;k++){hitstop=LUPE=0;P.hp=100;P.food=P.water=90;update(1/20)}if(S.raz||E.some(e=>['pluend','sprenger','ramme','brenner','nebler'].includes(e.k)&&!e.fst&&!e.lag))da++;if(S.bd)bd++}o['Insel '+seed+': 12 Tage ohne Überfall der Gruppe']=da===0;o['Insel '+seed+': keine Bande']=bd===0&&bandeKarte()===''}return o});
++await ev(p,'Diebstahl',()=>{const o={};haus('wall2');if(typeof VORH==='object')VORH.ende();S.t=7.505;for(let k=0;k<20;k++)update(1/60);const m=S.ms.l[0],raz=()=>({d:dayNo(),st:'on',n:2,tot:2,w:1,chef:1,a:0,x:78,y:83,g:[],ms:[m.id],o:[],k:m.k,sp:0,t:S.play});S.raz=raz();const G0=summe('gewehr'),i=idx(78,83);
++ const e=MS.koerper(m,78*16+8,84*16+8);e.raz=1;e.st='chase';stiehl(e,i);o['nimmt das Wertvollste']=e.hat.i==='gewehr';o['nichts verschwindet']=summe('gewehr')===G0;hurtMob(e,999,0,0);o['Dieb tot: Beute liegt da']=S.raz.g.length===0&&DR.some(d=>d.i==='gewehr');
++ // Entkommt einer, liegt die Beute danach in seiner Basis
++ S.raz=raz();const f=MS.koerper(m,78*16+8,84*16+8);f.raz=1;f.st='chase';stiehl(f,i);const was=f.hat.i,q=f.hat.q,h0=MS.hat(m,was),W=summe(was);S=unpackState(SAVE.rec(S));play();paused=true;if(typeof VORH==='object')VORH.ende();o['Neuladen mitten im Raid: nichts verloren']=summe(was)===W||MS.hat(S.ms.l[0],was)>=h0+q;if(S.raz)MS.raidEnde(0);o['Beute liegt bei ihnen']=MS.hat(S.ms.l[0],was)>=h0+q;
++ // Alter Spielstand mitten in einem Überfall der früheren Gruppe
++ haus('wall2');if(typeof VORH==='object')VORH.ende();S.t=7.505;S.raz={d:7,st:'on',n:4,tot:4,w:0,a:0,x:78,y:83,g:[{i:'metall',q:20}]};const v=MS.da;for(let k=0;k<30;k++){hitstop=LUPE=0;update(1/60)}o['alter Überfall endet']=!S.raz;o['Gestohlenes liegt im Versteck']=!!S.vst&&S.over.box[S.vst.i].some(q=>q.i==='metall'&&q.q===20);return o});
++console.log(err?'BAD Fehler '+err:'Fehlerfrei');await b.close();s.close();process.exit()})()
 diff -ruN '--exclude=*.png' n104/tests/rohstoffe.js n106/tests/rohstoffe.js
 --- n104/tests/rohstoffe.js	1970-01-01 00:00:00.000000000 +0000
 +++ n106/tests/rohstoffe.js	2026-12-30 10:08:30.365226030 +0000
