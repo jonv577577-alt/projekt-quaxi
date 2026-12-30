@@ -235,7 +235,7 @@ diff -ruN '--exclude=*.webp' n109/restlicht/js/frieden.js n110/restlicht/js/frie
  function friedTakt(dt){if(!S||S.in||isNight()||blood()||(friT-=dt)>0)return;friT=.5;for(const e of E){if(!e.nz||e.hp<=0||e.gone)continue;const d=hyp(e.x-P.x,e.y-P.y);if(d>120&&erscheintFrei(e.x,e.y)){e.gone=1;continue}if((e.nzt=(e.nzt||0)+.5)<5)continue;e.hp=0;SND.bei(e,'die');DEAD.push({z:e.z,k:e.k,d:e.dir,x:e.x,y:e.y,l:9,fo:e.m.fo||5,vx:0,vy:0})}}
 diff -ruN '--exclude=*.webp' n109/restlicht/js/game.js n110/restlicht/js/game.js
 --- n109/restlicht/js/game.js	2026-12-30 18:11:06.866362227 +0000
-+++ n110/restlicht/js/game.js	2026-12-30 18:42:19.191934324 +0000
++++ n110/restlicht/js/game.js	2026-12-30 19:16:23.962140301 +0000
 @@ -11,9 +11,8 @@
  const say=(t,c)=>UI.toast(t,c);
  const DAY=600; // Sekunden pro Tag
@@ -261,7 +261,7 @@ diff -ruN '--exclude=*.webp' n109/restlicht/js/game.js n110/restlicht/js/game.js
  function lit(x,y){for(const i of Z.live){const o=O[Z.o[i]];if(o&&o.lt&&(o.id==='fire'||o.id==='torch'||o.id==='lampea'||o.id==='kamin')&&hyp((i%Z.w)*T+8-x,(i/Z.w|0)*T+8-y)<o.lt[0]*.72)return true}return false}
  function hurtMob(e,d,kx,ky,burn){if(e.hp<=0)return;const l=!e.m.big&&!e.m.beast&&!e.m.mensch&&lit(e.x,e.y);d=Math.round(panzern(e,d*(l?1.35:1)*(.9+Math.random()*.2),kx,ky));e.hp-=d;e.fl=.12;if(!e.m.big){const w=e.m.hv?.25:1;e.kx+=kx*w;e.ky+=ky*w;if(e.wu>0&&d>9&&!e.m.hv)e.wu=0,e.cd=.5}if(e.st==='idle')e.st='chase';if(burn){e.burn=2.5;e.gift=burn===2}num(e.x,e.y-20,KRIT?d+'!':d,KRIT>1?'#ffb52e':l||e.gelb?'#ffcf5a':e.grau?'#8f979f':'#fff4e0');blutSpritz(e,kx,ky,d);burst(e.x,e.y-8,e.k==='speier'?['#c5dd55','#808e34']:e.k==='spzr'?['#ffe08a','#8f979f']:['#7c2a2a','#4b1f1f','#a8443a'],6,55);SND.fx('hit');
    if(e.hp<=0){SND.bei(e,'die');if(!e.m.sea&&e.k!=='spzr')DEAD.push({z:e.z,k:e.k,d:e.dir,x:e.x,y:e.y,l:9,fo:e.m.fo||5,vx:e.kx*.9,vy:e.ky*.9});if(DEAD.length>24)DEAD.shift();burst(e.x,e.y-8,['#6b665c','#8a8478','#4a463e'],14,70);if(!e.m.prey){S.st.kill++;UI.dirty=1;xp(Math.max(3,Math.round(e.m.hp/(e.m.mensch||e.m.beast?9:6))));ortTot(e)}lagerTot(e);nachtTot(e);razTot(e);handelTot(e);hoehleTot(e);tiefeTot(e);erfolgTot(e);kampfTot(e);for(const[i,p,a,b]of e.m.dr)if(Math.random()<p)drop(i,a+Math.floor(Math.random()*(b-a+1)),e.x,e.y);if(e.src)Z.mobs=Z.mobs.filter(m=>m!==e.src);
-@@ -101,9 +101,17 @@
+@@ -101,12 +101,20 @@
  let DZ=null;
  function drop(i,q,x,y){DR.push({i,q,z:DZ??S.fz,x:x+Math.random()*12-6,y:y+Math.random()*8-4,l:0,wait:.35})}
  function hurt(d,x,y,src){if(P!==S.p||(S.fz&&src==='der Koloss'))return;if(dead||P.inv0>0||P.roll>0)return;if(faehrt()){S.auto.hp=Math.max(0,S.auto.hp-d*.35);P.inv0=.3;SND.fx('metal');shake=Math.max(shake,2);if(S.auto.hp<=0)aussteigen();return}if(reitet())d=pferdTreffer(d);const a=schutzK();d=Math.max(1,Math.round(d*(1-a)*(1-.05*fae('zaeh'))*(1-.15*mahl('zaeh'))*(1-.08*anh('zaeh'))*.92**runeN('haut')*tpZahl('ein')*tpTief(.07)));P.hp-=d;verletzt(d,src);P.inv0=.55;P.fl=.15;shake=Math.max(shake,4);flash=.35;num(P.x,P.y-22,'-'+d,'#ff7a6a');SND.fx('hurt');gefechtWeh();const l=hyp(P.x-x,P.y-y)||1;P.kx=(P.x-x)/l*120;P.ky=(P.y-y)/l*120;UI.dirty=1;if(P.hp<=0&&!zweiterAtem())die(src||'Infizierte')}
@@ -280,7 +280,11 @@ diff -ruN '--exclude=*.webp' n109/restlicht/js/game.js n110/restlicht/js/game.js
 +    if(ok){for(let i=gurtBleibt()?5:0;i<P.inv.length;i++)P.inv[i]=null;if(!gurtBleibt()){P.kl={};P.arm=null}}}
    UI.death(why,lost.length);respawnState();SAVE.now(S)}
  // Der gespeicherte Stand ist schon der neue Morgen: Neuladen im Todesbild kostet nichts zusätzlich
- function respawnState(){S.in=0;const bz=P.bed!=null&&(P.bedw||0)===(S.wo||0)?zone(P.bedz||0):null,b=bz&&[OID.bed,OID.bed2].includes(bz.o[P.bed])?P.bed:null;S.fz=b!=null?P.bedz||0:0;P.x=b!=null?(b%S.over.w)*T+8:S.over.sx;P.y=b!=null?(b/S.over.w|0)*T+8:S.over.sy;if(b==null&&S.wo&&S.raft){P.x=S.raft.x*T+8;P.y=S.raft.y*T+23}P.hp=70;P.food=Math.max(P.food,45);P.water=Math.max(P.water,45);P.stam=100;P.du=0;brockenGeben()}
+-function respawnState(){S.in=0;const bz=P.bed!=null&&(P.bedw||0)===(S.wo||0)?zone(P.bedz||0):null,b=bz&&[OID.bed,OID.bed2].includes(bz.o[P.bed])?P.bed:null;S.fz=b!=null?P.bedz||0:0;P.x=b!=null?(b%S.over.w)*T+8:S.over.sx;P.y=b!=null?(b/S.over.w|0)*T+8:S.over.sy;if(b==null&&S.wo&&S.raft){P.x=S.raft.x*T+8;P.y=S.raft.y*T+23}P.hp=70;P.food=Math.max(P.food,45);P.water=Math.max(P.water,45);P.stam=100;P.du=0;brockenGeben()}
++function respawnState(){S.in=0;const bz=P.bed!=null&&(P.bedw||0)===(S.wo||0)?zone(P.bedz||0):null,b=bz&&[OID.bed,OID.bed2].includes(bz.o[P.bed])?P.bed:null;S.fz=b!=null?P.bedz||0:0;P.x=b!=null?(b%S.over.w)*T+8:S.over.sx;P.y=b!=null?(b/S.over.w|0)*T+8:S.over.sy;if(b==null&&S.wo&&S.raft){/* Immer auf einem freien Feld des Floßes aufwachen, nie im Wasser daneben */const r=S.raft,l=Object.keys(r.t).map(RK).filter(([u,v])=>!O[S.over.o[(r.y+v)*S.over.w+r.x+u]]?.so).sort((u,v)=>hyp(u[0],u[1]-1)-hyp(v[0],v[1]-1))[0]||[0,1];P.x=(r.x+l[0])*T+8;P.y=(r.y+l[1])*T+(l[1]===1&&!l[0]?7:8)}P.hp=70;P.food=Math.max(P.food,45);P.water=Math.max(P.water,45);P.stam=100;P.du=0;brockenGeben()}
+ function respawn(){dead=false;enter();unstick(P,4);P.inv0=2;UI.dirty=1;paused=false}
+ 
+ // ---------- Handeln ----------
 @@ -129,7 +137,7 @@
    if(!o.pk){SND.fx(wood?'wood':met?'metal':'stone');burst(X,Y-6,wood?['#ad7f52','#7d5535','#50773a']:['#848a92','#535862','#c98443'],5,45)}
    if(o.min&&pw<o.min){if(!(P.mt>S.play)){P.mt=S.play+3;say('Zu hart. Dafür brauchst du eine '+o.mt)}return}
