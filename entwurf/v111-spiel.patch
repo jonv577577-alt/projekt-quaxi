@@ -1,0 +1,281 @@
+diff -ruN '--exclude=*.webp' n110/restlicht/index.html n111/restlicht/index.html
+--- n110/restlicht/index.html	2026-12-30 18:23:41.635645126 +0000
++++ n111/restlicht/index.html	2026-12-30 19:59:46.406115294 +0000
+@@ -1,10 +1,10 @@
+ <!DOCTYPE html>
+-<html lang="de" data-v="110"><head><meta charset="utf-8">
++<html lang="de" data-v="111"><head><meta charset="utf-8">
+ <title>Restlicht</title>
+ <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+ <meta name="theme-color" content="#141b33"><meta name="apple-mobile-web-app-capable" content="yes">
+ <link rel="stylesheet" href="fonts.css">
+-<link rel="stylesheet" href="style.css?v=110"><link rel="stylesheet" href="stil.css?v=110"><link rel="preload" as="image" href="symbole.webp?v=110">
++<link rel="stylesheet" href="style.css?v=111"><link rel="stylesheet" href="stil.css?v=111"><link rel="preload" as="image" href="symbole.webp?v=111">
+ <meta name="apple-mobile-web-app-title" content="Restlicht"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="referrer" content="no-referrer"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
+ </head><body>
+ <canvas id="game" aria-label="Spielfeld"></canvas><canvas id="g3" hidden></canvas><canvas id="eo" hidden></canvas><div id="pad"></div>
+@@ -22,17 +22,17 @@
+ <main id="title"><canvas id="art"></canvas><h1>Restlicht</h1><div><p id="inf">Wird geladen …</p><button id="go" class="go" disabled>Spiel starten</button><button id="nw" hidden>Welten</button></div></main>
+ <dialog id="dlg"></dialog>
+ <div id="dreh" hidden role="alert"><svg viewBox="0 0 120 120" width="150" aria-hidden="true"><g class="dh"><rect x="38" y="14" width="44" height="92" rx="8" fill="#23262a" stroke="#ffe3ad" stroke-width="4"/><circle cx="60" cy="96" r="3.5" fill="#ffe3ad"/></g></svg><b>Dreh dein Handy</b><p>Restlicht spielst du quer. Dein Spiel wartet solange.</p><small>Dreht sich nichts? Schalte im Kontrollzentrum die Ausrichtungssperre aus.</small></div>
+-<script src="js/core.js?v=110"></script><script src="js/echt.js?v=110"></script><script src="js/gen.js?v=110"></script><script src="js/art.js?v=110"></script><script src="js/save.js?v=110"></script><script src="js/karte.js?v=110"></script><script src="js/karte2.js?v=110"></script>
+-<script src="js/audio.js?v=110"></script><script src="js/game.js?v=110"></script><script src="js/render.js?v=110"></script><script src="js/symbole.js?v=110"></script><script src="js/ui.js?v=110"></script><script src="js/see.js?v=110"></script><script src="js/leben.js?v=110"></script><script src="js/technik.js?v=110"></script><script src="js/strom.js?v=110"></script><script src="js/raub.js?v=110"></script><script src="js/tuer.js?v=110"></script><script src="js/handel.js?v=110"></script><script src="js/kleid.js?v=110"></script><script src="js/hoehle.js?v=110"></script><script src="js/leute.js?v=110"></script><script src="js/erfolge.js?v=110"></script><script src="js/einstieg.js?v=110"></script><script src="js/kampf.js?v=110"></script><script src="js/klinik.js?v=110"></script><script src="js/musik.js?v=110"></script><script src="js/auto.js?v=110"></script><script src="js/orte.js?v=110"></script><script src="js/wohnen.js?v=110"></script><script src="js/panzer.js?v=110"></script><script src="js/bunker.js?v=110"></script><script src="js/festung.js?v=110"></script><script src="js/gefahr.js?v=110"></script><script src="js/welt.js?v=110"></script><script src="js/dach.js?v=110"></script><script src="js/welten.js?v=110"></script><script src="js/ruine.js?v=110"></script>
+-<script src="js/kueche.js?v=110"></script>
+-<script src="js/tiefe.js?v=110"></script>
+-<script src="js/pferd.js?v=110"></script><script src="js/tag.js?v=110"></script><script src="js/bequem.js?v=110"></script><script src="js/natur.js?v=110"></script><script src="js/anhang.js?v=110"></script><script src="js/fische.js?v=110"></script><script src="js/hund.js?v=110"></script><script src="js/garten.js?v=110"></script><script src="js/hilfe.js?v=110"></script><script src="js/ideen.js?v=110"></script><script src="js/lebendig.js?v=110"></script><script src="js/bauen.js?v=110"></script><script src="js/effekte.js?v=110"></script><script src="js/talente.js?v=110"></script><script src="js/nacht.js?v=110"></script><script src="js/gefecht.js?v=110"></script><script src="js/ton.js?v=110"></script><script src="js/licht.js?v=110"></script><script src="js/bewegung.js?v=110"></script><script src="js/schiff.js?v=110"></script><script src="js/infiziert.js?v=110"></script><script src="js/bande.js?v=110"></script><script src="js/klang.js?v=110"></script><script src="js/anfang.js?v=110"></script><script src="js/drei.js?v=110"></script><script src="js/modelle.js?v=110"></script><script src="js/flaechen.js?v=110"></script>
+-<script src="js/wandform.js?v=110"></script><script src="js/geraete.js?v=110"></script><script src="js/haende.js?v=110"></script><script src="js/haut.js?v=110"></script><script src="js/koerper.js?v=110"></script><script src="js/tiere.js?v=110"></script><script src="js/moebel.js?v=110"></script><script src="js/fahrzeuge.js?v=110"></script><script src="js/grosses.js?v=110"></script><script src="js/gebaeude.js?v=110"></script><script src="js/ego.js?v=110"></script><script src="js/sachen.js?v=110"></script><script src="js/figuren.js?v=110"></script><script src="js/haende3.js?v=110"></script><script src="js/foto.js?v=110"></script>
+-<script src="js/tasche.js?v=110"></script><script src="js/schuss.js?v=110"></script><script src="js/zeug3.js?v=110"></script><script src="js/waffen3.js?v=110"></script><script src="js/bosse3.js?v=110"></script><script src="js/funken.js?v=110"></script><script src="js/schwung.js?v=110"></script><script src="js/huette.js?v=110"></script><script src="js/kapitel.js?v=110"></script><script src="js/endg.js?v=110"></script><script src="js/schrank.js?v=110"></script><script src="js/patrouille.js?v=110"></script><script src="js/leiter.js?v=110"></script><script src="js/steg.js?v=110"></script><script src="js/seil.js?v=110"></script><script src="js/palis.js?v=110"></script><script src="js/luke.js?v=110"></script><script src="js/meerbild.js?v=110"></script><script src="js/reste.js?v=110"></script><script src="js/echtton.js?v=110"></script><script src="js/vorrat.js?v=110"></script><script src="js/main.js?v=110"></script><script src="js/freunde.js?v=110"></script><script src="js/server.js?v=110"></script><script src="js/aufsatz.js?v=110"></script><script src="js/rueck.js?v=110"></script><script src="js/abbau.js?v=110"></script><script src="js/bauplan.js?v=110"></script><script src="js/wasser.js?v=110"></script><script src="js/flaechen3.js?v=110"></script><script src="js/heli.js?v=110"></script><script src="js/fackel.js?v=110"></script><script src="js/zonen.js?v=110"></script><script src="js/wurfspeer.js?v=110"></script><script src="js/halbwand.js?v=110"></script><script src="js/bogen.js?v=110"></script><script src="js/tueren3.js?v=110"></script><script src="js/reste3.js?v=110"></script><script src="js/brand.js?v=110"></script><script src="js/reaktion.js?v=110"></script><script src="js/doppeltuer.js?v=110"></script><script src="js/bossang.js?v=110"></script><script src="js/spruehkreuz.js?v=110"></script><script src="js/gestein.js?v=110"></script><script src="js/reste4.js?v=110"></script><script src="js/ferne.js?v=110"></script><script src="js/hundleben.js?v=110"></script>
+-<script src="js/schlafsack.js?v=110"></script><script src="js/farben.js?v=110"></script><script src="js/karosse.js?v=110"></script><script src="js/schrauber.js?v=110"></script><script src="js/navi.js?v=110"></script><script src="js/fallschirm.js?v=110"></script>
+-<script src="js/stufen.js?v=110"></script><script src="js/quer.js?v=110"></script>
+-<script src="js/wacht.js?v=110"></script>
+-<script src="js/wegpunkt.js?v=110"></script><script src="js/schuetze.js?v=110"></script><script src="js/sprengung.js?v=110"></script><script src="js/techbaum.js?v=110"></script><script src="js/feindbasis.js?v=110"></script><script src="js/faellen.js?v=110"></script><script src="js/feuer.js?v=110"></script><script src="js/bauteile.js?v=110"></script>
+-<script src="js/treppen.js?v=110"></script><script src="js/decke.js?v=110"></script><script src="js/einsturz.js?v=110"></script><script src="js/ziehen.js?v=110"></script><script src="js/waffen4.js?v=110"></script><script src="js/waffen5.js?v=110"></script><script src="js/material.js?v=110"></script><script src="js/bodenstaendig.js?v=110"></script><script src="js/greifen.js?v=110"></script><script src="js/essen.js?v=110"></script><script src="js/kleider3.js?v=110"></script><script src="js/physik.js?v=110"></script><script src="js/vorhang.js?v=110"></script><script src="js/rohstoffe.js?v=110"></script><script src="js/mitspieler.js?v=110"></script><script src="js/begegnung.js?v=110"></script><script src="js/presse.js?v=110"></script><script src="js/ziele.js?v=110"></script><script src="js/fern.js?v=110"></script><script src="js/technikraum.js?v=110"></script><script src="js/jagd.js?v=110"></script><script src="js/leiste.js?v=110"></script><script src="js/knopfplatz.js?v=110"></script><script src="js/ruhe.js?v=110"></script><script src="js/schritte.js?v=110"></script><script src="js/vorlad.js?v=110"></script><script src="js/tour.js?v=110"></script><script src="js/suess.js?v=110"></script><script src="js/mahnung.js?v=110"></script><script src="js/taktik.js?v=110"></script>
+-<script src="js/frieden.js?v=110"></script><script src="js/wege.js?v=110"></script><script src="js/zeitkiste.js?v=110"></script><script src="js/leib.js?v=110"></script><script src="js/web.js?v=110"></script>
++<script src="js/core.js?v=111"></script><script src="js/echt.js?v=111"></script><script src="js/gen.js?v=111"></script><script src="js/art.js?v=111"></script><script src="js/save.js?v=111"></script><script src="js/karte.js?v=111"></script><script src="js/karte2.js?v=111"></script>
++<script src="js/audio.js?v=111"></script><script src="js/game.js?v=111"></script><script src="js/render.js?v=111"></script><script src="js/symbole.js?v=111"></script><script src="js/ui.js?v=111"></script><script src="js/see.js?v=111"></script><script src="js/leben.js?v=111"></script><script src="js/technik.js?v=111"></script><script src="js/strom.js?v=111"></script><script src="js/raub.js?v=111"></script><script src="js/tuer.js?v=111"></script><script src="js/handel.js?v=111"></script><script src="js/kleid.js?v=111"></script><script src="js/hoehle.js?v=111"></script><script src="js/leute.js?v=111"></script><script src="js/erfolge.js?v=111"></script><script src="js/einstieg.js?v=111"></script><script src="js/kampf.js?v=111"></script><script src="js/klinik.js?v=111"></script><script src="js/musik.js?v=111"></script><script src="js/auto.js?v=111"></script><script src="js/orte.js?v=111"></script><script src="js/wohnen.js?v=111"></script><script src="js/panzer.js?v=111"></script><script src="js/bunker.js?v=111"></script><script src="js/festung.js?v=111"></script><script src="js/gefahr.js?v=111"></script><script src="js/welt.js?v=111"></script><script src="js/dach.js?v=111"></script><script src="js/welten.js?v=111"></script><script src="js/ruine.js?v=111"></script>
++<script src="js/kueche.js?v=111"></script>
++<script src="js/tiefe.js?v=111"></script>
++<script src="js/pferd.js?v=111"></script><script src="js/tag.js?v=111"></script><script src="js/bequem.js?v=111"></script><script src="js/natur.js?v=111"></script><script src="js/anhang.js?v=111"></script><script src="js/fische.js?v=111"></script><script src="js/hund.js?v=111"></script><script src="js/garten.js?v=111"></script><script src="js/hilfe.js?v=111"></script><script src="js/ideen.js?v=111"></script><script src="js/lebendig.js?v=111"></script><script src="js/bauen.js?v=111"></script><script src="js/effekte.js?v=111"></script><script src="js/talente.js?v=111"></script><script src="js/nacht.js?v=111"></script><script src="js/gefecht.js?v=111"></script><script src="js/ton.js?v=111"></script><script src="js/licht.js?v=111"></script><script src="js/bewegung.js?v=111"></script><script src="js/schiff.js?v=111"></script><script src="js/infiziert.js?v=111"></script><script src="js/bande.js?v=111"></script><script src="js/klang.js?v=111"></script><script src="js/anfang.js?v=111"></script><script src="js/drei.js?v=111"></script><script src="js/modelle.js?v=111"></script><script src="js/flaechen.js?v=111"></script>
++<script src="js/wandform.js?v=111"></script><script src="js/geraete.js?v=111"></script><script src="js/haende.js?v=111"></script><script src="js/haut.js?v=111"></script><script src="js/koerper.js?v=111"></script><script src="js/tiere.js?v=111"></script><script src="js/moebel.js?v=111"></script><script src="js/fahrzeuge.js?v=111"></script><script src="js/grosses.js?v=111"></script><script src="js/gebaeude.js?v=111"></script><script src="js/ego.js?v=111"></script><script src="js/sachen.js?v=111"></script><script src="js/figuren.js?v=111"></script><script src="js/haende3.js?v=111"></script><script src="js/foto.js?v=111"></script>
++<script src="js/tasche.js?v=111"></script><script src="js/schuss.js?v=111"></script><script src="js/zeug3.js?v=111"></script><script src="js/waffen3.js?v=111"></script><script src="js/bosse3.js?v=111"></script><script src="js/funken.js?v=111"></script><script src="js/schwung.js?v=111"></script><script src="js/huette.js?v=111"></script><script src="js/kapitel.js?v=111"></script><script src="js/endg.js?v=111"></script><script src="js/schrank.js?v=111"></script><script src="js/patrouille.js?v=111"></script><script src="js/leiter.js?v=111"></script><script src="js/steg.js?v=111"></script><script src="js/seil.js?v=111"></script><script src="js/palis.js?v=111"></script><script src="js/luke.js?v=111"></script><script src="js/meerbild.js?v=111"></script><script src="js/reste.js?v=111"></script><script src="js/echtton.js?v=111"></script><script src="js/vorrat.js?v=111"></script><script src="js/main.js?v=111"></script><script src="js/freunde.js?v=111"></script><script src="js/server.js?v=111"></script><script src="js/aufsatz.js?v=111"></script><script src="js/rueck.js?v=111"></script><script src="js/abbau.js?v=111"></script><script src="js/bauplan.js?v=111"></script><script src="js/wasser.js?v=111"></script><script src="js/flaechen3.js?v=111"></script><script src="js/heli.js?v=111"></script><script src="js/fackel.js?v=111"></script><script src="js/zonen.js?v=111"></script><script src="js/wurfspeer.js?v=111"></script><script src="js/halbwand.js?v=111"></script><script src="js/bogen.js?v=111"></script><script src="js/tueren3.js?v=111"></script><script src="js/reste3.js?v=111"></script><script src="js/brand.js?v=111"></script><script src="js/reaktion.js?v=111"></script><script src="js/doppeltuer.js?v=111"></script><script src="js/bossang.js?v=111"></script><script src="js/spruehkreuz.js?v=111"></script><script src="js/gestein.js?v=111"></script><script src="js/reste4.js?v=111"></script><script src="js/ferne.js?v=111"></script><script src="js/hundleben.js?v=111"></script>
++<script src="js/schlafsack.js?v=111"></script><script src="js/farben.js?v=111"></script><script src="js/karosse.js?v=111"></script><script src="js/schrauber.js?v=111"></script><script src="js/navi.js?v=111"></script><script src="js/fallschirm.js?v=111"></script>
++<script src="js/stufen.js?v=111"></script><script src="js/quer.js?v=111"></script>
++<script src="js/wacht.js?v=111"></script>
++<script src="js/wegpunkt.js?v=111"></script><script src="js/schuetze.js?v=111"></script><script src="js/sprengung.js?v=111"></script><script src="js/techbaum.js?v=111"></script><script src="js/feindbasis.js?v=111"></script><script src="js/faellen.js?v=111"></script><script src="js/feuer.js?v=111"></script><script src="js/bauteile.js?v=111"></script>
++<script src="js/treppen.js?v=111"></script><script src="js/decke.js?v=111"></script><script src="js/einsturz.js?v=111"></script><script src="js/ziehen.js?v=111"></script><script src="js/waffen4.js?v=111"></script><script src="js/waffen5.js?v=111"></script><script src="js/material.js?v=111"></script><script src="js/bodenstaendig.js?v=111"></script><script src="js/greifen.js?v=111"></script><script src="js/essen.js?v=111"></script><script src="js/kleider3.js?v=111"></script><script src="js/physik.js?v=111"></script><script src="js/vorhang.js?v=111"></script><script src="js/rohstoffe.js?v=111"></script><script src="js/mitspieler.js?v=111"></script><script src="js/begegnung.js?v=111"></script><script src="js/presse.js?v=111"></script><script src="js/ziele.js?v=111"></script><script src="js/fern.js?v=111"></script><script src="js/technikraum.js?v=111"></script><script src="js/jagd.js?v=111"></script><script src="js/leiste.js?v=111"></script><script src="js/knopfplatz.js?v=111"></script><script src="js/ruhe.js?v=111"></script><script src="js/schritte.js?v=111"></script><script src="js/vorlad.js?v=111"></script><script src="js/tour.js?v=111"></script><script src="js/suess.js?v=111"></script><script src="js/mahnung.js?v=111"></script><script src="js/taktik.js?v=111"></script>
++<script src="js/frieden.js?v=111"></script><script src="js/wege.js?v=111"></script><script src="js/zeitkiste.js?v=111"></script><script src="js/leib.js?v=111"></script><script src="js/web.js?v=111"></script>
+ </body></html>
+diff -ruN '--exclude=*.webp' n110/restlicht/js/bande.js n111/restlicht/js/bande.js
+--- n110/restlicht/js/bande.js	2026-12-30 18:29:07.454858224 +0000
++++ n111/restlicht/js/bande.js	2026-12-30 19:59:46.400918021 +0000
+@@ -44,7 +44,7 @@
+ function bandeRaub(g){const b=S.bd;if(bandAn()&&g.length&&b.m>0&&b.m<b.x){b.m++;UI.toast('Die Beute macht die '+bandArt().n+' stärker')}}
+ function bandeTot(e){const b=S.bd;if(!b)return;if(e.m.mensch&&bandSieg(3)&&(e.raz||e.fst||e.lag))drop('schrott',4,e.x,e.y);if(!e.bdc)return;
+   const a=bandArt(),n=b.n,neu=!bandSieg(n%4);if(neu)b.s.push(n%4);b.hq=0;b.m=-1;b.p=dayNo()+3;S.razN=Math.max(S.razN||0,dayNo()+3);if(S.razN%5===0)S.razN++;S.st.bande=(S.st.bande||0)+1;S.pkt=(S.pkt||0)+2;S.raz=null;
+-  for(const[i,q]of[['gold',6+Math.min(8,n*2)],['leg',4+Math.min(8,n)],['teile',6],['metall',20]])drop(i,q,e.x,e.y);xp(120+n*30);shake=10;SND.fx('quest');
++  for(const[i,q]of[['gold',6+Math.min(8,n*2)],['hqm',10+Math.min(20,n*2)],['teile',6],['metall',20]])drop(i,q,e.x,e.y);xp(120+n*30);shake=10;SND.fx('quest');
+   UI.big('Die '+a.n+' sind zerschlagen','„'+a.c+'“ ist besiegt. Drei Tage Ruhe und 80 Schrott');if(neu)UI.big('Neuer Vorteil: '+a.v,a.vt);UI.dirty=1;quest();SAVE.now(S)}
+ // ---------- Fenster ----------
+ const bandPreis=()=>({schrott:30+Math.min(6,S.bd.n)*12+(S.bd.x-Math.max(0,S.bd.m))*2,gold:2+Math.min(6,S.bd.n)});
+diff -ruN '--exclude=*.webp' n110/restlicht/js/core.js n111/restlicht/js/core.js
+--- n110/restlicht/js/core.js	2026-12-30 18:46:46.490788125 +0000
++++ n111/restlicht/js/core.js	2026-12-30 19:59:46.398330860 +0000
+@@ -125,7 +125,7 @@
+   glutherz:{n:'Glutherz',r:3,m:5,k:'mat',d:'Gehört in den Leuchtturm.'},
+   karte:{n:'Zugangskarte',r:2,m:5,k:'mat',d:'Öffnet die Panzertür im Bunker.'},
+   wfell:{n:'Weißes Fell',r:3,m:9,k:'mat',d:'Vom weißen Hirsch. Daraus wird ein besonderer Mantel. Der Händler zahlt viel dafür.'},
+-  leg:{n:'Speziallegierung',r:2,m:99,k:'mat',d:'Von Anführern, Endgegnern und aus Festungen. Damit veredelst du Waffen, Werkzeug und Rüstung an der Werkbank Stufe 2.'},
++  leg:{n:'Speziallegierung',r:2,m:99,k:'mat',d:'Seltenes Metall aus früheren Tagen. Der Händler zahlt gut dafür.'},
+   kern:{n:'Funkkern',r:3,m:5,k:'mat',d:'Damit lässt sich der Funkmast reparieren.'},
+ };
+ const RAR=['#cfd3c6','#7fc4e8','#d79bf0','#ffb545'];
+@@ -223,7 +223,7 @@
+ const FLOOR={id:'floor',n:'Fundament',bd:{holz:2},d:'Boden aus Holz. Oben braucht er Wände oder eine Treppe in der Nähe. Im flachen Wasser steht er auf Pfählen, vom Ufer aus bis 6 Felder weit (5 Holz je Feld). Am Floß vergrößert er dein Floß.'};
+ 
+ const LOOT={
+-  fest:[4,6,[['hqm',6,12,4],['fern8',1,1,.5],['laser',1,1,.6],['leg',1,2,4],['metall',14,26,5],['schrott',18,34,5],['kugel',20,40,4],['teile',4,8,4],['pulver',6,12,3],['titan',3,7,3],['gold',3,7,3],['medkit',1,3,3],['granate',2,4,2.5],['spreng',1,1,1.6],['karab',1,1,.8],['mp',1,1,.8],['gewehr',1,1,.8],['platten',1,1,.8],['donner',1,1,.35],['visier',1,1,.8],['lauf',1,1,.7],['schnell',1,1,.7],['daempf',1,1,.7],['glut',1,1,.3]]],
++  fest:[4,6,[['hqm',6,12,4],['fern8',1,1,.5],['laser',1,1,.6],['hqm',4,8,4],['metall',14,26,5],['schrott',18,34,5],['kugel',20,40,4],['teile',4,8,4],['pulver',6,12,3],['titan',3,7,3],['gold',3,7,3],['medkit',1,3,3],['granate',2,4,2.5],['spreng',1,1,1.6],['karab',1,1,.8],['mp',1,1,.8],['gewehr',1,1,.8],['platten',1,1,.8],['donner',1,1,.35],['visier',1,1,.8],['lauf',1,1,.7],['schnell',1,1,.7],['daempf',1,1,.7],['glut',1,1,.3]]],
+   waffk:[2,3,[['hqm',2,4,2],['kugel',14,26,5],['granate',1,3,3],['pulver',4,8,3],['metall',5,10,3],['teile',2,4,3],['molo',1,3,2],['mp',1,1,.8],['gewehr',1,1,.6],['karab',1,1,.4],['platten',1,1,.4],['visier',1,1,.6],['lauf',1,1,.6],['schnell',1,1,.6],['daempf',1,1,.5],['holo',1,1,.6],['laser',1,1,.5],['lampe',1,1,.8],['magazin',1,1,.5],['bremse',1,1,.5],['fern8',1,1,.2]]],
+   panzer:[5,6,[['hqm',8,14,4],['fern8',1,1,.5],['holo',1,1,.7],['magazin',1,1,.7],['granate',3,6,5],['metall',18,30,5],['teile',5,9,5],['kugel',25,45,4],['titan',5,9,3],['medkit',2,3,3],['spreng',1,2,2],['karab',1,1,1.2],['gewehr',1,1,1],['platten',1,1,1.2],['lauf',1,1,1],['schnell',1,1,1]]],
+   fund:[2,3,[['skarte',1,1,.55],['dose',1,2,4],['stoff',2,5,4],['schrott',3,8,5],['wasser',1,1,2.5],['verband',1,2,3],['pfeil',4,9,2],['leder',1,3,2],['pulver',1,3,2],['kugel',3,8,1.6],['jod',1,1,1],['benzin',1,1,.7],['molo',1,1,.8],['krach',1,1,.8],['muetze',1,1,.5],['bauh',1,1,.4],['teile',1,1,.8],['saat',2,4,1]]],
+@@ -236,7 +236,7 @@
+   home:[2,3,[['skarte',1,1,.25],['saat',2,4,1.2],['jeans',1,1,1],['turnsch',1,1,.8],['muetze',1,1,.9],['bauh',1,1,.5],['regen',1,1,.5],['stoff',2,5,5],['dose',1,2,4],['wasser',1,1,4],['verband',1,1,3],['schrott',2,4,3],['holz',3,6,2],['flasche',1,1,1]]],
+   crate:[2,3,[['benzin',1,1,.8],['schrott',3,7,5],['stein',4,8,2],['holz',5,9,2],['dose',1,2,3],['pulver',1,3,2],['stoff',2,4,3],['pfeil',4,8,2]]],
+   labor:[2,3,[['hqm',1,3,2],['teile',2,4,5],['jod',1,3,4],['metall',4,9,4],['pulver',3,6,4],['medkit',1,1,3],['schrott',8,14,4],['stoff',5,9,2],['kugel',8,16,3]]],
+-  stahl:[4,5,[['hqm',6,12,4],['leg',1,2,2.5],['teile',5,9,5],['metall',20,34,5],['kugel',25,45,5],['medkit',2,3,4],['titan',4,8,2],['karab',1,1,1.2],['platten',1,1,1.2],['mp',1,1,1],['gewehr',1,1,1],['donner',1,1,.35],['glut',1,1,.35]]],
++  stahl:[4,5,[['hqm',6,12,4],['hqm',4,8,2.5],['teile',5,9,5],['metall',20,34,5],['kugel',25,45,5],['medkit',2,3,4],['titan',4,8,2],['karab',1,1,1.2],['platten',1,1,1.2],['mp',1,1,1],['gewehr',1,1,1],['donner',1,1,.35],['glut',1,1,.35]]],
+   lager:[4,5,[['granate',1,3,2],['molo',2,3,2.5],['schrott',10,18,5],['kugel',10,20,5],['pulver',4,8,4],['medkit',1,2,3],['leder',3,6,3],['stoff',6,10,3],['gewehr',1,1,.5],['mp',1,1,.4],['panzer',1,1,.6]]],
+   mil:[2,4,[['hqm',1,3,2.2],['lampe',1,1,.4],['holo',1,1,.25],['bremse',1,1,.2],['benzin',1,1,1],['granate',1,2,.9],['molo',1,2,1.2],['krach',1,2,1.2],['mhelm',1,1,.35],['kampfh',1,1,.4],['kampfst',1,1,.4],['teile',1,2,2.5],['schrott',4,9,5],['pulver',2,5,5],['kugel',4,9,4],['verband',1,2,4],['medkit',1,1,1.2],['machete',1,1,.5],['pistole',1,1,.35],['gewehr',1,1,.12],['dose',1,2,2]]],
+   air:[4,5,[['hqm',4,8,3],['benzin',1,2,2],['granate',2,4,2.5],['teile',3,6,3],['schrott',12,20,5],['kugel',14,26,5],['pulver',5,9,3],['medkit',1,2,4],['stoff',6,10,3],['dose',2,4,3],['gewehr',1,1,1.5],['mp',1,1,1.5],['panzer',1,1,1]]],
+diff -ruN '--exclude=*.webp' n110/restlicht/js/erfolge.js n111/restlicht/js/erfolge.js
+--- n110/restlicht/js/erfolge.js	2026-12-30 18:29:07.459905813 +0000
++++ n111/restlicht/js/erfolge.js	2026-12-30 19:59:46.402214327 +0000
+@@ -25,10 +25,10 @@
+  ['rett','verband','Schutzengel','Überlebende gerettet',()=>ZA('rett'),[1,2,4]],
+  ['heli','karab','Bergung','Abwürfe und Absturzstellen geplündert',()=>ZA('air')+ZA('heli'),[2,8,25]],
+  ['orte','skarte','Entdecker','kleine Orte entdeckt',()=>ZA('orte'),[4,10,16]],
+- ['wunder','leg','Augenzeuge','Weiße Hirsche und seltene Ereignisse',()=>ZA('meteor')+ZA('horde')+ZA('whirsch'),[1,4,10]],
++ ['wunder','fell','Augenzeuge','seltene weiße Hirsche gesehen',()=>ZA('meteor')+ZA('horde')+ZA('whirsch'),[1,4,10]],
+  ['licht','glutherz','Letztes Licht','Tage überlebt mit nur einem Leben',()=>ZA('licht'),[5,10,20]],
+- ['vered','leg','Meisterschmied','Mal Ausrüstung veredelt',()=>ZA('ver'),[1,10,30]],
+- ['gefa','kern','Legende','Bedrohungsstufen bezwungen',()=>S.gf?S.gf.m-1:0,[1,5,10]],
++ ['vered','teile','Verwerter','Bauteile zu Schrott gemacht',()=>ZA('vwt'),[5,40,150]],
++ ['gefa','kern','Tresorknacker','gesicherte Kisten geknackt',()=>ZA('zk'),[1,5,15]],
+  ['buch','stoff','Sammler','verschiedene Dinge gefunden',()=>fundN(),[30,60,90]]];
+ const EST=['Bronze','Silber','Gold'],ELO=[15,40,90],EFA=['#c98a52','#c9d2da','#ffcf5a'];
+ const erfStufe=e=>{const n=e[4]();return e[5].filter(z=>n>=z).length};
+diff -ruN '--exclude=*.webp' n110/restlicht/js/game.js n111/restlicht/js/game.js
+--- n110/restlicht/js/game.js	2026-12-30 19:16:23.962140301 +0000
++++ n111/restlicht/js/game.js	2026-12-30 19:59:46.404010474 +0000
+@@ -153,7 +153,7 @@
+   if(c.w===2){const n=cnt('flasche');take('flasche',n);add('wasser',n);SND.fx('drink');return}
+   if(c.w===1){if(P.water>=98)return say('Kein Durst');P.water=Math.min(100,P.water+22);SND.fx('drink');UI.dirty=1;return}
+   const{i,o}=c;
+-  if(o.box==='grave'){const l=Z.box[i]||[];const left=[];for(const e of l.slice().sort((a,b)=>(a.s==null)-(b.s==null))){if(nachlassHer(e))continue;const g=addOnly(e.i,e.q);if(g<e.q)left.push({...e,q:e.q-g})}if(left.length){Z.box[i]=left;say('Rucksack voll')}else{delete Z.box[i];setObj(i,0);S.graves=(S.graves||[]).filter(g=>!(g[0]===S.in&&g[1]===i&&(g[2]||0)===S.fz));say('Rucksack zurück!')}SND.fx('pick');SAVE.now(S);return}
++  if(o.box==='grave'){const l=Z.box[i]||[];const left=[];for(const e of l.slice().sort((a,b)=>(a.s==null)-(b.s==null))){if(nachlassHer(e))continue;const g=addOnly(e.i,e.q);if(g<e.q)left.push({...e,q:e.q-g})}if(left.length){Z.box[i]=left;say('Rucksack voll')}else{delete Z.box[i];setObj(i,0);S.graves=(S.graves||[]).filter(g=>!(g[0]===S.in&&g[1]===i&&(g[2]||0)===S.fz));say('Rucksack zurück!')}P.gna=S.play+20;SND.fx('pick');SAVE.now(S);return}
+   if(o.box){openBox(i,o);return}
+   switch(o.use){
+     case'door':if(!o.offen&&fbTuer(i))break;if(o.offen&&E.concat([P]).some(e=>Math.abs(e.x-((i%Z.w)*T+8))<12&&Math.abs(e.y-((i/Z.w|0)*T+8))<12))return say('Da steht jemand');zuTun(o,i);break;
+@@ -168,7 +168,7 @@
+     case'destille':if(!cnt('flasche'))say('Du brauchst eine leere Flasche');else if(!cnt('holz'))say('Die Destille braucht Holz');else{const n=Math.min(cnt('flasche'),cnt('holz'),5);take('flasche',n);take('holz',n);add('wasser',n);SND.fx('drink');SAVE.now(S);break}SND.fx('no');break;
+     case'ladder':leaveBunker();break;case'schlund':case'tauf':case'tzu':case'tab':case'runst':case'tglock':tiefeTun(o.use,c.i);break;
+     case'bdoor':if(!cnt('karte')){say('Die Tür braucht eine Zugangskarte');SND.fx('no');break}take('karte',1);for(let y=-1;y<2;y++)for(let x=-1;x<2;x++){const j=i+y*Z.w+x;if(Z.o[j]===OID.ddoor)setObj(j,0)}SND.fx('slam');shake=6;say('Die Panzertür öffnet sich');SAVE.now(S);break;
+-    case'mast':if(!cnt('kern')&&S.mast){UI.open('gefahr');break}if(!cnt('kern')){say('Der Funkmast braucht einen Funkkern aus dem Bunker');SND.fx('no');break}take('kern',1);S.mast=(S.mast||0)+1;S.lvl++;SND.fx('quest');UI.win(S.mast);quest();SAVE.now(S);break}}
++    case'mast':if(!cnt('kern')&&S.mast){say('Der Funkmast sendet. Ein weiterer Funkkern verstärkt ihn');break}if(!cnt('kern')){say('Der Funkmast braucht einen Funkkern aus dem Bunker');SND.fx('no');break}take('kern',1);S.mast=(S.mast||0)+1;S.lvl++;SND.fx('quest');UI.win(S.mast);quest();SAVE.now(S);break}}
+ // Neuer Bunker: verlorene Rucksäcke aus dem alten wandern mit
+ function newBunker(){const old=S.dun,keep=[];if(old)for(const i in old.box)if(old.o[i]===OID.bag)keep.push(...old.box[i]);const d=S.dun=genBunker(S.seed+S.lvl*977,S.lvl);S.graves=(S.graves||[]).filter(g=>g[0]!==1);if(keep.length){const c=d.w*((d.sy>>4)+1)+(d.sx>>4);for(const i of[c,c+1,c-1,c+2])if(!d.o[i]&&d.g[i]===G.DUNG){d.o[i]=OID.bag;d.box[i]=keep;S.graves.push([1,i]);break}}}
+ function addOnly(i,q){const before=DR.length,n=add(i,q,1);DR.length=before;return n}
+diff -ruN '--exclude=*.webp' n110/restlicht/js/gefahr.js n111/restlicht/js/gefahr.js
+--- n110/restlicht/js/gefahr.js	2026-12-30 18:46:46.487035416 +0000
++++ n111/restlicht/js/gefahr.js	2026-12-30 19:59:46.397008239 +0000
+@@ -1,18 +1,18 @@
+-// Restlicht: Bedrohungsstufen am Funkmast (S.gf), Anführer der Infizierten und Veredeln von Ausrüstung (S.ver)
++// Restlicht: Früher Bedrohungsstufen (S.gf) und Veredeln (S.ver). Seit 111 abgeschafft: Gegner sind immer gleich stark, Ausrüstung wird nur über Werkbank und Techtree besser. Schon verstärkte Teile bleiben verstärkt
+ // S.gf={s eingestellt, m höchste offene Stufe, p:[Fortschritt], z:[letzte Zählerstände], w Endstand gesehen} · S.ver={Gegenstand:0..5}
+ 'use strict';
+ const GMAX=10,VMAX=5,VKOST=[[1,6,0],[2,10,0],[3,14,3],[5,20,6],[8,30,10]],VFA=['','#cfd3c6','#7fc4e8','#7fc4e8','#d79bf0','#ffb545'];
+ const GAUF=[['Knack eine gesicherte Kiste','zk',1,'Ein Hubschrauber wirft sie ab',''],['Besiege den Wärter','boss',1,'Tief im Bunker','bunker'],['Besiege die alte Bärin','brut',1,'Sie lebt tief in der Mine','stollen'],['Raube eine Festung aus','fest',1,'Achte auf die Karte',''],['Zerstöre einen Spähpanzer','panz',1,'Er fährt am Militärlager','camp'],['Wehre einen Überfall ab','raz',1,'Verteidige deine Basis gegen andere Überlebende',''],['Überlebe drei Nächte','dawn',3,'Ein fester Unterschlupf hilft',''],['Erledige 2 Aufträge','job',2,'Beim Händler','post'],['Plündere einen Abwurf','air',1,'Er landet nach dem Signal','']];
+-const gefS=()=>S&&S.gf?S.gf.s:0,gefBereit=()=>!!(S.mast&&(S.st.kol||S.st.zk));
++const gefS=()=>0,gefBereit=()=>false;
+ const gefHP=()=>1+.14*gefS(),gefDM=()=>1+.07*gefS();
+ // Drei Aufgaben je Stufe: eine Jagd und zwei wechselnde
+ const gefAuf=(n=S.gf?S.gf.m:1)=>{const a=(S.seed+n*4)%GAUF.length,b=(a+3+n%3)%GAUF.length;return[['Besiege '+(20+n*5)+' Gegner','kill',20+n*5,'Nachts sind es am meisten',''],GAUF[a],GAUF[b]]};
+-function gefWahl(n){const g=S.gf=S.gf||{s:0,m:1,p:[0,0,0],z:null};if(n<0||n>g.m||n>GMAX)return;g.s=n;g.z=null;SND.fx(n?'horn':'ui');UI.toast(n?'Bedrohung '+n+' ist aktiv':'Ruhige Welt eingestellt');for(const e of E)if(!e.m.big&&!e.m.prey&&!e.src&&!e.fst&&!e.raz&&hyp(e.x-P.x,e.y-P.y)>200)e.gone=1;UI.dirty=1;quest();SAVE.now(S)}
++function gefWahl(n){return;const g=S.gf=S.gf||{s:0,m:1,p:[0,0,0],z:null};if(n<0||n>g.m||n>GMAX)return;g.s=n;g.z=null;SND.fx(n?'horn':'ui');UI.toast(n?'Bedrohung '+n+' ist aktiv':'Ruhige Welt eingestellt');for(const e of E)if(!e.m.big&&!e.m.prey&&!e.src&&!e.fst&&!e.raz&&hyp(e.x-P.x,e.y-P.y)>200)e.gone=1;UI.dirty=1;quest();SAVE.now(S)}
+ let gfT=0;
+ function gefTakt(dt){
+   for(const e of E)if(e.el&&e.hp>0){if(Math.random()<dt*7)FX.push({x:e.x+Math.random()*12-6,y:e.y-4-Math.random()*14,vx:0,vy:-16,c:Math.random()<.5?'#ffb545':'#ff5a3a',l:.7,z:3});if((e.ell=(e.ell||0)-dt)<=0){e.ell=.1;LTS.push({x:e.x,y:e.y-6,r:46,l:.14,c:'#ff7a3a'})}}
+-  const h=P.held&&P.sw>0?verS(P.held):0;if(h>2&&Math.random()<dt*50){const a=P.ang||0;FX.push({x:P.x+Math.cos(a)*(10+Math.random()*9),y:P.y-7+Math.sin(a)*(10+Math.random()*9),vx:Math.random()*20-10,vy:-18,c:VFA[h],l:.4,z:5})}
+-  if((gfT-=dt)>0)return;gfT=.7;const g=S.gf;
++  const h=0;if(h>2&&Math.random()<dt*50){const a=P.ang||0;FX.push({x:P.x+Math.cos(a)*(10+Math.random()*9),y:P.y-7+Math.sin(a)*(10+Math.random()*9),vx:Math.random()*20-10,vy:-18,c:VFA[h],l:.4,z:5})}
++  return;const g=S.gf;
+   if(!g){if(gefBereit()&&!S.gfH){S.gfH=1;UI.big('Der Funkmast rauscht','Dort stellst du ein, wie gefährlich die Insel ist');SND.fx('quest');quest()}return}
+   if(g.s!==g.m||g.m>GMAX){g.z=null;return}
+   const l=gefAuf(),z=l.map(a=>ZA(a[1]));if(g.z)l.forEach((a,k)=>{const d=z[k]-g.z[k];if(d>0&&g.p[k]<a[2]){g.p[k]=Math.min(a[2],g.p[k]+d);UI.dirty=1;if(g.p[k]>=a[2]){UI.done(a[0]);SND.fx('quest')}}});g.z=z;
+@@ -29,14 +29,14 @@
+ // Anführer: selten, größer im Leben, glühen und lassen immer Legierung fallen
+ function gefSpawn(e,src){const s=gefS();if(!s||e.m.prey)return;e.dmg=Math.round(e.dmg*gefDM());if(!src&&!e.m.big&&!e.m.sea&&e.k!=='spzr'&&e.k!=='brutm'&&Math.random()<.03+.009*s){e.el=1;e.hp=e.max=Math.round(e.max*2.3);e.dmg=Math.round(e.dmg*1.25)}}
+ const LEGD={boss:2,koloss:3,brutm:2,spzr:2,fuerst:4,chef:1,yeti:1};
+-function gefTot(e){let n=(LEGD[e.k]||0)*(1+.3*gefS());n=Math.floor(n)+(Math.random()<n%1?1:0)+(e.el?1:0);if(n)drop('leg',n,e.x+6,e.y+4);if(e.el){xp(25);S.st.elite=(S.st.elite||0)+1;SND.fx('quest')}}
++function gefTot(e){let n=(LEGD[e.k]||0)*(1+.3*gefS());n=Math.floor(n)+(Math.random()<n%1?1:0)+(e.el?1:0);if(n)drop('hqm',n*3,e.x+6,e.y+4);if(e.el){xp(25);S.st.elite=(S.st.elite||0)+1;SND.fx('quest')}}
+ function malAnf(X,e,y,ox){const x=Math.round(e.x-ox);X.fillStyle='#1b1a1f';X.fillRect(x-5,y-12,11,7);X.fillStyle='#ffb545';X.fillRect(x-4,y-8,9,2);for(const k of[-4,0,4])X.fillRect(x+k,y-11,1,3);X.fillStyle='#ff5a3a';X.fillRect(x,y-8,1,1)}
+ // ---------- Veredeln: gilt für den Gegenstand selbst und geht beim Sterben nicht verloren ----------
+ const verS=id=>(S&&S.ver||{})[id]||0,verGeht=id=>{const d=I[id];return!!d&&(['wep','gun','tool'].includes(d.k)&&d.dmg>0||(d.k==='arm'||d.k==='kl')&&d.df>0)};
+ const ARMV={};function verArm(id){const n=verS(id);if(!n||!(I[id].df>0))return I[id];return ARMV[id+n]=ARMV[id+n]||Object.assign({},I[id],{df:1-(1-I[id].df)*(1-.045*n)})}
+ const verKost=n=>{const[a,b,c]=VKOST[n],o={leg:a,metall:b};if(c)o.titan=c;return o};
+-function verHTML(e){if(!verGeht(e.i))return'';const n=verS(e.i);if(!n&&!cnt('leg')&&!(S.fund||{}).leg)return'';const arm=I[e.i].df>0&&!I[e.i].dmg,w=k=>arm?`Lässt ${(k*4.5).toFixed(1).replace('.',',').replace(',0','')} % weniger Schaden durch`:`Schaden +${k*10} %`+(k>2?', '+(k===5?12:6)+' % schneller':'');
+-  if(n>=VMAX)return`<p style="color:${VFA[5]}">Meisterstück +5: ${w(5)}</p>`;const k=verKost(n);
++function verHTML(e){if(!verGeht(e.i))return'';const n=verS(e.i);if(!n&&!cnt('leg')&&!(S.fund||{}).leg)return'';if(!n)return'';const arm=I[e.i].df>0&&!I[e.i].dmg,w=k=>arm?`Lässt ${(k*4.5).toFixed(1).replace('.',',').replace(',0','')} % weniger Schaden durch`:`Schaden +${k*10} %`+(k>2?', '+(k===5?12:6)+' % schneller':'');
++  return`<p class="dim">Verstärkt: ${w(n)}</p>`;const k=verKost(n);
+   return`<div class="kapi"><p>${n?`Veredelt +${n}: ${w(n)}`:'Noch nicht veredelt'}</p><p class="dim">Nächste Stufe: ${w(n+1)}</p><div class="cost">${UI.cost(k)}</div>${station(3)?`<div class="row"><button class="${can(k)?'go':''}" data-a="ver:${e.i}">Veredeln auf +${n+1}</button></div>`:'<p class="dim">Geht an der Werkbank Stufe 2.</p>'}</div>`}
+-function verTun(id){const n=verS(id);if(!verGeht(id)||n>=VMAX)return;if(!station(3))return UI.toast('Dafür brauchst du die Werkbank Stufe 2');const k=verKost(n);if(!can(k))return UI.toast('Dir fehlt '+fehltT(k));pay(k);(S.ver=S.ver||{})[id]=n+1;S.st.ver=(S.st.ver||0)+1;SND.fx('metal');SND.fx('quest');flash=.2;burst(P.x,P.y-10,['#ffb545','#fff0b0',VFA[n+1]],26,90);UI.toast(I[id].n+' +'+(n+1));UI.dirty=1;SAVE.now(S)}
++function verTun(id){return;const n=verS(id);if(!verGeht(id)||n>=VMAX)return;if(!station(3))return UI.toast('Dafür brauchst du die Werkbank Stufe 2');const k=verKost(n);if(!can(k))return UI.toast('Dir fehlt '+fehltT(k));pay(k);(S.ver=S.ver||{})[id]=n+1;S.st.ver=(S.st.ver||0)+1;SND.fx('metal');SND.fx('quest');flash=.2;burst(P.x,P.y-10,['#ffb545','#fff0b0',VFA[n+1]],26,90);UI.toast(I[id].n+' +'+(n+1));UI.dirty=1;SAVE.now(S)}
+ function gefSymbol(mk){mk('leg',c=>{for(const[x,y,a,b,d]of[[1,8,'#6f7fa8','#a9b8e0','#46527a'],[7,8,'#7a6fb0','#b9aef0','#4d4580'],[4,3,'#8f8fd0','#d6d6ff','#5a5a98']]){R(c,x,y+1,8,4,a);R(c,x+1,y,6,1,b);R(c,x,y+1,8,1,b);R(c,x,y+4,8,1,d);R(c,x+2,y+2,2,1,'#ffffff')}})}
+diff -ruN '--exclude=*.webp' n110/restlicht/js/kapitel.js n111/restlicht/js/kapitel.js
+--- n110/restlicht/js/kapitel.js	2026-12-30 18:28:10.221114465 +0000
++++ n111/restlicht/js/kapitel.js	2026-12-30 19:59:46.399026669 +0000
+@@ -24,13 +24,13 @@
+   ['Bring den Kutter auf Stufe 3',()=>[Math.min(3,schN()),3],'Maschine, dann Strom und Funk. Der Lärm lockt Plünderer an','kutter'],
+   ['Mach die „Heimkehr“ seeklar',()=>[Math.min(6,schN()),6],'Segel, Proviant und drei Überlebende, die ein Bett bei dir haben','kutter'],
+   ['Schick den Kutter auf Fahrt',()=>[Math.min(1,S.st.fahrt||0),1],'Er kommt nach ein paar Tagen mit Fracht zurück','kutter']];
+- KAP.push({n:'Heimkehr',t:'Am Strand liegt seit Jahren ein Schiff. Mach es wieder flott.',l:[['leg',4],['gold',12],['medkit',4]],z:q.map(e=>e[0]),q});Q.push(...q);QALLE.push(...q)}
++ KAP.push({n:'Heimkehr',t:'Am Strand liegt seit Jahren ein Schiff. Mach es wieder flott.',l:[['hqm',12],['gold',12],['medkit',4]],z:q.map(e=>e[0]),q});Q.push(...q);QALLE.push(...q)}
+ const zielFertig=q=>(S.zd||[]).includes(q[0])||Q.indexOf(q)<S.q;
+ const kapFertig=k=>k.q.every(zielFertig);
+ const kapJetzt=()=>KAP.find(k=>!kapFertig(k));
+ function kapPruefen(){if(S.kap==null){S.kap=0;KAP.forEach((k,i)=>{if(kapFertig(k))S.kap=i+1});return}
+   while(S.kap<KAP.length&&kapFertig(KAP[S.kap])){const k=KAP[S.kap++];for(const[i,n]of k.l)add(i,n);SND.fx('quest');UI.big('Kapitel '+S.kap+' geschafft','Belohnung: '+k.l.map(([i,n])=>n+' '+I[i].n).join(', '));const w=KAP[S.kap];if(w)UI.big('Kapitel '+(S.kap+1)+': '+w.n,w.t);xp(30+S.kap*10);UI.dirty=1}}
+ function zielHTML(){const c=curQ(),k=kapJetzt(),nr=k?KAP.indexOf(k):KAP.length,kn=q=>{const[a,b]=q[1]();return`<button class="rec" data-a="ziel:${Q.indexOf(q)}"${q===c?' style="--r:#ff9a42"':''}><span><b>${q[0]}${b>1?' '+Math.min(a,b)+'/'+b:''}</b><small>${q===c?'Dein jetziges Ziel. ':''}${q[2]}</small></span></button>`};
+-  if(!k)return UI.head('Ziele')+'<p class="dim">Alle Kapitel geschafft! Jetzt bestimmst du, wie hart die Insel wird.</p>'+(c?`<div class="kapi"><p>${c[0]}</p><p class="dim">${c[2]}</p></div>`:'');
++  if(!k)return UI.head('Ziele')+'<p class="dim">Alle Kapitel geschafft! Jetzt gehört die Insel dir, solange du sie halten kannst.</p>'+(c?`<div class="kapi"><p>${c[0]}</p><p class="dim">${c[2]}</p></div>`:'');
+   const da=k.q.filter(zielFertig).length,off=k.q.filter(q=>!zielFertig(q)),w=KAP.slice(nr+1).flatMap(k=>k.q).filter(q=>!zielFertig(q));if(c&&!off.includes(c)&&Q.includes(c)&&!w.slice(0,4).includes(c))w.unshift(c);
+   return UI.head('Kapitel '+(nr+1)+': '+k.n)+`<div class="kapi"><p>${k.t}</p><div class="bar x"><u style="width:${da/k.q.length*100}%"></u></div><p class="dim">${da} von ${k.q.length} geschafft · Belohnung:</p><div class="cost">${k.l.map(([i,n])=>`<span>${pic(i,'s')}${n}</span>`).join('')}</div></div><div class="list">${off.map(kn).join('')}</div>`+(w.length?`<h3>Schon mal vormerken</h3><div class="list">${[...new Set(w)].slice(0,4).map(kn).join('')}</div>`:'')}
+diff -ruN '--exclude=*.webp' n110/restlicht/js/kleid.js n111/restlicht/js/kleid.js
+--- n110/restlicht/js/kleid.js	2026-12-30 18:14:01.344462346 +0000
++++ n111/restlicht/js/kleid.js	2026-12-30 19:59:46.405263175 +0000
+@@ -22,7 +22,7 @@
+   const rn=dch?0:rainNow(),n0=P.nass||0;if(rn>.1&&!feu)P.nass=Math.min(100,n0+dt*rn*2.6*(1-trockenK()));else P.nass=Math.max(0,n0-dt*(feu?9:dch?1.6:night>.5?.5:1.1));
+   if(n0<50&&P.nass>=50)say('Du bist klatschnass. Such ein Dach oder ein Feuer.');
+   // Zu Hause wird es nur nachts oder nass kalt. Trocken friert man nur ein wenig, nass kann es gefährlich werden.
+-  if(!S.wo&&!S.in){const w=waermeK()+.8*mahl('warm'),z=(S.t>2?night*.9:0)+P.nass/100*(.5+night*.9)-w*1.3,max=P.nass>45?100:42;if(z>.12&&!feu)P.cold=(P.cold||0)<max?Math.min(max,(P.cold||0)+dt*z*.7):Math.max(max,P.cold-dt*2);else if(P.cold)P.cold=Math.max(0,P.cold-dt*(feu?14:3))}
++  if(!S.wo&&!S.in){const w=waermeK()+.8*mahl('warm'),z=(S.t>2?night*.9:0)+P.nass/100*(.5+night*.9)-w*1.3,max=P.nass>45?100:42;if(z>.12&&!feu)P.cold=(P.cold||0)<max?Math.min(max,(P.cold||0)+dt*z*.42):Math.max(max,P.cold-dt*2);else if(P.cold)P.cold=Math.max(0,P.cold-dt*(feu?14:3))}
+   // Wer friert, erholt sich langsamer
+   if(P.cold>25)P.stam=Math.max(0,P.stam-dt*9);
+   if(P.schT>0){P.schT-=dt;if(P.schT<=0)say('Dein Bein ist verheilt')}
+diff -ruN '--exclude=*.webp' n110/restlicht/js/nacht.js n111/restlicht/js/nacht.js
+--- n110/restlicht/js/nacht.js	2026-12-30 18:14:01.344682059 +0000
++++ n111/restlicht/js/nacht.js	2026-12-30 19:59:46.399412612 +0000
+@@ -3,7 +3,7 @@
+ 'use strict';
+ ob('nkiste',{n:'Schmugglerware',so:1,inn:1,box:'nacht',lt:[34,'#ffd070']});
+ Object.assign(I,{nglas:{n:'Nachtsichtgerät',r:3,k:'kl',sl:'kopf',df:.04,pal:{beanie:'#3a4038',beanie2:'#22261f',beanie3:'#7af08a'},d:'Kopf. Macht die Nacht hell. Nur bei Schmugglern zu finden.'}});
+-LOOT.nacht=[4,5,[['gold',3,6,5],['teile',3,6,5],['leg',1,1,2.5],['titan',3,6,3],['kugel',10,20,4],['medkit',1,2,3],['adren',1,2,3],['spreng',1,1,1.6],['granate',2,3,2],['pulver',6,10,3],['daempf',1,1,1],['visier',1,1,1],['skarte',1,1,1.2],['nglas',1,1,.7]]];
++LOOT.nacht=[4,5,[['gold',3,6,5],['teile',3,6,5],['hqm',3,6,2.5],['titan',3,6,3],['kugel',10,20,4],['medkit',1,2,3],['adren',1,2,3],['spreng',1,1,1.6],['granate',2,3,2],['pulver',6,10,3],['daempf',1,1,1],['visier',1,1,1],['skarte',1,1,1.2],['nglas',1,1,.7]]];
+ const nachtsicht=()=>!!(P&&P.kl&&P.kl.kopf==='nglas');
+ let naT=0;
+ function nachtPlatz(){const Z=S.over;for(let t=0;t<1400;t++){const a=Math.random()*TAU,r=22+Math.random()*(t>700?55:32),x=Math.round(tx(P.x)+Math.cos(a)*r),y=Math.round(tx(P.y)+Math.sin(a)*r);if(x<4||y<4||x>Z.w-5||y>Z.h-5||Z.poi.some(p=>hyp(p.x-x,p.y-y)<p.r+(p.k==='post'?14:3)))continue;let ok=1,sand=0;for(let b=-1;b<3&&ok;b++)for(let c=-1;c<3;c++){const i=idx(x+c,y+b);if(Z.o[i]||![G.SAND,G.GRASS,G.DIRT].includes(Z.g[i])||S.fl&&S.fl[i]!=null){ok=0;break}if(Z.g[i]===G.SAND)sand++}if(!ok)continue;
+diff -ruN '--exclude=*.webp' n110/restlicht/js/panzer.js n111/restlicht/js/panzer.js
+--- n110/restlicht/js/panzer.js	2026-12-30 18:14:35.972585625 +0000
++++ n111/restlicht/js/panzer.js	2026-12-30 20:01:46.169982788 +0000
+@@ -19,19 +19,21 @@
+   const l=[];for(let i=z;i>=0&&i!==a;i=von.get(i))l.push(i);return l.reverse()}
+ function pzRein(){const p=pzPoi(),s=S.pz=S.pz||{hp:0};if(s.t!=null&&S.t-s.t>1)s.hp=0;const F=pzFeld(p);let i=s.x&&s.hp?pzNah(F,s.x,s.y):-1;if(i<0){// möglichst weit weg vom Spieler auftauchen
+     let b=-1;for(const j of F){const d=hyp(j%Z.w*T+8-P.x,(j/Z.w|0)*T+8-P.y)+hash(j,3,S.seed%97)*90;if(d>b){b=d;i=j}}}
+-  if(i<0)return;const e=spawn('spzr',i%Z.w*T+8,(i/Z.w|0)*T+8);e.F=F;e.pw=[];e.ta=e.ha=Math.random()*TAU;e.nx=2;e.fT=0;if(s.hp>0)e.hp=Math.min(e.max,s.hp);return e}
++  if(i<0)return;const e=spawn('spzr',i%Z.w*T+8,(i/Z.w|0)*T+8);e.F=F;e.pw=[];e.ta=e.ha=Math.random()*TAU;e.nx=2;e.fT=0;if(s.hp>0)e.hp=Math.min(e.max,s.hp);e.hp0=e.hp;return e}
+ function panzerTakt(dt){if(S.wo||S.in||sail())return;const p=pzPoi();if(!p)return;let e=E.find(q=>q.k==='spzr');const s=S.pz;
+   if((pzT-=dt)<=0){pzT=.7;const d=hyp(p.x*T-P.x,p.y*T-P.y);if(!e&&!(s&&s.fr>S.t)&&d<560&&d>150&&!dead&&dayNo()>=4&&!(s&&s.tot!=null&&S.t-s.tot<PZN)){if(s&&s.tot!=null)S.pz=null;onZ(S.over,()=>{e=pzRein()})}
+     if(e){S.pz=S.pz||{};S.pz.hp=Math.round(e.hp);S.pz.x=e.x|0;S.pz.y=e.y|0;S.pz.t=+S.t.toFixed(3);if(d>760){e.gone=1;return}
+-      if(!S.pzS&&!S.fz&&hyp(e.x-P.x,e.y-P.y)<330){S.pzS=1;UI.big('Spähpanzer','Kugeln prallen fast ab. Halte Abstand, solange du keine Granaten hast')}}}
++      if(!S.pzS&&!S.fz&&hyp(e.x-P.x,e.y-P.y)<330){S.pzS=1;UI.big('Spähpanzer','Er schießt auf jeden, der eine Schusswaffe oder Sprengstoff trägt. Kugeln prallen fast ab')}}}
+   if(e&&e.hp>0&&!S.fz&&!faehrt()&&(pzM-=dt)<=0){pzM=.09;const v=clamp(1-hyp(e.x-P.x,e.y-P.y)/330,0,1);if(v>0)SND.motor(30+(e.v||0)*.35,.035*v)}
+   // Wrack raucht noch eine Weile
+   if(s&&s.w!=null&&S.t-s.tot<.2&&Math.random()<dt*9){const x=s.w%S.over.w*T+8,y=(s.w/S.over.w|0)*T;if(hyp(x-P.x,y-P.y)<260)FX.push({x:x+Math.random()*12-6,y:y-6,vx:Math.random()*8-2,vy:-26,c:['#2c2a30','#55525a','#ff9a42'][Math.random()*3|0],l:1.3,z:3,sm:1})}}
++// Er schießt nur auf Leute, die ihm gefährlich werden können: Schusswaffe oder Sprengstoff dabei. Wer eben erst seinen Rucksack geholt hat, bekommt Zeit zu verschwinden. Angriffe beenden die Ruhe
++const PZSP=['spreng','c4','rakete','sprengm'],pzReizt=e=>e.hp<(e.hp0??(e.hp0=e.hp))||!(S.play<(P.gna||0))&&P.inv.some(q=>q&&I[q.i]&&(I[q.i].k==='gun'&&q.i!=='bogen'||I[q.i].k==='wurf'||PZSP.includes(q.i)));
+ function pzAI(e,dt,dx,dy,d){e.fl=Math.max(0,e.fl-dt);e.kx=e.ky=0;const p=pzPoi(),kr=e.hp<e.max*.4,weit=hyp(P.x-p.x*T,P.y-p.y*T)>(PZR+7)*T;
+   if(!e.F){e.F=pzFeld(p);e.pw=[]}if((e.fT+=dt)>9){e.fT=0;e.F=pzFeld(p)}
+-  const see=!dead&&!weit&&d<(P.du?120:195)&&los(e.x,e.y-6,P.x,P.y-4);if(see){if(!e.on){e.on=1;e.nx=2.6;if(S.play>(e.wa||0)){e.wa=S.play+25;UI.toast('Der Panzer hat dich gesehen. Lauf hinter etwas Festes!')}e.pw=[];SND.fx('chain');num(e.x,e.y-34,'!','#ff6a4a')}e.seh=S.play;e.lx=P.x;e.ly=P.y}
+-  else if(e.st==='chase'&&!e.on&&!dead&&!weit){e.on=1;e.seh=S.play;e.lx=P.x;e.ly=P.y;e.nx=1.6;e.pw=[]}
+-  if(e.on&&(dead||weit||S.play-e.seh>14)){e.on=0;e.st='idle';e.pw=[]}
++  const see=!dead&&!weit&&d<(P.du?120:195)&&(e.on||pzReizt(e))&&los(e.x,e.y-6,P.x,P.y-4);if(see){if(!e.on){e.on=1;e.nx=2.6;if(S.play>(e.wa||0)){e.wa=S.play+25;UI.toast('Der Panzer hat dich gesehen. Lauf hinter etwas Festes!')}e.pw=[];SND.fx('chain');num(e.x,e.y-34,'!','#ff6a4a')}e.seh=S.play;e.lx=P.x;e.ly=P.y}
++  else if(e.st==='chase'&&!e.on&&!dead&&!weit&&pzReizt(e)){e.on=1;e.seh=S.play;e.lx=P.x;e.ly=P.y;e.nx=1.6;e.pw=[]}
++  if(e.on&&(dead||weit||S.play-e.seh>14)){e.on=0;e.hp0=e.hp;e.st='idle';e.pw=[]}
+   // Turm dreht sich mit
+   {const z=e.on?Math.atan2(e.ly-e.y,e.lx-e.x):e.ha+Math.sin(S.play*.7)*.9,q=((z-e.ta+Math.PI*5)%TAU)-Math.PI;if(!(e.salv>0)&&!(e.lad>0))e.ta+=clamp(q,-dt*(e.on?2.6:1.1),dt*(e.on?2.6:1.1));e.ziel=Math.abs(q)<.25}
+   if(night>.25&&(pzL-=dt)<=0){pzL=.1;for(const[r,w]of[[34,26],[72,40],[118,54]])LTS.push({x:e.x+Math.cos(e.ta)*r,y:e.y+Math.sin(e.ta)*r*.9-4,r:w,l:.13,c:e.on?'#ffb0a0':'#fff0c0'})}
+diff -ruN '--exclude=*.webp' n110/restlicht/js/rohstoffe.js n111/restlicht/js/rohstoffe.js
+--- n110/restlicht/js/rohstoffe.js	2026-12-30 18:14:01.343019574 +0000
++++ n111/restlicht/js/rohstoffe.js	2026-12-30 20:07:26.867990293 +0000
+@@ -29,7 +29,10 @@
+  O[OID.ore].dr.push(['schwerz',0,1],['phosg',0,1])}
+ // ---------- Bauteile stecken in Wracks und Fässern ----------
+ const FUNDT={car:[.8,['rohrm','zahnr','blechp','feder','blechp']],barrel:[.42,['rohrm','feder','blechp','brennst','seil']],wgesch:[1,['verschl','feder','rohrm']],fturm:[1,['zahnr','feder']],kbett:[.4,['feder','naehz']]};
+-{const h0=hitObj;hitObj=function(i,o,pw,X,Y){const t=FUNDT[o.id],z=Z;h0.apply(this,arguments);if(t&&z===Z&&!Z.o[i]&&Math.random()<t[0]){const k=t[1][Math.random()*t[1].length|0],q=k==='brennst'?2:1;add(k,q);ernteZahl(k,q)}}}
++{const h0=hitObj;hitObj=function(i,o,pw,X,Y){const t=FUNDT[o.id],z=Z;h0.apply(this,arguments);if(!t||z!==Z||Z.o[i])return;
++  // Nie mehr als zwei Fässer hintereinander ohne brauchbares Bauteil
++  const f=o.id==='barrel',pech=f&&(S.st.fpech||0)>=2;if(!pech&&Math.random()>=t[0]){if(f)S.st.fpech=(S.st.fpech||0)+1;return}
++  const l=pech?t[1].filter(k=>I[k].teil):t[1],k=l[Math.random()*l.length|0],q=k==='brennst'?2:1;if(f)S.st.fpech=I[k].teil?0:(S.st.fpech||0)+1;add(k,q);ernteZahl(k,q)}}
+ for(const[t,l]of Object.entries({crate:[['seil',1,2,1.4],['rohrm',1,1,1],['feder',1,1,.8],['naehz',1,1,1],['blechp',1,1,1],['brennst',2,4,1]],home:[['naehz',1,2,1],['seil',1,1,.8]],fund:[['seil',1,1,.7],['naehz',1,1,.6],['rohrm',1,1,.5]],
+   mil:[['verschl',1,1,.9],['feder',1,2,1.4],['rohrm',1,2,1.4],['schwefel',4,8,1.2],['zahnr',1,1,.8]],lager:[['verschl',1,1,1],['schwefel',8,14,2],['blechp',1,2,1.5],['feder',1,2,1.5]],bunker:[['verschl',1,1,.9],['schwefel',4,8,1.5],['rohrm',1,2,1.3]],
+   air:[['verschl',1,2,1.6],['feder',2,3,1.5],['sprengm',1,2,.8]],waffk:[['verschl',1,2,2],['phosgr',1,2,1]],labor:[['phosphor',2,5,2.5],['schwefel',4,8,2]],hoehle:[['schwerz',5,10,2],['phosg',2,5,1.2]],fest:[['verschl',1,2,1.6],['sprengm',2,4,1.4],['phosgr',1,2,1.2]],
+diff -ruN '--exclude=*.webp' n110/restlicht/js/schiff.js n111/restlicht/js/schiff.js
+--- n110/restlicht/js/schiff.js	2026-12-30 18:14:01.344789515 +0000
++++ n111/restlicht/js/schiff.js	2026-12-30 19:59:46.400297078 +0000
+@@ -10,7 +10,7 @@
+  {n:'Mast und Segel',c:{holz:80,stoff:50,leder:20},v:'Segelmacher',vt:'Auch dein Floß segelt ab jetzt ein Viertel schneller.',t:'Das Segel hängt. Von weitem sieht er wieder aus wie ein richtiges Schiff.',lock:1},
+  {n:'Proviant laden',c:{wasser:12,dose:12,medkit:3,kugel:80},v:'Kombüse',vt:'Du wirst ab jetzt langsamer hungrig und durstig.',t:'Die Vorratskammer ist voll. Fehlt nur noch, wer mitfährt.'},
+  {n:'Mannschaft an Bord',c:{titan:10},v:'Fahrten',vt:'Schick den Kutter los. Er kommt mit Fracht zurück.',t:'',mann:3,licht:1}];
+-const FAHRT={kueste:{n:'Die Küste entlang',d:1,t:'Baustoffe',l:[['metall',18,30],['schrott',40,70],['kohle',12,24],['stoff',10,20]]},hafen:{n:'Zum alten Hafen',d:1.5,t:'Waffen und Technik',l:[['kugel',40,70],['teile',8,14],['granate',2,4],['medkit',2,4],['pulver',10,18]]},eis:{n:'Ins Eismeer',d:2.5,t:'Seltenes Metall',l:[['titan',8,14],['gold',6,10],['leg',2,4],['adren',1,3]]}},FKOST={kohle:10,dose:2};
++const FAHRT={kueste:{n:'Die Küste entlang',d:1,t:'Baustoffe',l:[['metall',18,30],['schrott',40,70],['kohle',12,24],['stoff',10,20]]},hafen:{n:'Zum alten Hafen',d:1.5,t:'Waffen und Technik',l:[['kugel',40,70],['teile',8,14],['granate',2,4],['medkit',2,4],['pulver',10,18]]},eis:{n:'Ins Eismeer',d:2.5,t:'Seltenes Metall',l:[['titan',8,14],['gold',6,10],['hqm',6,12],['adren',1,3]]}},FKOST={kohle:10,dose:2};
+ const schN=()=>S&&S.sch&&S.sch.x?S.sch.n:0,schDa=()=>!!(S.sch&&S.sch.x&&!S.sch.f),schNah=(d=5.8)=>!S.in&&!S.wo&&!S.tp&&S.sch&&S.sch.x&&!S.fz&&Math.abs(P.x/T-S.sch.x-.5)<d&&Math.abs(P.y/T-S.sch.y-.5)<d*.6;
+ const schWerk=()=>schN()>=2&&schDa()&&schNah(),schZehr=()=>schN()>=5?.82:1,schSegel=()=>schN()>=4?1.25:1;
+ // ---------- Platz an der Küste ----------
+diff -ruN '--exclude=*.webp' n110/restlicht/version.txt n111/restlicht/version.txt
+--- n110/restlicht/version.txt	2026-12-30 18:14:35.982374658 +0000
++++ n111/restlicht/version.txt	2026-12-30 19:59:46.406332770 +0000
+@@ -1 +1 @@
+-110
+\ No newline at end of file
++111
+\ No newline at end of file
