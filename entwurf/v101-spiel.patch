@@ -1,6 +1,6 @@
 diff -ruN '--exclude=symbole.webp' n/restlicht/index.html n101/restlicht/index.html
 --- n/restlicht/index.html	2026-12-29 23:13:10.800467382 +0000
-+++ n101/restlicht/index.html	2026-12-30 00:40:52.624412970 +0000
++++ n101/restlicht/index.html	2026-12-30 00:42:53.356385924 +0000
 @@ -1,10 +1,10 @@
  <!DOCTYPE html>
 -<html lang="de" data-v="100"><head><meta charset="utf-8">
@@ -39,7 +39,7 @@ diff -ruN '--exclude=symbole.webp' n/restlicht/index.html n101/restlicht/index.h
 +<script src="js/stufen.js?v=101"></script><script src="js/quer.js?v=101"></script>
 +<script src="js/wacht.js?v=101"></script>
 +<script src="js/wegpunkt.js?v=101"></script><script src="js/schuetze.js?v=101"></script><script src="js/sprengung.js?v=101"></script><script src="js/techbaum.js?v=101"></script><script src="js/feindbasis.js?v=101"></script><script src="js/faellen.js?v=101"></script><script src="js/feuer.js?v=101"></script><script src="js/bauteile.js?v=101"></script>
-+<script src="js/treppen.js?v=101"></script><script src="js/decke.js?v=101"></script><script src="js/web.js?v=101"></script>
++<script src="js/treppen.js?v=101"></script><script src="js/decke.js?v=101"></script><script src="js/einsturz.js?v=101"></script><script src="js/web.js?v=101"></script>
  </body></html>
 diff -ruN '--exclude=symbole.webp' n/restlicht/js/art.js n101/restlicht/js/art.js
 --- n/restlicht/js/art.js	2026-12-24 09:31:11.385787976 +0000
@@ -219,15 +219,35 @@ diff -ruN '--exclude=symbole.webp' n/restlicht/js/echt.js n101/restlicht/js/echt
 +'use strict';
 +const ECHT={yeti:'baer',frostling:'zarbeiter',eiswolf:'wolf',glutling:'zarbeiter',krabbe:'schlurf',speier:'renner'};
 +const echtArt=k=>ECHT[k]||k;
+diff -ruN '--exclude=symbole.webp' n/restlicht/js/einsturz.js n101/restlicht/js/einsturz.js
+--- n/restlicht/js/einsturz.js	1970-01-01 00:00:00.000000000 +0000
++++ n101/restlicht/js/einsturz.js	2026-12-30 00:42:53.294298415 +0000
+@@ -0,0 +1,16 @@
++// Restlicht: Decken und Dächer halten Sprengungen nicht ewig stand. z.dh[Feld] = was vom Bauteil über diesem Feld noch heil ist (1 bis 0).
++// Höhere Ausbaustufen halten so viel aus wie die Wand derselben Stufe. Steht oben noch etwas, geht das zuerst kaputt.
++'use strict';
++function dkSchaden(f,i,k,teil){const z=zone(f);if(!z)return 0;const da=dkDach(f,i),u=dkOben(f);if(!da&&!(u&&u.g[i]===G.WOOD))return 0;
++  if(!da&&u.o[i]){if(SPG.ziel_(O[u.o[i]]))SPG.schaden(u,i,k,teil);return 1}
++  const s=clamp(da?stufeB(z,i,2):stufeB(u,i,1),1,4),h=((z.dh||{})[i]??1)-teil/RAID['wand'+(s||1)][RAIDN[k]];
++  if(h>.04){(z.dh=z.dh||{})[i]=Math.round(h*1000)/1000;return 1}
++  if(z.dh)delete z.dh[i];if(!dkWeg(f,i,da?'dachs':'decke'))return 0;const W=z.w;SPG.truemmer(i%W*T+8,(i/W|0)*T+8,f+1,{id:'decke',bd:s===4?{hqm:1}:s===3?{metall:1}:s===2?{stein:1}:{}});dkLos(f,i);return 2}
++// Was danach nirgends mehr aufliegt, stürzt hinterher
++function dkLos(f,i0){const z=zone(f),W=z.w,u=dkOben(f),ist=i=>dkDach(f,i)||!!(u&&u.g[i]===G.WOOD);for(const d of[1,-1,W,-W]){const s=i0+d;if(!ist(s))continue;const q=[s],da=new Set(q);let halt=0;for(let n=0;n<q.length&&!halt&&n<900;n++){const j=q[n];for(const e of[0,1,-1,W,-W]){const o=O[z.o[j+e]];if(dkWand(o)||o&&o.id==='stair'){halt=1;break}}for(const e of[1,-1,W,-W])if(!da.has(j+e)&&ist(j+e)){da.add(j+e);q.push(j+e)}}
++    if(halt)continue;for(const j of q){if(u&&u.o[j])continue;if(z.dh)delete z.dh[j];if(dkWeg(f,j,dkDach(f,j)?'dachs':'decke'))SPG.truemmer(j%W*T+8,(j/W|0)*T+8,f+1,{id:'decke',bd:{}})}}}
++{const b0=SPG.bum;SPG.bum=function(k,x,y,h,f,ziel){b0.apply(this,arguments);if(S.in||S.wo)return;const X=x>>4,Y=y>>4,nah=k==='c4'?1.6:k==='rakete'?1.7:1.3,oben=(h-f*EH)/EH;
++   for(let b=-2;b<3;b++)for(let a=-2;a<3;a++){if(!inZ(X+a,Y+b))continue;const q=hyp((X+a+.5)*T-x,(Y+b+.5)*T-y)/T;if(q>=nah)continue;const i=(Y+b)*Z.w+X+a,t=q<.75?1:.45;dkSchaden(f,i,k,t*clamp(.35+oben*.65,.35,1));if(f>0&&oben<.35)dkSchaden(f-1,i,k,t)}EGO.neu=1};
++ // Ausgebessert ist es wieder ganz: neu gesetzt, abgerissen oder ausgebaut
++ const w0=dkWeg;dkWeg=function(f,i,art){const r=w0(f,i,art),z=zone(f);if(r&&z.dh)delete z.dh[i];return r};
++ const h0=hebe;hebe=function(z,i,t,b,...r){const n=h0(z,i,t,b,...r);if(n&&b){const u=S.ups||[],z1=b===2?z:u.indexOf(z)>0?u[u.indexOf(z)-1]:S.over;if(z1.dh&&(b===2||z!==S.over))delete z1.dh[i]}return n}}
 diff -ruN '--exclude=symbole.webp' n/restlicht/js/freunde.js n101/restlicht/js/freunde.js
 --- n/restlicht/js/freunde.js	2026-12-24 20:47:18.168170920 +0000
-+++ n101/restlicht/js/freunde.js	2026-12-30 00:23:03.776713778 +0000
++++ n101/restlicht/js/freunde.js	2026-12-30 00:42:53.357494451 +0000
 @@ -5,7 +5,7 @@
  const NET={n:0,rolle:null,ich:'',id:0,modus:'mit',code:'',name:'',V:new Map(),sp:new Map(),q:0,nid:1,sch:null,tot:[],drK:new Map(),ab:[]};
  const NABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',NPRE='restlicht1-',NVOR=[['axt',1],['hacke',1],['verband',3],['wasser',2],['beere',5]];
  // Zum Stand der Welt gehört nur das hier; alles andere ist Sache der Figur
 -const NWELT=['seed','over','ups','t','name','mod','fl','ro','rl','of','sm','mast','sch'],NDICT=['sf','bs','hp','box','bt','lock','ow','tr'],NSD=['fl','ro','rl','of','sm'];
-+const NWELT=['seed','over','ups','t','name','mod','fl','ro','rl','of','sm','mast','sch'],NDICT=['sf','bs','hp','box','bt','lock','ow','tr','ts','da','ds'],NSD=['fl','ro','rl','of','sm'];
++const NWELT=['seed','over','ups','t','name','mod','fl','ro','rl','of','sm','mast','sch'],NDICT=['sf','bs','hp','box','bt','lock','ow','tr','ts','da','ds','dh'],NSD=['fl','ro','rl','of','sm'];
  const nName=()=>{try{return(localStorage.getItem(LK+'spname')||'').slice(0,14)}catch{return''}};
  const nSauber=(s,n=14)=>String(s||'').replace(/[<>&"'`]/g,'').slice(0,n);
  MOB.spieler={hp:100,sp:0,dmg:0,r:5,dr:[],prey:1,mensch:1,fo:5,n:'Spieler'};
@@ -342,7 +362,7 @@ diff -ruN '--exclude=symbole.webp' n/restlicht/js/kampf.js n101/restlicht/js/kam
    mk('granate',c=>{blobs(c,[[8,10,5,5]],['#33402a','#4f6238','#728a50'],3,.2);R(c,6,3,4,3,'#8f979f');R(c,6,3,4,1,'#d5dce2');line(c,10,4,13,8,'#d5dce2',1);R(c,3,3,3,1,'#ffcf5a');R(c,3,3,1,3,'#ffcf5a');R(c,3,9,10,1,'#33402a');R(c,8,6,1,8,'#33402a')});
 diff -ruN '--exclude=symbole.webp' n/restlicht/js/karte.js n101/restlicht/js/karte.js
 --- n/restlicht/js/karte.js	2026-12-24 21:45:24.483705274 +0000
-+++ n101/restlicht/js/karte.js	2026-12-30 00:35:21.321796301 +0000
++++ n101/restlicht/js/karte.js	2026-12-30 00:42:53.360836849 +0000
 @@ -12,18 +12,21 @@
  function genau(f){const{sin,cos,atan2}=Math;Math.sin=kSin;Math.cos=x=>kSin(x+Math.PI/2);Math.atan2=kAtan2;try{return f()}finally{Object.assign(Math,{sin,cos,atan2})}}
  const KVOR=['Raben','Kalten','Stein','Linden','Eisen','Moor','Birken','Krähen','Winter','Sand','Mühlen','Fichten','Wolfs','Nebel','Hoch','Tiefen','Schwarz','Weiden','Ahorn','Falken','Dachs','Otter','Rost','Asch','Salz','Kupfer','Erlen','Bären','Hirsch','Dorn','Grau','Silber','Buchen','Luchs','Heide','Ginster','Kies','Torf','Reiher','Marder'],
@@ -440,7 +460,7 @@ diff -ruN '--exclude=symbole.webp' n/restlicht/js/karte.js n101/restlicht/js/kar
  // ---------- Umzug: Eine Insel aus der Zeit vor der großen Karte wird deren Nordwestecke. x und y bleiben, nur Feldnummern ändern sich ----------
  const kUm=i=>i==null||!(i>=0)?i:(i/KA|0)*KW+i%KA;
 -const KFELD=['hp','box','bt','lock','ow','oz','tr','akku'];
-+const KFELD=['hp','box','bt','lock','ow','oz','tr','ts','da','ds','akku'];
++const KFELD=['hp','box','bt','lock','ow','oz','tr','ts','da','ds','dh','akku'];
  function kUmzug(d){if(!d||d.tp)return d;const H=d.wo?d.far:d;if(!H||!H.over||H.over.kf||H.over.w!==KA)return d;
    const wb=q=>{if(!q)return q;const n={};for(const k in q)n[kUm(+k)]=q[k];return n},a=H.over,Z1=grosseWelt(d.seed),um=(v,z)=>{for(const k in v){if(['w','h','g','o','poi','mobs','gone','kf','saat','sx','sy','live','tur','sta','std','el','pr','bes','lf','lk'].includes(k))continue;z[k]=KFELD.includes(k)?wb(v[k]):v[k]}z.gone=(v.gone||[]).map(e=>[kUm(e[0]),...e.slice(1)]);z.mobs=v.mobs||[]};
    um(a,Z1);const da=new Set(a.poi.map(p=>p.x+','+p.y));Z1.poi=[...a.poi,...Z1.poi.filter(p=>!da.has(p.x+','+p.y)&&!(p.x<KA&&p.y<KA))];
