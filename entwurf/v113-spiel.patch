@@ -1,6 +1,6 @@
 diff -ruN '--exclude=*.webp' n111/restlicht/index.html n113/restlicht/index.html
 --- n111/restlicht/index.html	2026-12-30 21:54:28.260236743 +0000
-+++ n113/restlicht/index.html	2026-12-30 22:41:36.240218965 +0000
++++ n113/restlicht/index.html	2026-12-30 22:55:32.357360854 +0000
 @@ -1,10 +1,10 @@
  <!DOCTYPE html>
 -<html lang="de" data-v="112"><head><meta charset="utf-8">
@@ -44,7 +44,7 @@ diff -ruN '--exclude=*.webp' n111/restlicht/index.html n113/restlicht/index.html
 +<script src="js/wacht.js?v=113"></script>
 +<script src="js/wegpunkt.js?v=113"></script><script src="js/schuetze.js?v=113"></script><script src="js/sprengung.js?v=113"></script><script src="js/techbaum.js?v=113"></script><script src="js/feindbasis.js?v=113"></script><script src="js/faellen.js?v=113"></script><script src="js/feuer.js?v=113"></script><script src="js/bauteile.js?v=113"></script>
 +<script src="js/treppen.js?v=113"></script><script src="js/decke.js?v=113"></script><script src="js/einsturz.js?v=113"></script><script src="js/ziehen.js?v=113"></script><script src="js/waffen4.js?v=113"></script><script src="js/waffen5.js?v=113"></script><script src="js/material.js?v=113"></script><script src="js/bodenstaendig.js?v=113"></script><script src="js/greifen.js?v=113"></script><script src="js/essen.js?v=113"></script><script src="js/kleider3.js?v=113"></script><script src="js/physik.js?v=113"></script><script src="js/vorhang.js?v=113"></script><script src="js/rohstoffe.js?v=113"></script><script src="js/mitspieler.js?v=113"></script><script src="js/begegnung.js?v=113"></script><script src="js/presse.js?v=113"></script><script src="js/ziele.js?v=113"></script><script src="js/fern.js?v=113"></script><script src="js/technikraum.js?v=113"></script><script src="js/jagd.js?v=113"></script><script src="js/leiste.js?v=113"></script><script src="js/knopfplatz.js?v=113"></script><script src="js/ruhe.js?v=113"></script><script src="js/schritte.js?v=113"></script><script src="js/vorlad.js?v=113"></script><script src="js/tour.js?v=113"></script><script src="js/suess.js?v=113"></script><script src="js/mahnung.js?v=113"></script><script src="js/taktik.js?v=113"></script>
-+<script src="js/frieden.js?v=113"></script><script src="js/wege.js?v=113"></script><script src="js/zeitkiste.js?v=113"></script><script src="js/bogen2.js?v=113"></script><script src="js/still.js?v=113"></script><script src="js/stand.js?v=113"></script><script src="js/spur.js?v=113"></script><script src="js/boden.js?v=113"></script><script src="js/team.js?v=113"></script><script src="js/baufach.js?v=113"></script>
++<script src="js/frieden.js?v=113"></script><script src="js/wege.js?v=113"></script><script src="js/zeitkiste.js?v=113"></script><script src="js/bogen2.js?v=113"></script><script src="js/still.js?v=113"></script><script src="js/stand.js?v=113"></script><script src="js/spur.js?v=113"></script><script src="js/boden.js?v=113"></script><script src="js/team.js?v=113"></script><script src="js/duell.js?v=113"></script><script src="js/baufach.js?v=113"></script>
 +<script src="js/leib.js?v=113"></script><script src="js/web.js?v=113"></script>
  </body></html>
 diff -ruN '--exclude=*.webp' n111/restlicht/js/boden.js n113/restlicht/js/boden.js
@@ -128,6 +128,23 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/decke.js n113/restlicht/js/decke.
     if(id==='x'&&dkZiel()&&build.tx!=null){const x=build.tx,y=build.ty;if(inZ(x,y)){const i=idx(x,y),f=S.fz||0,u=dkOben(f),da=dkDach(f,i),bo=dkBoden(f,i)&&!u.o[i];if(da||bo)return{x,y,i,ok:true,t:'Abreißen',dk:da?'dachs':u.sf&&u.sf[i]===5?'gittb':'decke',n:da?'Dach':u.sf&&u.sf[i]===5?'Bodengitter':'Decke'}}return{x,y,i:inZ(x,y)?idx(x,y):0,ok:false,t:'Abreißen',why:dkBoden(S.fz||0,idx(x,y))?'Darauf steht noch etwas':'Hier ist nichts über dir',dk:'nix'}}
     const r=g0();if(r&&r.ok&&!S.in&&!S.wo&&!r.rep){if(id==='floor'&&S.fz&&dkDach(S.fz-1,r.i)){r.ok=false;r.why='Reiß hier erst das Dach darunter ab'}else if(trBasis(id)==='stair'&&!r.um&&dkDach(S.fz||0,r.i)){r.ok=false;r.why='Darüber liegt dein Dach. Reiß es dort zuerst ab.'}}return r};
   const d0=doBuild;doBuild=function(){const g=build&&(DKT[build.id]||build.id==='x'&&dkZiel())&&ghost();if(!g||!g.dk)return d0.apply(this,arguments);
+diff -ruN '--exclude=*.webp' n111/restlicht/js/duell.js n113/restlicht/js/duell.js
+--- n111/restlicht/js/duell.js	1970-01-01 00:00:00.000000000 +0000
++++ n113/restlicht/js/duell.js	2026-12-30 22:55:32.363052384 +0000
+@@ -0,0 +1,13 @@
++// Restlicht: Spieler gegen Spieler. Jeder Treffer zählt, auch Dauerfeuer und jede Schrotkugel. Wer stirbt, erfährt von wem, womit und aus welcher Entfernung;
++// der Schütze erfährt, dass er getroffen hat. Nachrichten: au mit pv (Treffer), kl (gestorben, nur an den Schützen)
++'use strict';
++const DUELL={jetzt:0,t:0,w:0,l:null,F:.55,
++  // Schaden abschicken. s Name, wa Waffe, m Entfernung in Metern
++  ab(e,n,burn){const w=weapon(),m=Math.round(hyp(e.x-P.x,e.y-P.y)/T);NET.zu(e.id,{a:'au',w:NET.id,pv:1,d:Math.max(1,Math.round(n*this.F)),x:P.x|0,y:P.y|0,s:NET.name,wa:burn?'':w&&w.id||'',m,g:w&&w.k==='gun'?1:0})},
++  an(m){if(dead||!P||P!==S.p)return;const t=performance.now(),g=m.g?1:0;
++    // Die kurze Schonzeit nach einem Treffer gilt nicht für den nächsten Treffer desselben Kampfes, wohl aber die nach dem Aufwachen
++    if(t-this.t<600&&P.inv0<=.56)P.inv0=0;const v=P.hp,n=nSauber(m.s,14)||'Jemand',wa=I[m.wa],d=m.m|0,kx=P.kx,ky=P.ky;
++    this.jetzt=1;try{hurt(clamp(+m.d||0,0,200),+m.x,+m.y,n+(wa?', '+wa.n:'')+(d>=4?', '+d+' m':''))}finally{this.jetzt=0}
++    if(P.hp<v||dead||P.bod){this.t=t;this.l={id:m.w|0,t};if(g&&P.kx!=null){P.kx=kx+(P.kx-kx)*.2;P.ky=ky+(P.ky-ky)*.2}}}};
++{const d0=BOD.d0;BOD.d0=function(w){const l=DUELL.l,t=performance.now();DUELL.l=null;if(NET.n&&l&&t-l.t<45000)NET.zu(l.id,{a:'kl',w:NET.id});return d0(w)};
++ const r0=NET.rein;NET.rein=function(m,v){if(!m||m.a!=='kl'||this.rolle==='host'&&(!v.da||m.an&&m.an!==1))return r0.call(this,m,v);const s=NET.sp.get(m.w|0);if(s){UI.toast(s.name+' ist tot. Der Rucksack liegt noch dort.');SND.fx('quest');S.st.pk=(S.st.pk||0)+1}}}
 diff -ruN '--exclude=*.webp' n111/restlicht/js/ego.js n113/restlicht/js/ego.js
 --- n111/restlicht/js/ego.js	2026-12-30 20:41:46.897873785 +0000
 +++ n113/restlicht/js/ego.js	2026-12-30 22:20:15.827290997 +0000
@@ -142,7 +159,7 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/ego.js n113/restlicht/js/ego.js
    // Ohne Schatten bleibt das Licht wie es ist, sonst müssten alle Grafikprogramme neu übersetzt werden. Die Schattenmatrix zeigt dann ins Leere, das Lesen entfällt.
 diff -ruN '--exclude=*.webp' n111/restlicht/js/freunde.js n113/restlicht/js/freunde.js
 --- n111/restlicht/js/freunde.js	2026-12-30 19:45:21.025428197 +0000
-+++ n113/restlicht/js/freunde.js	2026-12-30 22:41:56.315160808 +0000
++++ n113/restlicht/js/freunde.js	2026-12-30 22:55:45.954252988 +0000
 @@ -2,7 +2,7 @@
  // Die Insel gehört dem Gastgeber und wird nur bei ihm gespeichert. Gäste haben je Insel eine eigene Figur (LK+'gast:'+gid). S.gast markiert den Gast: SAVE.now schreibt dann NIE in a/b.
  // Wer einen Gegner erzeugt, rechnet ihn; bei den anderen läuft er als Geist (e.gh). Geteilt werden Oberwelt und Stockwerke, Bunker und Höhlen betritt jeder für sich.
@@ -183,7 +200,7 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/freunde.js n113/restlicht/js/freu
  NET.ende=function(t){if(!this.n)return;const gast=this.rolle==='gast';if(gast&&S&&S.gast)gastSichern(S);this.n=0;for(const v of this.V.values())try{v.c.close()}catch{}this.V.clear();try{this.pe&&this.pe.destroy()}catch{}this.pe=null;for(const e of E)if(e.gh)e.gone=1;E=E.filter(e=>!e.gh);this.sp.clear();this.rolle=null;reT=0;document.body.classList.remove('netz');
    if(gast){const r=SAVE.local();S=null;Z=null;if($('dlg').open)$('dlg').close();if(!r){location.reload();return}loadRec(r);if(t)UI.dialog('Wieder auf deiner Insel',`<p>${t} Deine Figur auf der anderen Insel ist gesichert. Mit dem Code kommst du zurück.</p>`,[['Verstanden']])}else if(t)UI.toast(t)};
  NET.dazu=function(id,name,still){this.sp.set(id,{id,name,v:{netz:id,x:-999,y:-999,hp:100,food:80,water:80,stam:100,roll:0,inv0:0,mov:0,sel:0,inv:Array(25).fill(null),keys:{},arm:null},e:{np:1,k:'p0',m:MOB.spieler,x:-999,y:-999,tx:-999,ty:-999,z:0,dir:0,an:0,mv:0,hp:100,max:100,fl:0,wu:0,cd:9,st:'idle',wa:0,wt:0,kx:0,ky:0,gh:id,sp:1,id,name}});if(!still){UI.toast(name+' ist da');SND.fx('quest')}};
-@@ -50,7 +50,9 @@
+@@ -50,12 +50,14 @@
  NET.rein=function(m,v){if(this.rolle==='host'){if(m.a==='hallo')return v.da?0:this.hallo(m,v);if(!v.da)return;m.w=v.id;if(m.an){if(m.an!==1){const z=m.an;delete m.an;return this.zu(z,m)}delete m.an}else if(['p','e','s','dr','tot','rf'].includes(m.a))this.weiter(m,v.id)}
    const w=m.w||1,s=this.sp.get(w);
    switch(m.a){
@@ -194,6 +211,12 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/freunde.js n113/restlicht/js/freu
      case'neu':this.dazu(m.id,nSauber(m.name));break;
      case'weg':this.fort(m.id);break;
      case'e':this.geister(m.l,w);break;
+     case'x':this.trifft(m);break;
+-    case'au':if(!dead&&P&&P===S.p)hurt(Math.min(200,+m.d||0),+m.x,+m.y,nSauber(m.s,30)||'Infizierte');break;
++    case'au':if(m.pv)return DUELL.an(m);if(!dead&&P&&P===S.p)hurt(Math.min(200,+m.d||0),+m.x,+m.y,nSauber(m.s,30)||'Infizierte');break;
+     case'tot':{if(S.in)break;const e=E.find(e=>e.gh===w&&e.nid===m.n);if(e)e.gone=1;if(MOB[m.k]&&!MOB[m.k].sea)DEAD.push({z:m.z|0,k:m.k,d:m.d||0,x:m.x,y:m.y,l:9,fo:MOB[m.k].fo||5,vx:m.vx||0,vy:m.vy||0});if(m.r===this.id&&MOB[m.k]&&!MOB[m.k].prey){S.st.kill++;xp(Math.max(3,Math.round(MOB[m.k].hp/8)));quest()}break}
+     case's':if(!S.in)for(const q of m.l)SH.push({z:q[0],b:q[1],x:q[2],y:q[3],vx:q[4],vy:q[5],d:q[6],l:q[7],nur:q[8]?1:0,nt:1});break;
+     case'dr':this.beute(m);break;
 @@ -86,7 +88,7 @@
  const nSumme=z=>{let h=7;const n=z.o.length>>2,A=new Uint32Array(z.o.buffer,z.o.byteOffset,n),B=new Uint32Array(z.g.buffer,z.g.byteOffset,n);for(let i=0;i<n;i++)h=Math.imul(h^A[i]^Math.imul(B[i],2654435761),16777619)+i|0;return h};
  NET.pruefe=function(c){this.falsch=this.falsch||{};c.forEach((s,i)=>{const z=[S.over,...(S.ups||[])][i];if(z&&nSumme(z)===s){this.falsch[i]=0;return}if((this.falsch[i]=(this.falsch[i]||0)+1)>2){this.falsch[i]=0;this.an({a:'zw',i})}})};
@@ -203,7 +226,7 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/freunde.js n113/restlicht/js/freu
  NET.eigene=function(){const L=[];for(const e of E){if(e.gh||e.gone||e.hp<=0||e.m.sea)continue;let nah=0;for(const s of this.sp.values())if(!s.e.weg&&hyp(s.v.x-e.x,s.v.y-e.y)<640)nah=1;if(!nah)continue;if(!e.nid)e.nid=this.nid++;const x={};let n=0;for(const k of NEX)if(e[k]){x[k]=typeof e[k]==='number'?+e[k].toFixed(2):1;n=1}L.push([e.nid,e.k,Math.round(e.x*4)/4,Math.round(e.y*4)/4,e.z|0,Math.round(e.hp),e.max,+(e.dir||0).toFixed(2),e.st==='chase'?1:e.st==='flee'?2:0,e.wu>0?+e.wu.toFixed(2):0,e.mv?1:0,n?x:0])}return L};
  NET.geister=function(l,w){if(S.in||S.wo)return;const da=new Set();for(const q of l){const[nid,k,x,y,z,hp,max,dir,st,wu,mv,ex]=q;if(!MOB[k]||!(max>0))continue;da.add(nid);let e=E.find(e=>e.gh===w&&e.nid===nid);if(!e){e={k,m:MOB[k],x,y,z,hp,max,dmg:0,dir,an:Math.random()*4,cd:9,st:'idle',wa:0,wt:0,kx:0,ky:0,fl:0,gh:w,nid};E.push(e)}e.tx=x;e.ty=y;e.z=z;if(!(e.wh>performance.now()))e.hp=Math.max(1,hp);e.max=max;e.dir=dir;e.st=st===1?'chase':st===2?'flee':'idle';e.wu=wu;e.mv=mv;for(const f of NEX)if(ex&&ex[f]!=null)e[f]=ex[f];else delete e[f];if(e.burn)e.burn=0}for(const e of E)if(e.gh===w&&!e.sp&&!da.has(e.nid))e.gone=1};
  NET.gleit=function(e,dt){const dx=e.tx-e.x,dy=e.ty-e.y,l=hyp(dx,dy);if(l>90){e.x=e.tx;e.y=e.ty}else{const q=1-Math.pow(.0004,dt);e.x+=dx*q;e.y+=dy*q}if(e.mv)e.an=(e.an+dt*7)%400;e.fl=Math.max(0,(e.fl||0)-dt);if(e.sw>0)e.sw=Math.max(0,e.sw-dt)};
-@@ -99,15 +101,15 @@
+@@ -99,20 +101,20 @@
  NET.beute=function(m){if(S.in||S.wo)return;for(const[nid,i,q,x,y,z]of m.l){if(!I[i]||!(q>0))continue;const d=DR.find(d=>d.nid===nid);if(d)d.q=q;else DR.push({nid,i,q:Math.min(999,q|0),x,y,z,l:0,wait:.8});this.drK.set(nid,q)}for(const k of m.x){const d=DR.find(d=>d.nid===k);if(d)d.q=0;this.drK.delete(k)}DR=DR.filter(d=>d.q>0)};
  // ---------- Takt ----------
  NET.zeit=0;NET.takt=function(){if(!this.n)return;if(!S||S!==this.S0||S.wo){this.ende(this.rolle==='host'?'Deine Insel ist wieder geschlossen':'');return}const t=performance.now(),dt=t-(this.lt0||t);this.lt0=t;this.z1=(this.z1||0)-dt;this.z2=(this.z2||0)-dt;this.z3=(this.z3||0)-dt;const stau=[...this.V.values()].some(v=>v.c.voll&&v.c.voll());
@@ -222,6 +245,12 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/freunde.js n113/restlicht/js/freu
  function codeFrage(i,l){UI.dialog('Codeschloss','<label class="nf">Vier Ziffern<input id="fcd" inputmode="numeric" maxlength="4" autocomplete="off"></label><p id="fm" role="status"></p>',[['Öffnen',()=>{if($('fcd').value===l.c){NET.auf.add(i+l.c);SND.fx('beep');const o=O[Z.o[i]];if(o&&o.use==='door'&&!o.offen)zuTun(o,i);return}SND.fx('no');$('fm').textContent='Falscher Code';$('fcd').value='';if(P&&!dead)hurt(5,P.x,P.y+4,'Codeschloss');return true}],['Abbrechen']])}
  // ---------- Einbau ins Spiel ----------
  {const gast=()=>NET.n&&NET.rolle==='gast';
+  const h0=hurt;hurt=function(d,x,y,src){if(P&&P.netz){const t=performance.now();if(P.hz>t)return;P.hz=t+500;NET.zu(P.netz,{a:'au',w:NET.id,d:Math.round(d),x:x|0,y:y|0,s:src||''});return}return h0(d,x,y,src)};
+- const m0=hurtMob;hurtMob=function(e,d,kx,ky,burn){if(e.gh){if(e.hp<=0)return;const n=Math.max(1,Math.round(d));e.fl=.12;num(e.x,e.y-20,n,'#fff4e0');blutSpritz(e,kx,ky,n);SND.fx('hit');if(e.sp){NET.zu(e.id,{a:'au',w:NET.id,d:Math.round(n*.5),x:P.x|0,y:P.y|0,s:NET.name})}else{e.hp=Math.max(1,e.hp-n);e.wh=performance.now()+350;NET.zu(e.gh,{a:'x',w:NET.id,n:e.nid,d:n,x:Math.round(kx||0),y:Math.round(ky||0),b:burn?1:0})}return}
++ const m0=hurtMob;hurtMob=function(e,d,kx,ky,burn){if(e.gh){if(e.hp<=0)return;const n=Math.max(1,Math.round(d));e.fl=.12;num(e.x,e.y-20,n,'#fff4e0');blutSpritz(e,kx,ky,n);SND.fx('hit');if(e.sp){DUELL.ab(e,n,burn)}else{e.hp=Math.max(1,e.hp-n);e.wh=performance.now()+350;NET.zu(e.gh,{a:'x',w:NET.id,n:e.nid,d:n,x:Math.round(kx||0),y:Math.round(ky||0),b:burn?1:0})}return}
+    const v=e.hp;m0(e,d,kx,ky,burn);if(NET.n&&v>0&&e.hp<=0&&e.nid&&!S.in)NET.an({a:'tot',w:NET.id,n:e.nid,k:e.k,x:e.x|0,y:e.y|0,z:e.z|0,d:e.dir||0,vx:Math.round(e.kx||0),vy:Math.round(e.ky||0),r:NET.taeter||0})};
+  const a0=mobAI;mobAI=function(e,dt){if(e.gh){if(!e.sp)NET.gleit(e,dt);return}if(NET.n&&!S.in&&NET.sp.size){const z=NET.ziel(e);if(z){const RP=P,RF=FLOW;P=z.v;FLOW=flo('f'+z.id+'_'+e.z);try{if(!(FLOW.nx>S.play)||FLOW.nx>S.play+1){FLOW.nx=S.play+.45;flow()}a0(e,dt)}finally{P=RP;FLOW=RF}return}}a0(e,dt)};
+  // Was die Welt betrifft, rechnet nur der Gastgeber
 @@ -131,15 +133,15 @@
   const ab0=ablegen;ablegen=function(...a){if(NET.n){say('Mit Freunden bleibt ihr auf dieser Insel');return}return ab0.apply(this,a)};
   const u0=update;update=function(dt){if(gast())reT=-1e9;if(NET.n)for(const s of NET.sp.values()){const e=s.e,q=s.heli;if(q){const l=1-Math.pow(.002,dt);q.x+=(q.zx-q.x)*l;q.y+=(q.zy-q.y)*l;q.h+=(q.zh-q.h)*l;q.a+=(((q.za-q.a+Math.PI*3)%TAU)-Math.PI)*l}NET.gleit(e,dt);const im=E.includes(e),soll=!e.weg&&!S.in&&!S.wo&&e.hp>0;if(soll){e.gone=0;if(!im)E.push(e)}else if(!soll&&im)E=E.filter(q=>q!==e)}u0(dt)};
@@ -332,6 +361,18 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/schrank.js n113/restlicht/js/schr
   const r0=UI.render;UI.render=function(...a){const r=r0.apply(this,a);if(this.p==='box'&&O[Z.o[this.arg]]?.id==='wschr'){const w=schraenke().find(w=>w.z===Z&&w.i===this.arg);if(w){const c=wsKosten(w),an=wsTag(w),e=document.createElement('p');e.className='dim wst';e.innerHTML=`${an&&an.ok?'<b class="gut">Dein Haus ist geschützt.</b>':'<b class="no">Dein Haus zerfällt: Es fehlt Material.</b>'} Unterhalt am Tag: <span class="cost">${Object.keys(c).length?Object.entries(c).map(([k,n])=>`<em>${pic(k)}${n}</em>`).join(''):'nichts'}</span>${Object.keys(c).length?' Reicht noch für '+(wsTage(w)===1?'einen Tag':wsTage(w)+' Tage')+'.':''} Spielst du nicht, zählt jeder echte Tag.`;const s=$('sheet').querySelector('.bag section');if(s)s.prepend(e)}}return r}}
  // ---------- Hammer ----------
  let hamZiel=()=>{if(!build||build.id!=='x'||dead)return null;const g=ghost();if(!g||g.dk)return null;const o=O[Z.o[g.i]];return o&&o.st?{i:g.i,o}:null};
+diff -ruN '--exclude=*.webp' n111/restlicht/js/seil.js n113/restlicht/js/seil.js
+--- n111/restlicht/js/seil.js	2026-12-30 19:45:21.027054840 +0000
++++ n113/restlicht/js/seil.js	2026-12-30 22:55:32.356740579 +0000
+@@ -24,7 +24,7 @@
+  const c0=context;context=function(){if(SEIL.an)return{t:'Loslassen',au:'zab'};const c=c0();if(c&&!(c.i!=null&&O[Z.o[c.i]]?.id==='seilm'))return c;return seilNah()?{t:'Seilrutsche',au:'zlos'}:c};
+  const a0=autoTun;autoTun=function(k){return k==='zlos'?seilLos():k==='zab'?seilAb():a0(k)};
+  // Am Seil erreicht einen kein Schlag, nur Schüsse
+- const w0=hurt;hurt=function(d,x,y,src,...r){if(SEIL.an&&!/Plünderer|Schütze|Panzer|Soldat|Anführer|Turm|Hunger|Durst|Kälte|Strahl|Gift|Blut/i.test(src||''))return;return w0.call(this,d,x,y,src,...r)};
++ const w0=hurt;hurt=function(d,x,y,src,...r){if(SEIL.an&&!DUELL.jetzt&&!/Plünderer|Schütze|Panzer|Soldat|Anführer|Turm|Hunger|Durst|Kälte|Strahl|Gift|Blut/i.test(src||''))return;return w0.call(this,d,x,y,src,...r)};
+  const g0=ghost;ghost=function(){const r=g0();if(r&&build&&build.id==='seilm'&&!r.rep){r.t='Seilmast aufstellen';if(r.ok){if(S.wo||S.in){r.ok=false;r.why='Hier lässt sich kein Seil spannen'}else if(typeof DR_!=='undefined'&&DR_.some(d=>d.f===(S.fz||0)&&d.reg.has(r.i)&&d.art!==0)){r.ok=false;r.why='Unter einem Dach ist kein Platz für den Mast'}}}return r};
+  const d0=doBuild;doBuild=function(){const g=build&&build.id==='seilm'&&ghost(),ok=g&&g.ok&&!g.rep;d0();if(!ok||O[Z.o[g.i]]?.id!=='seilm')return;seilNetz();const me=SEIL.m.find(m=>m.i===g.i&&m.f===(S.fz||0));if(SEIL.l.some(s=>s.a===me||s.b===me)){SND.fx('build');say('Das Seil ist gespannt. Stell dich an den Mast und rutsche los')}else{const o=SEIL.m.filter(m=>m!==me).map(m=>[hyp(m.x-me.x,m.y-me.y),m]).sort((a,b)=>a[0]-b[0])[0];say(!o||o[0]>SEILW?'Jetzt einen zweiten Mast, höchstens 42 Felder entfernt':o[0]<5?'Die Masten stehen zu nah beieinander':seilFrei(me,o[1])||'Beide Masten haben schon zwei Seile')}}}
+ MOEBB.seilm=o=>{const h=SEILM;o.r([0,0,0],[0,h+.12,0],.085,.065,'#7d5a3a',10,o.A);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])o.r([a*.42,.02,b*.42],[a*.05,1.05,b*.05],.035,.03,'#8a6340',7,o.A);o.r([-.24,h-.12,0],[.24,h-.12,0],.035,.035,'#6b4a2e',7,o.A);o.r([0,h-.05,-.07],[0,h-.05,.07],.1,.1,'#7d868e',12);o.r([0,h-.05,-.085],[0,h-.05,.085],.03,.03,'#3a4047',8);for(const y of[.95,h-.3])o.r([0,y,0],[0,y+.12,0],.098,.095,'#cbb489',10)};
 diff -ruN '--exclude=*.webp' n111/restlicht/js/server.js n113/restlicht/js/server.js
 --- n111/restlicht/js/server.js	2026-12-30 19:45:21.027798045 +0000
 +++ n113/restlicht/js/server.js	2026-12-30 22:41:36.239003774 +0000

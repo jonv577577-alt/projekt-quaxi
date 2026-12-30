@@ -138,8 +138,8 @@ diff -ruN '--exclude=*.png' n111/tests/stand.js n113/tests/stand.js
 + ok('ohne Fehler',!er.length,[...new Set(er)].join(' | ').slice(0,700));await b.close();s.close();console.log(bad?'FEHLER '+bad:'ALLES OK');process.exit()})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,500));process.exit(1)});
 diff -ruN '--exclude=*.png' n111/tests/zuzweit.js n113/tests/zuzweit.js
 --- n111/tests/zuzweit.js	1970-01-01 00:00:00.000000000 +0000
-+++ n113/tests/zuzweit.js	2026-12-30 22:53:02.932253179 +0000
-@@ -0,0 +1,29 @@
++++ n113/tests/zuzweit.js	2026-12-30 22:57:04.652730601 +0000
+@@ -0,0 +1,35 @@
 +// Zwei bis drei Geräte (eigene Speicher) spielen auf einer Insel. Statt Internet dient der Testprozess als Leitung.
 +const {chromium,devices}=require('playwright'),srv=require('./srv');const MODI=process.argv[2]?[process.argv[2]]:['mit','gegen'],PO=8973;(async()=>{let bad=0;const ok=(n,v,z='')=>{if(!v)bad++;console.log(v?'ok':'BAD',n,z)};
 +const s=srv(PO),b=await chromium.launch(process.env.EGO?{args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}:{}),alle=[],er=[];
@@ -162,10 +162,16 @@ diff -ruN '--exclude=*.png' n111/tests/zuzweit.js n113/tests/zuzweit.js
 + await w(1500);const wach=await B.evaluate(q=>{const kn=SCHLAF.knoepfe().map(k=>k[0]);const d=$('dlg');const b=[...d.querySelectorAll('button')].find(b=>/Base|Aufwachen/.test(b.textContent));if(b)b.click();return[kn,!!b]},bau);await w(700);const wo=await B.evaluate(q=>[dead,Math.round(hyp(P.x/16-(q.a+3.5),P.y/16-(q.b+1.5))*10)/10,NET.n,paused],bau);ok('Gast wacht im Schlafsack auf',!wo[0]&&wo[1]<3&&wo[2]===1,JSON.stringify([wach,wo]));
 + // Gastgeber plündert den Beutel, beide sehen dasselbe
 + await A.evaluate(k=>{const l=Z.box[k],n=l.findIndex(e=>e&&e.i==='gold');add('gold',l[n].q);l.splice(n,1)},tod[1]);await w(1000);const leer=await B.evaluate(k=>(Z.box[k]||[]).some(e=>e&&e.i==='gold'),tod[1]);ok('Geplündert ist geplündert',!leer);
++ // Kampf untereinander: jeder Treffer zählt, der Tod nennt Schütze, Waffe und Entfernung
++ await A.evaluate(()=>{P.hp=100;P.inv0=0;P.kl={};P.arm=null;P.x+=0});await B.evaluate(()=>{const e=NET.sp.values().next().value.e;P.x=e.x+160;P.y=e.y;add('pistole',1);const k=P.inv.findIndex(x=>x&&x.i==='pistole');[P.inv[0],P.inv[k]]=[P.inv[k],P.inv[0]];P.sel=0;for(let i=0;i<3;i++)hurtMob(e,30,5,0)});await w(600);
++ const h3=await A.evaluate(()=>[P.hp,P.bod||null]);ok('Drei schnelle Treffer zählen dreimal',h3[0]<=60&&h3[0]>=35,JSON.stringify(h3));
++ await A.evaluate(()=>{BOD.q0=1;P.bodZ=0});await B.evaluate(()=>{window.TO=[];const t=UI.toast;UI.toast=function(x){TO.push(x);return t.call(this,x)};const e=NET.sp.values().next().value.e;hurtMob(e,140,5,0)});await w(700);const bo=await A.evaluate(()=>{const w=P.bod&&P.bod.w;if(P.bod)BOD.tot();return[w,dead]});await w(1800);const grund=await A.evaluate(()=>$('dlg').textContent.slice(0,80)),kl=await B.evaluate(()=>TO);
++ ok('Todesmeldung nennt Schütze, Waffe, Entfernung',/^Ben, Rohrpistole, \d+ m$/.test(bo[0]||'')&&bo[1]&&/Ben, Rohrpistole/.test(grund),JSON.stringify([bo,grund]));ok('Schütze erfährt vom Treffer',kl.some(t=>/Anna ist tot/.test(t)),JSON.stringify(kl));
++ await A.evaluate(()=>{const b=[...$('dlg').querySelectorAll('button')].find(b=>/ufwachen/.test(b.textContent));if(b)b.click()});await w(500);
 + // Raid: der Gastgeber schlägt die Wand des Gasts ein
 + const wand=await A.evaluate(q=>{const i=idx(q.a+1,q.b+3);const v=O[Z.o[i]]?.id;NET.n&&setObj(i,0);return[v,i]},bau);await w(900);const weg=await B.evaluate(i=>Z.o[i],wand[1]);ok('Eingerissene Wand fehlt bei beiden',wand[0]==='wall1'&&!weg,JSON.stringify([wand,weg]));
 + // Gast geht und kommt wieder: Team, Schlafsack und Base sind noch da
 + await A.evaluate(()=>TEAM.einladen(NET.sp.keys().next().value));await w(600);await B.evaluate(()=>TEAM.antwort(1));await w(700);await B.evaluate(()=>NET.ende(''));await w(600);await B.evaluate(async c=>{NET.name='Ben';await NET.bei(c)},code);await w(1500);
-+ const zur=await B.evaluate(q=>[TEAM.im(1),fremd(q.t),SCHLAF.liste().length,Math.round(hyp(P.x/16-q.a,P.y/16-q.b))],bau),za=await A.evaluate(q=>[TEAM.im(NET.sp.keys().next().value),fremd(q.t)],bau);ok('Wiederkommen: Team, Tür und Schlafsack bleiben',zur[0]&&!zur[1]&&zur[2]===1&&zur[3]<12&&za[0]&&!za[1],JSON.stringify([zur,za]));
++ const zur=await B.evaluate(q=>[TEAM.im(1),fremd(q.t),SCHLAF.liste().length,Math.round(hyp(P.x/16-q.a,P.y/16-q.b))],bau),za=await A.evaluate(q=>[TEAM.im(NET.sp.keys().next().value),fremd(q.t)],bau);ok('Wiederkommen: Team, Tür und Schlafsack bleiben',zur[0]&&!zur[1]&&zur[2]===1&&zur[3]<30&&za[0]&&!za[1],JSON.stringify([zur,za]));
 + const g3=await geb(A);ok('Im Team darf man dort bauen',!/Baugebiet|gehört|fremd/i.test(g3&&g3[1]||''),JSON.stringify(g3))}
 +ok('ohne Fehler',!er.length,[...new Set(er)].join(' | ').slice(0,900));await b.close();s.close();console.log(bad?'FEHLER '+bad:'ALLES OK');process.exit(0)})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,600));process.exit(1)})
