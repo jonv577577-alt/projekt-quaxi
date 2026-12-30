@@ -8,7 +8,7 @@ const kenntR=r=>!!S.tp||S.fund&&!!S.fund[r.o]||zielK('craft')===r.o||(r.bp&&!gel
 // Schönes und Seefahrt kommen erst nach dem ersten eigenen Bett oder der ersten Tür
 let IDSP=null;
 const spaetB=k=>{IDSP=IDSP||new Set(BGRUPPEN.filter(g=>['Möbel und Deko','Draußen','Floß und Meer'].includes(g[0])).flatMap(g=>g[1]).concat('palis','palist','paltor','stachb','luke','halbw','halbs'));return IDSP.has(k)&&!(S.st.built.bed||S.st.built.bed2||S.st.built.door)&&S.q<6};
-const kenntB=k=>!!S.tp||S.st.built[k]>0||zielK('build')===k||!spaetB(k)&&kenntS((k==='floor'?FLOOR:O[OID[k]]).bd);
+const kenntB=k=>!!S.tp||S.st.built[k]>0||zielK('build')===k||!trNeu(k)&&!spaetB(k)&&kenntS((k==='floor'?FLOOR:O[OID[k]]).bd);
 const ideenListe=()=>[...REC.filter(kenntR).map(r=>I[r.o].n),...BUILDS.filter(k=>k==='floor'||OID[k]).filter(kenntB).map(k=>k==='floor'?FLOOR.n:O[OID[k]].n)];
 function ideenRest(p){if(filt[p]==='all'||filt[p]==='ja')return'';const n=p==='craft'?REC.filter(r=>!kenntR(r)).length:BUILDS.filter(k=>(k==='floor'||OID[k])&&!kenntB(k)).length;return n?`<p class="dim ide">Noch ${n} ${p==='craft'?'Rezepte':'Bauteile'} verborgen. Neue Stoffe bringen neue Ideen.</p>`:''}
 let idT=0,idAlt=null;

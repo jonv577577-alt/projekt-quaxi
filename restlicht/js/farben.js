@@ -18,4 +18,4 @@ const h0=EGO.himmel;EGO.himmel=function(){h0.call(this);const m=this.him;let s=m
 vec3 hw=h*1.02+sf*.3+.05*(1.-n),sw=mix(h,o,.45)*.74;vec3 wc=mix(sw,hw,li);wc+=sf*pow(q,6.)*.35*(1.-wo*.6)*(1.-r);c=mix(c,wc,wo*smoothstep(.01,.13,d.y)*.93);}
 `+s.slice(b,c)+`c+=sf*(pow(q,5.)*.16+pow(q,2.)*.05)*(1.-r)*(1.-smoothstep(.0,.3,y));
 `+s.slice(c)};
-const l0=EGO.licht;EGO.licht=function(){l0.call(this);if(Z.lvl)return;const d=night,tag=1-clamp(d*1.8,0,1),k=tag*(1-REN.rn*.7);this.son.intensity*=1+.14*k;this.hem.intensity*=1-.06*k;const c=this.son.color;c.g*=1-.035*k;c.b*=1-.09*k}}
+const l0=EGO.licht;EGO.licht=function(){l0.call(this);if(Z.lvl)return;const d=night,tag=1-clamp(d*1.8,0,1),k=tag*(1-REN.rn*.7);this.son.intensity*=1+.26*k;this.hem.intensity*=1-.24*k;const c=this.son.color;c.g*=1-.035*k;c.b*=1-.09*k}}

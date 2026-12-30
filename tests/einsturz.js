@@ -1,0 +1,13 @@
+// Sprengstoff bricht Decken und Dächer; höhere Stufen halten länger; Loses stürzt nach
+process.env.EGO='1';process.env.QUER='1';const{chromium,devices}=require('playwright'),srv=require('./srv');(async()=>{const s=srv(8979),b=await chromium.launch(),c=await b.newContext({...devices['iPhone 13 landscape'],serviceWorkers:'block'}),p=await c.newPage();let F=0;const ok=(n,k,x)=>{console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x));if(!k)F++};p.on('pageerror',e=>ok('Fehler '+e.message,0));
+await p.goto('http://localhost:8979/',{timeout:90000});await p.waitForFunction(()=>!$('go').disabled,null,{timeout:90000});
+for(const[n,k,x]of await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);REN.draw=()=>{};spawner=()=>{};S=newState(1111);S.an={s:9};play();paused=true;E.length=0;const CX=80,CY=84,id=(a,b)=>idx(CX+a,CY+b);
+ const haus=(st,dach)=>{E.length=0;S.ups=[];Z=S.over;S.fz=0;for(const k of['da','ds','dh','sf'])delete Z[k];for(let b=-9;b<10;b++)for(let a=-9;a<10;a++){Z.o[id(a,b)]=0;Z.g[id(a,b)]=G.DIRT}for(let b=-3;b<4;b++)for(let a=-3;a<4;a++){if(Math.max(Math.abs(a),Math.abs(b))===3)setObj(id(a,b),'wall4');if(dach){(Z.da=Z.da||{})[id(a,b)]=1;(Z.ds=Z.ds||{})[id(a,b)]=st}else{const u=oben(1);u.g[id(a,b)]=G.WOOD;(u.sf=u.sf||{})[id(a,b)]=st}}P.x=(CX-8)*T;P.y=CY*T;REN.reset()};
+ const bis=(st,dach,k)=>{haus(st,dach);let n=0;while(n<60&&(dach?dkDach(0,id(0,0)):dkBoden(0,id(0,0)))){SPG.bum(k,CX*T+8,CY*T+8,EH-.05,0,-1);n++}return n};
+ const D=[1,2,3,4].map(s=>bis(s,1,'c4')),B=[1,2,3,4].map(s=>bis(s,0,'c4'));t('Dach: C4 je Stufe wie die Wand',D.join()===[1,2,3,4].map(s=>RAID['wand'+s][RAIDN.c4]).join(),D);t('Decke: ebenso',B.join()===D.join(),B);
+ haus(3,1);SPG.bum('c4',CX*T+8,CY*T+8,EH-.05,0,-1);const h=Z.dh[id(0,0)];S=unpackState(SAVE.rec(S));play();paused=true;t('Schaden bleibt gespeichert',h>0&&h<1&&S.over.dh[id(0,0)]===h,h);
+ haus(1,1);SPG.bum('c4',CX*T+8,CY*T+8,.1,0,-1);t('am Boden gelegt schadet es weniger',dkDach(0,id(0,0))&&Z.dh[id(0,0)]<1,Z.dh[id(0,0)]);
+ haus(2,0);S.ups[0].o[id(0,0)]=OID.chest;SPG.bum('c4',CX*T+8,CY*T+8,EH-.05,0,-1);SPG.bum('c4',CX*T+8,CY*T+8,EH-.05,0,-1);t('Truhe oben: erst sie, dann die Decke',!S.ups[0].o[id(0,0)]);
+ haus(1,1);for(const k in Z.da)if(+k!==id(0,0)&&+k!==id(0,1)&&Math.max(Math.abs(+k%Z.w-CX),Math.abs((+k/Z.w|0)-CY))<3)delete Z.da[k];const vor=dkDach(0,id(0,0));(Z.da)[id(1,0)]=1;dkWeg(0,id(1,0),'dachs');dkLos(0,id(1,0));t('Loses stürzt nach',vor&&!dkDach(0,id(0,0))&&!dkDach(0,id(0,1))&&dkDach(0,id(3,0)));
+ return o}))ok(n,k,x);
+console.log(F?F+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(F?1:0)})()

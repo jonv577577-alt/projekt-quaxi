@@ -11,25 +11,26 @@ const TRI=[[0,-1],[1,0],[0,1],[-1,0]],hoeheP=()=>(S.fz||0)*EH+SPR.h,etagen=()=>S
 function trRicht(f,i){const z=zone(f);if(!z||O[z.o[i]]?.id!=='stair')return 0;const m=z.tr=z.tr||{};if(m[i]!=null)return m[i];const u=(S.ups||[])[f],fr=(q,j)=>{const o=O[q.o[j]];return!o||!o.so||o.use==='door'};if(!u)return 0;for(let d=0;d<4;d++){const s=TRI[d][0]+TRI[d][1]*z.w;if(fr(z,i-s)&&(f||z.g[i-s]!==G.WATER)&&z.g[i-s]!==G.VOID&&fr(u,i+s)&&u.g[i+s]!==G.VOID)return m[i]=d}return-1}
 // Blickrichtung als Himmelsrichtung: 0 Nord, 1 Ost, 2 Süd, 3 West
 const blickR=()=>(Math.round(EGO.yaw/(Math.PI/2))+5)&3;
-const trT=(d,i,W,px,py)=>clamp((px/T-i%W-.5)*TRI[d][0]+(py/T-(i/W|0)-.5)*TRI[d][1]+.5,0,1);
-function trFrei(f,i){const z=zone(f),u=(S.ups||[])[f],d=trRicht(f,i);if(d<0||!u||O[u.o[i]]?.id!=='stairo')return false;const s=TRI[d][0]+TRI[d][1]*z.w,fr=(q,j)=>{const o=O[q.o[j]];return!o||!o.so||o.use==='door'};return fr(z,i-s)&&fr(u,i+s)&&u.g[i+s]!==G.VOID}
+const trTg=(d,i,W,px,py)=>clamp((px/T-i%W-.5)*TRI[d][0]+(py/T-(i/W|0)-.5)*TRI[d][1]+.5,0,1);
+let trT=trTg,trAus=(z,i,d)=>i+TRI[d][0]+TRI[d][1]*z.w; // treppen.js kennt weitere Formen
+function trFrei(f,i){const z=zone(f),u=(S.ups||[])[f],d=trRicht(f,i);if(d<0||!u||O[u.o[i]]?.id!=='stairo')return false;const s=TRI[d][0]+TRI[d][1]*z.w,fr=(q,j)=>{const o=O[q.o[j]];return!o||!o.so||o.use==='door'};return fr(z,i-s)&&fr(u,trAus(z,i,d))}
 // Höhe eines Schrägdachs über einem Punkt
 function dachH(r,px,py){const W=S.over.w,x=px>>4,y=py>>4,st=r.art===3?0:1;let a=y,b=y;while(r.T.has((a-1)*W+x))a--;while(r.T.has((b+1)*W+x))b++;const n=b-a+1,mi=n/2,q=py/T-a;return(r.f+1)*EH+.02+st*Math.min(1.7,mi*.55)*Math.min(q,n-q)/mi}
 // Worauf steht ein Punkt? Höchste Fläche, die nicht höher liegt als A
 function flaecheAn(px,py,A,mitte){const x=px>>4,y=py>>4;if(!inZ(x,y))return 0;const i=idx(x,y);for(let f=etagen();f>=0;f--){const z=S.in?Z:zone(f),o=O[z.o[i]],y0=f*EH;if(!S.in){if(!(S.wo||f===etagen()&&A<y0+EH-.6))for(const r of DR_)if(r.f===f&&r.T.has(i)){const h=dachH(r,px,py);if(h<=A+.45)return h}
       if(!f&&A>2)for(const r of RUI)if(x>=r.x0&&x<=r.x1&&y>=r.y0&&y<=r.y1){const h=dachH(r,px,py);if(h<=A+.45)return h}
-      if(o&&(dZu(o)||o.win)&&y0+EH<=A+.3)return y0+EH;if(o&&o.id==='stair'&&mitte){const d=trRicht(f,i);if(d>=0){const h=y0+trT(d,i,z.w,px,py)*EH;if(h<=A+.6)return h}}
+      if(o&&(dZu(o)||o.win)&&y0+EH<=A+.3)return y0+EH;if(o&&o.id==='stair'&&mitte){const d=trRicht(f,i);if(d>=0){const h=y0+trT(d,i,z.w,px,py,z)*EH;if(h<=A+.6)return h}}
       if(f&&(z.g[i]===G.VOID||o&&(o.id==='stairo'||o.id==='lukeo')))continue}
     if(o&&o.so){const n=o.inn||0,u=px&15,v=py&15;if(!n||u>=n&&u<16-n&&v>=n&&v<16-n){const q=niedrig(o);if(q&&y0+q<=A+.2)return y0+q}}if(!f||y0<=A+.35)return y0}return 0}
-const aufTreppe=()=>{if(S.in)return null;const x=P.x>>4,y=P.y>>4;if(!inZ(x,y))return null;const i=idx(x,y),A=hoeheP();for(let f=Math.min(etagen()-1,1);f>=0;f--){const z=zone(f);if(O[z.o[i]]?.id==='stair'){const d=trRicht(f,i);if(d<0)continue;const t=trT(d,i,z.w,P.x,P.y),h=(f+t)*EH;if(A<h+.7&&A>h-.9)return{f,i,d,t,h}}}return null};
+const aufTreppe=()=>{if(S.in)return null;const x=P.x>>4,y=P.y>>4;if(!inZ(x,y))return null;const i=idx(x,y),A=hoeheP();for(let f=Math.min(etagen()-1,1);f>=0;f--){const z=zone(f);if(O[z.o[i]]?.id==='stair'){const d=trRicht(f,i);if(d<0)continue;const t=trT(d,i,z.w,P.x,P.y,z),h=(f+t)*EH;if(A<h+.7&&A>h-.9)return{f,i,d,t,h}}}return null};
 function trittH(){const A=hoeheP(),m=flaecheAn(P.x,P.y,A,1),t=aufTreppe();if(t&&Math.abs(t.h-m)<.01)return m;let h=m;for(const[a,b]of[[-4,-4],[4,-4],[-4,4],[4,4]])h=Math.max(h,flaecheAn(P.x+a,P.y+b,A));return h}
 {const s0=solidAt;solidAt=function(px,py,mob){if(mob||!EGO.on||SPR.wer!==P)return s0(px,py,mob);const x=px>>4,y=py>>4;if(!inZ(x,y))return true;const i=idx(x,y),A=hoeheP(),L=S.in?0:clamp(Math.floor((A+.6)/EH),0,etagen()),z=S.in?Z:zone(L),o=O[z.o[i]];
-    if(!S.in){if(o&&o.id==='stair'){const d=trRicht(L,i);return d<0||(L+trT(d,i,z.w,px,py))*EH>A+.85}
-      if(L&&o&&o.id==='stairo'){const d=trRicht(L-1,i);return d<0||(L-1+trT(d,i,z.w,px,py))*EH<A-1.35}
+    if(!S.in){if(o&&o.id==='stair'){const d=trRicht(L,i),F=trForm(z,i);if(F)return!(P.x>>4===x&&P.y>>4===y)&&(d<0||!trTuer(z,i,d,0)||A-L*EH>.9);return d<0||(L+trT(d,i,z.w,px,py,z))*EH>A+.85}
+      if(L&&o&&o.id==='stairo')return false; // offenes Loch: Wer nicht aufpasst, tritt hinein
       if(L&&z.g[i]===G.VOID){const q=O[zone(L-1).o[i]];return!!(q&&q.so&&!niedrig(q)&&((dZu(q)||q.win)?A<L*EH-.35:q.id!=='stair'))}}
     const Z0=Z;Z=z;let r;try{r=s0(px,py,mob)}finally{Z=Z0}if(!r||!o||z.g[i]===G.VOID||z.g[i]===G.WATER&&!deck(i))return r;const h=niedrig(o);return h&&A-L*EH>=h-.14?false:r}}
 // Nur für die eigene Figur gelten Höhe, Treppen und Dachkanten. Auf der Treppe geht es langsamer, das Geländer führt.
-{const m0=move;move=function(e,dx,dy,r,m){if(e!==P||!EGO.on||!S||faehrt()||reitet()||sail())return m0(e,dx,dy,r,m);const t=aufTreppe(),w=SPR.wer;if(t){dx*=.52;dy*=.52}SPR.wer=P;try{const k=m0(e,dx,dy,r,m),n=aufTreppe();if(n){const q=lerp(8,3.6,clamp((n.t-.05)/.3,0,1)),X=(n.i%S.over.w)*T+8,Y=(n.i/S.over.w|0)*T+8;const x0=P.x,y0=P.y;if(TRI[n.d][0])P.y=clamp(P.y,Y-q,Y+q);else P.x=clamp(P.x,X-q,X+q);if(hyp(P.x-x0,P.y-y0)>1){SPR.ox=(SPR.ox||0)+(x0-P.x)/T;SPR.oy=(SPR.oy||0)+(y0-P.y)/T}}return k}finally{SPR.wer=w}}}
+{const m0=move;move=function(e,dx,dy,r,m){if(e!==P||!EGO.on||!S||faehrt()||reitet()||sail())return m0(e,dx,dy,r,m);const t=aufTreppe(),w=SPR.wer,vx=P.x,vy=P.y;if(t){dx*=.52;dy*=.52}SPR.wer=P;try{if(t&&SPR.luft<.1&&trForm(zone(t.f),t.i))return trSchiene(t,dx,dy,r,m0);const k=m0(e,dx,dy,r,m);if(!t)trRein(vx,vy);const n=aufTreppe();if(n&&!trForm(zone(n.f),n.i)){const q=lerp(8,3.6,clamp((n.t-.05)/.3,0,1)),X=(n.i%S.over.w)*T+8,Y=(n.i/S.over.w|0)*T+8;const x0=P.x,y0=P.y;if(TRI[n.d][0])P.y=clamp(P.y,Y-q,Y+q);else P.x=clamp(P.x,X-q,X+q);if(hyp(P.x-x0,P.y-y0)>1){SPR.ox=(SPR.ox||0)+(x0-P.x)/T;SPR.oy=(SPR.oy||0)+(y0-P.y)/T}}return k}finally{SPR.wer=w}}}
 // Ducken: leiser, langsamer, ruhigere Hand. Unter einer niedrigen Decke gibt es nichts zu beachten, Räume sind hoch genug.
 function ducken(v){if(!EGO.on||dead||faehrt()||reitet()||sail())v=0;v=v?1:0;if((P.du||0)===v)return;P.du=v;SPR.re=0;SND.noise(.08,700,{v:.05,to:380})}
 let hopp=()=>{if(!EGO.on||dead||paused||UI.p||faehrt()||reitet()||sail()||P.roll>0)return false;if(SEIL.an){seilAb();return true}if(LEI.an)return leiterLos();if(P.du){ducken(0);return false}if(P.bein){say('Mit dem gebrochenen Bein geht das nicht');return false}if(SPR.luft>.12||SPR.v>0)return false;if(P.stam<8){say('Du bist außer Atem');return false}P.stam-=8;SPR.v=5.8;SPR.luft=1;SPR.h+=.01;SPR.vl-=.5;SND.noise(.09,900,{v:.07,to:1700});schrittStaub();return true};

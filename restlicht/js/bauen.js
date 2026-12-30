@@ -8,7 +8,7 @@ const bKost=id=>id==='x'?null:id==='floor'?FLOOR.bd:O[OID[id]].bd;
 const bKostAuf=(id,i)=>id==='floor'&&!S.fz&&Z.g[i]===G.WATER?FLOSSB:bKost(id);
 // Felder zwischen Start und Ende: gerade Reihe, mit Rechteck der Umriss (Boden, Wege und Teppiche füllen die Fläche)
 function bauFelder(id,a,b){if(id==='x'||!REIHE.has(id))return[b];const[ax,ay]=a,[bx,by]=b,L=[];
-  if(bForm){const x0=Math.min(ax,bx),x1=Math.max(ax,bx),y0=Math.min(ay,by),y1=Math.max(ay,by),voll=id==='floor'||id==='kweg'||id==='teppr'||id==='teppb';for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(voll||x===x0||x===x1||y===y0||y===y1)L.push([x,y]);return L}
+  if(bForm){const x0=Math.min(ax,bx),x1=Math.max(ax,bx),y0=Math.min(ay,by),y1=Math.max(ay,by),voll=id==='floor'||!!DKT[id]||id==='kweg'||id==='teppr'||id==='teppb';for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(voll||x===x0||x===x1||y===y0||y===y1)L.push([x,y]);return L}
   const w=Math.abs(bx-ax)>=Math.abs(by-ay),n=w?bx-ax:by-ay,d=Math.sign(n);for(let k=0;k<=Math.abs(n);k++)L.push(w?[ax+k*d,ay]:[ax,ay+k*d]);return L}
 const bNah=(x,y)=>hyp(x*T+8-P.x,y*T+8-P.y)<=BWEIT;
 function pruef(x,y){const a=build.tx,b=build.ty;build.tx=x;build.ty=y;const g=ghost();build.tx=a;build.ty=b;return g}
@@ -24,8 +24,8 @@ function bauSetzen(){const id=build.id,pl=bauPlan(),L=pl.slice(),nr=(RUECK.lengt
 // Zurück: nimmt den letzten Zug ganz zurück, solange dort nichts beschädigt oder eingelagert ist
 const rGeht=r=>r&&r.g===S.gid&&r.wo===(S.wo||0)&&r.z===S.fz&&!S.in&&S.play-r.t<90;
 function bauZurueck(){const l=RUECK[RUECK.length-1];if(!rGeht(l)){SND.fx('no');return say('Es gibt nichts, was du zurücknehmen kannst')}let n=0,zu=0;
-  while(RUECK.length&&RUECK[RUECK.length-1].nr===l.nr){const r=RUECK.pop(),i=r.i;if(r.id==='floor'){if(Z.g[i]!==G.WOOD&&!deck(i)||Z.o[i]){zu++;continue}if(r.z){Z.g[i]=G.VOID;FLOW.t=0;REN.map=null}else if(r.grund===G.WATER&&!(S.fl&&S.fl[i]===G.WATER)){const k=relK(i%Z.w,i/Z.w|0);if(!haelt(k)||i===idx(tx(P.x),tx(P.y))){zu++;continue}abFeld(k)}else{setGround(i,S.fl[i]);delete S.fl[i];stegNeu()}}
-    else{const o=O[Z.o[i]];if(!o||o.id!==r.id&&o.offen!==r.id||Z.hp[i]!=null||(Z.box[i]||[]).length||Z.lock&&Z.lock[i]){zu++;continue}delete Z.box[i];if(r.vor&&O[r.vor].st){setObj(i,O[r.vor].id);if(r.hpv!=null)Z.hp[i]=r.hpv}else weg(i);if(r.id==='bed'||r.id==='bed2')[P.bed,P.bedz,P.bedw]=r.bed;if(S.st.built[r.id]>0)S.st.built[r.id]--}
+  while(RUECK.length&&RUECK[RUECK.length-1].nr===l.nr){const r=RUECK.pop(),i=r.i;if(DKT[r.id]){if(!dkWeg(r.z,i,r.id==='gittb'?'decke':r.id)){zu++;continue}}else if(r.id==='floor'){if(Z.g[i]!==G.WOOD&&!deck(i)||Z.o[i]){zu++;continue}if(r.z){Z.g[i]=G.VOID;FLOW.t=0;REN.map=null}else if(r.grund===G.WATER&&!(S.fl&&S.fl[i]===G.WATER)){const k=relK(i%Z.w,i/Z.w|0);if(!haelt(k)||i===idx(tx(P.x),tx(P.y))){zu++;continue}abFeld(k)}else{setGround(i,S.fl[i]);delete S.fl[i];stegNeu()}}
+    else{const o=O[Z.o[i]];if(!o||o.id!==trBasis(r.id)&&o.offen!==r.id||Z.hp[i]!=null||(Z.box[i]||[]).length||Z.lock&&Z.lock[i]){zu++;continue}delete Z.box[i];if(r.vor&&O[r.vor].st){setObj(i,O[r.vor].id);if(r.hpv!=null)Z.hp[i]=r.hpv}else weg(i);if(r.id==='bed'||r.id==='bed2')[P.bed,P.bedz,P.bedw]=r.bed;if(S.st.built[r.id]>0)S.st.built[r.id]--}
     for(const k in r.kost)addOnly(k,r.kost[k]);n++;POP.push({x:(i%Z.w)*T+8,y:(i/Z.w|0)*T+8,z:r.z,t:REN.t,b:1})}
   if(n){SND.fx('pick');if(zu)say(zu+' Teile bleiben stehen')}else{SND.fx('no');say('Das lässt sich nicht mehr zurücknehmen. Du kannst es abreißen.')}UI.dirty=1;SAVE.now(S)}
 // ---------- Zeichnen ----------

@@ -9,6 +9,8 @@ async function choose(L,C){let res;await UI.dialog('Zwei Spielstände gefunden',
 SAVE.onState=()=>UI.saveLine();
 SAVE.onConflict=async(k,C)=>{if(k==='newer'){UI.dialog('Neue Fassung verfügbar','<p>Dieses Spiel wurde aktualisiert und dein Stand liegt schon im neuen Format vor. Lade die Seite neu, dann geht es weiter.</p>',[['Neu laden',()=>{location.reload();return true}]]);return}
   const L=SAVE.now(S),r=await choose(L,C);SAVE.accept(C);if(r==='cloud')loadRec(C,1);else{S.rev=Math.max(S.rev,C.rev);SAVE.now(S)}SAVE.push(true)};
+// Der Knopf antwortet sofort, erst danach beginnt die Arbeit. Ein zweites Tippen startet nicht noch einmal.
+function losGeht(f){return()=>{const go=$('go');if(go.lauf)return;go.lauf=1;const t=go.textContent;SND.start();go.textContent='Welt wird geladen …';go.classList.add('laedt');requestAnimationFrame(()=>setTimeout(()=>{try{f()}finally{go.lauf=0;go.textContent=t;go.classList.remove('laedt')}},0))}}
 async function boot(){
   SAVE.init();try{SND.on=localStorage.getItem(LK+'ton')!=='0';SND.musOn=localStorage.getItem(LK+'musik')!=='0'}catch{}
   makeObjects();makeChars();makeIcons();balkenBilder();REN.init($('game'));egoInit();bindInput();egoVorrat();VORRAT.los();titleArt();
@@ -16,7 +18,7 @@ async function boot(){
     if(!paused||NET.n&&!dead&&$('title').hidden){if(paused){IN.x=IN.y=0;IN.act=IN.fix=false}acc+=dt;let n=0;while(acc>=1/60&&n++<6){acc-=1/60;try{update(1/60)}catch(e){WACHT.fehler(e);break}if(paused&&!NET.n)break}if(n>=6)acc=0;seeT-=dt;if(seeT<0){seeT=.5;try{REN.see();SND.tick(musikWahl())}catch(e){reportError(e)}}}
     if($('title').hidden){try{REN.draw(paused?0:dt)}catch(e){reportError(e)}try{UI.hud()}catch(e){reportError(e)}}};requestAnimationFrame(loop);
   const L=SAVE.local(),go=$('go'),nw=$('nw'),inf=$('inf');let cloud,late=false;
-  const hot=window.claude?.hot;const flush=()=>{if(S&&!dead){SAVE.now(S);SAVE.push(true)}};
+  const hot=window.claude?.hot;const flush=()=>{if(S&&!dead){KSP.voll=1;try{SAVE.now(S)}finally{KSP.voll=0}SAVE.push(true)}};
   hot?.snapshot?.(()=>{if(S&&!dead)SAVE.now(S);return{weiter:1}});
   addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden){flush();resetIn();SND.ctx?.suspend?.()}else SND.ctx?.resume?.().catch?.(()=>{})});
   addEventListener('online',()=>SAVE.push(true));
@@ -28,12 +30,12 @@ async function boot(){
   let use=L;
   if(settled&&SAVE.cloud==='ok'){const p=SAVE.pick(L,cloud);if(p==='ask')use=await choose(L,cloud)==='cloud'?cloud:L;else if(p==='cloud')use=cloud;if(cloud)SAVE.accept(cloud);else SAVE.ready=true;if(use&&cloud&&use!==cloud)use.rev=Math.max(use.rev,cloud.rev)}
   const load=r=>{try{loadRec(r)}catch(e){console.error(e);const o=[SAVE.get('a'),SAVE.get('b'),SAVE.get('tag'),cloud].filter(x=>x&&valid(x)&&x!==r).sort((a,b)=>b.at-a.at);for(const x of o)try{loadRec(x,1);UI.toast('Letzter Stand war beschädigt, Sicherung geladen');return}catch{}UI.dialog('Stand nicht lesbar','<p>Der Spielstand lässt sich nicht öffnen. Er wurde nicht gelöscht. Lade die Seite neu oder nutze deinen Sicherungs-Code.</p>',[['Verstanden']])}};
-  if(use){inf.textContent=`Tag ${+use.day||1} · ${dur(+use.play||0)} gespielt`;go.textContent='Weiterspielen';go.onclick=()=>{SND.start();load(use)};nw.hidden=false;nw.onclick=()=>weltenFenster(use)}
-  else{inf.textContent=settled||!window.claude?'Dein Fortschritt wird von selbst gespeichert.':'Die Cloud antwortet noch nicht. Falls dort ein Stand liegt, fragt dich das Spiel später.';go.textContent='Spiel starten';go.onclick=()=>{SND.start();startNew()};nw.hidden=false;nw.textContent=ABLAGE.liste().length?'Welten':'Neue Welt';nw.onclick=()=>ABLAGE.liste().length?weltenFenster(null):weltNeuFenster(null)}
-  go.disabled=false;tagKnopf();
+  if(use){inf.textContent=`Tag ${+use.day||1} · ${dur(+use.play||0)} gespielt`;go.textContent='Weiterspielen';go.onclick=losGeht(()=>load(use));nw.hidden=false;nw.onclick=()=>weltenFenster(use)}
+  else{inf.textContent=settled||!window.claude?'Dein Fortschritt wird von selbst gespeichert.':'Die Cloud antwortet noch nicht. Falls dort ein Stand liegt, fragt dich das Spiel später.';go.textContent='Spiel starten';go.onclick=losGeht(()=>startNew());nw.hidden=false;nw.textContent=ABLAGE.liste().length?'Welten':'Neue Welt';nw.onclick=()=>ABLAGE.liste().length?weltenFenster(null):weltNeuFenster(null)}
+  go.disabled=false;tagKnopf();{const z=use&&(use.wo&&use.far?use.far.over:use.over);kVorab(use?z&&z.kf&&z.w===KW?z.saat:null:neueSaat())}
   const auto=d=>{if(d?.weiter&&use&&!$('title').hidden)load(use)};hot?.ready?hot.ready(auto):auto(hot?.data);try{if(sessionStorage.getItem('rl-weiter')){sessionStorage.removeItem('rl-weiter');auto({weiter:1})}}catch(e){reportError(e)}
   // Antwort der Cloud kommt erst während des Spiels
-  async function lateCloud(c){if(SAVE.cloud!=='ok')return;if(c?.newer)return SAVE.onConflict('newer');if(!c){SAVE.ready=true;return}if(!S){SAVE.accept(c);const p=SAVE.pick(L,c);if(p==='cloud'||p==='ask'){const u=p==='ask'?(await choose(L,c)==='cloud'?c:L):c;go.onclick=()=>{SND.start();load(u)};go.textContent='Weiterspielen';inf.textContent=describe(u)}return}
+  async function lateCloud(c){if(SAVE.cloud!=='ok')return;if(c?.newer)return SAVE.onConflict('newer');if(!c){SAVE.ready=true;return}if(!S){SAVE.accept(c);const p=SAVE.pick(L,c);if(p==='cloud'||p==='ask'){const u=p==='ask'?(await choose(L,c)==='cloud'?c:L):c;go.onclick=losGeht(()=>load(u));go.textContent='Weiterspielen';inf.textContent=describe(u)}return}
     const cur=SAVE.now(S),p=SAVE.pick(cur,c);if(p==='local'){SAVE.accept(c);S.rev=Math.max(S.rev,c.rev);SAVE.now(S)}else SAVE.onConflict('ask',c)}
 }
 // Titelbild: Lagerfeuer am Waldrand, wird gezeichnet statt geladen

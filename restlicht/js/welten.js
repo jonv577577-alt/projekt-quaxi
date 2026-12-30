@@ -49,7 +49,9 @@ async function weltWechsel(e,cur){let r;try{r=await ABLAGE.stand(e);unpackState(
   loadRec(r,1);SAVE.dayKept=null;SAVE.now(S);if(!SAVE.ref||SAVE.cloud==='ok')SAVE.ready=true;UI.big(weltName(),'Tag '+dayNo()+' · '+weltMod().n);return true}
 async function weltNeu(cur,o){if(cur&&!await ABLAGE.rein(cur)){UI.toast(VOLLW);return false}if(cur)await SAVE.keep('konflikt',cur);
   startNew(cur?1:0,o);return true}
-function inselStart(o){const n=(o&&o.name||'').trim().slice(0,18)||nameNeu();S=newState(o&&o.name?nameSaat(n):(Math.random()*2**31)|0);S.name=n;S.tbv=1;S.mod={s:o?.s??1};const b=ERBE[o?.erbe||0]||ERBE[0],e=erbe();if(b.k<=e.k){for(const[i,q]of b.l)gibStart(i,q);if(b.pkt)S.pkt=(S.pkt||0)+b.pkt;if(b.bp)S.bp=Object.assign({},e.bp)}}
+// Die nächste Insel steht schon fest, damit sie im Titelbild vorbereitet werden kann
+let saatV=null;function neueSaat(weg){const s=saatV??(Math.random()*2**31|0);saatV=weg?null:s;return s}
+function inselStart(o){const n=(o&&o.name||'').trim().slice(0,18)||nameNeu();S=newState(o&&o.name?nameSaat(n):neueSaat(1));S.name=n;S.tbv=1;S.mod={s:o?.s??1};const b=ERBE[o?.erbe||0]||ERBE[0],e=erbe();if(b.k<=e.k){for(const[i,q]of b.l)gibStart(i,q);if(b.pkt)S.pkt=(S.pkt||0)+b.pkt;if(b.bp)S.bp=Object.assign({},e.bp)}}
 function gibStart(i,q){const v=S.p.inv,m=I[i].m||1;while(q>0){const k=v.indexOf(null);if(k<0)return;const n=Math.min(m,q);v[k]={i,q:n};q-=n}}
 // ---------- Ein Leben ----------
 function lichtAus(){if(!S.mod||S.mod.s!==3)return;S.st.licht=Math.max(S.st.licht||0,dayNo());erbeMerken();S.mod.s=2;S.mod.aus=dayNo()}

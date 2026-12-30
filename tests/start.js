@@ -1,0 +1,14 @@
+// Start: Karte entsteht im Titelbild, Knopf antwortet sofort, Uferkarte folgt dem Spieler, Bilder erst bei Bedarf
+process.env.EGO='1';process.env.QUER='1';const{chromium,devices}=require('playwright'),srv=require('./srv');(async()=>{const s=srv(8977),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1,serviceWorkers:'block'}),p=await c.newPage();let F=0;const ok=(n,k,x)=>{console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x));if(!k)F++};p.on('pageerror',e=>ok('Fehler '+e.message,0));
+await p.goto('http://localhost:8977/',{timeout:90000});await p.waitForFunction(()=>!$('go').disabled,null,{timeout:90000});
+ok('Bilder der Figuren noch nicht gezeichnet',await p.evaluate(()=>!!Object.getOwnPropertyDescriptor(CH,'p3').get&&!!Object.getOwnPropertyDescriptor(CH,'boss').get));
+await p.waitForFunction(()=>!!KVORAB.z,null,{timeout:60000});const saat=await p.evaluate(()=>KVORAB.saat);
+const r=await p.evaluate(()=>{const t=performance.now();$('go').click();const s=$('go').textContent;$('go').click();return[s,Math.round(performance.now()-t)]});ok('Knopf antwortet sofort',/geladen/.test(r[0]),r);
+await p.waitForFunction(()=>$('title').hidden,null,{timeout:60000});ok('vorbereitete Karte wird benutzt',await p.evaluate(q=>S.over.saat===q&&KVORAB.z===null,saat));
+await p.waitForFunction(()=>EGO.was&&EGO.was.uniforms.uf&&EGO.was.uniforms.uf.value,null,{timeout:80000});
+const u=await p.evaluate(()=>{$('vor').hidden=true;paused=true;const V=EGO.was.uniforms,L=[];const wert=()=>{const t=V.uf.value.image,o=V.go.value,x=P.x/T|0,y=P.y/T|0;let f=0;for(let b=-40;b<41;b+=4)for(let a=-40;a<41;a+=4){const X=x+a,Y=y+b;if(X<2||Y<2||X>Z.w-3||Y>Z.h-3)continue;const w=grundG(Z,Y*Z.w+X)===G.WATER,nah=[1,-1,Z.w,-Z.w,Z.w+1,Z.w-1,-Z.w+1,-Z.w-1].every(d=>(grundG(Z,Y*Z.w+X+d)===G.WATER)===w);if(!nah)continue;const q=t.data[((Y-o.y)*t.width+X-o.x)*4]/25.5-1;if((q>0)!==w)f++}return[f,t.width,o.x,o.y]};
+ for(const[x,y]of[[80,84],[1500,1500],[3000,40],[1580,1500]]){P.x=x*T;P.y=y*T;const t=performance.now();EGO.licht();L.push([...wert(),Math.round(performance.now()-t)])}const o=V.go.value;P.x+=20*T;const v=[o.x,o.y].join();EGO.licht();L.push([[o.x,o.y].join()===v?0:1]);return L});
+ok('Uferlinie stimmt überall',u.every(q=>q[0]===0)&&u[0][1]===384,u);
+ok('halb fertige Karte wird richtig vollendet',await p.evaluate(()=>{const a=genGross(4711,KW);kVorab(4711);const v=KVORAB;genau(()=>{for(let k=0;k<40;k++)v.g.next()});const z=genGross(4711,KW);let n=0;for(let i=0;i<a.g.length;i++)if(a.g[i]!==z.g[i]||a.o[i]!==z.o[i])n++;return n===0&&a.poi.length===z.poi.length}));
+ok('Figur entsteht bei Bedarf',await p.evaluate(()=>CH.p3[0][0].height>10&&CH.p3.w[0][0].height>10&&CH.eiswolf.w.length===4&&CH.yeti.length===4));
+console.log(F?F+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(F?1:0)})()

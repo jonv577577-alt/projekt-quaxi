@@ -27,7 +27,7 @@ addEventListener('mousedown',e=>{if(e.button===2&&zielKann())ZIELN.on=1});addEve
 const zielZoom=()=>{if(ZIELN.q<.01)return 1;const z=AZOOM[optik(weapon().id)]||1.2;return 1+(z-1)*ZIELN.q};
 const zielFov=f=>{const z=zielZoom();return z===1?f:2*Math.atan(Math.tan(f*Math.PI/360)/z)*180/Math.PI};
 {const u0=update;update=function(dt){u0(dt);if(S&&P)zielTakt(dt)};const m0=move;move=function(e,dx,dy,r,m){return e===P&&ZIELN.q>.4&&P.roll<=0?m0(e,dx*.62,dy*.62,r,m):m0(e,dx,dy,r,m)};
- const o0=EGO.oben;EGO.oben=function(dt){if(ZIELN.q>.5&&!$('glas').hidden)return;o0.call(this,dt)}}
+ const o0=EGO.oben;EGO.oben=function(dt){if(ZIELN.q>.5&&!$('glas').hidden){/* altes Bild wegwischen, sonst bleibt das Fadenkreuz im Fernrohr stehen */const X=this.x2;X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,X.canvas.width,X.canvas.height);return}o0.call(this,dt)}}
 // ---------- Teile an der Waffe ----------
 const AUFM={
   holo:(B,R1)=>{B(-.017,-.02,-.03,.017,-.008,.035,'#25292d',.003);for(const s of[-1,1])B(s*.0205-.0025,-.012,-.006,s*.0205+.0025,.036,.016,'#2d3236',.002);B(-.023,.034,-.006,.023,.039,.016,'#2d3236',.002);B(-.012,-.012,.014,.012,-.002,.034,'#1b1e21',.002);R1([.017,-.012,.02],[.024,-.012,.02],.006,.006,'#4d555c')},
@@ -38,11 +38,10 @@ const AUFM={
   lauf:(B,R1)=>{R1([0,0,.15],[0,0,-.03],.0165,.0165,'#59636c',14);for(let i=0;i<5;i++)R1([0,0,.12-i*.028],[0,0,.112-i*.028],.0185,.0185,'#3f464e',14)},
   laser:(B,R1)=>{B(.012,-.016,-.045,.036,.008,.03,'#24282b',.004);B(.006,-.01,-.02,.014,.002,.01,'#3a4146',.001);R1([.024,-.004,-.045],[.024,-.004,-.05],.0065,.0065,'#ff2a1c',12);B(.0355,-.009,0,.0375,.001,.012,'#c23a2c',.001)},
   lampe:(B,R1)=>{R1([.024,-.006,.045],[.024,-.006,-.035],.0115,.0115,'#24282b',14);R1([.024,-.006,-.035],[.024,-.006,-.062],.0125,.0175,'#2f3539',16);R1([.024,-.006,-.062],[.024,-.006,-.0625],.0155,.0155,'#fff6d8',16);B(.006,-.012,-.015,.014,.002,.015,'#3a4146',.001)}};
-const AUFG={};function aufsG(x){if(!AUFG[x]){const N=new Netz();AUFM[x]((a,b,c,d,e,f,h,r=.003)=>rund(N,a,b,c,d,e,f,r,null,farb(h),2),(a,b,r0,r1,c,n=12)=>N.rohr(a,b,r0,r1,n,farb(c)));AUFG[x]=N.fertig()}return AUFG[x]}
-const strichT=()=>M3.holot||(M3.holot=(()=>{const c=cv(64,64),X=c.x;X.strokeStyle='#ff3a22';X.lineWidth=3;X.beginPath();X.arc(32,32,24,0,TAU);X.stroke();X.fillStyle='#ff4a30';X.beginPath();X.arc(32,32,3.4,0,TAU);X.fill();for(const[a,b]of[[32,2],[32,56],[2,32],[56,32]])X.fillRect(a-(b===32?0:1.5),b-(b===32?1.5:0),b===32?6:3,b===32?3:6);const t=texAus(c);t.magFilter=THREE.LinearFilter;return t})());
+const AUFG={};function aufsG(x){if(WAF.M['a.'+x])return WAF.netz('a.'+x);if(!AUFG[x]){const N=new Netz();AUFM[x]((a,b,c,d,e,f,h,r=.003)=>rund(N,a,b,c,d,e,f,r,null,farb(h),2),(a,b,r0,r1,c,n=12)=>N.rohr(a,b,r0,r1,n,farb(c)));AUFG[x]=N.fertig()}return AUFG[x]}
 // Wo sitzt der Aufsatz? Höhe der Visierlinie und Mündung stehen in SCHW
-function aufsAn(Wg,id,o){const w=SCHW[id];if(!w)return;for(const x of aufL(id)){if(!AUFM[x])continue;if(id==='gewehr'&&x==='visier')continue;const m=new THREE.Mesh(aufsG(x),M3.metallk||(M3.metallk=new THREE.MeshPhongMaterial({vertexColors:true,specular:new THREE.Color('#ffffff'),shininess:60}))),p=APLATZ[x];if(p==='v')m.position.set(0,w.s+.012,id==='pistole'?-.03:-.07);else if(p==='m')m.position.set(w.m[0],w.m[1],w.m[2]+.02);else m.position.set(0,w.m[1]-.012,w.m[2]*.62);if(x==='holo')m.scale.setScalar(1.45);Wg.add(m);
-   if(x==='holo'){const r=new THREE.Mesh(M3.feug||(M3.feug=new THREE.PlaneGeometry(1,1)),M3.holom||(M3.holom=new THREE.MeshBasicMaterial({map:strichT(),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})));r.scale.setScalar(.04);r.position.set(0,w.s+.034,m.position.z+.01);r.renderOrder=7;Wg.add(r)}
+function aufsAn(Wg,id,o){const w=SCHW[id];if(!w)return;for(const x of aufL(id)){if(!AUFM[x])continue;if(id==='gewehr'&&x==='visier')continue;const m=new THREE.Mesh(aufsG(x),WAF.stoff()),p=APLATZ[x];if(p==='v')m.position.set(0,w.s+.012,id==='pistole'?-.03:-.07);else if(p==='m')m.position.set(w.m[0],w.m[1],w.m[2]+.02);else m.position.set(0,w.m[1]-.012,w.m[2]*.62);if(x==='holo')m.scale.setScalar(1.45);Wg.add(m);
+   if(x==='holo')holoBau(Wg,o,m,w);
    if(p==='s')o[x]=m;if(x==='daempf'&&o.feu)o.feu.position.z-=.17}
   if(aufHat(id,'magazin')&&o.mag)o.mag.scale.y=1.4}
 {const s0=schussTeile;schussTeile=function(Wg,id,G){const o=s0(Wg,id,G);try{aufsAn(Wg,id,o)}catch(e){reportError(e)}return o}}

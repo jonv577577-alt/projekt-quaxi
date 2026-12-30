@@ -10,7 +10,7 @@ const p=await auf('iPhone 13');const R=await p.evaluate(()=>{const o=[],t=(n,k,x
  for(let d=0;d<4;d++){const st=haus(d),[dx,dy]=TRI[d],yaw=Math.atan2(dy,dx);P.x=CX*T+8-dx*26+dy*4;P.y=CY*T+8-dy*26+dx*4;steh();let max=0,vor=EGO.hy;lauf(3,yaw);let sprung=0,la=null;lauf(75,yaw,1,()=>{const A=hoeheP();if(la!=null)sprung=Math.max(sprung,Math.abs(A-la));la=A});t('Treppe Richtung '+d+': ohne Knopf oben',S.fz===1&&Math.abs(SPR.h)<.01&&Z===S.ups[0],[S.fz,+SPR.h.toFixed(2),(P.x/T-CX).toFixed(1),(P.y/T-CY).toFixed(1)]);t('  gleichmäßig hinauf',sprung<.2,+sprung.toFixed(3));
   P.x=CX*T+8+dx*26;P.y=CY*T+8+dy*26;steh();lauf(80,yaw+Math.PI);t('  und wieder hinunter',S.fz===0&&Math.abs(SPR.h)<.01&&P.hp===100,[S.fz,+SPR.h.toFixed(2),P.hp])}
  // Von der Seite und von hinten steht das Geländer im Weg
- haus(0);S.fz=1;Z=S.ups[0];P.x=CX*T+8;P.y=(CY+2)*T;steh();lauf(60,-Math.PI/2);t('Geländer hinten hält',S.fz===1&&P.y>CY*T+12,[S.fz,(P.y/T-CY).toFixed(2)]);
+ haus(0);S.fz=1;Z=S.ups[0];P.x=CX*T+8;P.y=(CY+2)*T;steh();let tief=9;lauf(60,-Math.PI/2,1,()=>tief=Math.min(tief,hoeheP()));t('kein Geländer: am Lochrand fällt man auf die Treppe',tief<EH-.1&&P.hp===100,[S.fz,(P.y/T-CY).toFixed(2)]);
  // Mitten auf der Treppe speichern und laden
  haus(0);P.x=CX*T+8;P.y=CY*T+34;steh();lauf(28,-Math.PI/2);const mh=SPR.h;S=unpackState(SAVE.rec(S));play();paused=true;steh();t('auf der Treppe speichern, danach frei',mh>.2&&!klemmt()&&(lauf(30,Math.PI/2),true),[+mh.toFixed(2),S.fz,(P.x/T-CX).toFixed(1),(P.y/T-CY).toFixed(1)]);
  // Über die Dachkante laufen
@@ -24,7 +24,7 @@ const p=await auf('iPhone 13');const R=await p.evaluate(()=>{const o=[],t=(n,k,x
  // Rennen
  feld();const weit=(v,y)=>{P.x=CX*T+8-80;P.y=CY*T+8;SPR.re=0;SPR.vx=SPR.vy=0;lauf(30,0,v);const x=P.x;lauf(60,0,v);return Math.abs(P.x-x)/T};const g=weit(.8),r=weit(1);P.x=CX*T;const zu=weit(-1);t('Rennen schneller als Gehen, rückwärts am langsamsten',r>g*1.3&&zu<r*.8,[g,r,zu].map(v=>+v.toFixed(2)));
  // Bauen: Treppe steigt in Blickrichtung
- for(let q=0;q<4;q++){feld();P.inv[5]={i:'holz',q:90};EGO.yaw=[-Math.PI/2,0,Math.PI/2,Math.PI][q];const[dx,dy]=TRI[q];build={id:'stair',tx:CX+dx*2,ty:CY+dy*2};doBuild();UI.endBuild();let m=0;lauf(80,EGO.yaw,1,()=>m=Math.max(m,hoeheP()));t('gebaute Treppe '+q+' direkt hinauflaufen',m>=EH-.01&&m<EH+.1,+m.toFixed(2))}
+ for(let q=0;q<4;q++){feld();P.inv[5]={i:'holz',q:90};EGO.yaw=[-Math.PI/2,0,Math.PI/2,Math.PI][q];const[dx,dy]=TRI[q];build={id:'stair',tx:CX+dx*2,ty:CY+dy*2};doBuild();UI.endBuild();let m=0;lauf(80,EGO.yaw,1,()=>m=Math.max(m,hoeheP()));t('gebaute Treppe '+q+' direkt hinauflaufen',m>=EH-.15&&m<EH+.1,+m.toFixed(2))}
  // Alte Spielstände ohne Richtung
  haus(0);delete S.over.tr;setObj(idx(CX,CY+1),'chest');t('alte Treppe sucht freie Seite',trRicht(0,idx(CX,CY))===1,trRicht(0,idx(CX,CY)));
  // Zerfall

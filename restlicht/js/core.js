@@ -220,7 +220,7 @@ ob('beetxr',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet'});
 ob('pritsche',{n:'Pritsche',so:1,inn:2,hp:140,bd:{holz:12,stoff:8},st:1,use:'leute',d:'Schlafplatz für einen Überlebenden. Wer hier wohnt, arbeitet für deine Basis.'});
 const BGRUPPEN=[['Leben und Herstellen',['fire','herd','bench','ofen','bench2','bench3','chest','bed','bed2','tonne','beet','stall']],['Überlebende',['pritsche']],['Haus',['wall1','wall2','wall3','fenster','stair','floor']],['Möbel und Deko',['tisch','stuhl','sofa','regal','teppr','teppb','topf','kerze','kamin','troph','radio']],['Draußen',['kweg','zaunh','blumb','laternb','brunnenb']],['Türen',['door','btuer','gtor','stuer']],['Verteidigung',['torch','spike','mine','turret']],['Strom',['akku','windrad','solar','lampe','ezaun','spule']],['Floß und Meer',['floss','segel','netz','destille']]];
 const BUILDS=BGRUPPEN.flatMap(g=>g[1]);
-const FLOOR={id:'floor',n:'Fundament',bd:{holz:2},d:'Boden aus Holz. Oben trägt er die nächste Etage und braucht Wände oder eine Treppe in der Nähe. Im flachen Wasser steht er auf Pfählen, vom Ufer aus bis 6 Felder weit (5 Holz je Feld). Am Floß vergrößert er dein Floß.'};
+const FLOOR={id:'floor',n:'Fundament',bd:{holz:2},d:'Boden aus Holz. Oben braucht er Wände oder eine Treppe in der Nähe. Im flachen Wasser steht er auf Pfählen, vom Ufer aus bis 6 Felder weit (5 Holz je Feld). Am Floß vergrößert er dein Floß.'};
 
 const LOOT={
   fest:[4,6,[['hqm',6,12,4],['fern8',1,1,.5],['laser',1,1,.6],['leg',1,2,4],['metall',14,26,5],['schrott',18,34,5],['kugel',20,40,4],['teile',4,8,4],['pulver',6,12,3],['titan',3,7,3],['gold',3,7,3],['medkit',1,3,3],['granate',2,4,2.5],['spreng',1,1,1.6],['karab',1,1,.8],['mp',1,1,.8],['gewehr',1,1,.8],['platten',1,1,.8],['donner',1,1,.35],['visier',1,1,.8],['lauf',1,1,.7],['schnell',1,1,.7],['daempf',1,1,.7],['glut',1,1,.3]]],
@@ -290,7 +290,7 @@ ob('bag',{n:'Dein Rucksack',box:'grave',flat:0,lt:[30,'#ffd98a']});
 ob('wall3',{n:'Stahlwand',so:1,wall:1,hp:3200,bd:{metall:5,stein:4},st:1,d:'Hält selbst Brecher lange auf.'});
 ob('turret',{n:'Geschützturm',so:1,inn:3,hp:220,bd:{schrott:24,holz:10,pulver:4},st:1,box:'own',tur:1,d:'Lege Kugeln hinein. Schießt von selbst, auch über deine Wände.'});
 ob('drop',{n:'Abwurf',so:1,inn:1,box:'air',lt:[60,'#ff6a4a'],pulse:1});
-ob('stair',{n:'Treppe',so:1,inn:1,hp:700,bd:{holz:16},st:1,use:'up',d:'Führt eine Etage höher. Oben baust du mit Holzboden und Wänden weiter, bis zu drei Stockwerke.'});
+ob('stair',{n:'Treppe',so:1,inn:1,hp:700,bd:{holz:16},st:1,use:'up',d:'Führt eine Etage höher. Decken setzt du selbst, bis zu drei Stockwerke.'});
 ob('stairo',{n:'Treppe nach unten',so:1,inn:2,hp:700,st:1,use:'down'});
 ob('bed2',{n:'Bett',so:1,inn:2,hp:140,bd:{holz:16,stoff:12,leder:2},st:1,use:'bed',d:'Überspringt die ganze Nacht, wenn dein Haus rundum zu ist. Nicht beim Blutmond.'});
 // Meer und Inseln
