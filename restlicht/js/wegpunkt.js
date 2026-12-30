@@ -1,4 +1,4 @@
-// Restlicht: eigene Wegpunkte wie in Rust. Im Spielbild stehen nur noch sie im Kompass; Zuhause, Orte und Ereignisse zeigt allein die Karte.
+// Restlicht: eigene Wegpunkte. Im Spielbild stehen nur noch sie im Kompass; Zuhause, Orte und Ereignisse zeigt allein die Karte.
 'use strict';
 const WPF=['#ffcf5a','#6fc3ff','#8fe07a','#ff8f6a','#d79bf0'],WPMAX=5;
 const wpL=()=>{const l=S&&S.wp;return Array.isArray(l)?l.filter(w=>w&&Number.isFinite(w.x)&&Number.isFinite(w.y)):[]};

@@ -1,4 +1,4 @@
-// Restlicht: Rückstoß wie in Rust. Jede Waffe hat ihr festes Muster: Der Blick wandert beim Dauerfeuer wirklich weg, Gegenziehen hält ihn.
+// Restlicht: Rückstoß. Jede Waffe hat ihr festes Muster: Der Blick wandert beim Dauerfeuer wirklich weg, Gegenziehen hält ihn.
 // h hoch je Schuss, m Muster zur Seite (Bogenmaß mal 100), z wie viel danach von selbst zurückkommt
 'use strict';
 const RSTM={karab:{h:.0165,m:[0,.4,.7,.6,-.3,-1,-1.4,-1.2,-.5,.6,1.3,1.5,1.1,.2,-.8,-1.3,-.9,0,.7,1],z:.45},mp:{h:.0085,m:[.2,-.4,.6,.7,-.2,-.8,-.6,.3,.8,.5,-.5,-.7],z:.5},pistole:{h:.026,m:[.3,-.5,.6,-.2],z:.8},gewehr:{h:.055,m:[.6,-.6],z:.85},donner:{h:.07,m:[1,-1.2],z:.85},werfer:{h:.05,m:[.4,-.4],z:.85},bogen:{h:.004,m:[0],z:1}};

@@ -4,7 +4,7 @@
 const IDB={holz:1,stein:1,stoff:1};
 const kenntS=c=>Object.keys(c).every(k=>IDB[k]||S.fund&&S.fund[k]||cnt(k)>0);
 const zielK=t=>{const h=S.tp?null:hilfe();return h&&h.t===t?h.k:null};
-const kenntR=r=>!!S.tp||S.fund&&!!S.fund[r.o]||zielK('craft')===r.o||(r.bp&&!gelernt(r)?!!(station(3)||S.st.built.bench2||S.fund&&S.fund.teile):kenntS(r.c));
+const kenntR=r=>!!S.tp||S.fund&&!!S.fund[r.o]||zielK('craft')===r.o||(r.bp&&!gelernt(r)?r.frei?kenntS(r.c):!!(station(3)||S.st.built.bench2||S.fund&&S.fund.teile):kenntS(r.c));
 // Schönes und Seefahrt kommen erst nach dem ersten eigenen Bett oder der ersten Tür
 let IDSP=null;
 const spaetB=k=>{IDSP=IDSP||new Set(BGRUPPEN.filter(g=>['Möbel und Deko','Draußen','Floß und Meer'].includes(g[0])).flatMap(g=>g[1]).concat('palis','palist','paltor','stachb','luke','halbw','halbs'));return IDSP.has(k)&&!(S.st.built.bed||S.st.built.bed2||S.st.built.door)&&S.q<6};

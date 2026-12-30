@@ -2,9 +2,9 @@
 // S.raz={d,st:'warn'|'on',n,tot,w,a,x,y,g:[Gestohlenes]} · S.vst={i,w} Versteck · S.razN nächster Tag
 'use strict';
 const RFM=new Map;let razT=0,razWeg=0,razNix=0;
-const EIGENE=['chest','bench','bench2','ofen','ofena','bed','bed2','akku','turret','spule'];
+const EIGENE=['chest','bench','bench2','bench3','ofen','ofena','bed','bed2','akku','turret','spule'];
 // Mitte der Basis: das eigene Bauteil mit den meisten Wänden im Umkreis
-function basis(){const z=S.over,w=[],k=[];if(S.wo)return null;for(const i of besL(z)){const o=O[z.o[i]];if(!o||!o.st)continue;if(o.wall||o.offen)w.push(i);else if(EIGENE.includes(o.id))k.push(i)}let b=null,bn=7;for(const i of k){let n=0;for(const j of w)if(Math.abs(j%z.w-i%z.w)<9&&Math.abs((j/z.w|0)-(i/z.w|0))<9)n++;if(n>bn){bn=n;b=i}}return b==null?null:{x:b%z.w,y:b/z.w|0,n:bn}}
+function basis(){const z=S.over,w=[],k=[];if(S.wo)return null;for(const i of besL(z)){const o=O[z.o[i]];if(!o||!o.st||fbEig(i,z))continue;if(o.wall||o.offen)w.push(i);else if(EIGENE.includes(o.id))k.push(i)}let b=null,bn=7;for(const i of k){let n=0;for(const j of w)if(Math.abs(j%z.w-i%z.w)<9&&Math.abs((j/z.w|0)-(i/z.w|0))<9)n++;if(n>bn){bn=n;b=i}}return b==null?null:{x:b%z.w,y:b/z.w|0,n:bn}}
 const kisten=()=>{const r=S.raz,z=S.over,l=[];for(const k in z.box){const i=+k,o=O[z.o[i]];if(o&&o.st&&o.box==='own'&&z.box[k].length&&hyp(i%z.w-r.x,(i/z.w|0)-r.y)<13)l.push(i)}return l};
 const naechster=d=>{d+=3;while(d%5===0)d++;return d};
 function raubTakt(dt){const r=S.raz;versteckTakt(dt);

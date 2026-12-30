@@ -66,9 +66,9 @@ diff -ruN '--exclude=symbole.webp' n/restlicht/js/bauen.js n101/restlicht/js/bau
  // ---------- Zeichnen ----------
 diff -ruN '--exclude=symbole.webp' n/restlicht/js/bauteile.js n101/restlicht/js/bauteile.js
 --- n/restlicht/js/bauteile.js	1970-01-01 00:00:00.000000000 +0000
-+++ n101/restlicht/js/bauteile.js	2026-12-29 23:30:00.800329998 +0000
++++ n101/restlicht/js/bauteile.js	2026-12-30 00:17:22.564426120 +0000
 @@ -0,0 +1,45 @@
-+// Restlicht: weitere Bauteile wie in Rust. Wandrahmen, Gitterwand, Panzerglas, Fenstergitter, Schießscharte und Fensterläden.
++// Restlicht: weitere Bauteile. Wandrahmen, Gitterwand, Panzerglas, Fenstergitter, Schießscharte und Fensterläden.
 +'use strict';
 +ob('rahmen',{n:'Wandrahmen',hp:500,wall:1,bd:{holz:7},st:1,d:'Offener Durchgang. Setze ein Garagentor, eine Tür, ein Gitter oder Panzerglas hinein.'});
 +ob('gittw',{n:'Gitterwand',so:1,wall:1,win:1,hp:900,bd:{metall:5,holz:2},st:1,d:'Du siehst und schießt hindurch, aber niemand kommt durch.'});
@@ -136,9 +136,9 @@ diff -ruN '--exclude=symbole.webp' n/restlicht/js/core.js n101/restlicht/js/core
  // Meer und Inseln
 diff -ruN '--exclude=symbole.webp' n/restlicht/js/decke.js n101/restlicht/js/decke.js
 --- n/restlicht/js/decke.js	1970-01-01 00:00:00.000000000 +0000
-+++ n101/restlicht/js/decke.js	2026-12-29 23:56:58.747563371 +0000
++++ n101/restlicht/js/decke.js	2026-12-30 00:17:22.620736642 +0000
 @@ -0,0 +1,49 @@
-+// Restlicht: Decke und Dach wie in Rust. Nichts entsteht mehr von selbst: Eine Treppe ist nur eine Treppe, und über einem Raum liegt erst dann etwas, wenn man es baut.
++// Restlicht: Decke und Dach. Nichts entsteht mehr von selbst: Eine Treppe ist nur eine Treppe, und über einem Raum liegt erst dann etwas, wenn man es baut.
 +// Decke: Boden der Etage darüber (ups[f].g). Dach: z.da[Feld]=1 auf der Ebene darunter. Häuser aus der Zeit davor behalten ihr Dach, es wird einmal in Bauteile umgeschrieben (S.dachv).
 +'use strict';
 +ob('decke',{n:'Decke',hp:300,bd:{holz:2},st:1,flat:1,d:'Liegt oben auf den Wänden und ist zugleich der Boden der nächsten Etage. Schau nach oben und setze sie.'});
@@ -416,8 +416,8 @@ diff -ruN '--exclude=symbole.webp' n/restlicht/js/steg.js n101/restlicht/js/steg
 +  const am=(a,b)=>[[1,0],[-1,0],[0,1],[0,-1]].some(([c,d])=>inZ(a+c,b+d)&&Z.g[idx(a+c,b+d)]===G.WOOD),frei=q&&q.ok&&q.steg&&!am(f[0],f[1]);/* Frei auf dem Wasser: Liegt ein Anschluss auf der Blicklinie, gewinnt er */if(!q||!q.ok||frei){const x0=P.x/T,y0=P.y/T,dx=f[0]+.5-x0,dy=f[1]+.5-y0,l=hyp(dx,dy);for(let s=.2;s<l;s+=.2){const a=Math.floor(x0+dx/l*s),b=Math.floor(y0+dy/l*s);if(!inZ(a,b))break;const k=Z.g[idx(a,b)];if(k!==G.WATER&&k!==G.VOID)continue;const r=pruef(a,b);if(r&&r.ok&&(!frei||am(a,b))){e=[a,b];break}}}
    this.fv=v;this.fvz=REN.t+.3;return this.ff=e}}
 diff -ruN '--exclude=symbole.webp' n/restlicht/js/stufen.js n101/restlicht/js/stufen.js
---- n/restlicht/js/stufen.js	2026-12-24 23:44:46.094034281 +0000
-+++ n101/restlicht/js/stufen.js	2026-12-29 23:47:58.188769157 +0000
+--- n/restlicht/js/stufen.js	2026-12-30 00:17:22.431507059 +0000
++++ n101/restlicht/js/stufen.js	2026-12-30 00:17:22.908552004 +0000
 @@ -36,7 +36,7 @@
  {const b0=gartenBilder;gartenBilder=function(){b0();const s=SP.wall3[0],c=cv(s.width,s.height);c.x.drawImage(s,0,0);c.x.globalCompositeOperation='source-atop';c.x.fillStyle='rgba(28,40,54,.42)';c.x.fillRect(0,0,s.width,s.height);SP.wall4=[c]}}
  // ---------- Hammer: jede höhere Stufe direkt wählen, ein Teil oder die ganze Etage ----------
@@ -436,9 +436,9 @@ diff -ruN '--exclude=symbole.webp' n/restlicht/js/symbole.js n101/restlicht/js/s
 +const SYMB='hqm,c4,rakete,sprmun,raketw,holz,stein,schrott,stoff,leder,pulver,beere,pilz,fleisch,braten,suppe,dose,wasser,flasche,verband,medkit,brocken,fackel,axt,eaxt,hacke,ehacke,keule,speer,machete,glut,bogen,pistole,donner,pfeil,kugel,weste,panzer,waechter,wolfm,gewehr,mp,blutaxt,ruck,karte,kern,kokos,fisch,bfisch,fell,titan,obsidian,linse,frostk,glutherz,angel,harpune,taxt,thacke,obsk,asche,mantel,titanp,leucht,omel,maisb,honigb,beerb,fischs,jagdt,nachtt,pfannk,bergp,wintt,kokosf,festm,allerl,kamille,minze,mondb,muschel,bmuschel,perle,salbe,msud,muscht,kraeutp,zahn,kralle,wolfk,perlk,baerk,goldk,mondk,windk,gangel,schirm,halsband,hweste,nglas,tklinge,tkrone,tpanz,r_kraft,r_haut,r_lauf,r_blut,r_hast,r_funke,r_licht,r_glueck,rohw,tee,mais,gmais,erz,metall,spreng,jod,karab,schutz,platten,teile,holo,fern8,laser,lampe,magazin,bremse,visier,lauf,schnell,daempf,leg,wfell,wmantel,tarn,regen,muetze,fellm,bauh,mhelm,jeans,lederh,kampfh,turnsch,stiefel,kampfst,schiene,kohle,gold,kristall,stirn,stachel,huhn,ei,spiegel,saat,weizen,brot,kuchen,molo,granate,krach,adren,serum,benzin,sattel,bfell,baerm,honig,skarte,werfer,schloss_key,schloss_code,schloss_zu,b_fire,b_herd,b_bench,b_ofen,b_bench2,b_bench3,b_chest,b_bed,b_bed2,b_tonne,b_beet,b_stall,b_pritsche,b_wall1,b_wall2,b_wall3,b_wall4,b_fenster,b_stair,b_stairl,b_stairj,b_stairu,b_stairw,b_floor,b_decke,b_dachs,b_gittb,b_tisch,b_stuhl,b_sofa,b_regal,b_teppr,b_teppb,b_topf,b_kerze,b_kamin,b_troph,b_radio,b_kweg,b_zaunh,b_blumb,b_laternb,b_brunnenb,b_door,b_btuer,b_gtor,b_stuer,b_torch,b_spike,b_mine,b_turret,b_akku,b_windrad,b_solar,b_lampe,b_ezaun,b_spule,b_floss,b_segel,b_netz,b_destille,b_wschr,b_wleiter,b_seilm,b_palis,b_palist,b_paltor,b_stachb,b_luke,b_halbw,b_halbs,b_rahmen,b_gittw,b_glasw,b_gittf,b_fscha,b_flade,hund,hundw';
 diff -ruN '--exclude=symbole.webp' n/restlicht/js/treppen.js n101/restlicht/js/treppen.js
 --- n/restlicht/js/treppen.js	1970-01-01 00:00:00.000000000 +0000
-+++ n101/restlicht/js/treppen.js	2026-12-29 23:50:58.423836220 +0000
++++ n101/restlicht/js/treppen.js	2026-12-30 00:17:22.933428341 +0000
 @@ -0,0 +1,52 @@
-+// Restlicht: Treppenformen wie in Rust. L-Treppe (rechts und links), U-Treppe und Wendeltreppe, jede auf einem einzigen Feld.
++// Restlicht: Treppenformen. L-Treppe (rechts und links), U-Treppe und Wendeltreppe, jede auf einem einzigen Feld.
 +// Im Spielstand steht immer die gewöhnliche Treppe 'stair'; z.ts[Feld] merkt sich die Form (fehlt: gerade). Ausbau, Zerfall und Tragwerk gelten dadurch von allein.
 +'use strict';
 +// p: Drehpunkt, R: Bahn, W: Weg in Grad, f: Startwinkel, s: gespiegelt, aus: Ausstieg gegenüber der Blickrichtung (Vierteldrehungen). Angaben in Bildpunkten, 16 = 1 Feld.

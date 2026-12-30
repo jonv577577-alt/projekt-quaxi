@@ -6,7 +6,7 @@ const ERF=[
  ['nacht','stirn','Durchgehalten','Nächte überlebt',()=>ZA('dawn'),[3,10,30]],
  ['kiste','schrott','Plünderer','Kisten durchsucht',()=>ZA('box'),[10,60,200]],
  ['holz','holz','Holzfäller','Holz geschlagen',()=>ZA('wood'),[100,800,3000]],
- ['bau','stein','Baumeister','Wände gebaut',()=>['wall1','wall2','wall3'].reduce((a,k)=>a+((S.st.built||{})[k]||0),0),[10,40,120]],
+ ['bau','stein','Baumeister','Wände gebaut',()=>['wall1','wall2','wall3','wall4'].reduce((a,k)=>a+((S.st.built||{})[k]||0),0),[10,40,120]],
  ['blut','medkit','Blutmond','Blutmonde überstanden',()=>ZA('moon'),[1,3,8]],
  ['kol','fleisch','Riesentöter','Kolosse besiegt',()=>ZA('kol'),[1,3,8]],
  ['panz','werfer','Panzerknacker','Spähpanzer zerstört',()=>ZA('panz'),[1,3,8]],

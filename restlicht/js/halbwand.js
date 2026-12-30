@@ -1,4 +1,4 @@
-// Restlicht: Halbe Wand wie in Rust. Hüfthohe Brüstung für Dach und Hof: Man schießt darüber, Gegner müssen sie einreißen.
+// Restlicht: Halbe Wand. Hüfthohe Brüstung für Dach und Hof: Man schießt darüber, Gegner müssen sie einreißen.
 'use strict';
 const HWH=.96;
 ob('halbw',{n:'Halbe Holzwand',so:1,inn:1,hp:240,bd:{holz:3},st:1,brst:1,d:'Hüfthoch. Auf dem Dach oder im Hof schießt du darüber und bist halb geschützt.'});

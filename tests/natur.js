@@ -1,5 +1,5 @@
 // Natur: Kräuter, Strandgut, Stämme, kleine Tiere. Alte Karten bekommen sie dazu, ohne dass Gebautes berührt oder ein Weg versperrt wird.
-const {chromium,devices}=require('playwright'),srv=require('./srv'),PO=8931,OUT=process.env.OUT||'/tmp/';
+const {chromium,devices}=require('playwright'),srv=require('./srv'),PO=8976,OUT=process.env.OUT||'/tmp/';
 (async()=>{const s=srv(PO),b=await chromium.launch();let err=0;const auf=async q=>{const c=await b.newContext({...devices['iPhone 13'+(q?' landscape':'')],deviceScaleFactor:2,serviceWorkers:'block'});const p=await c.newPage();p.on('pageerror',e=>{if(err++<4)console.log('BAD FEHLER',e.stack.slice(0,600))});await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.click('#go');await p.evaluate(()=>{window.NAT=['kamp','minzp','mondp','farn','schilf','stamm','muschp','treibh'];spawner=()=>{};
  window.neu=(s=4242)=>{dead=false;S=newState(s);S.t=4.42;S.we={mN:9,hD:9,wD:9};S.qv=15;S.q=Q.length-1;play();paused=true;S.bew=1;P.hp=100;P.food=P.water=90;E=[]};
  window.zahl=()=>{const m={};for(const v of S.over.o){const o=O[v];if(o&&NAT.includes(o.id))m[o.id]=(m[o.id]||0)+1}return m};

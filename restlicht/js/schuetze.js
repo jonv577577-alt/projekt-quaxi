@@ -1,4 +1,4 @@
-// Restlicht: Schusswaffen und Granaten wie in Rust. Was du in der Hand hast, bleibt in der Hand:
+// Restlicht: Schusswaffen und Granaten. Was du in der Hand hast, bleibt in der Hand:
 // Eine Schusswaffe schießt oder lädt nach, sie schlägt nie heimlich mit Axt oder Machete zu. Granaten fliegen immer dorthin, wohin du schaust.
 'use strict';
 const GRA={L:[],an:0,z:0,V:15,G:13,

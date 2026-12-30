@@ -10,11 +10,11 @@ function dachRaeume(){DR_=[];if(S.in||S.wo||!S.over)return;const W=S.over.w;
         for(let n=0;n<q.length&&ok;n++){const j=q[n],x=j%W;if(q.length>150||x<2||x>W-3||j<W*2||j>=z.o.length-W*2||z.g[j]===G.VOID||z.g[j]===G.WATER||f===0&&RD.has(j)){ok=0;break}const o=O[z.o[j]];if(o&&(o.id==='windrad'||o.id==='solar'||o.big&&!o.st)){ok=0;break}
           for(const d of[1,-1,W,-W]){const k=j+d;if(reg.has(k)||dZu(O[z.o[k]]))continue;reg.add(k);q.push(k)}}
         for(const j of reg)seen.add(j);if(!ok||reg.size<2)continue;
-        const all=new Set(reg);let eigen=0,w=[0,0,0];for(const j of reg)for(const d of[1,-1,W,-W,W+1,W-1,-W+1,-W-1]){const o=O[z.o[j+d]];if(!reg.has(j+d)&&dZu(o)&&!all.has(j+d)){all.add(j+d);if(o.st)eigen++;w[o.id==='wall3'||o.id==='stuer'?2:o.id==='wall2'||o.id==='fenster'||o.id==='gtor'?1:0]++}}
+        const all=new Set(reg);let eigen=0,w=[0,0,0,0];for(const j of reg)for(const d of[1,-1,W,-W,W+1,W-1,-W+1,-W-1]){const o=O[z.o[j+d]];if(!reg.has(j+d)&&dZu(o)&&!all.has(j+d)){all.add(j+d);if(o.st)eigen++;w[wandRang(z,j+d,o)]++}}
         if(eigen<all.size-reg.size)continue;
         const T_=[...all].filter(j=>!oben||oben.g[j]===G.VOID);if(T_.length<all.size*.6)continue;
         let x0=1e9,x1=0,y0=1e9,y1=0;for(const j of T_){const x=j%W,y=j/W|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
-        const art=w[2]>w[1]&&w[2]>w[0]?2:w[1]>w[0]?1:0,feu=[...reg].find(j=>['fire','kamin','herd','ofen','ofena'].includes(O[z.o[j]]?.id));
+        const m_=Math.max(...w),art=m_===w[0]?0:m_===w[1]?1:m_===w[2]?2:4,feu=[...reg].find(j=>['fire','kamin','herd','ofen','ofena'].includes(O[z.o[j]]?.id));
         DR_.push({f,s,reg,all,T:new Set(T_),x0,x1,y0,y1,art,feu,a:dachA.get(f+':'+Math.min(...reg))??1,k:f+':'+Math.min(...reg),key:art+'|'+(x1-x0)+'|'+(feu!=null?feu%W-x0+','+((feu/W|0)-y0):'')+'|'+T_.map(j=>((j/W|0)-y0)*64+j%W-x0).sort((a,b)=>a-b).join()})}}}}
 const dachA=new Map();
 function dachTakt(dt){if((drT-=dt)<=0){drT=1.2;dachRaeume()}
@@ -27,13 +27,13 @@ function dachTakt(dt){if((drT-=dt)<=0){drT=1.2;dachRaeume()}
     // Rauch aus dem Schornstein, wenn drinnen Feuer brennt
     if(r.a>.5&&r.feu!=null&&O[zone(r.f).o[r.feu]]?.id!=='ofen'&&Math.random()<dt*5)FX.push({x:r.feu%S.over.w*T+9+Math.random()*3,y:(r.feu/S.over.w|0)*T-34-20*(r.f-S.fz),vx:5+Math.random()*7,vy:-16,c:['#8a8784','#a9a6a2','#6d6a69'][Math.random()*3|0],l:2,z:3,sm:1})}
   if(dachA.size>60)dachA.clear()}
-const DFARB=[[[158,82,56],[126,62,44]],[[92,104,122],[70,80,98]],[[124,138,150],[96,109,122]]];
+const DFARB=[[[158,82,56],[126,62,44]],[[92,104,122],[70,80,98]],[[124,138,150],[96,109,122]],[[124,138,150],[96,109,122]],[[70,82,94],[50,60,70]]];
 // Ein Dach je Grundriss: Satteldach, das zur Mitte hin ansteigt
 function dachBild(r){let c=DACHB.get(r.key);if(c)return c;const w=(r.x1-r.x0+1)*16+4,H=24,h=(r.y1-r.y0+1)*16+H+8;c=cv(w,h);const W=S.over.w,has=(x,y)=>r.T.has(y*W+x),[A,B]=DFARB[r.art];
   const px=(x,y,C,m)=>{if(x<0||y<0||x>=w||y>=h)return;const k=(y*w+x)*4,q=im.data;q[k]=C[0]*m;q[k+1]=C[1]*m;q[k+2]=C[2]*m;q[k+3]=255},im=c.x.createImageData(w,h),sh=[];
   for(let x=r.x0;x<=r.x1;x++)for(let y=r.y0;y<=r.y1;y++){if(!has(x,y)||has(x,y-1))continue;let b=y;while(has(x,b+1))b++;const n=(b-y+1)*16,mitte=n/2,st=Math.min(16,mitte*.5),li=!has(x-1,y)&&!has(x-1,b),re=!has(x+1,y)&&!has(x+1,b),X0=(x-r.x0)*16+2,Y0=(y-r.y0)*16+H;
-    let vor=-99;for(let q=0;q<=n+1;q++){const u=q<mitte?q/mitte:(n-q)/mitte,yy=Math.round(Y0+q-st*Math.max(0,u));if(q<mitte&&q>0&&yy===vor)continue;const von=vor<0?yy:Math.min(vor+1,yy);for(let Y=von;Y<=yy;Y++)for(let k=li?-2:0;k<(re?18:16);k++){const gx=(x-r.x0)*16+k+32,reihe=r.art===2?0:(q/5|0),nord=q<mitte,C=nord?A:B;let m;
-        if(r.art===2){const s=((gx%5)+5)%5;m=s===0?.72:s===1?1.2:1;if(q%22===3)m*=.8;if(hash(gx>>2,q>>3,5)>.93)m*=.84}
+    let vor=-99;for(let q=0;q<=n+1;q++){const u=q<mitte?q/mitte:(n-q)/mitte,yy=Math.round(Y0+q-st*Math.max(0,u));if(q<mitte&&q>0&&yy===vor)continue;const von=vor<0?yy:Math.min(vor+1,yy);for(let Y=von;Y<=yy;Y++)for(let k=li?-2:0;k<(re?18:16);k++){const gx=(x-r.x0)*16+k+32,reihe=r.art>1?0:(q/5|0),nord=q<mitte,C=nord?A:B;let m;
+        if(r.art>1){const s=((gx%5)+5)%5;m=s===0?.72:s===1?1.2:1;if(q%22===3)m*=.8;if(hash(gx>>2,q>>3,5)>.93)m*=.84}
         else{const br=r.art===1?7:8,v=(gx+(reihe%2)*(br>>1))%br,t=q%5;m=(t===4?.62:v===0?.7:t===0?1.2:1)*(.88+hash((gx+(reihe%2)*(br>>1))/br|0,reihe,9)*.24)}
         m*=nord?1.12:1;if(k<0||k>15)m*=.62;px(X0+k,Y,C,m)}vor=yy}
     // First, Traufe und Schatten darunter

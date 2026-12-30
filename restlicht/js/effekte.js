@@ -13,7 +13,7 @@ function brocken(x,y,cs,n,sp,o={}){if(REN.spar)n=n>>1;for(let k=0;k<n&&BR.length
 const ring=(x,y,r,l,c)=>RI.push({x,y,r,l,l0:l,c});
 // ---------- Stoffe ----------
 const STOFFE={holz:{s:'#b7a083',b:['#ad7f52','#7d5535','#c99b66']},stein:{s:'#a3a198',b:['#848a92','#535862','#a8b1bb']},stahl:{s:'#a7a9aa',b:['#a8b1bb','#5d6570','#d5dce2']},stoff:{s:'#b5ab98',b:['#b9a184','#8a6a4c']},rost:{s:'#a08a76',b:['#8a5a3a','#5d6570','#c98443']},laub:{s:'#8f9a68',b:['#50773a','#3d6031','#6d9447']},eis:{s:'#d6e6ec',b:['#bfe0ea','#8fc4d8','#f2fbff']},glut:{s:'#57504f',b:['#2c2830','#4a4450','#ff8a3a']}};
-function stoffVon(o){const c=o.bd||{},id=o.id;if(id==='wall3'||id==='stuer'||c.metall)return'stahl';if(id==='wall2'||id==='kweg'||id==='ofen'||id==='herd'||(c.stein||0)>(c.holz||0))return'stein';if(c.schrott)return'rost';if(o.st)return'holz';if(id==='eisblock')return'eis';if(id==='obsid')return'glut';if(['car','barrel','ore','server','wgesch','fturm'].includes(id))return'rost';return o.tl==='axe'?'holz':o.tl==='pick'?'stein':'stoff'}
+function stoffVon(o){const c=o.bd||{},id=o.id;if(id==='wall3'||id==='stuer'||c.metall||c.hqm)return'stahl';if(id==='wall2'||id==='kweg'||id==='ofen'||id==='herd'||(c.stein||0)>(c.holz||0))return'stein';if(c.schrott)return'rost';if(o.st)return'holz';if(id==='eisblock')return'eis';if(id==='obsid')return'glut';if(['car','barrel','ore','server','wgesch','fturm'].includes(id))return'rost';return o.tl==='axe'?'holz':o.tl==='pick'?'stein':'stoff'}
 const feldOrt=i=>[(i%Z.w)*T+8,(i/Z.w|0)*T+8];
 // ---------- Bauen ----------
 function aufstell(i,id,n){const o=O[OID[id]]||{id,st:1,bd:FLOOR.bd};SETZ.set(i,{z:Z,t:REN.t+(n||0)*.035,s:stoffVon(o),f:o.flat||o.tepp||id==='floor',e:n||0})}

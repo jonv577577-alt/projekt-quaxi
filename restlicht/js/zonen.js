@@ -1,4 +1,4 @@
-// Restlicht: Trefferzonen wie in Rust. In der Ego-Ansicht zählt, wohin das Fadenkreuz zeigt: Kopf, Körper, Beine oder vorbei.
+// Restlicht: Trefferzonen. In der Ego-Ansicht zählt, wohin das Fadenkreuz zeigt: Kopf, Körper, Beine oder vorbei.
 // Eigene Schüsse tragen Augenhöhe (ey) und Steigung (tn). ZON.von liefert 0 vorbei, 1 Beine, 2 Körper, 3 Kopf.
 'use strict';
 const ZON={

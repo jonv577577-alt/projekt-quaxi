@@ -1,7 +1,7 @@
 // Restlicht: Bauen mit dem Finger. Tippen setzt ein Teil, Ziehen eine Reihe oder ein ganzes Rechteck. Der Stick hat dabei seinen festen Platz.
 'use strict';
-const REIHE=new Set(['wall1','wall2','wall3','fenster','floor','spike','ezaun','zaunh','kweg','teppr','teppb','torch','mine','blumb']),BWEIT=128;
-const BSTR=['wall1','door','floor','fenster','stair','wall2','wall3','btuer','gtor','stuer'];
+const REIHE=new Set(['wall1','wall2','wall3','wall4','fenster','floor','spike','ezaun','zaunh','kweg','teppr','teppb','torch','mine','blumb']),BWEIT=128;
+const BSTR=['wall1','door','floor','fenster','stair','wall2','wall3','wall4','btuer','gtor','stuer'];
 let bau=null,bForm=0,RUECK=[],POP=[];
 const bKost=id=>id==='x'?null:id==='floor'?FLOOR.bd:O[OID[id]].bd;
 // Holzboden auf dem Wasser vergrößert das Floß und kostet mehr
@@ -37,7 +37,7 @@ function malPlan(X,ox,oy){if(!build){REN.g=null;return}const t=REN.t,id=build.id
   else if(!REN.fin||build.tx!=null){const g=ghost();REN.g=g;if(g)zeig({x:g.x,y:g.y,g},g.ok,.6)}}
 function malPop(X,ox,oy){if(!POP.length)return;POP=POP.filter(p=>REN.t-p.t<.32&&p.t-REN.t<2);for(const p of POP){const q=(REN.t-p.t)/.3;if(q<0||q>1||p.z!==(S.fz||0))continue;const r=8+q*7|0,x=p.x-ox|0,y=p.y-oy|0;X.globalAlpha=1-q;X.strokeStyle=p.b?'#ff9a70':'#fff0b8';X.lineWidth=q<.4?2:1;X.strokeRect(x-r+.5,y-r+.5,r*2-1,r*2-1);X.globalAlpha=1}}
 // ---------- Leiste ----------
-function bauLeiste(){const e=$('ble'),L=[...new Set([...BSTR,...BUILDS])].filter(k=>(k==='floor'||OID[k])&&(S.in===2?k==='torch':kenntB(k)));const v=build.id+L.map(k=>k+(can(bKost(k))?1:0)).join();if(e.v!==v){const neu=e.b!==build.id;e.v=v;e.b=build.id;const sx=e.scrollLeft;e.innerHTML=L.map(k=>`<button data-b="${k}" class="${build.id===k?'on':''}${can(bKost(k))?'':' off'}" aria-label="${k==='floor'?FLOOR.n:O[OID[k]].n}">${pic('b_'+k)}</button>`).join('');e.scrollLeft=sx;if(neu){const b=e.querySelector('.on');if(b)e.scrollLeft=clamp(sx,b.offsetLeft+b.offsetWidth-e.clientWidth+30,b.offsetLeft-30)}}
+function bauLeiste(){const e=$('ble'),L=[...new Set([...BSTR,...BUILDS])].filter(k=>(k==='floor'||OID[k])&&(S.in===2?k==='torch':kenntB(k)&&(bauFrei(k)||build.id===k||zielK('build')===k)));const v=build.id+L.map(k=>k+(can(bKost(k))?1:0)).join();if(e.v!==v){const neu=e.b!==build.id;e.v=v;e.b=build.id;const sx=e.scrollLeft;e.innerHTML=L.map(k=>`<button data-b="${k}" class="${build.id===k?'on':''}${can(bKost(k))?'':' off'}" aria-label="${k==='floor'?FLOOR.n:O[OID[k]].n}">${pic('b_'+k)}</button>`).join('');e.scrollLeft=sx;if(neu){const b=e.querySelector('.on');if(b)e.scrollLeft=clamp(sx,b.offsetLeft+b.offsetWidth-e.clientWidth+30,b.offsetLeft-30)}}
   $('bform').textContent=bForm?'Rechteck':'Reihe';$('bform').classList.toggle('on',!!bForm);$('bform').disabled=!REIHE.has(build.id);$('bdel').classList.toggle('on',build.id==='x');$('bund').disabled=!rGeht(RUECK[RUECK.length-1])}
 function bauText(){const pl=bau&&bauPlan();if(pl&&pl.length>1){const c=bKost(build.id),k={};for(const m in c)k[m]=c[m]*pl.n;const f=pl.filter(p=>p.g&&(p.ok||p.g.ok)).length>pl.filter(p=>p.ok).length;return`<b>${pl.n} Stück</b><span>${pl.n?UI.cost(k):''}${f?' <em class="no">Material reicht nicht für alle</em>':''}</span>`}return null}
 // ---------- Finger ----------

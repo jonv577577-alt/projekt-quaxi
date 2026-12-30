@@ -1,4 +1,4 @@
-// Restlicht: Patrouillenhubschrauber wie in Rust. Ab Tag 5 fliegt er am Tag die Orte der Insel ab.
+// Restlicht: Patrouillenhubschrauber. Ab Tag 5 fliegt er am Tag die Orte der Insel ab.
 // Wer eine Schusswaffe in der Hand hält oder auf ihn schießt, wird angegriffen: Maschinengewehr und Raketen. Dach und Mauern geben Deckung.
 // S.ph={n früheste nächste Ankunft (Spielzeit), w:[Felder der letzten Trümmer]}; der Flug selbst wird nicht gespeichert.
 'use strict';

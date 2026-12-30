@@ -1,4 +1,4 @@
-// Restlicht: Bogen wie in Rust. Halten spannt, Loslassen schießt. Je weiter gespannt, desto härter und flacher fliegt der Pfeil.
+// Restlicht: Bogen. Halten spannt, Loslassen schießt. Je weiter gespannt, desto härter und flacher fliegt der Pfeil.
 // Pfeile fallen im Flug, bleiben liegen und lassen sich meistens wieder aufheben.
 'use strict';
 const BOG={z:0,h:0,an:0,T:.75,

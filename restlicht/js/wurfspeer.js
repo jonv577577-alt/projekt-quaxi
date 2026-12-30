@@ -1,4 +1,4 @@
-// Restlicht: Speer werfen wie in Rust. Er fliegt im Bogen, trifft doppelt so hart und lässt sich danach wieder aufheben.
+// Restlicht: Speer werfen. Er fliegt im Bogen, trifft doppelt so hart und lässt sich danach wieder aufheben.
 'use strict';
 const WSP={L:[],W:{speer:2.4,harpune:2.2},
   kann(){const e=S&&P&&!dead?P.inv[P.sel]:null;return EGO.on&&e&&this.W[e.i]&&!build&&!UI.p&&!faehrt()&&!reitet()&&!sail()&&!schwimmt()&&!LEI.an&&!SEIL.an?e:null},

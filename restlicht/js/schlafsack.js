@@ -1,4 +1,4 @@
-// Restlicht: Nach dem Tod wie in Rust. Alle eigenen Schlafsäcke und Betten stehen zur Wahl, das Zuhause zuerst.
+// Restlicht: Nach dem Tod. Alle eigenen Schlafsäcke und Betten stehen zur Wahl, das Zuhause zuerst.
 // P.sb = [[Feld, Stockwerk, Insel], …]; der letzte Eintrag wurde zuletzt gesetzt oder benutzt
 'use strict';
 const SCHLAF={

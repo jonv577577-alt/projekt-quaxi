@@ -44,8 +44,9 @@ const istOfen=i=>['ofen','ofena'].includes(O[Z.o[i]]?.id);
 function ofenFuellen(i){const l=Z.box[i];let n=0;for(const[k,w]of[['erz',99],cnt('kohle')?['kohle',40]:['holz',99]]){const da=l.filter(q=>q.i===k).reduce((a,q)=>a+q.q,0),q=Math.min(w-da,cnt(k));if(q>0){take(k,q);const e=l.find(o=>o.i===k);if(e)e.q+=q;else l.push({i:k,q});n+=q}}UI.toast(n?'Eingelegt. Der Ofen schmilzt von selbst weiter.':'Du brauchst Erz und dazu Holz oder Kohle')}
 
 // ---------- Baupläne: Stufe-2-Rezepte erst erforschen ----------
-const gelernt=r=>!r.bp||!!(S.bp&&S.bp[r.o]);
-function erforsche(r){if(!station(3))return UI.toast('Dafür brauchst du die Werkbank Stufe 2');if(hab('schrott')<r.bp){SND.fx('no');return UI.toast('Zum Erforschen fehlt Schrott')}zahle('schrott',r.bp);(S.bp=S.bp||{})[r.o]=1;SND.fx('quest');xp(10);UI.toast('Bauplan gelernt: '+I[r.o].n);SAVE.now(S)}
+// r.frei: Baupläne, die es in älteren Ständen noch nicht gab. Dort bleiben sie frei, nur neue Welten (S.tbv) erforschen sie
+const gelernt=r=>!r.bp||!!(S.bp&&S.bp[r.o])||!!r.frei&&(!!S.tp||!S.tbv);
+function erforsche(r){return techLern(r.o)}
 
 // ---------- Verwerter ----------
 const KEINWERT=['brocken','fackel','axt','hacke','keule','speer'];
