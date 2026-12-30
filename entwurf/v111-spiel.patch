@@ -87,6 +87,17 @@ diff -ruN '--exclude=*.webp' n110/restlicht/js/core.js n111/restlicht/js/core.js
    lager:[4,5,[['granate',1,3,2],['molo',2,3,2.5],['schrott',10,18,5],['kugel',10,20,5],['pulver',4,8,4],['medkit',1,2,3],['leder',3,6,3],['stoff',6,10,3],['gewehr',1,1,.5],['mp',1,1,.4],['panzer',1,1,.6]]],
    mil:[2,4,[['hqm',1,3,2.2],['lampe',1,1,.4],['holo',1,1,.25],['bremse',1,1,.2],['benzin',1,1,1],['granate',1,2,.9],['molo',1,2,1.2],['krach',1,2,1.2],['mhelm',1,1,.35],['kampfh',1,1,.4],['kampfst',1,1,.4],['teile',1,2,2.5],['schrott',4,9,5],['pulver',2,5,5],['kugel',4,9,4],['verband',1,2,4],['medkit',1,1,1.2],['machete',1,1,.5],['pistole',1,1,.35],['gewehr',1,1,.12],['dose',1,2,2]]],
    air:[4,5,[['hqm',4,8,3],['benzin',1,2,2],['granate',2,4,2.5],['teile',3,6,3],['schrott',12,20,5],['kugel',14,26,5],['pulver',5,9,3],['medkit',1,2,4],['stoff',6,10,3],['dose',2,4,3],['gewehr',1,1,1.5],['mp',1,1,1.5],['panzer',1,1,1]]],
+diff -ruN '--exclude=*.webp' n110/restlicht/js/einstieg.js n111/restlicht/js/einstieg.js
+--- n110/restlicht/js/einstieg.js	2026-12-30 18:14:01.344248609 +0000
++++ n111/restlicht/js/einstieg.js	2026-12-30 20:15:22.479024587 +0000
+@@ -1,6 +1,6 @@
+ // Restlicht: geführter Einstieg. Zeigt, was man tun kann, statt es zu erklären, und verschwindet nach den ersten Zielen.
+ 'use strict';
+-const HILF=[['Sammle 8 Holz',()=>({m:cnt('holz')<8?'holz':'stein'})],['Stelle eine Steinaxt',()=>({t:'craft',k:'axt'})],['Baue ein Lagerfeuer',()=>({t:'build',k:'fire'})],['Baue eine Werkbank',()=>({t:'build',k:'bench'})],['Baue Schlafsack',()=>({t:'build',k:(S.st.built.bed||0)?'chest':'bed'})],['Stelle Metallwerkzeug',()=>({t:'craft',k:'machete'})],['Trage eine Rüstung',()=>({t:'craft',k:'weste'})],['Sichere eine Tür',()=>({t:'build',k:'door'})],['Rette einen',()=>({t:'build',k:'pritsche'})]];
++const HILF=[['Sammle 8 Holz',()=>({m:cnt('holz')<8?'holz':'stein'})],['Stelle eine Steinaxt',()=>({t:'craft',k:'axt'})],['Baue ein Lagerfeuer',()=>({t:'build',k:'fire'})],['Baue eine Werkbank',()=>({t:'build',k:'bench'})],['Baue Schlafsack',()=>({t:'build',k:(S.st.built.bed||0)?'chest':'bed'})],['Stelle Metallwerkzeug',()=>({t:'craft',k:cnt('leder')&&cnt('schrott')>=12?'machete':cnt('ehacke')||cnt('eaxt')?'ehacke':'eaxt'})],['Trage eine Rüstung',()=>({t:'craft',k:'weste'})],['Sichere eine Tür',()=>({t:'build',k:'door'})],['Rette einen',()=>({t:'build',k:'pritsche'})]];
+ function hilfe(){if(!S||S.wo)return null;const q=curQ()[0],h=HILF.find(h=>q.startsWith(h[0]));if(!h)return null;const r=h[1]();if(r.t){if(r.k==='door'&&(S.st.built.door||0)||r.k==='pritsche'&&(S.st.built.pritsche||0))return null;const c=r.t==='craft'?(REC.find(x=>x.o===r.k)||{}).c:O[OID[r.k]].bd;if(!c)return null;r.c=c;r.ok=can(c);if(!r.ok)r.m=['holz','stein','stoff'].find(i=>(c[i]||0)>cnt(i))}return r}
+ // Nächste Quelle, die man wirklich zu Fuß erreicht (Breitensuche, höchstens 26 Felder weit)
+ function naechstes(m){const W=Z.w,a=idx(tx(P.x),tx(P.y)),q=[a],d=new Map([[a,0]]);const gut=(i,o)=>o&&!o.st&&!(o.tl==='pick'&&!o.pk&&m!=='stein')&&((m==='stoff'&&o.box&&o.box!=='own'&&!Z.box[i])||(o.dr&&o.dr.some(e=>e[0]===m)));
 diff -ruN '--exclude=*.webp' n110/restlicht/js/erfolge.js n111/restlicht/js/erfolge.js
 --- n110/restlicht/js/erfolge.js	2026-12-30 18:29:07.459905813 +0000
 +++ n111/restlicht/js/erfolge.js	2026-12-30 19:59:46.402214327 +0000
@@ -106,7 +117,7 @@ diff -ruN '--exclude=*.webp' n110/restlicht/js/erfolge.js n111/restlicht/js/erfo
  const erfStufe=e=>{const n=e[4]();return e[5].filter(z=>n>=z).length};
 diff -ruN '--exclude=*.webp' n110/restlicht/js/game.js n111/restlicht/js/game.js
 --- n110/restlicht/js/game.js	2026-12-30 19:16:23.962140301 +0000
-+++ n111/restlicht/js/game.js	2026-12-30 19:59:46.404010474 +0000
++++ n111/restlicht/js/game.js	2026-12-30 20:15:22.480104402 +0000
 @@ -153,7 +153,7 @@
    if(c.w===2){const n=cnt('flasche');take('flasche',n);add('wasser',n);SND.fx('drink');return}
    if(c.w===1){if(P.water>=98)return say('Kein Durst');P.water=Math.min(100,P.water+22);SND.fx('drink');UI.dirty=1;return}
@@ -125,6 +136,15 @@ diff -ruN '--exclude=*.webp' n110/restlicht/js/game.js n111/restlicht/js/game.js
  // Neuer Bunker: verlorene Rucksäcke aus dem alten wandern mit
  function newBunker(){const old=S.dun,keep=[];if(old)for(const i in old.box)if(old.o[i]===OID.bag)keep.push(...old.box[i]);const d=S.dun=genBunker(S.seed+S.lvl*977,S.lvl);S.graves=(S.graves||[]).filter(g=>g[0]!==1);if(keep.length){const c=d.w*((d.sy>>4)+1)+(d.sx>>4);for(const i of[c,c+1,c-1,c+2])if(!d.o[i]&&d.g[i]===G.DUNG){d.o[i]=OID.bag;d.box[i]=keep;S.graves.push([1,i]);break}}}
  function addOnly(i,q){const before=DR.length,n=add(i,q,1);DR.length=before;return n}
+@@ -210,7 +210,7 @@
+   ['Baue Schlafsack und Kiste',()=>[Math.min(1,B('bed'))+Math.min(1,B('chest')),2],'Stoff steckt in Büschen und alten Kisten'],
+   ['Überlebe die erste Nacht',()=>[S.st.dawn||0,1],'Feuerlicht schwächt Infizierte'],
+   ['Durchsuche 3 Behälter in der Altstadt',()=>[S.st.town,3],'Auf der Karte markiert','town'],
+-  ['Stelle Metallwerkzeug oder eine Machete her',()=>[M('eaxt')+M('ehacke')+M('machete'),1],'Schrott steckt in Wracks und Erz'],
++  ['Stelle Metallwerkzeug oder eine Machete her',()=>[M('eaxt')+M('ehacke')+M('machete')+cnt('eaxt')+cnt('ehacke')+cnt('machete')>0?1:0,1],'Schrott steckt in Wracks und Erz'],
+   ['Trage eine Rüstung',()=>[P.arm?1:0,1],'Weste an der Werkbank'],
+   ['Finde den Bunker und steige hinab',()=>[S.st.bunk||0,1],'Nimm Verbände mit','bunker'],
+   ['Besiege den Wärter im Bunker',()=>[S.st.boss,1],'Die rote Kiste enthält die Zugangskarte','bunker'],
 diff -ruN '--exclude=*.webp' n110/restlicht/js/gefahr.js n111/restlicht/js/gefahr.js
 --- n110/restlicht/js/gefahr.js	2026-12-30 18:46:46.487035416 +0000
 +++ n111/restlicht/js/gefahr.js	2026-12-30 19:59:46.397008239 +0000
@@ -216,8 +236,8 @@ diff -ruN '--exclude=*.webp' n110/restlicht/js/nacht.js n111/restlicht/js/nacht.
  function nachtPlatz(){const Z=S.over;for(let t=0;t<1400;t++){const a=Math.random()*TAU,r=22+Math.random()*(t>700?55:32),x=Math.round(tx(P.x)+Math.cos(a)*r),y=Math.round(tx(P.y)+Math.sin(a)*r);if(x<4||y<4||x>Z.w-5||y>Z.h-5||Z.poi.some(p=>hyp(p.x-x,p.y-y)<p.r+(p.k==='post'?14:3)))continue;let ok=1,sand=0;for(let b=-1;b<3&&ok;b++)for(let c=-1;c<3;c++){const i=idx(x+c,y+b);if(Z.o[i]||![G.SAND,G.GRASS,G.DIRT].includes(Z.g[i])||S.fl&&S.fl[i]!=null){ok=0;break}if(Z.g[i]===G.SAND)sand++}if(!ok)continue;
 diff -ruN '--exclude=*.webp' n110/restlicht/js/panzer.js n111/restlicht/js/panzer.js
 --- n110/restlicht/js/panzer.js	2026-12-30 18:14:35.972585625 +0000
-+++ n111/restlicht/js/panzer.js	2026-12-30 20:01:46.169982788 +0000
-@@ -19,19 +19,21 @@
++++ n111/restlicht/js/panzer.js	2026-12-30 20:18:41.567666267 +0000
+@@ -19,19 +19,23 @@
    const l=[];for(let i=z;i>=0&&i!==a;i=von.get(i))l.push(i);return l.reverse()}
  function pzRein(){const p=pzPoi(),s=S.pz=S.pz||{hp:0};if(s.t!=null&&S.t-s.t>1)s.hp=0;const F=pzFeld(p);let i=s.x&&s.hp?pzNah(F,s.x,s.y):-1;if(i<0){// möglichst weit weg vom Spieler auftauchen
      let b=-1;for(const j of F){const d=hyp(j%Z.w*T+8-P.x,(j/Z.w|0)*T+8-P.y)+hash(j,3,S.seed%97)*90;if(d>b){b=d;i=j}}}
@@ -233,6 +253,8 @@ diff -ruN '--exclude=*.webp' n110/restlicht/js/panzer.js n111/restlicht/js/panze
    if(s&&s.w!=null&&S.t-s.tot<.2&&Math.random()<dt*9){const x=s.w%S.over.w*T+8,y=(s.w/S.over.w|0)*T;if(hyp(x-P.x,y-P.y)<260)FX.push({x:x+Math.random()*12-6,y:y-6,vx:Math.random()*8-2,vy:-26,c:['#2c2a30','#55525a','#ff9a42'][Math.random()*3|0],l:1.3,z:3,sm:1})}}
 +// Er schießt nur auf Leute, die ihm gefährlich werden können: Schusswaffe oder Sprengstoff dabei. Wer eben erst seinen Rucksack geholt hat, bekommt Zeit zu verschwinden. Angriffe beenden die Ruhe
 +const PZSP=['spreng','c4','rakete','sprengm'],pzReizt=e=>e.hp<(e.hp0??(e.hp0=e.hp))||!(S.play<(P.gna||0))&&P.inv.some(q=>q&&I[q.i]&&(I[q.i].k==='gun'&&q.i!=='bogen'||I[q.i].k==='wurf'||PZSP.includes(q.i)));
++// Was andere Überlebende anrichten, wird dem Spieler nicht angelastet
++{const h0=hurtMob;hurtMob=function(e,...r){const v=e.hp;h0.call(this,e,...r);if(e.k==='spzr'&&typeof MS!=='undefined'&&MS.bot)e.hp0=(e.hp0??v)-(v-e.hp)}}
  function pzAI(e,dt,dx,dy,d){e.fl=Math.max(0,e.fl-dt);e.kx=e.ky=0;const p=pzPoi(),kr=e.hp<e.max*.4,weit=hyp(P.x-p.x*T,P.y-p.y*T)>(PZR+7)*T;
    if(!e.F){e.F=pzFeld(p);e.pw=[]}if((e.fT+=dt)>9){e.fT=0;e.F=pzFeld(p)}
 -  const see=!dead&&!weit&&d<(P.du?120:195)&&los(e.x,e.y-6,P.x,P.y-4);if(see){if(!e.on){e.on=1;e.nx=2.6;if(S.play>(e.wa||0)){e.wa=S.play+25;UI.toast('Der Panzer hat dich gesehen. Lauf hinter etwas Festes!')}e.pw=[];SND.fx('chain');num(e.x,e.y-34,'!','#ff6a4a')}e.seh=S.play;e.lx=P.x;e.ly=P.y}
