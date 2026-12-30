@@ -1,0 +1,35 @@
+diff -ruN '--exclude=*.png' n107/tests/alle.sh n108/tests/alle.sh
+--- n107/tests/alle.sh	2026-12-30 13:37:14.360597136 +0000
++++ n108/tests/alle.sh	2026-12-30 15:24:33.414260932 +0000
+@@ -7,7 +7,7 @@
+ vorrat(){ export -f lauf; export L; printf '%s\n' "$@" | xargs -d '\n' -P3 -I{} bash -c 'lauf {}'; for t in "$@"; do melde "$(echo "$t"|tr ' ' _)"; done; }
+ if [ "${2:-a}" = ab ]; then gruppe(){ V+=("$@"); }; V=(); eval "$(sed -n 's/^[ab]) \(.*\);;$/\1/p' alle.sh)"; vorrat "${V[@]}"; exit; fi
+ case ${2:-a} in
+-a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe faellen handschlag techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
++a) gruppe strom technik leben alt schritte; gruppe tsave etagen reparatur; gruppe faellen handschlag techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
+ b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke einsturz start echt loch greifen umbau sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung physik vorhang rohstoffe mitspieler begegnung dauer presse ziele fern technikraum "mitlang 42 9592";;
+ c1) gruppe endg finger schwung knoepfe knopfplatz jagd; gruppe ego; gruppe sim3 ev tboss tperf;;
+ c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
+diff -ruN '--exclude=*.png' n107/tests/schritte.js n108/tests/schritte.js
+--- n107/tests/schritte.js	1970-01-01 00:00:00.000000000 +0000
++++ n108/tests/schritte.js	2026-12-30 15:18:15.718112745 +0000
+@@ -0,0 +1,9 @@
++// Zielzeile zeigt den nächsten kleinen Schritt; Ereignisse kommen mit Abstand
++const {chromium}=require('playwright'),srv=require('./srv');(async()=>{const s=srv(9811),b=await chromium.launch(),p=await(await b.newContext({serviceWorkers:'block'})).newPage();let bad=0;const ok=(n,v)=>{if(!v)bad++;console.log((v?'ok   ':'FEHL ')+n)};p.on('pageerror',e=>{bad++;console.log('FEHL Fehler '+e.message)});
++await p.goto('http://localhost:9811/');await p.waitForFunction(()=>!$('go').disabled);const r=await p.evaluate(()=>{$('go').click();S=newState(77);play();paused=true;S.bew=1;const o={},z=()=>anZiel(curQ())[2];S.q=Q.findIndex(q=>q[0].startsWith('Baue eine Hütte'));P.inv=P.inv.map(()=>null);
++ o.leer=z();add('holz',34);o.halb=z();add('holz',34);o.voll=z();S.st.built.wall1=6;take('holz',68);o.tuerf=z();add('holz',8);o.tuer=z();S.st.built.door=1;o.fertig=curQ()[1]();
++ S.q=1;take('holz',cnt('holz'));o.axt=z();add('holz',5);add('stein',3);o.axt2=z();
++ S.q=Q.length-1;o.rest=anZiel(curQ())[2]===curQ()[2];
++ const w=[];S.t=1.45;S.airD=0;S.air=null;EVG.t=S.play;abwurf.call(null);S.airD=dayNo();const a=S.air;EVG.t=S.play;abwurf();w.push(S.air===a&&S.airD===0);EVG.t=S.play-200;S.airD=dayNo();abwurf();w.push(S.air!==a&&!!S.air&&S.airD===dayNo());w.push(!EVG.frei());o.w=w;return o});
++console.log(JSON.stringify(r));ok('Hütte ohne Holz: 0/68',r.leer.includes('Holz 0/68'));ok('halb: 34/68',r.halb.includes('34/68'));ok('genug Holz: Wände setzen',r.voll.startsWith('Schritt 2')&&r.voll.includes('6 Wände'));ok('Tür fehlt Holz',r.tuerf.startsWith('Schritt 3')&&r.tuerf.includes('0/8'));ok('Tür setzen',r.tuer.includes('Lücke'));ok('Ziel erfüllt',r.fertig[0]===r.fertig[1]);ok('Axt: was fehlt',r.axt.includes('Holz 0/5')&&r.axt.includes('Stein'));ok('Axt: alles da',r.axt2.includes('Herstellen'));ok('andere Ziele unverändert',r.rest);ok('Abwurf wartet, wenn gerade etwas war',r.w[0]);ok('Abwurf kommt danach',r.w[1]&&r.w[2]);
++console.log(bad?bad+' Probleme':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
+diff -ruN '--exclude=*.png' n107/tests/tweb.js n108/tests/tweb.js
+--- n107/tests/tweb.js	2026-12-30 14:30:16.752705148 +0000
++++ n108/tests/tweb.js	2026-12-30 15:24:33.396239520 +0000
+@@ -7,5 +7,5 @@
+ await q.evaluate(()=>{add('schrott',40);SAVE.now(S)});await q.goto('about:blank');await q.goto(url);await rdy(q);await q.click('#go');await q.waitForFunction(()=>!!P);ok('Symbol erneut geöffnet: neuer Fortschritt gewinnt',await q.evaluate(()=>cnt('schrott')===43));
+ await q.evaluate(()=>UI.open('menu'));console.log('     Menü:',await q.textContent('#svl'));await q.evaluate(()=>UI.close());
+ await q.waitForTimeout(1500);await c2.setOffline(true);await q.reload();await rdy(q);await q.click('#go');await q.waitForFunction(()=>!!P);ok('Ohne Internet spielbar',await q.evaluate(()=>cnt('schrott')===43));await c2.setOffline(false);
+-ver='108';await q.evaluate(()=>{add('schrott',1);sessionStorage.clear()});await Promise.all([q.waitForNavigation({timeout:9000}),q.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')))]);await rdy(q);await q.waitForTimeout(2500);ok('Update kommt von selbst, Stand bleibt',await q.evaluate(()=>document.documentElement.dataset.v==='107'));await q.click('#go');await q.waitForFunction(()=>!!P);ok('… mit Fortschritt',await q.evaluate(()=>cnt('schrott')===44));
++ver='109';await q.evaluate(()=>{add('schrott',1);sessionStorage.clear()});await Promise.all([q.waitForNavigation({timeout:9000}),q.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')))]);await rdy(q);await q.waitForTimeout(2500);ok('Update kommt von selbst, Stand bleibt',await q.evaluate(()=>document.documentElement.dataset.v==='108'));await q.click('#go');await q.waitForFunction(()=>!!P);ok('… mit Fortschritt',await q.evaluate(()=>cnt('schrott')===44));
+ console.log(bad?bad+' Probleme':'ALLES OK');await b.close();s.close()})().catch(e=>{console.log(e.message);process.exit(1)})
