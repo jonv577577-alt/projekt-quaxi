@@ -130,8 +130,8 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/decke.js n113/restlicht/js/decke.
   const d0=doBuild;doBuild=function(){const g=build&&(DKT[build.id]||build.id==='x'&&dkZiel())&&ghost();if(!g||!g.dk)return d0.apply(this,arguments);
 diff -ruN '--exclude=*.webp' n111/restlicht/js/duell.js n113/restlicht/js/duell.js
 --- n111/restlicht/js/duell.js	1970-01-01 00:00:00.000000000 +0000
-+++ n113/restlicht/js/duell.js	2026-12-30 22:58:56.056020680 +0000
-@@ -0,0 +1,26 @@
++++ n113/restlicht/js/duell.js	2026-12-30 23:00:45.077258682 +0000
+@@ -0,0 +1,45 @@
 +// Restlicht: Spieler gegen Spieler. Jeder Treffer zählt, auch Dauerfeuer und jede Schrotkugel. Wer stirbt, erfährt von wem, womit und aus welcher Entfernung;
 +// der Schütze erfährt, dass er getroffen hat. Nachrichten: au mit pv (Treffer), kl (gestorben, nur an den Schützen)
 +'use strict';
@@ -158,6 +158,25 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/duell.js n113/restlicht/js/duell.
 +{const s0=schussAb;schussAb=function(w,...r){s0(w,...r);DUELL.zeig(w.id,P.x,P.y,w.leise?1:0)};
 + const k0=knall;knall=function(x,y,r,...q){k0(x,y,r,...q);DUELL.zeig('bum',x,y,r)};
 + const r1=NET.rein;NET.rein=function(m,v){if(!m||m.a!=='fx')return r1.call(this,m,v);if(this.rolle==='host'){if(!v.da)return;m.w=v.id;this.weiter(m,v.id)}DUELL.fx(m)}}
++
++// Geschütze und Schrotfallen kennen ihren Besitzer: Sie verschonen ihn und sein Team und feuern auf alle anderen, auch auf den Gastgeber
++Object.assign(DUELL,{
++  frei(z,i,k){const o=(z.ow||{})[i]||'h',t=S.tms||{};return o===k||!!t[o]&&t[o]===t[k]},
++  feind(z,i,e){return !e.weg&&!this.frei(z,i,TEAM.kenn(e.id))},
++  gt:0,gc:{},
++  wache(dt){if(!NET.n||NET.rolle!=='host'||(this.gt-=dt)>0)return;this.gt=.1;if(S.in||S.wo||dead||P.bod||P.inv0>.6)return;[S.over,...(S.ups||[])].forEach((z,f)=>{for(const i in z.ow||{}){const id=O[z.o[i]]?.id;if(id!=='turret'&&id!=='sfalle'||this.gc[f+':'+i]>S.play)continue;const X=i%z.w*T+8,Y=(i/z.w|0)*T+3,d=hyp(P.x-X,P.y-6-Y),falle=id==='sfalle';if(d>(falle?54:125)||falle&&S.fz!==f||this.frei(z,i,'h'))continue;const l=z.box[i],k=l&&l.find(e=>e.i==='kugel'&&e.q>(falle?1:0));if(!k||!onZ(S.over,()=>frei(X,Y,P.x,P.y-6)))continue;
++      this.gc[f+':'+i]=S.play+(falle?1.7:.42);k.q-=falle?2:1;if(k.q<=0)l.splice(l.indexOf(k),1);LTS.push({x:X,y:Y,r:falle?90:60,l:.07,c:'#ffd98a'});SND.bei({x:X,y:Y,z:f},falle?'shot':'tur');P.inv0=0;hurt(falle?62*(1-d/140):10,X,Y,falle?'eine Schrotfalle':'ein Geschütz')}})},
++  // ---------- Ereignisse für alle: Abwurf und gesicherte Kiste ----------
++  ev:'',et:0,
++  melde(dt){if(!NET.n||S.in||S.wo)return;if(NET.rolle==='host'){if((this.et-=dt)>0)return;this.et=.7;const a=S.air,z=S.zk,m={a:'ev',air:a?{i:a.i,t:a.t,o:a.o?1:0}:null,zk:z?{i:z.i,d:z.d,s:z.s,r:Math.ceil(z.r/10)*10,w:0,t:z.t}:null},v=JSON.stringify(m)+NET.sp.size;if(v===this.ev)return;this.ev=v;if(m.zk)m.zk.r=+z.r.toFixed(1);NET.an(m);return}
++    const z=S.zk;if(z&&z.s===1){z.r=Math.max(0,z.r-dt);if((this.et-=dt)<=0){this.et=z.r<10?.45:z.r<30?.9:1.6;const o=ZKI.ort();if(hyp(o.x-P.x,o.y-P.y)<520)SND.bei({...o,z:0},'piep')}}},
++  ereignis(m){const ok=o=>o&&Number.isInteger(o.i)&&o.i>=0&&o.i<S.over.o.length?o:null,a=ok(m.air),z=ok(m.zk),va=S.air,vz=S.zk,neu=this.evG===S.gid;this.evG=S.gid;S.air=a;S.zk=z;if(!neu)return;
++    if(a&&(!va||va.i!==a.i)&&!a.o){SND.fx('plane');UI.big('Abwurf','Auf der Karte rot markiert')}
++    if(z&&(!vz||vz.i!==z.i)&&!z.s){SND.fx('plane');UI.big('Gesicherte Kiste','Das Schloss braucht 90 Sekunden und ist laut. Auf der Karte gelb markiert')}
++    if(z&&z.s===1&&vz&&vz.i===z.i&&!vz.s)UI.toast('Jemand öffnet die gesicherte Kiste');if(z&&z.s===2&&vz&&vz.s===1)UI.big('Die Kiste ist offen','Nimm alles und verschwinde')}});
++{const u0=update;update=function(dt){u0(dt);if(S&&P&&NET.n){DUELL.wache(dt);DUELL.melde(dt)}};
++ const r2=NET.rein;NET.rein=function(m,v){if(m&&m.a==='ev'&&this.rolle==='gast')return DUELL.ereignis(m);if(m&&m.a==='zs'&&this.rolle==='host'){if(v.da&&S.zk&&S.zk.i===m.i&&!S.zk.s)ZKI.start();return}return r2.call(this,m,v)};
++ const b1=NET.beginn;NET.beginn=function(...a){DUELL.ev='';DUELL.evG='';return b1.apply(this,a)}}
 diff -ruN '--exclude=*.webp' n111/restlicht/js/echtton.js n113/restlicht/js/echtton.js
 --- n111/restlicht/js/echtton.js	2026-12-30 19:45:21.027129096 +0000
 +++ n113/restlicht/js/echtton.js	2026-12-30 22:57:53.109920518 +0000
@@ -184,8 +203,8 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/ego.js n113/restlicht/js/ego.js
    // Ohne Schatten bleibt das Licht wie es ist, sonst müssten alle Grafikprogramme neu übersetzt werden. Die Schattenmatrix zeigt dann ins Leere, das Lesen entfällt.
 diff -ruN '--exclude=*.webp' n111/restlicht/js/freunde.js n113/restlicht/js/freunde.js
 --- n111/restlicht/js/freunde.js	2026-12-30 19:45:21.025428197 +0000
-+++ n113/restlicht/js/freunde.js	2026-12-30 22:55:45.954252988 +0000
-@@ -2,7 +2,7 @@
++++ n113/restlicht/js/freunde.js	2026-12-30 23:00:45.076913825 +0000
+@@ -2,10 +2,10 @@
  // Die Insel gehört dem Gastgeber und wird nur bei ihm gespeichert. Gäste haben je Insel eine eigene Figur (LK+'gast:'+gid). S.gast markiert den Gast: SAVE.now schreibt dann NIE in a/b.
  // Wer einen Gegner erzeugt, rechnet ihn; bei den anderen läuft er als Geist (e.gh). Geteilt werden Oberwelt und Stockwerke, Bunker und Höhlen betritt jeder für sich.
  'use strict';
@@ -193,7 +212,11 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/freunde.js n113/restlicht/js/freu
 +const NET={n:0,rolle:null,ich:'',id:0,code:'',name:'',V:new Map(),sp:new Map(),q:0,nid:1,sch:null,tot:[],drK:new Map(),ab:[]};
  const NABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',NPRE='restlicht1-',NVOR=[['axt',1],['hacke',1],['verband',3],['wasser',2],['beere',5]];
  // Zum Stand der Welt gehört nur das hier; alles andere ist Sache der Figur
- const NWELT=['seed','over','ups','t','name','mod','fl','ro','rl','of','sm','mast','sch'],NDICT=['sf','bs','hp','box','bt','lock','ow','tr','ts','da','ds','dh'],NSD=['fl','ro','rl','of','sm'];
+-const NWELT=['seed','over','ups','t','name','mod','fl','ro','rl','of','sm','mast','sch'],NDICT=['sf','bs','hp','box','bt','lock','ow','tr','ts','da','ds','dh'],NSD=['fl','ro','rl','of','sm'];
++const NWELT=['seed','over','ups','t','name','mod','fl','ro','rl','of','sm','mast','sch','air','zk'],NDICT=['sf','bs','hp','box','bt','lock','ow','tr','ts','da','ds','dh'],NSD=['fl','ro','rl','of','sm'];
+ const nName=()=>{try{return(localStorage.getItem(LK+'spname')||'').slice(0,14)}catch{return''}};
+ const nSauber=(s,n=14)=>String(s||'').replace(/[<>&"'`]/g,'').slice(0,n);
+ MOB.spieler={hp:100,sp:0,dmg:0,r:5,dr:[],prey:1,mensch:1,fo:5,n:'Spieler'};
 @@ -24,24 +24,24 @@
  // Nachricht an einen bestimmten Spieler; Gäste schicken alles über den Gastgeber
  NET.zu=function(id,o){if(this.rolle==='host'){const v=[...this.V.values()].find(v=>v.id===id);if(v)this.an(o,v.c)}else this.an({...o,an:id})};
@@ -299,7 +322,7 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/freunde.js n113/restlicht/js/freu
  {const k0=tagKnopf;tagKnopf=function(){k0();const b=document.createElement('button');b.id='frb';b.textContent='Mit Freunden';b.onclick=()=>freundeFenster();$('nw').after(b);const m=location.hash.match(/^#f=([A-Za-z0-9]{5})$/);if(m){history.replaceState(null,'',location.pathname+location.search);freundeFenster(m[1].toUpperCase())}}}
 diff -ruN '--exclude=*.webp' n111/restlicht/js/game.js n113/restlicht/js/game.js
 --- n111/restlicht/js/game.js	2026-12-30 21:54:01.144690085 +0000
-+++ n113/restlicht/js/game.js	2026-12-30 22:20:15.815232329 +0000
++++ n113/restlicht/js/game.js	2026-12-30 23:03:01.491443508 +0000
 @@ -96,7 +96,7 @@
  function spawn(k,x,y,src){const m=MOB[k],lv=S.in?Z.lvl:1,f=m.prey?1:(1+(lv-1)*.28)*egLeben(k,lv)*gefHP()*weltMod().hp*tpZahl('hp')*tpTief(.05);const e={k,m,x,y,hp:src?.hp||Math.round(m.hp*f),max:Math.round(m.hp*f),dmg:Math.round(m.dmg*(1+(lv-1)*.14)*weltMod().dm),z:0,dir:0,an:Math.random()*4,cd:.5,st:'idle',wa:0,wt:0,kx:0,ky:0,fl:0,src};if(k==='boss')e.next=2.4;gefSpawn(e,src);E.push(e);return e}
  function lit(x,y){for(const i of Z.live){const o=O[Z.o[i]];if(o&&o.lt&&(o.id==='fire'||o.id==='torch'||o.id==='lampea'||o.id==='kamin')&&hyp((i%Z.w)*T+8-x,(i/Z.w|0)*T+8-y)<o.lt[0]*.72)return true}return false}
@@ -318,6 +341,15 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/game.js n113/restlicht/js/game.js
  function respawn(){dead=false;enter();unstick(P,4);P.inv0=2;UI.dirty=1;paused=false}
  
  // ---------- Handeln ----------
+@@ -396,7 +396,7 @@
+     if(S.air&&Z.o[S.air.i]===OID.drop){delete Z.box[S.air.i];delete Z.bt[S.air.i];setObj(S.air.i,0)}setObj(i,'drop');S.air={i,t:S.t,o:0};const X=x*T-P.x,Y=y*T-P.y,l=hyp(X,Y)||1;PLANE={x:P.x-X/l*330,y:P.y-Y/l*330,vx:X/l*105,vy:Y/l*105,l:8};SND.fx('plane');UI.big('Abwurf','Auf der Karte rot markiert');SAVE.now(S);return}}
+ let turT=0;const TURC={};
+ function turrets(dt){turT-=dt;if(turT>0||S.in||!E.length)return;turT=.1;for(const zn of[S.over,...(S.ups||[])])for(const i of zn.tur||[]){if((TURC[i]||0)>S.play&&TURC[i]<S.play+3)continue;const X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+2;if(Math.abs(X-P.x)>320||Math.abs(Y-P.y)>320)continue;const l=zn.box[i],k=l&&l.find(e=>e.i==='kugel');if(!k)continue;
+-    let b=null,bd=125;for(const e of E){if(e.hp<=0||e.m.prey)continue;const d=hyp(e.x-X,e.y-6-Y);if(d<bd&&onZ(S.over,()=>frei(X,Y,e.x,e.y-6))){bd=d;b=e}}if(!b)continue;
++    let b=null,bd=125;for(const e of E){if(e.hp<=0||e.m.prey||e.gh&&e.sp&&!DUELL.feind(zn,i,e))continue;const d=hyp(e.x-X,e.y-6-Y);if(d<bd&&onZ(S.over,()=>frei(X,Y,e.x,e.y-6))){bd=d;b=e}}if(!b)continue;
+     TURC[i]=S.play+.42;if(--k.q<=0)l.splice(l.indexOf(k),1);const a=Math.atan2(b.y-6-Y,b.x-X);WOB[i]=.1;SH.push({x:X+Math.cos(a)*8,y:Y+Math.sin(a)*8,vx:Math.cos(a)*400,vy:Math.sin(a)*400,d:17,l:.42,me:1,hi:1});LTS.push({x:X+Math.cos(a)*10,y:Y+Math.sin(a)*10,r:60,l:.06,c:'#ffd98a'});SND.fx('tur')}}
+ const frei=(ax,ay,bx,by)=>{const n=Math.ceil(hyp(bx-ax,by-ay)/7);for(let i=1;i<n;i++){const o=objAt((ax+(bx-ax)*i/n)>>4,(ay+6+(by-ay)*i/n)>>4);if(o&&o.wall&&o.so&&!o.st&&o.id!=='rwin')return false}return true};
+ 
 diff -ruN '--exclude=*.webp' n111/restlicht/js/heli.js n113/restlicht/js/heli.js
 --- n111/restlicht/js/heli.js	2026-12-30 21:54:01.147373160 +0000
 +++ n113/restlicht/js/heli.js	2026-12-30 22:41:36.230280237 +0000
@@ -485,7 +517,7 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/spur.js n113/restlicht/js/spur.js
 +   else if(hyp(e.x-w[0],e.y-w[1])>24)this.geh(e,w[0],w[1],dt,44)}}
 diff -ruN '--exclude=*.webp' n111/restlicht/js/stand.js n113/restlicht/js/stand.js
 --- n111/restlicht/js/stand.js	1970-01-01 00:00:00.000000000 +0000
-+++ n113/restlicht/js/stand.js	2026-12-30 22:32:51.348893055 +0000
++++ n113/restlicht/js/stand.js	2026-12-30 23:03:01.495443508 +0000
 @@ -0,0 +1,55 @@
 +// Restlicht: Verkaufsstand und Schrotfalle.
 +// Im Stand liegen Waren mit selbst gewähltem Preis. Andere Überlebende kommen vorbei und kaufen. Ist man in der Nähe, sieht man sie kommen, sonst liegt später Schrott in der Kasse.
@@ -520,7 +552,7 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/stand.js n113/restlicht/js/stand.
 +    e.sw=Math.max(0,(e.sw||0)-dt);e.mv=0;if(e.blase&&(e.blase.t-=dt)<=0)e.blase=null;if(d>27){if(!MS.fest(e,dt))MS.geh(e,X,Y,dt,54);return true}MS.dreh(e,X-e.x,Y-e.y,dt);e.kw=(e.kw||0)+dt;if(e.kw<1.6)return true;e.kd=null;e.kw=0;const n=this.m(i).w.findIndex(w=>w.i===g),w=n>=0&&this.kauf(i,n,S.ms.l[e.ms].n);MS.schlag(e);if(w){MS.sag(e,['Genau das hab ich gesucht.','Guter Preis!','Danke dir.'][Math.random()*3|0]);SND.bei(e,'metal');if(!dead)UI.toast(`${S.ms.l[e.ms].n} kauft ${I[w.i].n} für ${w.p} Schrott`);const q=S.ms.l[e.ms];q.ve=Math.min(9,(q.ve||0)+.5)}else MS.sag(e,'Schade, nichts mehr da.');return true}};
 +// ---------- Schrotfalle ----------
 +const SFA={t:0,s:0,l:[],cd:{},takt(dt){if(S.in||S.gast||(this.t-=dt)>0)return;this.t=.12;if((this.s-=.12)<=0){this.s=1.5;this.l=besL(S.over).filter(i=>S.over.o[i]===OID.sfalle)}if(!this.l.length||!E.length)return;
-+    for(const i of this.l){if(this.cd[i]>S.play)continue;const X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+4,k=(S.over.box[i]||[]).find(e=>e.i==='kugel'&&e.q>1);if(!k)continue;const da=e=>e.hp>0&&!e.gh&&!(e.z||0)&&(e.raz||e.st==='chase'||!e.m.prey&&!e.m.mensch)&&!(e.bod>0);
++    for(const i of this.l){if(this.cd[i]>S.play)continue;const X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+4,k=(S.over.box[i]||[]).find(e=>e.i==='kugel'&&e.q>1);if(!k)continue;const da=e=>e.hp>0&&!(e.z||0)&&!(e.bod>0)&&(e.gh?e.sp&&DUELL.feind(S.over,i,e):(e.raz||e.st==='chase'||!e.m.prey&&!e.m.mensch));
 +      let b=null,bd=54;for(const e of E){if(!da(e))continue;const d=hyp(e.x-X,e.y-6-Y);if(d<bd&&onZ(S.over,()=>frei(X,Y,e.x,e.y-6))){bd=d;b=e}}if(!b)continue;
 +      this.cd[i]=S.play+1.7;k.q-=2;if(k.q<=0){const l=S.over.box[i];l.splice(l.indexOf(k),1)}const a=Math.atan2(b.y-Y,b.x-X);WOB[i]=.2;const o={x:X,y:Y,z:0};SND.bei(o,'shot');SND.bei(o,'slam');LTS.push({x:X+Math.cos(a)*10,y:Y+Math.sin(a)*10,r:90,l:.07,c:'#ffd98a'});for(let n=0;n<8;n++)part(X+Math.cos(a)*10,Y+Math.sin(a)*10,n%2?'#ffcf6a':'#8b9198',90,.3);
 +      for(const e of E)if(da(e)){const d=hyp(e.x-X,e.y-6-Y),w=Math.abs(((Math.atan2(e.y-Y,e.x-X)-a+Math.PI*3)%TAU)-Math.PI);if(d<66&&w<.5)hurtMob(e,62*(1-d/140),Math.cos(a)*110,Math.sin(a)*110)}}}};
@@ -627,6 +659,18 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/ui.js n113/restlicht/js/ui.js
      case'new':return weltNeuFenster(SAVE.now(S));case'welten':return weltenFenster(SAVE.now(S));
      }quest();this.dirty=1;this.render()},
    store(e){const l=Z.box[this.arg],m=cap(e.i);for(const o of l)if(o.i===e.i&&o.q<m){const a=Math.min(e.q,m-o.q);o.q+=a;e.q-=a;if(!e.q)return true}if(l.length>=24){this.toast('Kiste voll');return false}l.push({i:e.i,q:e.q});return true},
+diff -ruN '--exclude=*.webp' n111/restlicht/js/zeitkiste.js n113/restlicht/js/zeitkiste.js
+--- n111/restlicht/js/zeitkiste.js	2026-12-30 19:45:21.026620670 +0000
++++ n113/restlicht/js/zeitkiste.js	2026-12-30 23:00:45.077129307 +0000
+@@ -10,7 +10,7 @@
+  stell(){for(let t=0;t<260;t++){const a=Math.random()*TAU,q=38+Math.random()*34,x=Math.round(tx(P.x)+Math.cos(a)*q),y=Math.round(tx(P.y)+Math.sin(a)*q);if(!inZ(x,y)||Z.o[idx(x,y)]||abseits(x,y,80)||!MS.boden(x,y)||wsGeb(x,y))continue;let fr=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)if((u||v)&&!solidAt((x+u)*T+8,(y+v)*T+8)&&!nass(idx(x+u,y+v)))fr++;if(fr<7)continue;
+    const i=idx(x,y);setObj(i,'zkiste');S.zk={i,d:dayNo(),s:0,r:this.DAU,w:0,t:+S.t.toFixed(3)};SND.fx('plane');UI.big('Gesicherte Kiste','Das Schloss braucht 90 Sekunden und ist laut. Auf der Karte gelb markiert');SAVE.now(S);return true}return false},
+  weg(){const z=S.zk;if(!z)return;onZ(S.over,()=>{const id=O[Z.o[z.i]]?.id;if(id==='zkiste'||id==='heliki'&&z.s===2){delete Z.box[z.i];delete Z.bt[z.i];setObj(z.i,0)}});S.zk=null},
+- start(){const z=S.zk;if(!z||z.s)return;z.s=1;z.r=this.DAU;z.w=0;this.p=0;SND.fx('piep');SND.fx('metal');say('Das Schloss läuft. Such dir Deckung und halte sie dir vom Leib');SAVE.now(S)},
++ start(){const z=S.zk;if(!z||z.s)return;if(NET.n&&NET.rolle==='gast')NET.zu(1,{a:'zs',i:z.i});z.s=1;z.r=this.DAU;z.w=0;this.p=0;SND.fx('piep');SND.fx('metal');say('Das Schloss läuft. Such dir Deckung und halte sie dir vom Leib');SAVE.now(S)},
+  auf(){const z=S.zk;z.s=2;z.o=S.t;onZ(S.over,()=>{delete Z.hp[z.i];setObj(z.i,'heliki');Z.box[z.i]=rollLoot('zkiste',RNG(Math.random()*2**31|0));Z.bt[z.i]=S.t});S.st.zk=(S.st.zk||0)+1;SND.fx('quest');SND.fx('open');xp(25);UI.big('Die Kiste ist offen','Nimm alles und verschwinde');SAVE.now(S)},
+  // Wie viele kommen, und wann: früh im Spiel einer, später bis zu drei nacheinander
+  wellen(){const d=dayNo();return d<5?[38]:d<9?[24,56]:[18,42,64]},
 diff -ruN '--exclude=*.webp' n111/restlicht/style.css n113/restlicht/style.css
 --- n111/restlicht/style.css	2026-12-30 21:49:42.775182035 +0000
 +++ n113/restlicht/style.css	2026-12-30 22:54:56.592751396 +0000

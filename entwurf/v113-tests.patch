@@ -138,8 +138,8 @@ diff -ruN '--exclude=*.png' n111/tests/stand.js n113/tests/stand.js
 + ok('ohne Fehler',!er.length,[...new Set(er)].join(' | ').slice(0,700));await b.close();s.close();console.log(bad?'FEHLER '+bad:'ALLES OK');process.exit()})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,500));process.exit(1)});
 diff -ruN '--exclude=*.png' n111/tests/zuzweit.js n113/tests/zuzweit.js
 --- n111/tests/zuzweit.js	1970-01-01 00:00:00.000000000 +0000
-+++ n113/tests/zuzweit.js	2026-12-30 22:57:53.111068932 +0000
-@@ -0,0 +1,36 @@
++++ n113/tests/zuzweit.js	2026-12-30 23:01:56.731606369 +0000
+@@ -0,0 +1,43 @@
 +// Zwei bis drei Geräte (eigene Speicher) spielen auf einer Insel. Statt Internet dient der Testprozess als Leitung.
 +const {chromium,devices}=require('playwright'),srv=require('./srv');const MODI=process.argv[2]?[process.argv[2]]:['mit','gegen'],PO=8973;(async()=>{let bad=0;const ok=(n,v,z='')=>{if(!v)bad++;console.log(v?'ok':'BAD',n,z)};
 +const s=srv(PO),b=await chromium.launch(process.env.EGO?{args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}:{}),alle=[],er=[];
@@ -171,6 +171,13 @@ diff -ruN '--exclude=*.png' n111/tests/zuzweit.js n113/tests/zuzweit.js
 + await A.evaluate(()=>{const b=[...$('dlg').querySelectorAll('button')].find(b=>/ufwachen/.test(b.textContent));if(b)b.click()});await w(500);
 + // Raid: der Gastgeber schlägt die Wand des Gasts ein
 + const wand=await A.evaluate(q=>{const i=idx(q.a+1,q.b+3);const v=O[Z.o[i]]?.id;NET.n&&setObj(i,0);return[v,i]},bau);await w(900);const weg=await B.evaluate(i=>Z.o[i],wand[1]);ok('Eingerissene Wand fehlt bei beiden',wand[0]==='wall1'&&!weg,JSON.stringify([wand,weg]));
++ // Ereignisse: Abwurf und gesicherte Kiste kennt auch der Gast, er kann das Schloss starten
++ await A.evaluate(()=>{const a=tx(P.x),b=tx(P.y),i=idx(a-6,b-8),k=idx(a-9,b-8);setObj(i,'drop');S.air={i,t:S.t,o:0};setObj(k,'zkiste');S.zk={i:k,d:dayNo(),s:0,r:90,w:9,t:S.t}});await w(1600);
++ const er=await B.evaluate(()=>{const r=[S.air&&O[Z.o[S.air.i]]?.id,S.zk&&O[Z.o[S.zk.i]]?.id,REN.goals().some(g=>g.n==='Abwurf')];if(S.zk)ZKI.start();return r});await w(1500);const es=await Promise.all([A,B].map(p=>p.evaluate(()=>S.zk&&[S.zk.s,S.zk.r<90])));ok('Gast sieht Abwurf und startet die Kiste',er[0]==='drop'&&er[1]==='zkiste'&&er[2]&&es.every(q=>q&&q[0]===1&&q[1]),JSON.stringify([er,es]));
++ await A.evaluate(()=>{S.zk.r=.2});await w(1500);const ga=await A.evaluate(()=>[S.zk&&S.zk.s,S.zk&&S.zk.r,paused,dead,S.in,ZKI.da()]);await w(1500);const eo=await B.evaluate(()=>[S.zk&&S.zk.s,S.zk&&(Z.box[S.zk.i]||[]).length>0]);ok('Offene Kiste kommt beim Gast an',eo[0]===2&&eo[1],JSON.stringify([ga,eo]));
++ // Geschütz des Gasts: schießt auf den fremden Gastgeber, nicht auf seinen Besitzer
++ const gs=await B.evaluate(q=>{P.x=(q.a+2)*16+8;P.y=(q.b+7)*16;const i=idx(q.a+5,q.b+6);NET.bau=1;setObj(i,'turret');NET.bau=0;Z.box[i]=[{i:'kugel',q:40}];P.hp=100;return i},bau);await w(1200);await A.evaluate(q=>{P.x=(q.a+8)*16;P.y=(q.b+7)*16;P.hp=100;P.inv0=0;for(let y=4;y<9;y++)for(let x=5;x<10;x++){const i=idx(q.a+x,q.b+y);if(O[Z.o[i]]?.id!=='turret')setObj(i,0)}},bau);await w(1600);
++ const gh=await Promise.all([A,B].map(p=>p.evaluate(()=>P.hp)));ok('Fremdes Geschütz trifft den Gastgeber, nicht den Besitzer',gh[0]<100&&gh[1]>=99,gh.join());await B.evaluate(i=>setObj(i,0),gs);await A.evaluate(q=>{P.hp=100;P.x+=60},bau);await w(500);
 + // Gast geht und kommt wieder: Team, Schlafsack und Base sind noch da
 + await A.evaluate(()=>TEAM.einladen(NET.sp.keys().next().value));await w(600);await B.evaluate(()=>TEAM.antwort(1));await w(700);await B.evaluate(()=>NET.ende(''));await w(600);await B.evaluate(async c=>{NET.name='Ben';await NET.bei(c)},code);await w(1500);
 + const zur=await B.evaluate(q=>[TEAM.im(1),fremd(q.t),SCHLAF.liste().length,Math.round(hyp(P.x/16-q.a,P.y/16-q.b))],bau),za=await A.evaluate(q=>[TEAM.im(NET.sp.keys().next().value),fremd(q.t)],bau);ok('Wiederkommen: Team, Tür und Schlafsack bleiben',zur[0]&&!zur[1]&&zur[2]===1&&zur[3]<30&&za[0]&&!za[1],JSON.stringify([zur,za]));
