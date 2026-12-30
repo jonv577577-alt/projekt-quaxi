@@ -15,7 +15,7 @@ async function boot(){
   SAVE.init();try{SND.on=localStorage.getItem(LK+'ton')!=='0';SND.musOn=localStorage.getItem(LK+'musik')!=='0'}catch{}
   makeObjects();makeChars();makeIcons();balkenBilder();REN.init($('game'));egoInit();bindInput();egoVorrat();VORRAT.los();titleArt();
   let last=performance.now(),acc=0,seeT=0;const loop=t=>{requestAnimationFrame(loop);let dt=Math.min(.1,(t-last)/1000);last=t;if(!S||!Z){return}
-    if(!paused||NET.n&&!dead&&$('title').hidden){if(paused){IN.x=IN.y=0;IN.act=IN.fix=false}acc+=dt;let n=0;while(acc>=1/60&&n++<6){acc-=1/60;try{update(1/60)}catch(e){WACHT.fehler(e);break}if(paused&&!NET.n)break}if(n>=6)acc=0;seeT-=dt;if(seeT<0){seeT=.5;try{REN.see();SND.tick(musikWahl())}catch(e){reportError(e)}}}
+    if(!VORH.an&&(!paused||NET.n&&!dead&&$('title').hidden)){if(paused){IN.x=IN.y=0;IN.act=IN.fix=false}acc+=dt;let n=0;while(acc>=1/60&&n++<6){acc-=1/60;try{update(1/60)}catch(e){WACHT.fehler(e);break}if(paused&&!NET.n)break}if(n>=6)acc=0;seeT-=dt;if(seeT<0){seeT=.5;try{REN.see();SND.tick(musikWahl())}catch(e){reportError(e)}}}
     if($('title').hidden){try{REN.draw(paused?0:dt)}catch(e){reportError(e)}try{UI.hud()}catch(e){reportError(e)}}};requestAnimationFrame(loop);
   const L=SAVE.local(),go=$('go'),nw=$('nw'),inf=$('inf');let cloud,late=false;
   const hot=window.claude?.hot;const flush=()=>{if(S&&!dead){KSP.voll=1;try{SAVE.now(S)}finally{KSP.voll=0}SAVE.push(true)}};

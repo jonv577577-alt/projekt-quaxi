@@ -2,10 +2,10 @@
 process.env.EGO='1';const {chromium,devices}=require('playwright'),srv=require('./srv');
 (async()=>{const s=srv(8998),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let bad=0;const ok=(n,v)=>{if(!v)bad++;console.log(v?'ok':'BAD',n)};
 const c=await b.newContext({...devices['iPhone 13'],deviceScaleFactor:1,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>{bad++;console.log('BAD',e.stack.slice(0,500))});
-await p.goto('http://localhost:8998/');await p.waitForFunction(()=>!$('go').disabled);await p.click('#go');await p.waitForTimeout(300);
+await p.goto('http://localhost:8998/');await p.waitForFunction(()=>!$('go').disabled);await p.click('#go');await p.waitForTimeout(300);await p.waitForFunction(()=>typeof VORH!=='object'||!VORH.an,null,{timeout:30000});
 const cdp=await c.newCDPSession(p),F=new Map(),tu=(t)=>cdp.send('Input.dispatchTouchEvent',{type:t,touchPoints:[...F].map(([id,[x,y]])=>({x,y,id}))});
 const ab=async(i,x,y)=>{F.set(i,[x,y]);await tu('touchStart')},zu=async(i,x,y)=>{F.set(i,[x,y]);await tu('touchMove')},auf=async i=>{F.delete(i);await tu('touchEnd')};
-await p.evaluate(()=>{$('vor').hidden=true;S=newState(1111);play();S.t=1.42;S.an={s:6};spawner=()=>{};E.length=0;window.lauf=(n,f)=>{for(let k=0;k<n;k++){f&&f(k);update(1/60);hitstop=LUPE=0}};
+await p.evaluate(()=>{$('vor').hidden=true;S=newState(1111);play();if(typeof VORH==='object')VORH.ende();S.t=1.42;S.an={s:6};spawner=()=>{};E.length=0;window.lauf=(n,f)=>{for(let k=0;k<n;k++){f&&f(k);update(1/60);hitstop=LUPE=0}};
  // freie Wiese ringsum
  window.wiese=()=>{E.length=0;const X=tx(P.x),Y=tx(P.y);for(let y=-9;y<=9;y++)for(let x=-9;x<=9;x++){Z.o[idx(X+x,Y+y)]=0;Z.g[idx(X+x,Y+y)]=G.GRASS}REN.reset();REN.lv++};wiese();EGO.yaw=0});
 ok('3D-Ansicht läuft',await p.evaluate(()=>EGO.on&&EGO.da&&!$('g3').hidden));
