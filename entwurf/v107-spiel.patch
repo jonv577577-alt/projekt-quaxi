@@ -1,13 +1,26 @@
 diff -ruN '--exclude=*.webp' n106/restlicht/index.html n107/restlicht/index.html
 --- n106/restlicht/index.html	2026-12-30 11:40:06.710073972 +0000
-+++ n107/restlicht/index.html	2026-12-30 13:25:31.499861204 +0000
++++ n107/restlicht/index.html	2026-12-30 13:32:40.628599598 +0000
 @@ -33,5 +33,5 @@
  <script src="js/stufen.js?v=106"></script><script src="js/quer.js?v=106"></script>
  <script src="js/wacht.js?v=106"></script>
  <script src="js/wegpunkt.js?v=106"></script><script src="js/schuetze.js?v=106"></script><script src="js/sprengung.js?v=106"></script><script src="js/techbaum.js?v=106"></script><script src="js/feindbasis.js?v=106"></script><script src="js/faellen.js?v=106"></script><script src="js/feuer.js?v=106"></script><script src="js/bauteile.js?v=106"></script>
 -<script src="js/treppen.js?v=106"></script><script src="js/decke.js?v=106"></script><script src="js/einsturz.js?v=106"></script><script src="js/ziehen.js?v=106"></script><script src="js/waffen4.js?v=106"></script><script src="js/waffen5.js?v=106"></script><script src="js/material.js?v=106"></script><script src="js/bodenstaendig.js?v=106"></script><script src="js/greifen.js?v=106"></script><script src="js/essen.js?v=106"></script><script src="js/kleider3.js?v=106"></script><script src="js/physik.js?v=106"></script><script src="js/vorhang.js?v=106"></script><script src="js/rohstoffe.js?v=106"></script><script src="js/mitspieler.js?v=106"></script><script src="js/begegnung.js?v=106"></script><script src="js/web.js?v=106"></script>
-+<script src="js/treppen.js?v=106"></script><script src="js/decke.js?v=106"></script><script src="js/einsturz.js?v=106"></script><script src="js/ziehen.js?v=106"></script><script src="js/waffen4.js?v=106"></script><script src="js/waffen5.js?v=106"></script><script src="js/material.js?v=106"></script><script src="js/bodenstaendig.js?v=106"></script><script src="js/greifen.js?v=106"></script><script src="js/essen.js?v=106"></script><script src="js/kleider3.js?v=106"></script><script src="js/physik.js?v=106"></script><script src="js/vorhang.js?v=106"></script><script src="js/rohstoffe.js?v=106"></script><script src="js/mitspieler.js?v=106"></script><script src="js/begegnung.js?v=106"></script><script src="js/presse.js?v=106"></script><script src="js/ziele.js?v=106"></script><script src="js/fern.js?v=106"></script><script src="js/technikraum.js?v=106"></script><script src="js/leiste.js?v=106"></script><script src="js/web.js?v=106"></script>
++<script src="js/treppen.js?v=106"></script><script src="js/decke.js?v=106"></script><script src="js/einsturz.js?v=106"></script><script src="js/ziehen.js?v=106"></script><script src="js/waffen4.js?v=106"></script><script src="js/waffen5.js?v=106"></script><script src="js/material.js?v=106"></script><script src="js/bodenstaendig.js?v=106"></script><script src="js/greifen.js?v=106"></script><script src="js/essen.js?v=106"></script><script src="js/kleider3.js?v=106"></script><script src="js/physik.js?v=106"></script><script src="js/vorhang.js?v=106"></script><script src="js/rohstoffe.js?v=106"></script><script src="js/mitspieler.js?v=106"></script><script src="js/begegnung.js?v=106"></script><script src="js/presse.js?v=106"></script><script src="js/ziele.js?v=106"></script><script src="js/fern.js?v=106"></script><script src="js/technikraum.js?v=106"></script><script src="js/leiste.js?v=106"></script><script src="js/knopfplatz.js?v=106"></script><script src="js/web.js?v=106"></script>
  </body></html>
+diff -ruN '--exclude=*.webp' n106/restlicht/js/aufsatz.js n107/restlicht/js/aufsatz.js
+--- n106/restlicht/js/aufsatz.js	2026-12-30 10:08:30.358134964 +0000
++++ n107/restlicht/js/aufsatz.js	2026-12-30 13:31:58.096375036 +0000
+@@ -45,7 +45,8 @@
+    if(p==='s')o[x]=m;if(x==='daempf'&&o.feu)o.feu.position.z-=.17}
+   if(aufHat(id,'magazin')&&o.mag)o.mag.scale.y=1.4}
+ {const s0=schussTeile;schussTeile=function(Wg,id,G){const o=s0(Wg,id,G);try{aufsAn(Wg,id,o)}catch(e){reportError(e)}return o}}
+-const visH=(w,id)=>{const x=optik(id);return id==='gewehr'?w.s:x==='holo'?w.s+.034:x==='visier'?w.s+.024:x==='fern8'?w.s+.032:w.s};
++const VISK={pistole:.108}; // Höhe von Kimme und Korn am Modell, ohne Aufsatz
++const visH=(w,id)=>{const x=optik(id);return id==='gewehr'?w.s:x==='holo'?w.s+.034:x==='visier'?w.s+.024:x==='fern8'?w.s+.032:VISK[id]??w.s};
+ // Laserstrahl vom Gerät bis zum ersten Hindernis in Blickrichtung
+ function blickWeite(k,ya,ni){const c=Math.cos(ni),dx=Math.cos(ya)*c,dy=Math.sin(ni),dz=Math.sin(ya)*c;for(let d=.6;d<30;d+=.2){const x=k.x+dx*d,y=k.y+dy*d,z=k.z+dz*d;if(y<S.fz*EH+.02)return d;const X=x*T,Y=z*T;if(!inZ(X>>4,Y>>4))return d;const o=O[Z.o[idx(X>>4,Y>>4)]];if(o&&o.so&&y<S.fz*EH+(o.wall?EH:o.tl==='axe'&&!o.st?4:1)&&solidAt(X,Y,1))return d;for(const e of E)if(e.hp>0&&(e.z||0)===S.fz&&hyp(e.x-X,e.y-Y)<(e.m.r||5)+1&&y<S.fz*EH+2)return Math.max(.6,d-.1)}return 30}
+ {const h0=EGO.hand;EGO.hand=function(dt){h0.call(this,dt);const h=this.ha,o=h.userData,T3=o.t,glas=!$('glas').hidden;if(glas)h.visible=false;let L=this.las;const an=h.visible&&!dead&&T3&&T3.laser;if(!an){if(L)L.visible=false}else{if(!L){L=this.las=new THREE.Group();const M=new THREE.MeshBasicMaterial({color:'#ff1c10',transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}),c=new THREE.CylinderGeometry(0.0022,.0022,1,5,1,true);c.translate(0,.5,0);c.rotateX(Math.PI/2);L.s=new THREE.Mesh(c,M);const d=cv(32,32),g=d.x.createRadialGradient(16,16,1,16,16,15);g.addColorStop(0,'#ffffff');g.addColorStop(.22,'#ff5040');g.addColorStop(.5,'#ff10103a');g.addColorStop(1,'#ff101000');d.x.fillStyle=g;d.x.fillRect(0,0,32,32);const t=texAus(d);t.magFilter=THREE.LinearFilter;L.p=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:t,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));L.add(L.s,L.p);this.k.add(L)}
 diff -ruN '--exclude=*.webp' n106/restlicht/js/begegnung.js n107/restlicht/js/begegnung.js
 --- n106/restlicht/js/begegnung.js	2026-12-30 13:15:03.633688838 +0000
 +++ n107/restlicht/js/begegnung.js	2026-12-30 13:15:03.672707731 +0000
@@ -20,6 +33,27 @@ diff -ruN '--exclude=*.webp' n106/restlicht/js/begegnung.js n107/restlicht/js/be
    // Liegt kein Gewässer auf dem Weg? Sonst käme niemand zu Fuß hin
    trocken(x,y,X,Y){const n=Math.ceil(hyp(X-x,Y-y)/12);for(let k=0;k<=n;k++){const u=tx(x+(X-x)*k/n),v=tx(y+(Y-y)*k/n);if(!inZ(u,v)||nass(idx(u,v)))return false}return true},
    frei(){return S.ms.l.filter(m=>!MS.e.has(m.id)&&!(m.to>S.t))},
+diff -ruN '--exclude=*.webp' n106/restlicht/js/ego.js n107/restlicht/js/ego.js
+--- n106/restlicht/js/ego.js	2026-12-30 11:34:46.818056743 +0000
++++ n107/restlicht/js/ego.js	2026-12-30 13:28:34.526872163 +0000
+@@ -4,7 +4,7 @@
+   brocken:[[0,0,0,0,0,0,0],[.2,0,.045,-.035,.12,0,0],[.36,0,.015,-.21,-.42,0,.05,1],[.5,0,-.01,-.19,-.46,0,.06],[1,0,0,0,0,0,0]],
+   links:[[0,0,0,0,0,0,0],[.18,.07,.05,-.02,.2,-.35,-.5],[.36,-.2,.02,-.14,-.75,.45,.85,1],[.5,-.24,-.05,-.1,-.9,.55,1],[1,0,0,0,0,0,0]],
+   rechts:[[0,0,0,0,0,0,0],[.18,-.12,.05,-.03,.15,.45,.75],[.36,-.02,.03,-.16,-.85,-.2,-.55,1],[.5,.05,-.04,-.12,-1,-.35,-.75],[1,0,0,0,0,0,0]]};
+-let TRAG=[0,.45,.05,.02,-.03,-.1];const TRAGL={brocken:[0,0,0,0,.02,0],axt:[-.05,.3,0,0,-.01,-.02],hacke:[-.05,.3,0,0,-.01,-.02],machete:[-.08,.45,.05,0,-.08,-.18],keule:[-.08,.45,.05,0,-.08,-.18],blutaxt:[-.08,.45,.05,0,-.08,-.18],tklinge:[-.08,.45,.05,0,-.08,-.18],speer:[-.36,.45,.28,0,-.03,-.09]}; // eigene Haltung für besonders lange Stücke
++let TRAG=[0,.45,.05,.02,-.03,-.1];const TRAGL={brocken:[0,0,0,0,.02,0],axt:[-.12,.42,-.1,.035,-.05,-.17],hacke:[-.12,.42,-.1,.035,-.05,-.17],machete:[-.08,.45,.05,0,-.08,-.18],keule:[-.08,.45,.05,0,-.08,-.18],blutaxt:[-.08,.45,.05,0,-.08,-.18],tklinge:[-.08,.45,.05,0,-.08,-.18],speer:[-.36,.45,.28,0,-.03,-.09]}; // eigene Haltung für besonders lange Stücke
+ // Lampen, die gerade aus sind, sollen nichts kosten
+ {const C=THREE.ShaderChunk,k='lights_fragment_begin',a='getPointLightInfo( pointLight, geometryPosition, directLight );',i=C[k].indexOf(a),j=C[k].indexOf('RE_Direct( directLight',i),e=C[k].indexOf(';',j)+1;if(i>0&&j>0)C[k]=C[k].slice(0,i)+'if(pointLight.color.r+pointLight.color.g>0.){'+C[k].slice(i,e)+'}'+C[k].slice(e)}
+ // Wolkenmuster einmal vorab rechnen statt für jeden Bildpunkt neu: kachelt nach 32 Einheiten
+@@ -234,7 +234,7 @@
+   let rx=0,ry=0,rz=0,dx=0,dy=0,dz=0;if(HB);else if(build&&build.id!=='x'){rx=-f*.3;dz=-f*.12;dy=-f*.03}else if(stich){dz=-f*(id?.36:.3);dx=-f*.14;dy=f*.1;rx=id?-f*.6:-f*.1}else if(k3==='tool'){rx=-f*.95;ry=f*.42;rz=f*.18;dx=-f*.1;dy=f*.1;dz=-f*.16}else{rx=-f*.7;rz=f*(se>0?.95:.25);ry=f*(se>0?.5:.75);dx=-f*(se>0?.14:.22);dy=f*(se>0?.08:.14);dz=-f*.14}
+   
+   /* Hochformat: von schräg oben auf Hand und Waffe schauen statt den Arm entlang */const HV=!st?(id==='bogen'&&!build?[.1,0,0,.02]:k3==='gun'&&!build?[.16*(1-(SCH.a||0)),-.02,0,.05]:['wurf','eat','mat'].includes(k3)&&!build?/* links neben den Knöpfen, damit man den Gegenstand sieht */[.2,.06,-.115,.0]:[.26,.025,-.03,.02]):this.hv||(id==='bogen'&&!build?[.26,-.07,.02,.08]:k3==='gun'&&!build?[.3*(1-(SCH.a||0)),-.08,.02,.1]:[.55,-.15,-.02,.1]);rx+=HV[0];dy+=HV[1];dx+=HV[2];dz+=HV[3];
+-  /* Traghaltung langer Werkzeuge: schräg nach vorn geneigt, damit Klinge und Kopf im Bild sind. Im Hieb geht sie in die Schlagbahn über */if(!st&&(!stich||TRAGL[id])&&id&&!build&&(k3==='tool'||k3==='wep')&&id!=='bogen'){const t=1,q=TRAGL[id]||TRAG;rx+=q[0]*t;ry+=q[1]*t;rz+=q[2]*t;dx+=q[3]*t;dy+=q[4]*t;dz+=q[5]*t}
++  if(build){dy-=.13;dx+=.05}/* Traghaltung langer Werkzeuge: schräg nach vorn geneigt, damit Klinge und Kopf im Bild sind. Im Hieb geht sie in die Schlagbahn über */if(!st&&(!stich||TRAGL[id])&&id&&!build&&(k3==='tool'||k3==='wep')&&id!=='bogen'){const t=1,q=TRAGL[id]||TRAG;rx+=q[0]*t;ry+=q[1]*t;rz+=q[2]*t;dx+=q[3]*t;dy+=q[4]*t;dz+=q[5]*t}
+   const R3=this.hq||(this.hq={e:new THREE.Euler(),v:new THREE.Vector3()});R3.e.set(rx,ry,rz,'YXZ');h.rotation.copy(R3.e);R3.v.set(.33,-.52,-.42);const pv=[.33,-.52,-.42];R3.v.applyEuler(R3.e);h.scale.setScalar(sc);h.position.set((pv[0]-R3.v.x)*sc+dx+bx-st*.1,(pv[1]-R3.v.y)*sc+dy-b+Math.sin(REN.t*1.8)*.005-(P.roll>0?.4:0)+(st?.12:.1)+0,(pv[2]-R3.v.z)*sc+dz-st*.22);if(HB&&HA&&!this.hs3)this.hieb(h,HB,q);else if(h.userData.kn){const R=h.userData.R;h.userData.kn=0;if(R){R.quaternion.set(0,0,0,1);R.position.set(0,0,0)}}},
+ // Hieb um die Faust: zurückziehen, durchschlagen, beim Aufprall kurz stecken, zurückfedern. Zeilen: Zeitpunkt, Verschiebung x y z, Drehung x y z
+ hieb(h,K,q){let i=0;while(i<K.length-2&&q>K[i+1][0])i++;const a=K[i],b=K[i+1];let t=clamp((q-a[0])/(b[0]-a[0]),0,1);t=b[7]?t*t:t*t*(3-2*t);const v=n=>lerp(a[n],b[n],t),H=this.hbq||(this.hbq={g:new THREE.Vector3(),q:new THREE.Quaternion(),e:new THREE.Euler()});h.updateMatrix();H.g.setFromMatrixPosition(h.userData.W).applyMatrix4(h.matrix);H.e.set(v(4),v(5),v(6),'YXZ');H.q.setFromEuler(H.e);h.quaternion.premultiply(H.q);h.position.sub(H.g).applyQuaternion(H.q).add(H.g);h.position.x+=v(1);h.position.y+=v(2);h.position.z+=v(3);
 diff -ruN '--exclude=*.webp' n106/restlicht/js/fern.js n107/restlicht/js/fern.js
 --- n106/restlicht/js/fern.js	1970-01-01 00:00:00.000000000 +0000
 +++ n107/restlicht/js/fern.js	2026-12-30 11:54:03.633474581 +0000
@@ -64,6 +98,30 @@ diff -ruN '--exclude=*.webp' n106/restlicht/js/game.js n107/restlicht/js/game.js
    if(mon<max&&(monT<=0||poi&&!bl&&mon<ortRest(poi))){const p=pos();if(p){monT=bl?3:ni?14+Math.random()*16:26+Math.random()*24;const r=Math.random();if(poi&&(poi.k==='camp'||poi.k==='kraft'||poi.k==='klinik')||d>=3)kind=r<.5?'schlurf':'renner';else if(d>=2||poi)kind=r<.75?'schlurf':'renner';if(d>=4&&ni&&!E.some(e=>e.k==='brecher')&&r<(bl?.5:.22))kind='brecher';kind=ortArt(artWahl(kind),poi,...p);const e=spawn(kind,...p);if(bl)e.st='chase';else{e.lo=1;schlafen(e,poi);if(poi&&poi.x!=null)e.ort=ortK(poi)}}}
    if(bl&&frac()>.86&&S.kolN!==nightNo()&&!E.some(e=>e.k==='koloss')){const p=pos();if(p){const e=spawn('koloss',...p);e.on=1;e.st='chase';UI.big('Der Koloss','Triff ihn hart, während er ausholt');SND.fx('roar');shake=8}}
    if(d>=2&&!E.some(e=>e.k==='wolf')&&Z.g[idx(X,Y)]===G.FOREST&&Math.random()<(ni?.02:.008)){const p=pos();if(p){SND.fx('howl');for(let k=0;k<(d>5?3:2);k++){const x=p[0]+k*9-9,y=p[1]+(k%2)*8;if(!boxHit(x,y,5))spawn('wolf',x,y).st='chase'}}}
+diff -ruN '--exclude=*.webp' n106/restlicht/js/knopfplatz.js n107/restlicht/js/knopfplatz.js
+--- n106/restlicht/js/knopfplatz.js	1970-01-01 00:00:00.000000000 +0000
++++ n107/restlicht/js/knopfplatz.js	2026-12-30 13:32:40.625112154 +0000
+@@ -0,0 +1,20 @@
++// Restlicht: Knöpfe selbst anordnen. Verschieben mit dem Finger, größer und kleiner, gilt auf diesem Gerät für alle Welten.
++'use strict';
++const KPL={ids:{act:'Schlagen',jmp:'Springen',duk:'Ducken',rol:'Rolle',nal:'Nachladen',ziel:'Zielen',use:'Benutzen',wwx:'Waffe',heil:'Heilen'},p:{},an:0,w:null};
++try{const o=JSON.parse(localStorage.getItem(LK+'knoepfe')||'{}');for(const k in KPL.ids)if(Array.isArray(o[k])&&o[k].length===3&&o[k].every(Number.isFinite))KPL.p[k]=[o[k][0],o[k][1],clamp(o[k][2],.7,1.6)]}catch{}
++function kplSetz(){for(const k in KPL.ids){const s=$(k).style,q=KPL.p[k];$(k).classList.toggle('kpl',!!q);if(q){s.setProperty('--kx',q[0]+'px');s.setProperty('--ky',q[1]+'px');s.setProperty('--ks',q[2])}}}
++// Anderes Gerät oder andere Bildgröße: Was aus dem Bild ragt, rutscht zurück ins Bild
++function kplPruef(){let n=0;for(const k in KPL.p){const r=$(k).getBoundingClientRect();if(!r.width||document.body.matches('.flug,.bld'))continue;const q=KPL.p[k],x=r.left<0?-r.left:r.right>innerWidth?innerWidth-r.right:0,y=r.top<0?-r.top:r.bottom>innerHeight?innerHeight-r.bottom:0;if(x||y){q[0]+=x;q[1]+=y;n++}}if(n)kplSetz();return n}
++function kplSpeich(){try{localStorage.setItem(LK+'knoepfe',JSON.stringify(KPL.p))}catch{}}
++{const L=document.createElement('div');L.id='kned';L.hidden=true;L.innerHTML='<div><b></b><button data-k="-">−</button><button data-k="+">+</button><button data-k="x">Zurücksetzen</button><button data-k="ok">Fertig</button></div>';document.body.append(L);const T1=L.querySelector('b');let z=null;
++ const wahl=k=>{KPL.w=k;for(const i in KPL.ids)$(i).classList.toggle('kw',i===k);T1.textContent=k?KPL.ids[k]:'Zieh einen Knopf dahin, wo du ihn willst';for(const b of L.querySelectorAll('[data-k="-"],[data-k="+"]'))b.disabled=!k};
++ KPL.auf=()=>{UI.close();if(build)UI.endBuild();paused=true;KPL.an=1;L.hidden=false;document.body.classList.add('knedit');kplPruef();wahl(null)};
++ KPL.zu=()=>{if(!KPL.an)return;KPL.an=0;z=null;L.hidden=true;wahl(null);document.body.classList.remove('knedit');kplPruef();kplSpeich();resetIn();paused=!!document.hidden};
++ const treff=(x,y)=>{let b=null,bd=1e9;for(const k in KPL.ids){const r=$(k).getBoundingClientRect();if(!r.width||x<r.left-8||x>r.right+8||y<r.top-8||y>r.bottom+8)continue;const d=hyp(x-(r.left+r.right)/2,y-(r.top+r.bottom)/2);if(d<bd){bd=d;b=k}}return b};
++ L.addEventListener('pointerdown',e=>{if(e.target.closest('div>div'))return;e.preventDefault();const k=treff(e.clientX,e.clientY);wahl(k);if(!k)return;const q=KPL.p[k]||(KPL.p[k]=[0,0,1]);z={id:e.pointerId,k,x:e.clientX-q[0],y:e.clientY-q[1]};try{L.setPointerCapture(e.pointerId)}catch{}});
++ L.addEventListener('pointermove',e=>{if(!z||z.id!==e.pointerId)return;const q=KPL.p[z.k];q[0]=Math.round(e.clientX-z.x);q[1]=Math.round(e.clientY-z.y);kplSetz();kplPruef()});
++ for(const t of['pointerup','pointercancel'])L.addEventListener(t,()=>{if(z)kplSpeich();z=null});
++ L.addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;SND.fx('ui');if(k==='ok')return KPL.zu();if(k==='x')KPL.p={};else if(KPL.w){const q=KPL.p[KPL.w]||(KPL.p[KPL.w]=[0,0,1]);q[2]=clamp(+(q[2]+(k==='+'?.1:-.1)).toFixed(2),.7,1.6)}kplSetz();kplPruef();kplSpeich()});
++ const a0=UI.act;UI.act=function(a){return a==='knoepfe'?KPL.auf():a0.call(this,a)};
++ const r0=UI.render;UI.render=function(...a){const r=r0.apply(this,a),m=this.p==='menu'&&EGO.on&&$('sheet').querySelector('[data-a="blick"],[data-a="grafik"]');if(m&&!$('sheet').querySelector('[data-a="knoepfe"]'))m.insertAdjacentHTML('afterend','<button data-a="knoepfe">Knöpfe anordnen</button>');return r};
++ addEventListener('resize',()=>setTimeout(()=>{if(kplPruef())kplSpeich()},300));kplSetz()}
 diff -ruN '--exclude=*.webp' n106/restlicht/js/leiste.js n107/restlicht/js/leiste.js
 --- n106/restlicht/js/leiste.js	1970-01-01 00:00:00.000000000 +0000
 +++ n107/restlicht/js/leiste.js	2026-12-30 13:25:31.496294034 +0000
@@ -148,6 +206,28 @@ diff -ruN '--exclude=*.webp' n106/restlicht/js/presse.js n107/restlicht/js/press
 + const t0=MS.tick;MS.tick=function(e,dt){if(e.neu&&e.st!=='chase'&&!(e.jagd&&e.jagd.hp>0)&&!(e.schr>S.play)){const[X,Y,z]=e.neu,d=hyp(X-e.x,Y-e.y);if(S.play>z||d<70){if(d<70)this.sag(e,['Ah, hier ist jemand.','Brauchst du noch lange?','Ich hab die Maschine gehört.'][Math.random()*3|0]);e.neu=null}else{e.sw=Math.max(0,(e.sw||0)-dt);e.mv=0;if(!this.fest(e,dt))this.geh(e,X,Y,dt,52);return}}return t0.call(this,e,dt)}}
 +// Wird die Maschine zerstört, fällt der Inhalt heraus
 +{const s0=setObj;setObj=function(i,id,...r){if(S&&S.vw&&S.vw[i]&&Z===S.over&&id!=='verwerter'&&Z.o[i]===OID.verwerter){const m=S.vw[i];delete S.vw[i];for(const e of[...m.e,...m.a])if(e.q>0)drop(e.i,e.q,(i%Z.w)*T+8,(i/Z.w|0)*T+18)}return s0.call(this,i,id,...r)}}
+diff -ruN '--exclude=*.webp' n106/restlicht/js/schuss.js n107/restlicht/js/schuss.js
+--- n106/restlicht/js/schuss.js	2026-12-30 11:55:53.117971682 +0000
++++ n107/restlicht/js/schuss.js	2026-12-30 13:30:31.215034993 +0000
+@@ -17,6 +17,7 @@
+   if(w&&w.f){const m=new THREE.Mesh(M3.feug||(M3.feug=new THREE.PlaneGeometry(1,1)),M3.feum||(M3.feum=new THREE.MeshBasicMaterial({map:feuerT(0),color:'#e8d8c8',transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,side:THREE.DoubleSide})));m.position.set(...w.m);m.visible=false;m.renderOrder=8;Wg.add(m);o.feu=m}
+   if(id==='bogen'){const Z1=M3.sehneg||(M3.sehneg=(()=>{const N=new Netz();N.rohr([0,0,0],[0,1,0],.0022,.0022,5,farb('#e8e0c8'));return N.fertig()})());o.se=[0,1].map(()=>{const m=new THREE.Mesh(Z1,G.s);Wg.add(m);return m});const P1=M3.pfeilg||(M3.pfeilg=(()=>{const N=new Netz();N.rohr([0,0,0],[0,0,-.68],.0052,.0052,7,farb('#b98a58'));N.rohr([0,0,-.68],[0,0,-.74],.013,.001,4,farb('#aeb9c2'));for(let k=0;k<3;k++){const a=k*TAU/3+.5,c=Math.cos(a),s=Math.sin(a),f=farb('#c8452f');for(const q of[1,-1])N.quad([c*.005,s*.005,-.03],[c*.024,s*.024,-.02],[c*.022,s*.022,-.09],[c*.005,s*.005,-.13],[-s*q,c*q,0],undefined,f)}return N.fertig()})());const m=new THREE.Mesh(P1,Object.assign(G.s.clone(),{side:THREE.DoubleSide}));Wg.add(m);o.pf=m}
+   return o}
++const SENK={pistole:.5};
+ const sanft3=(t,a,b)=>{t=clamp((t-a)/(b-a),0,1);return t*t*(3-2*t)};
+ function huelse(E3,w){const g=M3.huelg||(M3.huelg=(()=>{const N=new Netz();N.rohr([0,-.011,0],[0,.011,0],.0042,.0042,8,farb('#e0aa3c'));N.rohr([0,-.013,0],[0,-.011,0],.005,.005,8,farb('#b98426'));return N.fertig()})());let h=SCH.hu.find(q=>q.l<=0);if(!h){if(SCH.hu.length>7)return;h={m:new THREE.Mesh(g,M3.metallk||(M3.metallk=new THREE.MeshPhongMaterial({vertexColors:true,specular:new THREE.Color('#ffffff'),shininess:60})))};E3.k.add(h.m);SCH.hu.push(h)}
+   const o=E3.ha.userData,p=new THREE.Vector3(.02,.06,-.05);if(o.W)p.applyMatrix4(o.W);E3.ha.updateMatrix();p.applyMatrix4(E3.ha.matrix);h.m.position.copy(p);h.m.scale.setScalar(w.f>.5?1.5:1);h.v=[.75+Math.random()*.35,.85+Math.random()*.4,.12+Math.random()*.2];h.d=[Math.random()*20-10,14+Math.random()*10,Math.random()*16];h.l=.75;h.m.visible=true}
+@@ -38,7 +39,9 @@
+   if(!w){SCH.a=0;return}
+   // Anlegen: Visier in die Bildmitte
+   const lt=NLAD&&NLAD.id===id?NLAD.t/NLAD.T:-1,an=lt<0&&(ZIELN.on||ZIEL.e&&(zielt()||SCH.seit<.4))?1:0;SCH.a+=(an-SCH.a)*(1-Math.exp(-q*(an?11:7)));const A=id==='bogen'?0:SCH.a*SCH.a*(3-2*SCH.a);
+-  if(A>.001){const e=h.matrix.elements,V3=SCH.V||(SCH.V=new THREE.Vector3());h.rotation.y-=.05*A;h.rotation.x-=.03*A;h.updateMatrix();V3.set(0,visH(w,id),-.1).applyMatrix4(o.W).applyMatrix4(h.matrix);h.position.x-=V3.x*A;h.position.y+=((ZIELN.q>.05?-.042*(1-ZIELN.q)-(optik(id)?0:.012)*ZIELN.q:-.042)-V3.y)*A;h.position.z+=.03*A;if(ZIELN.q>0){/* beim Zielen kommt die Waffe ans Auge */const n=optik(id)==='holo'?.3:.36;h.position.z+=Math.max(0,-n-V3.z-.03)*ZIELN.q*A}}
++  if(A>.001){const e=h.matrix.elements,V3=SCH.V||(SCH.V=new THREE.Vector3());/* Lauf genau in die Blickachse drehen, damit Kimme, Korn und Ziel auf einer Linie liegen */const V4=SCH.V4||(SCH.V4=new THREE.Vector3()),y9=visH(w,id);for(let i=0;i<2;i++){h.updateMatrix();V3.set(0,y9,0).applyMatrix4(o.W).applyMatrix4(h.matrix);V4.set(0,y9,w.m?w.m[2]:-.5).applyMatrix4(o.W).applyMatrix4(h.matrix).sub(V3);h.rotation.y+=Math.atan2(V4.x,-V4.z)*A;h.rotation.x-=Math.atan2(V4.y,-V4.z)*A}h.updateMatrix();V3.set(0,visH(w,id),-.1).applyMatrix4(o.W).applyMatrix4(h.matrix);h.position.x-=V3.x*A;h.position.y+=((ZIELN.q>.05?-.042*(1-ZIELN.q)-(optik(id)?0:.002)*ZIELN.q:-.042)-V3.y)*A;h.position.z+=.03*A;if(ZIELN.q>0){/* beim Zielen kommt die Waffe ans Auge */const n=optik(id)==='holo'?.3:.36;h.position.z+=Math.max(0,-n-V3.z-.03)*ZIELN.q*A}}
++  // Beim Anlegen sinkt der rechte Ellbogen: Hand und Unterarm drehen um den Griff nach unten und geben das Visier frei
++  if(o.R&&id!=='bogen'){const g=GRIFFE[id]&&GRIFFE[id].r,R=o.R;if(g){const V5=SCH.V5||(SCH.V5=new THREE.Vector3()),V6=SCH.V6||(SCH.V6=new THREE.Vector3()),w9=(SENK[id]??.95)*A*(lt<0?1:1-sanft3(lt,0,.1));V5.set(0,0,-1).transformDirection(o.W);R.quaternion.setFromAxisAngle(V5,w9);V5.set(g[0],g[1],g[2]).applyMatrix4(o.W);V6.copy(V5).applyQuaternion(R.quaternion);R.position.copy(V5).sub(V6)}}
+   const st=SCH.a*.35;h.position.z+=SCH.z*(1-st*.4);h.position.y+=SCH.p*.05;h.rotation.x+=SCH.p*(1-st);h.rotation.z+=SCH.ro*.5;
+   // Drehpunkt ist die Schulter: beim Hochschlagen nicht nach oben wandern
+   h.position.y-=Math.sin(SCH.p*(1-st))*.36;
 diff -ruN '--exclude=*.webp' n106/restlicht/js/technikraum.js n107/restlicht/js/technikraum.js
 --- n106/restlicht/js/technikraum.js	1970-01-01 00:00:00.000000000 +0000
 +++ n107/restlicht/js/technikraum.js	2026-12-30 12:03:28.471954628 +0000
@@ -266,8 +346,8 @@ diff -ruN '--exclude=*.webp' n106/restlicht/js/ziele.js n107/restlicht/js/ziele.
 + HILF.push(['Baue eine Hütte',()=>({t:'build',k:B('wall1')<6?'wall1':'door'})],['Stell einen Werkzeugschrank',()=>({t:'build',k:'wschr'})])}
 diff -ruN '--exclude=*.webp' n106/restlicht/style.css n107/restlicht/style.css
 --- n106/restlicht/style.css	2026-12-30 10:57:38.639146608 +0000
-+++ n107/restlicht/style.css	2026-12-30 13:25:31.496294034 +0000
-@@ -185,3 +185,13 @@
++++ n107/restlicht/style.css	2026-12-30 13:33:27.869653667 +0000
+@@ -185,3 +185,25 @@
  
  /* Fähigkeiten: eine Zeile je Karte, Stufen als Striche */
  .fae{grid-template-columns:1fr!important;gap:6px}.fae button{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:3px 10px;min-height:52px;padding:8px 12px;text-align:left}.fae button small{grid-column:1/-1;margin:0;line-height:1.2}.pkt5{display:flex;gap:4px}.pkt5 i{width:13px;height:6px;border-radius:2px;background:#4a4d50}.pkt5 i.an{background:#e0813a}
@@ -281,3 +361,15 @@ diff -ruN '--exclude=*.webp' n106/restlicht/style.css n107/restlicht/style.css
 +#hot .slot{width:46px;height:46px;aspect-ratio:auto;background:#15181a9c;border-radius:4px;border-bottom-width:2px}#hot .slot.on{background:#7a4526d9;box-shadow:inset 0 0 0 2px #e58a4c}#hot .slot small{display:none}#hot .slot .px{width:86%;height:86%;margin:0}#hot .slot b{font-size:14px;right:3px;top:auto;bottom:0}
 +#weis2{top:20%}body:has(#use:not([hidden])) #weis2{display:none}}
 +@media(orientation:landscape) and (max-height:560px) and (max-width:700px){#hot .slot{width:40px;height:42px}#mb button{width:44px;height:42px}}
++/* Baumenü quer: eine flache Reihe ganz unten, damit die Baustelle frei bleibt */
++@media(orientation:landscape) and (max-height:560px){#bb,body.ego.bld:not(.ham) #bb{left:calc(166px + var(--l));right:calc(106px + var(--r0));width:auto;max-width:none;margin:0;bottom:calc(6px + var(--b));display:flex;flex-wrap:wrap;gap:4px;align-items:center}
++#bbt{flex:0 0 100%;order:0;background:none;padding:0 4px 1px;justify-content:center;gap:2px 10px;text-shadow:0 1px 3px #000d,0 0 2px #000}#bbt b{font-size:18px;font-weight:500}#bbt small{width:auto;font-size:13px;color:#e4dccb}
++#ble{order:1;flex:1 1 200px;min-width:0;padding:4px;border-radius:4px;background:#15181a9c}#bb #ble button{border-radius:3px}
++#bb>button{order:2;flex:0 0 auto;width:auto;min-width:44px;min-height:46px;height:56px;padding:0 7px;border-radius:4px;background:#15181ab8;font:500 13px/1.1 "Barlow Semi Condensed",sans-serif}#bb>#bx{background:#7a4526d9}#bb>#bdel.on{background:#a8352b}#bb>#bhut.on,#bb>#bform.on{background:var(--hot2)}body.ego.bld.ham #bb{right:calc(14px + var(--r0))}}
++@media(orientation:landscape) and (max-height:560px) and (max-width:760px){#ble{flex-basis:100%}#bb>button{height:40px;min-height:40px;flex:1}}
++@media(orientation:landscape) and (max-height:560px){#ble .ham{flex:none;white-space:nowrap;padding:0 8px;font-size:15px;align-self:center;color:#e4dccb}#bb #ble .hk.ab{min-height:48px;align-self:center}}
++body:has(#big.on) #toast{top:auto;bottom:calc(96px + var(--b))}
++body:not(.flug):not(.bld) .kpl{translate:var(--kx) var(--ky);scale:var(--ks)}
++#kned{position:fixed;inset:0;z-index:30;background:#0b0d0e66;touch-action:none}#kned>div{position:absolute;left:50%;top:calc(10px + var(--t));transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:#1b1e20;padding:8px;border-radius:6px;max-width:calc(100vw - 20px)}#kned b{font:500 16px "Barlow Semi Condensed",sans-serif;padding:0 8px;white-space:nowrap;min-width:90px}#kned button{min-width:44px;min-height:44px;padding:0 12px;font-size:16px}#kned button:disabled{opacity:.4}#kned [data-k=ok]{background:#b4532a}
++body.knedit #hud{z-index:31;pointer-events:none}body.knedit #hud *{pointer-events:none!important}body.knedit :is(#act,#jmp,#duk,#rol,#nal,#ziel,#use,#wwx,#heil){display:grid!important;outline:2px dashed #f4ead6aa;outline-offset:3px;opacity:1!important}body.knedit #hud .kw{outline:3px solid #ffb45a}body.knedit :is(#tl,#tr,#weis,#weis2,#boss){visibility:hidden}body.knedit #use:empty::after{content:'Benutzen'}
++@media(orientation:landscape) and (max-height:560px) and (max-width:800px){#bot{transform:translateX(-54%)}}
