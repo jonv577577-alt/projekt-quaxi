@@ -1,12 +1,12 @@
 diff -ruN '--exclude=*.png' n107/tests/alle.sh n108/tests/alle.sh
 --- n107/tests/alle.sh	2026-12-30 13:37:14.360597136 +0000
-+++ n108/tests/alle.sh	2026-12-30 15:27:43.123281119 +0000
++++ n108/tests/alle.sh	2026-12-30 15:33:56.290568405 +0000
 @@ -7,7 +7,7 @@
  vorrat(){ export -f lauf; export L; printf '%s\n' "$@" | xargs -d '\n' -P3 -I{} bash -c 'lauf {}'; for t in "$@"; do melde "$(echo "$t"|tr ' ' _)"; done; }
  if [ "${2:-a}" = ab ]; then gruppe(){ V+=("$@"); }; V=(); eval "$(sed -n 's/^[ab]) \(.*\);;$/\1/p' alle.sh)"; vorrat "${V[@]}"; exit; fi
  case ${2:-a} in
 -a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe faellen handschlag techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
-+a) gruppe strom technik leben alt schritte feuer2; gruppe tsave etagen reparatur; gruppe faellen handschlag techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
++a) gruppe strom technik leben alt schritte feuer2 tour; gruppe tsave etagen reparatur; gruppe faellen handschlag techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
  b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke einsturz start echt loch greifen umbau sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung physik vorhang rohstoffe mitspieler begegnung dauer presse ziele fern technikraum "mitlang 42 9592";;
  c1) gruppe endg finger schwung knoepfe knopfplatz jagd; gruppe ego; gruppe sim3 ev tboss tperf;;
  c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
@@ -35,6 +35,21 @@ diff -ruN '--exclude=*.png' n107/tests/schritte.js n108/tests/schritte.js
 + S.q=Q.length-1;o.rest=anZiel(curQ())[2]===curQ()[2];
 + const w=[];S.t=1.45;S.airD=0;S.air=null;EVG.t=S.play;abwurf.call(null);S.airD=dayNo();const a=S.air;EVG.t=S.play;abwurf();w.push(S.air===a&&S.airD===0);EVG.t=S.play-200;S.airD=dayNo();abwurf();w.push(S.air!==a&&!!S.air&&S.airD===dayNo());w.push(!EVG.frei());o.w=w;return o});
 +console.log(JSON.stringify(r));ok('Hütte ohne Holz: 0/68',r.leer.includes('Holz 0/68'));ok('halb: 34/68',r.halb.includes('34/68'));ok('genug Holz: Wände setzen',r.voll.startsWith('Schritt 2')&&r.voll.includes('6 Wände'));ok('Tür fehlt Holz',r.tuerf.startsWith('Schritt 3')&&r.tuerf.includes('0/8'));ok('Tür setzen',r.tuer.includes('Lücke'));ok('Ziel erfüllt',r.fertig[0]===r.fertig[1]);ok('Axt: was fehlt',r.axt.includes('Holz 0/5')&&r.axt.includes('Stein'));ok('Axt: alles da',r.axt2.includes('Herstellen'));ok('andere Ziele unverändert',r.rest);ok('Abwurf wartet, wenn gerade etwas war',r.w[0]);ok('Abwurf kommt danach',r.w[1]&&r.w[2]);
++console.log(bad?bad+' Probleme':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
+diff -ruN '--exclude=*.png' n107/tests/tour.js n108/tests/tour.js
+--- n107/tests/tour.js	1970-01-01 00:00:00.000000000 +0000
++++ n108/tests/tour.js	2026-12-30 15:33:42.538558474 +0000
+@@ -0,0 +1,11 @@
++// Losziehen, heimkommen, wegschließen: Rückmeldung, Bestwert, Tod, Speichern
++const {chromium}=require('playwright'),srv=require('./srv');(async()=>{const s=srv(9851),b=await chromium.launch(),p=await(await b.newContext({serviceWorkers:'block'})).newPage();let bad=0;const ok=(n,v)=>{if(!v)bad++;console.log((v?'ok   ':'BAD  ')+n)};p.on('pageerror',e=>{bad++;console.log('BAD Fehler '+e.message)});
++await p.goto('http://localhost:9851/');await p.waitForFunction(()=>!$('go').disabled);const r=await p.evaluate(()=>{$('go').click();S=newState(77);play();paused=true;const o={},L=[];UI.toast=t=>L.push(t);const letzt=()=>L.splice(0).join(' | '),tk=()=>{TOUR.t=0;TOUR.takt(.1)};
++ const x=tx(P.x),y=tx(P.y),bi=idx(x,y),ki=idx(x+1,y);setObj(bi,'bed');setObj(ki,'chest');P.bed=bi;P.bedz=0;P.bedw=0;Z.box[ki]=[];P.inv=P.inv.map(()=>null);add('holz',10,1);
++ const hx=P.x,hy=P.y;tk();o.daheim=!S.tour;P.x+=30*T;tk();o.los=!!S.tour;add('holz',20,1);add('stoff',4,1);S.play+=20;P.x=hx;tk();o.kurz=!S.tour&&!letzt();
++ const tour=n=>{P.x=hx+30*T;tk();S.play+=200;add('schrott',n,1);tk()};tour(12);letzt();S=unpackState({v:1,d:packState(S)});P=S.p||P;o.gesp=!!S.tour;P.x=hx+3*T;tk();o.zurueck=letzt();
++ UI.open('box',ki);const legen=k=>{P.inv.forEach((e,i)=>{if(e&&e.i===k&&UI.store(e))P.inv[i]=null})};legen('schrott');letzt();UI.close();o.sicher=letzt();o.fertig=!S.tour&&S.st.touren===1;
++ tour(30);P.x=hx;tk();letzt();UI.open('box',ki);legen('schrott');letzt();UI.close();o.best=letzt();
++ tour(400);o.viel=letzt();tk();o.einmal=letzt();P.inv0=0;die('Test');o.tod=!S.tour;return o});console.log(JSON.stringify(r));
++ok('zu Hause keine Tour',r.daheim);ok('weit weg beginnt sie',r.los);ok('kurzer Ausflug bleibt still',r.kurz);ok('übersteht Speichern',r.gesp);ok('Heimkommen nennt die Beute',r.zurueck.includes('12 Schrott')&&!r.zurueck.includes('Holz'));ok('Wegschließen zählt',r.sicher.startsWith('In Sicherheit: 12 Schrott')&&!r.sicher.includes('beste'));ok('Tour abgeschlossen',r.fertig);ok('Bestwert',r.best.includes('beste Tour'));ok('Warnung bei viel Beute, nur einmal',r.viel.includes('trägst viel')&&!r.einmal);ok('Tod beendet die Tour',r.tod);
 +console.log(bad?bad+' Probleme':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
 diff -ruN '--exclude=*.png' n107/tests/tweb.js n108/tests/tweb.js
 --- n107/tests/tweb.js	2026-12-30 14:30:16.752705148 +0000
