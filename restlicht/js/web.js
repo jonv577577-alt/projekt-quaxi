@@ -12,3 +12,6 @@ const WEB={ios:/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform
     if(!this.app){const p=document.createElement('p');p.id='tip';p.textContent=this.ios?'Als App: unten auf „Teilen“, dann „Zum Home-Bildschirm“.':'Als App: im Browser-Menü „Zum Startbildschirm hinzufügen“.';document.querySelector('#title div').append(p)}
     if(this.moved)UI.toast('Dein Spielstand ist mit umgezogen')}};
 WEB.before().then(()=>{boot();WEB.start()});
+
+// Die Bauvorschau darf nie das ganze Bild anhalten: Bei einem Fehler wird sie weggelegt, das Spiel läuft weiter
+{const g0=EGO.geist;let n=0;EGO.geist=function(...a){try{return g0.apply(this,a)}catch(e){REN.g=null;for(const k in this.gm||{})this.gm[k].visible=false;if(++n<4)reportError(e);if(build&&n>30){n=0;UI.endBuild()}}}}
