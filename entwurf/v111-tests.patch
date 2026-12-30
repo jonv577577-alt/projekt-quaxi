@@ -1,3 +1,102 @@
+diff -ruN '--exclude=*.png' n110/tests/abbau.js n111/tests/abbau.js
+--- n110/tests/abbau.js	2026-12-30 18:14:01.355277823 +0000
++++ n111/tests/abbau.js	2026-12-30 20:41:01.127643579 +0000
+@@ -14,5 +14,5 @@
+ await p.waitForTimeout(500);await p.tap('#bbui');await p.waitForTimeout(400);T('ein Tipp und der Bauplan ist da',await p.evaluate(()=>build&&build.id==='wall1'&&!UI.p));
+ // Kürzester Tipp: Drücken und Loslassen im selben Augenblick
+ const k=await p.evaluate(()=>{const a=$('act'),e=t=>a.dispatchEvent(new PointerEvent(t,{pointerId:7,bubbles:true,pointerType:'touch',clientX:330,clientY:390}));const h=cnt('holz');e('pointerdown');e('pointerup');return h});await p.waitForTimeout(700);T('kurzer Tipp setzt genau eine Wand',await p.evaluate(k=>k-cnt('holz')===O[OID.wall1].bd.holz,k),await p.evaluate(k=>k-cnt('holz'),k));T('danach losgelassen',await p.evaluate(()=>!IN.act&&!IN.los));
+-await p.tap('#blist');await p.waitForTimeout(300);T('ganze Liste erreichbar',await p.evaluate(()=>UI.p==='build'));
++await p.tap('#blist');await p.waitForTimeout(300);T('alle Teile erreichbar',await p.evaluate(()=>UI.p==='build'||document.body.classList.contains('btl')&&$('ble').querySelectorAll('[data-b]').length>8));
+ console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
+diff -ruN '--exclude=*.png' n110/tests/alle.sh n111/tests/alle.sh
+--- n110/tests/alle.sh	2026-12-30 18:36:43.205828456 +0000
++++ n111/tests/alle.sh	2026-12-30 20:40:47.794433544 +0000
+@@ -7,8 +7,8 @@
+ vorrat(){ export -f lauf; export L; printf '%s\n' "$@" | xargs -d '\n' -P3 -I{} bash -c 'lauf {}'; for t in "$@"; do melde "$(echo "$t"|tr ' ' _)"; done; }
+ if [ "${2:-a}" = ab ]; then gruppe(){ V+=("$@"); }; V=(); eval "$(sed -n 's/^[ab]) \(.*\);;$/\1/p' alle.sh)"; vorrat "${V[@]}"; exit; fi
+ case ${2:-a} in
+-a) gruppe strom technik leben alt schritte feuer2 tour mahnung suess taktik frieden zeitkiste leib verlust; gruppe tsave etagen reparatur; gruppe faellen handschlag techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
+-b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke einsturz start echt loch greifen umbau sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung physik vorhang rohstoffe mitspieler begegnung dauer presse ziele fern technikraum "mitlang 42 9592";;
++a) gruppe bogen2 strom technik leben alt schritte feuer2 tour mahnung suess taktik frieden zeitkiste leib verlust; gruppe tsave etagen reparatur; gruppe faellen handschlag techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
++b) gruppe baufach "bauraus 0 6" "bauraus 6 12" "bauraus 12 18" "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke einsturz start echt loch greifen umbau sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung physik vorhang rohstoffe mitspieler begegnung dauer presse ziele fern technikraum "mitlang 42 9592";;
+ c1) gruppe endg finger schwung knoepfe knopfplatz jagd; gruppe ego; gruppe sim3 ev tboss tperf;;
+ c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
+ s) gruppe tsave strom technik leben etagen;;
+diff -ruN '--exclude=*.png' n110/tests/baufach.js n111/tests/baufach.js
+--- n110/tests/baufach.js	1970-01-01 00:00:00.000000000 +0000
++++ n111/tests/baufach.js	2026-12-30 20:40:47.762141055 +0000
+@@ -0,0 +1,22 @@
++// Der Teilefächer: Karten antippen, Varianten, Hinweis vor dem Tippen, Alle Teile, Hammer, Weglegen. Nichts verdeckt sich. node baufach.js [Bild]
++process.env.EGO='1';process.env.QUER='1';const{chromium}=require('playwright'),srv=require('./srv');(async()=>{const s=srv(9874),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let bad=0;const t=(n,v,x)=>{console.log(v?'ok  ':'BAD ',n,v?'':JSON.stringify(x));if(!v)bad++};
++for(const[W,H]of[[844,390],[740,340],[667,331],[932,430]]){const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>{console.log('FEHLER',e.message,(e.stack||'').split('\n').slice(1,3).join('|'));bad++});
++await p.goto('http://localhost:9874/');await p.waitForFunction(()=>!$('go').disabled);if(!process.argv[2])await p.evaluate(()=>{EGO.r&&(EGO.r.render=()=>{})});
++await p.evaluate(()=>{S=newState(1111);S.an={s:9};S.bew=1;S.t=1.42;S.we={mN:9,hD:9,wD:9};S.tp=1;play();if(typeof VORH==='object')VORH.ende();$('vor').hidden=true;spawner=()=>{};E.length=0;for(let y=-7;y<8;y++)for(let x=-7;x<8;x++){const i=idx(tx(P.x)+x,tx(P.y)+y);if(Z.o[i])setObj(i,0)}P.inv.fill(null);add('holz',90);UI.startBuild('wall1')});
++const Wt=ms=>p.waitForTimeout(ms),tipp=async q=>{const m=await p.evaluate(q=>{const r=document.querySelector(q).getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2,r.width]},q);if(!m[2])return false;await p.touchscreen.tap(m[0],m[1]);await Wt(260);return true};await Wt(700);
++// Kein Knopf liegt auf einem anderen und keiner ragt aus dem Bild
++const lage=()=>p.evaluate(()=>{const L=[...document.querySelectorAll('#bfa button,#bb>button,#act,#bbt,#bwa,#ble button')].map(e=>[e.id||e.className||e.textContent,e.getBoundingClientRect(),e]).filter(q=>q[1].width&&getComputedStyle(q[2]).visibility!=='hidden'),st=$('stk').getBoundingClientRect(),o=[];for(const[n,r,e]of L){if(e.closest('#ble')){continue}if(r.left<0||r.top<0||r.right>innerWidth+1||r.bottom>innerHeight+1)o.push(n+' ragt hinaus');const m=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);if(e.tagName==='BUTTON'&&m!==e&&!e.contains(m))o.push(n+' verdeckt von '+(m&&(m.id||m.className||m.tagName)))}for(let a=0;a<L.length;a++)for(let b=a+1;b<L.length;b++){const p=L[a][1],q=L[b][1],w=Math.min(p.right,q.right)-Math.max(p.left,q.left),h=Math.min(p.bottom,q.bottom)-Math.max(p.top,q.top);if(w>7&&h>7&&!L[a][2].closest('#ble')&&!L[b][2].closest('#ble'))o.push(L[a][0]+' auf '+L[b][0]+' '+(w|0)+'x'+(h|0))}return o});
++const N=W+'x'+H+': ',l1=await lage();t(N+'nichts verdeckt sich',!l1.length,l1);
++const st=()=>p.evaluate(()=>({id:build&&build.id,wa:$('bwa').textContent,btl:document.body.classList.contains('btl'),k:[...document.querySelectorAll('#bfa button')].map(b=>b.className+':'+(b.querySelector('b')||{}).textContent)}));
++if(process.argv[2])await p.screenshot({path:process.env.OUT+'bf_'+W+'_1.png'});
++await tipp('#bfa .k0');let q=await st();t(N+'Boden gewählt',q.id==='floor',q);await tipp('#bfa .k0');q=await st();t(N+'nochmal tippen wechselt die Variante',q.id!=='floor'&&!!q.id,q);
++await tipp('#bfa .k3');q=await st();t(N+'Treppe gewählt',q.id==='stair',q);await tipp('#bfa .k0');const q2=await st();t(N+'Karte merkt sich die Variante',q2.id!=='floor'&&q2.id!=='stair',q2);
++await tipp('#bfa .k1');q=await st();t(N+'Wand gewählt',q.id==='wall1',q);const soll=await p.evaluate(()=>BFA.reicht('wall1'));t(N+'Zahl auf der Karte stimmt',q.k[1].endsWith(':'+soll)&&soll>0,[q.k[1],soll]);
++await p.evaluate(()=>{P.inv.fill(null);UI.dirty=1});await Wt(500);q=await st();t(N+'Hinweis bei fehlendem Material, ohne zu tippen',/Dir fehlt/.test(q.wa),q);await p.evaluate(()=>{add('holz',90)});await Wt(500);
++await tipp('#blist');q=await st();t(N+'Alle Teile klappt auf, Bauplan bleibt',q.btl&&q.id==='wall1',q);t(N+'Spiel läuft dabei weiter',await p.evaluate(()=>!paused&&!UI.p));if(process.argv[2])await p.screenshot({path:process.env.OUT+'bf_'+W+'_2.png'});
++await tipp('#ble [data-b="chest"]');q=await st();t(N+'Teil aus „Alle Teile“ gewählt, Liste zu',q.id==='chest'&&!q.btl,q);
++await tipp('#bdel');q=await st();t(N+'Hammer',q.id==='x',q);const l2=await lage();t(N+'Hammer: nichts verdeckt sich',!l2.length,l2);if(process.argv[2])await p.screenshot({path:process.env.OUT+'bf_'+W+'_3.png'});
++await tipp('#bdel');q=await st();t(N+'zurück zum Bauplan',q.id==='chest',q);
++await tipp('#bx');q=await st();t(N+'Weglegen räumt alles weg',!q.id&&await p.evaluate(()=>$('bb').hidden&&$('bfa').hidden&&!document.body.classList.contains('bld')&&!$('bot').hidden),q);
++await c.close()}
++console.log(bad?'FEHLER '+bad:'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
+diff -ruN '--exclude=*.png' n110/tests/bauraus.js n111/tests/bauraus.js
+--- n110/tests/bauraus.js	1970-01-01 00:00:00.000000000 +0000
++++ n111/tests/bauraus.js	2026-12-30 20:32:42.236729514 +0000
+@@ -0,0 +1,27 @@
++// Bauplan verlassen in vielen Varianten: Danach muss Laufen gehen und das Bild muss weiterlaufen. node bauraus.js [von] [bis]
++process.env.EGO='1';process.env.QUER='1';const PO=9889+(+(process.argv[2]||0));const{chromium,devices}=require('playwright'),srv=require('./srv');(async()=>{const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1,serviceWorkers:'block'}),p=await c.newPage();let BD=0,PF=0;p.on('pageerror',e=>{PF++;if(PF<4)console.log('FEHLER',e.message.slice(0,200),(e.stack||'').split('\n').slice(1,4).join('|').slice(0,260))});
++await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.evaluate(()=>{EGO.r&&(EGO.r.render=()=>{});});
++const cd=await c.newCDPSession(p),F=new Map(),T=async(typ,id,x,y)=>{if(typ==='touchEnd')F.delete(id);else F.set(id,{x,y,id});await cd.send('Input.dispatchTouchEvent',{type:typ,touchPoints:[...F.values()]})},W=ms=>p.waitForTimeout(ms),mitte=async q=>p.evaluate(q=>{const e=document.querySelector(q);if(!e)return null;const r=e.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2,r.width]},q);
++const tipp=async(q,id=9)=>{const m=await mitte(q);if(!m||!m[2])return console.log('  fehlt/unsichtbar',q);await T('touchStart',id,m[0],m[1]);await W(50);await T('touchEnd',id);await W(90)};
++const neu=()=>p.evaluate(()=>{S=newState(1111);S.an={s:9};S.bew=1;S.t=1.42;S.we={mN:9,hD:9,wD:9};play();if(typeof VORH==='object')VORH.ende();$('vor').hidden=true;spawner=()=>{};E.length=0;for(let y=-7;y<8;y++)for(let x=-7;x<8;x++){const i=idx(tx(P.x)+x,tx(P.y)+y);if(Z.o[i])setObj(i,0)}P.inv.fill(null);add('holz',400);add('stein',200);add('stoff',90);add('metall',90)}).catch(e=>console.log('neu',e.message.slice(0,120)));
++const lauf=async()=>{const r=[];for(const[dx,dy]of[[0,-60],[60,0],[0,60],[-60,0]]){const a=await p.evaluate(()=>[P.x,P.y,S.play]);await T('touchStart',1,120,230);await W(40);await T('touchMove',1,120+dx/2,230+dy/2);await T('touchMove',1,120+dx,230+dy);await W(420);await T('touchEnd',1);const b=await p.evaluate(()=>[P.x,P.y,S.play]);r.push(Math.hypot(b[0]-a[0],b[1]-a[1])|0);if(b[2]===a[2])r.push('ZEIT STEHT')}return r};
++const auf=async()=>{await p.evaluate(()=>UI.startBuild('wall1'));await W(150)};
++const dkauf=async id=>{await p.evaluate(id=>{for(let y=-2;y<3;y++)for(let x=-2;x<3;x++){const i=idx(tx(P.x)+x,tx(P.y)+y);if(Math.max(Math.abs(x),Math.abs(y))===2)setObj(i,'wall1')}UI.startBuild(id);EGO.nick=.7},id);await W(350);const g=await p.evaluate(()=>!!(REN.g&&REN.g.dk));if(!g)console.log('  Vorschau zeigt kein Dachteil');};
++const V={
++ 'nur öffnen, Fertig':async()=>{await auf();await tipp('#bx')},
++ 'Wand setzen, Fertig':async()=>{await auf();await tipp('#act');await tipp('#bx')},
++ 'Stick gehalten, Fertig':async()=>{await auf();const m=await mitte('#stk');await T('touchStart',2,m[0],m[1]);await T('touchMove',2,m[0],m[1]-40);await W(200);await tipp('#bx');await W(100);await T('touchEnd',2)},
++ 'Stick gehalten, setzen, Fertig, Stick bleibt':async()=>{await auf();const m=await mitte('#stk');await T('touchStart',2,m[0],m[1]);await T('touchMove',2,m[0]+10,m[1]-40);await W(200);await tipp('#act');await tipp('#act');await tipp('#bx');await T('touchMove',2,m[0]+10,m[1]-50);await W(200);await T('touchEnd',2)},
++ 'Blickfinger gehalten, Fertig':async()=>{await auf();await T('touchStart',3,520,90);await T('touchMove',3,540,95);await W(80);await tipp('#bx');await T('touchMove',3,560,95);await T('touchEnd',3)},
++ 'Setzen gehalten, Fertig':async()=>{await auf();const m=await mitte('#act');await T('touchStart',4,m[0],m[1]);await W(120);await tipp('#bx');await W(80);await T('touchEnd',4)},
++ 'Fläche ziehen, Fertig mittendrin':async()=>{await auf();await tipp('#bform');await T('touchStart',5,420,110);await T('touchMove',5,470,120);await W(60);await tipp('#bx');await T('touchEnd',5)},
++ 'Hammer, Fertig':async()=>{await auf();await tipp('#act');await tipp('#bdel');await tipp('#bx')},
++ 'Hütte, Fertig':async()=>{await auf();await tipp('#bhut');await W(150);await tipp('#bx')},
++ 'eingebaut rundum':async()=>{await auf();await p.evaluate(()=>{for(let y=-1;y<2;y++)for(let x=-1;x<2;x++)if(x||y)setObj(idx(tx(P.x)+x,tx(P.y)+y),'wall1')});await tipp('#bx')},
++ 'im Gehen viele Wände':async()=>{await auf();const m=await mitte('#stk');await T('touchStart',2,m[0],m[1]);await T('touchMove',2,m[0],m[1]-45);for(let k=0;k<8;k++){await tipp('#act');await p.evaluate(()=>{EGO.yaw+=.8})}await tipp('#bx');await T('touchEnd',2)},
++ 'Boden, Wand, Treppe, Decke':async()=>{await auf();for(const k of['floor','wall1','stair','decke','dach']){await p.evaluate(k=>{const e=$('ble').querySelector('[data-b="'+k+'"]');e&&e.click()},k);await tipp('#act');await W(60)}await tipp('#bx')},
++ 'Dach zeigen, Fertig':async()=>{await dkauf('dachs');await tipp('#bx')},'Decke zeigen, Fertig':async()=>{await dkauf('decke');await tipp('#bx')},'Decke zeigen, setzen, Liste, zu':async()=>{await dkauf('decke');await tipp('#act');await tipp('#blist');await W(80);await p.evaluate(()=>UI.close())},'Dach zeigen, sterben':async()=>{await dkauf('dachs');await p.evaluate(()=>{dead=true;UI.endBuild();dead=false})},
++ 'Liste und zurück':async()=>{await auf();await tipp('#blist');await W(100);await p.evaluate(()=>UI.close())},
++ 'touchCancel beim Setzen':async()=>{await auf();const m=await mitte('#act');await T('touchStart',4,m[0],m[1]);await W(60);F.clear();await cd.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});await tipp('#bx')}};
++const von=+(process.argv[2]||0),bis=+(process.argv[3]||99);let k=0;for(const n in V){if(k<von||k>=bis){k++;continue}k++;await neu();await W(150);F.clear();await V[n]();await W(120);const z=await p.evaluate(()=>({build:!!build,bau:!!bau,paused,dead,p:UI.p,stick:!!stick,IN:[IN.x,IN.y,IN.act,IN.fix],hit:hitstop,bld:document.body.className,innen:boxHit(P.x,P.y,4)}));const n0=await p.evaluate(()=>REN.bildN|0),pf=PF;const l=await lauf();const bild=(await p.evaluate(()=>REN.bildN|0))-n0;await p.evaluate(()=>{EGO.nick=0});const ok=(n==='eingebaut rundum'||l.some(v=>v>8)&&!l.includes('ZEIT STEHT')&&l.filter(v=>v>8).length>=2)&&PF===pf&&PF===0&&bild>5;if(!ok)BD++;console.log((ok?'ok   ':'BAD  ')+n,JSON.stringify(l),ok?'':JSON.stringify(z)+' Bilder '+bild+' Fehler '+PF);PF=0}console.log(BD?"FEHLER "+BD:'ALLES OK');
++await b.close();s.close();process.exit()})()
+diff -ruN '--exclude=*.png' n110/tests/bogen2.js n111/tests/bogen2.js
+--- n110/tests/bogen2.js	1970-01-01 00:00:00.000000000 +0000
++++ n111/tests/bogen2.js	2026-12-30 20:28:40.066232692 +0000
+@@ -0,0 +1,14 @@
++// Spannungsbogen: Reihenfolge der Ziele, Umzug alter Stände, Zählen besiegter Bewaffneter, Hilfetexte
++process.env.EGO='1';process.env.QUER='1';const{chromium}=require('playwright'),srv=require('./srv');(async()=>{const PO=9886,s=srv(PO),b=await chromium.launch(),p=await b.newPage({viewport:{width:844,height:390}});let F=0;p.on('pageerror',e=>{F++;console.log('BAD  Fehler',e.message)});await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);
++const r=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').hidden=true;UI.death=()=>{};const N=Q.map(q=>q[0]),A=BOGZ.alt,wo=a=>N.findIndex(n=>n.startsWith(a)),neu=(f)=>{S=newState(5);S.an={s:9};S.bew=1;f&&f(S);play();paused=true;spawner=()=>{}};
++ t('kein altes Ziel verloren',A.every(n=>N.includes(n)),A.filter(n=>!N.includes(n)));t('keins doppelt',new Set(N).size===N.length&&N.length===A.length+2,[N.length,A.length]);
++ t('Waffe vor Rüstung vor Wachen vor Kiste vor Handel',wo('Besorg')<wo('Trage eine Rü')&&wo('Trage eine Rü')<wo('Besiege 3')&&wo('Besiege 3')<wo('Knack')&&wo('Knack')<wo('Finde den Handels'),[wo('Besorg'),wo('Knack')]);
++ // Jeder Stand der Fassungen 16 und 17: Was erledigt war, bleibt erledigt, das neue Ziel ist offen
++ const FI=A.findIndex(n=>n.startsWith('Stelle einen Schutzanzug')),schlecht=[];for(const v of[16,17])for(let q=1;q<A.length;q++){neu(S=>{S.qv=v;S.q=q;S.kap=0});const weg=A.slice(0,v===16&&q>FI?q-1:q),z=S.zd||[];if(v===16&&q>FI&&z.includes(A[q-1]))schlecht.push([v,q,'zu viel']);if(S.qv!==18||weg.some(n=>!z.includes(n))||S.q<Q.length&&z.includes(Q[S.q][0]))schlecht.push([v,q,S.q])}
++ t('Umzug von 16 und 17: nichts verloren, nichts geschenkt',!schlecht.length,schlecht.slice(0,6));
++ neu();t('neuer Stand beginnt vorn',S.q===0&&S.qv===18&&!(S.zd||[]).length,[S.q,S.qv]);
++ neu(S=>{S.qv=17;S.q=12});const z1=JSON.stringify([S.q,S.zd]);S=unpackState(SAVE.rec(S));play();paused=true;t('zweites Laden ändert nichts',JSON.stringify([S.q,S.zd])===z1,z1.slice(0,60));
++ const q=a=>Q.find(q=>q[0].startsWith(a))[1]();neu();t('ohne Waffe offen',q('Besorg')[0]===0);add('bogen',1);t('Bogen zählt nicht',q('Besorg')[0]===0);add('pistole',1);t('gefundene Pistole zählt',q('Besorg')[0]===1);
++ neu();E.length=0;const e=spawn('pluend',P.x+60,P.y);hurtMob(e,9999,0,0);const f=spawn('schuetze',P.x+60,P.y);MS.bot=1;hurtMob(f,9999,0,0);MS.bot=0;const g=spawn('schlurf',P.x+60,P.y);hurtMob(g,9999,0,0);t('nur eigene Siege über Bewaffnete zählen',S.st.wach===1,S.st.wach);
++ neu();S.q=wo('Besorg');t('Hilfe zur Waffe',/Schrott|Erforsche|Metallrohr/.test(SRT.text(Q[S.q])),SRT.text(Q[S.q]));P.inv.fill(null);add('schrott',30);add('holz',10);add('rohrm',1);t('Hilfe, wenn alles da ist',/Herstellen/.test(SRT.text(Q[S.q])),SRT.text(Q[S.q]));neu();t('Hilfe ohne Kiste',SRT.text(Q[wo('Knack')])==='');ZKI.stell();t('Hilfe mit Kiste nennt Richtung',/m im /.test(SRT.text(Q[wo('Knack')])),SRT.text(Q[wo('Knack')]));return o});
++for(const[n,k,x]of r){console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x));if(!k)F++}console.log(F?'FEHLER '+F:'ALLES OK');await b.close();s.close();process.exit()})()
 diff -ruN '--exclude=*.png' n110/tests/gefahr.js n111/tests/gefahr.js
 --- n110/tests/gefahr.js	2026-12-30 18:29:54.743197328 +0000
 +++ n111/tests/gefahr.js	2026-12-30 20:00:14.344652920 +0000
@@ -29,6 +128,18 @@ diff -ruN '--exclude=*.png' n110/tests/gefahr.js n111/tests/gefahr.js
 + const alles=JSON.stringify(LOOT);o['keine Legierung mehr in Kisten']=!alles.includes('"leg"');return o});
 +await zeig('Kälte',h,()=>{const o={};neu();S.t=7.9;P.nass=100;P.cold=0;let t=0,tot=0;P.kl=null;const d0=die;die=()=>{tot=1};for(;t<400&&!tot;t+=1/30){P.food=P.water=90;P.nass=100;E=[];hitstop=0;S.t=7.9;P.inv0=9;update(1/30)}die=d0;o['nass in der Nacht: Zeit bis zum Tod in s']=Math.round(t);o['genug Zeit für ein Feuer']=t>120&&t<330;return o});
  console.log(err?'BAD '+err+' Fehler':'keine Fehler');await b.close();s.close()})()
+diff -ruN '--exclude=*.png' n110/tests/kapitel.js n111/tests/kapitel.js
+--- n110/tests/kapitel.js	2026-12-30 18:14:01.363586400 +0000
++++ n111/tests/kapitel.js	2026-12-30 20:40:11.662102291 +0000
+@@ -6,7 +6,7 @@
+ await zeig('Kapitel',p0,()=>{const o={};UI.death=()=>{};o['jedes Ziel genau einmal']=Q.length===QALLE.length-1&&new Set(Q).size===Q.length&&Q21.every(q=>Q.includes(q)||q[0].startsWith('Raube eine Festung'));o['jede Kennung trifft']=KAP.every(k=>k.z.length===k.q.length);o['Dinge gibt es']=KAP.every(k=>k.l.every(([i])=>I[i]));
+  S=newState(5);play();paused=true;o['neu: Kapitel 0']=S.kap===0;for(const q of KAP[0].q)(S.zd=S.zd||[]).push(q[0]);const v=cnt('verband');quest();o['Belohnung da']=S.kap===1&&cnt('verband')>=v+3&&cnt('dose')>=2;quest();o['nur einmal']=cnt('dose')===2;o['nächstes Kapitel']=kapJetzt()===KAP[1];
+  S.zw='Baue ein Floß an der Küste';UI.dirty=1;o['Wunschziel bleibt']=curQ()[0]==='Baue ein Floß an der Küste'&&zielHTML().includes('Baue ein Floß');
+- let bad=[];for(let k=0;k<=Q21.length;k++){S=newState(5);S.qv=12;S.q=k;S.kap=undefined;play();paused=true;const fehlt=Q21.slice(0,k).filter(q=>!zielFertig(q)&&!q[0].startsWith('Raube eine Festung')).map(q=>q[0]);if(k>6&&fehlt.length)bad.push([k,fehlt[0]]);if(S.qv!==17)bad.push([k,'qv']);const z=curQ();if(k<Q21.length&&zielFertig(z))bad.push([k,'Ziel schon fertig'])}o['alte Stände behalten alles']=!bad.length;if(bad.length)o.bad=bad.slice(0,5);
++ let bad=[];for(let k=0;k<=Q21.length;k++){S=newState(5);S.qv=12;S.q=k;S.kap=undefined;play();paused=true;const fehlt=Q21.slice(0,k).filter(q=>!zielFertig(q)&&!q[0].startsWith('Raube eine Festung')).map(q=>q[0]);if(k>6&&fehlt.length)bad.push([k,fehlt[0]]);if(S.qv!==18)bad.push([k,'qv']);const z=curQ();if(k<Q21.length&&zielFertig(z))bad.push([k,'Ziel schon fertig'])}o['alte Stände behalten alles']=!bad.length;if(bad.length)o.bad=bad.slice(0,5);
+  S=newState(5);S.qv=12;S.q=Q21.length;S.st.fest=S.st.zahm=1;delete S.kap;const m=S.p.inv.filter(Boolean).length;play();paused=true;o['alter Stand: keine Flut an Belohnungen']=S.kap===KAP.findIndex(k=>k.n==='Heimkehr')&&S.p.inv.filter(Boolean).length===m;o['alter Stand: nur neue Ziele sind offen']=Q21.every(q=>zielFertig(q)||q[0].startsWith('Raube eine Festung'))&&curQ()[0]==='Baue eine Hütte mit Tür';S.zd=Q.map(q=>q[0]);o['alles fertig']=zielHTML().includes('Alle Kapitel');
+  S=newState(5);S.zd=KAP.flatMap(k=>k.q.map(q=>q[0]));S.kap=0;play();paused=true;quest();o['alles auf einmal']=S.kap===KAP.length;S=unpackState({v:1,d:packState(S)});play();o['nach Laden']=S.kap===KAP.length;return o});
+ await Promise.all([0,1].map(async q=>{const p=await auf(q);await p.evaluate(()=>{S=newState(5);S.bew=1;S.zd=[...KAP[0].q,...KAP[1].q.slice(0,3)].map(q=>q[0]);S.kap=1;play();spawner=()=>{};quest();setInterval(()=>{UI.mq=[];$('big').classList.remove('on')},20);paused=true;UI.open('ziel')});await p.waitForTimeout(500);await p.screenshot({path:OUT+'kap'+(q?'q':'')+'.png'})}));
 diff -ruN '--exclude=*.png' n110/tests/panzer.js n111/tests/panzer.js
 --- n110/tests/panzer.js	2026-12-30 18:14:01.363806678 +0000
 +++ n111/tests/panzer.js	2026-12-30 20:18:41.568344693 +0000
@@ -41,3 +152,19 @@ diff -ruN '--exclude=*.png' n110/tests/panzer.js n111/tests/panzer.js
  await zeig('Kampf',p0,()=>{const o={};neu(5.5);hin(20);lauf(2);const e=pz();o['da']=!!e;const t0=e.hp;P.x=e.x+110;P.y=e.y;unstick(P,4);P.inv0=0;e.on=1;e.seh=S.play;e.lx=P.x;e.ly=P.y;let sch=0,mg=0,kan=0;lauf(14,()=>{if(P.hp<100){sch+=100-P.hp;P.hp=100}mg=Math.max(mg,SH.length);for(const t of TEL)if(t.k==='circ')kan=1});o['Schaden in 14 s ohne Ausweichen']=Math.round(sch);o['schießt MG']=mg>2;o['schießt Kanone']=!!kan;
   const w=(f)=>{const h=e.hp;f();return Math.round(h-e.hp)};P.x=e.x+80;P.shot=1;o['Kugel 30']=w(()=>hurtMob(e,30,70,0));P.shot=0;P.x=e.x+20;P.y=e.y;o['Axt 30']=w(()=>hurtMob(e,30,70,0));P.x=e.x+120;o['Granate']=w(()=>knall(e.x+8,e.y,54,0,120,'x'));o['Leben']=e.max;
   P.hp=100;P.x=(C.x-45)*T;P.y=C.y*T;unstick(P,4);lauf(1.5);o['verfolgt nicht weit']=!pz()?.on;const h=e.hp;P.x=20*T;P.y=140*T;unstick(P,4);lauf(2);o['weg wenn fern']=!pz();hin(24);lauf(2);o['behält Schaden']=pz()&&Math.abs(pz().hp-h)<3;const r=pz();if(!r)return o;DR=[];P.x=r.x+90;P.y=r.y;P.inv0=99;let g=0;while(r.hp>0&&g<20){knall(r.x,r.y,54,0,120,'x');g++}o['Granaten nötig (Rest)']=g;lauf(.5);const i=S.pz.w;o['Wrack']=O[Z.o[i]]?.id==='pzwrack';o['Granatwerfer drin']=Z.box[i]?.[0].i==='werfer';o['Beute']=Z.box[i]?.map(l=>l.i+' '+l.q).join(', ');o['Ziel und Medaille']=S.st.panz===1&&TK('spzr')===1;
+diff -ruN '--exclude=*.png' n110/tests/ziele.js n111/tests/ziele.js
+--- n110/tests/ziele.js	2026-12-30 18:14:01.355131463 +0000
++++ n111/tests/ziele.js	2026-12-30 20:40:11.666966667 +0000
+@@ -2,10 +2,10 @@
+ process.env.EGO='1';process.env.QUER='1';const {chromium,devices}=require('playwright'),srv=require('./srv'),PO=+process.env.PO||9603;(async()=>{const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let bad=0;const T=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x))};
+ const p=await(await b.newContext({...devices['iPhone 13 landscape'],serviceWorkers:'block'})).newPage();p.on('pageerror',e=>T('Seitenfehler',0,e.stack.slice(0,500)));await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.evaluate(()=>$('go').click());await p.waitForTimeout(1200);
+ const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').hidden=true;spawner=()=>{};UI.death=()=>{};const auf=()=>{play();paused=true;if(typeof VORH==='object')VORH.ende();E.length=0};
+- const nm=Q.map(q=>q[0]);t('jeder Name einmal',new Set(nm).size===nm.length,nm.length);t('kein altes Ziel fehlt außer der Festung',Q24.filter(q=>!Q.includes(q)).map(q=>q[0]).join()==='Raube eine Festung aus');t('jedes Ziel in einem Kapitel',KAP.flatMap(k=>k.q).length===Q.length);t('Kapitelnamen passen',KAP.every(k=>k.q.length>1&&k.q.every(q=>zielFertig!==0&&typeof q[1]==='function')));
++ const nm=Q.map(q=>q[0]);t('jeder Name einmal',new Set(nm).size===nm.length,nm.length);t('kein altes Ziel fehlt außer der Festung',Q24.filter(q=>!Q.includes(q)).map(q=>q[0]).join()==='Raube eine Festung aus');t('jedes Ziel in einem Kapitel',KAP.flatMap(k=>k.q).length===Q.length);t('Kapitelnamen passen',KAP.every(k=>k.q.length>=1&&k.q.every(q=>zielFertig!==0&&typeof q[1]==='function')));
+  // Jeder alte Fortschritt bleibt
+  let weg=[],zur=[];for(const n of [3,6,7,12,20,31,45,60,Q24.length]){S=newState(5);S.qv=15;S.q=n;S.kap=3;auf();zielUmzug();for(let k=0;k<n;k++)if(!zielFertig(Q24[k]))weg.push([n,Q24[k][0]]);if(S.kap<3)zur.push(n);const c=curQ();if(!c)zur.push('leer'+n)}t('alte Stände behalten Erledigtes',!weg.length,weg.slice(0,4));t('Kapitel nie zurück',!zur.length,zur);
+- {S=newState(5);S.qv=15;S.q=10;auf();zielUmzug();const a=S.q,z=(S.zd||[]).length;zielUmzug();t('Umzug nur einmal',S.q===a&&(S.zd||[]).length===z&&S.qv===17);const S2=unpackState(SAVE.rec(S));t('gespeichert',S2.qv===17&&S2.zd.length===z)}
++ {S=newState(5);S.qv=15;S.q=10;auf();zielUmzug();const a=S.q,z=(S.zd||[]).length;zielUmzug();t('Umzug nur einmal',S.q===a&&(S.zd||[]).length===z&&S.qv===18);const S2=unpackState(SAVE.rec(S));t('gespeichert',S2.qv===18&&S2.zd.length===z)}
+  // Zähler
+  S=newState(1111);S.bew=1;auf();const X=tx(P.x)+2,Y=tx(P.y);setObj(idx(X,Y),'barrel');for(let k=0;k<30&&Z.o[idx(X,Y)]===OID.barrel;k++)hitObj(idx(X,Y),O[OID.barrel],50,0);t('Fass zählt einmal',S.st.fass===1,S.st.fass);
+  const i=idx(X,Y);if(!Z.o[i])setObj(i,'verwerter');P.inv.fill(null);add('zahnr',3,1);PRS.rein(i,P.inv.findIndex(Boolean),1);paused=false;for(let k=0;k<200;k++){hitstop=0;update(1/30)}paused=true;t('Bauteile zählen',S.st.vwt===3,S.st.vwt);
