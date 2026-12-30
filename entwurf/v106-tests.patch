@@ -136,8 +136,8 @@ diff -ruN '--exclude=*.png' n104/tests/mitlang.js n106/tests/mitlang.js
 +console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
 diff -ruN '--exclude=*.png' n104/tests/mitspieler.js n106/tests/mitspieler.js
 --- n104/tests/mitspieler.js	1970-01-01 00:00:00.000000000 +0000
-+++ n106/tests/mitspieler.js	2026-12-30 10:28:51.686294296 +0000
-@@ -0,0 +1,37 @@
++++ n106/tests/mitspieler.js	2026-12-30 10:29:50.646171018 +0000
+@@ -0,0 +1,42 @@
 +// Mitspieler vom Computer: Insel füllen, farmen, bauen, handeln, wehren, raiden, Speichern
 +process.env.EGO='1';process.env.QUER='1';const {chromium,devices}=require('playwright'),srv=require('./srv'),PO=+process.env.PO||9583,OUT=process.env.BILD&&process.env.OUT;(async()=>{const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let bad=0;const T=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x))};
 +const c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>T('Seitenfehler',0,e.stack.slice(0,500)));await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.evaluate(()=>$('go').click());await p.waitForTimeout(1500);
@@ -167,6 +167,11 @@ diff -ruN '--exclude=*.png' n104/tests/mitspieler.js n106/tests/mitspieler.js
 +  const k=haus('wall2','btuer','4711');const m=L[0];m.x=140;m.y=84;m.st=4;m.p=4.2;m.sp=9;m.gr=6;for(const q of MS.bande(m)){q.x=140;q.y=84}const pl=MS.plan();t('starke Gruppe raidet',pl&&pl.m===m,pl&&pl.w);
 +  if(pl){const s0=Z.box[k].reduce((a,e)=>a+e.q,0),g=MS.pluendern(pl),s1=Z.box[k].reduce((a,e)=>a+e.q,0);t('Offline-Raid: nur ein Teil weg',g.length>0&&s1>s0*.2&&s1<s0&&g.every(e=>MS.hat(m,e.i)>=e.q),[s0,s1,g]);t('  Loch in der Wand',!Z.o[pl.w.l[0]]);S.t=9.4;S.st.msr=1;S.ms.r=0;S.ms.be={n:['A','B'],l:g,w:1,r:'im Osten',k:m.id};MS.bericht();t('  Bericht erscheint',$('dlg').open&&$('dlg').textContent.includes('geraidet'));$('dlg').close()}
 +  t('Anfänger geschützt',(S.t=3.4,MS.schutz()));S.t=9.45}
++ // Wie echte Spieler: Kisten looten, auf Schüsse reagieren, verfeindete Gruppen
++ {haus('wall2','btuer','4711');for(const q of S.ms.l){q.to=0;q.gr=0}P.x=80*T+8;P.y=95*T;const frei=()=>{E.length=0;MS.e.clear();SH=[]};const m=L[1],n=S.ms.l.find(q=>q.k!==m.k);S.t=9.45;for(let y=98;y<112;y++)for(let x=64;x<98;x++){const i=idx(x,y);if(Z.o[i])setObj(i,0);Z.g[i]=G.GRASS}
++  const ki=idx(80,106);setObj(ki,'crate');delete Z.box[ki];let e=MS.koerper(m,83*T,104*T);let z=0;while(!Z.box[ki]&&z++<40)lauf(.5);t('lootet Kisten',!!Z.box[ki]&&e.lad.length>0,[z/2,e.lad]);
++  frei();e=MS.koerper(m,P.x+80,P.y+60);lauf(1);SH.push({z:0,x:P.x+20,y:P.y+30,vx:1,vy:1,d:1,l:1});lauf(.1);t('reagiert auf Schüsse',e.schr>S.play&&e.st!=='chase',e.blase&&e.blase.s);
++  frei();const f0=MS.feind;MS.feind=(a,b)=>a.k!==b.k;m.st=n.st=3;const a=MS.koerper(m,P.x-60,P.y+80),b=MS.koerper(n,P.x+50,P.y+80);const X0=S.xp,K0=S.st.kill,h=P.hp;z=0;let nie=1;while(a.hp>0&&b.hp>0&&z++<160){lauf(.5);if(a.st==='chase'||b.st==='chase')nie=0}t('verfeindete Gruppen kämpfen',a.hp<a.max||b.hp<b.max,[z/2,a.hp,b.hp]);t('  dich lassen sie in Ruhe',nie&&P.hp>=h-1,[h,P.hp]);t('  keine Punkte für dich',S.xp===X0&&S.st.kill===K0);if(a.hp<=0||b.hp<=0)t('  Verlierer lässt Beute liegen',DR.length>0&&(a.hp<=0?m:n).to>S.t,DR.length);MS.feind=f0;m.to=n.to=0;frei();DR.length=0}
 + // Alter Überfall mitten im Speichern: Beute bleibt erhalten
 + {haus('wall2','btuer','4711');S.raz={d:9,st:'on',n:2,tot:2,w:1,a:0,x:80,y:84,g:[{i:'titan',q:7}]};S.vst=null;const S1=unpackState(SAVE.rec(S));S=S1;play();paused=true;MS.raid(.1);const v=S.vst;t('alter Überfall: Gestohlenes im Versteck',!S.raz&&v&&(S.over.box[v.i]||[]).some(e=>e.i==='titan'&&e.q===7)||!S.raz&&Object.values(S.over.box).some(l=>l.some(e=>e.i==='titan')),v);if(v){delete S.over.box[v.i];setObj(v.i,0)}S.vst=null;S.t=9.45;E.length=0;MS.e.clear()}
 + // Live
