@@ -46,6 +46,18 @@ diff -ruN '--exclude=*.png' n109/tests/etagen.js n110/tests/etagen.js
   ok('Wiederbelebung am Bett',(respawnState(),hyp(P.x-(cx*16+8),P.y-(cy*16+8))<30));
   // Abreißen über den Baumodus
   S.t=1.4;P.x=(cx-1)*16+8;P.y=cy*16+8;const h0=P.inv.reduce((t,q)=>t+(q&&q.i==='holz'?q.q:0),0);setObj(idx(cx-2,cy),'wall1');build={id:'x'};let g=null;for(const an of[Math.PI,0,1.57,-1.57]){P.ang=an;g=ghost();if(g&&g.ok)break}ok('Abreißen erlaubt',g&&g.ok);build=null;
+diff -ruN '--exclude=*.png' n109/tests/faellen.js n110/tests/faellen.js
+--- n109/tests/faellen.js	2026-12-30 17:09:06.403639194 +0000
++++ n110/tests/faellen.js	2026-12-30 19:10:22.928715663 +0000
+@@ -2,7 +2,7 @@
+ process.env.EGO='1';const{chromium,devices}=require('playwright'),srv=require('./srv'),OUT=process.env.OUT||'/tmp/';(async()=>{const s=srv(8970),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1,serviceWorkers:'block'}),p=await c.newPage();let bad=0;const T=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x))};p.on('pageerror',e=>T('Seitenfehler',0,e.stack.slice(0,300)));await p.goto('http://localhost:8970/');await p.waitForFunction(()=>!$('go').disabled);await p.tap('#go');await p.waitForTimeout(1500);
+ const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').hidden=true;spawner=()=>{};S=newState(1111);S.an={s:9};S.bew=1;S.t=1.42;play();paused=true;E.length=0;
+  window.feld=(id,X=80)=>{const Y=84;for(let y=-12;y<=12;y++)for(let x=-12;x<=12;x++){const i=idx(X+x,Y+y);Z.o[i]=0;delete Z.hp[i];Z.g[i]=G.GRASS}setObj(idx(X,Y),id);P.x=X*T+8;P.y=(Y+1)*T+14;P.inv.fill(null);P.inv[0]={i:'eaxt',q:1};P.sel=0;P.cd=0;EGO.yaw=-Math.PI/2;EGO.nick=-.1;REN.reset();EGO.frisch();for(let k=0;k<30;k++)REN.draw(1/60);return idx(X,Y)};
+- window.lauf=(s,f)=>{for(let n=0;n<s*60;n++){hitstop=LUPE=0;P.stam=100;P.food=P.water=90;f&&f(n);update(1/60)}};
++ window.lauf=(s,f)=>{for(let n=0;n<s*60;n++){hitstop=LUPE=0;P.stam=100;P.food=P.water=90;f&&f(n);update(1/60);/* Bäume, die Mitspieler in der Nähe fällen, zählen nicht */if(FAEL.L.length)FAEL.L=FAEL.L.filter(e=>hyp(e.px-P.x/T,e.pz-P.y/T)<6)}};
+  window.ziel=()=>{const k=SKR.ist;if(!k)return 0;for(let n=0;n<60;n++){const q=EGO.punkt(k.p[0]*T,k.p[2]*T,k.p[1]);if(!q)return 0;EGO.yaw+=(q[0]-innerWidth/2)*.0014;EGO.nick-=(q[1]-innerHeight/2)*.0014;REN.draw(1/600)}return 1};
+  for(const[id,X]of[['oak',80],['oak',83],['oak',86],['pine',80],['pine',84],['dead',80]]){const i=feld(id,X),O1=O[Z.o[i]];t(id+': noch kein Kreuz',!SKR.ist);act();t(id+': Klinge ist noch unterwegs',Z.hp[i]==null);let n=0;while(Z.hp[i]==null&&n++<40)update(1/60);t(id+': Treffer nach 0,1 bis 0,2 s',n>=6&&n<=13,n);
+   // Kreuz erscheint im selben Bild
 diff -ruN '--exclude=*.png' n109/tests/fische.js n110/tests/fische.js
 --- n109/tests/fische.js	2026-12-30 17:09:06.403437188 +0000
 +++ n110/tests/fische.js	2026-12-30 18:33:24.695170843 +0000
@@ -70,6 +82,18 @@ diff -ruN '--exclude=*.png' n109/tests/gefahr.js n110/tests/gefahr.js
   let runden=0;while(S.gf.m<=10&&runden++<12){gefWahl(S.gf.m);lauf(1);for(const a of gefAuf())S.st[a[1]]=(S.st[a[1]]||0)+a[2];lauf(1)}o['alle zehn schaffbar']=S.gf.m===11;o['danach Bunkerziel']=curQ()[0].startsWith('Bunker');UI.open('gefahr');o['Fenster am Ende']=$('sheet').textContent.includes('Bedrohung 10')&&!$('sheet').textContent.includes('Bedrohung 11');UI.close();o.Jacken=FARB.slice(8).every(farbDa);
   const ver=[];for(let n=0;n<40;n++){const a=gefAuf(n%10+1);if(new Set(a.map(x=>x[1])).size!==3)ver.push(n)}o['keine doppelte Aufgabe']=ver.length===0;return o});
  await zeig('Veredeln',p,()=>{const o={};neu();const d0=I.machete.dmg;add('machete',1);P.sel=0;o['vorher']=weapon().dmg===d0;UI.open('bag');UI.act('pick:0');add('leg',60);add('metall',99);add('titan',40);verTun('machete');o['ohne Werkbank nicht']=verS('machete')===0;const i=idx(tx(P.x)+1,tx(P.y));setObj(i,'bench2');UI.render();o['Knopf im Rucksack']=!!$('sheet').querySelector('[data-a^=ver]');for(let k=0;k<6;k++)UI.act('ver:machete');o['höchstens +5']=verS('machete')===5;o.Rest=[cnt('leg'),cnt('metall'),cnt('titan')];o['Schaden']=[d0,+weapon().dmg.toFixed(1)];o['anderes bleibt']=I.machete.dmg===d0;UI.close();
+diff -ruN '--exclude=*.png' n109/tests/handel.js n110/tests/handel.js
+--- n109/tests/handel.js	2026-12-30 17:09:06.403058218 +0000
++++ n110/tests/handel.js	2026-12-30 19:08:45.546482196 +0000
+@@ -16,7 +16,7 @@
+  // Sicher: Wächter räumen auf
+  E=[];for(let k=0;k<6;k++)spawn(['renner','schlurf','wolf'][k%3],(q.x-3+k)*16,(q.y+13)*16).st='chase';P.x=q.x*16+8;P.y=(q.y+3)*16;let hp=100;for(let n=0;n<60*14;n++){hitstop=0;update(1/60);hp=Math.min(hp,P.hp)}o['Wächter räumen auf, niemand kommt herein']=hp===100&&!E.some(e=>!e.m.prey&&e.hp>0&&Math.abs(e.x/16-q.x)<7&&Math.abs(e.y/16-q.y)<6);o['übrig']=E.filter(e=>!e.m.prey&&e.hp>0).map(e=>[e.k,Math.round(e.x/16-q.x),Math.round(e.y/16-q.y),e.st,e.hp].join());o['Leben danach']=Math.round(hp);
+  // Ziele aus alten Ständen
+- const alt=(qv,n,f)=>{S=newState(3);S.qv=qv;S.q=Q12.findIndex(x=>x[0].startsWith(n));f&&f(S);play();paused=true;const x=Q[S.q][0];return x};o['alter Stand mitten drin']=alt(3,'Erreiche die Palmen');const vq=S.q;S.st.lock=1;S.poS=1;S.st.hand=S.st.job=1;S.st.aufs=1;quest();o['danach weiter']=Q[S.q][0];S.st={...S.st};o['Ziel wählen']=(()=>{UI.open('ziel');const k=Q.findIndex(q=>q[0].startsWith('Überlebe einen Blut'));UI.act('ziel:'+k);const a=curQ()===Q[k];S.st.moon=1;quest();return a&&S.zd.includes(Q[k][0])&&curQ()===Q[S.q]&&!UI.p})();o['Anfang bleibt']=alt(3,'Baue eine Werk');return o});
++ const alt=(qv,n,f)=>{S=newState(3);S.qv=qv;S.q=Q12.findIndex(x=>x[0].startsWith(n));f&&f(S);play();paused=true;const x=Q[S.q][0];return x};o['alter Stand mitten drin']=alt(3,'Erreiche die Palmen');const vq=S.q;S.st.lock=1;S.poS=1;S.st.hand=S.st.job=1;S.st.aufs=1;quest();o['danach weiter']=Q[S.q][0];S.st={...S.st};o['Ziel wählen']=(()=>{UI.open('ziel');const k=Q.findIndex(q=>q[0].startsWith('Überlebe zehn Tage'));UI.act('ziel:'+k);const a=curQ()===Q[k];S.st.moon=1;quest();return a&&S.zd.includes(Q[k][0])&&curQ()===Q[S.q]&&!UI.p})();o['Anfang bleibt']=alt(3,'Baue eine Werk');return o});
+  await p.evaluate(()=>{const q=neu(4242);S.t=2.45;P.x=q.x*16+8;P.y=(q.y+2)*16+4;REN.first=1;S.lagD=9;S.airD=9;paused=false;window.z=setInterval(()=>{E=[];P.hp=100},30)});await p.waitForTimeout(3500);await p.screenshot({path:OUT+'h_a.png'});await p.evaluate(()=>{S.t=2.95});await p.waitForTimeout(900);await p.screenshot({path:OUT+'h_n.png'});
+  await p.evaluate(()=>{add('schrott',140,1);add('titan',5,1);add('pistole',1,1);UI.open('handel')});await p.waitForTimeout(400);await p.screenshot({path:OUT+'h_b.png'});await p.evaluate(()=>UI.act('hdt:2'));await p.waitForTimeout(300);await p.screenshot({path:OUT+'h_c.png'});await p.evaluate(()=>UI.close());await p.waitForTimeout(200);await p.tap('#ql');await p.waitForTimeout(300);await p.screenshot({path:OUT+'h_z.png'});await p.evaluate(()=>{S.aufs={pistole:['visier','lauf']};UI.open('bag');UI.sel=P.inv.findIndex(e=>e&&e.i==='pistole');UI.render()});await p.waitForTimeout(300);await p.screenshot({path:OUT+'h_d.png'})})()]);
+ console.log(err?'BAD '+err+' Fehler':'keine Fehler');await b.close();s.close()})()
 diff -ruN '--exclude=*.png' n109/tests/leben.js n110/tests/leben.js
 --- n109/tests/leben.js	2026-12-30 17:09:06.402069546 +0000
 +++ n110/tests/leben.js	2026-12-30 18:29:54.741864482 +0000
@@ -143,6 +167,18 @@ diff -ruN '--exclude=*.png' n109/tests/pferd.js n110/tests/pferd.js
   P.x=S.pf.x;P.y=S.pf.y+8;S.pf.hp=90;S.pf.d=0;interact();S=unpackState({v:1,d:packState(S)});play();paused=true;o['nach Laden im Sattel']=reitet()&&S.over.box[1].some(e=>e.i==='gold');mineHinein();o['Mine: Pferd bleibt oben']=S.in===2&&!S.pf.r;E=[];lauf(.2);leaveBunker();lauf(.1);o['oben wieder da']=S.in===0&&!!S.pf&&!S.pf.r;
   P.x=80*16+8;P.y=84*16+8;S.pf.x=200;S.pf.y=200;pferdRuf();lauf(7);o['kommt auf Pfiff']=hyp(S.pf.x-P.x,S.pf.y-P.y)<40;S.pf.r=0;P.x=S.pf.x;P.y=S.pf.y;S.pf.hp=99;pferdTun({pf:'auf'});die('Test');o['Tod: Pferd bleibt']=!!S.pf&&!S.pf.r;respawnState();respawn();paused=true;return o});
  await zeig('Tausch',p,()=>{const o={};neu();zahm(1);S.pf.sat=1;zahm(2);o['nur eins, altes zurück']=S.pf.v===2&&S.pfw.length===3&&S.pfw.some(w=>w.v===1)&&S.pf.sat===1;return o});
+diff -ruN '--exclude=*.png' n109/tests/schritte.js n110/tests/schritte.js
+--- n109/tests/schritte.js	2026-12-30 17:09:06.401829197 +0000
++++ n110/tests/schritte.js	2026-12-30 18:47:41.152250502 +0000
+@@ -5,7 +5,7 @@
+  S.q=1;take('holz',cnt('holz'));o.axt=z();add('holz',5);add('stein',3);o.axt2=z();
+  S.q=Q.findIndex(q=>q[0].startsWith('Sichere eine Tür'));take('schrott',cnt('schrott'));add('schrott',2);o.sl=z();add('schrott',4);o.sl2=z();S.st.built.door=0;o.sl3=z();
+  const zz=t=>{S.q=Q.findIndex(q=>q[0].startsWith(t));return z()};take('schrott',cnt('schrott'));o.f1=zz('Erforsche etwas');add('schrott',99);add('schrott',99);o.f2=zz('Erforsche etwas');take('stein',cnt('stein'));S.bp={};o.ofen=zz('Baue einen Ofen');TECH.forEach(n=>{(S.bp=S.bp||{})[(n.b?'b_':'')+n.k]=1});for(const k of['ofen','bench2','turret'])o['w_'+k]=SRT.plan(k);o.ofen2=zz('Baue einen Ofen');o.b2=zz('Baue die Werkbank Stufe 2');
+- S.q=Q.length-1;o.rest=anZiel(curQ())[2]===curQ()[2];
++ S.q=Q.findIndex(q=>q[0]==='Überlebe zehn Tage');o.rest=anZiel(curQ())[2]===curQ()[2];
+  const w=[];S.t=1.45;S.airD=0;S.air=null;EVG.t=S.play;abwurf.call(null);S.airD=dayNo();const a=S.air;EVG.t=S.play;abwurf();w.push(S.air===a&&S.airD===0);EVG.t=S.play-200;S.airD=dayNo();abwurf();w.push(S.air!==a&&!!S.air&&S.airD===dayNo());w.push(!EVG.frei());const c=S.air;S.airD=dayNo();EVG.ruf=1;abwurf();EVG.ruf=0;w.push(S.air!==c&&!!S.air);o.w=w;return o});
+ console.log(JSON.stringify(r));ok('Hütte ohne Holz: 0/68',r.leer.includes('Holz 0/68'));ok('halb: 34/68',r.halb.includes('34/68'));ok('genug Holz: Wände setzen',r.voll.startsWith('Schritt 2')&&r.voll.includes('6 Wände'));ok('Tür fehlt Holz',r.tuerf.startsWith('Schritt 3')&&r.tuerf.includes('0/8'));ok('Tür setzen',r.tuer.includes('Lücke'));ok('Ziel erfüllt',r.fertig[0]===r.fertig[1]);ok('Axt: was fehlt',r.axt.includes('Holz 0/5')&&r.axt.includes('Stein'));ok('Axt: alles da',r.axt2.includes('Herstellen'));ok('Schloss: Schrott fehlt',r.sl.includes('Schrott 2/6'));ok('Schloss: alles da',r.sl2.includes('„Schloss“'));ok('Schloss ohne Tür: erst die Tür',!r.sl3.includes('Schrott'));ok('Forschen: Schrott fehlt',/Schrott 0\/\d+/.test(r.f1));ok('Forschen: genug',r.f2.includes('Techtree'));ok('Ofen: Plan oder Stein',/Techtree|Stein 0\//.test(r.ofen));ok('Ofen mit Plan: Stein',/Stein 0\//.test(r.ofen2));ok('Werkbank 2: Metall',r.b2.includes('Metall'));ok('gelernt: kein Bauplan nötig',!r.w_ofen&&!r.w_bench2&&!r.w_turret);ok('andere Ziele unverändert',r.rest);ok('Abwurf wartet, wenn gerade etwas war',r.w[0]);ok('Funkruf vom Kutter kommt immer',r.w[3]);ok('Abwurf kommt danach',r.w[1]&&r.w[2]);
+ console.log(bad?bad+' Probleme':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
 diff -ruN '--exclude=*.png' n109/tests/tag.js n110/tests/tag.js
 --- n109/tests/tag.js	2026-12-30 17:09:06.403912497 +0000
 +++ n110/tests/tag.js	2026-12-30 18:29:54.743529245 +0000
