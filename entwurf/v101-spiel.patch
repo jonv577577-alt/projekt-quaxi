@@ -221,11 +221,11 @@ diff -ruN '--exclude=symbole.webp' n/restlicht/js/echt.js n101/restlicht/js/echt
 +const echtArt=k=>ECHT[k]||k;
 diff -ruN '--exclude=symbole.webp' n/restlicht/js/ego.js n101/restlicht/js/ego.js
 --- n/restlicht/js/ego.js	2026-12-29 23:13:10.794324739 +0000
-+++ n101/restlicht/js/ego.js	2026-12-30 01:45:17.112687959 +0000
++++ n101/restlicht/js/ego.js	2026-12-30 01:52:09.011283108 +0000
 @@ -1,5 +1,6 @@
  // Restlicht 3D: Spielen aus den Augen der Figur. Die Spielregeln bleiben, wie sie sind; hier entstehen Bild, Blick und Steuerung.
  'use strict';
-+let TRAG=[0,.45,.05,0,-.08,-.1];
++let TRAG=[0,.45,.05,0,-.08,-.1];const TRAGL={machete:[-.08,.45,.05,0,-.08,-.18],keule:[-.08,.45,.05,0,-.08,-.18],blutaxt:[-.08,.45,.05,0,-.08,-.18],tklinge:[-.08,.45,.05,0,-.08,-.18],speer:[-.36,.45,.28,0,-.03,-.09]}; // eigene Haltung für besonders lange Stücke
  // Lampen, die gerade aus sind, sollen nichts kosten
  {const C=THREE.ShaderChunk,k='lights_fragment_begin',a='getPointLightInfo( pointLight, geometryPosition, directLight );',i=C[k].indexOf(a),j=C[k].indexOf('RE_Direct( directLight',i),e=C[k].indexOf(';',j)+1;if(i>0&&j>0)C[k]=C[k].slice(0,i)+'if(pointLight.color.r+pointLight.color.g>0.){'+C[k].slice(i,e)+'}'+C[k].slice(e)}
  // Wolkenmuster einmal vorab rechnen statt für jeden Bildpunkt neu: kachelt nach 32 Einheiten
@@ -233,7 +233,7 @@ diff -ruN '--exclude=symbole.webp' n/restlicht/js/ego.js n101/restlicht/js/ego.j
    let rx=0,ry=0,rz=0,dx=0,dy=0,dz=0;if(build&&build.id!=='x'){rx=-f*.3;dz=-f*.12;dy=-f*.03}else if(stich){dz=-f*(id?.36:.3);dx=-f*.14;dy=f*.1;rx=id?-f*.6:-f*.1}else if(k3==='tool'){rx=-f*.95;ry=f*.42;rz=f*.18;dx=-f*.1;dy=f*.1;dz=-f*.16}else{rx=-f*.7;rz=f*(se>0?.95:.25);ry=f*(se>0?.5:.75);dx=-f*(se>0?.14:.22);dy=f*(se>0?.08:.14);dz=-f*.14}
    
    /* Hochformat: von schräg oben auf Hand und Waffe schauen statt den Arm entlang */const HV=!st?(id==='bogen'&&!build?[.1,0,0,.02]:k3==='gun'&&!build?[.16*(1-(SCH.a||0)),-.02,0,.05]:['wurf','eat','mat'].includes(k3)&&!build?/* links neben den Knöpfen, damit man den Gegenstand sieht */[.2,.06,-.115,.0]:[.26,.025,-.03,.02]):this.hv||(id==='bogen'&&!build?[.26,-.07,.02,.08]:k3==='gun'&&!build?[.3*(1-(SCH.a||0)),-.08,.02,.1]:[.55,-.15,-.02,.1]);rx+=HV[0];dy+=HV[1];dx+=HV[2];dz+=HV[3];
-+  /* Traghaltung langer Werkzeuge: schräg nach vorn geneigt, damit Klinge und Kopf im Bild sind. Im Hieb geht sie in die Schlagbahn über */if(!st&&!stich&&id&&!build&&(k3==='tool'||k3==='wep')&&id!=='bogen'){const t=1-gl(clamp(f,0,1)),q=TRAG;rx+=q[0]*t;ry+=q[1]*t;rz+=q[2]*t;dx+=q[3]*t;dy+=q[4]*t;dz+=q[5]*t}
++  /* Traghaltung langer Werkzeuge: schräg nach vorn geneigt, damit Klinge und Kopf im Bild sind. Im Hieb geht sie in die Schlagbahn über */if(!st&&(!stich||TRAGL[id])&&id&&!build&&(k3==='tool'||k3==='wep')&&id!=='bogen'){const t=1-gl(clamp(f,0,1)),q=TRAGL[id]||TRAG;rx+=q[0]*t;ry+=q[1]*t;rz+=q[2]*t;dx+=q[3]*t;dy+=q[4]*t;dz+=q[5]*t}
    const R3=this.hq||(this.hq={e:new THREE.Euler(),v:new THREE.Vector3()});R3.e.set(rx,ry,rz,'YXZ');h.rotation.copy(R3.e);R3.v.set(.33,-.52,-.42);const pv=[.33,-.52,-.42];R3.v.applyEuler(R3.e);h.scale.setScalar(sc);h.position.set((pv[0]-R3.v.x)*sc+dx+bx-st*.1,(pv[1]-R3.v.y)*sc+dy-b+Math.sin(REN.t*1.8)*.005-(P.roll>0?.4:0)+(st?.12:.1)+(id==='brocken'&&!build?.035:0),(pv[2]-R3.v.z)*sc+dz-st*.22)},
  // ---------- Ein Bild ----------
  draw(dt){const t0=performance.now();if(this.weg)return;/* neue Bildgröße erst direkt vor dem Zeichnen, sonst blitzt es schwarz */if(this.gn){this.gn=0;this.groesse()}this.V=this.V||new THREE.Vector3();REN.bildN=(REN.bildN||0)+1;REN.t+=dt;const want=rainNow();REN.rn+=(want-REN.rn)*Math.min(1,dt*.5);if(REN.rn<.02&&!want||Z.lvl)REN.rn=0;if(REN.rn>.7&&dt>0&&Math.random()<dt*.06){REN.bolt=.34;SND.fx('thunder');if(Math.random()<.4)blitzBaum()}REN.bolt=Math.max(0,REN.bolt-dt);
