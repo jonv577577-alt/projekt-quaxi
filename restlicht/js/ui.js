@@ -1,5 +1,7 @@
 // Restlicht – Bedienung, Anzeigen, Menüs
 'use strict';
+// Lange Namen im Fach nur an der Wortfuge trennen
+const TRN={},trennN=n=>TRN[n]||(TRN[n]=n.replace(/\b(Metall|Stein|Titan|Raketen|Phosphor|Phosphat|Schwefel|Notfall|Schutz|Granat|Ratter|Spreng|Brenn(?!er)|Waffen|Zugangs|Dosen|Fall|Tier|Sturm|Jagd|Wasser|Energie|Holz|Leder|Panzer|Nacht|Blend|Rauch|Gold|Hals|Angel|Werkzeug)(?=[a-zäöü]{3})/,'$1\u00ad'));
 const $=i=>document.getElementById(i);
 // Symbole: Fotos der 3D-Modelle in einem Bild (symbole.webp, Reihenfolge in symbole.js)
 const SYMI=new Map(SYMB.split(',').map((k,i)=>[k,i])),SYMZ=Math.ceil(SYMI.size/16);
@@ -20,7 +22,7 @@ const UI={dirty:1,bars:1,p:null,arg:null,sel:null,
   startBuild(id){this.close();if(sail())ankern();build={id};bau=null;$('bb').hidden=false;document.body.classList.add('bld');this.buildBar();stickHin()},
   buildBar(){const d=build.id==='x'?{n:'Hammer',d:'Abreißen gibt die Hälfte zurück'}:build.id==='floor'?FLOOR:O[OID[build.id]];$('bbt').innerHTML=bauText()||`<b>${d.n}</b><span>${d.bd?this.cost(d.bd):d.d}</span>${(S.bh||0)<4&&!(EGO.on&&build.id==='x')?`<small>${EGO.on?(build.id==='x'?'Schau auf ein Bauteil.':'Schau auf die Stelle und tippe. Halten baut weiter.'):build.id==='x'?'Tippe an, was weg soll.':REIHE.has(build.id)?'Tippe auf ein Feld oder zieh eine Reihe.':'Tippe auf ein Feld.'}</small>`:''}`;bauLeiste()},
   cost(c){return Object.entries(c).map(([k,n])=>`<em class="${cnt(k)>=n?'':hab(k)>=n?'la':'no'}">${pic(k)}${Math.min(hab(k),999)}/${n}</em>`).join('')},
-  slot(e,a,on){return`<button class="slot${on?' on':''}" data-a="${a}"${e?` style="--r:${RAR[I[e.i].r||0]}" aria-label="${I[e.i].n}"`:' aria-label="Leer"'}>${e?pic(e.i)+`<small${/[^ -]{10}/.test(I[e.i].n)?' class="lg"':''}>${I[e.i].n}</small>`+(e.q>1?`<b>${e.q}</b>`:verS(e.i)?`<b class="v${verS(e.i)}">+${verS(e.i)}</b>`:'')+(besser(e.i)?'<i class="bes"></i>':''):''}</button>`},
+  slot(e,a,on){return`<button class="slot${on?' on':''}" data-a="${a}"${e?` style="--r:${RAR[I[e.i].r||0]}" aria-label="${I[e.i].n}"`:' aria-label="Leer"'}>${e?pic(e.i)+`<small${/[^ -]{10}/.test(I[e.i].n)?' class="lg"':''}>${trennN(I[e.i].n)}</small>`+(e.q>1?`<b>${e.q}</b>`:verS(e.i)?`<b class="v${verS(e.i)}">+${verS(e.i)}</b>`:'')+(besser(e.i)?'<i class="bes"></i>':''):''}</button>`},
   tabs(){return`<nav>${[['bag','Rucksack'],['craft','Herstellen'],['build','Bauen']].map(([k,n])=>`<button data-a="tab:${k}" class="${this.p===k?'on':''}">${n}</button>`).join('')}<button class="x" data-a="close" aria-label="Schließen">✕</button></nav>`},
   head(t){return`<nav><h2>${t}</h2><button class="x" data-a="close" aria-label="Schließen">✕</button></nav>`},
   render(){const s=$('sheet');let h='';

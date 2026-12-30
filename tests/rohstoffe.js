@@ -22,7 +22,7 @@ const r=await p.evaluate(()=>{const R=[],t=(n,b,x)=>R.push((b?'ok  ':'BAD ')+n+(
  const neuK=['schwerz','phosg','hqerz','schwefel','phosphor','fett','brennst','sprengm','rohrm','feder','zahnr','blechp','verschl','seil','naehz','phosgr'];t('Alle neuen Dinge haben Bild, Modell und Erklärung',neuK.every(k=>IC[k]&&SACHEN[k]&&I[k].d&&SYMI.has(k)),neuK.filter(k=>!SYMI.has(k)));
  // Wrack gibt Bauteile
  let n=0;for(let k=0;k<30;k++){P.inv.fill(null);const j=idx(X-2,Y);Z.o[j]=OID.car;delete Z.hp[j];for(let q=0;q<60&&Z.o[j];q++)hitObj(j,O[OID.car],3,P.x,P.y);if(P.inv.some(e=>e&&I[e.i].teil))n++}t('Autowracks geben meist ein Bauteil',n>=15,n);
- P.inv.fill(null);add('zahnr',2,1);verwerte(P.inv.findIndex(Boolean));t('Verwerter nimmt Bauteile',cnt('zahnr')===1&&cnt('schrott')===6&&cnt('metall')===2);
+ P.inv.fill(null);add('zahnr',2,1);UI.p='';verwerte(P.inv.findIndex(Boolean));t('Verwerter nimmt Bauteile',cnt('zahnr')===1&&cnt('schrott')===6&&cnt('metall')===2);
  // Granate
  P.inv.fill(null);kampfTakt(0);FEU.length=0;const e=spawn('schlurf',P.x+60,P.y);const h=e.hp;landen({k:'phosgr',x1:P.x+60,y1:P.y,z:0});t('Phosphor brennt auf großer Fläche',FEU.length===5);P.inv0=99;for(let k=0;k<120;k++)kampfTakt(1/60);t('Feuer trifft Gegner',e.hp<h,e.hp);
  // Speichern

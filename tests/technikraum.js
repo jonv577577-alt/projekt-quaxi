@@ -1,0 +1,24 @@
+// Technikräume: Platz, Sicherung, Karte, Leiter der Stufen, Nachfüllen, Spielstand. BILD=1 für Bilder
+process.env.EGO='1';process.env.QUER='1';const {chromium,devices}=require('playwright'),srv=require('./srv'),PO=+process.env.PO||9613;(async()=>{const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let bad=0;const T=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x))};
+const p=await(await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:2,serviceWorkers:'block'})).newPage();p.on('pageerror',e=>T('Seitenfehler',0,e.stack.slice(0,500)));await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.evaluate(()=>$('go').click());await p.waitForTimeout(1200);
+const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').hidden=true;window.sp0=spawner;spawner=()=>{};UI.death=()=>{};S=newState(1111);S.an={s:9};S.bew=1;S.t=4.45;play();paused=true;if(typeof VORH==='object')VORH.ende();E.length=0;
+ for(const q of S.over.poi){if(!TRR.stufe(q))continue;P.x=q.x*T+600;P.y=q.y*T;for(let k=0;k<3;k++)TRR.stell()}
+ const l=Object.values(S.tr),da=l.filter(Boolean),n=[1,2,3].map(k=>da.filter(m=>m.s===k).length);t('fast überall Platz',da.length>=l.length*.75,[da.length,l.length]);t('jede Stufe mehrfach',n.every(k=>k>1),n);
+ t('Räume dicht und mit Kisten',da.every(m=>{const W=Z.w,i=m.i;return O[Z.o[i]].id==='ktue'+m.s&&O[Z.o[i-W*4]].id==='dwall'&&TRR.kisten(i).every(k=>O[Z.o[k]].box&&Z.box[k].length)&&O[Z.o[i+W+1]].id==='ksich'}));
+ t('Karten nur in den Räumen darunter',da.every(m=>m.s===3||TRR.kisten(m.i).some(k=>Z.box[k].some(e=>e.i==='karte'+(m.s+1)))));
+ const S2=unpackState(SAVE.rec(S));t('im Spielstand',da.every(m=>S2.over.o[m.i]===S.over.o[m.i]&&S2.over.g[m.i-S.over.w]===G.CONC)&&JSON.stringify(S2.tr)===JSON.stringify(S.tr));
+ const geh=(i,dy)=>{P.x=(i%Z.w)*T+8;P.y=(i/Z.w|0)*T+dy;P.ang=-Math.PI/2;EGO.yaw=-Math.PI/2};P.inv.fill(null);
+ for(let k=1;k<4;k++){const m=da.find(m=>m.s===k),i=m.i;geh(i,22);let c=context();t('Stufe '+k+': Tür gefunden',c&&c.o.use==='ktue'&&c.t==='Karte durchziehen',c&&c.t);interact();t('  ohne Karte zu',O[Z.o[i]].so);if(k===1)add('karte1',1,1);interact();t('  ohne Strom zu, Karte bleibt',O[Z.o[i]].so&&cnt('karte'+k)===1);
+  add('sich',1,1);P.x+=16;P.y+=14;c=context();t('  Kasten gefunden',c&&c.o.use==='ksich',c&&c.t);interact();t('  Strom läuft',TRR.strom(m)&&cnt('sich')===0);geh(i,22);const e=k>1?spawn('schlurf',P.x+200,P.y+60):null;if(e)e.st='idle';interact();t('  offen, Karte verbraucht',O[Z.o[i]].id==='ktoff'&&!cnt('karte'+k)&&m.z);if(e){t('  Alarm weckt',e.st==='chase');e.gone=1}E.length=0;
+  // hinein
+  for(let n=0;n<60;n++)move(P,0,-1,4);t('  man kommt hinein',(P.y/T|0)<=(i/Z.w|0)-2,(i/Z.w|0)-(P.y/T|0));for(const b of TRR.kisten(i))for(const q of Z.box[b])if(/^karte/.test(q.i)){add(q.i,q.q,1);q.q=0}if(k<3)t('  nächste Karte dabei',cnt('karte'+(k+1))===1);
+  // Wieder zu
+  for(const b of TRR.kisten(i))Z.box[b]=[];S.t+=2;TRR.zu();t('  bleibt offen, solange man da ist',m.z);const x=P.x;P.x+=900;TRR.zu();t('  schließt und füllt sich',!m.z&&O[Z.o[i]].id==='ktue'+k&&Z.box[TRR.kisten(i)[0]].length);S.t-=2;P.x=x}
+ // Strom läuft ab
+ const m=da.find(m=>m.s===1);geh(m.i,34);P.x+=16;P.inv.fill(null);add('sich',1,1);add('karte1',1,1);m.t=0;interact();const an=TRR.strom(m);P.hp=100;paused=false;for(let k=0;k<30*80;k++){hitstop=0;P.hp=100;update(1/30)}paused=true;t('Strom hört auf',an&&!m.t&&cnt('karte1')===1);
+ // Nichts erscheint im Raum
+ t('niemand erscheint drinnen',!erscheintFrei((m.i%Z.w)*T+8,((m.i/Z.w|0)-2)*T+8));E.length=0;
+ window.M1=m;return o});for(const r of R)T(...r);
+if(process.env.BILD){const f=async(n,j,ex)=>{await p.evaluate(ex,j);await p.waitForTimeout(16000);await p.screenshot({path:process.env.OUT+n+'.png'})};await f('tr1',0,()=>{S.t=4.5;const i=M1.i;P.inv.fill(null);P.x=(i%Z.w)*T+30;P.y=(i/Z.w|0)*T+78;EGO.yaw=-Math.PI/2-.22;EGO.nick=0;E.length=0;UI.mq=[];S.q=8;window.update0=update;update=()=>{};paused=false});await f('tr2',0,()=>{const i=M1.i;P.x=(i%Z.w)*T+16;P.y=(i/Z.w|0)*T+34;EGO.yaw=-Math.PI/2-.05;EGO.nick=0});await f('tr3',0,()=>{const i=M1.i;setObj(i,'ktoff');M1.z=S.t;P.x=(i%Z.w)*T+8;P.y=(i/Z.w|0)*T-4;EGO.yaw=-Math.PI/2;EGO.nick=-.1})}
+if(process.env.BILD){const f=async(n,ex)=>{await p.evaluate(ex);await p.waitForTimeout(12000);await p.screenshot({path:process.env.OUT+n+'.png'})};await f('tr4',()=>{const i=M1.i;setObj(i,'ktue1');P.x=(i%Z.w)*T+34;P.y=(i/Z.w|0)*T+82;EGO.yaw=-Math.PI/2-.25;EGO.nick=0;P.blut=0});await f('tr5',()=>{const i=M1.i;P.x=(i%Z.w)*T-60;P.y=(i/Z.w|0)*T+150;EGO.yaw=-Math.PI/2+.4});console.log(await p.evaluate(()=>JSON.stringify({w:EGO.warte,b:[...EGO.bat.keys()].filter(k=>/dwall|kdecke|ktue/.test(k)).slice(0,9)})))}
+console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()

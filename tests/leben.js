@@ -3,7 +3,7 @@ const {chromium,devices}=require('playwright');const srv=require('./srv');const 
 (async()=>{const s=srv(PO),b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13'],deviceScaleFactor:2,serviceWorkers:'block'});const p=await c.newPage();let err=0;p.on('pageerror',e=>{if(err++<4)console.log('FEHLER',e.stack.slice(0,400))});await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.click('#go');
 const shot=async n=>{await p.waitForTimeout(800);await p.screenshot({path:OUT+'l_'+n+'.png'})};
 const ev=async(n,f)=>{const r=await p.evaluate(f);for(const[t,ok]of Object.entries(r))console.log(ok===true?'ok  ':ok===false?'BAD ':'    ',n+': '+t,typeof ok==='boolean'?'':JSON.stringify(ok))};
-await p.evaluate(()=>{window.lauf=s=>{for(let k=0;k<s*60;k++){hitstop=0;update(1/60)}};window.neu=(seed=4242)=>{S=newState(seed);play();paused=true;S.t=1.4;E=[]};window.hin=(x,y)=>{P.x=x*16+8;P.y=y*16+8;unstick(P,4)};
+await p.evaluate(()=>{PLG.an=1;window.lauf=s=>{for(let k=0;k<s*60;k++){hitstop=0;update(1/60)}};window.neu=(seed=4242)=>{S=newState(seed);play();paused=true;S.t=1.4;E=[]};window.hin=(x,y)=>{P.x=x*16+8;P.y=y*16+8;unstick(P,4)};
  window.ufer=sal=>{for(let k=0;k<25600;k++){const i0=(k*7919)%25600,x=i0%160,y=i0/160|0,i=y*S.over.w+x;if(x<3||y<3||x>156||y>156||Z.g[i]===G.WATER||Z.o[i])continue;let w=0,no=0;for(let b=-2;b<3;b++)for(let a=-2;a<3;a++){const j=i+a+b*S.over.w;if(Z.o[j])no=1;if(Z.g[j]===G.WATER&&salzig(j)!==sal)no=1}if(!no&&Z.g[i+1]===G.WATER){hin(x,y);return true}}return false}});
 await ev('Wasser',()=>{const o={};neu();
  o['Meer gefunden']=ufer(true);o['Knopf am Meer']=context()?.t;P.water=60;interact();o['erst Warnung']=P.water===60;S.play+=1;interact();o['Salz macht durstiger']=P.water<50;

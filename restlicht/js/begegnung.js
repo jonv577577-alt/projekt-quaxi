@@ -3,7 +3,7 @@
 'use strict';
 const BEG={t:0,k:140,kn:0,da:null,a:null,
   // Freier Platz im Abstand q um einen Punkt, nie im Blickfeld nah am Spieler
-  platz(x,y,q0,q1,min=330,ort=0){for(let t=0;t<24;t++){const a=Math.random()*TAU,q=q0+Math.random()*(q1-q0),X=x+Math.cos(a)*q,Y=y+Math.sin(a)*q;if((ort?inZ(tx(X),tx(Y))&&!nass(idx(tx(X),tx(Y)))&&!O[Z.o[idx(tx(X),tx(Y))]]?.so&&Z.g[idx(tx(X),tx(Y))]!==G.WOOD:MS.boden(tx(X),tx(Y)))&&!boxHit(X,Y,6)&&!wsGeb(tx(X),tx(Y))&&hyp(X-P.x,Y-P.y)>=min)return[X,Y]}return null},
+  platz(x,y,q0,q1,min=330,ort=0){for(let t=0;t<60;t++){const a=Math.random()*TAU,q=q0+Math.random()*(q1-q0),X=x+Math.cos(a)*q,Y=y+Math.sin(a)*q;if((ort?inZ(tx(X),tx(Y))&&!nass(idx(tx(X),tx(Y)))&&!O[Z.o[idx(tx(X),tx(Y))]]?.so&&Z.g[idx(tx(X),tx(Y))]!==G.WOOD:MS.boden(tx(X),tx(Y)))&&!boxHit(X,Y,6)&&!wsGeb(tx(X),tx(Y))&&hyp(X-P.x,Y-P.y)>=min)return[X,Y]}return null},
   // Liegt kein Gewässer auf dem Weg? Sonst käme niemand zu Fuß hin
   trocken(x,y,X,Y){const n=Math.ceil(hyp(X-x,Y-y)/12);for(let k=0;k<=n;k++){const u=tx(x+(X-x)*k/n),v=tx(y+(Y-y)*k/n);if(!inZ(u,v)||nass(idx(u,v)))return false}return true},
   frei(){return S.ms.l.filter(m=>!MS.e.has(m.id)&&!(m.to>S.t))},
