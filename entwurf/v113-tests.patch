@@ -138,8 +138,8 @@ diff -ruN '--exclude=*.png' n111/tests/stand.js n113/tests/stand.js
 + ok('ohne Fehler',!er.length,[...new Set(er)].join(' | ').slice(0,700));await b.close();s.close();console.log(bad?'FEHLER '+bad:'ALLES OK');process.exit()})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,500));process.exit(1)});
 diff -ruN '--exclude=*.png' n111/tests/zuzweit.js n113/tests/zuzweit.js
 --- n111/tests/zuzweit.js	1970-01-01 00:00:00.000000000 +0000
-+++ n113/tests/zuzweit.js	2026-12-30 23:01:56.731606369 +0000
-@@ -0,0 +1,43 @@
++++ n113/tests/zuzweit.js	2026-12-30 23:10:57.344164300 +0000
+@@ -0,0 +1,47 @@
 +// Zwei bis drei Geräte (eigene Speicher) spielen auf einer Insel. Statt Internet dient der Testprozess als Leitung.
 +const {chromium,devices}=require('playwright'),srv=require('./srv');const MODI=process.argv[2]?[process.argv[2]]:['mit','gegen'],PO=8973;(async()=>{let bad=0;const ok=(n,v,z='')=>{if(!v)bad++;console.log(v?'ok':'BAD',n,z)};
 +const s=srv(PO),b=await chromium.launch(process.env.EGO?{args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}:{}),alle=[],er=[];
@@ -175,6 +175,10 @@ diff -ruN '--exclude=*.png' n111/tests/zuzweit.js n113/tests/zuzweit.js
 + await A.evaluate(()=>{const a=tx(P.x),b=tx(P.y),i=idx(a-6,b-8),k=idx(a-9,b-8);setObj(i,'drop');S.air={i,t:S.t,o:0};setObj(k,'zkiste');S.zk={i:k,d:dayNo(),s:0,r:90,w:9,t:S.t}});await w(1600);
 + const er=await B.evaluate(()=>{const r=[S.air&&O[Z.o[S.air.i]]?.id,S.zk&&O[Z.o[S.zk.i]]?.id,REN.goals().some(g=>g.n==='Abwurf')];if(S.zk)ZKI.start();return r});await w(1500);const es=await Promise.all([A,B].map(p=>p.evaluate(()=>S.zk&&[S.zk.s,S.zk.r<90])));ok('Gast sieht Abwurf und startet die Kiste',er[0]==='drop'&&er[1]==='zkiste'&&er[2]&&es.every(q=>q&&q[0]===1&&q[1]),JSON.stringify([er,es]));
 + await A.evaluate(()=>{S.zk.r=.2});await w(1500);const ga=await A.evaluate(()=>[S.zk&&S.zk.s,S.zk&&S.zk.r,paused,dead,S.in,ZKI.da()]);await w(1500);const eo=await B.evaluate(()=>[S.zk&&S.zk.s,S.zk&&(Z.box[S.zk.i]||[]).length>0]);ok('Offene Kiste kommt beim Gast an',eo[0]===2&&eo[1],JSON.stringify([ga,eo]));
++ // Überlebende: der Gast liest den Namen, handelt mit ihnen und steht vor ihrer verschlossenen Tür
++ await A.evaluate(()=>{const g=S.gast;window.Ms=setInterval(()=>{for(const e of E)if(e.ms!=null)e.gone=0},20);const m=S.ms.l.find(m=>!(m.to>S.t));m.gr=0;if(!m.b){const x=tx(P.x)+60,y=tx(P.y)+3,i=idx(x,y);const c=idx(x+1,y);setObj(c,'chest');S.over.box[c]=[];m.b={x,y,g:4,k:[c],q:[],alt:[[i,0,0,OID.door],[c,0,0,OID.chest]]};MS.sn++}const p=NET.sp.values().next().value.e;const e=MS.koerper(m,p.x+20,p.y);MS.tick=()=>{};window.Me=e;window.Mm=m;const k=MS.kopf(m);const l=MS.lager(k)[0];if(l)l.push({i:'verband',q:6},{i:'stein',q:60},{i:'holz',q:60})});await w(1100);
++ const u1=await B.evaluate(async()=>{const e=GMS.nah();if(!e)return['fehlt',E.map(e=>[e.k,e.gh,e.nm])];leutTun(e);await new Promise(r=>setTimeout(r,900));const w=GMS.w;if(!w||!w.l.length)return[e.nm,UI.p,w&&w.l.length];const a=w.l[0];add(a.g,a.p);const v=cnt(a.i);UI.act('gsh:0');await new Promise(r=>setTimeout(r,900));const r=[e.nm,UI.p,w.l.length,cnt(a.i)-v===a.q,a.f];UI.close();return r});ok('Gast handelt mit einem Überlebenden',!!u1[0]&&u1[1]==='gmitsp'&&u1[2]>0&&u1[3]&&u1[4]===1,JSON.stringify(u1));
++ const u2=await B.evaluate(()=>{const i=[...GMS.set.keys()][0],z=Z;return[GMS.b.length>0,i!=null&&fbTuer(i)===true]});ok('Basen der Überlebenden sind auch für Gäste zu',u2[0]&&u2[1],u2.join());await A.evaluate(()=>{clearInterval(Ms);Me.gone=1;MS.e.clear()});
 + // Geschütz des Gasts: schießt auf den fremden Gastgeber, nicht auf seinen Besitzer
 + const gs=await B.evaluate(q=>{P.x=(q.a+2)*16+8;P.y=(q.b+7)*16;const i=idx(q.a+5,q.b+6);NET.bau=1;setObj(i,'turret');NET.bau=0;Z.box[i]=[{i:'kugel',q:40}];P.hp=100;return i},bau);await w(1200);await A.evaluate(q=>{P.x=(q.a+8)*16;P.y=(q.b+7)*16;P.hp=100;P.inv0=0;for(let y=4;y<9;y++)for(let x=5;x<10;x++){const i=idx(q.a+x,q.b+y);if(O[Z.o[i]]?.id!=='turret')setObj(i,0)}},bau);await w(1600);
 + const gh=await Promise.all([A,B].map(p=>p.evaluate(()=>P.hp)));ok('Fremdes Geschütz trifft den Gastgeber, nicht den Besitzer',gh[0]<100&&gh[1]>=99,gh.join());await B.evaluate(i=>setObj(i,0),gs);await A.evaluate(q=>{P.hp=100;P.x+=60},bau);await w(500);
