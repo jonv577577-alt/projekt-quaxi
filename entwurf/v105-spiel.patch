@@ -43,6 +43,18 @@ diff -ruN '--exclude=*.webp' n104/restlicht/index.html n105/restlicht/index.html
 +<script src="js/wegpunkt.js?v=105"></script><script src="js/schuetze.js?v=105"></script><script src="js/sprengung.js?v=105"></script><script src="js/techbaum.js?v=105"></script><script src="js/feindbasis.js?v=105"></script><script src="js/faellen.js?v=105"></script><script src="js/feuer.js?v=105"></script><script src="js/bauteile.js?v=105"></script>
 +<script src="js/treppen.js?v=105"></script><script src="js/decke.js?v=105"></script><script src="js/einsturz.js?v=105"></script><script src="js/ziehen.js?v=105"></script><script src="js/waffen4.js?v=105"></script><script src="js/waffen5.js?v=105"></script><script src="js/material.js?v=105"></script><script src="js/bodenstaendig.js?v=105"></script><script src="js/greifen.js?v=105"></script><script src="js/essen.js?v=105"></script><script src="js/kleider3.js?v=105"></script><script src="js/physik.js?v=105"></script><script src="js/vorhang.js?v=105"></script><script src="js/rohstoffe.js?v=105"></script><script src="js/web.js?v=105"></script>
  </body></html>
+diff -ruN '--exclude=*.webp' n104/restlicht/js/anhang.js n105/restlicht/js/anhang.js
+--- n104/restlicht/js/anhang.js	2026-12-30 07:07:48.604949179 +0000
++++ n105/restlicht/js/anhang.js	2026-12-30 09:17:07.273416605 +0000
+@@ -8,7 +8,7 @@
+  wolfk:{n:'Wolfszahnkette',r:1,k:'kl',sl:'hals',anh:'kraft',fb:'#f0e6d0',d:'Hals. 10 % mehr Schaden.'},
+  baerk:{n:'Bärenkralle am Band',r:2,k:'kl',sl:'hals',anh:'zaeh',fb:'#c9a078',d:'Hals. 8 % weniger Schaden.'},
+  goldk:{n:'Goldene Münze',r:2,k:'kl',sl:'hals',anh:'samm',fb:'#ffcf5a',d:'Hals. 20 % mehr Rohstoffe beim Abbauen und Sammeln.'},
+- mondk:{n:'Mondstein',r:3,k:'kl',sl:'hals',anh:'heil',fb:'#9fb8ff',d:'Hals. Heilt dich langsam, solange du nicht hungerst oder dürstest.'},
++ mondk:{n:'Silberanhänger',r:3,k:'kl',sl:'hals',anh:'heil',fb:'#9fb8ff',d:'Hals. Heilt dich langsam, solange du nicht hungerst oder dürstest.'},
+  windk:{n:'Windstein',r:3,k:'kl',sl:'hals',anh:'wind',fb:'#8ff0d8',d:'Hals. 7 % schneller laufen.'}});
+ REC.push({o:'wolfk',c:{zahn:3,leder:2},s:1},{o:'perlk',c:{perle:3,leder:2},s:1},{o:'baerk',c:{kralle:2,leder:3},s:1},{o:'goldk',c:{gold:6,leder:2},s:1},{o:'mondk',c:{mondb:5,kristall:3,gold:2},s:3},{o:'windk',c:{titan:4,kristall:4,leder:2},s:3});
+ Object.assign(ROHW,{zahn:6,kralle:22});
 diff -ruN '--exclude=*.webp' n104/restlicht/js/bodenstaendig.js n105/restlicht/js/bodenstaendig.js
 --- n104/restlicht/js/bodenstaendig.js	2026-12-30 07:07:48.604414309 +0000
 +++ n105/restlicht/js/bodenstaendig.js	2026-12-30 08:58:23.694332155 +0000
@@ -300,8 +312,8 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/leben.js n105/restlicht/js/leben.
  const HOEHER={wall1:'wall2',wall2:'wall3'};
 diff -ruN '--exclude=*.webp' n104/restlicht/js/rohstoffe.js n105/restlicht/js/rohstoffe.js
 --- n104/restlicht/js/rohstoffe.js	1970-01-01 00:00:00.000000000 +0000
-+++ n105/restlicht/js/rohstoffe.js	2026-12-30 09:12:16.178177752 +0000
-@@ -0,0 +1,163 @@
++++ n105/restlicht/js/rohstoffe.js	2026-12-30 09:16:35.412737505 +0000
+@@ -0,0 +1,175 @@
 +// Restlicht: Rohstoffe. Drei Arten Erzbrocken, der Ofen schmilzt jedes Erz, dazu Tierfett, Brennstoff, Sprengmasse und gefundene Bauteile.
 +// Welche Art ein Brocken ist, ergibt sich aus seinem Platz auf der Karte: Die Karte selbst bleibt, wie sie ist.
 +'use strict';
@@ -465,6 +477,18 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/rohstoffe.js n105/restlicht/js/ro
 +  schwefel:o=>{const R1=RNG(5);for(let i=0;i<54;i++){const t=Math.sqrt(R1())*.47,a=R1()*TAU,h=Math.max(0,1-t/.47)*.36,q=.05+R1()*.1;o._(i%3?'pulver':'stein',['#e3c524','#efd84c','#cfae18'][i%3]).fels([Math.cos(a)*t,-.36+h*R1()+q*.5,Math.sin(a)*t*.85],[q,q*.8,q],i,12)}},
 +  metall:o=>{const R1=RNG(21);for(let i=0;i<24;i++){const t=i<14?.36:i<21?.2:.06,a=i*2.4,y=i<14?-.33+i%3*.035:i<21?-.21+i%3*.035:-.1+i%3*.03,w=.12+R1()*.1,L=kreisP(1,5+i%3,w,w*.68,t=>.72+R1()*.5);o.an([Math.cos(a)*t*(.6+R1()*.5),y,Math.sin(a)*t*(.55+R1()*.4)],[-1.57+(R1()-.5)*.8,R1()*3,(R1()-.5)*.4],1,()=>o._('metall',['#8f979e','#a7aeb4','#747c84','#8d7f73'][i%4]).um(L,-.028,.028,.014))}}});
 +}
++// Verbesserungen im Bergwerk: emaillierte Grubenmarken aus Blech, das Zeichen ist aufgenietet
++{const F=['#8c3a24','#2f4d66','#3f5f3a','#7d2328','#a8741d','#34383c','#b08a2a','#4d3f63'],W='#e6e2d6',Zn=[
++ o=>{o.um([[-.05,-.32],[.05,-.32],[.05,.12],[-.05,.12]],.07,.13,.012);o.um([[-.24,.1],[.24,.1],[.24,.3],[-.24,.3]],.07,.15,.014)},
++ o=>o.um([[0,-.34],[.2,-.16],[.25,.1],[.25,.28],[0,.34],[-.25,.28],[-.25,.1],[-.2,-.16]],.07,.13,.02),
++ o=>{for(const y of[-.26,-.02])o.um([[-.24,y],[0,y+.18],[.24,y],[.24,y+.13],[0,y+.31],[-.24,y+.13]],.07,.13,.012)},
++ o=>{o.um([[-.08,-.28],[.08,-.28],[.08,.28],[-.08,.28]],.07,.13,.01);o.um([[-.28,-.08],[.28,-.08],[.28,.08],[-.28,.08]],.07,.128,.01)},
++ o=>{o.rohr(bogenP(t=>[Math.cos(t*TAU)*.25,Math.sin(t*TAU)*.25,.09],26),.035,8);o.rohr([[0,.17,.1],[0,0,.1],[.12,-.07,.1]],.03,8)},
++ o=>o.um([[.06,.34],[-.2,-.05],[-.03,-.05],[-.08,-.34],[.2,.07],[.03,.07]],.07,.13,.01),
++ o=>{o.ku([0,.02,.08],[.12,.12,.06],0,20);for(let i=0;i<8;i++){const a=i*TAU/8;o.rohr([[Math.cos(a)*.18,.02+Math.sin(a)*.18,.09],[Math.cos(a)*.29,.02+Math.sin(a)*.29,.09]],.028,8)}},
++ o=>{for(const[x,y]of[[-.1,-.16],[.1,-.02],[-.04,.16]])o.st([x,y,.07],[x,y,.13],.13,.13,24)}];
++ ['kraft','haut','lauf','blut','hast','funke','licht','glueck'].forEach((k,n)=>SACHEN['r_'+k]=o=>{const R=(r,m=0)=>Array.from({length:32},(_,i)=>{const a=i/32*TAU,c=Math.cos(a),s=Math.sin(a),q=1/Math.pow(Math.pow(Math.abs(c),5)+Math.pow(Math.abs(s),5),.2);return[c*q*r*.88,s*q*r]});
++  o._('metall','#8d9297').um(R(.56),-.05,.035,.02);o._('metall',F[n]).um(R(.49),.02,.06,.012);o._('metall',W);Zn[n](o);for(const x of[-1,1])for(const y of[-1,1])o._('metall','#b9bec3').ku([x*.36,y*.43,.06],[.035,.035,.025],0,10)})}
 diff -ruN '--exclude=*.webp' n104/restlicht/js/see.js n105/restlicht/js/see.js
 --- n104/restlicht/js/see.js	2026-12-30 07:07:48.605964370 +0000
 +++ n105/restlicht/js/see.js	2026-12-30 08:58:23.694332155 +0000
@@ -505,7 +529,7 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/see.js n105/restlicht/js/see.js
  // Bodenart am Bildpunkt, mit derselben Verzerrung wie auf dem gezeichneten Boden
 diff -ruN '--exclude=*.webp' n104/restlicht/js/symbole.js n105/restlicht/js/symbole.js
 --- n104/restlicht/js/symbole.js	2026-12-30 07:46:16.648487488 +0000
-+++ n105/restlicht/js/symbole.js	2026-12-30 09:09:12.870112007 +0000
++++ n105/restlicht/js/symbole.js	2026-12-30 09:18:23.790762099 +0000
 @@ -1,2 +1,2 @@
  // Reihenfolge der Bilder in symbole.webp, 16 je Zeile. Erzeugt mit tests/symbole.sh
 -const SYMB='hqm,c4,rakete,sprmun,raketw,holz,stein,schrott,stoff,leder,pulver,beere,pilz,fleisch,braten,suppe,dose,wasser,flasche,verband,medkit,brocken,fackel,axt,eaxt,hacke,ehacke,keule,speer,machete,glut,bogen,pistole,donner,pfeil,kugel,weste,panzer,waechter,wolfm,gewehr,mp,blutaxt,ruck,karte,kern,kokos,fisch,bfisch,fell,titan,obsidian,linse,frostk,glutherz,angel,harpune,taxt,thacke,obsk,asche,mantel,titanp,leucht,omel,maisb,honigb,beerb,fischs,jagdt,nachtt,pfannk,bergp,wintt,kokosf,festm,allerl,kamille,minze,mondb,muschel,bmuschel,perle,salbe,msud,muscht,kraeutp,zahn,kralle,wolfk,perlk,baerk,goldk,mondk,windk,gangel,schirm,halsband,hweste,nglas,tklinge,tkrone,tpanz,r_kraft,r_haut,r_lauf,r_blut,r_hast,r_funke,r_licht,r_glueck,rohw,tee,mais,gmais,erz,metall,spreng,jod,karab,schutz,platten,teile,holo,fern8,laser,lampe,magazin,bremse,visier,lauf,schnell,daempf,leg,wfell,wmantel,tarn,regen,muetze,fellm,bauh,mhelm,jeans,lederh,kampfh,turnsch,stiefel,kampfst,schiene,kohle,gold,kristall,stirn,stachel,huhn,ei,spiegel,saat,weizen,brot,kuchen,molo,granate,krach,adren,serum,benzin,sattel,bfell,baerm,honig,skarte,werfer,schloss_key,schloss_code,schloss_zu,b_fire,b_herd,b_bench,b_ofen,b_bench2,b_bench3,b_chest,b_bed,b_bed2,b_tonne,b_beet,b_stall,b_pritsche,b_wall1,b_wall2,b_wall3,b_wall4,b_fenster,b_stair,b_stairl,b_stairj,b_stairu,b_stairw,b_floor,b_decke,b_dachs,b_gittb,b_tisch,b_stuhl,b_sofa,b_regal,b_teppr,b_teppb,b_topf,b_kerze,b_kamin,b_troph,b_radio,b_kweg,b_zaunh,b_blumb,b_laternb,b_brunnenb,b_door,b_btuer,b_gtor,b_stuer,b_torch,b_spike,b_mine,b_turret,b_akku,b_windrad,b_solar,b_lampe,b_ezaun,b_spule,b_floss,b_segel,b_netz,b_destille,b_wschr,b_wleiter,b_seilm,b_palis,b_palist,b_paltor,b_stachb,b_luke,b_halbw,b_halbs,b_rahmen,b_gittw,b_glasw,b_gittf,b_fscha,b_flade,hund,hundw';
