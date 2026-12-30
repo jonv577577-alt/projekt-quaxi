@@ -1,6 +1,6 @@
 diff -ruN '--exclude=*.webp' n106/restlicht/index.html n107/restlicht/index.html
 --- n106/restlicht/index.html	2026-12-30 11:40:06.710073972 +0000
-+++ n107/restlicht/index.html	2026-12-30 13:38:28.705053901 +0000
++++ n107/restlicht/index.html	2026-12-30 13:42:58.725655451 +0000
 @@ -1,10 +1,10 @@
  <!DOCTYPE html>
 -<html lang="de" data-v="106"><head><meta charset="utf-8">
@@ -41,7 +41,7 @@ diff -ruN '--exclude=*.webp' n106/restlicht/index.html n107/restlicht/index.html
 +<script src="js/stufen.js?v=107"></script><script src="js/quer.js?v=107"></script>
 +<script src="js/wacht.js?v=107"></script>
 +<script src="js/wegpunkt.js?v=107"></script><script src="js/schuetze.js?v=107"></script><script src="js/sprengung.js?v=107"></script><script src="js/techbaum.js?v=107"></script><script src="js/feindbasis.js?v=107"></script><script src="js/faellen.js?v=107"></script><script src="js/feuer.js?v=107"></script><script src="js/bauteile.js?v=107"></script>
-+<script src="js/treppen.js?v=107"></script><script src="js/decke.js?v=107"></script><script src="js/einsturz.js?v=107"></script><script src="js/ziehen.js?v=107"></script><script src="js/waffen4.js?v=107"></script><script src="js/waffen5.js?v=107"></script><script src="js/material.js?v=107"></script><script src="js/bodenstaendig.js?v=107"></script><script src="js/greifen.js?v=107"></script><script src="js/essen.js?v=107"></script><script src="js/kleider3.js?v=107"></script><script src="js/physik.js?v=107"></script><script src="js/vorhang.js?v=107"></script><script src="js/rohstoffe.js?v=107"></script><script src="js/mitspieler.js?v=107"></script><script src="js/begegnung.js?v=107"></script><script src="js/presse.js?v=107"></script><script src="js/ziele.js?v=107"></script><script src="js/fern.js?v=107"></script><script src="js/technikraum.js?v=107"></script><script src="js/jagd.js?v=107"></script><script src="js/leiste.js?v=107"></script><script src="js/knopfplatz.js?v=107"></script><script src="js/web.js?v=107"></script>
++<script src="js/treppen.js?v=107"></script><script src="js/decke.js?v=107"></script><script src="js/einsturz.js?v=107"></script><script src="js/ziehen.js?v=107"></script><script src="js/waffen4.js?v=107"></script><script src="js/waffen5.js?v=107"></script><script src="js/material.js?v=107"></script><script src="js/bodenstaendig.js?v=107"></script><script src="js/greifen.js?v=107"></script><script src="js/essen.js?v=107"></script><script src="js/kleider3.js?v=107"></script><script src="js/physik.js?v=107"></script><script src="js/vorhang.js?v=107"></script><script src="js/rohstoffe.js?v=107"></script><script src="js/mitspieler.js?v=107"></script><script src="js/begegnung.js?v=107"></script><script src="js/presse.js?v=107"></script><script src="js/ziele.js?v=107"></script><script src="js/fern.js?v=107"></script><script src="js/technikraum.js?v=107"></script><script src="js/jagd.js?v=107"></script><script src="js/leiste.js?v=107"></script><script src="js/knopfplatz.js?v=107"></script><script src="js/ruhe.js?v=107"></script><script src="js/web.js?v=107"></script>
  </body></html>
 diff -ruN '--exclude=*.webp' n106/restlicht/js/aufsatz.js n107/restlicht/js/aufsatz.js
 --- n106/restlicht/js/aufsatz.js	2026-12-30 10:08:30.358134964 +0000
@@ -121,16 +121,19 @@ diff -ruN '--exclude=*.webp' n106/restlicht/js/fern.js n107/restlicht/js/fern.js
 +{const u0=update;update=function(dt){u0(dt);if(S&&P&&S.ms&&!S.gast)FERNK.takt(dt)}}
 diff -ruN '--exclude=*.webp' n106/restlicht/js/game.js n107/restlicht/js/game.js
 --- n106/restlicht/js/game.js	2026-12-30 12:58:04.492122203 +0000
-+++ n107/restlicht/js/game.js	2026-12-30 12:58:04.558372506 +0000
-@@ -146,7 +146,7 @@
++++ n107/restlicht/js/game.js	2026-12-30 13:42:58.721687601 +0000
+@@ -146,9 +146,9 @@
    if(o.box){openBox(i,o);return}
    switch(o.use){
      case'door':if(!o.offen&&fbTuer(i))break;if(o.offen&&E.concat([P]).some(e=>Math.abs(e.x-((i%Z.w)*T+8))<12&&Math.abs(e.y-((i/Z.w|0)*T+8))<12))return say('Da steht jemand');zuTun(o,i);break;
 -    case'fire':UI.open('craft',2);break;case'koch':UI.open('koch');break;case'bench':UI.open('craft',1);break;case'bench2':UI.open('craft',3);break;case'bench3':UI.open('craft',4);break;case'verw':UI.open('verw');break;case'handel':UI.open('handel');break;case'akku':netzBau();UI.open('akku',c.i);break;case'tresor':tresorTun(c.i);break;case'notstrom':notstromTun();break;case'jeep':jeepTun(c.i);break;case'zapf':zapfTun();break;case'radio':radioTun(c.i);break;case'pult':pultTun();break;case'fest':festTun(c.i);break;case'wktor':SND.fx('no');say('Verriegelt. Such das Schaltpult im Bunker.');break;case'hochs':hochTun(c.i);break;case'brunnen':brunnenTun(c.i);break;case'biene':bieneTun(c.i);break;case'graben':grabenTun(c.i);break;case'kltuer':SND.fx('no');say('Verriegelt. Im Technikraum steht ein Notstromgerät.');break;
 +    case'fire':UI.open('craft',2);break;case'koch':UI.open('koch');break;case'bench':UI.open('craft',1);break;case'bench2':UI.open('craft',3);break;case'bench3':UI.open('craft',4);break;case'verw':UI.open('verw',c.i);break;case'handel':UI.open('handel');break;case'akku':netzBau();UI.open('akku',c.i);break;case'tresor':tresorTun(c.i);break;case'notstrom':notstromTun();break;case'jeep':jeepTun(c.i);break;case'zapf':zapfTun();break;case'radio':radioTun(c.i);break;case'pult':pultTun();break;case'fest':festTun(c.i);break;case'wktor':SND.fx('no');say('Verriegelt. Such das Schaltpult im Bunker.');break;case'hochs':hochTun(c.i);break;case'brunnen':brunnenTun(c.i);break;case'biene':bieneTun(c.i);break;case'graben':grabenTun(c.i);break;case'kltuer':SND.fx('no');say('Verriegelt. Im Technikraum steht ein Notstromgerät.');break;
      case'up':if(!S.ups||!S.ups[S.fz]||S.ups[S.fz].o[i]!==OID.stairo)landung(S.fz,i);etage(S.fz+1,i);break;case'down':etage(S.fz-1,i);break;
-     case'bed':{P.bed=i;P.bedz=S.fz;P.bedw=S.wo||0;SCHLAF.liste();const f=frac();if(o.id==='bed2'){nachtschlaf();SAVE.now(S);break}if(E.some(e=>!e.m.prey&&hyp(e.x-P.x,e.y-P.y)<130))say('Zu gefährlich zum Schlafen');else if(f<.22){S.t=Math.floor(S.t)+.2399;P.hp=Math.min(100,P.hp+40);P.food=Math.max(8,P.food-12);P.water=Math.max(8,P.water-15);UI.fade();say('Aufwachpunkt gesetzt. Gut geschlafen!')}else say(f>.72?'Aufwachpunkt gesetzt. Schlafen geht ab Mitternacht.':'Aufwachpunkt gesetzt');SAVE.now(S);break}
+-    case'bed':{P.bed=i;P.bedz=S.fz;P.bedw=S.wo||0;SCHLAF.liste();const f=frac();if(o.id==='bed2'){nachtschlaf();SAVE.now(S);break}if(E.some(e=>!e.m.prey&&hyp(e.x-P.x,e.y-P.y)<130))say('Zu gefährlich zum Schlafen');else if(f<.22){S.t=Math.floor(S.t)+.2399;P.hp=Math.min(100,P.hp+40);P.food=Math.max(8,P.food-12);P.water=Math.max(8,P.water-15);UI.fade();say('Aufwachpunkt gesetzt. Gut geschlafen!')}else say(f>.72?'Aufwachpunkt gesetzt. Schlafen geht ab Mitternacht.':'Aufwachpunkt gesetzt');SAVE.now(S);break}
++    case'bed':{P.bed=i;P.bedz=S.fz;P.bedw=S.wo||0;SCHLAF.liste();const f=frac();if(o.id==='bed2'){nachtschlaf();SAVE.now(S);break}if(E.some(e=>!e.m.prey&&!(e.ms!=null&&e.st!=='chase')&&hyp(e.x-P.x,e.y-P.y)<130))say('Zu gefährlich zum Schlafen');else if(f<.22){S.t=Math.floor(S.t)+.2399;P.hp=Math.min(100,P.hp+40);P.food=Math.max(8,P.food-12);P.water=Math.max(8,P.water-15);UI.fade();say('Aufwachpunkt gesetzt. Gut geschlafen!')}else say(f>.72?'Aufwachpunkt gesetzt. Schlafen geht ab Mitternacht.':'Aufwachpunkt gesetzt');SAVE.now(S);break}
      case'bunker':if(!S.dun||S.dun.lvl!==S.lvl)newBunker();S.back=[P.x,P.y+4];S.in=1;S.fz=0;P.x=S.dun.sx;P.y=S.dun.sy;UI.fade();SND.fx('door');enter();unstick(P,4);UI.big('Bunker',bunkerSatz());S.st.bunk=1;quest();SAVE.now(S);break;
+     case'leute':pritTun(c.i);break;
+     case'stollen':mineHinein();break;
 @@ -318,8 +318,8 @@
  // Wer dich lange nicht sieht, verliert die Spur
  function spurWeg(e,dt,d){if(!e.lo||e.raz)return;if(d<e.m.see*1.15&&los(e.x,e.y-4,P.x,P.y-4))e.sv=0;else if((e.sv=(e.sv||0)+dt)>10){e.sv=0;e.st='idle';e.wu=0;num(e.x,e.y-26,'?','#c9c4b8')}}
@@ -288,6 +291,25 @@ diff -ruN '--exclude=*.webp' n106/restlicht/js/presse.js n107/restlicht/js/press
 + const t0=MS.tick;MS.tick=function(e,dt){if(e.neu&&e.st!=='chase'&&!(e.jagd&&e.jagd.hp>0)&&!(e.schr>S.play)){const[X,Y,z]=e.neu,d=hyp(X-e.x,Y-e.y);if(S.play>z||d<70){if(d<70)this.sag(e,['Ah, hier ist jemand.','Brauchst du noch lange?','Ich hab die Maschine gehört.'][Math.random()*3|0]);e.neu=null}else{e.sw=Math.max(0,(e.sw||0)-dt);e.mv=0;if(!this.fest(e,dt))this.geh(e,X,Y,dt,52);return}}return t0.call(this,e,dt)}}
 +// Wird die Maschine zerstört, fällt der Inhalt heraus
 +{const s0=setObj;setObj=function(i,id,...r){if(S&&S.vw&&S.vw[i]&&Z===S.over&&id!=='verwerter'&&Z.o[i]===OID.verwerter){const m=S.vw[i];delete S.vw[i];for(const e of[...m.e,...m.a])if(e.q>0)drop(e.i,e.q,(i%Z.w)*T+8,(i/Z.w|0)*T+18)}return s0.call(this,i,id,...r)}}
+diff -ruN '--exclude=*.webp' n106/restlicht/js/ruhe.js n107/restlicht/js/ruhe.js
+--- n106/restlicht/js/ruhe.js	1970-01-01 00:00:00.000000000 +0000
++++ n107/restlicht/js/ruhe.js	2026-12-30 13:43:25.586654040 +0000
+@@ -0,0 +1,15 @@
++// Restlicht: weniger Spektakel. Nur Lebenswichtiges füllt das Bild, alles andere steht klein unter dem Kompass. Plünderer als eigene Gruppe gibt es nicht mehr: Lager und Festungen entstehen nicht mehr neu, vorhandene bleiben stehen.
++'use strict';
++const PLG={an:0};
++const GROSSM=/^(Blutmond|Der Koloss$|Überfall|Sie sind drin|Abgestürzt|Tank leer|Alarm|Dein Server|Werkzeugschrank zerstört|Basis |Raid |Sie sind mit Beute|Ein Hai|Jemand baut)/,GROSST=/^(Weiche|Weich|Halte|Bleib am Pult|Deine|.*Halte durch\.$)/;
++{UI.big=function(a,b){const g=GROSSM.test(a)||GROSST.test(b||'')||/ ist (tot|schwer verletzt)$/.test(a);this.melde('big',`<b>${a}</b><span${g?'':' class="leism"'}>${b||''}</span>`)};
++ const l0=lagerTakt;lagerTakt=function(dt){if(S.lag||PLG.an||!S.over.kf)return l0(dt)};
++ const f0=festTakt;festTakt=function(dt){if(S.fst||PLG.an||!S.over.kf)return f0(dt)};
++ // Schmuggler: seltener Fund, nicht jede Nacht
++ const n0=nachtTakt;nachtTakt=function(dt){if(S.nl||PLG.an||!S.over.kf||nightNo()%3===0)return n0(dt)};
++ // Das Ziel „Festung“ entfällt, seine Aufgabe am Funkmast zählt fremde Basen
++ for(const q of GAUF)if(q[1]==='fest'){q[0]='Raide eine fremde Basis';q[1]='fbraid';q[3]='Mit Sprengstoff durch die schwächste Wand'}
++ const ist=q=>q[0].startsWith('Raube eine Festung'),ix=Q.findIndex(ist);for(const k of KAP){k.q=k.q.filter(q=>!ist(q));k.z=k.q.map(q=>q[0])}if(ix>=0)Q.splice(ix,1);
++ const z0=zielUmzug;zielUmzug=function(){const v=S.qv||0;z0();if(v===16&&ix>=0&&S.q>ix)S.q--;if(S.zw&&S.zw.startsWith&&S.zw.startsWith('Raube eine Festung'))delete S.zw;if(v<17)S.qv=17};
++ // Friedliche Mitspieler stören den Schlaf nicht
++ }
 diff -ruN '--exclude=*.webp' n106/restlicht/js/schuss.js n107/restlicht/js/schuss.js
 --- n106/restlicht/js/schuss.js	2026-12-30 11:55:53.117971682 +0000
 +++ n107/restlicht/js/schuss.js	2026-12-30 13:30:31.215034993 +0000
@@ -435,7 +457,7 @@ diff -ruN '--exclude=*.webp' n106/restlicht/js/ziele.js n107/restlicht/js/ziele.
 + HILF.push(['Baue eine Hütte',()=>({t:'build',k:B('wall1')<6?'wall1':'door'})],['Stell einen Werkzeugschrank',()=>({t:'build',k:'wschr'})])}
 diff -ruN '--exclude=*.webp' n106/restlicht/style.css n107/restlicht/style.css
 --- n106/restlicht/style.css	2026-12-30 10:57:38.639146608 +0000
-+++ n107/restlicht/style.css	2026-12-30 13:38:28.707172998 +0000
++++ n107/restlicht/style.css	2026-12-30 13:43:25.590851642 +0000
 @@ -117,7 +117,7 @@
  #jmp{right:calc(191px + var(--r0));bottom:calc(128px + var(--b));width:56px;height:56px;background:#4d5a4aee}#jmp svg{width:26px;height:26px;fill:currentColor}#jmp:active{transform:scale(.93)}body:not(.ego) #jmp,body.bld #jmp{display:none}
  @media(orientation:landscape) and (max-height:560px){#jmp{bottom:calc(74px + var(--b));right:calc(152px + var(--r0))}}
@@ -445,7 +467,7 @@ diff -ruN '--exclude=*.webp' n106/restlicht/style.css n107/restlicht/style.css
  
  .nf{display:block;margin:0 0 12px}.nf input{display:block;width:100%;margin-top:5px;padding:12px;font:inherit;font-size:18px;color:#f4ead6;background:#15181a;border:1px solid #4a5054;border-radius:3px}.ncode{font-size:40px;letter-spacing:.14em;text-align:center;margin:4px 0 10px;user-select:text;-webkit-user-select:text}#fm{min-height:1.3em;color:#ffcf5a}
  #jmp .fl,#rol .fl{display:none}body.flug #jmp svg,body.flug #rol svg{display:none}body.flug #jmp .fl,body.flug #rol .fl{display:block;width:36px;height:36px;fill:#fff}body.flug #act,body.flug #bot,body.flug #weis2,body.flug #wwx,body.flug #ql{display:none}body.flug #jmp,body.flug #rol{width:70px;height:70px;bottom:calc(16px + var(--b));touch-action:none}body.flug #jmp{right:calc(14px + var(--r0))}body.flug #rol{right:calc(94px + var(--r0))}body.flug #use{right:auto;left:calc(16px + var(--l));bottom:calc(26px + var(--b))}
-@@ -185,3 +185,25 @@
+@@ -185,3 +185,28 @@
  
  /* Fähigkeiten: eine Zeile je Karte, Stufen als Striche */
  .fae{grid-template-columns:1fr!important;gap:6px}.fae button{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:3px 10px;min-height:52px;padding:8px 12px;text-align:left}.fae button small{grid-column:1/-1;margin:0;line-height:1.2}.pkt5{display:flex;gap:4px}.pkt5 i{width:13px;height:6px;border-radius:2px;background:#4a4d50}.pkt5 i.an{background:#e0813a}
@@ -471,6 +493,9 @@ diff -ruN '--exclude=*.webp' n106/restlicht/style.css n107/restlicht/style.css
 +#kned{position:fixed;inset:0;z-index:30;background:#0b0d0e66;touch-action:none}#kned>div{position:absolute;left:50%;top:calc(10px + var(--t));transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:#1b1e20;padding:8px;border-radius:6px;max-width:calc(100vw - 20px)}#kned b{font:500 16px "Barlow Semi Condensed",sans-serif;padding:0 8px;white-space:nowrap;min-width:90px}#kned button{min-width:44px;min-height:44px;padding:0 12px;font-size:16px}#kned button:disabled{opacity:.4}#kned [data-k=ok]{background:#b4532a}
 +body.knedit #hud{z-index:31;pointer-events:none}body.knedit #hud *{pointer-events:none!important}body.knedit :is(#act,#jmp,#duk,#rol,#nal,#ziel,#use,#wwx,#heil){display:grid!important;outline:2px dashed #f4ead6aa;outline-offset:3px;opacity:1!important}body.knedit #hud .kw{outline:3px solid #ffb45a}body.knedit :is(#tl,#tr,#weis,#weis2,#boss){visibility:hidden}body.knedit #use:empty::after{content:'Benutzen'}
 +@media(orientation:landscape) and (max-height:560px) and (max-width:800px){#bot{transform:translateX(-54%)}}
++
++/* Kleine Meldung unter dem Kompass */
++#big:has(.leism){top:calc(46px + var(--t,0px));width:auto;max-width:min(52vw,420px);padding:6px 22px 7px;background:linear-gradient(90deg,#15141a00,#15141ab8 18%,#15141ab8 82%,#15141a00);text-shadow:0 1px 2px #15141a}#big:has(.leism) b{font-size:20px;line-height:1.1}#big:has(.leism) span{font-size:14.5px;line-height:1.2;color:#d9d2c2}
 diff -ruN '--exclude=*.webp' n106/restlicht/version.txt n107/restlicht/version.txt
 --- n106/restlicht/version.txt	2026-12-30 10:12:04.088919212 +0000
 +++ n107/restlicht/version.txt	2026-12-30 13:38:28.707172998 +0000
