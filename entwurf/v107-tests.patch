@@ -1,0 +1,74 @@
+diff -ruN '--exclude=*.png' n106/tests/alle.sh n107/tests/alle.sh
+--- n106/tests/alle.sh	2026-12-30 11:45:19.391516656 +0000
++++ n107/tests/alle.sh	2026-12-30 11:52:49.863715387 +0000
+@@ -8,7 +8,7 @@
+ if [ "${2:-a}" = ab ]; then gruppe(){ V+=("$@"); }; V=(); eval "$(sed -n 's/^[ab]) \(.*\);;$/\1/p' alle.sh)"; vorrat "${V[@]}"; exit; fi
+ case ${2:-a} in
+ a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe faellen handschlag techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
+-b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke einsturz start echt loch greifen umbau sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung physik vorhang rohstoffe mitspieler begegnung "mitlang 42 9592";;
++b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke einsturz start echt loch greifen umbau sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung physik vorhang rohstoffe mitspieler begegnung presse ziele "mitlang 42 9592";;
+ c1) gruppe endg finger schwung knoepfe; gruppe ego; gruppe sim3 ev tboss tperf;;
+ c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
+ s) gruppe tsave strom technik leben etagen;;
+diff -ruN '--exclude=*.png' n106/tests/presse.js n107/tests/presse.js
+--- n106/tests/presse.js	1970-01-01 00:00:00.000000000 +0000
++++ n107/tests/presse.js	2026-12-30 11:48:59.372419200 +0000
+@@ -0,0 +1,27 @@
++// Verwerter: läuft mit der Zeit, Ausbeute, nichts geht verloren, Lärm lockt an, steht an den Orten. BILD=1 für ein Bild
++process.env.EGO='1';process.env.QUER='1';const {chromium,devices}=require('playwright'),srv=require('./srv'),PO=+process.env.PO||9596;(async()=>{const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let bad=0;const T=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x))};
++const c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:2,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>T('Seitenfehler',0,e.stack.slice(0,500)));await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.evaluate(()=>$('go').click());await p.waitForTimeout(1500);
++const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').hidden=true;const sp0=spawner;spawner=()=>{};UI.death=()=>{};
++ S=newState(1111);S.an={s:9};S.bew=1;S.t=4.4;play();paused=true;E.length=0;if(typeof VORH==='object')VORH.ende();
++ const lauf=(s,f)=>{for(let n=0;n<s*30;n++){hitstop=LUPE=0;P.stam=P.hp=100;P.food=P.water=90;P.cold=0;paused=false;update(1/30);if(f&&f())break}paused=true};
++ // Orte
++ const Ps=S.over.poi.filter(q=>!PRS.nicht.has(q.k));let da=0,n=0;const fehlt=[];for(const q of Ps.slice(0,26)){P.x=q.x*T+500;P.y=q.y*T;for(let k=0;k<4;k++){PRS.stell()}n++;let f=0;const r=(q.r||6)+4;for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(inZ(q.x+x,q.y+y)&&O[Z.o[idx(q.x+x,q.y+y)]]?.id==='verwerter')f=1;da+=f;if(!f)fehlt.push(q.k)}t('Maschine an fast allen Orten',da>=n*.8,[da,n,fehlt]);
++ const S1=unpackState(SAVE.rec(S)),z1=S1.over.o.filter(v=>v===OID.verwerter).length;t('bleibt im Spielstand',z1===S.over.o.filter(v=>v===OID.verwerter).length,z1);
++ // Lauf
++ const i=S.over.o.findIndex((v,k)=>v===OID.verwerter&&PRS.ausb(k)===1);P.x=(i%Z.w)*T+8;P.y=(i/Z.w|0)*T+24;P.bT=0;PRS.bT=1e9;P.inv.fill(null);add('zahnr',5,1);add('verschl',2,1);UI.open('verw',i);t('Fenster kennt die Maschine',UI.arg===i);
++ UI.act('verw:'+P.inv.findIndex(e=>e&&e.i==='zahnr'));t('Stapel eingelegt',cnt('zahnr')===0&&PRS.m(i).e[0].q===5);t('noch nichts fertig',cnt('schrott')===0);UI.close();
++ lauf(4);const S2=unpackState(SAVE.rec(S));t('Laufende Maschine wird gespeichert',S2.vw[i]&&S2.vw[i].e.length===1);const h=E.length;const e=spawn('schlurf',P.x+150,P.y);e.st='idle';lauf(2);t('Lärm lockt Infizierte an',e.st==='chase');e.gone=1;E.length=0;
++ lauf(6);t('fertig nach der Laufzeit',PRS.m(i).e.length===0&&PRS.m(i).a.find(q=>q.i==='schrott').q===30,PRS.m(i));PRS.raus(i);t('genommen',cnt('schrott')===30&&cnt('metall')===10&&!S.vw[i],[cnt('schrott'),cnt('metall')]);
++ // Anhalten gibt alles zurück
++ PRS.rein(i,P.inv.findIndex(e=>e&&e.i==='verschl'),1);lauf(.5);PRS.halt(i);t('Anhalten: nichts verloren',cnt('verschl')===2);
++ // Voller Rucksack
++ PRS.rein(i,P.inv.findIndex(e=>e&&e.i==='verschl'),1);lauf(4);const v0=PRS.m(i).a.reduce((a,q)=>a+q.q,0),s0=cnt('schrott')+cnt('metall');for(let k=0;k<P.inv.length;k++)P.inv[k]={i:'keule',q:1};PRS.raus(i);t('voller Rucksack: Rest bleibt drin',PRS.m(i)&&PRS.m(i).a.reduce((a,q)=>a+q.q,0)===v0,v0);
++ P.inv[8]={i:'schrott',q:cap('schrott')-5};{const m=PRS.m(i),g=l=>l.filter(q=>q&&(q.i==='schrott'||q.i==='metall')).reduce((a,q)=>a+q.q,0),a=g(m.a)+g(P.inv);PRS.raus(i);t('fast voll: nichts geht verloren',g(PRS.m(i).a)+g(P.inv)===a&&cnt('schrott')===cap('schrott'),a)}
++ for(let k=0;k<P.inv.length;k++)P.inv[k]=null;setObj(i,0);t('zerstört: Inhalt liegt da',!S.vw[i]&&DR.filter(d=>d.i==='schrott').length>0);setObj(i,'verwerter');DR.length=0;
++ // Posten gibt weniger
++ const q=posten();if(q){const k=(q.y+3)*Z.w+q.x+3;t('Handelsposten behält einen Teil',PRS.ausb(k)<1)}
++ // Besuch
++ MS.takt(1);const g=S.ms&&PRS.gast((i%Z.w)*T+8,(i/Z.w|0)*T+8);if(S.ms.l.some(m=>hyp(m.x-i%Z.w,m.y-(i/Z.w|0))<500)){t('Neugieriger kommt',g,[MS.e.size,BEG.frei().length,BEG.platz((i%Z.w)*T+8,(i/Z.w|0)*T+8,400,520),BEG.frei().map(m=>Math.round(hyp(m.x-i%Z.w,m.y-(i/Z.w|0)))).sort((a,b)=>a-b).slice(0,4)]);if(g){let w0=0;const h0=hurt;hurt=(...a)=>{w0++;return h0(...a)};lauf(50,()=>!g.neu);t('und bleibt friedlich',!w0&&g.st!=='chase'&&g.hp>0,Math.round(hyp(g.x-P.x,g.y-P.y)));hurt=h0}}
++ add('zahnr',4,1);add('verschl',1,1);add('blechp',3,1);add('eaxt',1,1);PRS.rein(i,P.inv.findIndex(e=>e&&e.i==='zahnr'),1);lauf(2.5);window.PI=i;UI.open('verw',i);return o});for(const r of R)T(...r);
++if(process.env.BILD){await p.waitForTimeout(1500);await p.screenshot({path:process.env.OUT+'presse1.png'});await p.evaluate(()=>{UI.close();P.y=(PI/Z.w|0)*T+46;EGO.yaw=-Math.PI/2;EGO.nick=-.08;E.length=0;paused=false});await p.waitForTimeout(5000);await p.screenshot({path:process.env.OUT+'presse2.png'})}
++console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
+diff -ruN '--exclude=*.png' n106/tests/rohstoffe.js n107/tests/rohstoffe.js
+--- n106/tests/rohstoffe.js	2026-12-30 10:08:30.365226030 +0000
++++ n107/tests/rohstoffe.js	2026-12-30 11:49:35.592509205 +0000
+@@ -22,7 +22,7 @@
+  const neuK=['schwerz','phosg','hqerz','schwefel','phosphor','fett','brennst','sprengm','rohrm','feder','zahnr','blechp','verschl','seil','naehz','phosgr'];t('Alle neuen Dinge haben Bild, Modell und Erklärung',neuK.every(k=>IC[k]&&SACHEN[k]&&I[k].d&&SYMI.has(k)),neuK.filter(k=>!SYMI.has(k)));
+  // Wrack gibt Bauteile
+  let n=0;for(let k=0;k<30;k++){P.inv.fill(null);const j=idx(X-2,Y);Z.o[j]=OID.car;delete Z.hp[j];for(let q=0;q<60&&Z.o[j];q++)hitObj(j,O[OID.car],3,P.x,P.y);if(P.inv.some(e=>e&&I[e.i].teil))n++}t('Autowracks geben meist ein Bauteil',n>=15,n);
+- P.inv.fill(null);add('zahnr',2,1);verwerte(P.inv.findIndex(Boolean));t('Verwerter nimmt Bauteile',cnt('zahnr')===1&&cnt('schrott')===6&&cnt('metall')===2);
++ P.inv.fill(null);add('zahnr',2,1);UI.p='';verwerte(P.inv.findIndex(Boolean));t('Verwerter nimmt Bauteile',cnt('zahnr')===1&&cnt('schrott')===6&&cnt('metall')===2);
+  // Granate
+  P.inv.fill(null);kampfTakt(0);FEU.length=0;const e=spawn('schlurf',P.x+60,P.y);const h=e.hp;landen({k:'phosgr',x1:P.x+60,y1:P.y,z:0});t('Phosphor brennt auf großer Fläche',FEU.length===5);P.inv0=99;for(let k=0;k<120;k++)kampfTakt(1/60);t('Feuer trifft Gegner',e.hp<h,e.hp);
+  // Speichern
+diff -ruN '--exclude=*.png' n106/tests/ziele.js n107/tests/ziele.js
+--- n106/tests/ziele.js	1970-01-01 00:00:00.000000000 +0000
++++ n107/tests/ziele.js	2026-12-30 11:52:19.493194558 +0000
+@@ -0,0 +1,15 @@
++// Ziele: Reihenfolge, Umzug alter Stände ohne Verlust, neue Zähler, Hilfe
++process.env.EGO='1';process.env.QUER='1';const {chromium,devices}=require('playwright'),srv=require('./srv'),PO=+process.env.PO||9603;(async()=>{const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let bad=0;const T=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x))};
++const p=await(await b.newContext({...devices['iPhone 13 landscape'],serviceWorkers:'block'})).newPage();p.on('pageerror',e=>T('Seitenfehler',0,e.stack.slice(0,500)));await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.evaluate(()=>$('go').click());await p.waitForTimeout(1200);
++const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').hidden=true;spawner=()=>{};UI.death=()=>{};const auf=()=>{play();paused=true;if(typeof VORH==='object')VORH.ende();E.length=0};
++ const nm=Q.map(q=>q[0]);t('jeder Name einmal',new Set(nm).size===nm.length,nm.length);t('kein altes Ziel fehlt',Q24.every(q=>Q.includes(q)));t('jedes Ziel in einem Kapitel',KAP.flatMap(k=>k.q).length===Q.length);t('Kapitelnamen passen',KAP.every(k=>k.q.length>1&&k.q.every(q=>zielFertig!==0&&typeof q[1]==='function')));
++ // Jeder alte Fortschritt bleibt
++ let weg=[],zur=[];for(const n of [3,6,7,12,20,31,45,60,Q24.length]){S=newState(5);S.qv=15;S.q=n;S.kap=3;auf();zielUmzug();for(let k=0;k<n;k++)if(!zielFertig(Q24[k]))weg.push([n,Q24[k][0]]);if(S.kap<3)zur.push(n);const c=curQ();if(!c)zur.push('leer'+n)}t('alte Stände behalten Erledigtes',!weg.length,weg.slice(0,4));t('Kapitel nie zurück',!zur.length,zur);
++ {S=newState(5);S.qv=15;S.q=10;auf();zielUmzug();const a=S.q,z=(S.zd||[]).length;zielUmzug();t('Umzug nur einmal',S.q===a&&(S.zd||[]).length===z&&S.qv===16);const S2=unpackState(SAVE.rec(S));t('gespeichert',S2.qv===16&&S2.zd.length===z)}
++ // Zähler
++ S=newState(1111);S.bew=1;auf();const X=tx(P.x)+2,Y=tx(P.y);setObj(idx(X,Y),'barrel');for(let k=0;k<30&&Z.o[idx(X,Y)]===OID.barrel;k++)hitObj(idx(X,Y),O[OID.barrel],50,0);t('Fass zählt einmal',S.st.fass===1,S.st.fass);
++ const i=idx(X,Y);if(!Z.o[i])setObj(i,'verwerter');P.inv.fill(null);add('zahnr',3,1);PRS.rein(i,P.inv.findIndex(Boolean),1);paused=false;for(let k=0;k<200;k++){hitstop=0;update(1/30)}paused=true;t('Bauteile zählen',S.st.vwt===3,S.st.vwt);
++ // Hilfe kennt die neuen Ziele
++ for(const n of['Baue eine Hütte','Stell einen Werkzeugschrank']){S.zw=Q.find(q=>q[0].startsWith(n))[0];const h=hilfe();t('Hilfe: '+n,h&&h.k&&h.c,h&&h.k)}
++ const v=Q.find(q=>q[0].startsWith('Verstärke 6'));S.st.built={};let n=0;for(let k=0;k<7;k++){const j=idx(X+4+k,Y+6);if(inZ(X+4+k,Y+6)){setObj(j,'wall2');n++}}t('Steinwände zählen',v[1]()[0]===6,[v[1](),n]);return o});for(const r of R)T(...r);
++console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()

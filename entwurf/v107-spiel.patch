@@ -1,0 +1,141 @@
+diff -ruN '--exclude=*.webp' n106/restlicht/index.html n107/restlicht/index.html
+--- n106/restlicht/index.html	2026-12-30 11:40:06.710073972 +0000
++++ n107/restlicht/index.html	2026-12-30 11:51:48.530112275 +0000
+@@ -33,5 +33,5 @@
+ <script src="js/stufen.js?v=106"></script><script src="js/quer.js?v=106"></script>
+ <script src="js/wacht.js?v=106"></script>
+ <script src="js/wegpunkt.js?v=106"></script><script src="js/schuetze.js?v=106"></script><script src="js/sprengung.js?v=106"></script><script src="js/techbaum.js?v=106"></script><script src="js/feindbasis.js?v=106"></script><script src="js/faellen.js?v=106"></script><script src="js/feuer.js?v=106"></script><script src="js/bauteile.js?v=106"></script>
+-<script src="js/treppen.js?v=106"></script><script src="js/decke.js?v=106"></script><script src="js/einsturz.js?v=106"></script><script src="js/ziehen.js?v=106"></script><script src="js/waffen4.js?v=106"></script><script src="js/waffen5.js?v=106"></script><script src="js/material.js?v=106"></script><script src="js/bodenstaendig.js?v=106"></script><script src="js/greifen.js?v=106"></script><script src="js/essen.js?v=106"></script><script src="js/kleider3.js?v=106"></script><script src="js/physik.js?v=106"></script><script src="js/vorhang.js?v=106"></script><script src="js/rohstoffe.js?v=106"></script><script src="js/mitspieler.js?v=106"></script><script src="js/begegnung.js?v=106"></script><script src="js/web.js?v=106"></script>
++<script src="js/treppen.js?v=106"></script><script src="js/decke.js?v=106"></script><script src="js/einsturz.js?v=106"></script><script src="js/ziehen.js?v=106"></script><script src="js/waffen4.js?v=106"></script><script src="js/waffen5.js?v=106"></script><script src="js/material.js?v=106"></script><script src="js/bodenstaendig.js?v=106"></script><script src="js/greifen.js?v=106"></script><script src="js/essen.js?v=106"></script><script src="js/kleider3.js?v=106"></script><script src="js/physik.js?v=106"></script><script src="js/vorhang.js?v=106"></script><script src="js/rohstoffe.js?v=106"></script><script src="js/mitspieler.js?v=106"></script><script src="js/begegnung.js?v=106"></script><script src="js/presse.js?v=106"></script><script src="js/ziele.js?v=106"></script><script src="js/web.js?v=106"></script>
+ </body></html>
+diff -ruN '--exclude=*.webp' n106/restlicht/js/begegnung.js n107/restlicht/js/begegnung.js
+--- n106/restlicht/js/begegnung.js	2026-12-30 11:40:02.873249158 +0000
++++ n107/restlicht/js/begegnung.js	2026-12-30 11:49:35.469649470 +0000
+@@ -3,7 +3,7 @@
+ 'use strict';
+ const BEG={t:0,k:140,kn:0,da:null,a:null,
+   // Freier Platz im Abstand q um einen Punkt, nie im Blickfeld nah am Spieler
+-  platz(x,y,q0,q1,min=330){for(let t=0;t<24;t++){const a=Math.random()*TAU,q=q0+Math.random()*(q1-q0),X=x+Math.cos(a)*q,Y=y+Math.sin(a)*q;if(MS.boden(tx(X),tx(Y))&&!boxHit(X,Y,6)&&!wsGeb(tx(X),tx(Y))&&hyp(X-P.x,Y-P.y)>=min)return[X,Y]}return null},
++  platz(x,y,q0,q1,min=330){for(let t=0;t<60;t++){const a=Math.random()*TAU,q=q0+Math.random()*(q1-q0),X=x+Math.cos(a)*q,Y=y+Math.sin(a)*q;if(MS.boden(tx(X),tx(Y))&&!boxHit(X,Y,6)&&!wsGeb(tx(X),tx(Y))&&hyp(X-P.x,Y-P.y)>=min)return[X,Y]}return null},
+   frei(){return S.ms.l.filter(m=>!MS.e.has(m.id)&&!(m.to>S.t))},
+   luft(){const a=S.air;if(!a||a.o||S.over.o[a.i]!==OID.drop)return null;const w=S.over.w;return{i:a.i,x:(a.i%w)*T+8,y:(a.i/w|0)*T+8,a}},
+   takt(dt){if(!MS.da()||S.fz||S.raz||dead||(this.t-=dt)>0)return;this.t=1;
+diff -ruN '--exclude=*.webp' n106/restlicht/js/game.js n107/restlicht/js/game.js
+--- n106/restlicht/js/game.js	2026-12-30 10:12:04.083737973 +0000
++++ n107/restlicht/js/game.js	2026-12-30 11:46:59.712688466 +0000
+@@ -146,7 +146,7 @@
+   if(o.box){openBox(i,o);return}
+   switch(o.use){
+     case'door':if(!o.offen&&fbTuer(i))break;if(o.offen&&E.concat([P]).some(e=>Math.abs(e.x-((i%Z.w)*T+8))<12&&Math.abs(e.y-((i/Z.w|0)*T+8))<12))return say('Da steht jemand');zuTun(o,i);break;
+-    case'fire':UI.open('craft',2);break;case'koch':UI.open('koch');break;case'bench':UI.open('craft',1);break;case'bench2':UI.open('craft',3);break;case'bench3':UI.open('craft',4);break;case'verw':UI.open('verw');break;case'handel':UI.open('handel');break;case'akku':netzBau();UI.open('akku',c.i);break;case'tresor':tresorTun(c.i);break;case'notstrom':notstromTun();break;case'jeep':jeepTun(c.i);break;case'zapf':zapfTun();break;case'radio':radioTun(c.i);break;case'pult':pultTun();break;case'fest':festTun(c.i);break;case'wktor':SND.fx('no');say('Verriegelt. Such das Schaltpult im Bunker.');break;case'hochs':hochTun(c.i);break;case'brunnen':brunnenTun(c.i);break;case'biene':bieneTun(c.i);break;case'graben':grabenTun(c.i);break;case'kltuer':SND.fx('no');say('Verriegelt. Im Technikraum steht ein Notstromgerät.');break;
++    case'fire':UI.open('craft',2);break;case'koch':UI.open('koch');break;case'bench':UI.open('craft',1);break;case'bench2':UI.open('craft',3);break;case'bench3':UI.open('craft',4);break;case'verw':UI.open('verw',c.i);break;case'handel':UI.open('handel');break;case'akku':netzBau();UI.open('akku',c.i);break;case'tresor':tresorTun(c.i);break;case'notstrom':notstromTun();break;case'jeep':jeepTun(c.i);break;case'zapf':zapfTun();break;case'radio':radioTun(c.i);break;case'pult':pultTun();break;case'fest':festTun(c.i);break;case'wktor':SND.fx('no');say('Verriegelt. Such das Schaltpult im Bunker.');break;case'hochs':hochTun(c.i);break;case'brunnen':brunnenTun(c.i);break;case'biene':bieneTun(c.i);break;case'graben':grabenTun(c.i);break;case'kltuer':SND.fx('no');say('Verriegelt. Im Technikraum steht ein Notstromgerät.');break;
+     case'up':if(!S.ups||!S.ups[S.fz]||S.ups[S.fz].o[i]!==OID.stairo)landung(S.fz,i);etage(S.fz+1,i);break;case'down':etage(S.fz-1,i);break;
+     case'bed':{P.bed=i;P.bedz=S.fz;P.bedw=S.wo||0;SCHLAF.liste();const f=frac();if(o.id==='bed2'){nachtschlaf();SAVE.now(S);break}if(E.some(e=>!e.m.prey&&hyp(e.x-P.x,e.y-P.y)<130))say('Zu gefährlich zum Schlafen');else if(f<.22){S.t=Math.floor(S.t)+.2399;P.hp=Math.min(100,P.hp+40);P.food=Math.max(8,P.food-12);P.water=Math.max(8,P.water-15);UI.fade();say('Aufwachpunkt gesetzt. Gut geschlafen!')}else say(f>.72?'Aufwachpunkt gesetzt. Schlafen geht ab Mitternacht.':'Aufwachpunkt gesetzt');SAVE.now(S);break}
+     case'bunker':if(!S.dun||S.dun.lvl!==S.lvl)newBunker();S.back=[P.x,P.y+4];S.in=1;S.fz=0;P.x=S.dun.sx;P.y=S.dun.sy;UI.fade();SND.fx('door');enter();unstick(P,4);UI.big('Bunker',bunkerSatz());S.st.bunk=1;quest();SAVE.now(S);break;
+diff -ruN '--exclude=*.webp' n106/restlicht/js/presse.js n107/restlicht/js/presse.js
+--- n106/restlicht/js/presse.js	1970-01-01 00:00:00.000000000 +0000
++++ n107/restlicht/js/presse.js	2026-12-30 11:49:35.464610816 +0000
+@@ -0,0 +1,40 @@
++// Restlicht: Der Verwerter braucht Zeit und ist laut. Er steht an den meisten Orten, am Handelsposten gibt er weniger, dafür ist es dort sicher.
++// S.vw={[Feld]:{e:[eingelegt],a:[fertig],t Fortschritt in Sekunden,s Ausbeute}}, S.vwo={'x,y':1} Orte, an denen schon einer aufgestellt wurde
++'use strict';
++const PRS={dau:1.6,l:0,t:0,bT:0,
++  // Orte ohne eigene Maschine: Kleinkram, Höhleneingänge und alles unter der Erde
++  nicht:new Set(['bunker','stollen','kutter','mast','nest','turm']),
++  m(i){return(S.vw=S.vw||{})[i]},
++  laeuft(){return S.vw&&!S.wo&&Object.values(S.vw).some(m=>m.e.length)},
++  ausb(i){const p=posten();return p&&hyp(i%S.over.w-p.x,(i/S.over.w|0)-p.y)<14?.6:1},
++  // Jeder Ort bekommt seine Maschine, sobald man sich nähert: immer an derselben Stelle, nie auf Gebautem
++  stell(){const z=S.over;if(!z||!z.poi||S.in||S.wo||S.tp||S.gast||S.fz)return;const o=S.vwo=S.vwo||{};for(const p of z.poi){const k=p.x+','+p.y;if(o[k]||this.nicht.has(p.k))continue;const d=hyp(p.x*T-P.x,p.y*T-P.y);if(d>1100||d<330)continue;o[k]=1;const r=(p.r||6)+3;let da=0;
++      for(let y=-r;y<=r&&!da;y++)for(let x=-r;x<=r;x++)if(inZ(p.x+x,p.y+y)&&O[Z.o[idx(p.x+x,p.y+y)]]?.id==='verwerter'){da=1;break}if(da)continue;const R=RNG(((p.x*7919)^(p.y*104729)^S.seed)>>>0);
++      for(let t=0;t<160;t++){const a=R()*TAU,q=2+R()*(r-3),x=Math.round(p.x+Math.cos(a)*q),y=Math.round(p.y+Math.sin(a)*q);let ok=inZ(x,y);for(let v=-1;v<3&&ok;v++)for(let u=-1;u<2;u++){const i=idx(x+u,y+v);if(!inZ(x+u,y+v)||Z.o[i]&&(O[Z.o[i]].so||v>=0&&!u)||nass(i)||(S.fl&&S.fl[i]!=null)){ok=0;break}}if(!ok||hyp(x*T-P.x,y*T-P.y)<250)continue;setObj(idx(x,y),'verwerter');break}return}},
++  rein(i,s,alle){const e=P.inv[s];if(!e||!verwertbar().some(q=>q.s===s))return false;const m=this.m(i)||(S.vw[i]={e:[],a:[],t:0,s:this.ausb(i)});if(m.e.length>=6&&!m.e.some(q=>q.i===e.i)){SND.fx('no');UI.toast('Die Maschine ist voll');return false}
++    const n=alle?e.q:1,q=m.e.find(q=>q.i===e.i);if(q)q.q+=n;else m.e.push({i:e.i,q:n});if((e.q-=n)<=0)P.inv[s]=null;SND.fx('metal');UI.dirty=1;SAVE.now(S);return true},
++  raus(i){const m=this.m(i);if(!m)return;let voll=0;m.a=m.a.filter(e=>{let n=e.q;while(n>0){const k=Math.min(n,cap(e.i)),g=addOnly(e.i,k)||0;n-=g;if(g<k){voll=1;break}}e.q=n;return n>0});if(voll){SND.fx('no');UI.toast('Dein Rucksack ist voll. Der Rest bleibt in der Maschine.')}else SND.fx('open');if(!m.e.length&&!m.a.length)delete S.vw[i];UI.dirty=1;SAVE.now(S)},
++  // Zurückholen, was noch nicht dran war
++  halt(i){const m=this.m(i);if(!m)return;m.a.push(...m.e);m.e=[];m.t=0;this.raus(i)},
++  fertig(m){const e=m.e[0],w=wert(e.i);for(const k in w){const g=(m.r=m.r||{}),v=w[k]*m.s+(g[k]||0)+1e-6,n=v|0;g[k]=v-n;if(!n)continue;const q=m.a.find(q=>q.i===k);if(q)q.q+=n;else m.a.push({i:k,q:n})}if(--e.q<=0)m.e.shift();if(!m.e.length)SAVE.now(S)},
++  takt(dt){if(!S||!P||S.in||S.wo)return;if((this.t-=dt)<=0){this.t=1.5;this.stell()}if(!S.vw)return;this.l-=dt;let leise=1;for(const k in S.vw){const m=S.vw[k],i=+k;if(!m.e.length)continue;const X=(i%S.over.w)*T+8,Y=(i/S.over.w|0)*T+8,d=hyp(X-P.x,Y-P.y);
++      // Wird die Maschine weggesprengt, bleibt der Inhalt liegen
++      m.t+=dt;while(m.t>=this.dau&&m.e.length){m.t-=this.dau;this.fertig(m);if(UI.p==='verw'&&UI.arg===i)UI.render()}
++      if(d<460&&this.l<=0){leise=0;const o={x:X,y:Y,z:0};SND.bei(o,'metal');if(Math.random()<.45)SND.bei(o,'chain');if(d<330)for(let q=0;q<3;q++)part(X+Math.random()*10-5,Y-18,['#ffcf6a','#8b9198','#6b665c'][q],46,.5)}
++      // Der Lärm lockt Infizierte an, und manchmal sieht ein anderer nach, wer da arbeitet
++      if((m.lT=(m.lT||0)-dt)<=0){m.lT=1.5;for(const e of E)if(e.hp>0&&e.st==='idle'&&!e.m.prey&&!e.m.big&&!e.m.sea&&(e.z||0)===0&&hyp(e.x-X,e.y-Y)<210)e.st='chase'}
++      if(m.s===1&&d<420&&typeof BEG!=='undefined'&&MS.da()&&S.t>1.6&&S.play>this.bT){this.bT=S.play+240+Math.random()*240;if(Math.random()<.6)this.gast(X,Y)}}
++    if(!leise)this.l=.42},
++  gast(X,Y){if(MS.e.size>=MSG)return null;const f=BEG.frei().filter(m=>hyp(m.x*T-X,m.y*T-Y)<T*520);if(!f.length)return null;const o=(BEG.platz(X,Y,380,560)||BEG.platz(X,Y,340,700)||BEG.platz(X,Y,340,820));if(!o)return null;const e=MS.koerper(f[Math.random()*f.length|0],...o);e.weit=1;e.neu=[X,Y,S.play+50];return e},
++  html(i){const m=this.m(i)||{e:[],a:[],t:0},l=verwertbar(),s=this.ausb(i),n=m.e.reduce((a,e)=>a+e.q,0);
++    return UI.head('Verwerter')+'<div class="list prs">'+(n||m.a.length?`<div class="prm"><p>${n?`Läuft: noch ${Math.ceil(n*this.dau-m.t)} Sekunden`:'Fertig'}</p><div class="prr">${m.e.map(e=>`<em>${pic(e.i)}${e.q}</em>`).join('')||'<em class="dim">leer</em>'}<b class="prp" aria-hidden="true"></b>${m.a.map(e=>`<em>${pic(e.i)}${e.q}</em>`).join('')||'<em class="dim">noch nichts</em>'}</div><div class="row"><button class="go2" data-a="prn"${m.a.length?'':' disabled'}>Fertiges nehmen</button><button data-a="prh"${n?'':' disabled'}>Anhalten und alles nehmen</button></div></div>`:'')+
++      `<p>${s<1?'Hier bist du sicher, dafür behält der Posten einen Teil.':'Volle Ausbeute, aber die Maschine ist weit zu hören.'}</p>`+(l.length?l.map(({e,s:k})=>{const w=Object.entries(wert(e.i)).map(([a,q])=>[a,Math.round(q*s*10)/10]);return`<button class="rec" data-a="verw:${k}" style="--r:${RAR[I[e.i].r||0]}">${pic(e.i,'l')}<span><b>${I[e.i].n}${e.q>1?' ×'+e.q:''}</b><small>${e.q>1?'Ergibt je Stück:':'Ergibt:'}</small></span><span class="cost">${w.map(([a,q])=>`<em>${pic(a)}${String(q).replace('.',',')}</em>`).join('')}</span></button>`}).join(''):'<p class="dim">Du hast nichts zum Verwerten dabei. Bauteile stecken in Fässern, Autowracks und Kisten.</p>')+'</div>'}
++};
++{verwHTML=function(){return PRS.html(UI.arg)};
++ const v0=verwerte;verwerte=function(s){if(UI.p==='verw'&&UI.arg!=null)return PRS.rein(UI.arg,s,!!I[P.inv[s]?.i]?.teil);return v0(s)};
++ const a0=UI.act;UI.act=function(a){if(a==='prn'||a==='prh'){a==='prn'?PRS.raus(this.arg):PRS.halt(this.arg);if(this.p==='verw')this.render();return}return a0.call(this,a)};
++ const u0=update;update=function(dt){u0(dt);if(!dead)PRS.takt(dt)};
++ // Neugierige gehen erst zur Maschine und schauen, danach ihrem Alltag nach
++ const t0=MS.tick;MS.tick=function(e,dt){if(e.neu&&e.st!=='chase'&&!(e.jagd&&e.jagd.hp>0)&&!(e.schr>S.play)){const[X,Y,z]=e.neu,d=hyp(X-e.x,Y-e.y);if(S.play>z||d<70){if(d<70)this.sag(e,['Ah, hier ist jemand.','Brauchst du noch lange?','Ich hab die Maschine gehört.'][Math.random()*3|0]);e.neu=null}else{e.sw=Math.max(0,(e.sw||0)-dt);e.mv=0;if(!this.fest(e,dt))this.geh(e,X,Y,dt,52);return}}return t0.call(this,e,dt)}}
++// Wird die Maschine zerstört, fällt der Inhalt heraus
++{const s0=setObj;setObj=function(i,id,...r){if(S&&S.vw&&S.vw[i]&&Z===S.over&&id!=='verwerter'&&Z.o[i]===OID.verwerter){const m=S.vw[i];delete S.vw[i];for(const e of[...m.e,...m.a])if(e.q>0)drop(e.i,e.q,(i%Z.w)*T+8,(i/Z.w|0)*T+18)}return s0.call(this,i,id,...r)}}
+diff -ruN '--exclude=*.webp' n106/restlicht/js/ui.js n107/restlicht/js/ui.js
+--- n106/restlicht/js/ui.js	2026-12-30 10:24:21.523225801 +0000
++++ n107/restlicht/js/ui.js	2026-12-30 11:49:35.457309673 +0000
+@@ -1,5 +1,7 @@
+ // Restlicht – Bedienung, Anzeigen, Menüs
+ 'use strict';
++// Lange Namen im Fach nur an der Wortfuge trennen
++const TRN={},trennN=n=>TRN[n]||(TRN[n]=n.replace(/\b(Metall|Stein|Titan|Raketen|Phosphor|Phosphat|Schwefel|Notfall|Schutz|Granat|Ratter|Spreng|Brenn(?!er)|Waffen|Zugangs|Dosen|Fall|Tier|Sturm|Jagd|Wasser|Energie|Holz|Leder|Panzer|Nacht|Blend|Rauch|Gold|Hals|Angel|Werkzeug)(?=[a-zäöü]{3})/,'$1\u00ad'));
+ const $=i=>document.getElementById(i);
+ // Symbole: Fotos der 3D-Modelle in einem Bild (symbole.webp, Reihenfolge in symbole.js)
+ const SYMI=new Map(SYMB.split(',').map((k,i)=>[k,i])),SYMZ=Math.ceil(SYMI.size/16);
+@@ -20,7 +22,7 @@
+   startBuild(id){this.close();if(sail())ankern();build={id};bau=null;$('bb').hidden=false;document.body.classList.add('bld');this.buildBar();stickHin()},
+   buildBar(){const d=build.id==='x'?{n:'Hammer',d:'Abreißen gibt die Hälfte zurück'}:build.id==='floor'?FLOOR:O[OID[build.id]];$('bbt').innerHTML=bauText()||`<b>${d.n}</b><span>${d.bd?this.cost(d.bd):d.d}</span>${(S.bh||0)<4&&!(EGO.on&&build.id==='x')?`<small>${EGO.on?(build.id==='x'?'Schau auf ein Bauteil.':'Schau auf die Stelle und tippe. Halten baut weiter.'):build.id==='x'?'Tippe an, was weg soll.':REIHE.has(build.id)?'Tippe auf ein Feld oder zieh eine Reihe.':'Tippe auf ein Feld.'}</small>`:''}`;bauLeiste()},
+   cost(c){return Object.entries(c).map(([k,n])=>`<em class="${cnt(k)>=n?'':hab(k)>=n?'la':'no'}">${pic(k)}${Math.min(hab(k),999)}/${n}</em>`).join('')},
+-  slot(e,a,on){return`<button class="slot${on?' on':''}" data-a="${a}"${e?` style="--r:${RAR[I[e.i].r||0]}" aria-label="${I[e.i].n}"`:' aria-label="Leer"'}>${e?pic(e.i)+`<small${/[^ -]{10}/.test(I[e.i].n)?' class="lg"':''}>${I[e.i].n}</small>`+(e.q>1?`<b>${e.q}</b>`:verS(e.i)?`<b class="v${verS(e.i)}">+${verS(e.i)}</b>`:'')+(besser(e.i)?'<i class="bes"></i>':''):''}</button>`},
++  slot(e,a,on){return`<button class="slot${on?' on':''}" data-a="${a}"${e?` style="--r:${RAR[I[e.i].r||0]}" aria-label="${I[e.i].n}"`:' aria-label="Leer"'}>${e?pic(e.i)+`<small${/[^ -]{10}/.test(I[e.i].n)?' class="lg"':''}>${trennN(I[e.i].n)}</small>`+(e.q>1?`<b>${e.q}</b>`:verS(e.i)?`<b class="v${verS(e.i)}">+${verS(e.i)}</b>`:'')+(besser(e.i)?'<i class="bes"></i>':''):''}</button>`},
+   tabs(){return`<nav>${[['bag','Rucksack'],['craft','Herstellen'],['build','Bauen']].map(([k,n])=>`<button data-a="tab:${k}" class="${this.p===k?'on':''}">${n}</button>`).join('')}<button class="x" data-a="close" aria-label="Schließen">✕</button></nav>`},
+   head(t){return`<nav><h2>${t}</h2><button class="x" data-a="close" aria-label="Schließen">✕</button></nav>`},
+   render(){const s=$('sheet');let h='';
+diff -ruN '--exclude=*.webp' n106/restlicht/js/ziele.js n107/restlicht/js/ziele.js
+--- n106/restlicht/js/ziele.js	1970-01-01 00:00:00.000000000 +0000
++++ n107/restlicht/js/ziele.js	2026-12-30 11:51:48.378436054 +0000
+@@ -0,0 +1,31 @@
++// Restlicht: Ziele entlang des Kreislaufs: sammeln, sichern, Straße abfahren, verwerten, erforschen, wieder raus. Gemütliches steht im letzten Kapitel und hält niemanden auf.
++// Umzug alter Stände geht nach Namen (S.qv 16): Erledigtes bleibt erledigt.
++'use strict';
++const Q24=Q.slice();
++{const wand=()=>['wall1','wall2','wall3','wall4'].reduce((a,k)=>a+B(k),0),tuer=()=>['door','btuer','stuer'].reduce((a,k)=>a+B(k),0);
++ const nach=(t,...q)=>{const K=KAP.find(k=>k.q.some(q=>q[0].startsWith(t))),i=K.q.findIndex(q=>q[0].startsWith(t))+1;K.q.splice(i,0,...q);QALLE.push(...q)};
++ nach('Überlebe die erste');
++ // Aus der Nachbarschaft wird die Straße
++ const N=KAP[1];N.n='Die Straße';N.t='An den Straßen liegt, was andere zurückgelassen haben. Hol es dir, bring es heim und schließ ab.';N.l=[['schrott',25],['kugel',15],['verband',2]];
++ const H=[['Baue eine Hütte mit Tür',()=>[Math.min(6,wand())+Math.min(1,tuer()),7],'Sechs Wände und eine Tür reichen. Klein ist schneller fertig und fällt weniger auf']],
++  S1=[['Stell einen Werkzeugschrank auf',()=>[B('wschr'),1],'Er hält dein Haus instand. Ohne ihn darf hier jeder bauen']],
++  F=[['Schlag 5 Fässer auf',()=>[S.st.fass||0,5],'Sie stehen an den Straßen. Darin stecken Schrott und Bauteile']],
++  V=[['Mach 3 Bauteile am Verwerter zu Schrott',()=>[S.st.vwt||0,3],'Er steht an Tankstellen, Lagern und beim Handelsposten. Die Maschine ist laut','gas']],
++  T1=[['Erforsche etwas im Techtree',()=>[Math.max(S.st.fors||0,Object.keys(S.bp||{}).length),1],'An der Werkbank, bezahlt wird mit Schrott']],
++  A=[['Tausch mit einem anderen Überlebenden',()=>[S.st.mst||0,1],'Sprich einen an, der dich in Ruhe lässt. Wer schießt, bekommt Ärger mit der ganzen Gruppe']],
++  R=[['Raide eine fremde Basis',()=>[S.st.fbraid||0,1],'Mit Sprengstoff durch die schwächste Wand. Rechne damit, dass sie sich rächen']];
++ const hol=t=>{for(const k of KAP){const i=k.q.findIndex(q=>q[0].startsWith(t));if(i>=0)return k.q.splice(i,1)[0]}return null};
++ // Nebenbei: alles, was niemand für das Überleben braucht
++ const neben=['Baue eine Treppe','Finde 2 Notizen','Entdecke 4 kleine','Mach dein Zuhause','Fang ein Huhn','Zähme ein Wildpferd','Baue 10 Kohle'].map(hol).filter(Boolean);
++ const K1=t=>N.q.findIndex(q=>q[0].startsWith(t));const sch=hol('Sichere eine Tür');
++ N.q.unshift(...H,sch,...S1,...F);N.q.splice(K1('Stelle Metallwerkzeug'),0,...V,...T1);N.q.push(...A);
++ const J=KAP.find(k=>k.n==='Die große Jagd');J.q.push(...R);
++ const Z3=KAP.find(k=>k.n==='Ein richtiges Zuhause');Z3.t='Aus vier Wänden wird ein Ort, der einem Angriff standhält.';const st=['Verstärke 6 Wände zu Stein',()=>[(()=>{let n=0;const z=S.over;for(const i of besL(z)){const o=O[z.o[i]];if(o&&o.wall&&o.id!=='wall1'&&!fbEig(i,z))n++}return Math.min(6,n)})(),6],'Holz brennt und bricht schnell. Halte den Hammer auf eine Wand'];Z3.q.unshift(st);
++ QALLE.push(...H,...S1,...F,...V,...T1,...A,...R,st);
++ KAP.push({n:'Nebenbei',t:'Muss niemand, macht aber Freude.',l:[['saat',6],['leder',8],['gold',4]],z:[],q:neben});
++ for(const k of KAP)k.z=k.q.map(q=>q[0]);Q.splice(0,Q.length,...KAP.flatMap(k=>k.q))}
++{const z0=zielUmzug;zielUmzug=function(){if((S.qv||0)>=16)return;if((S.qv||0)<15)z0();else if(S.q>6){const z=S.zd=[...new Set([...(S.zd||[]),...Q24.slice(0,S.q).map(q=>q[0])])];S.q=0;while(S.q<Q.length){if(!z.includes(Q[S.q][0])){const[a,b]=Q[S.q][1]();if(a<b)break}S.q++}}S.qv=16};
++ const h0=hitObj;hitObj=function(i,o,...r){const z=Z,f=o.id==='barrel';h0.call(this,i,o,...r);if(f&&z===Z&&!Z.o[i]){S.st.fass=(S.st.fass||0)+1;quest()}};
++ const f0=PRS.fertig;PRS.fertig=function(m){const t=!!I[m.e[0].i].teil;f0.call(this,m);if(t){S.st.vwt=(S.st.vwt||0)+1;quest()}};
++ const t0=techLern;techLern=function(...a){const r=t0(...a);if(r){S.st.fors=(S.st.fors||0)+1;quest()}return r};
++ HILF.push(['Baue eine Hütte',()=>({t:'build',k:B('wall1')<6?'wall1':'door'})],['Stell einen Werkzeugschrank',()=>({t:'build',k:'wschr'})])}
+diff -ruN '--exclude=*.webp' n106/restlicht/style.css n107/restlicht/style.css
+--- n106/restlicht/style.css	2026-12-30 10:57:38.639146608 +0000
++++ n107/restlicht/style.css	2026-12-30 11:48:45.619328091 +0000
+@@ -185,3 +185,4 @@
+ 
+ /* Fähigkeiten: eine Zeile je Karte, Stufen als Striche */
+ .fae{grid-template-columns:1fr!important;gap:6px}.fae button{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:3px 10px;min-height:52px;padding:8px 12px;text-align:left}.fae button small{grid-column:1/-1;margin:0;line-height:1.2}.pkt5{display:flex;gap:4px}.pkt5 i{width:13px;height:6px;border-radius:2px;background:#4a4d50}.pkt5 i.an{background:#e0813a}
++.prs>.prm,.prs>p{grid-column:1/-1}.prs .prm .row{display:flex;flex-wrap:wrap;gap:8px}.prs .prm{padding:10px 12px;background:rgba(255,255,255,.05);border-left:3px solid #ffb545}.prs .prm p{margin:0 0 8px}.prs .prr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:10px}.prs .prr em{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-variant-numeric:tabular-nums}.prs .prr .prp{flex:0 0 26px;height:2px;background:#ffb545}
