@@ -130,8 +130,8 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/decke.js n113/restlicht/js/decke.
   const d0=doBuild;doBuild=function(){const g=build&&(DKT[build.id]||build.id==='x'&&dkZiel())&&ghost();if(!g||!g.dk)return d0.apply(this,arguments);
 diff -ruN '--exclude=*.webp' n111/restlicht/js/duell.js n113/restlicht/js/duell.js
 --- n111/restlicht/js/duell.js	1970-01-01 00:00:00.000000000 +0000
-+++ n113/restlicht/js/duell.js	2026-12-30 22:55:32.363052384 +0000
-@@ -0,0 +1,13 @@
++++ n113/restlicht/js/duell.js	2026-12-30 22:58:56.056020680 +0000
+@@ -0,0 +1,26 @@
 +// Restlicht: Spieler gegen Spieler. Jeder Treffer zählt, auch Dauerfeuer und jede Schrotkugel. Wer stirbt, erfährt von wem, womit und aus welcher Entfernung;
 +// der Schütze erfährt, dass er getroffen hat. Nachrichten: au mit pv (Treffer), kl (gestorben, nur an den Schützen)
 +'use strict';
@@ -145,6 +145,31 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/duell.js n113/restlicht/js/duell.
 +    if(P.hp<v||dead||P.bod){this.t=t;this.l={id:m.w|0,t};if(g&&P.kx!=null){P.kx=kx+(P.kx-kx)*.2;P.ky=ky+(P.ky-ky)*.2}}}};
 +{const d0=BOD.d0;BOD.d0=function(w){const l=DUELL.l,t=performance.now();DUELL.l=null;if(NET.n&&l&&t-l.t<45000)NET.zu(l.id,{a:'kl',w:NET.id});return d0(w)};
 + const r0=NET.rein;NET.rein=function(m,v){if(!m||m.a!=='kl'||this.rolle==='host'&&(!v.da||m.an&&m.an!==1))return r0.call(this,m,v);const s=NET.sp.get(m.w|0);if(s){UI.toast(s.name+' ist tot. Der Rucksack liegt noch dort.');SND.fx('quest');S.st.pk=(S.st.pk||0)+1}}}
++
++// Schüsse und Explosionen sieht und hört jeder, der in der Nähe ist: fx mit k Waffe oder 'bum', Ort und Ebene
++Object.assign(DUELL,{still:0,
++  zeig(k,x,y,r){if(NET.n&&!this.still&&!S.in&&!S.wo)NET.an({a:'fx',w:NET.id,k,x:Math.round(x),y:Math.round(y),z:S.fz|0,r:Math.round(r||0)})},
++  fx(m){if(!P||S.in||S.wo)return;const x=+m.x,y=+m.y,z=m.z|0,d=hyp(x-P.x,y-P.y),s=NET.sp.get(m.w|0),o={x,y,z};if(!isFinite(d))return;
++    if(m.k==='bum'){const r=clamp(+m.r||40,10,90);if(z===S.fz&&d<900){knallWolke(x,y,r);for(let k=0;k<26;k++)part(x+Math.random()*30-15,y+Math.random()*20-10,['#ffe08a','#ff7a2e','#6b665c'][k%3],115,.8);LTS.push({x,y,r:200,l:.35,c:'#ffb060'})}if(d<330){SND.bei(o,'thunder');SND.bei(o,'slam');shake=Math.max(shake,12*(1-d/330))}else SPUR.knall(x,y,1);return}
++    const w=I[m.k];if(!w)return;const e=s&&s.e,a=e?e.ri||0:0;
++    if(d>330){if(!w.leise&&w.am!=='pfeil')SPUR.knall(x,y,0);return}
++    KNW=m.k;try{SND.bei(o,w.am==='pfeil'?'bow':m.k==='raketw'?'rakete':m.r?'leise':'shot')}finally{KNW=''}
++    if(w.am!=='pfeil'&&z===S.fz){const X=x+Math.cos(a)*12,Y=y+Math.sin(a)*12;LTS.push({x:X,y:Y-6,r:m.r?40:85,l:.07,c:'#ffd98a'});if(!m.r)for(let k=0;k<3;k++)FX.push({x:X+Math.cos(a)*k*3,y:Y-12+Math.sin(a)*k*3,vx:0,vy:0,c:k?'#ffb050':'#fff0c0',l:.07,z:5-k})}if(e)e.sw=Math.max(e.sw||0,.12)}});
++{const s0=schussAb;schussAb=function(w,...r){s0(w,...r);DUELL.zeig(w.id,P.x,P.y,w.leise?1:0)};
++ const k0=knall;knall=function(x,y,r,...q){k0(x,y,r,...q);DUELL.zeig('bum',x,y,r)};
++ const r1=NET.rein;NET.rein=function(m,v){if(!m||m.a!=='fx')return r1.call(this,m,v);if(this.rolle==='host'){if(!v.da)return;m.w=v.id;this.weiter(m,v.id)}DUELL.fx(m)}}
+diff -ruN '--exclude=*.webp' n111/restlicht/js/echtton.js n113/restlicht/js/echtton.js
+--- n111/restlicht/js/echtton.js	2026-12-30 19:45:21.027129096 +0000
++++ n113/restlicht/js/echtton.js	2026-12-30 22:57:53.109920518 +0000
+@@ -34,7 +34,7 @@
+ {const nimm=(n,k,v,hs)=>{const a=TON[n];TON[n]=function(r){if(hs)HS=hs;return this.probe(k,v,r)||a.call(this,r)}};
+  nimm('wood','holz',.42,.14);nimm('stone','stein',.3,.2);nimm('metal','metall',.25,.26);
+  {const a=TON.hit;TON.hit=function(r){if(KRIT)return TON.wucht.call(this,r);if(!this.probe('fleisch',.44,r))return a.call(this,r);if(klinge()&&!ORT)this.noise(.045,4600*r,{v:.13,q:2.2,to:2400})}}
+- {const a=TON.shot;TON.shot=function(r){const w=!ORT&&P?weapon().id:'karab',k=KNALL[w]?w:'karab',[v,,,,h]=KNALL[k];HS=h;if(!this.probe('knall:'+k,v*.62,r))return a.call(this,r);HS=0;if(!ORT)this.noise(.02,3400*r,{v:.09,q:5,w:.075})}}
++ {const a=TON.shot;TON.shot=function(r){const w=!ORT&&P?weapon().id:KNW||'karab',k=KNALL[w]?w:'karab',[v,,,,h]=KNALL[k];HS=h;if(!this.probe('knall:'+k,v*.62,r))return a.call(this,r);HS=0;if(!ORT)this.noise(.02,3400*r,{v:.09,q:5,w:.075})}}
+  {const a=TON.die;TON.die=function(r){if(!this.probe('kehle:tschlurf',.17,r))return a.call(this,r);this.noise(.14,240,{v:.42,t:'lowpass',w:.45});this.tone(62,.14,{v:.22,to:34,t:'sine',w:.45})}}
+  const s0=SND.stimme;SND.stimme=function(e,wut){const c=this.ctx;if(!STIMME[e.k]||!c||c.state!=='running')return;const a=ORT;ORT=e;let ok;try{ok=this.probe('kehle:'+(wut?'w':'n')+e.k,wut?.4:.27,PZ(.92,1.09))}finally{ORT=a}if(!ok)s0.call(this,e,wut)}}
+ // ---------- Woher kam der Treffer? Roter Bogen um das Fadenkreuz, bleibt beim Umsehen an seinem Ort ----------
 diff -ruN '--exclude=*.webp' n111/restlicht/js/ego.js n113/restlicht/js/ego.js
 --- n111/restlicht/js/ego.js	2026-12-30 20:41:46.897873785 +0000
 +++ n113/restlicht/js/ego.js	2026-12-30 22:20:15.827290997 +0000
@@ -570,6 +595,26 @@ diff -ruN '--exclude=*.webp' n111/restlicht/js/team.js n113/restlicht/js/team.js
 + const k0=karteFenster;karteFenster=function(){let h=k0();if(!NET.n||!wpDa())return h;const l=[...NET.sp.values()].filter(da).map(s=>`<b class="tm${s.e.bod>0?' bo':''}" data-tm="${s.id}" style="${ort(s.e)}"><i></i>${ESC(s.name)}</b>`).join('');return h.replace('<i class="me"',l+'<i class="me"')};
 + // Die Punkte laufen mit, solange die Karte offen ist
 + setInterval(()=>{if(!NET.n||UI.p!=='map'||!S)return;for(const b of document.querySelectorAll('[data-tm]')){const s=NET.sp.get(+b.dataset.tm);if(!s||!da(s)){b.hidden=true;continue}b.hidden=false;b.style.left=(s.e.x/T/S.over.w*100).toFixed(3)+'%';b.style.top=(s.e.y/T/S.over.h*100).toFixed(3)+'%';b.classList.toggle('bo',s.e.bod>0)}},300)}
+diff -ruN '--exclude=*.webp' n111/restlicht/js/ton.js n113/restlicht/js/ton.js
+--- n111/restlicht/js/ton.js	2026-12-30 19:45:21.025956237 +0000
++++ n113/restlicht/js/ton.js	2026-12-30 22:57:53.107219864 +0000
+@@ -1,6 +1,6 @@
+ // Restlicht: Ton. Hall je nach Ort, Schüsse je Waffe, Treffer aus mehreren Schichten, Geräusche aus der Ferne. Alles erzeugt, keine Dateien.
+ 'use strict';
+-let HS=0; // wie viel des nächsten Klangs in den Hall geht
++let KNW='',HS=0; // wie viel des nächsten Klangs in den Hall geht
+ const HALL={offen:[1.5,2.6,.30,.22],haus:[.4,2.2,.34,.5],bunker:[1.7,2,.42,.4],hoehle:[2.6,1.7,.5,.24]},IRS={};
+ // Raumantwort: abklingendes Rauschen, erst dunkler gefiltert, mit einzelnen frühen Rückwürfen
+ function raumHall(c,k){if(IRS[k])return IRS[k];const[T0,p,,hell]=HALL[k],n=Math.floor(c.sampleRate*T0),b=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let l=0;for(let i=0;i<n;i++){const q=i/n;l+=((Math.random()*2-1)-l)*hell*(1-q*.6);d[i]=l*Math.pow(1-q,p*2)}for(let j=0;j<5;j++){const i=Math.floor(c.sampleRate*((k==='offen'?.07:.012)*(j+1)*(1+ch*.13)));if(i<n)d[i]+=.5*(j%2?-1:1)/(j+1)}}return IRS[k]=b}
+@@ -13,7 +13,7 @@
+ const KNALL={pistole:[.62,2300,.16,130,.5],karab:[.7,2700,.17,115,.7],gewehr:[.95,1900,.34,84,1],mp:[.46,3000,.1,150,.4],donner:[.95,1300,.38,70,.9]};
+ const klinge=()=>['machete','glut','blutaxt','asche','obsk','tklinge','steinaxt','axt'].includes(P&&P.held);
+ const TON={
+-  shot(r){const[v,f,d,s,h]=KNALL[!ORT&&P?weapon().id:'karab']||KNALL.karab;HS=h;this.noise(.014,5600,{t:'highpass',v:v*.75});this.noise(d,f*r,{t:'lowpass',to:170,v});this.tone(s*r,.17,{to:36,v:v*.62,t:'sine'});HS=h*.5;this.noise(d*2.6,700*r,{t:'lowpass',to:90,v:v*.2,w:.03});HS=0;if(!ORT){this.noise(.02,3400*r,{v:.11,q:5,w:.075});this.tone(1900*r,.03,{v:.025,t:'square',w:.08})}},
++  shot(r){const[v,f,d,s,h]=KNALL[!ORT&&P?weapon().id:KNW||'karab']||KNALL.karab;HS=h;this.noise(.014,5600,{t:'highpass',v:v*.75});this.noise(d,f*r,{t:'lowpass',to:170,v});this.tone(s*r,.17,{to:36,v:v*.62,t:'sine'});HS=h*.5;this.noise(d*2.6,700*r,{t:'lowpass',to:90,v:v*.2,w:.03});HS=0;if(!ORT){this.noise(.02,3400*r,{v:.11,q:5,w:.075});this.tone(1900*r,.03,{v:.025,t:'square',w:.08})}},
+   leise(r){HS=.15;this.noise(.07,1500*r,{t:'lowpass',to:300,v:.24});this.tone(170*r,.06,{to:70,v:.16,t:'sine'});this.noise(.02,3600,{v:.12,q:5,w:.05})},
+   bow(r){this.tone(196*r,.2,{v:.16,to:148,t:'triangle'});this.tone(392*r,.09,{v:.06,to:290});this.noise(.18,1500*r,{v:.13,to:4200,q:1.4});this.noise(.03,900,{v:.18,t:'lowpass'})},
+   tur(r){HS=.3;this.noise(.01,5200,{t:'highpass',v:.26});this.noise(.11,2200*r,{t:'lowpass',to:300,v:.34});this.tone(150*r,.08,{to:52,v:.2,t:'sine'})},
 diff -ruN '--exclude=*.webp' n111/restlicht/js/ui.js n113/restlicht/js/ui.js
 --- n111/restlicht/js/ui.js	2026-12-30 20:32:32.505674248 +0000
 +++ n113/restlicht/js/ui.js	2026-12-30 22:51:36.899674901 +0000

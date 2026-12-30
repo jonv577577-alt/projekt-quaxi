@@ -138,8 +138,8 @@ diff -ruN '--exclude=*.png' n111/tests/stand.js n113/tests/stand.js
 + ok('ohne Fehler',!er.length,[...new Set(er)].join(' | ').slice(0,700));await b.close();s.close();console.log(bad?'FEHLER '+bad:'ALLES OK');process.exit()})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,500));process.exit(1)});
 diff -ruN '--exclude=*.png' n111/tests/zuzweit.js n113/tests/zuzweit.js
 --- n111/tests/zuzweit.js	1970-01-01 00:00:00.000000000 +0000
-+++ n113/tests/zuzweit.js	2026-12-30 22:57:04.652730601 +0000
-@@ -0,0 +1,35 @@
++++ n113/tests/zuzweit.js	2026-12-30 22:57:53.111068932 +0000
+@@ -0,0 +1,36 @@
 +// Zwei bis drei Geräte (eigene Speicher) spielen auf einer Insel. Statt Internet dient der Testprozess als Leitung.
 +const {chromium,devices}=require('playwright'),srv=require('./srv');const MODI=process.argv[2]?[process.argv[2]]:['mit','gegen'],PO=8973;(async()=>{let bad=0;const ok=(n,v,z='')=>{if(!v)bad++;console.log(v?'ok':'BAD',n,z)};
 +const s=srv(PO),b=await chromium.launch(process.env.EGO?{args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}:{}),alle=[],er=[];
@@ -165,6 +165,7 @@ diff -ruN '--exclude=*.png' n111/tests/zuzweit.js n113/tests/zuzweit.js
 + // Kampf untereinander: jeder Treffer zählt, der Tod nennt Schütze, Waffe und Entfernung
 + await A.evaluate(()=>{P.hp=100;P.inv0=0;P.kl={};P.arm=null;P.x+=0});await B.evaluate(()=>{const e=NET.sp.values().next().value.e;P.x=e.x+160;P.y=e.y;add('pistole',1);const k=P.inv.findIndex(x=>x&&x.i==='pistole');[P.inv[0],P.inv[k]]=[P.inv[k],P.inv[0]];P.sel=0;for(let i=0;i<3;i++)hurtMob(e,30,5,0)});await w(600);
 + const h3=await A.evaluate(()=>[P.hp,P.bod||null]);ok('Drei schnelle Treffer zählen dreimal',h3[0]<=60&&h3[0]>=35,JSON.stringify(h3));
++ await A.evaluate(()=>{window.HO=[];const b=SND.bei;SND.bei=function(o,n){HO.push([n,KNW]);return b.call(this,o,n)}});await B.evaluate(()=>{add('kugel',5);schussAb(weapon());knall(P.x+20,P.y+60,20,S.fz,0,'x')});await w(500);const ho=await A.evaluate(()=>HO.map(q=>q.join(':')));ok('Schuss und Knall kommen an',ho.includes('shot:pistole')&&ho.some(q=>/thunder/.test(q)),JSON.stringify(ho));
 + await A.evaluate(()=>{BOD.q0=1;P.bodZ=0});await B.evaluate(()=>{window.TO=[];const t=UI.toast;UI.toast=function(x){TO.push(x);return t.call(this,x)};const e=NET.sp.values().next().value.e;hurtMob(e,140,5,0)});await w(700);const bo=await A.evaluate(()=>{const w=P.bod&&P.bod.w;if(P.bod)BOD.tot();return[w,dead]});await w(1800);const grund=await A.evaluate(()=>$('dlg').textContent.slice(0,80)),kl=await B.evaluate(()=>TO);
 + ok('Todesmeldung nennt Schütze, Waffe, Entfernung',/^Ben, Rohrpistole, \d+ m$/.test(bo[0]||'')&&bo[1]&&/Ben, Rohrpistole/.test(grund),JSON.stringify([bo,grund]));ok('Schütze erfährt vom Treffer',kl.some(t=>/Anna ist tot/.test(t)),JSON.stringify(kl));
 + await A.evaluate(()=>{const b=[...$('dlg').querySelectorAll('button')].find(b=>/ufwachen/.test(b.textContent));if(b)b.click()});await w(500);
