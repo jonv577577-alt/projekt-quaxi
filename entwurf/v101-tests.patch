@@ -1,12 +1,12 @@
 diff -ruN '--exclude=*.png' n/tests/alle.sh n101/tests/alle.sh
 --- n/tests/alle.sh	2026-12-29 23:25:46.873844834 +0000
-+++ n101/tests/alle.sh	2026-12-29 23:56:58.784010321 +0000
++++ n101/tests/alle.sh	2026-12-30 00:37:32.964896787 +0000
 @@ -8,7 +8,7 @@
  if [ "${2:-a}" = ab ]; then gruppe(){ V+=("$@"); }; V=(); eval "$(sed -n 's/^[ab]) \(.*\);;$/\1/p' alle.sh)"; vorrat "${V[@]}"; exit; fi
  case ${2:-a} in
  a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe faellen techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
 -b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung;;
-+b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung;;
++b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke start sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung;;
  c1) gruppe endg finger schwung knoepfe; gruppe ego; gruppe sim3 ev tboss tperf;;
  c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
  s) gruppe tsave strom technik leben etagen;;
@@ -117,6 +117,24 @@ diff -ruN '--exclude=*.png' n/tests/sparsich.js n101/tests/sparsich.js
 + const w=rs();S.over.o[w]=OID.wall3;for(let k=0;k<70;k++)kWander();R['Wandernder Rest findet alles']=rasch()===voll();
 + const u=unpackState({v:1,d:rasch()});R['Laden bringt dieselbe Karte']=[u.over,...u.ups].every((q,j)=>{const m=[S.over,...S.ups][j];return q.o.every((v,i)=>v===m.o[i])&&q.g.every((v,i)=>v===m.g[i])});
 + S=newState(1112);P=S.p;Z=S.over;oben(1);oben(2);for(let y=-10;y<10;y++)for(let x=-10;x<10;x++){const i=((P.y>>4)+y)*W+(P.x>>4)+x;S.over.o[i]=OID.wall2;S.ups[0].g[i]=G.WOOD;S.ups[1].g[i]=G.WOOD}rasch();const a=mess(rasch),d=mess(voll);R['Deutlich schneller ('+a.toFixed(1)+' statt '+d.toFixed(1)+' ms)']=a<d*.4;return R});let ok=1;for(const k in r){console.log((r[k]?'ok  ':'BAD ')+k);ok&=r[k]}if(F.length){console.log('FEHLER',F);ok=0}console.log(ok?'ALLES OK':'NICHT OK');await b.close();s.close();process.exit(ok?0:1)})()
+diff -ruN '--exclude=*.png' n/tests/start.js n101/tests/start.js
+--- n/tests/start.js	1970-01-01 00:00:00.000000000 +0000
++++ n101/tests/start.js	2026-12-30 00:39:38.419174486 +0000
+@@ -0,0 +1,14 @@
++// Start: Karte entsteht im Titelbild, Knopf antwortet sofort, Uferkarte folgt dem Spieler, Bilder erst bei Bedarf
++process.env.EGO='1';process.env.QUER='1';const{chromium,devices}=require('playwright'),srv=require('./srv');(async()=>{const s=srv(8977),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1,serviceWorkers:'block'}),p=await c.newPage();let F=0;const ok=(n,k,x)=>{console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x));if(!k)F++};p.on('pageerror',e=>ok('Fehler '+e.message,0));
++await p.goto('http://localhost:8977/',{timeout:90000});await p.waitForFunction(()=>!$('go').disabled,null,{timeout:90000});
++ok('Bilder der Figuren noch nicht gezeichnet',await p.evaluate(()=>!!Object.getOwnPropertyDescriptor(CH,'p3').get&&!!Object.getOwnPropertyDescriptor(CH,'boss').get));
++await p.waitForFunction(()=>!!KVORAB.z,null,{timeout:60000});const saat=await p.evaluate(()=>KVORAB.saat);
++const r=await p.evaluate(()=>{const t=performance.now();$('go').click();const s=$('go').textContent;$('go').click();return[s,Math.round(performance.now()-t)]});ok('Knopf antwortet sofort',/geladen/.test(r[0]),r);
++await p.waitForFunction(()=>$('title').hidden,null,{timeout:60000});ok('vorbereitete Karte wird benutzt',await p.evaluate(q=>S.over.saat===q&&KVORAB.z===null,saat));
++await p.waitForFunction(()=>EGO.was&&EGO.was.uniforms.uf&&EGO.was.uniforms.uf.value,null,{timeout:80000});
++const u=await p.evaluate(()=>{$('vor').hidden=true;paused=true;const V=EGO.was.uniforms,L=[];const wert=()=>{const t=V.uf.value.image,o=V.go.value,x=P.x/T|0,y=P.y/T|0;let f=0;for(let b=-40;b<41;b+=4)for(let a=-40;a<41;a+=4){const X=x+a,Y=y+b;if(X<2||Y<2||X>Z.w-3||Y>Z.h-3)continue;const w=grundG(Z,Y*Z.w+X)===G.WATER,nah=[1,-1,Z.w,-Z.w,Z.w+1,Z.w-1,-Z.w+1,-Z.w-1].every(d=>(grundG(Z,Y*Z.w+X+d)===G.WATER)===w);if(!nah)continue;const q=t.data[((Y-o.y)*t.width+X-o.x)*4]/25.5-1;if((q>0)!==w)f++}return[f,t.width,o.x,o.y]};
++ for(const[x,y]of[[80,84],[1500,1500],[3000,40],[1580,1500]]){P.x=x*T;P.y=y*T;const t=performance.now();EGO.licht();L.push([...wert(),Math.round(performance.now()-t)])}const o=V.go.value;P.x+=20*T;const v=[o.x,o.y].join();EGO.licht();L.push([[o.x,o.y].join()===v?0:1]);return L});
++ok('Uferlinie stimmt überall',u.every(q=>q[0]===0)&&u[0][1]===384,u);
++ok('halb fertige Karte wird richtig vollendet',await p.evaluate(()=>{const a=genGross(4711,KW);kVorab(4711);const v=KVORAB;genau(()=>{for(let k=0;k<40;k++)v.g.next()});const z=genGross(4711,KW);let n=0;for(let i=0;i<a.g.length;i++)if(a.g[i]!==z.g[i]||a.o[i]!==z.o[i])n++;return n===0&&a.poi.length===z.poi.length}));
++ok('Figur entsteht bei Bedarf',await p.evaluate(()=>CH.p3[0][0].height>10&&CH.p3.w[0][0].height>10&&CH.eiswolf.w.length===4&&CH.yeti.length===4));
++console.log(F?F+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(F?1:0)})()
 diff -ruN '--exclude=*.png' n/tests/steg.js n101/tests/steg.js
 --- n/tests/steg.js	2026-12-24 19:44:05.479509183 +0000
 +++ n101/tests/steg.js	2026-12-29 23:26:41.567645211 +0000
