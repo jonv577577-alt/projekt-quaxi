@@ -12,7 +12,7 @@ diff -ruN '--exclude=*.png' n111/tests/alle.sh n113/tests/alle.sh
  c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
 diff -ruN '--exclude=*.png' n111/tests/boden.js n113/tests/boden.js
 --- n111/tests/boden.js	1970-01-01 00:00:00.000000000 +0000
-+++ n113/tests/boden.js	2026-12-30 22:24:29.384985508 +0000
++++ n113/tests/boden.js	2026-12-30 22:34:20.106328028 +0000
 @@ -0,0 +1,28 @@
 +// Am Boden: umfallen statt sterben, kriechen, nichts benutzen, aufstehen, sterben, Medikit, Sperre; andere Menschen fallen, kriechen, verbluten, werden hochgeholt
 +process.env.EGO='1';process.env.QUER='1';const {chromium,devices}=require('playwright');const srv=require('./srv');const PO=+process.env.PO||9641,OUT=(process.env.OUT||'.')+'/';
@@ -29,7 +29,7 @@ diff -ruN '--exclude=*.png' n111/tests/boden.js n113/tests/boden.js
 + r=await p.evaluate(()=>{const f=P.food,wa=P.water;P.food=P.water=0;const a=BOD.chance();P.food=P.water=100;const b=BOD.chance();P.inv[3]={i:'medkit',q:1};const c=BOD.chance();P.bodZ=0;P.hp=5;P.inv0=0;hurt(9,P.x+9,P.y,'Test');P.bod.r=.01;const m=Math.random;Math.random=()=>.99;update(1/60);Math.random=m;return{a,b,c,auf:!P.bod&&!dead,med:P.inv[3]}});ok('satt hilft, Medikit rettet sicher',r.a<r.b&&r.c===1&&r.auf&&!r.med,r);
 + r=await p.evaluate(()=>[['Hunger',-1],['Ertrinken',-1],['Test',-50]].map(([w,h])=>{P.bodZ=0;P.hp=h;return BOD.darf(w)}).concat((P.hp=-1,P.bodZ=S.play+9,BOD.darf('Test')),(P.bodZ=0,BOD.darf('Test'))));ok('Hunger, Wasser, Riesenschaden, Sperre töten sofort',r.join()==='false,false,false,false,true',r);
 + r=await p.evaluate(()=>{P.hp=5;P.inv0=0;hurt(9,P.x+9,P.y,'Test');const q=unpackState({v:SAVE_V,d:packState(S)});return{r:q.p.bod&&q.p.bod.r,l:P.bod.r}});ok('Stand merkt sich das Liegen',r.r>0&&Math.abs(r.r-r.l)<.5,r);
-+ r=await p.evaluate(()=>{const i=idx(tx(P.x)+1,tx(P.y));setObj(i,'door');EGO.yaw=0;P.ang=0;EGO.pitch=0;const c=BOD.nah(),k=context();const t=k&&k.t;if(k)interact();const z=O[Z.o[i]];const r={t,o:z&&(z.offen||z.id)};Z.o[i]=0;const b=P.bod;const a=BOD.chance();b.st=1;const h=BOD.chance(),v=tempoK();delete b.st;return{...r,a,h,v}});ok('Tür geht im Liegen, nach Sturz bewegungslos',!!r.t&&!!r.o&&r.o!=='door'&&r.h===r.a/2&&r.v===0,r);
++ r=await p.evaluate(()=>{const i=idx(tx(P.x)+1,tx(P.y));setObj(i,'door');EGO.yaw=0;P.ang=0;EGO.pitch=0;const c=BOD.nah(),k=context();const t=k&&k.t;if(k)interact();const z=O[Z.o[i]];const r={t,o:z&&z.id};Z.o[i]=0;const b=P.bod;const a=BOD.chance();b.st=1;const h=BOD.chance(),v=tempoK();delete b.st;return{...r,a,h,v}});ok('Tür geht im Liegen, nach Sturz bewegungslos',!!r.t&&!!r.o&&r.o!=='door'&&r.h===r.a/2&&r.v===0,r);
 + // Andere Menschen
 + r=await p.evaluate(()=>{delete P.bod;P.hp=100;P.bodZ=0;BOD.q=1;const e=spawn('schuetze',P.x+40,P.y);e.wache=1;const h=e.hp;hurtMob(e,h*1.12+1,0,0);const k=S.st.kill;const r={hp:e.hp,bod:e.bod,k};const d0=hyp(e.x-P.x,e.y-P.y);for(let i=0;i<120;i++)mobAI(e,1/60);r.weg=hyp(e.x-P.x,e.y-P.y)-d0;window.e1=e;return r});ok('Wache fällt um und kriecht weg',r.hp===14&&r.bod>0&&r.weg>3,r);
 + await p.evaluate(()=>{EGO.yaw=0;e1.x=P.x+46;e1.y=P.y;EGO.pitch=-.35});await w(500);await p.screenshot({path:OUT+'bo_wache.png'});
@@ -60,7 +60,7 @@ diff -ruN '--exclude=*.png' n111/tests/freunde.js n113/tests/freunde.js
   const sp=await B.evaluate(()=>{SAVE.now(S);SAVE.push(true);return[SAVE.local().gid,!!localStorage.getItem(LK+'gast:'+S.gast.gid)]});ok(modus+' eigener Stand unberührt',sp[0]===heim.gid&&sp[1],sp.join());
 diff -ruN '--exclude=*.png' n111/tests/stand.js n113/tests/stand.js
 --- n111/tests/stand.js	1970-01-01 00:00:00.000000000 +0000
-+++ n113/tests/stand.js	2026-12-30 22:27:41.329345898 +0000
++++ n113/tests/stand.js	2026-12-30 22:29:03.863193015 +0000
 @@ -0,0 +1,25 @@
 +// Verkaufsstand, Schrotfalle und Schüsse in der Ferne
 +process.env.EGO='1';process.env.QUER='1';const {chromium,devices}=require('playwright');const srv=require('./srv');const PO=+process.env.PO||9643,OUT=(process.env.OUT||'.')+'/';
@@ -82,7 +82,7 @@ diff -ruN '--exclude=*.png' n111/tests/stand.js n113/tests/stand.js
 + // Schrotfalle
 + r=await p.evaluate(()=>{E=[];MS.e.clear();const i=idx(tx(P.x)+4,tx(P.y));setObj(i,'sfalle');Z.box[i]=[{i:'kugel',q:6}];const X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+4;const e=spawn('schlurf',X+36,Y+4);e.schl=0;const h=e.hp;SFA.s=0;SFA.t=0;SFA.takt(.2);const q=Z.box[i][0].q,h1=e.hp;const f=MS.koerper(S.ms.l.find(m=>!(m.to>S.t)),X+30,Y+4);f.st='idle';E=E.filter(k=>k!==e);SFA.cd={};SFA.t=0;SFA.takt(.2);const r={h,h1,q,f:f.hp===f.max};f.gone=1;E=[];MS.e.clear();setObj(i,0);return r});ok('Schrotfalle trifft Feinde, lässt Friedliche in Ruhe',r.h1<r.h-25&&r.q===4&&r.f,r);
 + // Schüsse in der Ferne
-+ r=await p.evaluate(()=>{const o={};for(const art of[0,1,2]){E=[];DR=[];DEAD=[];MS.e.clear();P.x=S.over.sx;P.y=S.over.sy;let s=null;for(let k=0;k<20&&!s;k++)s=SPUR.neu(art);if(!s){o[art]='kein Platz';continue}const n0=s.n;let kn=0;const k0=SPUR.knall;SPUR.knall=(...a)=>{kn++;k0.apply(SPUR,a)};lauf(9);SPUR.knall=k0;const fern=hyp(s.x-P.x,s.y-P.y),vor=s.da;P.x=s.x+200;P.y=s.y;unstick(P,4);lauf(.3);const e=s.e;const q={kn:kn===n0,fern:Math.round(fern),vor,dr:DR.length,tot:DEAD.length,bod:e&&e.bod>0,wacht:!!(e&&e.wacht)};if(art===1){P.x=s.x+40;lauf(1);q.sagt=e.blase&&e.blase.s;q.ruhig=e.st;DR=DR.slice(1);lauf(.4);q.boese=e.st}if(art===0){P.x=e.x+16;P.y=e.y;lauf(.1);q.hilf=context()&&context().t}o[art]=q}return o});
++ r=await p.evaluate(()=>{const o={};for(const art of[0,1,2]){E=[];DR=[];DEAD=[];MS.e.clear();P.x=S.over.sx;P.y=S.over.sy;let s=null;for(let k=0;k<20&&!s;k++)s=SPUR.neu(art);if(!s){o[art]='kein Platz';continue}const n0=s.n;let kn=0;const k0=SPUR.knall;SPUR.knall=(...a)=>{kn++;k0.apply(SPUR,a)};lauf(9);SPUR.knall=k0;const fern=hyp(s.x-P.x,s.y-P.y),vor=s.da;P.x=s.x+200;P.y=s.y;unstick(P,4);lauf(.3);const e=s.e;const q={kn:kn===n0,fern:Math.round(fern),vor,dr:DR.length,tot:DEAD.length,bod:e&&e.bod>0,wacht:!!(e&&e.wacht)};if(art===1){P.x=s.x+72;lauf(1);q.sagt=e.blase&&e.blase.s;q.ruhig=e.st;P.x=s.x+44;lauf(.1);DR=DR.slice(1);lauf(.4);q.boese=e.st}if(art===0){P.x=e.x+16;P.y=e.y;lauf(.1);q.hilf=context()&&context().t}o[art]=q}return o});
 + ok('Verletzter mit Beute',r[0].kn&&r[0].fern>=500&&!r[0].vor&&r[0].dr>0&&r[0].bod&&r[0].hilf==='Aufhelfen',r[0]);ok('Sieger warnt, wird erst beim Zugreifen böse',r[1].kn&&r[1].wacht&&!!r[1].sagt&&r[1].ruhig!=='chase'&&r[1].boese==='chase',r[1]);ok('Reste liegen da',r[2].kn&&r[2].dr>0&&r[2].tot===1&&!r[2].bod,r[2]);
 + // Bild von Stand und Falle
 + await p.evaluate(()=>{E=[];DR=[];DEAD=[];MS.e.clear();P.x=S.over.sx;P.y=S.over.sy;S.t=3.45;for(let y=-6;y<7;y++)for(let x=-3;x<9;x++){const j=idx(tx(P.x)+x,tx(P.y)+y);Z.o[j]=0;Z.g[j]=G.GRASS}setObj(idx(tx(P.x)+2,tx(P.y)-1),'stand');setObj(idx(tx(P.x)+2,tx(P.y)+1),'sfalle');EGO.yaw=0;P.ang=0;EGO.pitch=-.18;paused=false});await w(1500);await p.screenshot({path:OUT+'st_bild.png'});
