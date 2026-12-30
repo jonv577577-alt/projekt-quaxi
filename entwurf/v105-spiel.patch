@@ -43,6 +43,98 @@ diff -ruN '--exclude=*.webp' n104/restlicht/index.html n105/restlicht/index.html
 +<script src="js/wegpunkt.js?v=105"></script><script src="js/schuetze.js?v=105"></script><script src="js/sprengung.js?v=105"></script><script src="js/techbaum.js?v=105"></script><script src="js/feindbasis.js?v=105"></script><script src="js/faellen.js?v=105"></script><script src="js/feuer.js?v=105"></script><script src="js/bauteile.js?v=105"></script>
 +<script src="js/treppen.js?v=105"></script><script src="js/decke.js?v=105"></script><script src="js/einsturz.js?v=105"></script><script src="js/ziehen.js?v=105"></script><script src="js/waffen4.js?v=105"></script><script src="js/waffen5.js?v=105"></script><script src="js/material.js?v=105"></script><script src="js/bodenstaendig.js?v=105"></script><script src="js/greifen.js?v=105"></script><script src="js/essen.js?v=105"></script><script src="js/kleider3.js?v=105"></script><script src="js/physik.js?v=105"></script><script src="js/vorhang.js?v=105"></script><script src="js/web.js?v=105"></script>
  </body></html>
+diff -ruN '--exclude=*.webp' n104/restlicht/js/bodenstaendig.js n105/restlicht/js/bodenstaendig.js
+--- n104/restlicht/js/bodenstaendig.js	2026-12-30 07:07:48.604414309 +0000
++++ n105/restlicht/js/bodenstaendig.js	2026-12-30 08:58:23.694332155 +0000
+@@ -19,3 +19,22 @@
+ RIESEN.hueter=['pg','helm',1.2];
+ BOSS3.W.hueter={set:'latz',b:[.04,.046,.036,.036],w:1.18,rt:[.92,.72,.5],gl:[1,.4,.1,0],t:[['boss.helm',4],['boss.schulter',5],['boss.schulter',8,1],['boss.gurt',0],['koloss.kette',6]],g:['boss.auge',4],wf:'brecher.keule'};
+ PAL.hueter=Object.assign({},PAL.boss||{},{coat:'#7a5a34',coat2:'#543c22',coat3:'#9a7848',belt:'#d8a22a'});
++
++// Der Koloss: ein infizierter Hüne vom Schrottplatz. Vergittertes Gesicht, Kotflügel als Schulterpanzer, Joch und Ketten statt Hörnern
++Object.assign(BOSS3.W.koloss,{rt:[.98,.84,.74],gl:[1,.3,.1,0],t:[['k5.kaefig',4],['k5.joch',3],['k5.blech',5],['k5.blech',8,1],['k5.platte',2],['koloss.kette',6],['koloss.kette',9,1]],g:['k5.blick',4]});
++// Der Brandmeister: verkohlter Hitzeschutzanzug, Gasflaschen auf dem Rücken, Flammenlanze
++Object.assign(BOSS3.W.fuerst,{set:'jacke',rt:[.62,.6,.58],gl:[1.6,.5,.1,.07],t:[['k5.haube',4],['k5.polster',5],['k5.polster',8,1],['k5.flaschen',2],['boss.gurt',0]],g:['k5.scheibe',4],wf:'k5.lanze'});
++PAL.fuerst=Object.assign({},PAL.fuerst||PAL.boss||{},{coat:'#8b8980',coat2:'#5f5d56',coat3:'#a9a69a',belt:'#3a2b1e',pants:'#6b6962',pants2:'#4a4842',boot:'#1c1a18'});
++{const R1='#6e3d24',ST='#5b5f61',DU='#3c3f41';Object.assign(WAF.M,{
++  'k5.kaefig':({rohr,umr,kug})=>{const y0=-.07,y1=.19;for(const[y,r]of[[y1-.02,.115],[.09,.142],[-.01,.142],[y0,.125]])for(let i=0;i<14;i++){const a=i/14*TAU,b=(i+1)/14*TAU;rohr([Math.cos(a)*r*.92,y,Math.sin(a)*r+.012],[Math.cos(b)*r*.92,y,Math.sin(b)*r+.012],.0085,.0085,1,i%4?DU:R1,8)}
++   for(let i=0;i<7;i++){const a=.35+i/6*(Math.PI-.7),c=Math.cos(a),s=Math.sin(a);rohr([c*.115,y0,s*.125+.012],[c*.131,.03,s*.143+.012],.0075,.0075,1,i%3?ST:R1,7);rohr([c*.131,.03,s*.143+.012],[c*.106,y1-.02,s*.115+.012],.0075,.0075,1,i%3?ST:R1,7)}
++   umr([[-.13,.2],[.09,.2],[.12,.175],[.1,.165],[-.13,.165],[-.16,.1],[-.17,.1]],-.09,.09,1,DU,.008);umr([[-.15,.17],[-.165,-.06],[-.145,-.06],[-.13,.17]],-.1,.1,1,R1,.008);for(const s of[-1,1])rohr([s*.12,.05,.0],[s*.15,.05,.0],.022,.018,2,'#8a857c',10)},
++  'k5.joch':({rohr,umr})=>{rohr([0,-.07,0],[0,.0,.01],.172,.158,1,DU,24);rohr([0,-.075,0],[0,-.06,0],.18,.18,2,'#77736b',24);rohr([0,-.004,.01],[0,.008,.01],.164,.164,2,'#77736b',24);for(const s of[-1,1]){umr([[-.03,-.06],[.03,-.06],[.03,-.0],[-.03,-.0]],s*.165-.02,s*.165+.02,1,R1,.006);rohr([s*.19,-.03,0],[s*.215,-.03,0],.016,.016,2,'#9a948a',8)}rohr([.02,-.045,.17],[.02,-.045,.2],.026,.026,2,'#8a7a4a',14)},
++  'k5.blech':({umr,rohr})=>{const L=[[-.17,-.13],[-.165,-.02,.04],[-.1,.075,.05],[.0,.105,.05],[.1,.075,.05],[.165,-.02,.04],[.17,-.13],[.15,-.13],[.145,-.02,.04],[.088,.057,.05],[0,.085,.05],[-.088,.057,.05],[-.145,-.02,.04],[-.15,-.13]];umr(L,-.045,.135,4,'#7d2a20',.006);umr(L.map(q=>[q[0]*1.03,q[1]*1.03-.003,...q.slice(2)]),.118,.142,1,R1,.004);umr(L.map(q=>[q[0]*1.02,q[1]*1.02,...q.slice(2)]),-.05,-.032,1,ST,.004);for(const[x,y]of[[-.1,.09],[.1,.09],[0,.115]])for(const z of[-.02,.1])rohr([z,y-.03,x],[z,y+.012,x],.009,.007,2,'#aab0b5',7);rohr([.09,-.05,.15],[.09,-.05,.172],.034,.036,2,'#c9c4b4',16);rohr([.09,-.05,.17],[.09,-.05,.176],.03,.03,1,'#c98a2c',16)},
++  'k5.platte':({umr,rohr,band})=>{umr([[.16,-.14],[.235,-.1,.03],[.262,.06,.05],[.22,.2,.03],[.16,.2],[.2,.06],[.18,-.08]],-.15,.17,1,ST,.01,{s:5});umr([[.17,.02],[.268,.02],[.27,.045],[.172,.045]],-.155,.175,1,R1,.004);for(const s of[-1,1]){for(const y of[-.08,.15])rohr([s*.125,y,.18],[s*.125,y,.258-(y>0?.022:.0)],.011,.009,2,'#aab0b5',8);band([[.19,.2],[.1,.31],[-.05,.32],[-.19,.22]],.045,.012,3,'#3a2c22')}for(let i=0;i<9;i++)rohr([-.13+i*.034,.028+(i%2)*.012,.262],[-.112+i*.034,.036-(i%2)*.012,.268],.007,.007,2,'#8a8278',6)},
++  'k5.blick':({kug})=>{for(const s of[-1,1])kug([s*.034,.055,.112],[.008,.0065,.008],1,'#b8a25a',undefined,8)},
++  'k5.haube':({kug,umr,rohr})=>{kug([0,.075,.0],[.135,.16,.15],3,'#8f8d84',(a,h)=>1+Math.sin(a*6+h*7)*.018+Math.sin(a*3-h*9)*.014,26);rohr([0,-.11,.0],[0,-.03,.0],.165,.135,3,'#6d6b63',24);umr([[.1,.155],[.152,.14,.02],[.165,.08,.03],[.155,.0,.02],[.1,-.02]],-.1,.1,1,'#2b2a28',.012);for(const y of[-.045,-.02])rohr([0,y,.12],[0,y,.168],.03-.004*(y>-.03?1:0),.03,3,'#24211f',14);rohr([0,-.035,.16],[0,-.035,.19],.036,.034,1,'#3c3f41',16);rohr([.02,-.05,.17],[.12,-.16,.13],.016,.016,3,'#24211f',10);rohr([.12,-.16,.13],[.15,-.26,-.02],.016,.016,3,'#24211f',10)},
++  'k5.scheibe':({umr})=>{umr([[.16,.128],[.1685,.122],[.1705,.08],[.1655,.03],[.158,.03]],-.082,.082,1,'#4a3008',.003);umr([[.1665,.118],[.1705,.11],[.1695,.1],[.166,.104]],-.07,.02,1,'#a87a2a',.001)},
++  'k5.polster':({kug,umr,rohr})=>{kug([.03,.0,0],[.125,.105,.125],3,'#8b8980',(a,h)=>1+Math.sin(a*5+h*8)*.03,20);for(let i=0;i<3;i++){const y=.07-i*.045;rohr([.03,y,0],[.03,y+.014,0],.112+i*.012,.11+i*.012,3,i===1?'#b8892c':'#5f5d56',20)}},
++  'k5.flaschen':({rohr,kug,umr})=>{for(const s of[-1,1]){const x=s*.085,z=-.25;rohr([x,-.2,z],[x,.2,z],.074,.074,4,s>0?'#8a2a1e':'#7a251b',20);kug([x,.2,z],[.074,.05,.074],4,'#8a2a1e',undefined,18);kug([x,-.2,z],[.074,.035,.074],4,'#5c1c14',undefined,18);rohr([x,.24,z],[x,.285,z],.018,.018,2,'#a8a294',10);rohr([x-.035,.285,z],[x+.035,.285,z],.013,.013,2,'#8a857c',8);for(const y of[-.1,.1])rohr([x,y,z],[x,y+.026,z],.0775,.0775,1,'#2b2a28',20)}umr([[-.19,-.16],[-.175,-.16],[-.175,.2],[-.19,.2]],-.12,.12,1,DU,.004);rohr([.085,.285,-.25],[.16,.2,-.16],.012,.012,3,'#1c1a18',8);rohr([.16,.2,-.16],[.215,.0,-.02],.012,.012,3,'#1c1a18',8)},
++  'k5.lanze':({rohr,umr,kug})=>{rohr([0,-.36,0],[0,.62,0],.021,.021,1,'#4a4d4f',14);rohr([0,-.12,0],[0,.06,0],.03,.03,3,'#2b2622',14);rohr([0,.28,0],[0,.44,0],.032,.032,3,'#3a2c22',14);rohr([0,.62,0],[0,.8,0],.034,.05,1,'#2f3133',18);for(let i=0;i<4;i++)rohr([0,.65+i*.036,0],[0,.662+i*.036,0],.046+i*.003,.046+i*.003,2,'#6e6a62',18);rohr([0,.8,0],[0,.812,0],.052,.044,1,'#17120e',18);rohr([.05,.4,0],[.05,.78,0],.008,.008,2,'#a8752c',8);rohr([0,.4,0],[.05,.4,0],.009,.009,2,'#a8752c',8);umr([[.02,-.08],[.075,-.13],[.085,-.1],[.03,-.03]],-.012,.012,1,'#4a4d4f',.004);rohr([0,-.36,0],[-.03,-.52,.06],.014,.014,3,'#1c1a18',8)}})}
+diff -ruN '--exclude=*.webp' n104/restlicht/js/core.js n105/restlicht/js/core.js
+--- n104/restlicht/js/core.js	2026-12-30 07:07:48.605354230 +0000
++++ n105/restlicht/js/core.js	2026-12-30 08:58:23.668036374 +0000
+@@ -85,7 +85,7 @@
+   taxt:{n:'Titanaxt',r:2,k:'tool',tool:'axe',pw:8,dmg:26,cd:.42,rg:24,d:'Fällt Bäume mit zwei Schlägen.'},
+   thacke:{n:'Titanhacke',r:2,k:'tool',tool:'pick',pw:8,dmg:24,cd:.44,rg:24,d:'Bricht sogar Obsidian.'},
+   obsk:{n:'Obsidianklinge',r:2,k:'wep',dmg:36,cd:.32,rg:26,kb:70,d:'Schärfer als jeder Stahl.'},
+-  asche:{n:'Ascheschwert',r:3,k:'wep',dmg:60,cd:.44,rg:30,kb:140,burn:1,light:1,d:'Vom Aschefürsten. Setzt alles in Brand.'},
++  asche:{n:'Ascheschwert',r:3,k:'wep',dmg:60,cd:.44,rg:30,kb:140,burn:1,light:1,d:'Vom Brandmeister. Setzt alles in Brand.'},
+   mantel:{n:'Pelzmantel',r:1,k:'arm',df:.24,look:5,warm:1,d:'24 % weniger Schaden. Schützt ganz vor Kälte.'},
+   titanp:{n:'Titanpanzer',r:2,k:'arm',df:.52,look:6,warm:.5,d:'52 % weniger Schaden. Hält etwas warm.'},
+   leucht:{n:'Leuchtpanzer',r:3,k:'arm',df:.58,look:7,warm:1,fast:1.08,d:'58 % weniger Schaden, warm und schnell. Der Lohn des Leuchtturms.'},
+@@ -283,7 +283,7 @@
+   glutling:{n:'Glutling',hp:46,dmg:14,sp:58,r:5,atk:.9,see:130,dr:[['pulver',.6,1,3],['obsidian',.3,1,1]]},
+   robbe:{n:'Robbe',hp:26,dmg:0,sp:34,r:5,see:55,prey:1,fo:4,dr:[['fell',1,2,3],['fleisch',1,1,2]]},
+   hai:{n:'Hai',hp:85,dmg:16,sp:0,r:9,see:0,sea:1,beast:1,fo:4,dr:[['fleisch',1,3,5],['leder',1,2,4]]},
+-  fuerst:{n:'Der Aschefürst',hp:1700,dmg:30,sp:34,r:12,atk:1.7,see:900,hv:1,big:1,fo:7,dr:[]},
++  fuerst:{n:'Der Brandmeister',hp:1700,dmg:30,sp:34,r:12,atk:1.7,see:900,hv:1,big:1,fo:7,dr:[]},
+   boss:{n:'Der Wärter',hp:950,dmg:24,sp:34,r:12,atk:1.6,see:400,hv:1,big:1,fo:5,dr:[]},
+ };
+ ob('bag',{n:'Dein Rucksack',box:'grave',flat:0,lt:[30,'#ffd98a']});
+diff -ruN '--exclude=*.webp' n104/restlicht/js/endg.js n105/restlicht/js/endg.js
+--- n104/restlicht/js/endg.js	2026-12-30 07:07:48.605384332 +0000
++++ n105/restlicht/js/endg.js	2026-12-30 08:58:23.670926341 +0000
+@@ -1,7 +1,7 @@
+ // Restlicht: Endgegner. Kampfphasen, Deckung gegen Dauerfeuer, Taumeln und neue Angriffe
+ 'use strict';
+ // r: Schaden je Sekunde, den er voll nimmt, darüber geht er in Deckung. ph: Schwellen der Phasen. hp: Lebensfaktor
+-const EG={boss:{n:'der Wärter',r:62,ph:[.66,.33],f:['#8a8478','#6b665c'],h:26},koloss:{n:'der Koloss',r:62,ph:[.66,.33],f:['#8a8478','#ff7a2e'],h:40},fuerst:{n:'der Aschefürst',r:70,ph:[.7,.4],f:['#ff7a2e','#ffd24a'],h:42},hueter:{n:'der Grubenwart',r:66,ph:[.66,.33],f:['#ff9a42','#6b665c'],h:36},brutm:{n:'die alte Bärin',r:75,ph:[.6,.3],f:['#6b5a48','#3a2a20'],h:22}};
++const EG={boss:{n:'der Wärter',r:62,ph:[.66,.33],f:['#8a8478','#6b665c'],h:26},koloss:{n:'der Koloss',r:62,ph:[.66,.33],f:['#8a8478','#ff7a2e'],h:40},fuerst:{n:'der Brandmeister',r:70,ph:[.7,.4],f:['#ff7a2e','#ffd24a'],h:42},hueter:{n:'der Grubenwart',r:66,ph:[.66,.33],f:['#ff9a42','#6b665c'],h:36},brutm:{n:'die alte Bärin',r:75,ph:[.6,.3],f:['#6b5a48','#3a2a20'],h:22}};
+ const egVon=e=>e.k==='boss'&&!(Z.lvl>=2)?null:EG[e.k];
+ function endSchaden(e,d){const g=egVon(e);if(e.stun>0&&EG[e.k]){e.gelb=1;return d*(g?1.6:1.3)}e.gelb=0;if(!g)return d;if(e.pw>0){e.grau=1;return Math.min(d*.1,6)}
+   const R=g.r*(1+.18*((Z.lvl||1)-1));let w=d;const zeit=S.play-(e.dz??S.play);e.dz=S.play;e.dk=Math.max(0,(e.dk||0)-zeit*R);e.grau=0;
+diff -ruN '--exclude=*.webp' n104/restlicht/js/game.js n105/restlicht/js/game.js
+--- n104/restlicht/js/game.js	2026-12-30 07:07:48.606660477 +0000
++++ n105/restlicht/js/game.js	2026-12-30 08:58:23.672934220 +0000
+@@ -230,7 +230,7 @@
+   ['Hole das Kühlmittel aus der Station',()=>teil('frostk'),'Er liegt in der Kühlkammer','frost'],
+   ['Stelle eine Titanhacke her',()=>[M('thacke'),1],'Titanerz braucht eine Metallhacke','frost'],
+   ['Erreiche das Aschehorn',()=>insel('vulkan'),'Tritt nicht in die Lava','vulkan'],
+-  ['Besiege den Aschefürsten',()=>[S.st.fuerst||0,1],'Er wartet mitten im Krater','vulkan'],
++  ['Besiege den Brandmeister',()=>[S.st.fuerst||0,1],'Er wartet mitten im Krater','vulkan'],
+   ['Entzünde den Leuchtturm',()=>[S.st.licht||0,1],'Setze Linse, Kühlmittel und Brennerdüse ein','turm']);
+ Q.push(['Sichere eine Tür mit einem Schloss',()=>[S.st.lock||0,1],'Stell dich an deine Tür und tippe auf „Schloss“']);
+ Q.push(['Wehre einen Überfall ab',()=>[S.st.raz||0,1],'Plünderer kommen, wenn deine Basis groß genug ist']);
+@@ -390,7 +390,7 @@
+   const r=Math.random();drop('schrott',18+Math.floor(Math.random()*12),e.x,e.y);drop('kugel',20,e.x,e.y);drop('medkit',1,e.x,e.y);drop(!S.st.blut?(S.st.blut=1,'blutaxt'):r<.3?'blutaxt':r<.5?'gewehr':r<.7?'mp':r<.85?'donner':'waechter',1,e.x,e.y);SAVE.now(S)}
+ function trample(e){if(!REN.spar)for(const d of[-1,1])wolke(e.x+d*12,e.y+4,'#a89a7c',{vx:d*18,g:.7,l:.5,a:.5});const X=tx(e.x),Y=tx(e.y);for(let y=Y-1;y<=Y+1;y++)for(let x=X-1;x<=X+1;x++){const o=objAt(x,y);if(!o||o.st||!o.dr||!o.so)continue;if(hyp(x*T+8-e.x,y*T+8-e.y)>19)continue;const i=idx(x,y);fell(i,o,e.x);delete Z.hp[i];Z.gone.push([i,o.id,+(S.t+(o.re||2)).toFixed(2)]);setObj(i,0);burst(x*T+8,y*T+4,['#ad7f52','#50773a','#848a92'],10,60);SND.fx('fall')}}
+ function smash(x,y,r,dm){const X=tx(x),Y=tx(y),n=Math.ceil(r/T);for(let b=Y-n;b<=Y+n;b++)for(let a=X-n;a<=X+n;a++){const o=objAt(a,b);if(o&&o.st&&hyp(a*T+8-x,b*T+8-y)<r)hitStruct({sti:idx(a,b),dmg:dm*(hyp(a*T+8-x,b*T+8-y)<26?1:.35),x,y,m:{wall:1}})}}
+-function kolossAI(e,dt,dx,dy,d){const wer=e.k==='koloss'?'der Koloss':'der Aschefürst';
++function kolossAI(e,dt,dx,dy,d){const wer=e.k==='koloss'?'der Koloss':'der Brandmeister';
+   if(e.k==='koloss'&&!isNight()){e.gone=1;UI.big('Der Koloss zieht ab','Er kommt wieder');return}
+   if(dead){e.mv=0;return}trample(e);if(egTakt(e,dt))return;
+   if(e.dash>0){e.dash-=dt;const x0=e.x,y0=e.y;move(e,e.dx*215*dt,e.dy*215*dt,6,1);part(e.x,e.y+4,'#8b7a5c',30);if(d<22)hurt(e.dmg,e.x,e.y,wer);if(hyp(e.x-x0,e.y-y0)<215*dt*.4){e.dash=0;e.stun=1.5;shake=11;SND.fx('slam');smash(e.x+e.dx*14,e.y+e.dy*14,24,170)}return}
+diff -ruN '--exclude=*.webp' n104/restlicht/js/kapitel.js n105/restlicht/js/kapitel.js
+--- n104/restlicht/js/kapitel.js	2026-12-30 07:07:48.605696229 +0000
++++ n105/restlicht/js/kapitel.js	2026-12-30 08:58:23.675511006 +0000
+@@ -15,7 +15,7 @@
+  {n:'Metall und Motoren',t:'Mit Metall wird aus Überleben ein Vorsprung.',l:[['granate',4],['benzin',2],['pulver',8]],z:['Baue die Werkbank Stufe 2','Bau einen Aufsatz','Baue einen Geschützturm','Öffne die Apotheke','Repariere den Geländewagen','Grab einen Schatz','Plündere einen Abwurf','Plündere eine Absturz']},
+  {n:'Die große Jagd',t:'Jetzt drehst du den Spieß um.',l:[['adren',2],['kugel',40],['titan',4]],z:['Bring Strom','Besiege die alte Bärin','Zerstöre den Spähpanzer','Raube eine Festung','Stelle einen Schutzanzug','Finde das Kraftwerk','Sprenge den Stahltresor','Baue ein Spulengeschütz','Baue 6 Stahlwände','Wehre einen Überfall']},
+  {n:'Hinaus aufs Meer',t:'Am Horizont sind andere Inseln zu sehen.',l:[['stoff',15],['metall',15],['jod',3]],z:['Baue ein Floß','Segle aufs','Erreiche die Palmeninsel','Durchsuche das Schiffswrack','Vergrößere dein Floß']},
+- {n:'Eis und Feuer',t:'Kühlmittel und Brennerdüse fehlen noch, dann kann der Leuchtturm brennen.',l:[['titan',8],['medkit',3],['gold',6]],z:['Erreiche das Frostkap','Stelle einen Pelzmantel','Hole das Kühlmittel','Stelle eine Titanhacke','Erreiche das Aschehorn','Besiege den Aschefürsten','Entzünde den Leuchtturm']},
++ {n:'Eis und Feuer',t:'Kühlmittel und Brennerdüse fehlen noch, dann kann der Leuchtturm brennen.',l:[['titan',8],['medkit',3],['gold',6]],z:['Erreiche das Frostkap','Stelle einen Pelzmantel','Hole das Kühlmittel','Stelle eine Titanhacke','Erreiche das Aschehorn','Besiege den Brandmeister','Entzünde den Leuchtturm']},
+  {n:'Herr der Insel',t:'Bleibt nur noch, was bei rotem Mond aus dem Nebel kommt.',l:[['karab',1],['granate',5],['gold',10]],z:['Überlebe einen Blutmond','Besiege den Koloss']}];
+ {const l=[];for(const k of KAP)k.q=k.z.map(a=>{const q=QALLE.find(q=>q[0].startsWith(a));if(q)l.push(q);return q}).filter(Boolean);for(const q of QALLE)if(!l.includes(q)){l.push(q);KAP[KAP.length-1].q.push(q)}Q22.push(...l.filter(q=>Q21.includes(q)));Q23.push(...l.filter(q=>q[0]!==Q23N));Q.splice(0,Q.length,...l)}
+ // Neue Kapitel nur hinten anhängen: Dann bleibt jede gespeicherte Zielnummer gültig.
 diff -ruN '--exclude=*.webp' n104/restlicht/js/kleider3.js n105/restlicht/js/kleider3.js
 --- n104/restlicht/js/kleider3.js	1970-01-01 00:00:00.000000000 +0000
 +++ n105/restlicht/js/kleider3.js	2026-12-30 08:56:22.780413701 +0000
@@ -124,7 +216,16 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/kleider3.js n105/restlicht/js/kle
 +}
 diff -ruN '--exclude=*.webp' n104/restlicht/js/leben.js n105/restlicht/js/leben.js
 --- n104/restlicht/js/leben.js	2026-12-30 07:07:48.605762929 +0000
-+++ n105/restlicht/js/leben.js	2026-12-30 08:57:01.865997047 +0000
++++ n105/restlicht/js/leben.js	2026-12-30 08:58:23.693680693 +0000
+@@ -13,7 +13,7 @@
+ // Was ein Gegenstand außer Essen und Leben noch bewirkt
+ function wirkung(id){const d=I[id];if(d.k!=='eat')return;mittel(id);if(d.bein||id==='medkit'&&P.bein)schienen();if(d.jod){P.rad=Math.max(0,(P.rad||0)-60);say('Die Strahlung lässt nach')}if((d.stop||d.h>=20)&&P.blut>0){P.blut=0;say('Die Blutung ist gestillt')}if(d.kur&&P.krank>0){P.krank=0;say('Du bist wieder gesund')}if(d.roh&&Math.random()<d.roh)krankWerden(d.f?'Das rohe Essen':'Das ungekochte Wasser')}
+ const brauchtHilfe=d=>(d.h>0&&P.blut>0)||(d.kur&&P.krank>0)||(d.kur&&P.bein);
+-function verletzt(d,src){if(/Brecher|Yeti|Koloss|fürst|Wärter/.test(src||''))beinBruch(.13);if(d>=6&&!(P.blut>0)&&/^ein /.test(src||'')&&Math.random()<.2){P.blut=26;say('Du blutest! Ein Verband stoppt es.');UI.dirty=1}}
++function verletzt(d,src){if(/Brecher|Yeti|Koloss|fürst|Brandmeister|Wärter/.test(src||''))beinBruch(.13);if(d>=6&&!(P.blut>0)&&/^ein /.test(src||'')&&Math.random()<.2){P.blut=26;say('Du blutest! Ein Verband stoppt es.');UI.dirty=1}}
+ let kT=0,wT=0;
+ function koerper(dt){kT+=dt;if(P.blut>0){P.blut-=dt;P.hp-=.75*dt;if(Math.random()<dt*3)part(P.x+Math.random()*6-3,P.y,'#a8342e',8,1.2);UI.bars=1;if(P.hp<=0){P.blut=0;die('Verblutet');return}if(P.blut<=0)UI.dirty=1}
+   if(P.krank>0){P.krank-=dt;P.food=Math.max(0,P.food-.13*dt);P.water=Math.max(0,P.water-.22*dt);if(Math.random()<dt*1.5)part(P.x,P.y-16,'#9ccf5a',10,.8);if(P.krank<=0)say('Dir geht es wieder besser')}
 @@ -24,7 +24,7 @@
  const fae=k=>(S.sk&&S.sk[k])||0,xpNoetig=()=>30+(S.stufe||0)*30;
  function xp(n){if(S.tp)return;n=Math.max(1,Math.round(n*weltMod().xp));if(ausK())n=Math.ceil(n*1.25);if(anh('xp'))n=Math.ceil(n*1.2);if(mahl('xp'))n=Math.ceil(n*(1+.25*mahl('xp')));S.xp=(S.xp||0)+n;while(S.xp>=xpNoetig()&&(S.stufe||0)<25){S.xp-=xpNoetig();S.stufe=(S.stufe||0)+1;S.pkt=(S.pkt||0)+1;SND.fx('quest');UI.big('Stufe '+S.stufe,TALENT[S.stufe]?'Ein Talent wartet im Rucksack':'Im Rucksack wartet ein Fähigkeitspunkt');UI.dirty=1}}
@@ -134,6 +235,56 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/leben.js n105/restlicht/js/leben.
  
  // ---------- Wand vor mir verstärken ----------
  const HOEHER={wall1:'wall2',wall2:'wall3'};
+diff -ruN '--exclude=*.webp' n104/restlicht/js/see.js n105/restlicht/js/see.js
+--- n104/restlicht/js/see.js	2026-12-30 07:07:48.605964370 +0000
++++ n105/restlicht/js/see.js	2026-12-30 08:58:23.694332155 +0000
+@@ -93,7 +93,7 @@
+   // Lava
+   if(S.wo&&!dead&&P.roll<=0&&S.fz===0&&Z===S.over&&bodenArt(P.x,P.y+3)===G.LAVA&&Z.g[idx(tx(P.x),tx(P.y))]!==G.WOOD){if(!(P.lt>S.play)){P.lt=S.play+.5;hurt(11,P.x-(P.kx||1),P.y+4,'Lava');for(let k=0;k<8;k++)part(P.x,P.y,'#ff7a2e',60)}}
+   angelTakt(dt);
+-  if(S.wo){const f=S.over.poi[2],d=hyp(f.x*T+8-P.x,f.y*T+8-P.y);if(!dead&&d<92&&!sail()&&!E.some(e=>e.k==='fuerst')&&(!S.st.fuerst||S.t>(S.fuT||0))){const e=spawn('fuerst',f.x*T+8,f.y*T-30);e.on=1;e.st='chase';e.next=2;UI.big('Der Aschefürst','Weiche den roten Flächen aus');SND.fx('roar');shake=10}}
++  if(S.wo){const f=S.over.poi[2],d=hyp(f.x*T+8-P.x,f.y*T+8-P.y);if(!dead&&d<92&&!sail()&&!E.some(e=>e.k==='fuerst')&&(!S.st.fuerst||S.t>(S.fuT||0))){const e=spawn('fuerst',f.x*T+8,f.y*T-30);e.on=1;e.st='chase';e.next=2;UI.big('Der Brandmeister','Weiche den roten Flächen aus');SND.fx('roar');shake=10}}
+   if(!r)return;const X=flossX()+8,Y=flossY()+8;
+   // Treibgut
+   tgT-=dt*(r.sail&&hyp(r.vx,r.vy)>20?1:.35);if(tgT<=0&&TG.length<9&&anDeck()){tgT=1.7+Math.random()*1.8;const a=r.sail&&hyp(r.vx,r.vy)>20?Math.atan2(r.vy,r.vx)+(Math.random()-.5)*1.5:Math.random()*TAU,d=190+Math.random()*50,x=X+Math.cos(a)*d,y=Y+Math.sin(a)*d;if(inZ(tx(x),tx(y))&&S.over.g[tx(y)*S.over.w+tx(x)]===G.WATER){const q=Math.random();TG.push({x,y,k:q<.4?'planke':q<.62?'fass':q<.76?'kiste':'blatt',a:Math.random()*TAU,h:Math.random()*9})}}
+@@ -113,10 +113,10 @@
+   // Festgefahren an der Küste: abtauchen und an einer freien Stelle wieder auftauchen
+   if(e.mo!=='biss')e.auf=0;if(v&&!e.auf){if(e.lx==null||hyp(e.x-e.lx,e.y-e.ly)>12){e.lx=e.x;e.ly=e.y;e.fest=0}else if((e.fest+=dt)>1.6){e.fest=0;for(let k=0;k<40;k++){const a=Math.random()*TAU,q=R+12+Math.random()*46;let ok=1;for(let s=R-14;s<=q+8&&ok;s+=7)if(!w(X+Math.cos(a)*s,Y+Math.sin(a)*s))ok=0;if(!ok)continue;burst(e.x,e.y,['#cfeef2'],10,50);e.x=X+Math.cos(a)*q;e.y=Y+Math.sin(a)*q;e.vx=e.vy=0;e.lx=null;e.mo='kreis';e.ph=Math.min(Math.max(e.ph,1),2.5);burst(e.x,e.y,['#cfeef2'],10,50);break}}}
+   if(Math.abs(e.vx)>4)e.dir=e.vx>0?2:3;e.an+=dt*(v?6:2);if(v&&Math.random()<dt*14)part(e.x-e.vx*.12,e.y,'#cfeef2',8,.6)}
+-// Aschefürst: kämpft wie der Koloss, dazu regnet es Glut
+-function fuerstAI(e,dt,dx,dy,d){const f=S.over.poi[2];if(dead||d>330){e.gone=1;return}e.fr=(e.fr??3)-dt;const rage=e.hp<e.max*.45;if(e.fr<=0){e.fr=rage?2.6:4;for(let k=0;k<(rage?5:3);k++){const a=Math.random()*TAU,q=k?20+Math.random()*52:0,x=P.x+Math.cos(a)*q,y=P.y+Math.sin(a)*q,l=.9+k*.13;TEL.push({k:'circ',x,y,r:22,l,max:l,f(){SND.fx('fall');shake=Math.max(shake,4);LTS.push({x,y,r:70,l:.25,c:'#ff7a2e'});for(let i=0;i<14;i++)part(x,y,['#ff7a2e','#ffd24a','#4a2a26'][i%3],90,.8);if(hyp(P.x-x,P.y-y)<24)hurt(17,x,y,'der Aschefürst')}})}}
++// Brandmeister: kämpft wie der Koloss, dazu regnet es Glut
++function fuerstAI(e,dt,dx,dy,d){const f=S.over.poi[2];if(dead||d>330){e.gone=1;return}e.fr=(e.fr??3)-dt;const rage=e.hp<e.max*.45;if(e.fr<=0){e.fr=rage?2.6:4;for(let k=0;k<(rage?5:3);k++){const a=Math.random()*TAU,q=k?20+Math.random()*52:0,x=P.x+Math.cos(a)*q,y=P.y+Math.sin(a)*q,l=.9+k*.13;TEL.push({k:'circ',x,y,r:22,l,max:l,f(){SND.fx('fall');shake=Math.max(shake,4);LTS.push({x,y,r:70,l:.25,c:'#ff7a2e'});for(let i=0;i<14;i++)part(x,y,['#ff7a2e','#ffd24a','#4a2a26'][i%3],90,.8);if(hyp(P.x-x,P.y-y)<24)hurt(17,x,y,'der Brandmeister')}})}}
+   if(Math.random()<dt*20)part(e.x+Math.random()*30-15,e.y-14-Math.random()*26,'#ff9a42',14,.8);kolossAI(e,dt,dx,dy,d)}
+-function fuerstTot(e){const n=S.st.fuerst=(S.st.fuerst||0)+1;S.fuT=S.t+3;shake=14;SND.fx('quest');UI.big('Der Aschefürst ist gefallen',n===1?'Nimm seine Brennerdüse':'In drei Tagen erhebt er sich wieder');for(let k=0;k<50;k++)part(e.x,e.y-14,['#ff7a2e','#ffd24a','#3a2a2e'][k%3],120,1);if(n===1)add('glutherz',1);drop(n===1||Math.random()<.35?'asche':Math.random()<.5?'donner':'gewehr',1,e.x,e.y);drop('obsidian',8+Math.floor(Math.random()*6),e.x,e.y);drop('titan',8,e.x,e.y);drop('kugel',24,e.x,e.y);SAVE.now(S)}
++function fuerstTot(e){const n=S.st.fuerst=(S.st.fuerst||0)+1;S.fuT=S.t+3;shake=14;SND.fx('quest');UI.big('Der Brandmeister ist gefallen',n===1?'Nimm seine Brennerdüse':'In drei Tagen rückt ein neuer nach');for(let k=0;k<50;k++)part(e.x,e.y-14,['#ff7a2e','#ffd24a','#3a2a2e'][k%3],120,1);if(n===1)add('glutherz',1);drop(n===1||Math.random()<.35?'asche':Math.random()<.5?'donner':'gewehr',1,e.x,e.y);drop('obsidian',8+Math.floor(Math.random()*6),e.x,e.y);drop('titan',8,e.x,e.y);drop('kugel',24,e.x,e.y);SAVE.now(S)}
+ // Gegner auf den Inseln
+ let msT=0;
+ function meerSpawner(dt){msT-=dt;if(msT>0)return;const ni=isNight(),bl=blood();msT=bl?2.5:ni?9:3;const X=P.x/T,Y=P.y/T;for(const e of E)if(!e.sp&&!e.m.sea&&e.k!=='fuerst'&&hyp(e.x-P.x,e.y-P.y)>330)e.gone=1;if(sail())return;const q=S.over.poi.find(q=>hyp(q.x-X,q.y-Y)<q.r*1.4);if(!q)return;
+@@ -132,9 +132,9 @@
+ function angelTakt(dt){if(!FI)return;if(P.mov||!angelH()||dead||sail()||hyp(P.x-FI.px,P.y-FI.py)>9){FI=null;return}if(FI.k)return drill(dt);FI.t-=dt;if(FI.t<=0){if(FI.b){FI=null;say('Der Fisch ist weg');return}FI.b=1;FI.t=1.15;SND.fx('splash');num(FI.x-4,FI.y-12,'!','#ffcf5a');for(let k=0;k<6;k++)part(FI.x,FI.y,'#cfeef2',35)}}
+ 
+ // ---------- Leuchtturm ----------
+-const TEILE=[['linse','die Linse aus dem Schiffswrack'],['frostk','das Kühlmittel vom Frostkap'],['glutherz','die Brennerdüse des Aschefürsten']];
++const TEILE=[['linse','die Linse aus dem Schiffswrack'],['frostk','das Kühlmittel vom Frostkap'],['glutherz','die Brennerdüse des Brandmeisters']];
+ function turmNutzen(){const t=S.turm=S.turm||{};if(t.an){say('Das Licht brennt. Es weist allen den Weg.');return}let n=0;for(const[k]of TEILE)if(!t[k]&&cnt(k)){take(k,1);t[k]=1;n++;SND.fx('craft')}const f=TEILE.filter(([k])=>!t[k]);if(f.length){say((n?'Eingesetzt. ':'')+'Es fehlt noch '+f.map(q=>q[1]).join(', '));if(!n)SND.fx('no');SAVE.now(S);return}
+-  t.an=1;S.st.licht=1;shake=10;SND.fx('quest');add('leucht',1);UI.dialog('Das Restlicht brennt',`<p>Der Strahl schneidet durch die Nacht, weit über das Meer. Zum ersten Mal antworten andere Lichter.</p><p>Tag ${dayNo()}, ${dur(S.play)} gespielt, ${S.st.kill} Gegner besiegt.</p><p>Du bekommst den <b>Leuchtpanzer</b>. Der Aschefürst kehrt alle drei Tage zurück, und der Bunker wird mit jeder Stufe tiefer.</p>`,[['Weiter']]);quest();SAVE.now(S)}
++  t.an=1;S.st.licht=1;shake=10;SND.fx('quest');add('leucht',1);UI.dialog('Das Restlicht brennt',`<p>Der Strahl schneidet durch die Nacht, weit über das Meer. Zum ersten Mal antworten andere Lichter.</p><p>Tag ${dayNo()}, ${dur(S.play)} gespielt, ${S.st.kill} Gegner besiegt.</p><p>Du bekommst die <b>schwere Schutzweste</b>. Alle drei Tage rückt ein neuer Brandmeister nach, und der Bunker wird mit jeder Stufe tiefer.</p>`,[['Weiter']]);quest();SAVE.now(S)}
+ 
+ // ---------- Darstellung ----------
+ // Bodenart am Bildpunkt, mit derselben Verzerrung wie auf dem gezeichneten Boden
+diff -ruN '--exclude=*.webp' n104/restlicht/js/technik.js n105/restlicht/js/technik.js
+--- n104/restlicht/js/technik.js	2026-12-30 07:07:48.606042353 +0000
++++ n105/restlicht/js/technik.js	2026-12-30 08:58:23.693170920 +0000
+@@ -25,7 +25,7 @@
+   z.poi.push({k:'kraft',x:X,y:Y,r:11,n:'Kraftwerk'})}
+ // Neue Ziele kommen vor dem Meer. Wer schon weiter ist, springt einmal zurück, und Erledigtes wird still übersprungen.
+ // Umbenannte Ziele: Erledigtes und Gewähltes steht mit dem alten Namen im Spielstand
+-const ZNEU={'Besiege die Brutmutter':'Besiege die alte Bärin','Hole den Frostkristall aus der Station':'Hole das Kühlmittel aus der Station'};
++const ZNEU={'Besiege die Brutmutter':'Besiege die alte Bärin','Hole den Frostkristall aus der Station':'Hole das Kühlmittel aus der Station','Besiege den Aschefürsten':'Besiege den Brandmeister'};
+ function zielUmzug(){if(S.zd&&S.zd.some(n=>ZNEU[n]))S.zd=S.zd.map(n=>ZNEU[n]||n);if(ZNEU[S.zw])S.zw=ZNEU[S.zw];if((S.qv||0)>=15)return;if((S.qv||0)<3&&(S.q>12||(S.qv>=1&&S.q>=12))){S.q=12;while(S.q<Q12.length){const[a,b]=Q12[S.q][1]();if(a<b)break;S.q++}}
+   // Erledigtes nach Namen merken, vorn anfangen und still überspringen
+   const alt=(S.qv||0)<4?Q12:S.qv<5?Q13:S.qv<6?Q14:S.qv<7?Q15:S.qv<8?Q16:S.qv<9?Q17:S.qv<10?Q18:S.qv<11?Q19:S.qv<12?Q20:S.qv<13?Q21:S.qv<14?Q22:Q23;if(S.q>6){const z=S.zd=[...new Set([...(S.zd||[]),...alt.slice(0,S.q).map(q=>q[0])])];S.q=0;while(S.q<Q.length){if(!z.includes(Q[S.q][0])){const[a,b]=Q[S.q][1]();if(a<b)break}S.q++}}S.qv=15}
 diff -ruN '--exclude=*.webp' n104/restlicht/style.css n105/restlicht/style.css
 --- n104/restlicht/style.css	2026-12-30 07:40:18.102804378 +0000
 +++ n105/restlicht/style.css	2026-12-30 08:57:01.865997047 +0000
