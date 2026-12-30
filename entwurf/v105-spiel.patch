@@ -132,6 +132,18 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/core.js n105/restlicht/js/core.js
    boss:{n:'Der Wärter',hp:950,dmg:24,sp:34,r:12,atk:1.6,see:400,hv:1,big:1,fo:5,dr:[]},
  };
  ob('bag',{n:'Dein Rucksack',box:'grave',flat:0,lt:[30,'#ffd98a']});
+diff -ruN '--exclude=*.webp' n104/restlicht/js/ego.js n105/restlicht/js/ego.js
+--- n104/restlicht/js/ego.js	2026-12-30 07:40:18.102196218 +0000
++++ n105/restlicht/js/ego.js	2026-12-30 09:27:52.510127729 +0000
+@@ -85,7 +85,7 @@
+   const rinde=M3.rinde||(M3.rinde=stoff(glattT(rindeF(),{wdh:1}))),blatt=(n,F,a)=>M3['s'+n]||(M3['s'+n]=stoff(glattT(a===2?nadelF(F):laubF(F)),{at:.38,ds:1,wind:.018,ab:1.2}));
+   if(id==='oak'){const[a,b]=eiche(v,fern);return[{g:a,s:rinde},{g:b,s:blatt('laub',LAUB,1)}]}if(id==='pine'||id==='eistanne'){const[a,b]=kiefer(v,fern);return[{g:a,s:rinde},{g:b,s:id==='pine'?blatt('nadel',NAD,2):blatt('schnee',['#3d6470','#8fb8c4','#dcecf0','#ffffff'],2)}]}
+   if(id==='dead')return[{g:kahl(v),s:rinde}];if(id==='palme'){const[a,b]=palmeM(v);return[{g:a,s:rinde},{g:b,s:blatt('palm',['#2c6a34','#46923f','#74b84c','#a4d766'],2)}]}
+-  if(id==='bush'){const N=new Netz();krone(N,[[0,.35,0,.5],[.3,.28,.12,.36],[-.28,.3,-.1,.38]],fern?14:40,fern?.4:.27,RNG(v+3));const B=new Netz(),r=RNG(v+8);if(!fern)for(let k=0;k<11;k++){const a=r()*TAU,y=.2+r()*.6,q=.5*Math.sqrt(1-(y-.4)**2);const x=Math.cos(a)*q,z=Math.sin(a)*q;rund(B,x-.034,y-.034,z-.034,x+.034,y+.034,z+.034,.033,null,farb(k%3?'#d8283c':'#a81c30'),3)}return[{g:N.fertig(),s:blatt('laub',LAUB,1)},...(fern?[]:[{g:B.fertig(),s:M3.glatt||(M3.glatt=stoff(null))}])]}
++  if(id==='bush'){const N=new Netz();krone(N,[[0,.35,0,.5],[.3,.28,.12,.36],[-.28,.3,-.1,.38]],fern?14:40,fern?.4:.27,RNG(v+3));const B=new Netz(),r=RNG(v+8);if(!fern)for(let k=0;k<13;k++){const a=r()*TAU,y=.2+r()*.6,q=.5*Math.sqrt(1-(y-.4)**2);for(let n=0;n<3;n++){const h=.017+r()*.006,x=Math.cos(a+n*.07)*q+(r()-.5)*.03,z=Math.sin(a+n*.07)*q+(r()-.5)*.03,w=y-n*.032;rund(B,x-h,w-h,z-h,x+h,w+h,z+h,h*.96,null,farb(['#8e1a2a','#a3283a','#6e1424'][(k+n)%3]),2)}}return[{g:N.fertig(),s:blatt('laub',LAUB,1)},...(fern?[]:[{g:B.fertig(),s:M3.glatt||(M3.glatt=stoff(null))}])]}
+   const FELS={rock:[['#9aa0a8']],ore:[['#7d7d84','#d08a48','#e0a565']],titanerz:[['#6f7c90','#8fe0ff','#c8f2ff'],.5,.8],obsid:[['#2a2036','#6a3fb0','#3b2c52'],.5,.8],eisblock:[['#a9dcec','#e6f8ff','#c8ecf7']],meteor:[['#3a4152','#7fc4ff','#4d5870'],.8,.6],hstal:[['#5d5868'],.24,.9],pebble:[['#9298a0'],.2,.16]}[id];
+   if(FELS)return[{g:felsM(v,FELS[0].map(farb),FELS[1]||.62,FELS[2]||.62),s:M3.fels||(M3.fels=stoff(glattT(felsF(),{wdh:1})))}];
+   const V=SP[o.offen&&!SP[id]?o.offen:id];if(!V||!V.length)return null;const bi=V[Math.min(v,V.length-1)],c=o.wall||o.flat?sauber(bi):ohneRand(bi),st=(q={})=>stoff(glattT(feinB(c,.16,q.al)),{at:.5,...q});
 diff -ruN '--exclude=*.webp' n104/restlicht/js/endg.js n105/restlicht/js/endg.js
 --- n104/restlicht/js/endg.js	2026-12-30 07:07:48.605384332 +0000
 +++ n105/restlicht/js/endg.js	2026-12-30 08:58:23.670926341 +0000
@@ -310,6 +322,17 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/leben.js n105/restlicht/js/leben.
  
  // ---------- Wand vor mir verstärken ----------
  const HOEHER={wall1:'wall2',wall2:'wall3'};
+diff -ruN '--exclude=*.webp' n104/restlicht/js/moebel.js n105/restlicht/js/moebel.js
+--- n104/restlicht/js/moebel.js	2026-12-30 07:07:48.605824679 +0000
++++ n105/restlicht/js/moebel.js	2026-12-30 09:27:45.943207347 +0000
+@@ -63,5 +63,6 @@
+ drop:o=>{o.m(-.55,.04,-.45,.55,.8,.45,'#b8452f',.04,3);for(const x of[-.3,.3])o.m(x-.05,.02,-.47,x+.05,.83,.47,'#e8e2d2',.01);for(const s of[-1,1])o.m(s*.56-.02,.0,-.46,s*.56+.02,.84,.46,'#7d868e',.01);o.m(-.14,.35,.45,.14,.55,.475,'#f4f0e4',.004)},
+ twig:o=>{for(const[a,b,c,d]of[[-.3,-.1,.28,.08],[-.16,.16,.2,-.18],[.02,-.02,.2,.2],[-.1,.02,-.24,.22]])o.r([a,.03,b],[c,.06,d],.022,.012,'#7a5534',6,o.A)},
+ pebble:o=>{for(const[x,z,q,h]of[[-.14,.02,.12,.14],[.1,-.08,.1,.12],[.08,.14,.07,.08],[-.02,-.18,.06,.07]])o.m(x-q,-.02,z-q*.8,x+q,h,z+q*.8,q>.1?'#9aa0a8':'#7f858d',q*.75,3)},
+-shroom:o=>{for(const[x,z,h,q]of[[-.1,.02,.2,.11],[.12,-.06,.15,.085],[.05,.15,.1,.06]]){o.r([x,0,z],[x,h,z],q*.32,q*.26,'#efe4cc',8);o.r([x,h-.01,z],[x,h+q*.35,z],q,q*.82,'#b8402e',12);o.r([x,h+q*.35,z],[x,h+q*.62,z],q*.82,q*.25,'#c84a36',12);for(let i=0;i<5;i++){const a=i*1.3;o.m(x+Math.cos(a)*q*.62-.014,h+q*.38,z+Math.sin(a)*q*.62-.014,x+Math.cos(a)*q*.62+.014,h+q*.5,z+Math.sin(a)*q*.62+.014,'#fbf5e6',.01)}}}
++shroom:o=>{for(const[x,z,h,q,c]of[[-.1,.02,.13,.085,0],[.09,-.06,.1,.07,1],[.04,.13,.06,.045,0],[-.03,-.14,.045,.034,1]]){const K=[['#6d4528','#7f5432','#8a5e3a'],['#7c5230','#8f6540','#99704a']][c],P=[[.93,0],[1,.16],[.93,.4],[.7,.62],[.36,.75],[.06,.79]];o.r([x,0,z],[x,h*.45,z],q*.56,q*.44,'#d9ccb0',12);o.r([x,h*.45,z],[x,h+.01,z],q*.44,q*.36,'#e4d9c0',12);o.r([x,h-.012,z],[x,h,z],q*.4,q*.93,'#c9b78c',18);
++  for(let i=0;i<5;i++)o.r([x,h+P[i][1]*q,z],[x,h+P[i+1][1]*q,z],q*P[i][0],q*P[i+1][0],K[Math.min(2,i>>1)],18)}}
+ });delete MOEBB.koffer;
 diff -ruN '--exclude=*.webp' n104/restlicht/js/rohstoffe.js n105/restlicht/js/rohstoffe.js
 --- n104/restlicht/js/rohstoffe.js	1970-01-01 00:00:00.000000000 +0000
 +++ n105/restlicht/js/rohstoffe.js	2026-12-30 09:19:41.890189066 +0000
