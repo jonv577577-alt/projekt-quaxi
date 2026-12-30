@@ -25,7 +25,7 @@ function nachbau(){if(S.wo||!S.over||S.over.kw)return;const z=S.over,W=z.w,r=RNG
   z.poi.push({k:'kraft',x:X,y:Y,r:11,n:'Kraftwerk'})}
 // Neue Ziele kommen vor dem Meer. Wer schon weiter ist, springt einmal zurück, und Erledigtes wird still übersprungen.
 // Umbenannte Ziele: Erledigtes und Gewähltes steht mit dem alten Namen im Spielstand
-const ZNEU={'Besiege die Brutmutter':'Besiege die alte Bärin','Hole den Frostkristall aus der Station':'Hole das Kühlmittel aus der Station'};
+const ZNEU={'Besiege die Brutmutter':'Besiege die alte Bärin','Hole den Frostkristall aus der Station':'Hole das Kühlmittel aus der Station','Besiege den Aschefürsten':'Besiege den Brandmeister'};
 function zielUmzug(){if(S.zd&&S.zd.some(n=>ZNEU[n]))S.zd=S.zd.map(n=>ZNEU[n]||n);if(ZNEU[S.zw])S.zw=ZNEU[S.zw];if((S.qv||0)>=15)return;if((S.qv||0)<3&&(S.q>12||(S.qv>=1&&S.q>=12))){S.q=12;while(S.q<Q12.length){const[a,b]=Q12[S.q][1]();if(a<b)break;S.q++}}
   // Erledigtes nach Namen merken, vorn anfangen und still überspringen
   const alt=(S.qv||0)<4?Q12:S.qv<5?Q13:S.qv<6?Q14:S.qv<7?Q15:S.qv<8?Q16:S.qv<9?Q17:S.qv<10?Q18:S.qv<11?Q19:S.qv<12?Q20:S.qv<13?Q21:S.qv<14?Q22:Q23;if(S.q>6){const z=S.zd=[...new Set([...(S.zd||[]),...alt.slice(0,S.q).map(q=>q[0])])];S.q=0;while(S.q<Q.length){if(!z.includes(Q[S.q][0])){const[a,b]=Q[S.q][1]();if(a<b)break}S.q++}}S.qv=15}
@@ -52,8 +52,8 @@ function erforsche(r){return techLern(r.o)}
 
 // ---------- Verwerter ----------
 const KEINWERT=['brocken','fackel','axt','hacke','keule','speer'];
-function wert(id){if(KEINWERT.includes(id))return{schrott:1};const r=REC.find(r=>r.o===id),w={};if(r){for(const k in r.c)if(['schrott','metall','titan','leder','stoff','obsidian'].includes(k)){const n=Math.floor(r.c[k]*.6);if(n)w[k]=n}}else{const s=I[id].r||0;w.schrott=8+s*8;if(s>1)w.metall=s*3;if(s&&I[id].k==='gun')w.teile=s}if(!Object.keys(w).length)w.schrott=2;return w}
-const verwertbar=()=>P.inv.map((e,s)=>({e,s})).filter(({e})=>e&&['wep','gun','tool','arm','kl'].includes(I[e.i].k));
+function wert(id){if(KEINWERT.includes(id))return{schrott:1};const r=REC.find(r=>r.o===id),w={};if(r){for(const k in r.c)if(['schrott','metall','titan','leder','stoff','obsidian'].includes(k)){const n=Math.floor(r.c[k]*.4);if(n)w[k]=n}}else{const s=I[id].r||0;w.schrott=8+s*8;if(s>1)w.metall=s*3;if(s&&I[id].k==='gun')w.teile=s}if(!Object.keys(w).length)w.schrott=2;return w}
+let verwertbar=()=>P.inv.map((e,s)=>({e,s})).filter(({e})=>e&&['wep','gun','tool','arm','kl'].includes(I[e.i].k));
 function verwHTML(){const l=verwertbar();return UI.head('Verwerter')+'<div class="list"><p>Zerlegt Waffen, Werkzeug und Rüstung in Rohstoffe.</p>'+(l.length?l.map(({e,s})=>`<button class="rec" data-a="verw:${s}" style="--r:${RAR[I[e.i].r||0]}">${pic(e.i,'l')}<span><b>${I[e.i].n}</b><small>Zerlegen gibt:</small></span><span class="cost">${Object.entries(wert(e.i)).map(([k,n])=>`<em>${pic(k)}${n}</em>`).join('')}</span></button>`).join(''):'<p>Du hast nichts zum Zerlegen dabei.</p>')+'</div>'}
 function verwerte(s){const e=P.inv[s];if(!e||!['wep','gun','tool','arm','kl'].includes(I[e.i].k))return;const w=wert(e.i);if(--e.q<=0)P.inv[s]=null;for(const k in w)add(k,w[k]);SND.fx('metal');UI.toast(I[e.i].n+' zerlegt');SAVE.now(S)}
 

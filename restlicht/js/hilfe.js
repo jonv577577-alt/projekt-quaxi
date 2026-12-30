@@ -21,7 +21,7 @@ function waffenReihe(){const g=[];for(let s=0;s<P.inv.length;s++)if(wwGut(P.inv[
 function waffeNext(){if(!P||dead||UI.p||build||faehrt())return-1;const r=waffenReihe();if(!r.length)return-1;const k=r.indexOf(P.sel);return k<0?r[0]:r.length>1?r[(k+1)%r.length]:-1}
 function waffeWechsel(){const s=waffeNext();if(s<0)return;const i=P.inv[s].i;useItem(s);P.cd=Math.max(P.cd,.12);SND.fx('ui');num(P.x,P.y-28,I[i].n,'#ffe9b8');wwKey='';UI.dirty=1}
 // Magazin leer: sofort zur nächsten Schusswaffe, sonst zur Nahkampfwaffe
-function waffeLeer(am){if(cnt(am)>0)return;const r=waffenReihe(),g=r.find(s=>I[P.inv[s].i].k==='gun')??r.find(s=>I[P.inv[s].i].k!=='wurf');num(P.x,P.y-28,am==='pfeil'?'Keine Pfeile!':am==='granate'?'Keine Granaten!':'Keine Kugeln!','#ff9a7a');SND.fx('no');if(g!=null&&g!==P.sel)useItem(g);wwKey='';UI.dirty=1}
+function waffeLeer(am){if(cnt(am)>0)return;const r=waffenReihe(),g=r.find(s=>I[P.inv[s].i].k==='gun')??r.find(s=>I[P.inv[s].i].k!=='wurf');num(P.x,P.y-28,am==='pfeil'?'Keine Pfeile!':am==='granate'?'Keine Granaten!':'Keine Kugeln!','#ff9a7a');SND.fx('no');wwKey='';UI.dirty=1}
 function waffeKnopf(){const s=waffeNext(),e=P.inv[P.sel],wf=e&&I[e.i].k==='wurf',w=wf?null:weapon(),jetzt=wf?e.i:w.id&&I[w.id]?w.id:'',n=s<0?'':P.inv[s].i,k=jetzt+'|'+n;if(k===wwKey)return;wwKey=k;const b=$('wwx');b.hidden=!n;if(n){b.innerHTML=pic(n,'l');b.setAttribute('aria-label','Wechseln zu '+I[n].n)}const a=$('aw');a.hidden=!jetzt;$('act').classList.toggle('mw',!!jetzt);if(jetzt){const t=document.createElement('p');t.innerHTML=pic(jetzt);const n=t.firstChild;a.className=n.className;a.style.cssText=n.style.cssText}}
 
 // Ruhigere Welt, also weniger Kugeln in den Kisten: jeder Schuss soll zählen. Festungen und Panzer bleiben, wie sie sind.

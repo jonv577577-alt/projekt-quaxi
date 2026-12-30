@@ -13,7 +13,7 @@ function krankWerden(w){if(!(P.krank>0))say(w+' hat dich krank gemacht. Tee oder
 // Was ein Gegenstand außer Essen und Leben noch bewirkt
 function wirkung(id){const d=I[id];if(d.k!=='eat')return;mittel(id);if(d.bein||id==='medkit'&&P.bein)schienen();if(d.jod){P.rad=Math.max(0,(P.rad||0)-60);say('Die Strahlung lässt nach')}if((d.stop||d.h>=20)&&P.blut>0){P.blut=0;say('Die Blutung ist gestillt')}if(d.kur&&P.krank>0){P.krank=0;say('Du bist wieder gesund')}if(d.roh&&Math.random()<d.roh)krankWerden(d.f?'Das rohe Essen':'Das ungekochte Wasser')}
 const brauchtHilfe=d=>(d.h>0&&P.blut>0)||(d.kur&&P.krank>0)||(d.kur&&P.bein);
-function verletzt(d,src){if(/Brecher|Yeti|Koloss|fürst|Wärter/.test(src||''))beinBruch(.13);if(d>=6&&!(P.blut>0)&&/^ein /.test(src||'')&&Math.random()<.2){P.blut=26;say('Du blutest! Ein Verband stoppt es.');UI.dirty=1}}
+function verletzt(d,src){if(/Brecher|Yeti|Koloss|fürst|Brandmeister|Wärter/.test(src||''))beinBruch(.13);if(d>=6&&!(P.blut>0)&&/^ein /.test(src||'')&&Math.random()<.2){P.blut=26;say('Du blutest! Ein Verband stoppt es.');UI.dirty=1}}
 let kT=0,wT=0;
 function koerper(dt){kT+=dt;if(P.blut>0){P.blut-=dt;P.hp-=.75*dt;if(Math.random()<dt*3)part(P.x+Math.random()*6-3,P.y,'#a8342e',8,1.2);UI.bars=1;if(P.hp<=0){P.blut=0;die('Verblutet');return}if(P.blut<=0)UI.dirty=1}
   if(P.krank>0){P.krank-=dt;P.food=Math.max(0,P.food-.13*dt);P.water=Math.max(0,P.water-.22*dt);if(Math.random()<dt*1.5)part(P.x,P.y-16,'#9ccf5a',10,.8);if(P.krank<=0)say('Dir geht es wieder besser')}
@@ -24,7 +24,7 @@ const FAE={kraft:['Kraft','8 % mehr Schaden'],zaeh:['Zäh','5 % weniger Schaden'
 const fae=k=>(S.sk&&S.sk[k])||0,xpNoetig=()=>30+(S.stufe||0)*30;
 function xp(n){if(S.tp)return;n=Math.max(1,Math.round(n*weltMod().xp));if(ausK())n=Math.ceil(n*1.25);if(anh('xp'))n=Math.ceil(n*1.2);if(mahl('xp'))n=Math.ceil(n*(1+.25*mahl('xp')));S.xp=(S.xp||0)+n;while(S.xp>=xpNoetig()&&(S.stufe||0)<25){S.xp-=xpNoetig();S.stufe=(S.stufe||0)+1;S.pkt=(S.pkt||0)+1;SND.fx('quest');UI.big('Stufe '+S.stufe,TALENT[S.stufe]?'Ein Talent wartet im Rucksack':'Im Rucksack wartet ein Fähigkeitspunkt');UI.dirty=1}}
 function lerne(k){if(!(S.pkt>0)||!FAE[k]||fae(k)>=5)return;S.pkt--;(S.sk=S.sk||{})[k]=fae(k)+1;SND.fx('quest');SAVE.now(S)}
-function faeHTML(){const m=xpNoetig();return`${talOffen()?talHTML():''}<h3>Stufe ${S.stufe||0}${S.pkt>0?` · ${S.pkt} ${S.pkt>1?'Punkte':'Punkt'} frei`:''}</h3><div class="bar x"><u style="width:${Math.min(100,(S.xp||0)/m*100)}%"></u></div><div class="fae">${Object.entries(FAE).map(([k,[n,t]])=>`<button data-a="fae:${k}" ${S.pkt>0&&fae(k)<5?'':'disabled'}><b>${n} ${fae(k)}/5</b><small>${t}</small></button>`).join('')}</div>${talOffen()?'':talHTML()}`}
+function faeHTML(){const m=xpNoetig();return`${talOffen()?talHTML():''}<h3>Stufe ${S.stufe||0}${S.pkt>0?` · ${S.pkt} ${S.pkt>1?'Punkte':'Punkt'} frei`:''}</h3><div class="bar x"><u style="width:${Math.min(100,(S.xp||0)/m*100)}%"></u></div><div class="fae">${Object.entries(FAE).map(([k,[n,t]])=>`<button data-a="fae:${k}" ${S.pkt>0&&fae(k)<5?'':'disabled'}><b>${n}</b><span class="pkt5" aria-label="${fae(k)} von 5">${[1,2,3,4,5].map(q=>`<i${q<=fae(k)?' class="an"':''}></i>`).join('')}</span><small>${t}</small></button>`).join('')}</div>${talOffen()?'':talHTML()}`}
 
 // ---------- Wand vor mir verstärken ----------
 const HOEHER={wall1:'wall2',wall2:'wall3'};

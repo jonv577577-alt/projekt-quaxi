@@ -1,6 +1,6 @@
 // Restlicht: Vorrat. Baut Modelle und Figuren aus der Umgebung, bevor sie ins Bild kommen, und übersetzt Grafikprogramme schon beim Laden.
 'use strict';
-const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker stollen minzp sandbag crate chest mil rock.0 rock.1 ore.0 pebble bush.0 bush.1 barrel tonne bench stamm.0 stamm.1 treibh brunnen'.split(' '),
+const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker stollen minzp sandbag crate chest mil rock.0 rock.1 ore.0 ore.2 ore.4 pebble bush.0 bush.1 barrel tonne bench stamm.0 stamm.1 treibh brunnen'.split(' '),
   leute:['schlurf','renner','zarbeiter','pluend','schuetze'],bek:new WeakSet(),bild:new WeakSet(),stoffe:[],bilder:[],n:0,
   // Neue Stoffe merken: ihr Programm und ihr Bild kommen einzeln dran, nicht beim ersten Anblick
   merk(m){for(const s of[].concat(m.material)){if(!s||this.bek.has(s))continue;this.bek.add(s);this.stoffe.push(m);const t=s.map;if(t&&!this.bild.has(t)){this.bild.add(t);if(t.image)this.bilder.push(t)}}},

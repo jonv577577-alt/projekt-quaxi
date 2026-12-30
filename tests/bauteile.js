@@ -10,7 +10,7 @@ const R=await p.evaluate(()=>{$('vor').hidden=true;spawner=()=>{};const o=[],t=(
   P.x=X*T+8;SPR.h=0;lauf(120);const durch=P.x>(X+4)*T;t('  '+(id==='rahmen'?'man geht hindurch':'man kommt nicht durch'),durch===(id==='rahmen'),(P.x/T-X).toFixed(1));
   // Schuss durch das Bauteil
   feld();for(let y=-4;y<5;y++)if(y)setObj(idx(X+3,Y+y),'wall2');setObj(W(),id);SH.length=0;E.length=0;P.inv[0]={i:'karab',q:1,m:30};P.sel=0;SH.push({x:X*T+8,y:Y*T+2,vx:900,vy:0,l:.2,dmg:5,me:1,z:0});let mx=0;paused=false;for(let k=0;k<30&&SH.length;k++){update(1/60);for(const s of SH)mx=Math.max(mx,s.x)}paused=true;const off=mx>(X+4)*T,soll=['rahmen','gittw','gittf','fscha'].includes(id);t('  Kugel '+(soll?'fliegt durch':'bleibt stecken'),off===soll,(mx/T-X).toFixed(1))}
- let g=reihe('rahmen');P.x=(X+1)*T+8;for(const id of['gtor','btuer','gittw','glasw']){setObj(W(),'rahmen');g=setz(id,X+3,Y);t('in den Rahmen: '+id,g.ok&&O[Z.o[W()]].id===id,g.why||g.t)}
+ let g=reihe('rahmen');P.x=(X+1)*T+8;add('zahnr',1,1);for(const id of['gtor','btuer','gittw','glasw']){setObj(W(),'rahmen');g=setz(id,X+3,Y);t('in den Rahmen: '+id,g.ok&&O[Z.o[W()]].id===id,g.why||g.t)}
  for(const id of['gittf','fscha','flade']){setObj(W(),'fenster');g=setz(id,X+3,Y);t('ins Fenster: '+id,g.ok&&O[Z.o[W()]].id===id,g.why||g.t)}
  P.x=(X+2)*T;P.y=Y*T+8;Z.hp[W()]=200;const k0=context();t('Knopf für die Läden',k0&&k0.au==='laden'&&/auf/.test(k0.t),k0);autoTun('laden');t('  offen',O[Z.o[W()]].id==='fladeo'&&Z.hp[W()]===200);autoTun('laden');t('  wieder zu',O[Z.o[W()]].id==='flade');
  S=unpackState(SAVE.rec(S));play();paused=true;t('gespeichert und geladen',O[Z.o[W()]].id==='flade');P.x=(X+1)*T+8;g=setz('x',X+3,Y);t('abreißen gibt Holz zurück',g.ok&&!Z.o[W()]);

@@ -31,7 +31,7 @@ let HAMM=null;
 function hammer(){if(HAMM)return HAMM;const c=cv(16,16);line(c,3,12,10,5,'#8a5a35',2);line(c,3,12,9,6,'#b07a48');for(let i=0;i<7;i++){c.x.fillStyle=i<2?'#d9e0e4':i<5?'#9aa5ad':'#66717a';c.x.fillRect(8+i,1+i,3,3)}return HAMM=outline(c)}
 function faust(X,x,y){X.fillStyle=OUT;X.fillRect(x-2,y-2,5,5);X.fillStyle=HAUT;X.fillRect(x-1,y-1,3,3);X.fillStyle=HAUTD;X.fillRect(x-1,y+1,3,1)}
 // Werkzeug am Griff gehalten: gx/gy Faust, an Richtung, in die der Kopf zeigt
-function amGriff(X,im,gx,gy,an,li){X.save();X.translate(gx,gy);X.rotate(an);if(li)X.scale(1,-1);X.rotate(Math.PI/4);X.drawImage(im,-4,-12,16,16);X.restore();faust(X,gx,gy)}
+function amGriff(X,im,gx,gy,an,li){if(!im)return faust(X,gx,gy);X.save();X.translate(gx,gy);X.rotate(an);if(li)X.scale(1,-1);X.rotate(Math.PI/4);X.drawImage(im,-4,-12,16,16);X.restore();faust(X,gx,gy)}
 const sanft=q=>{q=clamp(q,0,1);return q*q*(3-2*q)};
 // Bogen von oben (über dem Kopf) nach unten zum Ziel
 function schwung(){const d=P.dir;return d===3?[-.62,-2.82]:d===2?[-2.52,-.32]:d===1?[-.2,-1.75]:[-1.35,1.15]}

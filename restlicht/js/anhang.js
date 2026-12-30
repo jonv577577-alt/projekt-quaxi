@@ -8,7 +8,7 @@ Object.assign(I,{
  wolfk:{n:'Wolfszahnkette',r:1,k:'kl',sl:'hals',anh:'kraft',fb:'#f0e6d0',d:'Hals. 10 % mehr Schaden.'},
  baerk:{n:'Bärenkralle am Band',r:2,k:'kl',sl:'hals',anh:'zaeh',fb:'#c9a078',d:'Hals. 8 % weniger Schaden.'},
  goldk:{n:'Goldene Münze',r:2,k:'kl',sl:'hals',anh:'samm',fb:'#ffcf5a',d:'Hals. 20 % mehr Rohstoffe beim Abbauen und Sammeln.'},
- mondk:{n:'Mondstein',r:3,k:'kl',sl:'hals',anh:'heil',fb:'#9fb8ff',d:'Hals. Heilt dich langsam, solange du nicht hungerst oder dürstest.'},
+ mondk:{n:'Silberanhänger',r:3,k:'kl',sl:'hals',anh:'heil',fb:'#9fb8ff',d:'Hals. Heilt dich langsam, solange du nicht hungerst oder dürstest.'},
  windk:{n:'Windstein',r:3,k:'kl',sl:'hals',anh:'wind',fb:'#8ff0d8',d:'Hals. 7 % schneller laufen.'}});
 REC.push({o:'wolfk',c:{zahn:3,leder:2},s:1},{o:'perlk',c:{perle:3,leder:2},s:1},{o:'baerk',c:{kralle:2,leder:3},s:1},{o:'goldk',c:{gold:6,leder:2},s:1},{o:'mondk',c:{mondb:5,kristall:3,gold:2},s:3},{o:'windk',c:{titan:4,kristall:4,leder:2},s:3});
 Object.assign(ROHW,{zahn:6,kralle:22});

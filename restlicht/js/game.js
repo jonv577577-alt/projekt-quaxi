@@ -58,8 +58,13 @@ function useItem(s){const e=P.inv[s];if(!e)return;const d=I[e.i];
   UI.dirty=1}
 const best=f=>{let b=null;for(const e of P.inv)if(e&&f(I[e.i])){const w=waffe(e.i);if(!b||w.dmg*(w.pw||1)>b.dmg*(b.pw||1))b=w,b.id=e.i}return b};
 const FIST={n:'Faust',dmg:5,cd:.42,rg:18,kb:60,pw:1};
-function weapon(){const e=P.inv[P.sel],d=e&&I[e.i];if(d&&(d.k==='wep'||d.k==='tool'||d.k==='gun')){d.id=e.i;if(d.k!=='gun'||cnt(d.am)>0){const w=waffe(e.i);w.id=e.i;return w}}return best(d=>d.k==='wep'||d.k==='tool')||FIST}
-const toolFor=t=>best(d=>d.k==='tool'&&d.tool===t)||best(d=>d.tool==='beide');
+function weapon(){const e=P.inv[P.sel],d=e&&I[e.i];if(d&&(d.k==='wep'||d.k==='tool'||d.k==='gun')){d.id=e.i;const w=waffe(e.i);w.id=e.i;return w}return FIST}
+// Geschlagen wird immer nur mit dem, was man in der Hand hält. Nichts wechselt von selbst.
+const toolFor=t=>{const w=weapon();return w.k==='tool'&&(w.tool===t||w.tool==='beide')?w:null};
+const handDa=()=>{const e=P.inv[P.sel];return e&&IC[e.i]&&['wep','tool','gun','eat','mat','wurf'].includes(I[e.i].k)?e.i:null};
+let handHin=0;function handTool(t){const g=toolFor(t);if(g)return g;const w=weapon(),h=P.inv.find(e=>e&&I[e.i].k==='tool'&&(I[e.i].tool===t||I[e.i].tool==='beide'));
+  if(S.play>handHin||S.play<handHin-9){handHin=S.play+6;say(h?'Nimm '+I[h.i].n+' in die Hand':t==='axe'?'Dafür brauchst du eine Axt in der Hand':'Dafür brauchst du eine Hacke in der Hand')}
+  return w.id&&w.k!=='gun'?{...w,cd:Math.max(.5,w.cd),pw:w.k==='tool'?w.pw*.3:.5}:{id:handDa(),cd:.5,pw:.4}}
 // Wie am ersten Tag: Wer gar kein Werkzeug hat, hebt einen Felsbrocken auf
 function brockenGeben(){if(S.tp||P.inv.some(e=>e&&e.i!=='fackel'&&(I[e.i].k==='tool'||I[e.i].k==='wep')))return;const f=P.inv.findIndex(e=>!e);if(f>=0){P.inv[f]={i:'brocken',q:1};if(!P.inv[P.sel])P.sel=Math.min(f,4);if(!cnt('fackel'))add('fackel',1,1);UI.dirty=1}}
 
@@ -106,15 +111,15 @@ function face(dx,dy){P.ang=Math.atan2(dy,dx);P.dir=Math.abs(dx)>Math.abs(dy)*.9?
 // Von oben schießt man auch auf Gegner weiter unten
 function nearestMob(r,see){let b=null,d=r;for(const e of E){if(e.hp<=0||e.z>S.fz||(!see&&e.z!==S.fz))continue;const q=hyp(e.x-P.x,e.y-P.y)-e.m.r;if(q<d&&(!see||(e.z<S.fz?frei(P.x,P.y-4,e.x,e.y-4):los(P.x,P.y-4,e.x,e.y-4)))){d=q;b=e}}return b}
 function harvestTarget(){let b=-1,bd=30;const X=tx(P.x),Y=tx(P.y);for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){const o=objAt(x,y);if(!o||!o.dr||o.st)continue;const dx=x*T+8-P.x,dy=y*T+8-P.y,d=hyp(dx,dy)-(Math.cos(Math.atan2(dy,dx)-(P.ang||0))*5);if(d<bd){bd=d;b=idx(x,y)}}return b}
-function act(){if(P.cd>0||P.roll>0)return;BEW=null;if(faehrt()&&weapon().k!=='gun'&&!wurfDa()){P.cd=.6;return hupen()}{const wf=wurfDa();if(wf&&werfen(wf))return}const w=weapon();
+function act(){if(P.cd>0||P.roll>0)return;BEW=null;if(faehrt()&&weapon().k!=='gun'&&!wurfDa()){P.cd=.6;return hupen()}{const wf=wurfDa();if(wf&&werfen(wf))return}const w=weapon();if(w.k==='gun'&&cnt(w.am)<=0){P.cd=.45;SND.fx('no');num(P.x,P.y-28,w.am==='pfeil'?'Keine Pfeile!':w.am==='granate'?'Keine Granaten!':'Keine Kugeln!','#ff9a7a');return}
   if(w.k==='gun'&&!laedt(w)){const e=nearestMob(w.rg,1);if(e&&w.gr)return rohr(w,e);if(e){const kr=zielSchuss(e);schussAb(w);const a=Math.atan2(e.y-6-(P.y-6),e.x-P.x);face(Math.cos(a),Math.sin(a));P.ang=a;take(w.am,1);P.cd=w.cd*.9**runeN('hast');P.sw=.16;P.shot=1;const n=w.pel||1;for(let i=0;i<n;i++){const b=a+(n>1?(i-(n-1)/2)*.11:(Math.random()-.5)*(w.spr||.05)*(P.mov?1.4:kr?.2:1)*(P.du?.6:1));SH.push({z:S.fz,hi:e.z<S.fz?1:0,dz:S.fz-e.z,l0:w.rg/w.sp*1.3,pi:w.pierce,x:P.x+Math.cos(a)*9,y:P.y-6+Math.sin(a)*9,vx:Math.cos(b)*w.sp,vy:Math.sin(b)*w.sp,d:w.dmg*adrK()*mahlS()*talFern()*(1+.08*fae('kraft')),l:w.rg/w.sp*1.3,me:1,kr,ar:w.am==='pfeil'})}SND.fx(w.am==='pfeil'?'bow':w.leise?'leise':'shot');if(w.am==='kugel'||w.xpl){schussRauch(a,w);LTS.push({x:P.x+Math.cos(a)*14,y:P.y-6+Math.sin(a)*14,r:95,l:.07,c:'#ffd98a'});shake=Math.max(shake,3);if(!EGO.on)FX.push({x:P.x+Math.cos(a)*14,y:P.y-6+Math.sin(a)*14,vx:0,vy:0,c:'#ffe08a',l:.06,z:6});for(const m of E)if(m.st==='idle'&&hyp(m.x-P.x,m.y-P.y)<(w.leise?55:230))m.st='chase'}waffeLeer(w.am);magNach(w);UI.dirty=1;return}}
-  const mw=w.k==='gun'?best(d=>d.k==='wep'||d.k==='tool')||FIST:w,near=nearestMob(mw.rg+16);
-  if(near){const a=Math.atan2(near.y-P.y,near.x-P.x),C=kombo(mw);face(Math.cos(a),Math.sin(a));P.ang=a;P.cd=mw.cd*C.cd*.9**runeN('hast');P.sw=P.sw0=Math.min(.24,mw.cd*.6)*(C.n===3?1.25:1);P.shot=0;P.held=mw.id;SND.fx('swing');P.kx+=Math.cos(a)*50;P.ky+=Math.sin(a)*50;
+  const mw=w.k==='gun'?{...FIST,id:w.id}:w,near=nearestMob(mw.rg+16);
+  if(near){const a=Math.atan2(near.y-P.y,near.x-P.x),C=kombo(mw);face(Math.cos(a),Math.sin(a));P.ang=a;P.cd=mw.cd*C.cd*.9**runeN('hast');P.sw=P.sw0=Math.min(.24,mw.cd*.6)*(C.n===3?1.25:1);P.shot=0;P.held=mw.id||handDa();SND.fx('swing');P.kx+=Math.cos(a)*50;P.ky+=Math.sin(a)*50;
     for(const e of E){if(e.hp<=0||e.z!==S.fz)continue;const dx=e.x-P.x,dy=e.y-P.y,d=hyp(dx,dy)-e.m.r;if(d>mw.rg+8)continue;let q=Math.abs(((Math.atan2(dy,dx)-a+Math.PI*3)%TAU)-Math.PI);if(q>(mw.stab?.5:1.15)*C.br&&d>8)continue;if(mw.leech&&!e.m.prey)P.hp=Math.min(100,P.hp+mw.leech),UI.bars=1;nahTreffer(e,mw.dmg*ueberK(e)*adrK()*mahlS()*(1+.08*fae('kraft'))*talNah(),Math.cos(a)*(mw.kb||80),Math.sin(a)*(mw.kb||80),mw.burn,C)}return}
   if(w.k==='gun'&&NLAD&&nearestMob(w.rg,1))return;
   KOM.n=0;const i=harvestTarget();
-  if(i>=0){const o=O[Z.o[i]],X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+8,t=o.tl&&toolFor(o.tl);face(X-P.x,Y-P.y);P.cd=o.pk?.22:t?t.cd:.46;P.sw=P.sw0=.2;P.shot=0;P.held=t?t.id:null;bewHack(o,t,X,Y);hiebAb(i,o,t?t.pw*(1+.5*mahl('abbau')):1,X,Y);return}
-  P.cd=mw.cd;P.sw=P.sw0=.2;P.shot=0;P.held=mw.id;SND.fx('swing')}
+  if(i>=0){const o=O[Z.o[i]],X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+8,t=o.tl&&!o.pk&&handTool(o.tl);face(X-P.x,Y-P.y);P.cd=o.pk?.22:t?t.cd:.46;P.sw=P.sw0=.2;P.shot=0;P.held=t?t.id:handDa();bewHack(o,t,X,Y);hiebAb(i,o,t?t.pw*(1+.5*mahl('abbau')):1,X,Y);return}
+  P.cd=mw.cd;P.sw=P.sw0=.2;P.shot=0;P.held=mw.id||handDa();SND.fx('swing')}
 const WOB={};
 let hiebAb=(...a)=>hitObj(...a);
 function hitObj(i,o,pw,X,Y){const h=(Z.hp[i]??o.hp)-pw;WOB[i]=.25;hiebStaub(o,X,Y);const wood=o.tl==='axe',met=['car','barrel','ore','server'].includes(o.id);
@@ -230,7 +235,7 @@ Q.splice(12,0,
   ['Hole das Kühlmittel aus der Station',()=>teil('frostk'),'Er liegt in der Kühlkammer','frost'],
   ['Stelle eine Titanhacke her',()=>[M('thacke'),1],'Titanerz braucht eine Metallhacke','frost'],
   ['Erreiche das Aschehorn',()=>insel('vulkan'),'Tritt nicht in die Lava','vulkan'],
-  ['Besiege den Aschefürsten',()=>[S.st.fuerst||0,1],'Er wartet mitten im Krater','vulkan'],
+  ['Besiege den Brandmeister',()=>[S.st.fuerst||0,1],'Er wartet mitten im Krater','vulkan'],
   ['Entzünde den Leuchtturm',()=>[S.st.licht||0,1],'Setze Linse, Kühlmittel und Brennerdüse ein','turm']);
 Q.push(['Sichere eine Tür mit einem Schloss',()=>[S.st.lock||0,1],'Stell dich an deine Tür und tippe auf „Schloss“']);
 Q.push(['Wehre einen Überfall ab',()=>[S.st.raz||0,1],'Plünderer kommen, wenn deine Basis groß genug ist']);
@@ -390,7 +395,7 @@ function kolossTot(e){S.st.kol=(S.st.kol||0)+1;S.kolN=nightNo();shake=14;SND.fx(
   const r=Math.random();drop('schrott',18+Math.floor(Math.random()*12),e.x,e.y);drop('kugel',20,e.x,e.y);drop('medkit',1,e.x,e.y);drop(!S.st.blut?(S.st.blut=1,'blutaxt'):r<.3?'blutaxt':r<.5?'gewehr':r<.7?'mp':r<.85?'donner':'waechter',1,e.x,e.y);SAVE.now(S)}
 function trample(e){if(!REN.spar)for(const d of[-1,1])wolke(e.x+d*12,e.y+4,'#a89a7c',{vx:d*18,g:.7,l:.5,a:.5});const X=tx(e.x),Y=tx(e.y);for(let y=Y-1;y<=Y+1;y++)for(let x=X-1;x<=X+1;x++){const o=objAt(x,y);if(!o||o.st||!o.dr||!o.so)continue;if(hyp(x*T+8-e.x,y*T+8-e.y)>19)continue;const i=idx(x,y);fell(i,o,e.x);delete Z.hp[i];Z.gone.push([i,o.id,+(S.t+(o.re||2)).toFixed(2)]);setObj(i,0);burst(x*T+8,y*T+4,['#ad7f52','#50773a','#848a92'],10,60);SND.fx('fall')}}
 function smash(x,y,r,dm){const X=tx(x),Y=tx(y),n=Math.ceil(r/T);for(let b=Y-n;b<=Y+n;b++)for(let a=X-n;a<=X+n;a++){const o=objAt(a,b);if(o&&o.st&&hyp(a*T+8-x,b*T+8-y)<r)hitStruct({sti:idx(a,b),dmg:dm*(hyp(a*T+8-x,b*T+8-y)<26?1:.35),x,y,m:{wall:1}})}}
-function kolossAI(e,dt,dx,dy,d){const wer=e.k==='koloss'?'der Koloss':'der Aschefürst';
+function kolossAI(e,dt,dx,dy,d){const wer=e.k==='koloss'?'der Koloss':'der Brandmeister';
   if(e.k==='koloss'&&!isNight()){e.gone=1;UI.big('Der Koloss zieht ab','Er kommt wieder');return}
   if(dead){e.mv=0;return}trample(e);if(egTakt(e,dt))return;
   if(e.dash>0){e.dash-=dt;const x0=e.x,y0=e.y;move(e,e.dx*215*dt,e.dy*215*dt,6,1);part(e.x,e.y+4,'#8b7a5c',30);if(d<22)hurt(e.dmg,e.x,e.y,wer);if(hyp(e.x-x0,e.y-y0)<215*dt*.4){e.dash=0;e.stun=1.5;shake=11;SND.fx('slam');smash(e.x+e.dx*14,e.y+e.dy*14,24,170)}return}
@@ -428,7 +433,7 @@ function nachtschlaf(){const f=frac();if(f>.24&&f<.72)return say('Aufwachpunkt g
 
 // ---------- Reparieren ----------
 // Kosten steigen mit dem Schaden: ganz kaputt = halber Baupreis
-const heilK=(o,q0,q=q0*(tal(10,0)?.5:1))=>Object.fromEntries(Object.entries((o.offen?O[OID[o.offen]]:o).bd||{holz:4}).filter(([k])=>k!=='teile').map(([k,n])=>k==='metall'?['schrott',Math.max(1,Math.ceil(n*q))]:[k,Math.max(1,Math.ceil(n*.5*q))])); // geflickt wird mit Schrott, neu gebaut mit Metall
+const heilK=(o,q0,q=q0*(tal(10,0)?.5:1))=>Object.fromEntries(Object.entries((o.offen?O[OID[o.offen]]:o).bd||{holz:4}).filter(([k])=>k!=='teile'&&!I[k].teil).map(([k,n])=>k==='metall'?['schrott',Math.max(1,Math.ceil(n*q))]:[k,Math.max(1,Math.ceil(n*.5*q))])); // geflickt wird mit Schrott, neu gebaut mit Metall
 // Nächstes beschädigtes Bauteil in Reichweite, bevorzugt in Blickrichtung
 function schaden(){if(S.in)return null;let b=null,bd=38;const X=tx(P.x),Y=tx(P.y),a=P.ang||0;for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){if(!inZ(x,y))continue;const i=idx(x,y),o=O[Z.o[i]];if(!o||!o.st||Z.hp[i]==null||Z.hp[i]>=o.hp*.97)continue;const dx=x*T+8-P.x,dy=y*T+8-P.y,d=hyp(dx,dy),w=d-(dx*Math.cos(a)+dy*Math.sin(a))/(d||1)*7;if(d<38&&w<bd){bd=w;b={i,o,q:Z.hp[i]/o.hp}}}return b}
 // Ein Hammerschlag heilt ein Drittel. Gedrückt halten arbeitet weiter, auch mitten im Angriff.

@@ -11,7 +11,7 @@ const zeig=async(n,p,f)=>{const r=await p.evaluate(f);for(const k in r)console.l
 await Promise.all([(async()=>{const p=await auf();await zeig('Regeln',p,()=>{const o={};
  o['leichte Codes erkannt']=['0000','1234','9876','1212','8901'].every(schwach)&&!['4827','1357','7302'].some(schwach);
  haus('wall2');const d=idx(80,86),u=idx(80,85);P.x=80*16+8;P.y=85*16+4;P.ang=Math.PI/2;const w=vorWand();o['Knopf Schloss an der Tür']=!!w&&w.tuer===1&&w.i===d;
- add('schrott',90,1);add('metall',90,1);add('teile',20,1);staerker();o['Menü offen']=UI.p==='tuer'&&/Kein Schloss/.test($('sheet').textContent);
+ add('schrott',90,1);add('metall',90,1);add('teile',20,1);add('zahnr',2,1);staerker();o['Menü offen']=UI.p==='tuer'&&/Kein Schloss/.test($('sheet').textContent);
  let v=cnt('schrott');UI.act('tuer:key');o['Schlüsselschloss']=lockVon(d).k==='key'&&v-cnt('schrott')===6;v=cnt('schrott');UI.act('tuer:code');for(const c of'4827')UI.act('ziffer:'+c);o['Codeschloss']=lockVon(d).c==='4827'&&S.code==='4827';UI.act('tuer:zu');
  UI.act('tuer:neu');UI.act('ziffer:1');UI.act('ziffer:z');for(const c of'1234')UI.act('ziffer:'+c);o['leichter Code gewarnt']=/zu leicht/.test($('sheet').textContent);
  for(const k of['btuer','gtor','stuer']){UI.act('tuer:t_'+k);o['Aufwertung '+k]=Z.o[d]===OID[k]&&lockVon(d).c==='1234'}

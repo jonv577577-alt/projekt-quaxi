@@ -1,0 +1,13 @@
+// Geschlagen wird nur mit dem, was man in der Hand hält. Nichts wechselt von selbst
+process.env.EGO='1';process.env.QUER='1';const {chromium,devices}=require('playwright'),srv=require('./srv'),PO=9581;(async()=>{const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let bad=0;const T=(n,k,x)=>{if(!k)bad++;console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x))};
+const c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>T('Seitenfehler',0,e.stack.slice(0,400)));await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.tap('#go');await p.waitForTimeout(1500);
+const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').hidden=true;spawner=()=>{};S=newState(1111);S.an={s:9};S.bew=1;S.t=1.42;play();paused=true;
+ const feld=(id,inv)=>{E.length=0;SH=[];NLAD=null;for(let y=-10;y<=10;y++)for(let x=-10;x<=10;x++){const i=idx(80+x,84+y);Z.o[i]=0;delete Z.hp[i];Z.g[i]=G.GRASS}setObj(idx(80,84),id);P.x=80*T+8;P.y=85*T+14;P.inv.fill(null);inv.forEach((e,i)=>P.inv[i]=e&&{i:e[0],q:e[1]||1});P.sel=0;P.cd=0;P.sw=0;P.mg={};EGO.yaw=-Math.PI/2;EGO.nick=-.1;REN.reset();EGO.frisch();REN.draw(1/60);return idx(80,84)};
+ const hieb=i=>{const h=O[Z.o[i]].hp,s0=P.sel;P.cd=0;act();REN.draw(1/60);const zeigt=EGO.hk;for(let k=0;k<30;k++)update(1/60);return{ab:Z.o[i]?h-(Z.hp[i]??h):h,held:P.held,zeigt,sel:P.sel===s0}};
+ for(const[was,q,id]of[['braten',2,'oak'],['holz',9,'oak'],['machete',1,'oak'],['machete',1,'rock'],['axt',1,'rock'],['hacke',1,'oak']]){const i=feld(id,[[was,q],['eaxt'],['ehacke']]),r=hieb(i);t(was+' an '+id+': bleibt in der Hand',r.held===was&&r.zeigt.startsWith(was+'|')&&r.sel,r);t(was+' an '+id+': kaum Wirkung',r.ab>0&&r.ab<=1.2,r.ab)}
+ {const i=feld('oak',[null,['eaxt']]),r=hieb(i);t('leere Hand: Faust, keine Axt',r.held==null&&r.zeigt.startsWith('faust|')&&r.ab>0&&r.ab<1,r)}
+ {const i=feld('oak',[['eaxt'],['machete']]),r=hieb(i);t('Axt in der Hand: volle Wirkung',r.held==='eaxt'&&r.ab>=4,r)}
+ {const i=feld('oak',[['pistole'],['eaxt'],['kugel',9]]);P.mg={pistole:6};const n=SH.length;P.cd=0;act();t('Pistole am Baum: schießt',P.shot===1&&weapon().id==='pistole'&&SH.length>n)}
+ {feld('oak',[['pistole'],['eaxt'],['machete']]);P.cd=0;act();t('leere Pistole: klickt und bleibt',P.sel===0&&weapon().id==='pistole')}
+ {feld(0,[['holz',5],['machete']]);t('Holz in der Hand: Faust, nicht die Machete',!weapon().id)}
+ return o});for(const r of R)T(...r);console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
