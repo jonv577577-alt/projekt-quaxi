@@ -48,12 +48,16 @@ function razAI(e,dt,dx,dy,d){const r=S.raz,m=e.m;let vx=0,vy=0,sp=m.sp;
   else{const see=!dead&&los(e.x,e.y-4,P.x,P.y-4)&&e.z===S.fz,l=e.k==='sprenger'?null:kisten();
     let z=e.zi;if(z==null||!(S.over.box[z]||[]).length||!O[S.over.o[z]]?.st){z=null;if(l&&l.length){let b=1e9;for(const i of l){const q=hyp((i%S.over.w)*T+8-e.x,(i/S.over.w|0)*T+8-e.y);if(q<b){b=q;z=i}}}e.zi=z}
     const klau=e.dieb&&z!=null;const Zx=z!=null?z%S.over.w:r.x,Zy=z!=null?z/S.over.w|0:r.y,q=hyp(Zx*T+8-e.x,Zy*T+8-e.y);
-    if(m.rng&&see&&d<m.rng&&d>24){if(e.cd<=0){e.cd=m.atk;e.wu=.5;e.sh=1;e.sti=-1;return}if(d<50){vx=-dx/d;vy=-dy/d}else if(e.k==='schuetze')return stehen(e,dx,dy)}
+    // Hängt einer zu lange auf der Stelle, geht er erst einmal weiter, ohne zu schießen
+    if((e.ht=(e.ht||0)+dt)>6){if(hyp(e.x-(e.hx??-99),e.y-(e.hy??-99))<14&&!(e.rt>0))e.eil=4;e.hx=e.x;e.hy=e.y;e.ht=0}if(e.eil>0)e.eil-=dt;
+    if(m.rng&&see&&d<m.rng&&d>24&&!(e.eil>0)){if(e.cd<=0){e.cd=m.atk;e.wu=.5;e.sh=1;e.sti=-1;return}if(d<50&&!klau){vx=-dx/d;vy=-dy/d}else if(e.k==='schuetze')return stehen(e,dx,dy)}
+    // Steht der Spieler im Weg, schlägt auch der Dieb zu und schiebt sich dann seitlich vorbei
+    if(klau&&see&&d<m.r+16&&q>=22&&!(e.lauf>0)){if(e.cd<=0){e.cd=m.atk;e.wu=.32;e.sh=0;e.sti=-1;e.vs=e.vs===1?-1:1;return}const u=e.vs||1;vx=-dy/d*u-dx/d*.25;vy=dx/d*u-dy/d*.25}
     if(!klau&&see&&d<m.r+15){if(e.cd<=0){e.cd=m.atk;e.wu=.32;e.sh=0;e.sti=-1}return stehen(e,dx,dy)}
-    if(!vx&&!vy){if(!klau&&see&&d<64&&e.k!=='sprenger'&&e.k!=='ramme'){vx=dx/d;vy=dy/d}
+    if(!vx&&!vy&&!(e.lauf>0)){if(!klau&&see&&d<64&&e.k!=='sprenger'&&e.k!=='ramme'){vx=dx/d;vy=dy/d}
       else if(z!=null&&q<22){// Kiste ausräumen
         e.mv=0;e.rt=(e.rt||0)+dt;if(Math.random()<dt*6)part(Zx*T+8,Zy*T,'#c9b796',30);if(e.rt>2.6){e.rt=0;stiehl(e,z)}return}
-      else{const f=razWegK(e,z!=null?Zx:r.x,z!=null?Zy:r.y);if(f){const L=hyp(f.x,f.y)||1;vx=f.x/L;vy=f.y/L;const tm=f.st>=0&&L<18?tuerMensch(e,f.st,dt):0;if(tm===1)return stehen(e,vx,vy);if(tm===2)f.st=-1;if(f.st>=0&&L<18&&!(f.st===z)){if(e.k==='sprenger'&&e.la>0){lege(e,f.st);return}if(e.cd<=0){e.cd=1.2;e.wu=.3;e.sti=f.st}return stehen(e,vx,vy)}}
+      else{const f=razWegK(e,z!=null?Zx:r.x,z!=null?Zy:r.y);if(f){const L=hyp(f.x,f.y)||1;vx=f.x/L;vy=f.y/L;const tm=f.st>=0&&L<18?tuerMensch(e,f.st,dt):0;if(tm===1)return stehen(e,vx,vy);if(tm===2)f.st=-1;if(f.st>=0&&L<18&&!(f.st===z)){if((e.k==='sprenger'||e.spg)&&e.la>0){lege(e,f.st);return}if(e.cd<=0){e.cd=1.2;e.wu=.3;e.sti=f.st}return stehen(e,vx,vy)}}
         else if(q>20){vx=(Zx*T+8-e.x)/q;vy=(Zy*T+8-e.y)/q}else return stehen(e,dx,dy)}}
     if(e.lauf>0){e.lauf-=dt;vx=-Math.cos(e.la0);vy=-Math.sin(e.la0)}}
   for(const o of E)if(o!==e&&!o.m.prey){const a=e.x-o.x,b=e.y-o.y,w=a*a+b*b;if(w<110&&w>0){const k=Math.sqrt(w);vx+=a/k*.7;vy+=b/k*.7}}

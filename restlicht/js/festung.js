@@ -26,7 +26,7 @@ function festTakt(dt){const f=S.fst;if(S.in||S.wo)return;
   const q=hyp(f.x*T-P.x,(f.y-4)*T-P.y);if(q>400&&!UI.p&&S.t>f.t+(f.leer?1:4)){festWeg();S.fsN=d+(f.leer?2:1);SAVE.now(S);return}
   if(q<270&&f.w.length&&!E.some(e=>e.fst)){if(!f.g){f.g=1;UI.big('Festung der Plünderer',cnt('spreng')?'Sprengsätze öffnen Tor und Wände':'Knack das Schloss oder komm mit Sprengsätzen')}for(const w of f.w){const e=spawn(w[0],w[1]*T+8,w[2]*T+8);e.fst=w;e.hp=e.max=Math.round(e.max*(1.45+Math.min(6,f.n)*.12));e.dmg=Math.round(e.dmg*1.15);if(f.al)e.st='chase'}}
   // Beute geholt: Die Festung ist ausgeraubt
-  if(!f.leer){const z=S.over,k=f.alt.map(a=>a[0]).filter(i=>z.o[i]===OID.fkiste);if(k.length&&k.every(i=>z.box[i])){f.leer=1;S.st.fest=(S.st.fest||0)+1;xp(80);SND.fx('quest');S.razN=Math.min(S.razN||99,d+1);UI.big('Festung ausgeraubt','Pass auf: Sie wollen sich rächen');quest();SAVE.now(S)}}}
+  if(!f.leer){const z=S.over,k=f.alt.map(a=>a[0]).filter(i=>z.o[i]===OID.fkiste);if(k.length&&k.every(i=>z.box[i])){f.leer=1;S.st.fest=(S.st.fest||0)+1;xp(80);SND.fx('quest');UI.big('Festung ausgeraubt','Die Beute gehört dir');quest();SAVE.now(S)}}}
 function festNah(f,dt){const W=S.over.w;
   if(f.kn>0){const X=f.kt%W*T+8,Y=(f.kt/W|0)*T+8;if(O[S.over.o[f.kt]]?.id!=='ftor'){f.kn=0}else if(hyp(P.x-X,P.y-Y)>30||P.roll>0){f.kn=0;SND.fx('no');say('Zu weit weg. Bleib beim Schloss!')}else{f.kn-=dt*(1+.12*fae('samm'));if((fsK-=dt)<=0){fsK=1.3;SND.fx('lock')}if(f.kn<=0){f.kn=0;festAuf(f.kt);say('Das Schloss ist offen!')}}}
   if(hyp(f.x*T-P.x,(f.y-4)*T-P.y)>300)return;

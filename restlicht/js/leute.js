@@ -26,7 +26,7 @@ function notruf(frei){if(S.in||dead)return;const d=dayNo(),f=frac(),n=S.not;if(!
   if(!n.g&&!S.fz&&hyp(n.x-P.x,n.y-P.y)<250){n.g=1;for(let k=0;k<n.q;k++){const w=k*TAU/n.q,e=spawn(k%3===2?'renner':'schlurf',n.x+Math.cos(w)*42,n.y+Math.sin(w)*34);unstick(e,5);e.not=1}}
   if(n.g&&!n.ok&&!notDa()&&hyp(n.x-P.x,n.y-P.y)<200){n.ok=1;UI.big(n.n+' ist frei',frei&&frei.length?'Sprich mit deinem Schützling':'Bau eine Pritsche, dann zieht jemand bei dir ein');SND.fx('quest');xp(20);SAVE.now(S)}
   if(n.g&&!n.ok&&!E.some(e=>e.not)&&hyp(n.x-P.x,n.y-P.y)>300)n.g=0}
-const leutNah=()=>S.in||S.wo?null:(GAST&&!notDa()&&GAST.n.ok&&hyp(GAST.x-P.x,GAST.y-P.y)<30?GAST:LEUT.find(e=>hyp(e.x-P.x,e.y-P.y)<25)||null);
+let leutNah=()=>S.in||S.wo?null:(GAST&&!notDa()&&GAST.n.ok&&hyp(GAST.x-P.x,GAST.y-P.y)<30?GAST:LEUT.find(e=>hyp(e.x-P.x,e.y-P.y)<25)||null);
 function leutTun(e){if(e.n){const fr=pritschen();if(!fr.length){SND.fx('no');return say('Bau erst eine freie Pritsche (Bauen, Überlebende)')}const n=e.n;(S.le=S.le||[]).push({n:n.n,c:n.c,r:'sammler',b:fr[0],satt:2,v:[],a:0,h:0,t:S.t});S.not=null;GAST=null;S.st.rett=(S.st.rett||0)+1;UI.big(n.n+' zieht bei dir ein','Gib Aufgaben und etwas zu essen');SND.fx('dawn');xp(25);quest();SAVE.now(S);return}UI.open('leute',S.le.indexOf(e.s))}
 function pritTun(i){pritschen();const k=S.fz+':'+i,n=(S.le||[]).findIndex(s=>s.b===k);if(n<0)return say('Noch frei. Achte auf Hilferufe, dann zieht jemand ein.');UI.open('leute',n)}
 const essbar=()=>P.inv.filter(e=>e&&I[e.i].k==='eat'&&I[e.i].f>0&&!I[e.i].roh).sort((a,b)=>I[a.i].f-I[b.i].f);

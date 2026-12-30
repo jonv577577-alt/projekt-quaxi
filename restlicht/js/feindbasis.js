@@ -30,7 +30,7 @@ function fbBau(px=tx(P.x),py=tx(P.y)){const z=S.over,W=z.w;if(S.fba||!z.kf||S.in
 function fbWeg(){const f=S.fba,z=S.over;if(!f)return;onZ(z,()=>{for(const[i,g,o,id]of[...f.alt].reverse()){const d=O[z.o[i]];if(S.fl&&S.fl[i]!=null||d&&d.st&&d.id!==id&&d.offen!==id&&!(id==='ofen'&&d.id==='ofena'))continue;z.g[i]=g;z.o[i]=o&&OID[o]?OID[o]:0;for(const k of['hp','box','bt'])delete z[k][i];REN.dirty(i)}S.fba=null;z.live=buildLights();FLOW.t=0;REN.map=null;REN.lit.clear();drT=0});for(const e of E)if(e.fbw)e.gone=1}
 const FBH=['Osten','Südosten','Süden','Südwesten','Westen','Nordwesten','Norden','Nordosten'];
 function fbTakt(dt){if(S.in||S.wo||S.tp||S.gast||NET.n)return;const f=S.fba;if(f&&!S.fz)festNah2(f,dt);if((fbT-=dt)>0)return;fbT=.9;const d=dayNo();
-  if(!f){if(d>=4&&d>=(S.fbaN||0)&&frac()>.3&&frac()<.66){const b=fbBau();if(b){UI.big('Jemand baut in der Nähe',`Im ${FBH[Math.round(Math.atan2(b.y*T-P.y,b.x*T-P.x)/TAU*8+8)%8]} steht eine fremde Basis`);SND.fx('horn');SAVE.now(S)}else S.fbaN=d+1}return}
+  if(!f){if(!S.over.kf&&d>=4&&d>=(S.fbaN||0)&&frac()>.3&&frac()<.66){const b=fbBau();if(b){UI.big('Jemand baut in der Nähe',`Im ${FBH[Math.round(Math.atan2(b.y*T-P.y,b.x*T-P.x)/TAU*8+8)%8]} steht eine fremde Basis`);SND.fx('horn');SAVE.now(S)}else S.fbaN=d+1}return}
   const z=S.over,q=hyp(f.x*T-P.x,f.y*T-P.y);
   if(!f.tc&&O[z.o[f.ci]]?.id!=='wschr'){f.tc=1;f.t=S.t;UI.big('Werkzeugschrank zerstört','Das Gebiet ist frei. Stell deinen eigenen auf, dann gehört die Basis dir');SND.fx('quest');xp(30);SAVE.now(S)}
   // Eigener Schrank im Haus: übernommen, alles darin zählt jetzt als selbst gebaut

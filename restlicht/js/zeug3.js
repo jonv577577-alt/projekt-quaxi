@@ -3,7 +3,7 @@
 'use strict';
 const ZEUG3={T:{},W:{},
   // m: Vorlage, f: Farbe des Metalls, h: Farbe des Rests, g: Glut (Farbe ab Höhe y), s: Maß, d: zusätzliche Vorlage
-  L:{axt:{m:'axt2',f:[.62,.6,.56],h:[.9,.86,.8]},eaxt:{m:'beil'},taxt:{m:'beil',f:[.72,.76,.84],s:1.1},blutaxt:{m:'axt3',f:[1.7,.62,.5],h:[1.25,1.05,.85],s:1.1},hacke:{m:'hacke',k:[.62,.56,.48],h:[.95,.8,.62]},ehacke:{m:'hacke',k:[1.15,1.2,1.28],h:[1.05,.72,.48]},thacke:{m:'hacke',k:[.7,.74,.82],h:[.55,.55,.6]},
+  L:{axt:{m:'steinaxt'},brocken:{m:'felsbrocken'},eaxt:{m:'beil'},taxt:{m:'beil',f:[.72,.76,.84],s:1.1},blutaxt:{m:'axt3',f:[1.7,.62,.5],h:[1.25,1.05,.85],s:1.1},hacke:{m:'steinhacke'},ehacke:{m:'hacke',k:[1.15,1.2,1.28],h:[1.05,.72,.48]},thacke:{m:'hacke',k:[.7,.74,.82],h:[.55,.55,.6]},
     keule:{m:'keule',n:1},machete:{m:'machete'},glut:{m:'saebel'},obsk:{m:'katana',f:[.7,.7,.74],h:[.6,.55,.5]},asche:{m:'estoc'},stachel:{m:'dolch',f:[.86,.95,.78]},tklinge:{m:'katana'},hammer:{m:'hammer'},
     pistole:{m:'pistole'},gewehr:{m:'gewehr',d:'zielrohr'},karab:{m:'gewehr',h:[.78,.7,.62],z:.9}},
   E:{brot:{m:'brot'},kuchen:{m:'kuchen'},dose:{m:'dose'},suppe:{m:'schale'},tee:{m:'kanne'},wasser:{m:'flasche',h:[.8,.95,1.1]},rohw:{m:'flasche',h:[.72,.74,.55]},flasche:{m:'flasche'},verband:{m:'band'},benzin:{m:'kanister'},kugel:{m:'munition'}},

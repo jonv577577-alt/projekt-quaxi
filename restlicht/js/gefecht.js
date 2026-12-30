@@ -41,7 +41,6 @@ $('nal').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation
 function gefechtTakt(dt){nalKnopf();if(gfG!==S.gid){gfG=S.gid;KOM={n:0,t:-9};KRZ=LUPE=0;NLAD=null;ZIEL={e:null,q:0,t:0};letzS=-9;gfHieb=0}
   KRZ=Math.max(0,KRZ-dt);const w=weapon(),gun=w.k==='gun';
   if(NLAD){if(w.id!==NLAD.id||cnt(w.am)<=0)NLAD=null;else if((NLAD.t+=dt)>=NLAD.T){(P.mg=P.mg||{})[w.id]=Math.min(magK(w),cnt(w.am));NLAD=null;SND.fx('lade2');UI.dirty=1}}
-  else if(gun&&magK(w)&&S.play-letzS>5&&magDa(w)<Math.min(magK(w),cnt(w.am))&&!E.some(e=>e.st==='chase'&&e.hp>0&&!e.m.prey&&hyp(e.x-P.x,e.y-P.y)<170))nachladen(w);
   if(gun&&!w.gr&&!dead){ZIEL.t-=dt;if(ZIEL.t<=0){ZIEL.t=.1;const e=nearestMob(w.rg,1);if(e!==ZIEL.e){ZIEL.e=e;ZIEL.q=0}}if(ZIEL.e&&ZIEL.e.hp<=0){ZIEL.e=null;ZIEL.q=0}
     const v=ZIEL.q;if(P.mov||NLAD||P.roll>0)ZIEL.q=Math.max(0,ZIEL.q-dt*2.5);else if(ZIEL.e)ZIEL.q=Math.min(1,ZIEL.q+dt*(ZIELN.on?1.7:1)/(w.spr&&w.spr<.04?.5:.7));
     if(ZIEL.e&&!ZIEL.e.m.prey&&!(S.gfT&2)&&S.st.kill>2){S.gfT=(S.gfT||0)|2;UI.toast('Ziele auf den Kopf: Das trifft doppelt so hart. Bleib kurz stehen, dann streut der Schuss kaum.')}if(v<1&&ZIEL.q>=1)SND.fx('ziel');if(zielt())face(ZIEL.e.x-P.x,ZIEL.e.y-P.y)}

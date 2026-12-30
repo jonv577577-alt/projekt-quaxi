@@ -27,7 +27,7 @@ function buildLights(){const A=besArt(),o=Z.o,l=[],t=[],u=[],w=[],v=[],b=Z.bes=n
 // Leuchtende Pflanzen gibt es zu Tausenden: Nur die im Umkreis stehen in z.live
 function lichtNah(l){const q=S&&S.p||P;if(!q)return l;const X=tx(q.x),Y=tx(q.y),A=besArt(),n=[],w=Z.w;Z.lk=(X>>3)+','+(Y>>3);for(let y=Math.max(0,Y-40);y<=Math.min(Z.h-1,Y+40);y++)for(let x=Math.max(0,X-40);x<=Math.min(w-1,X+40);x++)if(A[Z.o[y*w+x]]===64)n.push(y*w+x);return n.length?l.concat(n):l.slice()}
 function lichtTakt(){const z=Z;if(z&&z.lf&&z.lk!==(tx(P.x)>>3)+','+(tx(P.y)>>3))z.live=lichtNah(z.lf)}
-const besL=z=>{if(!z.bes)z.live=onZ(z,buildLights);return[...z.bes]};
+const besL=z=>{if(!z.bes)z.live=onZ(z,buildLights);const l=[];for(const i of z.bes)if(z.o[i])l.push(i);return l};
 function setObj(i,id){const A=besArt(),a=A[Z.o[i]];if(!id&&Z.o[i])zerfall(i,O[Z.o[i]]);drT=Math.min(drT,.05);Z.o[i]=id?OID[id]:0;kMerk(Z.o,i,Z.w);if(!Z.bes||!Z.live)Z.live=buildLights();else{const n=A[Z.o[i]];for(const[b,k]of LISTEN){const l=Z[k];if((a|n)&b){const j=l.indexOf(i);if(n&b){if(j<0)l.push(i)}else if(j>=0)l.splice(j,1)}}if(n&~64)Z.bes.add(i);else Z.bes.delete(i)}FLOW.t=0;REN.map=null;REN.lit.clear()}
 function setGround(i,g){Z.g[i]=g;kMerk(Z.g,i,Z.w);REN.dirty(i)}
 
@@ -238,7 +238,7 @@ Q.splice(12,0,
   ['Besiege den Brandmeister',()=>[S.st.fuerst||0,1],'Er wartet mitten im Krater','vulkan'],
   ['Entzünde den Leuchtturm',()=>[S.st.licht||0,1],'Setze Linse, Kühlmittel und Brennerdüse ein','turm']);
 Q.push(['Sichere eine Tür mit einem Schloss',()=>[S.st.lock||0,1],'Stell dich an deine Tür und tippe auf „Schloss“']);
-Q.push(['Wehre einen Überfall ab',()=>[S.st.raz||0,1],'Plünderer kommen, wenn deine Basis groß genug ist']);
+Q.push(['Wehre einen Überfall ab',()=>[S.st.raz||0,1],'Andere Überlebende raiden, wenn deine Basis lohnt und sie genug Ausrüstung haben']);
 Q.splice(12,0,...kapTechnik);
 // Reihenfolge: Leichtes vor Schwerem. Treppe und Turm gehören vor die Technik, Stahl und Abwurf vor das Meer.
 {const hol=t=>Q.splice(Q.findIndex(q=>q[0].startsWith(t)),1)[0],a=[hol('Baue eine Treppe'),hol('Baue einen Geschützturm')],b=[hol('Baue 6 Stahlwände'),hol('Plündere')];Q.splice(12,0,...a);Q.splice(Q.findIndex(q=>q[0].startsWith('Baue ein Floß')),0,...b)}
@@ -317,7 +317,7 @@ function ortRest(p){if(p.x==null)return 3;const k=ortK(p);return S.rl&&S.rl[k]>S
 function ortTot(e){if(!e.ort)return;const o=S.ro=S.ro||{},k=e.ort;o[k]=(o[k]||0)+1;if(o[k]>=ortSoll()){delete o[k];(S.rl=S.rl||{})[k]=+(S.t+.6).toFixed(3);for(const q in S.rl)if(S.rl[q]<S.t)delete S.rl[q];say('Hier ist es jetzt eine Weile ruhig')}}
 // Wer dich lange nicht sieht, verliert die Spur
 function spurWeg(e,dt,d){if(!e.lo||e.raz)return;if(d<e.m.see*1.15&&los(e.x,e.y-4,P.x,P.y-4))e.sv=0;else if((e.sv=(e.sv||0)+dt)>10){e.sv=0;e.st='idle';e.wu=0;num(e.x,e.y-26,'?','#c9c4b8')}}
-function spawner(dt){if(sail()&&!E.length)return;spT-=dt;if(spT>0||S.in)return;spT=2;monT-=2;const mon=E.filter(e=>!e.m.prey&&!e.m.sea).length,ha=E.filter(e=>e.m.prey).length,ni=isNight(),d=dayNo(),bl=blood();let max=ni?Math.min(1+Math.ceil(d/3),5):0,kind='schlurf';if(bl)max=Math.min(7+nightNo()*.3,12);else if(nordl())max=Math.min(max,1);const X=tx(P.x),Y=tx(P.y);const poi=Z.poi.find(p=>p.k!=='start'&&hyp(p.x-X,p.y-Y)<p.r+9)||(S.air&&!S.air.o&&hyp(S.air.i%Z.w-X,(S.air.i/Z.w|0)-Y)<16?{k:'camp'}:0);if(poi&&!bl)max=Math.max(ni?max:0,ortRest(poi));else if(!ni)max=hyp(X-80,Y-84)>24?1:0;
+function spawner(dt){if(sail()&&!E.length)return;spT-=dt;if(spT>0||S.in)return;spT=2;monT-=2;const mon=E.filter(e=>e.ms==null&&!e.m.prey&&!e.m.sea).length,ha=E.filter(e=>e.m.prey&&e.ms==null).length,ni=isNight(),d=dayNo(),bl=blood();let max=ni?Math.min(1+Math.ceil(d/3),5):0,kind='schlurf';if(bl)max=Math.min(7+nightNo()*.3,12);else if(nordl())max=Math.min(max,1);const X=tx(P.x),Y=tx(P.y);const poi=Z.poi.find(p=>p.k!=='start'&&hyp(p.x-X,p.y-Y)<p.r+9)||(S.air&&!S.air.o&&hyp(S.air.i%Z.w-X,(S.air.i/Z.w|0)-Y)<16?{k:'camp'}:0);if(poi&&!bl)max=Math.max(ni?max:0,ortRest(poi));else if(!ni)max=hyp(X-80,Y-84)>24?1:0;
   for(const e of E)if(!e.sp&&!e.m.sea&&e.k!=='spzr'&&(hyp(e.x-P.x,e.y-P.y)>330||(!ni&&frac()>.24&&frac()<.3&&!e.m.prey&&!poi)))e.gone=1;
   const pos=()=>{for(let t=0;t<14;t++){const a=Math.random()*TAU,r=175+Math.random()*70,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(inZ(tx(x),tx(y))&&!boxHit(x,y,6)&&!lit(x,y)&&!wsGeb(tx(x),tx(y))&&!(S.fl&&S.fl[idx(tx(x),tx(y))]!=null))return[x,y]}};
   if(mon<max&&(monT<=0||poi&&!bl&&mon<ortRest(poi))){const p=pos();if(p){monT=bl?3:ni?14+Math.random()*16:26+Math.random()*24;const r=Math.random();if(poi&&(poi.k==='camp'||poi.k==='kraft'||poi.k==='klinik')||d>=3)kind=r<.5?'schlurf':'renner';else if(d>=2||poi)kind=r<.75?'schlurf':'renner';if(d>=4&&ni&&!E.some(e=>e.k==='brecher')&&r<(bl?.5:.22))kind='brecher';kind=ortArt(artWahl(kind),poi,...p);const e=spawn(kind,...p);if(bl)e.st='chase';else{e.lo=1;schlafen(e,poi);if(poi&&poi.x!=null)e.ort=ortK(poi)}}}
