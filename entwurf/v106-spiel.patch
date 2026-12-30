@@ -1085,7 +1085,7 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/rohstoffe.js n106/restlicht/js/ro
 +   o._('papier','#e4dcc4').tuch((u,v)=>[u*.17,v*.13-.16,.405-.16*u*u*.5],10);o._('blatt','#55793a').rohr([[0,-.24,.412],[0,-.1,.412]],.012,6);for(const s of[-1,1])o._('blatt','#55793a').ku([s*.055,-.12,.41],[.05,.026,.008],0,10);kornH(o,'#d9b45c',26,5)}})}
 diff -ruN '--exclude=*.webp' n104/restlicht/js/schuss.js n106/restlicht/js/schuss.js
 --- n104/restlicht/js/schuss.js	2026-12-30 07:07:48.605130936 +0000
-+++ n106/restlicht/js/schuss.js	2026-12-30 10:41:31.332529982 +0000
++++ n106/restlicht/js/schuss.js	2026-12-30 11:55:53.117971682 +0000
 @@ -2,7 +2,7 @@
  // Alles nur Bild: Wohin und wie stark man trifft, entscheidet weiter gefecht.js.
  'use strict';
@@ -1107,7 +1107,7 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/schuss.js n106/restlicht/js/schus
 +  // Druckwelle: kurzes hartes Zittern im Blick, klingt in einer Zehntelsekunde ab
 +  if(SCH.wu>.003){SCH.wu*=Math.exp(-q*19);const u=SCH.wu*(ZIELN.on?.55:1),t=SCH.seit*150+SCH.wx;this.k.rotation.x+=Math.sin(t)*.0042*u;this.k.rotation.z+=Math.sin(t*.77+1)*.009*u;this.k.position.y-=.006*u}
 +  // Heißgeschossener Lauf raucht nach
-+  if(SCH.hz>0){SCH.hz=Math.max(0,SCH.hz-q*.42);if(w&&w.f&&h.visible&&SCH.hz>.3&&SCH.seit>.1&&(SCH.rq=(SCH.rq||0)-q)<=0&&o.t&&o.t.feu){SCH.rq=REN.spar?.16:.08;const V=SCH.RV||(SCH.RV=new THREE.Vector3());o.t.feu.updateWorldMatrix(true,false);V.setFromMatrixPosition(o.t.feu.matrixWorld);const g0=V.z*T;wolke(V.x*T,g0-(V.y-(S.fz||0)*EH-.35)*T,'#d5d3cc',{vx:Math.random()*3-1.5,vy:-9,g:.03+SCH.hz*.03,l:.5+SCH.hz*.3,a:.22*SCH.hz});WO[WO.length-1]&&(WO[WO.length-1].g0=g0)}}
++  if(SCH.hz>0){SCH.hz=Math.max(0,SCH.hz-q*.42);if(w&&w.f&&h.visible&&SCH.hz>.3&&SCH.seit>.1&&(SCH.rq=(SCH.rq||0)-q)<=0&&o.t&&o.t.feu){SCH.rq=REN.spar?.16:.08;const V=SCH.RV||(SCH.RV=new THREE.Vector3());o.t.feu.updateWorldMatrix(true,false);V.setFromMatrixPosition(o.t.feu.matrixWorld);const g0=V.z*16;wolke(V.x*16,g0-(V.y-(S.fz||0)*EH-.35)*16,'#d5d3cc',{vx:Math.random()*3-1.5,vy:-9,g:.03+SCH.hz*.03,l:.5+SCH.hz*.3,a:.22*SCH.hz});WO[WO.length-1]&&(WO[WO.length-1].g0=g0)}}
    if(!w){SCH.a=0;return}
    // Anlegen: Visier in die Bildmitte
    const lt=NLAD&&NLAD.id===id?NLAD.t/NLAD.T:-1,an=lt<0&&(ZIELN.on||ZIEL.e&&(zielt()||SCH.seit<.4))?1:0;SCH.a+=(an-SCH.a)*(1-Math.exp(-q*(an?11:7)));const A=id==='bogen'?0:SCH.a*SCH.a*(3-2*SCH.a);
