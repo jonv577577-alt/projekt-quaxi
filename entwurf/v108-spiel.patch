@@ -76,8 +76,8 @@ diff -ruN '--exclude=*.webp' n107/restlicht/js/feuer.js n108/restlicht/js/feuer.
 + const u0=update;update=function(dt){u0(dt);if(S&&P)KUG.takt(dt)};const e0=enter;enter=function(...a){KUG.B=[];KUG.bl=0;KUG.folge=0;return e0.apply(this,a)}}
 diff -ruN '--exclude=*.webp' n107/restlicht/js/schritte.js n108/restlicht/js/schritte.js
 --- n107/restlicht/js/schritte.js	1970-01-01 00:00:00.000000000 +0000
-+++ n108/restlicht/js/schritte.js	2026-12-30 15:18:15.354027414 +0000
-@@ -0,0 +1,22 @@
++++ n108/restlicht/js/schritte.js	2026-12-30 15:53:16.405838637 +0000
+@@ -0,0 +1,24 @@
 +// Restlicht: Die Zielzeile sagt immer den nächsten kleinen Schritt und was dafür noch fehlt. Keine Pfeile in der Welt, nur Text.
 +'use strict';
 +const SRT={
@@ -90,6 +90,8 @@ diff -ruN '--exclude=*.webp' n107/restlicht/js/schritte.js n108/restlicht/js/sch
 +  if(w<6){const s=this.satz(c);if(s&&!(w&&can(W)))return'Schritt 1 von 3: '+s+'. Gefällte Bäume geben am meisten';return'Schritt 2 von 3: Setz im Baumenü noch '+(6-w)+(w===5?' Wand':' Wände')+' um dich herum'}
 +  if(!t)return'Schritt 3 von 3: '+(can(D)?'Setz eine Holztür in die Lücke':this.satz(D));return''},
 + text(q){if(!S||S.wo||S.in)return'';if(q[0].startsWith('Baue eine Hütte'))return this.huette();
++  // Schloss: Erst der Schrott, dann die Tür. Ohne Tür sagt die Hilfe unten, was sie kostet
++  if(q[0].startsWith('Sichere eine Tür')&&['door','btuer','stuer'].some(k=>B(k))){const t=this.satz(SCHLOSS.key.bd);return t?t+'. Fässer an den Straßen geben Schrott':'Du hast alles. Stell dich an deine Tür und tippe auf „Schloss“'}
 +  const h=hilfe();if(!h||!h.t)return'';if(!h.ok)return this.satz(h.c);return h.t==='craft'?'Du hast alles. Tippe auf „Herstellen“':'Du hast alles. Öffne das Baumenü'}};
 +{const a0=anZiel;anZiel=function(q){const r=a0(q);if(r!==q&&r[0]!==q[0])return r;const t=SRT.text(q);if(!t)return r;const n=r.slice();n[2]=t;return n}}
 +// Ereignisse kommen einzeln: Nach jedem bleibt Zeit, hinzugehen. Was noch warten muss, kommt später am selben Tag
@@ -144,6 +146,14 @@ diff -ruN '--exclude=*.webp' n107/restlicht/js/vorlad.js n108/restlicht/js/vorla
 +{const u0=update;update=function(dt){u0(dt);VLAD.takt(dt)};
 + // Der Stein in der Startausrüstung und die erste Axt schon im Titelbild
 + FOTO.los&&FOTO.los.then(()=>{for(const k of['brocken','axt','hacke','fackel'])VLAD.eins(k)}).catch(()=>{})}
+diff -ruN '--exclude=*.webp' n107/restlicht/style.css n108/restlicht/style.css
+--- n107/restlicht/style.css	2026-12-30 14:44:00.378268757 +0000
++++ n108/restlicht/style.css	2026-12-30 15:51:33.182146171 +0000
+@@ -213,3 +213,4 @@
+ /* Schmale Handys: Leiste rückt nach links, der Nachladeknopf bleibt frei */
+ @media(orientation:landscape) and (max-height:560px) and (max-width:700px){#bot{transform:translateX(-62%)}}
+ @media(orientation:landscape) and (max-height:560px) and (max-width:620px){#bot{transform:translateX(-73%);width:auto}}
++@media(orientation:landscape) and (max-height:560px){body:not(.flug) #jmp{right:calc(144px + var(--r0));bottom:calc(78px + var(--b))}body:not(.flug) #ziel,body:not(.flug) #werf{right:calc(142px + var(--r0));bottom:calc(141px + var(--b));width:54px;height:54px}body:not(.flug) #duk{right:calc(94px + var(--r0));bottom:calc(202px + var(--b))}body:not(.flug) #rol{right:calc(34px + var(--r0));bottom:calc(203px + var(--b));width:48px;height:48px}#wwx{bottom:calc(88px + var(--b));right:calc(92px + var(--r0))}}
 diff -ruN '--exclude=*.webp' n107/restlicht/version.txt n108/restlicht/version.txt
 --- n107/restlicht/version.txt	2026-12-30 13:38:28.707172998 +0000
 +++ n108/restlicht/version.txt	2026-12-30 15:17:49.962025905 +0000

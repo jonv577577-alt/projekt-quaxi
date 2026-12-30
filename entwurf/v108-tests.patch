@@ -25,16 +25,17 @@ diff -ruN '--exclude=*.png' n107/tests/feuer2.js n108/tests/feuer2.js
 +console.log(bad?bad+' Probleme':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
 diff -ruN '--exclude=*.png' n107/tests/schritte.js n108/tests/schritte.js
 --- n107/tests/schritte.js	1970-01-01 00:00:00.000000000 +0000
-+++ n108/tests/schritte.js	2026-12-30 15:18:15.718112745 +0000
-@@ -0,0 +1,9 @@
++++ n108/tests/schritte.js	2026-12-30 15:53:16.406587545 +0000
+@@ -0,0 +1,10 @@
 +// Zielzeile zeigt den nächsten kleinen Schritt; Ereignisse kommen mit Abstand
 +const {chromium}=require('playwright'),srv=require('./srv');(async()=>{const s=srv(9811),b=await chromium.launch(),p=await(await b.newContext({serviceWorkers:'block'})).newPage();let bad=0;const ok=(n,v)=>{if(!v)bad++;console.log((v?'ok   ':'FEHL ')+n)};p.on('pageerror',e=>{bad++;console.log('FEHL Fehler '+e.message)});
 +await p.goto('http://localhost:9811/');await p.waitForFunction(()=>!$('go').disabled);const r=await p.evaluate(()=>{$('go').click();S=newState(77);play();paused=true;S.bew=1;const o={},z=()=>anZiel(curQ())[2];S.q=Q.findIndex(q=>q[0].startsWith('Baue eine Hütte'));P.inv=P.inv.map(()=>null);
 + o.leer=z();add('holz',34);o.halb=z();add('holz',34);o.voll=z();S.st.built.wall1=6;take('holz',68);o.tuerf=z();add('holz',8);o.tuer=z();S.st.built.door=1;o.fertig=curQ()[1]();
 + S.q=1;take('holz',cnt('holz'));o.axt=z();add('holz',5);add('stein',3);o.axt2=z();
++ S.q=Q.findIndex(q=>q[0].startsWith('Sichere eine Tür'));take('schrott',cnt('schrott'));add('schrott',2);o.sl=z();add('schrott',4);o.sl2=z();S.st.built.door=0;o.sl3=z();
 + S.q=Q.length-1;o.rest=anZiel(curQ())[2]===curQ()[2];
 + const w=[];S.t=1.45;S.airD=0;S.air=null;EVG.t=S.play;abwurf.call(null);S.airD=dayNo();const a=S.air;EVG.t=S.play;abwurf();w.push(S.air===a&&S.airD===0);EVG.t=S.play-200;S.airD=dayNo();abwurf();w.push(S.air!==a&&!!S.air&&S.airD===dayNo());w.push(!EVG.frei());o.w=w;return o});
-+console.log(JSON.stringify(r));ok('Hütte ohne Holz: 0/68',r.leer.includes('Holz 0/68'));ok('halb: 34/68',r.halb.includes('34/68'));ok('genug Holz: Wände setzen',r.voll.startsWith('Schritt 2')&&r.voll.includes('6 Wände'));ok('Tür fehlt Holz',r.tuerf.startsWith('Schritt 3')&&r.tuerf.includes('0/8'));ok('Tür setzen',r.tuer.includes('Lücke'));ok('Ziel erfüllt',r.fertig[0]===r.fertig[1]);ok('Axt: was fehlt',r.axt.includes('Holz 0/5')&&r.axt.includes('Stein'));ok('Axt: alles da',r.axt2.includes('Herstellen'));ok('andere Ziele unverändert',r.rest);ok('Abwurf wartet, wenn gerade etwas war',r.w[0]);ok('Abwurf kommt danach',r.w[1]&&r.w[2]);
++console.log(JSON.stringify(r));ok('Hütte ohne Holz: 0/68',r.leer.includes('Holz 0/68'));ok('halb: 34/68',r.halb.includes('34/68'));ok('genug Holz: Wände setzen',r.voll.startsWith('Schritt 2')&&r.voll.includes('6 Wände'));ok('Tür fehlt Holz',r.tuerf.startsWith('Schritt 3')&&r.tuerf.includes('0/8'));ok('Tür setzen',r.tuer.includes('Lücke'));ok('Ziel erfüllt',r.fertig[0]===r.fertig[1]);ok('Axt: was fehlt',r.axt.includes('Holz 0/5')&&r.axt.includes('Stein'));ok('Axt: alles da',r.axt2.includes('Herstellen'));ok('Schloss: Schrott fehlt',r.sl.includes('Schrott 2/6'));ok('Schloss: alles da',r.sl2.includes('„Schloss“'));ok('Schloss ohne Tür: erst die Tür',!r.sl3.includes('Schrott'));ok('andere Ziele unverändert',r.rest);ok('Abwurf wartet, wenn gerade etwas war',r.w[0]);ok('Abwurf kommt danach',r.w[1]&&r.w[2]);
 +console.log(bad?bad+' Probleme':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
 diff -ruN '--exclude=*.png' n107/tests/tour.js n108/tests/tour.js
 --- n107/tests/tour.js	1970-01-01 00:00:00.000000000 +0000
