@@ -587,8 +587,8 @@ diff -ruN '--exclude=*.webp' n110/restlicht/js/see.js n111/restlicht/js/see.js
  // Bodenart am Bildpunkt, mit derselben Verzerrung wie auf dem gezeichneten Boden
 diff -ruN '--exclude=*.webp' n110/restlicht/js/still.js n111/restlicht/js/still.js
 --- n110/restlicht/js/still.js	1970-01-01 00:00:00.000000000 +0000
-+++ n111/restlicht/js/still.js	2026-12-30 21:54:46.835200109 +0000
-@@ -0,0 +1,48 @@
++++ n111/restlicht/js/still.js	2026-12-30 22:01:04.523222560 +0000
+@@ -0,0 +1,51 @@
 +// Restlicht: eine ruhige Insel. Kein Patrouillenhubschrauber, kein Spähpanzer, keine Bosse.
 +// Wer auf jemanden schießt, bekommt es mit ihm zu tun und höchstens mit einem direkt daneben, nicht mit allen.
 +'use strict';
@@ -637,6 +637,9 @@ diff -ruN '--exclude=*.webp' n110/restlicht/js/still.js n111/restlicht/js/still.
 + for(const e of ERF)if(T[e[0]])[e[2],e[3],e[4]]=T[e[0]]}
 +// Tresor und Rucksack zählen beim ersten Öffnen, wie früher der Sieg
 +{const b0=openBox;openBox=function(i,o){const neu=o.id==='bchest'&&S.in===1&&!Z.won||o.id==='hnest'&&!Z.brO;const r=b0(i,o);if(neu&&UI.p==='box'){if(o.id==='bchest'){Z.won=1;S.st.boss=(S.st.boss||0)+1}else{Z.brO=1;S.st.brut=(S.st.brut||0)+1}quest();SAVE.now(S)}return r}}
++// ---------- Namen und Texte ohne Bosse ----------
++Object.assign(I.waechter||{},{n:'Bunkerweste'});Object.assign(I.stachel||{},{d:'Aus dem Rucksack eines Bergmanns. Das Gift wirkt nach.'});
++Object.assign(I.tkrone||{},{n:'Steigerhelm',d:'Kopf. 15 % weniger Schaden, und die Lampe leuchtet dir den Weg.'});O[OID.tschatz].n='Kiste der Bergrettung';
 diff -ruN '--exclude=*.webp' n110/restlicht/js/tiefe.js n111/restlicht/js/tiefe.js
 --- n110/restlicht/js/tiefe.js	2026-12-30 18:42:46.554113342 +0000
 +++ n111/restlicht/js/tiefe.js	2026-12-30 21:54:28.262983783 +0000
