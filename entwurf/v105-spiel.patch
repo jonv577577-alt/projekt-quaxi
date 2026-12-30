@@ -134,7 +134,7 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/core.js n105/restlicht/js/core.js
  ob('bag',{n:'Dein Rucksack',box:'grave',flat:0,lt:[30,'#ffd98a']});
 diff -ruN '--exclude=*.webp' n104/restlicht/js/ego.js n105/restlicht/js/ego.js
 --- n104/restlicht/js/ego.js	2026-12-30 07:40:18.102196218 +0000
-+++ n105/restlicht/js/ego.js	2026-12-30 09:27:52.510127729 +0000
++++ n105/restlicht/js/ego.js	2026-12-30 10:02:25.069418851 +0000
 @@ -85,7 +85,7 @@
    const rinde=M3.rinde||(M3.rinde=stoff(glattT(rindeF(),{wdh:1}))),blatt=(n,F,a)=>M3['s'+n]||(M3['s'+n]=stoff(glattT(a===2?nadelF(F):laubF(F)),{at:.38,ds:1,wind:.018,ab:1.2}));
    if(id==='oak'){const[a,b]=eiche(v,fern);return[{g:a,s:rinde},{g:b,s:blatt('laub',LAUB,1)}]}if(id==='pine'||id==='eistanne'){const[a,b]=kiefer(v,fern);return[{g:a,s:rinde},{g:b,s:id==='pine'?blatt('nadel',NAD,2):blatt('schnee',['#3d6470','#8fb8c4','#dcecf0','#ffffff'],2)}]}
@@ -144,6 +144,15 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/ego.js n105/restlicht/js/ego.js
    const FELS={rock:[['#9aa0a8']],ore:[['#7d7d84','#d08a48','#e0a565']],titanerz:[['#6f7c90','#8fe0ff','#c8f2ff'],.5,.8],obsid:[['#2a2036','#6a3fb0','#3b2c52'],.5,.8],eisblock:[['#a9dcec','#e6f8ff','#c8ecf7']],meteor:[['#3a4152','#7fc4ff','#4d5870'],.8,.6],hstal:[['#5d5868'],.24,.9],pebble:[['#9298a0'],.2,.16]}[id];
    if(FELS)return[{g:felsM(v,FELS[0].map(farb),FELS[1]||.62,FELS[2]||.62),s:M3.fels||(M3.fels=stoff(glattT(felsF(),{wdh:1})))}];
    const V=SP[o.offen&&!SP[id]?o.offen:id];if(!V||!V.length)return null;const bi=V[Math.min(v,V.length-1)],c=o.wall||o.flat?sauber(bi):ohneRand(bi),st=(q={})=>stoff(glattT(feinB(c,.16,q.al)),{at:.5,...q});
+@@ -222,7 +222,7 @@
+   this.pl.forEach((p,k)=>{const a=l[k];if(!a){p.intensity=0;return}const o=a[6],h=hash(a[5],1);let v=1;if(['fire','lagerf','torch','kamin','ofena'].includes(o.id))v=.9+Math.sin(REN.t*11+h*9)*.08+Math.sin(REN.t*23+h*5)*.05;if(o.flick&&hash(Math.floor(REN.t*9),a[5])>.93)v=.35;if(o.pulse)v=.6+Math.sin(REN.t*3+h*6)*.35;p.position.set(a[1],a[2],a[3]);p.color.set(a[4][1]);p.distance=a[4][0]/T*(o.pl?1.7:2);p.intensity=v*(o.pl?(Z.lvl?5:FAK.an()?5.5:3.2):a[0]===-1?30:o.fk?17:9)*Math.max(d,.25)})},V:null,
+ decke(){const an=!!Z.lvl;if(!this.dk){const c=cv(32,32);for(let y=0;y<32;y++)for(let x=0;x<32;x++){const n=vnoise(x*.3,y*.3,5)*.6+hash(x,y,3)*.4,v=50+n*42|0;R(c,x,y,1,1,`rgb(${v},${v*.96|0},${v*1.06|0})`)}const t=texAus(c,{wdh:1});t.repeat.set(50,50);this.dk=new THREE.Mesh(new THREE.PlaneGeometry(100,100).rotateX(Math.PI/2),new THREE.MeshLambertMaterial({map:t}));this.dk.frustumCulled=false;this.sz.add(this.dk)}this.dk.visible=an;if(an)this.dk.position.set(Math.round(P.x/T/2)*2,EH,Math.round(P.y/T/2)*2)},
+ // ---------- Hände und Gegenstand ----------
+-hand(dt){let h=this.ha;if(!h){h=this.ha=new THREE.Group();this.k.add(h);this.hd={}}const w=weapon(),e=P.inv[P.sel];if(P.sw>(this.swa||0)+.001){this.hz=0;this.hd3=P.shot?.2:clamp(P.cd*.95,.26,.44);this.hit=P.shot?w.id:P.held;this.hs3=P.shot;this.hn=(this.hn||0)+1}this.swa=P.sw;this.hz=(this.hz??9)+dt;const HA=this.hz<this.hd3,id=HA?this.hit:e&&IC[e.i]&&['wep','tool','gun','eat','mat','wurf'].includes(I[e.i].k)?e.i:w.id;h.visible=!dead&&!faehrt()&&!(S.raft&&sail());if(!h.visible)return;const key=(build?'bau':id||'faust')+'|'+(P.arm||'')+figur()+(this.k.aspect<1?'h':'');if(this.hk!==key){this.hk=key;while(h.children.length){const m=h.children[0];h.remove(m);m.traverse(c=>{if(c.userData.weg)c.geometry.dispose()})}const pal=LOOKP[/^p\d+/.exec(figur())[0]]||PAL.p0;const it=build?(build.id==='x'?'hammer':'plan'):id;haendeBau(h,it,build?'wep':id&&I[id]?I[id].k:'',pal)}
++hand(dt){let h=this.ha;if(!h){h=this.ha=new THREE.Group();this.k.add(h);this.hd={}}const w=weapon(),e=P.inv[P.sel];if(P.sw>(this.swa||0)+.001){this.hz=0;this.hd3=P.shot?.2:clamp(P.cd*.95,.26,.44);this.hit=P.shot?w.id:P.held;this.hs3=P.shot;this.hn=(this.hn||0)+1}this.swa=P.sw;this.hz=(this.hz??9)+dt;const HA=this.hz<this.hd3,id=HA?this.hit:handDa()||w.id;h.visible=!dead&&!faehrt()&&!(S.raft&&sail());if(!h.visible)return;const key=(build?'bau':id||'faust')+'|'+(P.arm||'')+figur()+(this.k.aspect<1?'h':'');if(this.hk!==key){this.hk=key;while(h.children.length){const m=h.children[0];h.remove(m);m.traverse(c=>{if(c.userData.weg)c.geometry.dispose()})}const pal=LOOKP[/^p\d+/.exec(figur())[0]]||PAL.p0;const it=build?(build.id==='x'?'hammer':'plan'):id;haendeBau(h,it,build?'wep':id&&I[id]?I[id].k:'',pal)}
+   // Schlag um den Ellbogen: kurz ausholen, durchziehen, zurück
+   const q=HA?this.hz/this.hd3:1,gl=t=>t*t*(3-2*t),f=!HA||this.hs3?0:q<.14?-.32*gl(q/.14):q<.42?-.32+1.32*gl((q-.14)/.28):1-gl((q-.42)/.58),ha=HA&&this.hs3?Math.sin(Math.min(1,q*1.25)*Math.PI)*(1-q*.4):0;
+   let b=0,bx=0;if(P.mov&&P.roll<=0){b=Math.abs(Math.sin(P.an*.8))*.022;bx=Math.cos(P.an*.8)*.018}const ld=0,st=this.k.aspect<1?1:0,sc=st?.66:.8,k3=I[id]?.k,stich=!id||id==='speer'||id==='harpune'||id==='stachel',se=this.hn%2?1:-1;
 diff -ruN '--exclude=*.webp' n104/restlicht/js/endg.js n105/restlicht/js/endg.js
 --- n104/restlicht/js/endg.js	2026-12-30 07:07:48.605384332 +0000
 +++ n105/restlicht/js/endg.js	2026-12-30 08:58:23.670926341 +0000
@@ -170,8 +179,45 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/foto.js n105/restlicht/js/foto.js
  {const h0=EGO.halme;EGO.halme=function(){if(!FOTO.da)return h0.call(this);const N=new Netz(),T=['grasa','grasc','grasb','grasa'];for(let k=0;k<3;k++){const a=k*1.05+.3,c=Math.cos(a),s=Math.sin(a),o=(k%2-.5)*.26;FOTO.karte(N,T[k],[-s*o,.27,c*o],[c*.56,0,s*.56],[0,.29,0],[0,1,0],GRAU3(.72),GRAU3(1.3))}this.topf('gras',N.fertig(),FOTO.gruen({wind:.16,at:.3}),{st:1,sch:0,max:2600});const W=new Netz();for(let k=0;k<2;k++){const a=k*1.57+.3;FOTO.karte(W,k?'grasc':'grasa',[0,.27,0],[Math.cos(a)*.62,0,Math.sin(a)*.62],[0,.29,0],[0,1,0],GRAU3(.72),GRAU3(1.3))}this.topf('grasw',W.fertig(),FOTO.gruen({wind:.16,at:.3}),{st:1,sch:0,max:2600})}}
 diff -ruN '--exclude=*.webp' n104/restlicht/js/game.js n105/restlicht/js/game.js
 --- n104/restlicht/js/game.js	2026-12-30 07:07:48.606660477 +0000
-+++ n105/restlicht/js/game.js	2026-12-30 09:12:16.179355455 +0000
-@@ -230,7 +230,7 @@
++++ n105/restlicht/js/game.js	2026-12-30 10:02:25.067700006 +0000
+@@ -58,8 +58,13 @@
+   UI.dirty=1}
+ const best=f=>{let b=null;for(const e of P.inv)if(e&&f(I[e.i])){const w=waffe(e.i);if(!b||w.dmg*(w.pw||1)>b.dmg*(b.pw||1))b=w,b.id=e.i}return b};
+ const FIST={n:'Faust',dmg:5,cd:.42,rg:18,kb:60,pw:1};
+-function weapon(){const e=P.inv[P.sel],d=e&&I[e.i];if(d&&(d.k==='wep'||d.k==='tool'||d.k==='gun')){d.id=e.i;if(d.k!=='gun'||cnt(d.am)>0){const w=waffe(e.i);w.id=e.i;return w}}return best(d=>d.k==='wep'||d.k==='tool')||FIST}
+-const toolFor=t=>best(d=>d.k==='tool'&&d.tool===t)||best(d=>d.tool==='beide');
++function weapon(){const e=P.inv[P.sel],d=e&&I[e.i];if(d&&(d.k==='wep'||d.k==='tool'||d.k==='gun')){d.id=e.i;const w=waffe(e.i);w.id=e.i;return w}return FIST}
++// Geschlagen wird immer nur mit dem, was man in der Hand hält. Nichts wechselt von selbst.
++const toolFor=t=>{const w=weapon();return w.k==='tool'&&(w.tool===t||w.tool==='beide')?w:null};
++const handDa=()=>{const e=P.inv[P.sel];return e&&IC[e.i]&&['wep','tool','gun','eat','mat','wurf'].includes(I[e.i].k)?e.i:null};
++let handHin=0;function handTool(t){const g=toolFor(t);if(g)return g;const w=weapon(),h=P.inv.find(e=>e&&I[e.i].k==='tool'&&(I[e.i].tool===t||I[e.i].tool==='beide'));
++  if(S.play>handHin||S.play<handHin-9){handHin=S.play+6;say(h?'Nimm '+I[h.i].n+' in die Hand':t==='axe'?'Dafür brauchst du eine Axt in der Hand':'Dafür brauchst du eine Hacke in der Hand')}
++  return w.id&&w.k!=='gun'?{...w,cd:Math.max(.5,w.cd),pw:w.k==='tool'?w.pw*.3:.5}:{id:handDa(),cd:.5,pw:.4}}
+ // Wie am ersten Tag: Wer gar kein Werkzeug hat, hebt einen Felsbrocken auf
+ function brockenGeben(){if(S.tp||P.inv.some(e=>e&&e.i!=='fackel'&&(I[e.i].k==='tool'||I[e.i].k==='wep')))return;const f=P.inv.findIndex(e=>!e);if(f>=0){P.inv[f]={i:'brocken',q:1};if(!P.inv[P.sel])P.sel=Math.min(f,4);if(!cnt('fackel'))add('fackel',1,1);UI.dirty=1}}
+ 
+@@ -106,15 +111,15 @@
+ // Von oben schießt man auch auf Gegner weiter unten
+ function nearestMob(r,see){let b=null,d=r;for(const e of E){if(e.hp<=0||e.z>S.fz||(!see&&e.z!==S.fz))continue;const q=hyp(e.x-P.x,e.y-P.y)-e.m.r;if(q<d&&(!see||(e.z<S.fz?frei(P.x,P.y-4,e.x,e.y-4):los(P.x,P.y-4,e.x,e.y-4)))){d=q;b=e}}return b}
+ function harvestTarget(){let b=-1,bd=30;const X=tx(P.x),Y=tx(P.y);for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){const o=objAt(x,y);if(!o||!o.dr||o.st)continue;const dx=x*T+8-P.x,dy=y*T+8-P.y,d=hyp(dx,dy)-(Math.cos(Math.atan2(dy,dx)-(P.ang||0))*5);if(d<bd){bd=d;b=idx(x,y)}}return b}
+-function act(){if(P.cd>0||P.roll>0)return;BEW=null;if(faehrt()&&weapon().k!=='gun'&&!wurfDa()){P.cd=.6;return hupen()}{const wf=wurfDa();if(wf&&werfen(wf))return}const w=weapon();
++function act(){if(P.cd>0||P.roll>0)return;BEW=null;if(faehrt()&&weapon().k!=='gun'&&!wurfDa()){P.cd=.6;return hupen()}{const wf=wurfDa();if(wf&&werfen(wf))return}const w=weapon();if(w.k==='gun'&&cnt(w.am)<=0){P.cd=.45;SND.fx('no');num(P.x,P.y-28,w.am==='pfeil'?'Keine Pfeile!':w.am==='granate'?'Keine Granaten!':'Keine Kugeln!','#ff9a7a');return}
+   if(w.k==='gun'&&!laedt(w)){const e=nearestMob(w.rg,1);if(e&&w.gr)return rohr(w,e);if(e){const kr=zielSchuss(e);schussAb(w);const a=Math.atan2(e.y-6-(P.y-6),e.x-P.x);face(Math.cos(a),Math.sin(a));P.ang=a;take(w.am,1);P.cd=w.cd*.9**runeN('hast');P.sw=.16;P.shot=1;const n=w.pel||1;for(let i=0;i<n;i++){const b=a+(n>1?(i-(n-1)/2)*.11:(Math.random()-.5)*(w.spr||.05)*(P.mov?1.4:kr?.2:1)*(P.du?.6:1));SH.push({z:S.fz,hi:e.z<S.fz?1:0,dz:S.fz-e.z,l0:w.rg/w.sp*1.3,pi:w.pierce,x:P.x+Math.cos(a)*9,y:P.y-6+Math.sin(a)*9,vx:Math.cos(b)*w.sp,vy:Math.sin(b)*w.sp,d:w.dmg*adrK()*mahlS()*talFern()*(1+.08*fae('kraft')),l:w.rg/w.sp*1.3,me:1,kr,ar:w.am==='pfeil'})}SND.fx(w.am==='pfeil'?'bow':w.leise?'leise':'shot');if(w.am==='kugel'||w.xpl){schussRauch(a,w);LTS.push({x:P.x+Math.cos(a)*14,y:P.y-6+Math.sin(a)*14,r:95,l:.07,c:'#ffd98a'});shake=Math.max(shake,3);if(!EGO.on)FX.push({x:P.x+Math.cos(a)*14,y:P.y-6+Math.sin(a)*14,vx:0,vy:0,c:'#ffe08a',l:.06,z:6});for(const m of E)if(m.st==='idle'&&hyp(m.x-P.x,m.y-P.y)<(w.leise?55:230))m.st='chase'}waffeLeer(w.am);magNach(w);UI.dirty=1;return}}
+-  const mw=w.k==='gun'?best(d=>d.k==='wep'||d.k==='tool')||FIST:w,near=nearestMob(mw.rg+16);
+-  if(near){const a=Math.atan2(near.y-P.y,near.x-P.x),C=kombo(mw);face(Math.cos(a),Math.sin(a));P.ang=a;P.cd=mw.cd*C.cd*.9**runeN('hast');P.sw=P.sw0=Math.min(.24,mw.cd*.6)*(C.n===3?1.25:1);P.shot=0;P.held=mw.id;SND.fx('swing');P.kx+=Math.cos(a)*50;P.ky+=Math.sin(a)*50;
++  const mw=w.k==='gun'?{...FIST,id:w.id}:w,near=nearestMob(mw.rg+16);
++  if(near){const a=Math.atan2(near.y-P.y,near.x-P.x),C=kombo(mw);face(Math.cos(a),Math.sin(a));P.ang=a;P.cd=mw.cd*C.cd*.9**runeN('hast');P.sw=P.sw0=Math.min(.24,mw.cd*.6)*(C.n===3?1.25:1);P.shot=0;P.held=mw.id||handDa();SND.fx('swing');P.kx+=Math.cos(a)*50;P.ky+=Math.sin(a)*50;
+     for(const e of E){if(e.hp<=0||e.z!==S.fz)continue;const dx=e.x-P.x,dy=e.y-P.y,d=hyp(dx,dy)-e.m.r;if(d>mw.rg+8)continue;let q=Math.abs(((Math.atan2(dy,dx)-a+Math.PI*3)%TAU)-Math.PI);if(q>(mw.stab?.5:1.15)*C.br&&d>8)continue;if(mw.leech&&!e.m.prey)P.hp=Math.min(100,P.hp+mw.leech),UI.bars=1;nahTreffer(e,mw.dmg*ueberK(e)*adrK()*mahlS()*(1+.08*fae('kraft'))*talNah(),Math.cos(a)*(mw.kb||80),Math.sin(a)*(mw.kb||80),mw.burn,C)}return}
+   if(w.k==='gun'&&NLAD&&nearestMob(w.rg,1))return;
+   KOM.n=0;const i=harvestTarget();
+-  if(i>=0){const o=O[Z.o[i]],X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+8,t=o.tl&&toolFor(o.tl);face(X-P.x,Y-P.y);P.cd=o.pk?.22:t?t.cd:.46;P.sw=P.sw0=.2;P.shot=0;P.held=t?t.id:null;bewHack(o,t,X,Y);hiebAb(i,o,t?t.pw*(1+.5*mahl('abbau')):1,X,Y);return}
+-  P.cd=mw.cd;P.sw=P.sw0=.2;P.shot=0;P.held=mw.id;SND.fx('swing')}
++  if(i>=0){const o=O[Z.o[i]],X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+8,t=o.tl&&!o.pk&&handTool(o.tl);face(X-P.x,Y-P.y);P.cd=o.pk?.22:t?t.cd:.46;P.sw=P.sw0=.2;P.shot=0;P.held=t?t.id:handDa();bewHack(o,t,X,Y);hiebAb(i,o,t?t.pw*(1+.5*mahl('abbau')):1,X,Y);return}
++  P.cd=mw.cd;P.sw=P.sw0=.2;P.shot=0;P.held=mw.id||handDa();SND.fx('swing')}
+ const WOB={};
+ let hiebAb=(...a)=>hitObj(...a);
+ function hitObj(i,o,pw,X,Y){const h=(Z.hp[i]??o.hp)-pw;WOB[i]=.25;hiebStaub(o,X,Y);const wood=o.tl==='axe',met=['car','barrel','ore','server'].includes(o.id);
+@@ -230,7 +235,7 @@
    ['Hole das Kühlmittel aus der Station',()=>teil('frostk'),'Er liegt in der Kühlkammer','frost'],
    ['Stelle eine Titanhacke her',()=>[M('thacke'),1],'Titanerz braucht eine Metallhacke','frost'],
    ['Erreiche das Aschehorn',()=>insel('vulkan'),'Tritt nicht in die Lava','vulkan'],
@@ -180,7 +226,7 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/game.js n105/restlicht/js/game.js
    ['Entzünde den Leuchtturm',()=>[S.st.licht||0,1],'Setze Linse, Kühlmittel und Brennerdüse ein','turm']);
  Q.push(['Sichere eine Tür mit einem Schloss',()=>[S.st.lock||0,1],'Stell dich an deine Tür und tippe auf „Schloss“']);
  Q.push(['Wehre einen Überfall ab',()=>[S.st.raz||0,1],'Plünderer kommen, wenn deine Basis groß genug ist']);
-@@ -390,7 +390,7 @@
+@@ -390,7 +395,7 @@
    const r=Math.random();drop('schrott',18+Math.floor(Math.random()*12),e.x,e.y);drop('kugel',20,e.x,e.y);drop('medkit',1,e.x,e.y);drop(!S.st.blut?(S.st.blut=1,'blutaxt'):r<.3?'blutaxt':r<.5?'gewehr':r<.7?'mp':r<.85?'donner':'waechter',1,e.x,e.y);SAVE.now(S)}
  function trample(e){if(!REN.spar)for(const d of[-1,1])wolke(e.x+d*12,e.y+4,'#a89a7c',{vx:d*18,g:.7,l:.5,a:.5});const X=tx(e.x),Y=tx(e.y);for(let y=Y-1;y<=Y+1;y++)for(let x=X-1;x<=X+1;x++){const o=objAt(x,y);if(!o||o.st||!o.dr||!o.so)continue;if(hyp(x*T+8-e.x,y*T+8-e.y)>19)continue;const i=idx(x,y);fell(i,o,e.x);delete Z.hp[i];Z.gone.push([i,o.id,+(S.t+(o.re||2)).toFixed(2)]);setObj(i,0);burst(x*T+8,y*T+4,['#ad7f52','#50773a','#848a92'],10,60);SND.fx('fall')}}
  function smash(x,y,r,dm){const X=tx(x),Y=tx(y),n=Math.ceil(r/T);for(let b=Y-n;b<=Y+n;b++)for(let a=X-n;a<=X+n;a++){const o=objAt(a,b);if(o&&o.st&&hyp(a*T+8-x,b*T+8-y)<r)hitStruct({sti:idx(a,b),dmg:dm*(hyp(a*T+8-x,b*T+8-y)<26?1:.35),x,y,m:{wall:1}})}}
@@ -189,7 +235,7 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/game.js n105/restlicht/js/game.js
    if(e.k==='koloss'&&!isNight()){e.gone=1;UI.big('Der Koloss zieht ab','Er kommt wieder');return}
    if(dead){e.mv=0;return}trample(e);if(egTakt(e,dt))return;
    if(e.dash>0){e.dash-=dt;const x0=e.x,y0=e.y;move(e,e.dx*215*dt,e.dy*215*dt,6,1);part(e.x,e.y+4,'#8b7a5c',30);if(d<22)hurt(e.dmg,e.x,e.y,wer);if(hyp(e.x-x0,e.y-y0)<215*dt*.4){e.dash=0;e.stun=1.5;shake=11;SND.fx('slam');smash(e.x+e.dx*14,e.y+e.dy*14,24,170)}return}
-@@ -428,7 +428,7 @@
+@@ -428,7 +433,7 @@
  
  // ---------- Reparieren ----------
  // Kosten steigen mit dem Schaden: ganz kaputt = halber Baupreis
@@ -210,6 +256,30 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/haende.js n105/restlicht/js/haend
    const setz=(q,links)=>{dahin=new THREE.Group();h.add(dahin);U[links?'L':'R']=dahin;const[x,y,z,r,w,of]=q,Q=new THREE.Matrix4();if(r==='v'){Q.set(0,0,-1,0,-1,0,0,0,0,-1,0,0,0,0,0,1)}else{Q.makeRotationX(r);if(links)Q.multiply(new THREE.Matrix4().makeScale(-1,1,1))}Q.setPosition(x,y,z);const M=W.clone().multiply(Q),b=(gun||id==='bogen')?links?V(-.26,-.92,-.42):V(.36,-1,-.4):links?V(-.2,-.62,-.34):V(.4,-.74,-.22);if(HAND3.da){HAND3.setz(dahin,M,b,q[7]?'flach':r==='v'||of?'offen':w<.56?'zug':w<.8?'faust':'griff',pal,q[7]?.5:r==='v'||of?.35:gun?.6:.75);dahin=null;return}const wr0=V(.045*(.6+w*.4),-.012,.064),bl=b.clone().applyMatrix4(M.clone().invert()).sub(wr0),off=r==='v'||of,K=[w,off?1:0,q[6]||1,q[7]||0,haut].join();let H=HANDG.get(K);if(!H){H=handNetz(haut,{w,offen:r==='v'||of,hoch:q[6],flach:q[7]});HANDG.set(K,H)}
      const hm=dazu(H,[links&&r!=='v'?HAUTL():HAUT3(),LEDERM()]);hm.matrixAutoUpdate=false;hm.matrix.copy(M);const bn=bl.clone().normalize(),a=wr0.clone().add(bn.clone().multiplyScalar(.05)).applyMatrix4(M),hs=wr0.clone().applyMatrix4(M),TN=new Netz();TN.rohr(hs.toArray(),a.clone().add(a.clone().sub(hs).multiplyScalar(.35)).toArray(),.0225,.0258,18,farb(haut).map((v,i)=>v*[.9,.76,.67][i]));dazu(TN.fertig(),HAUT3()).userData.weg=1;{const LN=new Netz(),P0=t=>hs.clone().lerp(a,t).toArray(),lc=farb('#7a5636'),ld=farb('#4a3220');LN.rohr(P0(-.1),P0(.3),.0285,.0272,22,lc);LN.rohr(P0(.3),P0(.62),.0272,.0292,22,lc);LN.rohr(P0(.62),P0(.7),.0302,.0302,22,ld);LN.rohr(P0(.7),P0(.701),.0302,.021,22,ld);LN.rohr(P0(.6),P0(.62),.0292,.0302,22,ld);LN.rohr(P0(.22),P0(.46),.0291,.0294,22,ld);LN.rohr(P0(.46),P0(.461),.0294,.027,22,ld);LN.rohr(P0(.219),P0(.22),.027,.0291,22,ld);dazu(LN.fertig(),LEDERM()).userData.weg=1;const q=hs.clone().lerp(a,.34),up=V(-.35,.86,.3).normalize(),ax=a.clone().sub(hs).normalize();up.sub(ax.clone().multiplyScalar(up.dot(ax))).normalize();const se=ax.clone().cross(up),SN=new Netz(),pt=(u,v,w)=>q.clone().addScaledVector(se,u).addScaledVector(ax,v).addScaledVector(up,.0294+w).toArray(),me=farb('#b9bec4');for(const[p,o]of[[[-.0085,-.0085],[.0085,-.0085]],[[.0085,-.0085],[.0085,.0085]],[[.0085,.0085],[-.0085,.0085]],[[-.0085,.0085],[-.0085,-.0085]],[[0,-.0085],[0,.004]]])SN.rohr(pt(p[0],p[1],.0008),pt(o[0],o[1],.0008),.0013,.0013,6,me);dazu(SN.fertig(),M3.metallk||(M3.metallk=new THREE.MeshPhongMaterial({vertexColors:true,specular:new THREE.Color('#ffffff'),shininess:60}))).userData.weg=1}b.sub(a).multiplyScalar(1.5).add(a);dazu(aermel(a.toArray(),b.toArray(),pal),TUCH3()).userData.weg=1};
    const g=GRIFFE[id];if(g){if(g.r)setz(g.r,false);if(g.l)setz(g.l,true)}else if(!G&&id&&(art==='eat'||art==='mat'))setz(U.um?U.um.h:[.055,-.02,0,0,1,1,1,.022],false);else if(art==='wurf')setz([.004,-.012,0,0,.94],false);else if(id==='plan')setz([.02,-.01,-.007,0,1,1,1,.006],false);else setz([0,-.02,0,0,id?.94:.62],false)}
+diff -ruN '--exclude=*.webp' n104/restlicht/js/hilfe.js n105/restlicht/js/hilfe.js
+--- n104/restlicht/js/hilfe.js	2026-12-30 07:07:48.605617552 +0000
++++ n105/restlicht/js/hilfe.js	2026-12-30 10:02:25.068454674 +0000
+@@ -21,7 +21,7 @@
+ function waffeNext(){if(!P||dead||UI.p||build||faehrt())return-1;const r=waffenReihe();if(!r.length)return-1;const k=r.indexOf(P.sel);return k<0?r[0]:r.length>1?r[(k+1)%r.length]:-1}
+ function waffeWechsel(){const s=waffeNext();if(s<0)return;const i=P.inv[s].i;useItem(s);P.cd=Math.max(P.cd,.12);SND.fx('ui');num(P.x,P.y-28,I[i].n,'#ffe9b8');wwKey='';UI.dirty=1}
+ // Magazin leer: sofort zur nächsten Schusswaffe, sonst zur Nahkampfwaffe
+-function waffeLeer(am){if(cnt(am)>0)return;const r=waffenReihe(),g=r.find(s=>I[P.inv[s].i].k==='gun')??r.find(s=>I[P.inv[s].i].k!=='wurf');num(P.x,P.y-28,am==='pfeil'?'Keine Pfeile!':am==='granate'?'Keine Granaten!':'Keine Kugeln!','#ff9a7a');SND.fx('no');if(g!=null&&g!==P.sel)useItem(g);wwKey='';UI.dirty=1}
++function waffeLeer(am){if(cnt(am)>0)return;const r=waffenReihe(),g=r.find(s=>I[P.inv[s].i].k==='gun')??r.find(s=>I[P.inv[s].i].k!=='wurf');num(P.x,P.y-28,am==='pfeil'?'Keine Pfeile!':am==='granate'?'Keine Granaten!':'Keine Kugeln!','#ff9a7a');SND.fx('no');wwKey='';UI.dirty=1}
+ function waffeKnopf(){const s=waffeNext(),e=P.inv[P.sel],wf=e&&I[e.i].k==='wurf',w=wf?null:weapon(),jetzt=wf?e.i:w.id&&I[w.id]?w.id:'',n=s<0?'':P.inv[s].i,k=jetzt+'|'+n;if(k===wwKey)return;wwKey=k;const b=$('wwx');b.hidden=!n;if(n){b.innerHTML=pic(n,'l');b.setAttribute('aria-label','Wechseln zu '+I[n].n)}const a=$('aw');a.hidden=!jetzt;$('act').classList.toggle('mw',!!jetzt);if(jetzt){const t=document.createElement('p');t.innerHTML=pic(jetzt);const n=t.firstChild;a.className=n.className;a.style.cssText=n.style.cssText}}
+ 
+ // Ruhigere Welt, also weniger Kugeln in den Kisten: jeder Schuss soll zählen. Festungen und Panzer bleiben, wie sie sind.
+diff -ruN '--exclude=*.webp' n104/restlicht/js/ideen.js n105/restlicht/js/ideen.js
+--- n104/restlicht/js/ideen.js	2026-12-30 07:07:48.605661381 +0000
++++ n105/restlicht/js/ideen.js	2026-12-30 10:02:35.700686533 +0000
+@@ -4,7 +4,7 @@
+ const IDB={holz:1,stein:1,stoff:1};
+ const kenntS=c=>Object.keys(c).every(k=>IDB[k]||S.fund&&S.fund[k]||cnt(k)>0);
+ const zielK=t=>{const h=S.tp?null:hilfe();return h&&h.t===t?h.k:null};
+-const kenntR=r=>!!S.tp||S.fund&&!!S.fund[r.o]||zielK('craft')===r.o||(r.bp&&!gelernt(r)?r.frei?kenntS(r.c):!!(station(3)||S.st.built.bench2||S.fund&&S.fund.teile):kenntS(r.c));
++const kenntR=r=>!!S.tp||!(r.o==='seil'&&!(S.fund&&(S.fund.seil||S.fund.schrott)))&&kenntR0(r),kenntR0=r=>S.fund&&!!S.fund[r.o]||zielK('craft')===r.o||(r.bp&&!gelernt(r)?r.frei?kenntS(r.c):!!(station(3)||S.st.built.bench2||S.fund&&S.fund.teile):kenntS(r.c));
+ // Schönes und Seefahrt kommen erst nach dem ersten eigenen Bett oder der ersten Tür
+ let IDSP=null;
+ const spaetB=k=>{IDSP=IDSP||new Set(BGRUPPEN.filter(g=>['Möbel und Deko','Draußen','Floß und Meer'].includes(g[0])).flatMap(g=>g[1]).concat('palis','palist','paltor','stachb','luke','halbw','halbs'));return IDSP.has(k)&&!(S.st.built.bed||S.st.built.bed2||S.st.built.door)&&S.q<6};
 diff -ruN '--exclude=*.webp' n104/restlicht/js/kapitel.js n105/restlicht/js/kapitel.js
 --- n104/restlicht/js/kapitel.js	2026-12-30 07:07:48.605696229 +0000
 +++ n105/restlicht/js/kapitel.js	2026-12-30 08:58:23.675511006 +0000
@@ -333,6 +403,18 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/moebel.js n105/restlicht/js/moebe
 +shroom:o=>{for(const[x,z,h,q,c]of[[-.1,.02,.13,.085,0],[.09,-.06,.1,.07,1],[.04,.13,.06,.045,0],[-.03,-.14,.045,.034,1]]){const K=[['#6d4528','#7f5432','#8a5e3a'],['#7c5230','#8f6540','#99704a']][c],P=[[.93,0],[1,.16],[.93,.4],[.7,.62],[.36,.75],[.06,.79]];o.r([x,0,z],[x,h*.45,z],q*.56,q*.44,'#d9ccb0',12);o.r([x,h*.45,z],[x,h+.01,z],q*.44,q*.36,'#e4d9c0',12);o.r([x,h-.012,z],[x,h,z],q*.4,q*.93,'#c9b78c',18);
 +  for(let i=0;i<5;i++)o.r([x,h+P[i][1]*q,z],[x,h+P[i+1][1]*q,z],q*P[i][0],q*P[i+1][0],K[Math.min(2,i>>1)],18)}}
  });delete MOEBB.koffer;
+diff -ruN '--exclude=*.webp' n104/restlicht/js/orte.js n105/restlicht/js/orte.js
+--- n104/restlicht/js/orte.js	2026-12-30 07:07:48.605874983 +0000
++++ n105/restlicht/js/orte.js	2026-12-30 10:02:25.069906205 +0000
+@@ -33,7 +33,7 @@
+   const z=S.over,W=z.w;for(let t=0;t<4000;t++){const x=10+Math.random()*140|0,y=10+Math.random()*140|0,i=y*W+x,d=hyp(x-P.x/T,y-P.y/T);if(z.o[i]||![G.GRASS,G.FOREST,G.DIRT,G.SAND].includes(z.g[i])||d<18||d>(t<2500?60:200)||S.fl&&S.fl[i]!=null||z.poi.some(p=>hyp(p.x-x,p.y-y)<p.r+2)||(S.ups||[]).some(u=>u.g[i]!==G.VOID)||!zuFussIn(z,i,84*W+80))continue;
+     if(S.sm&&O[z.o[S.sm.i]]?.id==='schatzk'&&!(z.box[S.sm.i]||[]).length){const a=S.sm.i;setObj(a,0);delete z.box[a];delete z.bt[a]}setObj(i,'xstelle');z.gone=z.gone.filter(e=>e[0]!==i);S.sm={i};SND.fx('quest');UI.big('Schatzkarte','Die Stelle steht auf der Karte, grab beim Kreuz');SAVE.now(S);return true}
+   say('Die Karte ist unleserlich');return false}
+-function grabenTun(i){if((toolFor('pick')||{}).id==='brocken'||!toolFor('pick')){SND.fx('no');return say('Zum Graben brauchst du eine Hacke')}const x=i%Z.w*T+8,y=(i/Z.w|0)*T+8;setObj(i,'schatzk');Z.box[i]=rollLoot('schatz',RNG((S.seed*3+i*17+Math.floor(S.t*100))>>>0),1);S.st.schatz=(S.st.schatz||0)+1;SND.fx('fall');SND.fx('quest');shake=4;burst(x,y,['#7a5a3a','#5b4030','#a89a7c'],30,80);UI.big('Schatz gefunden','Sie haben dich graben gehört!');xp(25);
++function grabenTun(i){if((toolFor('pick')||{}).id==='brocken'||!toolFor('pick')){SND.fx('no');return say('Zum Graben brauchst du eine Hacke in der Hand')}const x=i%Z.w*T+8,y=(i/Z.w|0)*T+8;setObj(i,'schatzk');Z.box[i]=rollLoot('schatz',RNG((S.seed*3+i*17+Math.floor(S.t*100))>>>0),1);S.st.schatz=(S.st.schatz||0)+1;SND.fx('fall');SND.fx('quest');shake=4;burst(x,y,['#7a5a3a','#5b4030','#a89a7c'],30,80);UI.big('Schatz gefunden','Sie haben dich graben gehört!');xp(25);
+   for(let k=0,n=0;k<40&&n<Math.min(4,2+(S.lvl||1)/2);k++){const a=Math.random()*TAU,X=x+Math.cos(a)*105,Y=y+Math.sin(a)*105;if(solidAt(X,Y,1))continue;const e=spawn(n===2?'renner':'schlurf',X,Y);if(e)e.st='chase';n++}quest();SAVE.now(S)}
+ const orteZiel=()=>S.sm&&!S.wo&&['xstelle','schatzk'].includes(O[S.over.o[S.sm.i]]?.id)&&(O[S.over.o[S.sm.i]].id==='xstelle'||(S.over.box[S.sm.i]||[]).length)?[{x:S.sm.i%S.over.w*T+8,y:(S.sm.i/S.over.w|0)*T+8,c:'#ffe08a',n:'Schatz'}]:[];
+ const orteKarte=()=>(S.over.fo||[]).filter(f=>f.s).map(f=>`<i class="fo" title="${FO[f.k].n}" style="left:${f.x/S.over.w*100}%;top:${f.y/S.over.h*100}%"></i>`).join('');
 diff -ruN '--exclude=*.webp' n104/restlicht/js/rohstoffe.js n105/restlicht/js/rohstoffe.js
 --- n104/restlicht/js/rohstoffe.js	1970-01-01 00:00:00.000000000 +0000
 +++ n105/restlicht/js/rohstoffe.js	2026-12-30 09:19:41.890189066 +0000
