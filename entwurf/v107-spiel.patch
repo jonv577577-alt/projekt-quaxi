@@ -293,7 +293,7 @@ diff -ruN '--exclude=*.webp' n106/restlicht/js/presse.js n107/restlicht/js/press
 +{const s0=setObj;setObj=function(i,id,...r){if(S&&S.vw&&S.vw[i]&&Z===S.over&&id!=='verwerter'&&Z.o[i]===OID.verwerter){const m=S.vw[i];delete S.vw[i];for(const e of[...m.e,...m.a])if(e.q>0)drop(e.i,e.q,(i%Z.w)*T+8,(i/Z.w|0)*T+18)}return s0.call(this,i,id,...r)}}
 diff -ruN '--exclude=*.webp' n106/restlicht/js/ruhe.js n107/restlicht/js/ruhe.js
 --- n106/restlicht/js/ruhe.js	1970-01-01 00:00:00.000000000 +0000
-+++ n107/restlicht/js/ruhe.js	2026-12-30 14:31:47.940700813 +0000
++++ n107/restlicht/js/ruhe.js	2026-12-30 14:55:32.311288310 +0000
 @@ -0,0 +1,17 @@
 +// Restlicht: weniger Spektakel. Nur Lebenswichtiges füllt das Bild, alles andere steht klein unter dem Kompass. Plünderer als eigene Gruppe gibt es nicht mehr: Lager und Festungen entstehen nicht mehr neu, vorhandene bleiben stehen.
 +'use strict';
@@ -311,7 +311,7 @@ diff -ruN '--exclude=*.webp' n106/restlicht/js/ruhe.js n107/restlicht/js/ruhe.js
 + // Friedliche Mitspieler stören den Schlaf nicht
 + }
 +// Verwerter und Technikräume stehen schon beim ersten Bild, nicht erst eine Sekunde danach
-+{const p0=play;play=function(...a){const r=p0.apply(this,a);try{if(S&&P&&Z===S.over){PRS.stell();if(TRR.da())TRR.stell()}}catch(e){reportError(e)}return r}}
++{const p0=play;play=function(...a){const r=p0.apply(this,a);try{if(S&&P&&Z===S.over){const n=()=>Object.keys(S.vwo||{}).length+Object.keys(S.tr||{}).length;for(let k=0,v=-1;k<60&&v!==n();k++){v=n();PRS.stell();if(TRR.da())TRR.stell()}}}catch(e){reportError(e)}return r}}
 diff -ruN '--exclude=*.webp' n106/restlicht/js/schuss.js n107/restlicht/js/schuss.js
 --- n106/restlicht/js/schuss.js	2026-12-30 11:55:53.117971682 +0000
 +++ n107/restlicht/js/schuss.js	2026-12-30 13:30:31.215034993 +0000
