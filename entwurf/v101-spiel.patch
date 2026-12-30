@@ -487,6 +487,18 @@ diff -ruN '--exclude=*.webp' n/restlicht/js/huette.js n101/restlicht/js/huette.j
  // ---------- Gerät merken ----------
  // Beim nächsten Start gleich mit der Feinheit beginnen, die flüssig lief. Nach einer Woche wird neu probiert.
  // Bildstufen: „Automatisch“ sucht die beste flüssige Einstellung und merkt sie sich, „Flüssig“ und „Schön“ sind fest
+diff -ruN '--exclude=*.webp' n/restlicht/js/ideen.js n101/restlicht/js/ideen.js
+--- n/restlicht/js/ideen.js	2026-12-24 23:39:21.784455211 +0000
++++ n101/restlicht/js/ideen.js	2026-12-30 03:25:59.578690639 +0000
+@@ -8,7 +8,7 @@
+ // Schönes und Seefahrt kommen erst nach dem ersten eigenen Bett oder der ersten Tür
+ let IDSP=null;
+ const spaetB=k=>{IDSP=IDSP||new Set(BGRUPPEN.filter(g=>['Möbel und Deko','Draußen','Floß und Meer'].includes(g[0])).flatMap(g=>g[1]).concat('palis','palist','paltor','stachb','luke','halbw','halbs'));return IDSP.has(k)&&!(S.st.built.bed||S.st.built.bed2||S.st.built.door)&&S.q<6};
+-const kenntB=k=>!!S.tp||S.st.built[k]>0||zielK('build')===k||!spaetB(k)&&kenntS((k==='floor'?FLOOR:O[OID[k]]).bd);
++const kenntB=k=>!!S.tp||S.st.built[k]>0||zielK('build')===k||!trNeu(k)&&!spaetB(k)&&kenntS((k==='floor'?FLOOR:O[OID[k]]).bd);
+ const ideenListe=()=>[...REC.filter(kenntR).map(r=>I[r.o].n),...BUILDS.filter(k=>k==='floor'||OID[k]).filter(kenntB).map(k=>k==='floor'?FLOOR.n:O[OID[k]].n)];
+ function ideenRest(p){if(filt[p]==='all'||filt[p]==='ja')return'';const n=p==='craft'?REC.filter(r=>!kenntR(r)).length:BUILDS.filter(k=>(k==='floor'||OID[k])&&!kenntB(k)).length;return n?`<p class="dim ide">Noch ${n} ${p==='craft'?'Rezepte':'Bauteile'} verborgen. Neue Stoffe bringen neue Ideen.</p>`:''}
+ let idT=0,idAlt=null;
 diff -ruN '--exclude=*.webp' n/restlicht/js/kampf.js n101/restlicht/js/kampf.js
 --- n/restlicht/js/kampf.js	2026-12-24 17:16:29.741734846 +0000
 +++ n101/restlicht/js/kampf.js	2026-12-30 00:37:10.803505562 +0000
@@ -1176,8 +1188,8 @@ diff -ruN '--exclude=*.webp' n/restlicht/js/tasche.js n101/restlicht/js/tasche.j
  const h0=UI.hud;UI.hud=function(){const n=this.bars||this.dirty;h0.call(this);if(n&&P)for(const[k,v]of[['hp',P.hp],['fo',P.food],['wa',P.water]])$(k).parentNode.dataset.n=Math.max(0,Math.ceil(v))}}
 diff -ruN '--exclude=*.webp' n/restlicht/js/treppen.js n101/restlicht/js/treppen.js
 --- n/restlicht/js/treppen.js	1970-01-01 00:00:00.000000000 +0000
-+++ n101/restlicht/js/treppen.js	2026-12-30 00:17:22.933428341 +0000
-@@ -0,0 +1,52 @@
++++ n101/restlicht/js/treppen.js	2026-12-30 03:25:59.575659208 +0000
+@@ -0,0 +1,54 @@
 +// Restlicht: Treppenformen. L-Treppe (rechts und links), U-Treppe und Wendeltreppe, jede auf einem einzigen Feld.
 +// Im Spielstand steht immer die gewöhnliche Treppe 'stair'; z.ts[Feld] merkt sich die Form (fehlt: gerade). Ausbau, Zerfall und Tragwerk gelten dadurch von allein.
 +'use strict';
@@ -1185,6 +1197,8 @@ diff -ruN '--exclude=*.webp' n/restlicht/js/treppen.js n101/restlicht/js/treppen
 +const TRF={stairl:{k:1,p:[8,-8],R:8,W:90,f:0,s:1,aus:1},stairj:{k:2,p:[8,-8],R:8,W:90,f:0,s:-1,aus:3},stairu:{k:3,p:[0,-8],R:3.6,W:180,f:0,s:1,aus:2},stairw:{k:4,p:[0,0],R:3.6,W:270,f:-90,s:1,aus:1}},TRFK=[null,...Object.values(TRF)],TGR=Math.PI/180;
 +for(const[k,n,d]of[['stairl','L-Treppe rechts','Unten geradeaus hinein, oben nach rechts hinaus.'],['stairj','L-Treppe links','Unten geradeaus hinein, oben nach links hinaus.'],['stairu','U-Treppe','Dreht sich um: Oben kommst du über dem Eingang heraus.'],['stairw','Wendeltreppe','Dreht sich um einen Pfosten. Oben geht es nach rechts hinaus.']])ob(k,{n,so:1,inn:1,hp:700,bd:{...O[OID.stair].bd},st:1,use:'up',d});
 +{const N=Object.keys(TRF);BUILDS.splice(BUILDS.indexOf('stair')+1,0,...N);const g=BGRUPPEN.find(g=>g[1].includes('stair'));if(g)g[1].splice(g[1].indexOf('stair')+1,0,...N)}
++// Die besonderen Formen tauchen in der Liste erst auf, wenn die erste Treppe steht
++const trNeu=k=>!!TRF[k]&&!S.tp&&!(S.st.built.stair>0);
 +const trForm=(z,i)=>z.ts&&TRFK[z.ts[i]]||null,trBasis=id=>TRF[id]?'stair':id;
 +// Weltpunkt -> Sicht der Treppe: u nach rechts, v geradeaus
 +function trUV(F,d,X,Y,px,py){const[a,b]=TRI[d],x=px-X,y=py-Y;return[(-x*b+y*a)*F.s,x*a+y*b]}
