@@ -1,12 +1,12 @@
 diff -ruN '--exclude=*.webp' n106/restlicht/index.html n107/restlicht/index.html
 --- n106/restlicht/index.html	2026-12-30 11:40:06.710073972 +0000
-+++ n107/restlicht/index.html	2026-12-30 12:01:54.608036842 +0000
++++ n107/restlicht/index.html	2026-12-30 13:25:31.499861204 +0000
 @@ -33,5 +33,5 @@
  <script src="js/stufen.js?v=106"></script><script src="js/quer.js?v=106"></script>
  <script src="js/wacht.js?v=106"></script>
  <script src="js/wegpunkt.js?v=106"></script><script src="js/schuetze.js?v=106"></script><script src="js/sprengung.js?v=106"></script><script src="js/techbaum.js?v=106"></script><script src="js/feindbasis.js?v=106"></script><script src="js/faellen.js?v=106"></script><script src="js/feuer.js?v=106"></script><script src="js/bauteile.js?v=106"></script>
 -<script src="js/treppen.js?v=106"></script><script src="js/decke.js?v=106"></script><script src="js/einsturz.js?v=106"></script><script src="js/ziehen.js?v=106"></script><script src="js/waffen4.js?v=106"></script><script src="js/waffen5.js?v=106"></script><script src="js/material.js?v=106"></script><script src="js/bodenstaendig.js?v=106"></script><script src="js/greifen.js?v=106"></script><script src="js/essen.js?v=106"></script><script src="js/kleider3.js?v=106"></script><script src="js/physik.js?v=106"></script><script src="js/vorhang.js?v=106"></script><script src="js/rohstoffe.js?v=106"></script><script src="js/mitspieler.js?v=106"></script><script src="js/begegnung.js?v=106"></script><script src="js/web.js?v=106"></script>
-+<script src="js/treppen.js?v=106"></script><script src="js/decke.js?v=106"></script><script src="js/einsturz.js?v=106"></script><script src="js/ziehen.js?v=106"></script><script src="js/waffen4.js?v=106"></script><script src="js/waffen5.js?v=106"></script><script src="js/material.js?v=106"></script><script src="js/bodenstaendig.js?v=106"></script><script src="js/greifen.js?v=106"></script><script src="js/essen.js?v=106"></script><script src="js/kleider3.js?v=106"></script><script src="js/physik.js?v=106"></script><script src="js/vorhang.js?v=106"></script><script src="js/rohstoffe.js?v=106"></script><script src="js/mitspieler.js?v=106"></script><script src="js/begegnung.js?v=106"></script><script src="js/presse.js?v=106"></script><script src="js/ziele.js?v=106"></script><script src="js/fern.js?v=106"></script><script src="js/technikraum.js?v=106"></script><script src="js/web.js?v=106"></script>
++<script src="js/treppen.js?v=106"></script><script src="js/decke.js?v=106"></script><script src="js/einsturz.js?v=106"></script><script src="js/ziehen.js?v=106"></script><script src="js/waffen4.js?v=106"></script><script src="js/waffen5.js?v=106"></script><script src="js/material.js?v=106"></script><script src="js/bodenstaendig.js?v=106"></script><script src="js/greifen.js?v=106"></script><script src="js/essen.js?v=106"></script><script src="js/kleider3.js?v=106"></script><script src="js/physik.js?v=106"></script><script src="js/vorhang.js?v=106"></script><script src="js/rohstoffe.js?v=106"></script><script src="js/mitspieler.js?v=106"></script><script src="js/begegnung.js?v=106"></script><script src="js/presse.js?v=106"></script><script src="js/ziele.js?v=106"></script><script src="js/fern.js?v=106"></script><script src="js/technikraum.js?v=106"></script><script src="js/leiste.js?v=106"></script><script src="js/web.js?v=106"></script>
  </body></html>
 diff -ruN '--exclude=*.webp' n106/restlicht/js/begegnung.js n107/restlicht/js/begegnung.js
 --- n106/restlicht/js/begegnung.js	2026-12-30 13:15:03.633688838 +0000
@@ -64,6 +64,46 @@ diff -ruN '--exclude=*.webp' n106/restlicht/js/game.js n107/restlicht/js/game.js
    if(mon<max&&(monT<=0||poi&&!bl&&mon<ortRest(poi))){const p=pos();if(p){monT=bl?3:ni?14+Math.random()*16:26+Math.random()*24;const r=Math.random();if(poi&&(poi.k==='camp'||poi.k==='kraft'||poi.k==='klinik')||d>=3)kind=r<.5?'schlurf':'renner';else if(d>=2||poi)kind=r<.75?'schlurf':'renner';if(d>=4&&ni&&!E.some(e=>e.k==='brecher')&&r<(bl?.5:.22))kind='brecher';kind=ortArt(artWahl(kind),poi,...p);const e=spawn(kind,...p);if(bl)e.st='chase';else{e.lo=1;schlafen(e,poi);if(poi&&poi.x!=null)e.ort=ortK(poi)}}}
    if(bl&&frac()>.86&&S.kolN!==nightNo()&&!E.some(e=>e.k==='koloss')){const p=pos();if(p){const e=spawn('koloss',...p);e.on=1;e.st='chase';UI.big('Der Koloss','Triff ihn hart, während er ausholt');SND.fx('roar');shake=8}}
    if(d>=2&&!E.some(e=>e.k==='wolf')&&Z.g[idx(X,Y)]===G.FOREST&&Math.random()<(ni?.02:.008)){const p=pos();if(p){SND.fx('howl');for(let k=0;k<(d>5?3:2);k++){const x=p[0]+k*9-9,y=p[1]+(k%2)*8;if(!boxHit(x,y,5))spawn('wolf',x,y).st='chase'}}}
+diff -ruN '--exclude=*.webp' n106/restlicht/js/leiste.js n107/restlicht/js/leiste.js
+--- n106/restlicht/js/leiste.js	1970-01-01 00:00:00.000000000 +0000
++++ n107/restlicht/js/leiste.js	2026-12-30 13:25:31.496294034 +0000
+@@ -0,0 +1,21 @@
++// Restlicht: schlanke Leiste unten (eine Reihe) und die ruhig gezeichnete Übersichtskarte.
++'use strict';
++{const S1={bbag:'<path d="M8 6.500V5a4 4 0 0 1 8 0v1.500h1.200A2.800 2.800 0 0 1 20 9.300V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9.300a2.800 2.800 0 0 1 2.800-2.800zm2 0h4V5a2 2 0 0 0-4 0zM7.500 13v2H11v1.500h2V15h3.500v-2z"/>',
++  bcra:'<path d="M14.300 3.200a5.200 5.200 0 0 0-4.600 7.100l-6.300 6.300a2.400 2.400 0 0 0 0 3.400l.6.6a2.400 2.400 0 0 0 3.400 0l6.300-6.300a5.200 5.200 0 0 0 7-5.900l-3.100 3-3-.8-.8-3 3-3.100a5.200 5.200 0 0 0-2.500-1.300z"/>',
++  bbui:'<path d="M12 3.200 2.600 10.800l1.300 1.600L5 11.500V20.500h5.300v-5.300h3.400v5.300H19v-9l1.100.9 1.300-1.600z"/>'};
++ for(const k in S1){const b=$(k),t=b.textContent;b.setAttribute('aria-label',t);b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${S1[k]}</svg><small>${t}</small>`}
++ const n=document.createElement('div');n.id='hnam';$('bot').prepend(n);
++ // Name des gewählten Gegenstands: kurz beim Wechseln, dann ist das Bild wieder frei
++ let alt='',t=0;const h0=UI.hud;UI.hud=function(...a){const r=h0.apply(this,a),e=P&&P.inv[P.sel],k=P?P.sel+'|'+(e?e.i:''):'';if(k!==alt){alt=k;n.textContent=e?I[e.i].n:'';n.classList.toggle('an',!!e);t=performance.now()}else if(t&&performance.now()-t>1700){t=0;n.classList.remove('an')}return r}}
++// ---------- Übersichtskarte ----------
++NAVI.gross=function(){const z=S.over;if(this.gz===z&&this.gc)return this.gc;this.gz=z;const F=Math.ceil(z.w/1024),n=Math.ceil(z.w/F),N=n*n,W=z.w,FF=F*F,R=new Float32Array(N*3),ba=new Float32Array(N),art=new Uint8Array(N),nah=new Uint8Array(N);
++  const so=new Uint8Array(O.length);O.forEach((o,k)=>{if(o)so[k]=o.wall?2:o.tl==='axe'&&o.so?1:0});
++  for(let b=0;b<n;b++)for(let a=0;a<n;a++){let st=0,ha=0,w=0,m=0,r=0,g=0,bl=0,wa=0;for(let v=0;v<F;v++)for(let u=0;u<F;u++){const x=a*F+u,y=b*F+v;if(x>=W||y>=z.h)continue;const i=y*W+x,t=z.g[i],o=so[z.o[i]];if(t===G.WATER){w++;continue}if(t===G.ROAD||t===G.WOOD&&!z.o[i])st++;if(o===2)ha++;else if(o)wa++;const q=GR[t][2];r+=q[0];g+=q[1];bl+=q[2];m++}
++    const k=b*n+a;if(m&&!(st&&m===st)){R[k*3]=r/m;R[k*3+1]=g/m;R[k*3+2]=bl/m}else{R[k*3]=112;R[k*3+1]=122;R[k*3+2]=84}ba[k]=wa/FF;art[k]=w*2>FF?1:ha?3:st?2:0}
++  // Weich zeichnen, nur über Land gemittelt
++  const wei=(A,s)=>{const T1=new Float32Array(A.length);for(const[d,X,Y]of[[1,A,T1],[n,T1,A]])for(let i=0;i<N;i++){let c=0;const v=[0,0,0];for(let j=-2;j<=2;j++){const k=i+j*d;if(k<0||k>=N||art[k]===1||d===1&&((k/n|0)!==(i/n|0)))continue;c++;for(let e=0;e<s;e++)v[e]+=X[k*s+e]}for(let e=0;e<s;e++)Y[i*s+e]=c?v[e]/c:X[i*s+e]}};wei(R,3);wei(ba,1);
++  // Abstand zum Ufer für flaches Wasser
++  nah.fill(12);for(let i=0;i<N;i++)if(art[i]!==1)nah[i]=0;for(let i=n+1;i<N;i++)nah[i]=Math.min(nah[i],nah[i-1]+1,nah[i-n]+1);for(let i=N-n-2;i>=0;i--)nah[i]=Math.min(nah[i],nah[i+1]+1,nah[i+n]+1);
++  const c=cv(n,n),im=c.x.createImageData(n,n),d=im.data;for(let i=0;i<N;i++){const k=i*4,a=i%n,b=i/n|0;let r,g,q;if(art[i]===1){const f=Math.max(0,1-nah[i]/9);r=52+f*f*52;g=100+f*f*50;q=128+f*f*36}else{const w=Math.min(1,ba[i]*3.4),h=.95+(vnoise(a*.05,b*.05,9)-.5)*.16+(vnoise(a*.05-.06,b*.05-.06,9)-vnoise(a*.05+.06,b*.05+.06,9))*1.1;r=R[i*3];g=R[i*3+1];q=R[i*3+2];const m=(r+g+q)/3;r=(r*.82+m*.18)*(1-w)+58*w;g=(g*.82+m*.18)*(1-w)+84*w;q=(q*.82+m*.18)*(1-w)+56*w;r*=h;g*=h;q*=h;if(nah[i+1]&&a<n-1||nah[i-1]||nah[i+n]||nah[i-n]){r=r*.62+78*.2;g=g*.62+72*.2;q=q*.62+58*.2}
++      if(art[i]===2){r=214;g=196;q=158}else if(art[i]===3){r=150;g=74;q=54}}d[k]=r;d[k+1]=g;d[k+2]=q;d[k+3]=255}
++  c.x.putImageData(im,0,0);return this.gc=c};
+diff -ruN '--exclude=*.webp' n106/restlicht/js/navi.js n107/restlicht/js/navi.js
+--- n106/restlicht/js/navi.js	2026-12-30 10:08:30.360374762 +0000
++++ n107/restlicht/js/navi.js	2026-12-30 13:26:25.366147854 +0000
+@@ -13,9 +13,9 @@
+   gross(){const z=S.over;if(this.gz===z&&this.gc)return this.gc;this.gz=z;const F=Math.ceil(z.w/1024),n=Math.ceil(z.w/F),c=cv(n,n),im=c.x.createImageData(n,n),d=im.data;for(let b=0;b<n;b++)for(let a=0;a<n;a++){let st=0,ha=0,ba=0,w=0,g=0;for(let v=0;v<F;v++)for(let u=0;u<F;u++){const x=a*F+u,y=b*F+v;if(x>=z.w||y>=z.h)continue;const i=y*z.w+x,t=z.g[i],o=O[z.o[i]];if(t===G.ROAD||t===G.WOOD&&!o)st++;if(o&&o.wall)ha++;else if(o&&o.tl==='axe'&&o.so)ba++;if(t===G.WATER)w++;else g=t}
+       let q=w*2>F*F?[58,112,140]:GR[g][2],s=.93+vnoise(a*.16,b*.16,9)*.16;if(w&&w<F*F)s*=.88;if(ba&&w*2<=F*F)q=[q[0]*.72,q[1]*.8,q[2]*.72];if(st){q=[74,72,78];s=1}if(ha){q=[222,214,200];s=1}const k=(b*n+a)*4;d[k]=q[0]*s;d[k+1]=q[1]*s;d[k+2]=q[2]*s;d[k+3]=255}c.x.putImageData(im,0,0);return this.gc=c},
+   streifen(z,m,yo,h){const N=this.P,W=z.w,B=m.c.width/N,y0=m.y0+yo,im=m.c.x.createImageData(B*N,h*N),d=im.data,g=(x,y)=>x<0||y<0||x>=W||y>=z.h?G.WATER:z.g[y*W+x];
+-    for(let y=y0;y<y0+h;y++)for(let x=m.x0;x<m.x0+B;x++){const i=y*W+x,t=z.g[i],nw=t===G.WATER,o=O[z.o[i]],q=nw?[58,112,140]:GR[t][2],uf=nw&&(g(x-1,y)!==t||g(x+1,y)!==t||g(x,y-1)!==t||g(x,y+1)!==t),ho=nw?1:.94+vnoise(x*.13,y*.13,9)*.22;
++    for(let y=y0;y<y0+h;y++)for(let x=m.x0;x<m.x0+B;x++){const i=y*W+x,t=z.g[i],nw=t===G.WATER,o=O[z.o[i]],q=nw?[52,100,128]:GR[t][2],uf=nw&&(g(x-1,y)!==t||g(x+1,y)!==t||g(x,y-1)!==t||g(x,y+1)!==t),ho=nw?1:.94+vnoise(x*.13,y*.13,9)*.22;
+       let art=0,f=null;if(o){if(o.wall||o.use==='door'){art=1;f=o.st?[242,196,92]:[222,214,200]}else if(o.st){art=2;f=[242,196,92]}else if(o.tl==='axe'&&o.so&&o.id!=='bush'){art=3;f=/pine|eis|tanne/.test(o.id)?[34,66,46]:[52,88,42]}else if(o.tl==='pick'&&o.so){art=3;f=[142,144,146]}}
+-      for(let b=0;b<N;b++)for(let a=0;a<N;a++){let c=q,s=ho*(.96+hash(x*N+a,y*N+b,3)*.08);if(uf){c=[120,170,182]}if(art===1){c=f;s=1}else if(art===2&&a&&b&&a<N&&b<N){c=f;s=1}else if(art===3&&(a+b+x+y)%5&&hyp(a-1.5,b-1.5)<2.2){c=f;s=.86+(3-a-b)*.07}const k=((y-y0)*N+b)*B*N*4+((x-m.x0)*N+a)*4;d[k]=c[0]*s;d[k+1]=c[1]*s;d[k+2]=c[2]*s;d[k+3]=255}}
++      for(let b=0;b<N;b++)for(let a=0;a<N;a++){let c=q,s=ho*(.96+hash(x*N+a,y*N+b,3)*.08);if(uf){c=[104,150,164]}if(art===1){c=f;s=1}else if(art===2&&a&&b&&a<N&&b<N){c=f;s=1}else if(art===3&&(a+b+x+y)%5&&hyp(a-1.5,b-1.5)<2.2){c=f;s=.86+(3-a-b)*.07}const k=((y-y0)*N+b)*B*N*4+((x-m.x0)*N+a)*4;d[k]=c[0]*s;d[k+1]=c[1]*s;d[k+2]=c[2]*s;d[k+3]=255}}
+     m.c.x.putImageData(im,0,yo*N)},
+   orte(){return S.over.poi.filter(p=>p.n&&p.k!=='schatz')}};
+ // Kartenfenster. Auf der großen Karte: drei Stufen, mit dem Finger verschieben; weit weg stehen nur die Städte und die alten Orte da
 diff -ruN '--exclude=*.webp' n106/restlicht/js/presse.js n107/restlicht/js/presse.js
 --- n106/restlicht/js/presse.js	1970-01-01 00:00:00.000000000 +0000
 +++ n107/restlicht/js/presse.js	2026-12-30 11:49:35.464610816 +0000
@@ -226,10 +266,18 @@ diff -ruN '--exclude=*.webp' n106/restlicht/js/ziele.js n107/restlicht/js/ziele.
 + HILF.push(['Baue eine Hütte',()=>({t:'build',k:B('wall1')<6?'wall1':'door'})],['Stell einen Werkzeugschrank',()=>({t:'build',k:'wschr'})])}
 diff -ruN '--exclude=*.webp' n106/restlicht/style.css n107/restlicht/style.css
 --- n106/restlicht/style.css	2026-12-30 10:57:38.639146608 +0000
-+++ n107/restlicht/style.css	2026-12-30 12:07:58.821348782 +0000
-@@ -185,3 +185,5 @@
++++ n107/restlicht/style.css	2026-12-30 13:25:31.496294034 +0000
+@@ -185,3 +185,13 @@
  
  /* Fähigkeiten: eine Zeile je Karte, Stufen als Striche */
  .fae{grid-template-columns:1fr!important;gap:6px}.fae button{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:3px 10px;min-height:52px;padding:8px 12px;text-align:left}.fae button small{grid-column:1/-1;margin:0;line-height:1.2}.pkt5{display:flex;gap:4px}.pkt5 i{width:13px;height:6px;border-radius:2px;background:#4a4d50}.pkt5 i.an{background:#e0813a}
 +.prs>.prm,.prs>p{grid-column:1/-1}.prs .prm .row{display:flex;flex-wrap:wrap;gap:8px}.prs .prm{padding:10px 12px;background:rgba(255,255,255,.05);border-left:3px solid #ffb545}.prs .prm p{margin:0 0 8px}.prs .prr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:10px}.prs .prr em{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-variant-numeric:tabular-nums}.prs .prr .prp{flex:0 0 26px;height:2px;background:#ffb545}
 +body:has(#big.on) #ql{opacity:0}#ql{transition:opacity .25s}
++/* Eine schmale Reihe unten statt zweier großer: Rucksack, fünf Fächer, Herstellen, Bauen */
++.gki canvas{image-rendering:auto}.gki #mapn{-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000),linear-gradient(#0000,#000 7%,#000 93%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000),linear-gradient(#0000,#000 7%,#000 93%,#0000);mask-composite:intersect}
++#hnam{position:absolute;left:0;right:0;bottom:calc(100% + 5px);text-align:center;font:500 17px "Barlow Semi Condensed",sans-serif;color:#f4ead6;text-shadow:0 1px 3px #000c,0 0 2px #000;opacity:0;transition:opacity .25s;pointer-events:none}#hnam.an{opacity:1}
++@media(orientation:landscape) and (max-height:560px){#bot{width:auto;display:flex;align-items:stretch;gap:5px;bottom:calc(6px + var(--b))}#mb{display:contents}#hot{order:2;display:flex;gap:4px;width:auto;max-width:none;margin:0 3px}#bbag{order:1}#bcra{order:3}#bbui{order:4}
++#mb button{width:52px;min-height:0;height:46px;padding:3px 0 2px;display:grid;justify-items:center;align-content:center;gap:1px;background:#15181a9c;border-radius:4px}#mb button svg{width:22px;height:22px;margin:0;shape-rendering:auto}#mb button small{font:500 11px/1 "Barlow Semi Condensed",sans-serif;color:#e9e2d3}
++#hot .slot{width:46px;height:46px;aspect-ratio:auto;background:#15181a9c;border-radius:4px;border-bottom-width:2px}#hot .slot.on{background:#7a4526d9;box-shadow:inset 0 0 0 2px #e58a4c}#hot .slot small{display:none}#hot .slot .px{width:86%;height:86%;margin:0}#hot .slot b{font-size:14px;right:3px;top:auto;bottom:0}
++#weis2{top:20%}body:has(#use:not([hidden])) #weis2{display:none}}
++@media(orientation:landscape) and (max-height:560px) and (max-width:700px){#hot .slot{width:40px;height:42px}#mb button{width:44px;height:42px}}
