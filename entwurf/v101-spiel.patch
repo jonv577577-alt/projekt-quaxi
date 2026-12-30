@@ -1,6 +1,6 @@
 diff -ruN '--exclude=symbole.webp' n/restlicht/index.html n101/restlicht/index.html
 --- n/restlicht/index.html	2026-12-29 23:13:10.800467382 +0000
-+++ n101/restlicht/index.html	2026-12-30 00:42:53.356385924 +0000
++++ n101/restlicht/index.html	2026-12-30 01:05:51.053216774 +0000
 @@ -1,10 +1,10 @@
  <!DOCTYPE html>
 -<html lang="de" data-v="100"><head><meta charset="utf-8">
@@ -28,7 +28,7 @@ diff -ruN '--exclude=symbole.webp' n/restlicht/index.html n101/restlicht/index.h
 -<script src="js/stufen.js?v=100"></script><script src="js/quer.js?v=100"></script>
 -<script src="js/wacht.js?v=100"></script>
 -<script src="js/wegpunkt.js?v=100"></script><script src="js/schuetze.js?v=100"></script><script src="js/sprengung.js?v=100"></script><script src="js/techbaum.js?v=100"></script><script src="js/feindbasis.js?v=100"></script><script src="js/faellen.js?v=100"></script><script src="js/feuer.js?v=100"></script><script src="js/web.js?v=100"></script>
-+<script src="js/core.js?v=101"></script><script src="js/echt.js?v=101"></script><script src="js/gen.js?v=101"></script><script src="js/art.js?v=101"></script><script src="js/save.js?v=101"></script><script src="js/karte.js?v=101"></script>
++<script src="js/core.js?v=101"></script><script src="js/echt.js?v=101"></script><script src="js/gen.js?v=101"></script><script src="js/art.js?v=101"></script><script src="js/save.js?v=101"></script><script src="js/karte.js?v=101"></script><script src="js/karte2.js?v=101"></script>
 +<script src="js/audio.js?v=101"></script><script src="js/game.js?v=101"></script><script src="js/render.js?v=101"></script><script src="js/symbole.js?v=101"></script><script src="js/ui.js?v=101"></script><script src="js/see.js?v=101"></script><script src="js/leben.js?v=101"></script><script src="js/technik.js?v=101"></script><script src="js/strom.js?v=101"></script><script src="js/raub.js?v=101"></script><script src="js/tuer.js?v=101"></script><script src="js/handel.js?v=101"></script><script src="js/kleid.js?v=101"></script><script src="js/hoehle.js?v=101"></script><script src="js/leute.js?v=101"></script><script src="js/erfolge.js?v=101"></script><script src="js/einstieg.js?v=101"></script><script src="js/kampf.js?v=101"></script><script src="js/klinik.js?v=101"></script><script src="js/musik.js?v=101"></script><script src="js/auto.js?v=101"></script><script src="js/orte.js?v=101"></script><script src="js/wohnen.js?v=101"></script><script src="js/panzer.js?v=101"></script><script src="js/bunker.js?v=101"></script><script src="js/festung.js?v=101"></script><script src="js/gefahr.js?v=101"></script><script src="js/welt.js?v=101"></script><script src="js/dach.js?v=101"></script><script src="js/welten.js?v=101"></script><script src="js/ruine.js?v=101"></script>
 +<script src="js/kueche.js?v=101"></script>
 +<script src="js/tiefe.js?v=101"></script>
@@ -362,8 +362,17 @@ diff -ruN '--exclude=symbole.webp' n/restlicht/js/kampf.js n101/restlicht/js/kam
    mk('granate',c=>{blobs(c,[[8,10,5,5]],['#33402a','#4f6238','#728a50'],3,.2);R(c,6,3,4,3,'#8f979f');R(c,6,3,4,1,'#d5dce2');line(c,10,4,13,8,'#d5dce2',1);R(c,3,3,3,1,'#ffcf5a');R(c,3,3,1,3,'#ffcf5a');R(c,3,9,10,1,'#33402a');R(c,8,6,1,8,'#33402a')});
 diff -ruN '--exclude=symbole.webp' n/restlicht/js/karte.js n101/restlicht/js/karte.js
 --- n/restlicht/js/karte.js	2026-12-24 21:45:24.483705274 +0000
-+++ n101/restlicht/js/karte.js	2026-12-30 00:42:53.360836849 +0000
-@@ -12,18 +12,21 @@
++++ n101/restlicht/js/karte.js	2026-12-30 01:05:51.048457030 +0000
+@@ -2,7 +2,7 @@
+ // Südöstlich schließt das Festland an. Gleiche Saat und gleiche Fassung ergeben IMMER dieselbe Karte: gespeichert werden nur Abweichungen davon.
+ // Deshalb gilt: genGross für eine bestehende Fassung (z.kf) NIE ändern. Neues nur als weitere Fassung.
+ 'use strict';
+-const KA=160, KW=3072, KF1=1; // Kante der alten Insel, Kante der großen Karte, Fassung des Erzeugers
++const KA=160, KW=3072, KF1=1, KF2=2; // Kante der alten Insel, Kante der großen Karte, Fassung des Erzeugers
+ // Kleine Fundorte (gehören zu Fassung 1, nie ändern). 0 = Waldhütte
+ const KFUND=[[[-1,-1,'kzelt'],[2,-1,'kzelt'],[0,1,'asche'],[-2,1,'koff'],[2,1,'twig']],[[-2,-1,'car'],[2,0,'car'],[0,2,'koff'],[-1,1,'koff'],[3,2,'barrel']],[[0,-1,'hochs'],[1,1,'koff'],[-2,1,'pebble']],[[0,0,'brunnen'],[-2,-1,'fence'],[2,-1,'fence'],[2,1,'crate'],[-2,1,'bush']],0,[[-1,-1,'kzelt'],[1,0,'asche'],[2,-1,'fence'],[-2,1,'crate'],[2,2,'dead']],[[-1,0,'sandbag'],[0,0,'sandbag'],[1,0,'sandbag'],[0,2,'mil'],[-2,1,'barrel']],0,[[0,0,'jeep'],[2,2,'koff'],[-2,1,'barrel']]];
+ // Sinus und Co. runden je nach Browser in der letzten Stelle anders. Für die Karte rechnen sie nur mit + − × ÷, das ist überall aufs Bit gleich.
+@@ -12,18 +12,22 @@
  function genau(f){const{sin,cos,atan2}=Math;Math.sin=kSin;Math.cos=x=>kSin(x+Math.PI/2);Math.atan2=kAtan2;try{return f()}finally{Object.assign(Math,{sin,cos,atan2})}}
  const KVOR=['Raben','Kalten','Stein','Linden','Eisen','Moor','Birken','Krähen','Winter','Sand','Mühlen','Fichten','Wolfs','Nebel','Hoch','Tiefen','Schwarz','Weiden','Ahorn','Falken','Dachs','Otter','Rost','Asch','Salz','Kupfer','Erlen','Bären','Hirsch','Dorn','Grau','Silber','Buchen','Luchs','Heide','Ginster','Kies','Torf','Reiher','Marder'],
   KEND={town:['feld','bruch','furt','stadt','au','tal'],gas:[' Tankhof',' Rasthof',' Zapfe'],camp:[' Kaserne',' Vorposten',' Depot'],farm:['hof','gut','scheune']};
@@ -371,8 +380,9 @@ diff -ruN '--exclude=symbole.webp' n/restlicht/js/karte.js n101/restlicht/js/kar
 -function genGross1(seed,W){
 +// Die Karte entsteht in kleinen Schritten: im Titelbild nebenbei, und wer schneller tippt, wartet nur noch auf den Rest. Das Ergebnis ist immer dasselbe.
 +const KVORAB={saat:null,g:null,z:null};
-+function genGross(seed,W){const v=KVORAB;if(v.saat===seed&&W===KW){const z=v.z||genau(()=>{let q;do q=v.g.next();while(!q.done);return q.value});v.saat=v.g=v.z=null;return z}return genau(()=>{const g=genGross1(seed,W);let q;do q=g.next();while(!q.done);return q.value})}
-+function kVorab(seed){const v=KVORAB;if(v.saat===seed||KBAS.some(b=>b.saat===seed&&b.w===KW))return;v.saat=seed;v.z=null;v.g=genGross1(seed,KW);const n=()=>{if(v.saat!==seed||!v.g||v.z)return;const e=performance.now()+7;genau(()=>{do{const q=v.g.next();if(q.done){v.z=q.value;return}}while(performance.now()<e)});setTimeout(n,4)};setTimeout(n,60)}
++const kErz=(seed,W,kf)=>kf===KF2?genGross2(seed,W):genGross1(seed,W);
++function genGross(seed,W,kf=KF1){const v=KVORAB;if(v.saat===seed&&v.kf===kf&&W===KW){const z=v.z||genau(()=>{let q;do q=v.g.next();while(!q.done);return q.value});v.saat=v.g=v.z=null;return z}return genau(()=>{const g=kErz(seed,W,kf);let q;do q=g.next();while(!q.done);return q.value})}
++function kVorab(seed){const v=KVORAB;if(v.saat===seed||KBAS.some(b=>b.saat===seed&&b.w===KW&&b.kf===KF2))return;v.saat=seed;v.kf=KF2;v.z=null;v.g=kErz(seed,KW,KF2);const n=()=>{if(v.saat!==seed||!v.g||v.z)return;const e=performance.now()+7;genau(()=>{do{const q=v.g.next();if(q.done){v.z=q.value;return}}while(performance.now()<e)});setTimeout(n,4)};setTimeout(n,60)}
 +function*genGross1(seed,W){
    const alt=genWorld(seed),z=newZone(W,W,G.WATER),g=z.g,o=z.o,at=(x,y)=>y*W+x,s0=(seed^0x3c6e)>>>0,r=RNG(s0);z.kf=1;z.saat=seed;
    // Grobes Raster (alle 8 Felder), dazwischen gerade verbunden: Höhe über dem Meer, Wald, Fels, Klima
@@ -389,7 +399,7 @@ diff -ruN '--exclude=symbole.webp' n/restlicht/js/karte.js n101/restlicht/js/kar
      for(let y=Math.max(1,Y),y1=Math.min(W-1,Y+K);y<y1;y++)for(let x=Math.max(1,X),x1=Math.min(W-1,X+K);x<x1;x++){const i=y*W+x,u=(x-X)/K,v=(y-Y)/K;let h=hp+hq*u+(hs+ht*u)*v;if(h<-.0061)continue;if(h<.0612)h+=(hash(x,y,s0)-.5)*.012;if(h<0)continue;
        if(h<.055){g[i]=G.SAND;continue}const k=kalt||heiß?AB(C,u,v):0,f=fels?AB(F,u,v):0;
        g[i]=k>.42?(f>.63?G.ROCK:G.SNOW):k<-.42?(f>.62?G.ROCK:AB(B,u,v)>.6?G.DIRT:G.SAND):f>.69?G.DIRT:AB(B,u,v)>.54?G.FOREST:G.GRASS}}
-@@ -33,12 +36,13 @@
+@@ -33,12 +37,13 @@
      if(zi===null)continue;const br=1.8+r()*1.6;let nass=0;for(let t=0;t<zd*2.4&&nass<14;t++){const a=zi+(vnoise(t*.017,k*9,s0+5)-.5)*3.2+(vnoise(t*.06,k*9+4,s0+6)-.5)*.9;x+=Math.cos(a);y+=Math.sin(a);if(x<9||y<9||x>W-9||y>W-9)break;const da=g[at(x|0,y|0)];nass=da===G.WATER?nass+1:0;const B=br+Math.min(2,t/250);for(let b=-6;b<7;b++)for(let c=-6;c<7;c++){const q=hyp(b,c),i=at((x|0)+c,(y|0)+b);if(q<B&&g[i]!==G.WATER)g[i]=254;else if(q<B+1&&g[i]<2)g[i]=G.SAND}}
    }
    for(let i=0;i<g.length;i++)if(g[i]===254)g[i]=G.WATER;
@@ -405,7 +415,7 @@ diff -ruN '--exclude=symbole.webp' n/restlicht/js/karte.js n101/restlicht/js/kar
    for(let k=0,t=0;k<ziel&&t<ziel*160;t++){const art=folge[k%folge.length],x=r.i(40,W-41),y=r.i(40,W-41);if(x<KA+45&&y<KA+45)continue;const Q=quell[r.i(0,3)],p=Q.poi.find(p=>p.k===art);if(orte.some(q=>hyp(q.x-x,q.y-y)<(t<ziel*80?150:90))||!land(x,y,p.r+5))continue;
      const sx=r()<.5?-1:1,R=p.r+2;for(let b=-R;b<=R;b++)for(let a=-R;a<=R;a++){if(hyp(a,b)>R+.4)continue;const i=(p.y+b)*KA+p.x+a,j=at(x+a*sx,y+b),h=Q.g[i],d=O[Q.o[i]];if([G.ROAD,G.CONC,G.WOOD,G.MUD].includes(h))g[j]=h;if(d&&d.id!=='oak'&&d.id!=='pine')o[j]=Q.o[i];else if(hyp(a,b)<p.r)o[j]=255}
      let nn;do nn=KVOR[r.i(0,KVOR.length-1)]+r.p(KEND[art]);while(namen.has(nn));namen.add(nn);orte.push({k:art,x,y,r:p.r,n:nn});k++}
-@@ -49,7 +53,7 @@
+@@ -49,7 +54,7 @@
        for(let v=-1;v<=0;v++)for(let u=-1;u<=0;u++){const i=at(X+u,Y+v),d=O[o[i]];if(d&&X<KA&&Y<KA&&hyp(X-mast.x,Y-mast.y)<mast.r-3)continue;if(d&&(d.wall||d.box)&&!(X<KA&&Y<KA))continue;g[i]=g[i]===G.WATER||g[i]===G.WOOD?G.WOOD:G.ROAD;o[i]=X<KA&&Y<KA?0:255}}};
    const quer=[];while(offen.length){let b=null,bd=1e9;for(const p of offen)for(const q of netz){const d=hyp(p.x-q.x,p.y-q.y);if(d<bd){bd=d;b=[q,p]}}weg(b[0],b[1]);netz.push(b[1]);offen.splice(offen.indexOf(b[1]),1);quer.push(b[0].n+b[1].n)}
    for(const p of orte){const q=orte.filter(q=>q!==p&&!quer.includes(p.n+q.n)&&!quer.includes(q.n+p.n)).sort((a,b)=>hyp(a.x-p.x,a.y-p.y)-hyp(b.x-p.x,b.y-p.y))[0];if(q&&hyp(q.x-p.x,q.y-p.y)<330&&r()<.45){quer.push(p.n+q.n);weg(p,q)}}
@@ -414,7 +424,7 @@ diff -ruN '--exclude=symbole.webp' n/restlicht/js/karte.js n101/restlicht/js/kar
    for(let k=0,m=W*W/16000|0;k<m*14;k++){const x=r.i(170,W-20),y=r.i(20,W-20),i=at(x,y);if(g[i]!==G.ROAD||x<KA+20&&y<KA+20)continue;const q=r();if(q<.35&&!o[i]&&!o[i+1]&&g[i+1]===G.ROAD)o[i]=OID.car;else if(q<.5&&!o[i])o[i]=OID.barrel}
    // Kleine Fundorte: Lager, Unfallstellen, Hochsitze, Brunnen, Hütten
    for(let k=0,t=0,m=W*W/17000|0;k<m&&t<m*30;t++){const x=r.i(24,W-25),y=r.i(24,W-25);if(x<KA+14&&y<KA+14)continue;let ok=1;for(let b=-4;b<5&&ok;b++)for(let a=-4;a<5;a++){const i=at(x+a,y+b);if(o[i]||g[i]===G.WATER||g[i]===G.ROAD||g[i]===G.CONC||g[i]===G.WOOD||g[i]===G.MUD){ok=0;break}}if(!ok)continue;
-@@ -58,7 +62,7 @@
+@@ -58,7 +63,7 @@
      else for(const[a,b,id]of F)o[at(x+a,y+b)]=OID[id]}
    // Natur auf dem Festland
    const I0={};for(const k of['pine','oak','dead','rock','ore','bush','shroom','twig','pebble','palme','eistanne','farn','minzp','mondp','stamm','kamp','schilf','muschp','treibh'])I0[k]=OID[k]||0;
@@ -423,10 +433,14 @@ diff -ruN '--exclude=symbole.webp' n/restlicht/js/karte.js n101/restlicht/js/kar
      if(h===G.FOREST)k=q<.13?(A(wa,(y/K|0)*n+(x/K|0),0,0)>.6?I0.pine:I0.oak):q<.14?I0.dead:q<.153?I0.rock:q<.17?I0.shroom:q<.195?I0.twig:q<.208?I0.bush:q<.27?I0.farn:q<.278?I0.minzp:q<.286?I0.mondp:q<.294?I0.stamm:0;
      else if(h===G.GRASS)k=q<.02?I0.oak:q<.025?I0.pine:q<.034?I0.rock:q<.047?I0.bush:q<.062?I0.twig:q<.076?I0.pebble:q<.084?I0.kamp:q<.087?I0.stamm:0;
      else if(h===G.DIRT||h===G.ROCK)k=q<.05?I0.rock:q<.078?I0.ore:q<.12?I0.pebble:q<.13?I0.dead:0;
-@@ -71,15 +75,28 @@
+@@ -69,17 +74,30 @@
+ 
+ // ---------- Speichern: nur, was von der erzeugten Karte abweicht. Die alte Insel steht immer ganz im Spielstand ----------
  const KBAS=[]; // zuletzt gebrauchte Urkarten
- function kBasis(saat,W,kf){let b=KBAS.find(b=>b.saat===saat&&b.w===W&&b.kf===kf);if(!b){if(kf===-1)b={saat,w:W,kf,g:new Uint8Array(W*W).fill(G.VOID),o:new Uint8Array(W*W)};else{if(kf!==KF1)throw Error('Unbekannte Kartenfassung');const z=genGross(saat,W);b={saat,w:W,kf,g:z.g,o:z.o,z}}if(KBAS.length>2)KBAS.splice(KBAS.findIndex(b=>b.kf!==-1),1);KBAS.push(b)}return b}
- function grosseWelt(saat){const b=kBasis(saat,KW,KF1);return{...b.z,g:b.g.slice(),o:b.o.slice(),hp:{},box:{},bt:{},gone:[],mobs:[],poi:b.z.poi.map(p=>({...p}))}}
+-function kBasis(saat,W,kf){let b=KBAS.find(b=>b.saat===saat&&b.w===W&&b.kf===kf);if(!b){if(kf===-1)b={saat,w:W,kf,g:new Uint8Array(W*W).fill(G.VOID),o:new Uint8Array(W*W)};else{if(kf!==KF1)throw Error('Unbekannte Kartenfassung');const z=genGross(saat,W);b={saat,w:W,kf,g:z.g,o:z.o,z}}if(KBAS.length>2)KBAS.splice(KBAS.findIndex(b=>b.kf!==-1),1);KBAS.push(b)}return b}
+-function grosseWelt(saat){const b=kBasis(saat,KW,KF1);return{...b.z,g:b.g.slice(),o:b.o.slice(),hp:{},box:{},bt:{},gone:[],mobs:[],poi:b.z.poi.map(p=>({...p}))}}
++function kBasis(saat,W,kf){let b=KBAS.find(b=>b.saat===saat&&b.w===W&&b.kf===kf);if(!b){if(kf===-1)b={saat,w:W,kf,g:new Uint8Array(W*W).fill(G.VOID),o:new Uint8Array(W*W)};else{if(kf!==KF1&&kf!==KF2)throw Error('Unbekannte Kartenfassung');const z=genGross(saat,W,kf);b={saat,w:W,kf,g:z.g,o:z.o,z}}if(KBAS.length>2)KBAS.splice(KBAS.findIndex(b=>b.kf!==-1),1);KBAS.push(b)}return b}
++function grosseWelt(saat,kf=KF2){const b=kBasis(saat,KW,kf);return{...b.z,g:b.g.slice(),o:b.o.slice(),hp:{},box:{},bt:{},gone:[],mobs:[],poi:b.z.poi.map(p=>({...p}))}}
 +// Rasch speichern: Die Karte hat Millionen Felder, jedes Teil am Haus löst ein Speichern aus. Deshalb merkt sich KST je Karte, in welchen Streifen
 +// (16 Zeilen) etwas von der Urkarte abweicht. Verglichen werden diese, die Umgebung der Figur und ein weiterwandernder Rest. Beim ersten Mal, beim Laden
 +// und beim Verlassen des Spiels wird immer alles verglichen.
@@ -455,15 +469,136 @@ diff -ruN '--exclude=symbole.webp' n/restlicht/js/karte.js n101/restlicht/js/kar
   unpackZone=function(r){if(!r.kf)return u0(r);const{dg,do:dO,eg,eo,...z}=r,b=kBasis(r.saat,r.w,r.kf),gv=k=>G[k]??G.GRASS,ov=k=>k?OID[k]||0:0;z.g=kDiffAuf(b.g,dg,gv);z.o=kDiffAuf(b.o,dO,ov);
    if(eg){const a=unpackArr(eg,KA*KA,gv),c=unpackArr(eo,KA*KA,ov);for(let y=0;y<KA;y++){z.g.set(a.subarray(y*KA,y*KA+KA),y*z.w);z.o.set(c.subarray(y*KA,y*KA+KA),y*z.w)}}
    for(const k in z.box)z.box[k]=okItems(z.box[k]).filter(Boolean);z.gone=(z.gone||[]).filter(e=>OID[e[1]]);z.mobs=(z.mobs||[]).filter(m=>MOB[m.k]);return z}}
-@@ -87,7 +104,7 @@
+@@ -87,9 +105,9 @@
  
  // ---------- Umzug: Eine Insel aus der Zeit vor der großen Karte wird deren Nordwestecke. x und y bleiben, nur Feldnummern ändern sich ----------
  const kUm=i=>i==null||!(i>=0)?i:(i/KA|0)*KW+i%KA;
 -const KFELD=['hp','box','bt','lock','ow','oz','tr','akku'];
 +const KFELD=['hp','box','bt','lock','ow','oz','tr','ts','da','ds','dh','akku'];
  function kUmzug(d){if(!d||d.tp)return d;const H=d.wo?d.far:d;if(!H||!H.over||H.over.kf||H.over.w!==KA)return d;
-   const wb=q=>{if(!q)return q;const n={};for(const k in q)n[kUm(+k)]=q[k];return n},a=H.over,Z1=grosseWelt(d.seed),um=(v,z)=>{for(const k in v){if(['w','h','g','o','poi','mobs','gone','kf','saat','sx','sy','live','tur','sta','std','el','pr','bes','lf','lk'].includes(k))continue;z[k]=KFELD.includes(k)?wb(v[k]):v[k]}z.gone=(v.gone||[]).map(e=>[kUm(e[0]),...e.slice(1)]);z.mobs=v.mobs||[]};
+-  const wb=q=>{if(!q)return q;const n={};for(const k in q)n[kUm(+k)]=q[k];return n},a=H.over,Z1=grosseWelt(d.seed),um=(v,z)=>{for(const k in v){if(['w','h','g','o','poi','mobs','gone','kf','saat','sx','sy','live','tur','sta','std','el','pr','bes','lf','lk'].includes(k))continue;z[k]=KFELD.includes(k)?wb(v[k]):v[k]}z.gone=(v.gone||[]).map(e=>[kUm(e[0]),...e.slice(1)]);z.mobs=v.mobs||[]};
++  const wb=q=>{if(!q)return q;const n={};for(const k in q)n[kUm(+k)]=q[k];return n},a=H.over,Z1=grosseWelt(d.seed,KF1),um=(v,z)=>{for(const k in v){if(['w','h','g','o','poi','mobs','gone','kf','saat','sx','sy','live','tur','sta','std','el','pr','bes','lf','lk'].includes(k))continue;z[k]=KFELD.includes(k)?wb(v[k]):v[k]}z.gone=(v.gone||[]).map(e=>[kUm(e[0]),...e.slice(1)]);z.mobs=v.mobs||[]};
    um(a,Z1);const da=new Set(a.poi.map(p=>p.x+','+p.y));Z1.poi=[...a.poi,...Z1.poi.filter(p=>!da.has(p.x+','+p.y)&&!(p.x<KA&&p.y<KA))];
+   for(let y=0;y<KA;y++)for(let x=0;x<KA;x++){const i=y*KA+x,j=y*KW+x;if(a.g[i]===G.WATER&&!a.o[i]&&Z1.g[j]!==G.WATER&&hyp(x-80,y-80)>60&&!(H.fl&&H.fl[i]!=null))continue;Z1.g[j]=a.g[i];Z1.o[j]=a.o[i]}
+   H.over=Z1;H.ups=(H.ups||[]).map(u=>{const z=kEbene(KW,d.seed);um(u,z);z.poi=u.poi||[];for(let y=0;y<KA;y++){z.g.set(u.g.subarray(y*KA,y*KA+KA),y*KW);z.o.set(u.o.subarray(y*KA,y*KA+KA),y*KW)}return z});
+@@ -100,8 +118,8 @@
+   for(const k of['wsT','of'])if(d[k]){const n={};for(const q in d[k]){const m=q.split(':'),i=m.pop();n[[...m,kUm(+i)].join(':')]=d[k][q]}d[k]=n}
+   const p=d.p;if(p){if(p.bed!=null&&!p.bedw)p.bed=kUm(p.bed);if(p.sb)p.sb=p.sb.map(e=>e[2]?e:[kUm(e[0]),...e.slice(1)])}return d}
+ // Vor dem ersten Umzug wird der alte Stand unverändert aufgehoben (ein Fach je Welt)
+-{const u0=unpackState;unpackState=function(rec){const d=u0(rec),alt=!d.tp&&(d.wo&&d.far?d.far.over:d.over).w===KA;if(alt&&rec.gid&&valid(rec))try{const k=LK+'vorkarte:'+rec.gid,q=SAVE.get('vorkarte:'+rec.gid);if(!q||q.rev<rec.rev)localStorage.setItem(k,JSON.stringify(rec))}catch{}return kUmzug(d)};
+- const l0=SAVE.list;SAVE.list=async function(){const out=await l0.call(this);try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k.startsWith(LK+'vorkarte:'))continue;const r=this.get(k.slice(LK.length));if(r&&!out.some(e=>e[1].c===r.c))out.push(['Vor der großen Karte',r])}}catch{}return out.sort((a,b)=>b[1].at-a[1].at)}}
++{const u0=unpackState;unpackState=function(rec){const d=u0(rec),alt=!d.tp&&(d.wo&&d.far?d.far.over:d.over).w===KA;if(alt&&rec.gid&&valid(rec))try{const k=LK+'vorkarte:'+rec.gid,q=SAVE.get('vorkarte:'+rec.gid);if(!q||q.rev<rec.rev)localStorage.setItem(k,JSON.stringify(rec))}catch{}const n=kUmzug(d);if(!alt&&rec.gid&&(!n.tp)&&(n.wo&&n.far?n.far.over:n.over).kf===KF1&&valid(rec))try{const k='vorland:'+rec.gid,q=SAVE.get(k);if(!q||q.rev<rec.rev)localStorage.setItem(LK+k,JSON.stringify(rec))}catch{}return kUmbau(n)};
++ const l0=SAVE.list;SAVE.list=async function(){const out=await l0.call(this);try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);const vk=k.startsWith(LK+'vorkarte:'),vl=k.startsWith(LK+'vorland:');if(!vk&&!vl)continue;const r=this.get(k.slice(LK.length));if(r&&!out.some(e=>e[1].c===r.c))out.push([vk?'Vor der großen Karte':'Vor der neuen Landschaft',r])}}catch{}return out.sort((a,b)=>b[1].at-a[1].at)}}
+ 
+ // Zu nah am Meer oder am Kartenrand für ein Ereignis? Auf der alten Insel gilt weiter der Kreis um ihre Mitte
+ function abseits(x,y,r){if(!Z.kf||x<KA&&y<KA)return hyp(x-80,y-80)>r;if(x<20||y<20||x>Z.w-21||y>Z.h-21)return true;for(const[a,b]of[[9,0],[-9,0],[0,9],[0,-9],[6,6],[-6,6],[6,-6],[-6,-6]])if(Z.g[(y+b)*Z.w+x+a]===G.WATER)return true;return false}
+diff -ruN '--exclude=symbole.webp' n/restlicht/js/karte2.js n101/restlicht/js/karte2.js
+--- n/restlicht/js/karte2.js	1970-01-01 00:00:00.000000000 +0000
++++ n101/restlicht/js/karte2.js	2026-12-30 01:05:51.048457030 +0000
+@@ -0,0 +1,103 @@
++// Restlicht: Fassung 2 der großen Karte, eigener Entwurf. Ein Gebirgszug quer durchs Land, Flüsse mit Quelle und Nebenarmen, Buchten, Seen,
++// Häfen und Straßen, die Bergen und Wasser ausweichen. Die alte Insel bleibt Feld für Feld in der Nordwestecke.
++// Auch hier gilt: Ist die Fassung einmal veröffentlicht, darf sich ihr Ergebnis NIE mehr ändern.
++'use strict';
++// Kleinster zuerst: Stapel für die Wegsuche
++function kHaufen(){const k=[],v=[];return{leer:()=>!k.length,rein(p,x){let i=k.length;k.push(p);v.push(x);while(i){const j=i-1>>1;if(k[j]<=p)break;k[i]=k[j];v[i]=v[j];i=j}k[i]=p;v[i]=x},raus(){const x=v[0],p=k.pop(),w=v.pop(),n=k.length;if(n){let i=0;for(;;){let j=2*i+1;if(j>=n)break;if(j+1<n&&k[j+1]<k[j])j++;if(k[j]>=p)break;k[i]=k[j];v[i]=v[j];i=j}k[i]=p;v[i]=w}return x}}}
++function*genGross2(seed,W){
++  const alt=genWorld(seed),z=newZone(W,W,G.WATER),g=z.g,o=z.o,at=(x,y)=>y*W+x,s0=(seed^0x71b5)>>>0,r=RNG(s0);z.kf=2;z.saat=seed;
++  const K=8,n=(W/K|0)+2,N=n*n,F=()=>new Float32Array(N),hö=F(),wa=F(),be=F(),kl=F(),st=F();
++  // Der Kamm des Gebirges: ein geschwungener Zug von Rand zu Rand, je Saat anders gelegt
++  const kx=.3+r()*.16,kd=(r()<.5?-1:1)*(.16+r()*.14),ks=r()*TAU;
++  yield;for(let b=0;b<n;b++)for(let a=0;a<n;a++){if(!a&&!(b&3))yield;const x=a*K,y=b*K,i=b*n+a,v=y/W,wx=x+(fbm(x*.004,y*.004,s0+11)-.5)*260,wy=y+(fbm(x*.004,y*.004,s0+12)-.5)*260;
++    const rand=Math.min(wx,wy,W-wx,W-wy)/(W*.05)-.7+(fbm(x*.0045,y*.0045,s0+21)-.5)*3.4,e=fbm(x*.014,y*.014,s0),e2=fbm(x*.045,y*.045,s0+3);
++    // Förden: schmale Einschnitte, die nur nahe der Küste ins Land greifen
++    const fö=Math.abs(fbm(x*.0062,y*.0062,s0+44)-.5)*22-.25,see=(fbm(x*.008,y*.008,s0+33)-.2)*10,ins=(hyp(x-80,y-80)-104)/46;
++    hö[i]=Math.min(rand,rand<2.1?Math.max(fö,rand-1.25):9,see,ins,1.2)+(e-.5)*1.1+(e2-.5)*.55-.3;
++    const m=kx+kd*(v-.5)*2+Math.sin(v*5.2+ks)*.07,q=Math.abs(wx/W-m)/.085,grat=1-Math.abs(fbm(x*.012,y*.012,s0+77)-.5)*5;
++    be[i]=Math.max(1.15-q*q*.75,0)*(.62+grat*.5)+Math.max(0,fbm(x*.0085,y*.0085,s0+78)-.64)*4.5;
++    wa[i]=fbm(x*.02,y*.02,s0+50)*.72+fbm(x*.06,y*.06,s0+51)*.28;kl[i]=v+(fbm(x*.006,y*.006,s0+90)-.5)*.42;st[i]=fbm(x*.02,y*.02,s0+61)}
++  const E=(f,j)=>{const p=f[j],q=f[j+1],s=f[j+n],t=f[j+n+1];return[p,q-p,s-p,p-q-s+t,Math.max(p,q,s,t)]},A=(e,u,v)=>e[0]+e[1]*u+(e[2]+e[3]*u)*v;
++  for(let Y=0;Y<W;Y+=K)for(let X=0;X<W;X+=K){if(!X&&!(Y&31))yield;const j=(Y/K|0)*n+(X/K|0),H=E(hö,j);if(H[4]<-.01)continue;const M=E(be,j),C=E(kl,j),B=E(wa,j),S_=E(st,j);
++    for(let y=Math.max(4,Y),y1=Math.min(W-4,Y+K);y<y1;y++)for(let x=Math.max(4,X),x1=Math.min(W-4,X+K);x<x1;x++){const u=(x-X)/K,v=(y-Y)/K,f=(hash(x,y,s0)-.5);let h=A(H,u,v)+f*.02;if(h<0)continue;const i=y*W+x,m=A(M,u,v)+f*.05,k=A(C,u,v)+f*.03,w=A(B,u,v)+f*.03;
++      // Strand mal breit, mal schmal, am Fuß der Berge reicht der Fels bis ins Wasser
++      if(m<.5&&h<Math.max(.02,(A(S_,u,v)-.34)*.42)){g[i]=G.SAND;continue}
++      g[i]=m>.62?(m>1.04||m>.8&&k<.3||k<.16?G.SNOW:G.ROCK):m>.47?(k<.2?G.SNOW:G.DIRT):k<.2?(w>.56?G.FOREST:G.SNOW):k>.8?(w>.55?G.DIRT:w>.44?G.SAND:G.GRASS):w>.535?G.FOREST:G.GRASS}}
++  // Flüsse: Von jedem Landstück führt der leichteste Weg ins Meer. Wo Wege zusammenlaufen, wird der Fluss breiter
++  const meer=new Uint8Array(N);{const q=[2*n+n-4];meer[q[0]]=1;while(q.length){const j=q.pop();for(const d of[1,-1,n,-n]){const e=j+d,a=e%n,b=e/n|0;if(a>=0&&b>=0&&a<n-1&&b<n-1&&!meer[e]&&(hö[e]<0||a<2||b<2||a>n-4||b>n-4)){meer[e]=1;q.push(e)}}}}
++  const nass=j=>meer[j]===1,ko=new Float32Array(N).fill(1e9),hin=new Int32Array(N).fill(-1),Q=kHaufen(),NB=[1,-1,n,-n,n+1,n-1,-n+1,-n-1];
++  yield;for(let b=1;b<n-2;b++)for(let a=1;a<n-2;a++){const j=b*n+a;if(nass(j)){ko[j]=0;Q.rein(0,j)}}
++  for(let c=0;!Q.leer();c++){if(!(c&4095))yield;const j=Q.raus(),a=j%n,b=j/n|0;if(nass(j)&&!NB.some(d=>!nass(j+d)))continue;for(let q=0;q<8;q++){const d=NB[q],e=j+d,ea=e%n,eb=e/n|0;if(ea<1||eb<1||ea>n-3||eb>n-3||nass(e))continue;const p=ko[j]+(q<4?1:1.41)*(hö[e]<0?.3:1+be[e]*7+hash(ea,eb,s0+8)*3+st[e]*9);if(p<ko[e]){ko[e]=p;hin[e]=j;Q.rein(p,e)}}}
++  const menge=new Uint16Array(N),wege=[];for(let k=0,t=0;k<Math.round(W/130)&&t<9000;t++){const a=r.i(20,n-21),b=r.i(20,n-21),j=b*n+a;if(hö[j]<0||nass(j)||ko[j]<(t<6000?260:140)||t<4500&&be[j]<.5)continue;if(wege.some(w=>hyp(w[0]%n-a,(w[0]/n|0)-b)<20))continue;const w=[];for(let q=j;q>=0;q=hin[q]){w.push(q);if(nass(q))break}if(a*K<KA+60&&b*K<KA+60)continue;wege.push(w);for(const q of w)menge[q]++;k++}
++  yield;const furt=(X,Y,B)=>{const c=Math.ceil(B)+2;for(let b=-c;b<=c;b++)for(let a=-c;a<=c;a++){const x=X+a,y=Y+b;if(x<4||y<4||x>W-5||y>W-5||x<KA+4&&y<KA+4)continue;const d=hyp(a,b)+(hash(x>>1,y>>1,s0+9)-.5)*.9,i=at(x,y);if(d<B)g[i]=G.WATER;else if(d<B+1.1&&(g[i]===G.GRASS||g[i]===G.FOREST||g[i]===G.DIRT))g[i]=G.SAND}};
++  for(const w of wege){yield;let P0=w.map((q,k)=>[(q%n)*K+(vnoise(k*.31,w[0]%97,s0+5)-.5)*13,(q/n|0)*K+(vnoise(k*.31,w[0]%89,s0+6)-.5)*13,menge[q]]);
++    // Zweimal geglättet, damit keine Ecken bleiben; gemeinsame Strecken liegen übereinander
++    for(let t=0;t<2;t++){const R=[P0[0]];for(let k=0;k+1<P0.length;k++){const a=P0[k],b=P0[k+1];R.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25,a[2]],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75,b[2]])}P0=R}
++    for(let k=0;k+1<P0.length;k++){const a=P0[k],b=P0[k+1],l=Math.ceil(hyp(b[0]-a[0],b[1]-a[1])),B=1.4+Math.min(1.6,k/260)+Math.min(3,(a[2]-1)*.9);for(let t=0;t<l;t++)furt(Math.round(a[0]+(b[0]-a[0])*t/l),Math.round(a[1]+(b[1]-a[1])*t/l),B)}}
++  yield;for(let y=0;y<KA;y++)for(let x=0;x<KA;x++){const i=y*KA+x,j=at(x,y);if(x>145&&y>145&&alt.g[i]===G.WATER)continue;g[j]=alt.g[i];o[j]=alt.o[i]}
++  z.poi=alt.poi.map(p=>({...p}));z.sx=alt.sx;z.sy=alt.sy;
++  // Orte: Städte ans Wasser, Höfe ins Grasland, Lager in die Vorberge
++  const land=(x,y,R)=>{for(let a=0;a<12;a++)for(const q of[R,R*.5]){const X=Math.round(x+Math.cos(a/12*TAU)*q),Y=Math.round(y+Math.sin(a/12*TAU)*q);if(X<12||Y<12||X>W-13||Y>W-13||g[at(X,Y)]===G.WATER)return false}return g[at(x,y)]!==G.WATER},
++   ufer=(x,y,R)=>{for(let a=0;a<16;a++){const X=Math.round(x+Math.cos(a/16*TAU)*R),Y=Math.round(y+Math.sin(a/16*TAU)*R);if(X>3&&Y>3&&X<W-4&&Y<W-4&&g[at(X,Y)]===G.WATER)return true}return false},
++   passt=(art,x,y,R)=>{const h=g[at(x,y)],m=be[(y/K|0)*n+(x/K|0)];return m<.6&&(art==='town'?m<.4&&(ufer(x,y,R+16)||ufer(x,y,R+30)):art==='farm'?h===G.GRASS:art==='camp'?m>.3||h===G.SNOW:m<.45)};
++  const quell=[],orte=[],namen=new Set(),ziel=Math.round(W*W/(42000+W*14)),folge=['town','gas','camp','farm','gas','town','farm','gas','camp','farm'];
++  for(let k=1;k<5;k++){yield;quell.push(genWorld((s0+k*7919)>>>0))}yield;
++  for(let k=0,t=0;k<ziel&&t<ziel*400;t++){if(!(t&1023))yield;const art=folge[k%folge.length],x=r.i(40,W-41),y=r.i(40,W-41);if(x<KA+45&&y<KA+45)continue;const Q=quell[r.i(0,3)],p=Q.poi.find(p=>p.k===art);if(orte.some(q=>hyp(q.x-x,q.y-y)<(t<ziel*200?165:95))||!land(x,y,p.r+5)||t<ziel*320&&!passt(art,x,y,p.r))continue;
++    const sx=r()<.5?-1:1,R=p.r+2;for(let b=-R;b<=R;b++)for(let a=-R;a<=R;a++){if(hyp(a,b)>R+.4)continue;const i=(p.y+b)*KA+p.x+a,j=at(x+a*sx,y+b),h=Q.g[i],d=O[Q.o[i]];if([G.ROAD,G.CONC,G.WOOD,G.MUD].includes(h))g[j]=h;if(d&&d.id!=='oak'&&d.id!=='pine')o[j]=Q.o[i];else if(hyp(a,b)<p.r)o[j]=255}
++    let nn;do nn=KVOR[r.i(0,KVOR.length-1)]+r.p(KEND[art]);while(namen.has(nn));namen.add(nn);orte.push({k:art,x,y,r:p.r,n:nn});k++}
++  // Straßen: Wegsuche im groben Raster. Berge und Wasser sind teuer, vorhandene Straßen billig, so entstehen Hauptstraßen und Brücken an engen Stellen
++  const mast=alt.poi.find(p=>p.k==='mast'),netz=[mast],offen=orte.slice(),strasse=new Uint8Array(N),wasser=new Uint8Array(N);
++  yield;for(let b=0;b<n-2;b++)for(let a=0;a<n-2;a++){let c=0;for(let v=1;v<8;v+=2)for(let u=1;u<8;u+=2)if(g[at(a*K+u,b*K+v)]===G.WATER)c++;wasser[b*n+a]=c}
++  const D=new Float32Array(N),vor=new Int32Array(N);
++  const such=(p,q)=>{const s=(p.y/K|0)*n+(p.x/K|0),e=(q.y/K|0)*n+(q.x/K|0),ex=e%n,ey=e/n|0,H=kHaufen();D.fill(1e9);vor.fill(-1);D[s]=0;H.rein(0,s);let c=0;while(!H.leer()&&c++<60000){const j=H.raus();if(j===e)break;const a=j%n,b=j/n|0;for(let t=0;t<8;t++){const f=j+NB[t],fa=f%n,fb=f/n|0;if(fa<1||fb<1||fa>n-4||fb>n-4)continue;const l=t<4?1:1.41,w=wasser[f],k=D[j]+l*(strasse[f]?.45:1+be[f]*3.5+w*(w>12?1.1:.6)+hash(fa,fb,s0+14)*1.1+wa[f]*2.2+st[f]*3.2);if(k<D[f]-1e-4){D[f]=k;vor[f]=j;H.rein(k+hyp(fa-ex,fb-ey)*.44,f)}}}
++    if(D[e]>1e8)return null;const w=[];for(let j=e;j>=0;j=vor[j])w.push(j);return w.reverse()};
++  const feld=(x,y)=>{const i=at(x,y),d=O[o[i]];if(d&&x<KA&&y<KA&&hyp(x-mast.x,y-mast.y)<mast.r-3)return;if(d&&(d.wall||d.box)&&!(x<KA&&y<KA))return;g[i]=g[i]===G.WATER||g[i]===G.WOOD?G.WOOD:G.ROAD;o[i]=x<KA&&y<KA?0:255};
++  const weg=(p,q)=>{const w=such(p,q);if(!w)return false;let L=w.map(j=>[(j%n)*K+4+(vnoise((j%n)*.23,(j/n|0)*.23,s0+15)-.5)*22,(j/n|0)*K+4+(vnoise((j%n)*.23,(j/n|0)*.23,s0+16)-.5)*22]);L[0]=[p.x,p.y];L[L.length-1]=[q.x,q.y];for(const j of w)strasse[j]=1;for(let t=0;t<3;t++){const R=[L[0]];for(let k=0;k+1<L.length;k++){const a=L[k],b=L[k+1];R.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}R.push(L[L.length-1]);L=R}
++    for(let k=0;k+1<L.length;k++){const a=L[k],b=L[k+1],l=Math.max(1,Math.ceil(hyp(b[0]-a[0],b[1]-a[1])*1.5));for(let t=0;t<l;t++){const X=Math.round(a[0]+(b[0]-a[0])*t/l),Y=Math.round(a[1]+(b[1]-a[1])*t/l);if(hyp(X-p.x,Y-p.y)<p.r*.5&&p!==mast)continue;
++      if(X<KA+70&&Y<KA+70&&hyp(X-80,Y-80)>60)for(let v=-7;v<8;v++)for(let u=-7;u<8;u++){const d=hyp(u,v)+hash(X+u>>1,Y+v>>1,s0)*2.4,i=at(X+u,Y+v);if(g[i]===G.WATER&&!o[i]&&d<7)g[i]=d>5.2?G.SAND:G.GRASS}
++      for(let v=-1;v<=0;v++)for(let u=-1;u<=0;u++)feld(X+u,Y+v)}}return true};
++  const quer=new Set();while(offen.length){yield;let b=null,bd=1e9;for(const p of offen)for(const q of netz){const d=hyp(p.x-q.x,p.y-q.y);if(d<bd){bd=d;b=[q,p]}}weg(b[0],b[1]);netz.push(b[1]);offen.splice(offen.indexOf(b[1]),1);quer.add(b[0].n+b[1].n)}
++  for(const p of orte){const q=orte.filter(q=>q!==p&&!quer.has(p.n+q.n)&&!quer.has(q.n+p.n)).sort((a,b)=>hyp(a.x-p.x,a.y-p.y)-hyp(b.x-p.x,b.y-p.y))[0];if(q&&hyp(q.x-p.x,q.y-p.y)<420&&r()<.5){yield;quer.add(p.n+q.n);weg(p,q)}}
++  // Häfen: Liegt eine Stadt am Wasser, führt ein Steg hinaus
++  for(const p of orte)if(p.k==='town'){let b=null;for(let a=0;a<4;a++){const dx=[1,0,-1,0][a],dy=[0,1,0,-1][a];for(let q=p.r;q<p.r+34;q++){const X=p.x+dx*q,Y=p.y+dy*q;if(X<30||Y<30||X>W-31||Y>W-31)break;if(g[at(X,Y)]===G.WATER){let t=1;while(t<18&&g[at(X+dx*t,Y+dy*t)]===G.WATER)t++;if(t>=18&&(!b||q<b.q))b={q,dx,dy};break}}}
++    if(!b)continue;p.haf=1;for(let q=p.r-2;q<b.q+15;q++)for(let c=-1;c<=(q>=b.q?1:0);c++){const X=p.x+b.dx*q+(b.dy?c:0),Y=p.y+b.dy*q+(b.dx?c:0);feld(X,Y)}for(let c=-4;c<5;c++)for(let q=b.q+13;q<b.q+15;q++)feld(p.x+b.dx*q+(b.dy?c:0),p.y+b.dy*q+(b.dx?c:0))}
++  yield;// Wracks, Fundorte und Natur
++  for(let k=0,m=W*W/16000|0;k<m*14;k++){const x=r.i(170,W-20),y=r.i(20,W-20),i=at(x,y);if(g[i]!==G.ROAD||x<KA+20&&y<KA+20)continue;const q=r();if(q<.35&&!o[i]&&!o[i+1]&&g[i+1]===G.ROAD)o[i]=OID.car;else if(q<.5&&!o[i])o[i]=OID.barrel}
++  for(let k=0,t=0,m=W*W/17000|0;k<m&&t<m*30;t++){if(!(t&255))yield;const x=r.i(24,W-25),y=r.i(24,W-25);if(x<KA+14&&y<KA+14)continue;let ok=1;for(let b=-4;b<5&&ok;b++)for(let a=-4;a<5;a++){const i=at(x+a,y+b);if(o[i]||g[i]===G.WATER||g[i]===G.ROAD||g[i]===G.CONC||g[i]===G.WOOD||g[i]===G.MUD){ok=0;break}}if(!ok)continue;
++    const F=KFUND[r.i(0,KFUND.length-1)];k++;for(let b=-3;b<4;b++)for(let a=-3;a<4;a++)if(hyp(a,b)<3.6&&!o[at(x+a,y+b)])o[at(x+a,y+b)]=255;
++    if(!F){for(let b=-2;b<=2;b++)for(let a=-3;a<=2;a++){const i=at(x+a,y+b),e=a===-3||a===2||b===-2||b===2;g[i]=G.WOOD;o[i]=e?OID[(a===-1||a===0)&&b===-2||b===0&&a!==0?'rwin':'rwall']:255}o[at(x,y+2)]=o[at(x-1,y+2)]=255;o[at(x-2,y-1)]=OID.cabinet;o[at(x+1,y-1)]=OID.koff;o[at(x+1,y+1)]=OID.table;if(r()<.5)o[at(x-2,y+1)]=OID.crate}
++    else for(const[a,b,id]of F)o[at(x+a,y+b)]=OID[id]}
++  const I={};for(const k of['pine','oak','dead','rock','ore','bush','shroom','twig','pebble','palme','eistanne','farn','minzp','mondp','stamm','kamp','schilf','muschp','treibh'])I[k]=OID[k]||0;
++  for(let y=3;y<W-3;y++)for(let x=3;x<W-3;x++){if(x===3&&!(y&31))yield;const i=at(x,y),h=g[i];if(o[i]===255){o[i]=0;continue}if(o[i]||x<KA&&y<KA)continue;if(h===G.WATER||h===G.ROAD||h===G.CONC||h===G.WOOD||h===G.MUD)continue;const q=hash(x,y,s0+1),j=(y/K|0)*n+(x/K|0);let k=0;
++    if(h===G.FOREST){const di=clamp((wa[j]-.5)*1.1,.02,.13),nadel=kl[j]<.42||be[j]>.3;k=q<.05+di?(kl[j]<.2?I.eistanne:nadel?I.pine:I.oak):q<.19?0:q<.2?I.dead:q<.213?I.rock:q<.228?I.shroom:q<.253?I.twig:q<.268?I.bush:q<.33?I.farn:q<.338?I.minzp:q<.346?I.mondp:q<.355?I.stamm:0}
++    else if(h===G.GRASS)k=q<.016?I.oak:q<.021?I.pine:q<.03?I.rock:q<.043?I.bush:q<.058?I.twig:q<.072?I.pebble:q<.08?I.kamp:q<.083?I.stamm:0;
++    else if(h===G.DIRT||h===G.ROCK){const m=h===G.ROCK?.03:0;k=q<.045+m?I.rock:q<.073+m?I.ore:q<.12+m?I.pebble:q<.13+m?I.dead:h===G.DIRT&&q<.145?I.pine:0}
++    else if(h===G.SNOW)k=q<.045?I.eistanne:q<.062?I.rock:q<.069?I.ore:q<.08?I.dead:q<.096?I.twig:0;
++    else if(h===G.SAND){const nah=g[i-1]===G.WATER||g[i+1]===G.WATER||g[i-W]===G.WATER||g[i+W]===G.WATER;k=nah?(q<.09?I.schilf:q<.17?I.muschp:q<.22?I.treibh:0):q<.006?(kl[j]>.6?I.palme:0):q<.014?I.dead:q<.03?I.rock:q<.034?I.ore:q<.055?I.pebble:q<.068?I.twig:0}
++    o[i]=k}
++  z.poi.push(...orte);return z}
++
++// ---------- Umbau: Eine Welt der Fassung 1 bekommt die neue Landschaft. Feldnummern bleiben gleich. Um alles Gebaute, um die Figur, Fahrzeuge
++// und Gräber bleibt das alte Gelände stehen, mit weichem Rand. Ohne feste Verbindung entsteht ein Damm zum Festland ----------
++const KSCH=20;
++function kUmbau(d){if(!d||d.tp)return d;const H=d.wo?d.far:d,a=H&&H.over;if(!a||a.kf!==KF1||a.w!==KW)return d;
++  const W=KW,A1=kBasis(a.saat,W,KF1),Z2=grosseWelt(a.saat,KF2),K=8,n=(W/K|0)+2,ab=new Float32Array(n*n).fill(99),saat=(a.saat^0x2f1d)>>>0,ups=H.ups||[];
++  // Abstand jedes Rasterpunkts zum nächsten geschützten Feld
++  const da=new Set(),schutz=(x,y)=>{if(!(x>=0&&y>=0&&x<W&&y<W)||x<KA&&y<KA)return;const s=(y>>1)*W+(x>>1);if(da.has(s))return;da.add(s);const c=x/K|0,e=y/K|0;for(let b=Math.max(0,e-4);b<=Math.min(n-1,e+5);b++)for(let q=Math.max(0,c-4);q<=Math.min(n-1,c+5);q++){const t=hyp(q*K-x,b*K-y),j=b*n+q;if(t<ab[j])ab[j]=t}};
++  const eigen=(z,b)=>kWort(z.o,b.o,i=>{const o=O[z.o[i]];if(o&&(o.st||FHP[o.id]||o.bd||z.box&&z.box[i]))schutz(i%W,i/W|0)});
++  eigen(a,A1);kWort(a.g,A1.g,i=>schutz(i%W,i/W|0));for(const u of ups){kWort(u.g,kBasis(u.saat,W,-1).g,i=>schutz(i%W,i/W|0));for(let i=0;i<u.o.length;i++)if(u.o[i])schutz(i%W,i/W|0)}
++  for(const k of['da','ds','lock','ow','oz'])for(const i in a[k]||{})schutz(+i%W,+i/W|0);
++  // Alles mit einem Ort im Spielstand: Figur, Fahrzeuge, Hund, Gräber, abgelegte Dinge
++  const geh=(q,t)=>{if(!q||typeof q!=='object'||t>5||ArrayBuffer.isView(q))return;if(q.x>=0&&q.y>=0&&Number.isFinite(q.x)&&Number.isFinite(q.y))schutz(q.x/T|0,q.y/T|0);for(const k in q)if(k!=='over'&&k!=='ups'&&k!=='far'&&k!=='seen')geh(q[k],t+1)};geh(H,0);if(H!==d)geh({...d,p:0,over:0},0);else geh(d.p,0);
++  for(const g of H.graves||[])if(!g[0]&&g[1]>=0)schutz(g[1]%W,g[1]/W|0);const p=d.p||{};for(const i of[p.bed,...(p.sb||[]).map(e=>e[2]?null:e[0])])if(i>=0&&i!=null)schutz(i%W,i/W|0);
++  const bleibt=i=>{const x=i%W,y=i/W|0;if(x<KA&&y<KA)return true;const c=x/K|0,e=y/K|0,j=e*n+c,u=(x%K)/K,v=(y%K)/K,q=(ab[j]*(1-u)+ab[j+1]*u)*(1-v)+(ab[j+n]*(1-u)+ab[j+n+1]*u)*v;return q<90&&q+(hash(x>>1,y>>1,saat)-.5)*5<KSCH};
++  for(let b=0;b<n-2;b++)for(let c=0;c<n-2;c++){const j=b*n+c;if((c+1)*K>KA||(b+1)*K>KA)if(Math.min(ab[j],ab[j+1],ab[j+n],ab[j+n+1])>KSCH+4)continue;for(let y=b*K;y<Math.min(W,b*K+K);y++)for(let x=c*K;x<Math.min(W,c*K+K);x++){const i=y*W+x;if(bleibt(i)){Z2.g[i]=a.g[i];Z2.o[i]=a.o[i]}}}
++  for(const k in a){if(['w','h','g','o','poi','gone','mobs','kf','saat','sx','sy','chunks','live','tur','sta','std','el','pr','bes','lf','lk'].includes(k))continue;if(KFELD.includes(k)){const q={};for(const i in a[k])if(bleibt(+i))q[i]=a[k][i];Z2[k]=q}else Z2[k]=a[k]}
++  Z2.gone=(a.gone||[]).filter(e=>bleibt(e[0]));Z2.mobs=[];
++  const mitte=q=>bleibt(q.y*W+q.x),b1=new Set(A1.z.poi.filter(q=>q.x>=KA||q.y>=KA).map(q=>q.x+','+q.y));Z2.poi=[...a.poi.filter(q=>!b1.has(q.x+','+q.y)||mitte(q)),...Z2.poi.filter(q=>(q.x>=KA||q.y>=KA)&&!mitte(q))];
++  kDamm(Z2,A1,ab,n,K);H.over=Z2;setTimeout(()=>{const i=KBAS.indexOf(A1);if(i>=0)KBAS.splice(i,1)},60e3);return d}
++// Große zusammenhängende Landflächen im Achterraster, danach Dämme von abgeschnittenen Schutzflächen dorthin
++function kDamm(z,A1,ab,n,K){const W=z.w,N=n*n,m=n-2,fl=g=>{const t=new Int32Array(N).fill(-1),gr=[];const L=j=>{const x=j%n,y=j/n|0;return x<m&&y<m&&g[(y*K+4)*W+x*K+4]!==G.WATER};for(let j=0;j<N;j++){if(t[j]>=0||!L(j))continue;const q=[j],c=gr.length;t[j]=c;for(let k=0;k<q.length;k++)for(const d of[1,-1,n,-n]){const e=q[k]+d;if(e>=0&&e<N&&t[e]<0&&L(e)){t[e]=c;q.push(e)}}gr.push(q.length)}return{t,gr}};
++  const neu=fl(z.g),alt=fl(A1.g),groß=(f,j)=>f.t[j]>=0&&f.gr[f.t[j]]>1500,fertig=new Set();
++  for(let j=0;j<N;j++){const c=neu.t[j];if(ab[j]>6||c<0||groß(neu,j)||fertig.has(c)||!groß(alt,j))continue;fertig.add(c);const D=new Int32Array(N).fill(-1),q=[j];D[j]=j;let ziel=-1;for(let k=0;k<q.length&&ziel<0;k++)for(const d of[1,-1,n,-n]){const e=q[k]+d,x=e%n,y=e/n|0;if(x<1||y<1||x>=m-1||y>=m-1||D[e]>=0)continue;D[e]=q[k];if(groß(neu,e)){ziel=e;break}q.push(e)}
++    if(ziel<0)continue;const w=[];for(let e=ziel;;e=D[e]){w.push([(e%n)*K+4,(e/n|0)*K+4]);if(D[e]===e)break}for(let k=0;k+1<w.length;k++)for(let t=0;t<K;t++){const X=Math.round(w[k][0]+(w[k+1][0]-w[k][0])*t/K+Math.sin((k*K+t)*.12)*3),Y=Math.round(w[k][1]+(w[k+1][1]-w[k][1])*t/K+Math.cos((k*K+t)*.1)*3);for(let b=-5;b<6;b++)for(let a=-5;a<6;a++){const r=hyp(a,b)+hash(X+a>>1,Y+b>>1,7)*1.6,i=(Y+b)*W+X+a;if(r<5&&X+a>3&&Y+b>3&&X+a<W-4&&Y+b<W-4&&z.g[i]===G.WATER&&!z.o[i])z.g[i]=r>3.4?G.SAND:G.GRASS}}}}
 diff -ruN '--exclude=symbole.webp' n/restlicht/js/kleid.js n101/restlicht/js/kleid.js
 --- n/restlicht/js/kleid.js	2026-12-24 19:05:09.702057673 +0000
 +++ n101/restlicht/js/kleid.js	2026-12-30 00:40:52.616742201 +0000
