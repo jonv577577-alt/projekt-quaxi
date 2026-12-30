@@ -1,12 +1,12 @@
 diff -ruN '--exclude=*.png' n/tests/alle.sh n101/tests/alle.sh
 --- n/tests/alle.sh	2026-12-29 23:25:46.873844834 +0000
-+++ n101/tests/alle.sh	2026-12-30 00:37:32.964896787 +0000
++++ n101/tests/alle.sh	2026-12-30 00:41:06.807536229 +0000
 @@ -8,7 +8,7 @@
  if [ "${2:-a}" = ab ]; then gruppe(){ V+=("$@"); }; V=(); eval "$(sed -n 's/^[ab]) \(.*\);;$/\1/p' alle.sh)"; vorrat "${V[@]}"; exit; fi
  case ${2:-a} in
  a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe faellen techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
 -b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung;;
-+b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke start sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung;;
++b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke start echt sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung;;
  c1) gruppe endg finger schwung knoepfe; gruppe ego; gruppe sim3 ev tboss tperf;;
  c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
  s) gruppe tsave strom technik leben etagen;;
@@ -86,6 +86,19 @@ diff -ruN '--exclude=*.png' n/tests/decke.js n101/tests/decke.js
 +for(const[n,k,x]of R)T(n,k,x);
 +if(OUT)for(const j of[1,2,3,4]){await p.evaluate(j=>{feld();P.inv[6]={i:'stein',q:200};viereck('wall1');for(let b=-2;b<3;b++)for(let a=-2;a<3;a++)if(j!==3||a<1)(Z.da=Z.da||{})[idx(CX+a,CY+b)]=1;if(j===2){delete Z.da;setObj(idx(CX+1,CY),'stair');Z.tr={[idx(CX+1,CY)]:0};landung(0,idx(CX+1,CY))}drT=0;P.x=j===1?(CX-5)*T:CX*T+4;P.y=j===1?(CY+6)*T:(CY+1)*T;EGO.yaw=j===1?-.75:j===2?-.9:-.35;EGO.nick=j===1?.1:j===2?.2:.62;if(j>2)build={id:j===3?'dachs':'x'};EGO.neu=1;UI.dirty=1;if(j>2)UI.buildBar();paused=false},j);await p.waitForTimeout(+process.env.WART||7000);await p.screenshot({path:OUT+'dk'+j+'.png'})}
 +console.log(bad?'NICHT OK '+bad:'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
+diff -ruN '--exclude=*.png' n/tests/echt.js n101/tests/echt.js
+--- n/tests/echt.js	1970-01-01 00:00:00.000000000 +0000
++++ n101/tests/echt.js	2026-12-30 00:41:06.805537637 +0000
+@@ -0,0 +1,9 @@
++// Keine Fabelwesen mehr in der Welt; alte Aufträge zählen weiter
++process.env.EGO='1';process.env.QUER='1';const{chromium,devices}=require('playwright'),srv=require('./srv');(async()=>{const s=srv(8978),b=await chromium.launch(),c=await b.newContext({...devices['iPhone 13 landscape'],serviceWorkers:'block'}),p=await c.newPage();let F=0;const ok=(n,k,x)=>{console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x));if(!k)F++};p.on('pageerror',e=>ok('Fehler '+e.message,0));
++await p.goto('http://localhost:8978/',{timeout:90000});await p.waitForFunction(()=>!$('go').disabled,null,{timeout:90000});
++const r=await p.evaluate(()=>{REN.draw=()=>{};S=newState(1111);S.an={s:9};play();paused=true;const o={},da={},zahl=e=>da[e.k]=(da[e.k]||0)+1;const s0=spawn;let n=0;
++ for(const ort of Z.poi.filter(q=>['palme','frost','vulkan','turm','camp','kraft','klinik','town'].includes(q.k)).slice(0,14))for(let k=0;k<45;k++){P.x=ort.x*T;P.y=(ort.y+(ort.r||8)*.6|0)*T;S.t=6+(k%2?.95:.5);E.length=0;spT=0;monT=0;P.hp=100;dead=false;spawner(3);for(const e of E){zahl(e);n++}}
++ o.da=da;o.n=n;o.fabel=Object.keys(da).filter(k=>ECHT[k]);o.arten=Object.values(ECHT).every(k=>MOB[k]&&CH[k]);
++ S.hd=S.hd||{j:[]};S.hd.j=[{t:'k',m:'speier',q:2,h:0,v:5}];handelTot({k:'renner',m:MOB.renner});o.auftrag=S.hd.j[0].h;return o});
++ok('es kommen Gegner',r.n>20,r.da);ok('keine Fabelwesen',!r.fabel.length,r.fabel);ok('Ersatz gibt es wirklich',r.arten);ok('alter Auftrag zählt',r.auftrag===1,r.auftrag);
++console.log(F?F+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(F?1:0)})()
 diff -ruN '--exclude=*.png' n/tests/leiter.js n101/tests/leiter.js
 --- n/tests/leiter.js	2026-12-24 08:19:31.262838192 +0000
 +++ n101/tests/leiter.js	2026-12-29 23:54:52.850868203 +0000
