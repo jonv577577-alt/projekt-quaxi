@@ -153,7 +153,7 @@ function interact(){const c=context();if(!c)return;if(c.au)return autoTun(c.au);
   if(c.w===2){const n=cnt('flasche');take('flasche',n);add('wasser',n);SND.fx('drink');return}
   if(c.w===1){if(P.water>=98)return say('Kein Durst');P.water=Math.min(100,P.water+22);SND.fx('drink');UI.dirty=1;return}
   const{i,o}=c;
-  if(o.box==='grave'){const l=Z.box[i]||[];const left=[];for(const e of l.slice().sort((a,b)=>(a.s==null)-(b.s==null))){if(nachlassHer(e))continue;const g=addOnly(e.i,e.q);if(g<e.q)left.push({...e,q:e.q-g})}if(left.length){Z.box[i]=left;say('Rucksack voll')}else{delete Z.box[i];setObj(i,0);S.graves=(S.graves||[]).filter(g=>!(g[0]===S.in&&g[1]===i&&(g[2]||0)===S.fz));say('Rucksack zurück!')}SND.fx('pick');SAVE.now(S);return}
+  if(o.box==='grave'){const l=Z.box[i]||[];const left=[];for(const e of l.slice().sort((a,b)=>(a.s==null)-(b.s==null))){if(nachlassHer(e))continue;const g=addOnly(e.i,e.q);if(g<e.q)left.push({...e,q:e.q-g})}if(left.length){Z.box[i]=left;say('Rucksack voll')}else{delete Z.box[i];setObj(i,0);S.graves=(S.graves||[]).filter(g=>!(g[0]===S.in&&g[1]===i&&(g[2]||0)===S.fz));say('Rucksack zurück!')}P.gna=S.play+20;SND.fx('pick');SAVE.now(S);return}
   if(o.box){openBox(i,o);return}
   switch(o.use){
     case'door':if(!o.offen&&fbTuer(i))break;if(o.offen&&E.concat([P]).some(e=>Math.abs(e.x-((i%Z.w)*T+8))<12&&Math.abs(e.y-((i/Z.w|0)*T+8))<12))return say('Da steht jemand');zuTun(o,i);break;
@@ -168,7 +168,7 @@ function interact(){const c=context();if(!c)return;if(c.au)return autoTun(c.au);
     case'destille':if(!cnt('flasche'))say('Du brauchst eine leere Flasche');else if(!cnt('holz'))say('Die Destille braucht Holz');else{const n=Math.min(cnt('flasche'),cnt('holz'),5);take('flasche',n);take('holz',n);add('wasser',n);SND.fx('drink');SAVE.now(S);break}SND.fx('no');break;
     case'ladder':leaveBunker();break;case'schlund':case'tauf':case'tzu':case'tab':case'runst':case'tglock':tiefeTun(o.use,c.i);break;
     case'bdoor':if(!cnt('karte')){say('Die Tür braucht eine Zugangskarte');SND.fx('no');break}take('karte',1);for(let y=-1;y<2;y++)for(let x=-1;x<2;x++){const j=i+y*Z.w+x;if(Z.o[j]===OID.ddoor)setObj(j,0)}SND.fx('slam');shake=6;say('Die Panzertür öffnet sich');SAVE.now(S);break;
-    case'mast':if(!cnt('kern')&&S.mast){UI.open('gefahr');break}if(!cnt('kern')){say('Der Funkmast braucht einen Funkkern aus dem Bunker');SND.fx('no');break}take('kern',1);S.mast=(S.mast||0)+1;S.lvl++;SND.fx('quest');UI.win(S.mast);quest();SAVE.now(S);break}}
+    case'mast':if(!cnt('kern')&&S.mast){say('Der Funkmast sendet. Ein weiterer Funkkern verstärkt ihn');break}if(!cnt('kern')){say('Der Funkmast braucht einen Funkkern aus dem Bunker');SND.fx('no');break}take('kern',1);S.mast=(S.mast||0)+1;S.lvl++;SND.fx('quest');UI.win(S.mast);quest();SAVE.now(S);break}}
 // Neuer Bunker: verlorene Rucksäcke aus dem alten wandern mit
 function newBunker(){const old=S.dun,keep=[];if(old)for(const i in old.box)if(old.o[i]===OID.bag)keep.push(...old.box[i]);const d=S.dun=genBunker(S.seed+S.lvl*977,S.lvl);S.graves=(S.graves||[]).filter(g=>g[0]!==1);if(keep.length){const c=d.w*((d.sy>>4)+1)+(d.sx>>4);for(const i of[c,c+1,c-1,c+2])if(!d.o[i]&&d.g[i]===G.DUNG){d.o[i]=OID.bag;d.box[i]=keep;S.graves.push([1,i]);break}}}
 function addOnly(i,q){const before=DR.length,n=add(i,q,1);DR.length=before;return n}
@@ -210,7 +210,7 @@ const Q=[
   ['Baue Schlafsack und Kiste',()=>[Math.min(1,B('bed'))+Math.min(1,B('chest')),2],'Stoff steckt in Büschen und alten Kisten'],
   ['Überlebe die erste Nacht',()=>[S.st.dawn||0,1],'Feuerlicht schwächt Infizierte'],
   ['Durchsuche 3 Behälter in der Altstadt',()=>[S.st.town,3],'Auf der Karte markiert','town'],
-  ['Stelle Metallwerkzeug oder eine Machete her',()=>[M('eaxt')+M('ehacke')+M('machete'),1],'Schrott steckt in Wracks und Erz'],
+  ['Stelle Metallwerkzeug oder eine Machete her',()=>[M('eaxt')+M('ehacke')+M('machete')+cnt('eaxt')+cnt('ehacke')+cnt('machete')>0?1:0,1],'Schrott steckt in Wracks und Erz'],
   ['Trage eine Rüstung',()=>[P.arm?1:0,1],'Weste an der Werkbank'],
   ['Finde den Bunker und steige hinab',()=>[S.st.bunk||0,1],'Nimm Verbände mit','bunker'],
   ['Besiege den Wärter im Bunker',()=>[S.st.boss,1],'Die rote Kiste enthält die Zugangskarte','bunker'],
@@ -323,7 +323,7 @@ function update(dt){if(hitstop>0){hitstop-=dt;return}dt=lupe(dt);S.play+=dt;cons
   svT+=dt;if(svT>10){svT=0;SAVE.now(S)}SAVE.push()}
 // Große Orte haben eine feste Zahl Wachen (js/frieden.js). Sind sie besiegt, bleibt er gut einen halben Tag ruhig. S.ro={Ort:besiegt}, S.rl={Ort:ruhig bis}
 let monT=20;
-const ortK=p=>(S.wo||0)+':'+p.x+','+p.y,ortSoll=p=>{const n=ORTW[p.k]||0;return n>1&&dayNo()>6?n+1:n};
+const ortK=p=>(S.wo||0)+':'+p.x+','+p.y,ortSoll=p=>{const n=ORTW[p.k]||0;return n>1&&dayNo()>9?n+1:n};
 function ortRest(p){const k=ortK(p);return S.rl&&S.rl[k]>S.t?0:Math.max(0,ortSoll(p)-(S.ro&&S.ro[k]||0))}
 function ortTot(e){if(!e.ort)return;const o=S.ro=S.ro||{},k=e.ort;o[k]=(o[k]||0)+1;if(o[k]>=(e.os||1)){delete o[k];(S.rl=S.rl||{})[k]=+(S.t+.6).toFixed(3);for(const q in S.rl)if(S.rl[q]<S.t)delete S.rl[q];say('Hier ist es jetzt eine Weile ruhig')}}
 // Wer dich lange nicht sieht, verliert die Spur
@@ -333,7 +333,7 @@ function spawner(dt){if(sail()&&!E.length)return;spT-=dt;if(spT>0||S.in)return;s
   const pos=()=>{for(let t=0;t<(EGO.on?26:14);t++){const a=Math.random()*TAU,r=EGO.on?200+Math.random()*240:175+Math.random()*70,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(erscheintFrei(x,y)&&inZ(tx(x),tx(y))&&!boxHit(x,y,6)&&!lit(x,y)&&!wsGeb(tx(x),tx(y))&&!(S.fl&&S.fl[idx(tx(x),tx(y))]!=null))return[x,y]}};
   if(poi&&!bl&&wa<ortRest(poi)){const p=pos();if(p){const e=spawn(wachArt(wa),...p);e.lo=1;e.wache=1;e.ort=ortK(poi);e.os=ortSoll(poi)}}
   if(inf<max&&monT<=0){const p=pos();if(p){monT=bl?Math.max(3,9-nightNo()*.4):ni?14+Math.random()*16:26+Math.random()*24;const r=Math.random();if(poi&&(poi.k==='camp'||poi.k==='kraft'||poi.k==='klinik')||d>=3)kind=r<.5?'schlurf':'renner';else if(d>=2||poi)kind=r<.75?'schlurf':'renner';kind=ortArt(kind,poi,...p);const e=spawn(kind,...p);e.nz=1;if(bl)e.st='chase';else{e.lo=1;schlafen(e,poi)}}}
-  if(d>=2&&!E.some(e=>e.k==='wolf')&&Z.g[idx(X,Y)]===G.FOREST&&Math.random()<(ni?.02:.008)){const p=pos();if(p){SND.fx('howl');for(let k=0;k<(ni?d>5?3:2:1);k++){const x=p[0]+k*9-9,y=p[1]+(k%2)*8;if(!boxHit(x,y,5)){const w=spawn('wolf',x,y);if(ni)w.st='chase'}}}}
+  if(d>=2&&!E.some(e=>e.k==='wolf')&&Z.g[idx(X,Y)]===G.FOREST&&Math.random()<(ni?.008:.004)){const p=pos();if(p){SND.fx('howl');for(let k=0;k<(ni&&d>5?2:1);k++){const x=p[0]+k*9-9,y=p[1]+(k%2)*8;if(!boxHit(x,y,5)){const w=spawn('wolf',x,y);if(ni)w.st='chase'}}}}
   wildSpawn(pos,X,Y);
   if(ha<3&&Math.random()<.3){const p=pos();if(p&&[G.GRASS,G.FOREST].includes(Z.g[idx(tx(p[0]),tx(p[1]))]))spawn(['hirsch','hirsch','huhn','huhn','hase','hase'][Math.random()*6|0],...p)}}
 

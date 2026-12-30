@@ -22,7 +22,7 @@ function kleidTakt(dt){if((nT-=dt)<=0){nT=.4;feu=amFeuer();dch=dach()}
   const rn=dch?0:rainNow(),n0=P.nass||0;if(rn>.1&&!feu)P.nass=Math.min(100,n0+dt*rn*2.6*(1-trockenK()));else P.nass=Math.max(0,n0-dt*(feu?9:dch?1.6:night>.5?.5:1.1));
   if(n0<50&&P.nass>=50)say('Du bist klatschnass. Such ein Dach oder ein Feuer.');
   // Zu Hause wird es nur nachts oder nass kalt. Trocken friert man nur ein wenig, nass kann es gefährlich werden.
-  if(!S.wo&&!S.in){const w=waermeK()+.8*mahl('warm'),z=(S.t>2?night*.9:0)+P.nass/100*(.5+night*.9)-w*1.3,max=P.nass>45?100:42;if(z>.12&&!feu)P.cold=(P.cold||0)<max?Math.min(max,(P.cold||0)+dt*z*.7):Math.max(max,P.cold-dt*2);else if(P.cold)P.cold=Math.max(0,P.cold-dt*(feu?14:3))}
+  if(!S.wo&&!S.in){const w=waermeK()+.8*mahl('warm'),z=(S.t>2?night*.9:0)+P.nass/100*(.5+night*.9)-w*1.3,max=P.nass>45?100:42;if(z>.12&&!feu)P.cold=(P.cold||0)<max?Math.min(max,(P.cold||0)+dt*z*.42):Math.max(max,P.cold-dt*2);else if(P.cold)P.cold=Math.max(0,P.cold-dt*(feu?14:3))}
   // Wer friert, erholt sich langsamer
   if(P.cold>25)P.stam=Math.max(0,P.stam-dt*9);
   if(P.schT>0){P.schT-=dt;if(P.schT<=0)say('Dein Bein ist verheilt')}
@@ -37,7 +37,7 @@ function absturzTakt(dt){const a=S.ab;if(a&&!S.wo&&!S.in&&!S.fz){const X=(a.i%S.
   if((abT-=dt)>0||S.wo||S.in)return;abT=.8;const d=dayNo(),f=frac();
   if(!a){if(d>=2&&d%4===2&&f>.36&&f<.66&&S.abD!==d&&!S.fz){S.abD=d;absturz(d)}return}
   const X=(a.i%S.over.w)*T+8,Y=(a.i/S.over.w|0)*T+8,q=hyp(X-P.x,Y-P.y);if(S.t>a.t+1.7&&q>330&&!UI.p){onZ(S.over,()=>{for(const i of a.l){delete Z.box[i];delete Z.bt[i];setObj(i,0)}});S.ab=null;return}
-  if(!a.g&&q<270){a.g=1;onZ(S.over,()=>{const n=2+Math.min(2,d>>2);for(let k=0;k<n;k++){const w=k*2.4,e=spawn(wachArt(k),X+Math.cos(w)*(44+k*3),Y+Math.sin(w)*(36+k*2));unstick(e,5);e.sold=1}});UI.big('Absturzstelle','Militärbeute, aber du bist nicht allein')}}
+  if(!a.g&&q<270){a.g=1;onZ(S.over,()=>{const n=d>8?2:1;for(let k=0;k<n;k++){const w=k*2.4,e=spawn(wachArt(k),X+Math.cos(w)*(44+k*3),Y+Math.sin(w)*(36+k*2));unstick(e,5);e.sold=1}});UI.big('Absturzstelle','Militärbeute, aber du bist nicht allein')}}
 function absturz(d){onZ(S.over,()=>{for(let t=0;t<900;t++){const a=Math.random()*TAU,r=26+Math.random()*26,x=Math.round(tx(P.x)+Math.cos(a)*r),y=Math.round(tx(P.y)+Math.sin(a)*r);if(!inZ(x,y)||abseits(x,y,60)||Z.poi.some(p=>hyp(p.x-x,p.y-y)<p.r+3))continue;let ok=1;for(let b=-3;b<4&&ok;b++)for(let c=-4;c<5;c++){const i=idx(x+c,y+b),o=O[Z.o[i]];if((o&&(o.st||o.box||o.use||o.wall))||![G.GRASS,G.DIRT,G.FOREST].includes(Z.g[i])||(S.fl&&S.fl[i]!=null)){ok=0;break}}if(!ok)continue;
       for(let b=-3;b<4;b++)for(let c=-4;c<5;c++){const i=idx(x+c,y+b);delete Z.hp[i];if(Z.o[i])setObj(i,0)}const l=[];const p=(c,b,id)=>{const i=idx(x+c,y+b);setObj(i,id);l.push(i);return i};const i=p(0,0,'heli');p(-2,0,'sperr');p(-1,0,'sperr');p(1,0,'sperr');p(2,0,'sperr');p(-3,1,'heliki');p(2,2,'heliki');S.ab={i,l,t:S.t};SND.fx('thunder');shake=5;UI.big('Hubschrauber abgestürzt','Folge dem Rauch');SAVE.now(S);return}})}
 

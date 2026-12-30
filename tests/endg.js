@@ -2,7 +2,7 @@
 const {chromium,devices}=require('playwright'),srv=require('./srv'),PO=8911,OUT=process.env.OUT||'/tmp/';
 (async()=>{const s=srv(PO),b=await chromium.launch();let err=0;const auf=async q=>{const c=await b.newContext({...devices['iPhone 13'+(q?' landscape':'')],deviceScaleFactor:2,serviceWorkers:'block'});const p=await c.newPage();p.on('pageerror',e=>{if(err++<4)console.log('BAD FEHLER',e.stack.slice(0,600))});await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.click('#go');await p.evaluate(()=>{UI.death=()=>{};
  // Arena: Bunkerraum für den Wärter, sonst freie Fläche draußen
- window.arena=(k,lvl=1,v=0)=>{dead=false;S=newState(4242+v);S.lvl=lvl;play();paused=true;S.bew=1;P.inv.fill(null);P.hp=100;let e;
+ window.arena=(k,lvl=1,v=0)=>{STL.STATT={};dead=false;S=newState(4242+v);S.lvl=lvl;play();paused=true;S.bew=1;P.inv.fill(null);P.hp=100;let e;
   if(k==='boss'){S.dun=genBunker(900+v*13+lvl*977,lvl);if(S.dun.bx)S.dun.bx.aus=1;S.back=[P.x,P.y];S.in=1;P.x=S.dun.sx;P.y=S.dun.sy;enter();const R=Z.bossRoom;for(const i in Z.o)if(Z.o[i]===OID.ddoor)Z.o[i]=0;E=E.filter(e=>e.k==='boss');e=E[0];P.x=(R[0]+R[2]/2)*T;P.y=(R[1]+R[3]-2)*T;window.mitte=[(R[0]+R[2]/2)*T,(R[1]+R[3]/2)*T]}
   else{spawner=()=>{};meerSpawner=()=>{};S.t=4.96;for(let y=-14;y<15;y++)for(let x=-14;x<15;x++){const i=idx(80+x,80+y);Z.o[i]=0;Z.g[i]=G.GRASS}P.x=80*T;P.y=84*T;E=[];S.over.poi[2]={...S.over.poi[2]};window.mitte=[80*T,80*T];if(k==='fuerst')S.over.poi[2]={...S.over.poi[2],x:80,y:80};e=spawn(k,80*T,75*T);e.on=1;e.st='chase'}
   return e};

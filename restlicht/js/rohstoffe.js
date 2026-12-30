@@ -29,7 +29,10 @@ const ERZA={k:[['#74747a','#b8683a','#c7ccd1'],['#8d8a7c','#e6c62c','#f4e47a'],[
  O[OID.ore].dr.push(['schwerz',0,1],['phosg',0,1])}
 // ---------- Bauteile stecken in Wracks und Fässern ----------
 const FUNDT={car:[.8,['rohrm','zahnr','blechp','feder','blechp']],barrel:[.42,['rohrm','feder','blechp','brennst','seil']],wgesch:[1,['verschl','feder','rohrm']],fturm:[1,['zahnr','feder']],kbett:[.4,['feder','naehz']]};
-{const h0=hitObj;hitObj=function(i,o,pw,X,Y){const t=FUNDT[o.id],z=Z;h0.apply(this,arguments);if(t&&z===Z&&!Z.o[i]&&Math.random()<t[0]){const k=t[1][Math.random()*t[1].length|0],q=k==='brennst'?2:1;add(k,q);ernteZahl(k,q)}}}
+{const h0=hitObj;hitObj=function(i,o,pw,X,Y){const t=FUNDT[o.id],z=Z;h0.apply(this,arguments);if(!t||z!==Z||Z.o[i])return;
+  // Nie mehr als zwei Fässer hintereinander ohne brauchbares Bauteil
+  const f=o.id==='barrel',pech=f&&(S.st.fpech||0)>=2;if(!pech&&Math.random()>=t[0]){if(f)S.st.fpech=(S.st.fpech||0)+1;return}
+  const l=pech?t[1].filter(k=>I[k].teil):t[1],k=l[Math.random()*l.length|0],q=k==='brennst'?2:1;if(f)S.st.fpech=I[k].teil?0:(S.st.fpech||0)+1;add(k,q);ernteZahl(k,q)}}
 for(const[t,l]of Object.entries({crate:[['seil',1,2,1.4],['rohrm',1,1,1],['feder',1,1,.8],['naehz',1,1,1],['blechp',1,1,1],['brennst',2,4,1]],home:[['naehz',1,2,1],['seil',1,1,.8]],fund:[['seil',1,1,.7],['naehz',1,1,.6],['rohrm',1,1,.5]],
   mil:[['verschl',1,1,.9],['feder',1,2,1.4],['rohrm',1,2,1.4],['schwefel',4,8,1.2],['zahnr',1,1,.8]],lager:[['verschl',1,1,1],['schwefel',8,14,2],['blechp',1,2,1.5],['feder',1,2,1.5]],bunker:[['verschl',1,1,.9],['schwefel',4,8,1.5],['rohrm',1,2,1.3]],
   air:[['verschl',1,2,1.6],['feder',2,3,1.5],['sprengm',1,2,.8]],waffk:[['verschl',1,2,2],['phosgr',1,2,1]],labor:[['phosphor',2,5,2.5],['schwefel',4,8,2]],hoehle:[['schwerz',5,10,2],['phosg',2,5,1.2]],fest:[['verschl',1,2,1.6],['sprengm',2,4,1.4],['phosgr',1,2,1.2]],

@@ -40,7 +40,7 @@ function heliFlug(dt,mx,my){const w=S.heli,H=HST,leer=w.t<=0,an=!leer&&w.hp>0;H.
   if(w.hp<=0)return heliAbsturz('Zu viele Treffer');if(luft)w.t=Math.max(0,w.t-dt*.27);else if(H.rp>.3)w.t=Math.max(0,w.t-dt*.03);if(leer&&!H.lm&&luft){H.lm=1;UI.big('Tank leer','Der Hubschrauber sinkt')}if(w.t>1)H.lm=0;
   P.x=w.x;P.y=w.y;P.ang=EGO.yaw;P.mov=false;P.roll=0;P.dir=Math.abs(c)>.7?(c>0?2:3):s>0?0:1;S.st.flug=(S.st.flug||0)+weg/T;
   if(w.h<4&&H.rp>.7&&Math.random()<dt*26){const a=Math.random()*TAU;FX.push({x:w.x+Math.cos(a)*22,y:w.y+Math.sin(a)*22,vx:Math.cos(a)*70,vy:Math.sin(a)*70,c:'#b9ac8c',l:.6,z:3,sm:1})}
-  if((H.ld-=dt)<=0){H.ld=1;if(H.rp>.5)for(const e of E)if(e.st==='idle'&&!e.m.prey&&hyp(e.x-w.x,e.y-w.y)<150)e.st='chase'}}
+  if((H.ld-=dt)<=0){H.ld=1;if(H.rp>.5)for(const e of E)if(e.st==='idle'&&!e.m.prey&&!e.m.mensch&&hyp(e.x-w.x,e.y-w.y)<150)e.st='chase'}}
 // ---------- Einbau ----------
 {const e0=enter;enter=function(...a){const r=e0.apply(this,a);try{heliBau();if(S.heli&&S.heli.f){if(S.in||S.wo||S.fz||!EGO.on)S.heli.f=0;else{HST.rp=1;P.x=S.heli.x;P.y=S.heli.y}}HST.fall=0;HST.setz=0;if(S.heli&&!S.heli.f&&!EGO.on)S.heli.h=0}catch(e){reportError(e)}return r};
  const pl=play;play=function(...a){const f=S&&S.heli&&S.heli.f&&S.heli;const r=pl.apply(this,a);if(f&&f.f){P.x=f.x;P.y=f.y}return r};

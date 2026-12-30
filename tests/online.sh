@@ -8,5 +8,5 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jxLwFqvpedzds5XHuqBnd"
 git push -q -u origin claude/admiring-tesla-n7d7m2 && git push -q origin HEAD:main || exit 1
 for i in $(seq 25); do [ "$(curl -s -m 8 "$B/version.txt?$RANDOM")" = "$V" ] && break; sleep 5; done
-n=0; for f in $(git ls-files restlicht | sed 's#^restlicht/##'); do curl -s -m 15 "$B/$f?$RANDOM" | cmp -s - restlicht/$f || { echo "anders: $f"; n=1; }; done
+export B; n=$(git ls-files restlicht | sed 's#^restlicht/##' | xargs -P 8 -I{} sh -c 'for k in 1 2 3; do curl -s -m 25 "$B/{}?r=$$" | cmp -s - "restlicht/{}" && exit; sleep 2; done; echo "anders: {}"' | tee /dev/stderr | wc -l)
 echo "online: $(curl -s "$B/version.txt?$RANDOM"), Abweichungen: $n"; git status -sb | head -3

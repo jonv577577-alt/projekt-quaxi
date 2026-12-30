@@ -14,5 +14,5 @@ const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').h
 await p.waitForTimeout(500);await p.tap('#bbui');await p.waitForTimeout(400);T('ein Tipp und der Bauplan ist da',await p.evaluate(()=>build&&build.id==='wall1'&&!UI.p));
 // Kürzester Tipp: Drücken und Loslassen im selben Augenblick
 const k=await p.evaluate(()=>{const a=$('act'),e=t=>a.dispatchEvent(new PointerEvent(t,{pointerId:7,bubbles:true,pointerType:'touch',clientX:330,clientY:390}));const h=cnt('holz');e('pointerdown');e('pointerup');return h});await p.waitForTimeout(700);T('kurzer Tipp setzt genau eine Wand',await p.evaluate(k=>k-cnt('holz')===O[OID.wall1].bd.holz,k),await p.evaluate(k=>k-cnt('holz'),k));T('danach losgelassen',await p.evaluate(()=>!IN.act&&!IN.los));
-await p.tap('#blist');await p.waitForTimeout(300);T('ganze Liste erreichbar',await p.evaluate(()=>UI.p==='build'));
+await p.tap('#blist');await p.waitForTimeout(300);T('alle Teile erreichbar',await p.evaluate(()=>UI.p==='build'||document.body.classList.contains('btl')&&$('ble').querySelectorAll('[data-b]').length>8));
 console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()

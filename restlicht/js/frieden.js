@@ -2,10 +2,10 @@
 // An großen Orten stehen dafür ein paar Wachen. Sie bleiben bei ihrem Ort und kommen nach einem Sieg gut einen halben Tag nicht wieder.
 'use strict';
 const INFK=k=>{const m=MOB[k];return!!m&&!m.mensch&&!m.prey&&!m.beast&&!m.sea&&(!!m.als||['schlurf','renner','brecher','heuler','blaeh','schild','koloss'].includes(k))};
-const ORTW={camp:2,kraft:2,klinik:2,stollen:1,turm:2,palme:1,frost:2,vulkan:2};
+const ORTW={camp:2,kraft:1,klinik:1,turm:1,frost:1,vulkan:1};
 const wachArt=k=>k%2?'schuetze':'pluend';
 // So viele Infizierte dürfen nachts höchstens unterwegs sein
-const nachtMax=()=>blood()?Math.min(1+nightNo()*.35,7):isNight()?Math.min(1+Math.floor((dayNo()-1)/4),3,nordl()?1:3):0;
+const nachtMax=()=>blood()?Math.min(1+nightNo()*.35,7):isNight()?Math.min(1+Math.floor((dayNo()-1)/6),2,nordl()?1:2):0;
 // Morgens verschwinden sie: wer nicht zu sehen ist, sofort, der Rest bricht nach ein paar Sekunden im Licht zusammen
 let friT=0;
 function friedTakt(dt){if(!S||S.in||isNight()||blood()||(friT-=dt)>0)return;friT=.5;for(const e of E){if(!e.nz||e.hp<=0||e.gone)continue;const d=hyp(e.x-P.x,e.y-P.y);if(d>120&&erscheintFrei(e.x,e.y)){e.gone=1;continue}if((e.nzt=(e.nzt||0)+.5)<5)continue;e.hp=0;SND.bei(e,'die');DEAD.push({z:e.z,k:e.k,d:e.dir,x:e.x,y:e.y,l:9,fo:e.m.fo||5,vx:0,vy:0})}}

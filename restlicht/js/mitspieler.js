@@ -4,7 +4,7 @@
 // Basis b={x,y,g Größe,ci Schrank,k:[Kisten],alt:[[Feld,Boden,vorher,gesetzt]],q offene Bauteile,tc,leer}. Sie steht nur im Speicher der Karte, solange der Spieler in der Nähe ist.
 'use strict';
 const MSN=['Mats','Ronja','Kilian','Suri','Jaro','Fenja','Emre','Lotte','Bruno','Alva','Tjark','Nika','Pavel','Runa','Silas','Yara','Henk','Malin','Ivo','Greta','Levin','Dana','Till','Selma','Arko','Pia','Rico','Smilla'];
-const MSG=5,MSW=['','speer','bogen','pistole','mp','karab'],MSS=['ein Schlafplatz','eine Holzhütte','ein Steinhaus','eine Steinbasis','eine Metallbasis','eine Panzerbasis'];
+const MSG=3,MSW=['','speer','bogen','pistole','mp','karab'],MSS=['ein Schlafplatz','eine Holzhütte','ein Steinhaus','eine Steinbasis','eine Metallbasis','eine Panzerbasis'];
 for(let i=0;i<6;i++)MOB['ms'+i]={n:'Überlebende',hp:100,sp:52,dmg:11,r:5,atk:1,see:0,dr:[],prey:1,mensch:1,ms:1,fo:5};
 const MSF={...MOB.ms0,prey:0,see:260,rng:130};
 const MSP=[,['WWWWW','WKCbW','W...W','WWdWW','WO..W','WWDWW'],['WWWWW','WKCbW','W...W','WWdWW','WO.RW','WWDWW'],['WWWWWWW','WKK.WCW','W...d.W','WWdWWWW','WO...bW','WR..L.W','WWWDWWW']];
@@ -59,7 +59,7 @@ const MS={T:0,R:0,bot:0,e:new Map,set:null,sn:-1,zeit:0,
   spuk(){for(const[id,e]of this.e){if(e.hp<=0||e.gone||!E.includes(e)){this.e.delete(id);continue}if(!e.raz&&(hyp(e.x-P.x,e.y-P.y)>1050||S.fz>1)){for(const q of e.lad)this.geb(S.ms.l[id],q.i,q.q);e.gone=1;this.e.delete(id)}}
     if(S.fz||this.e.size>=MSG)return;for(const m of S.ms.l){if(this.e.has(m.id)||m.to>S.t)continue;const[x,y]=this.ort(m),d=hyp(x*T-P.x,y*T-P.y);if(d<400||d>980)continue;/* Ist genau dort eine Tür oder Wand, dann ein freier Platz ringsum */for(let t=0;t<14;t++){const w=t*2.4,r=t?4+t*.8:0,u=Math.round(x+Math.cos(w)*r),v=Math.round(y+Math.sin(w)*r),X=u*T+8,Y=v*T+8;if(!this.boden(u,v)||boxHit(X,Y,5)||hyp(X-P.x,Y-P.y)<340)continue;this.koerper(m,X,Y);return}}
     // Wer in der Gegend unterwegs ist, kommt auch mal vorbei
-    if(this.e.size>=(isNight()?1:3)||S.play<(this.vT||0)&&this.vT-S.play<90)return;this.vT=S.play+12+Math.random()*30;const L=S.ms.l.filter(m=>!this.e.has(m.id)&&!(m.to>S.t)&&hyp(m.x*T-P.x,m.y*T-P.y)<T*420);if(!L.length)return;const m=L[Math.random()*L.length|0];for(let t=0;t<14;t++){const a=Math.random()*TAU,q=460+Math.random()*240,x=P.x+Math.cos(a)*q,y=P.y+Math.sin(a)*q;if(!this.boden(tx(x),tx(y))||boxHit(x,y,6)||wsGeb(tx(x),tx(y)))continue;const e=this.koerper(m,x,y);e.weit=1;return}},
+    if(this.e.size>=1||S.play<(this.vT||0)&&this.vT-S.play<400)return;this.vT=S.play+140+Math.random()*240;const L=S.ms.l.filter(m=>!this.e.has(m.id)&&!(m.to>S.t)&&hyp(m.x*T-P.x,m.y*T-P.y)<T*420);if(!L.length)return;const m=L[Math.random()*L.length|0];for(let t=0;t<14;t++){const a=Math.random()*TAU,q=460+Math.random()*240,x=P.x+Math.cos(a)*q,y=P.y+Math.sin(a)*q;if(!this.boden(tx(x),tx(y))||boxHit(x,y,6)||wsGeb(tx(x),tx(y)))continue;const e=this.koerper(m,x,y);e.weit=1;return}},
   // ---------- Gehen: gerade aus, an Hindernissen vorbei, nach Hause über die Wegekarte ----------
   geh(e,...a){e.mvv=1;return this.geh0(e,...a)},
   geh0(e,X,Y,dt,sp,heim){let vx=X-e.x,vy=Y-e.y,d=hyp(vx,vy)||1;vx/=d;vy/=d;const m=S.ms.l[e.ms],b=heim&&this.kopf(m).b;

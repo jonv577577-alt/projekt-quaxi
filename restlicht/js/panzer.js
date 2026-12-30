@@ -19,19 +19,23 @@ function pzWeg(e,gut){const W=Z.w,a=pzNah(e.F,e.x,e.y);if(a<0)return[];const von
   const l=[];for(let i=z;i>=0&&i!==a;i=von.get(i))l.push(i);return l.reverse()}
 function pzRein(){const p=pzPoi(),s=S.pz=S.pz||{hp:0};if(s.t!=null&&S.t-s.t>1)s.hp=0;const F=pzFeld(p);let i=s.x&&s.hp?pzNah(F,s.x,s.y):-1;if(i<0){// möglichst weit weg vom Spieler auftauchen
     let b=-1;for(const j of F){const d=hyp(j%Z.w*T+8-P.x,(j/Z.w|0)*T+8-P.y)+hash(j,3,S.seed%97)*90;if(d>b){b=d;i=j}}}
-  if(i<0)return;const e=spawn('spzr',i%Z.w*T+8,(i/Z.w|0)*T+8);e.F=F;e.pw=[];e.ta=e.ha=Math.random()*TAU;e.nx=2;e.fT=0;if(s.hp>0)e.hp=Math.min(e.max,s.hp);return e}
+  if(i<0)return;const e=spawn('spzr',i%Z.w*T+8,(i/Z.w|0)*T+8);e.F=F;e.pw=[];e.ta=e.ha=Math.random()*TAU;e.nx=2;e.fT=0;if(s.hp>0)e.hp=Math.min(e.max,s.hp);e.hp0=e.hp;return e}
 function panzerTakt(dt){if(S.wo||S.in||sail())return;const p=pzPoi();if(!p)return;let e=E.find(q=>q.k==='spzr');const s=S.pz;
   if((pzT-=dt)<=0){pzT=.7;const d=hyp(p.x*T-P.x,p.y*T-P.y);if(!e&&!(s&&s.fr>S.t)&&d<560&&d>150&&!dead&&dayNo()>=4&&!(s&&s.tot!=null&&S.t-s.tot<PZN)){if(s&&s.tot!=null)S.pz=null;onZ(S.over,()=>{e=pzRein()})}
     if(e){S.pz=S.pz||{};S.pz.hp=Math.round(e.hp);S.pz.x=e.x|0;S.pz.y=e.y|0;S.pz.t=+S.t.toFixed(3);if(d>760){e.gone=1;return}
-      if(!S.pzS&&!S.fz&&hyp(e.x-P.x,e.y-P.y)<330){S.pzS=1;UI.big('Spähpanzer','Kugeln prallen fast ab. Halte Abstand, solange du keine Granaten hast')}}}
+      if(!S.pzS&&!S.fz&&hyp(e.x-P.x,e.y-P.y)<330){S.pzS=1;UI.big('Spähpanzer','Er schießt auf jeden, der eine Schusswaffe oder Sprengstoff trägt. Kugeln prallen fast ab')}}}
   if(e&&e.hp>0&&!S.fz&&!faehrt()&&(pzM-=dt)<=0){pzM=.09;const v=clamp(1-hyp(e.x-P.x,e.y-P.y)/330,0,1);if(v>0)SND.motor(30+(e.v||0)*.35,.035*v)}
   // Wrack raucht noch eine Weile
   if(s&&s.w!=null&&S.t-s.tot<.2&&Math.random()<dt*9){const x=s.w%S.over.w*T+8,y=(s.w/S.over.w|0)*T;if(hyp(x-P.x,y-P.y)<260)FX.push({x:x+Math.random()*12-6,y:y-6,vx:Math.random()*8-2,vy:-26,c:['#2c2a30','#55525a','#ff9a42'][Math.random()*3|0],l:1.3,z:3,sm:1})}}
+// Er schießt nur auf Leute, die ihm gefährlich werden können: Schusswaffe oder Sprengstoff dabei. Wer eben erst seinen Rucksack geholt hat, bekommt Zeit zu verschwinden. Angriffe beenden die Ruhe
+const PZSP=['spreng','c4','rakete','sprengm'],pzReizt=e=>e.hp<(e.hp0??(e.hp0=e.hp))||!(S.play<(P.gna||0))&&P.inv.some(q=>q&&I[q.i]&&(I[q.i].k==='gun'&&q.i!=='bogen'||I[q.i].k==='wurf'||PZSP.includes(q.i)));
+// Was andere Überlebende anrichten, wird dem Spieler nicht angelastet
+{const h0=hurtMob;hurtMob=function(e,...r){const v=e.hp;h0.call(this,e,...r);if(e.k==='spzr'&&typeof MS!=='undefined'&&MS.bot)e.hp0=(e.hp0??v)-(v-e.hp)}}
 function pzAI(e,dt,dx,dy,d){e.fl=Math.max(0,e.fl-dt);e.kx=e.ky=0;const p=pzPoi(),kr=e.hp<e.max*.4,weit=hyp(P.x-p.x*T,P.y-p.y*T)>(PZR+7)*T;
   if(!e.F){e.F=pzFeld(p);e.pw=[]}if((e.fT+=dt)>9){e.fT=0;e.F=pzFeld(p)}
-  const see=!dead&&!weit&&d<(P.du?120:195)&&los(e.x,e.y-6,P.x,P.y-4);if(see){if(!e.on){e.on=1;e.nx=2.6;if(S.play>(e.wa||0)){e.wa=S.play+25;UI.toast('Der Panzer hat dich gesehen. Lauf hinter etwas Festes!')}e.pw=[];SND.fx('chain');num(e.x,e.y-34,'!','#ff6a4a')}e.seh=S.play;e.lx=P.x;e.ly=P.y}
-  else if(e.st==='chase'&&!e.on&&!dead&&!weit){e.on=1;e.seh=S.play;e.lx=P.x;e.ly=P.y;e.nx=1.6;e.pw=[]}
-  if(e.on&&(dead||weit||S.play-e.seh>14)){e.on=0;e.st='idle';e.pw=[]}
+  const see=!dead&&!weit&&d<(P.du?120:195)&&(e.on||pzReizt(e))&&los(e.x,e.y-6,P.x,P.y-4);if(see){if(!e.on){e.on=1;e.nx=2.6;if(S.play>(e.wa||0)){e.wa=S.play+25;UI.toast('Der Panzer hat dich gesehen. Lauf hinter etwas Festes!')}e.pw=[];SND.fx('chain');num(e.x,e.y-34,'!','#ff6a4a')}e.seh=S.play;e.lx=P.x;e.ly=P.y}
+  else if(e.st==='chase'&&!e.on&&!dead&&!weit&&pzReizt(e)){e.on=1;e.seh=S.play;e.lx=P.x;e.ly=P.y;e.nx=1.6;e.pw=[]}
+  if(e.on&&(dead||weit||S.play-e.seh>14)){e.on=0;e.hp0=e.hp;e.st='idle';e.pw=[]}
   // Turm dreht sich mit
   {const z=e.on?Math.atan2(e.ly-e.y,e.lx-e.x):e.ha+Math.sin(S.play*.7)*.9,q=((z-e.ta+Math.PI*5)%TAU)-Math.PI;if(!(e.salv>0)&&!(e.lad>0))e.ta+=clamp(q,-dt*(e.on?2.6:1.1),dt*(e.on?2.6:1.1));e.ziel=Math.abs(q)<.25}
   if(night>.25&&(pzL-=dt)<=0){pzL=.1;for(const[r,w]of[[34,26],[72,40],[118,54]])LTS.push({x:e.x+Math.cos(e.ta)*r,y:e.y+Math.sin(e.ta)*r*.9-4,r:w,l:.13,c:e.on?'#ffb0a0':'#fff0c0'})}

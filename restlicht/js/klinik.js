@@ -32,8 +32,7 @@ function klinikTakt(dt){koerperMittel(dt);const k=S.kl;if(S.wo||S.in)return;cons
   if(k.auf!=null){if(S.t-k.auf>4&&!UI.p&&d>420){onZ(S.over,()=>{setObj(khI(p,5,-2),'kltuer');for(const[a,b]of[[6,-5],[4,-5],[7,-3]]){const i=khI(p,a,b);delete Z.box[i];delete Z.bt[i]}});S.kl=null;S.klT=0;klSchalte(0)}return}
   if(d>16*T){S.kl=null;klSchalte(0);say('Der Notstrom ist ausgegangen. Starte ihn noch einmal.');SAVE.now(S);return}
   const vor=Math.ceil(k.n);k.n-=dt;if((khP-=dt)<=0){khP=2.4;SND.fx('piep')}if((khG-=dt)<=0){khG=.12;const i=khI(p,6,3);FX.push({x:(i%S.over.w)*T+4,y:(i/S.over.w|0)*T-8,vx:-6+Math.random()*6,vy:-22,c:['#55525a','#77737a'][Math.random()*2|0],l:1.1,z:3,sm:1})}
-  if((khT-=dt)<=0){khT=3.1;if(E.filter(e=>e.hp>0&&!e.m.prey&&!e.m.sea).length<9)klKommt(Math.random()<.35&&dayNo()>1?'renner':'schlurf',1)}
-  if(!khA&&k.n<18){khA=1;const e=klKommt('arzt');if(e){UI.big('Der Oberarzt','Weich seinen Spritzen aus');SND.fx('roar')}else khA=0}
+  if((khT-=dt)<=0){khT=13;/* Der Lärm lockt einzelne Bewaffnete an */if(E.filter(e=>e.hp>0&&e.on).length<2)klKommt(wachArt(khA++))}
   if(vor!==Math.ceil(k.n)&&vor%15===0&&vor<KL_ZEIT)say('Noch '+vor+' Sekunden');
   if(k.n<=0){S.kl={auf:+S.t.toFixed(3)};S.st.klinik=(S.st.klinik||0)+1;onZ(S.over,()=>{const i=khI(p,5,-2);if(Z.o[i]===OID.kltuer)setObj(i,0)});SND.fx('metal');SND.fx('quest');UI.big('Apotheke offen','Hol dir die Medizin');xp(35);quest();SAVE.now(S)}}
 function klKommt(kind,mix){for(let t=0;t<40;t++){const a=Math.random()*TAU,r=120+Math.random()*80,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r,i=idx(tx(x),tx(y));if(!inZ(tx(x),tx(y))||Z.g[i]===G.WATER||boxHit(x,y,7)||!zuFussIn(Z,i,idx(tx(P.x),tx(P.y))))continue;const e=spawn(mix?ortArt(artWahl(kind),{k:'klinik'},x,y):kind,x,y);e.on=1;e.st='chase';return e}}

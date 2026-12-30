@@ -22,8 +22,8 @@ const PRS={dau:1.6,l:0,t:0,bT:0,
       m.t+=dt;while(m.t>=this.dau&&m.e.length){m.t-=this.dau;this.fertig(m);if(UI.p==='verw'&&UI.arg===i)UI.render()}
       if(d<460&&this.l<=0){leise=0;const o={x:X,y:Y,z:0};SND.bei(o,'metal');if(Math.random()<.45)SND.bei(o,'chain');if(d<330)for(let q=0;q<3;q++)part(X+Math.random()*10-5,Y-18,['#ffcf6a','#8b9198','#6b665c'][q],46,.5)}
       // Der Lärm lockt Infizierte an, und manchmal sieht ein anderer nach, wer da arbeitet
-      if((m.lT=(m.lT||0)-dt)<=0){m.lT=1.5;for(const e of E)if(e.hp>0&&e.st==='idle'&&!e.m.prey&&!e.m.big&&!e.m.sea&&(e.z||0)===0&&hyp(e.x-X,e.y-Y)<210)e.st='chase'}
-      if(m.s===1&&d<420&&typeof BEG!=='undefined'&&MS.da()&&S.t>1.6&&S.play>this.bT){this.bT=S.play+240+Math.random()*240;if(Math.random()<.6)this.gast(X,Y)}}
+      if((m.lT=(m.lT||0)-dt)<=0){m.lT=1.5;for(const e of E)if(e.hp>0&&e.st==='idle'&&!e.m.prey&&!e.m.mensch&&!e.m.sea&&(e.z||0)===0&&hyp(e.x-X,e.y-Y)<210)e.st='chase'}
+      if(m.s===1&&d<420&&typeof BEG!=='undefined'&&MS.da()&&S.t>1.6&&S.play>this.bT){this.bT=S.play+700+Math.random()*600;if(Math.random()<.4)this.gast(X,Y)}}
     if(!leise)this.l=.42},
   gast(X,Y){if(MS.e.size>=MSG)return null;const f=BEG.frei().filter(m=>hyp(m.x*T-X,m.y*T-Y)<T*520);if(!f.length)return null;const o=(BEG.platz(X,Y,380,560)||BEG.platz(X,Y,340,700)||BEG.platz(X,Y,340,820));if(!o)return null;const e=MS.koerper(f[Math.random()*f.length|0],...o);e.weit=1;e.neu=[X,Y,S.play+50];return e},
   html(i){const m=this.m(i)||{e:[],a:[],t:0},l=verwertbar(),s=this.ausb(i),n=m.e.reduce((a,e)=>a+e.q,0);

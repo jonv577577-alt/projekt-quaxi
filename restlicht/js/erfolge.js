@@ -25,10 +25,10 @@ const ERF=[
  ['rett','verband','Schutzengel','Überlebende gerettet',()=>ZA('rett'),[1,2,4]],
  ['heli','karab','Bergung','Abwürfe und Absturzstellen geplündert',()=>ZA('air')+ZA('heli'),[2,8,25]],
  ['orte','skarte','Entdecker','kleine Orte entdeckt',()=>ZA('orte'),[4,10,16]],
- ['wunder','leg','Augenzeuge','Weiße Hirsche und seltene Ereignisse',()=>ZA('meteor')+ZA('horde')+ZA('whirsch'),[1,4,10]],
+ ['wunder','fell','Augenzeuge','seltene weiße Hirsche gesehen',()=>ZA('meteor')+ZA('horde')+ZA('whirsch'),[1,4,10]],
  ['licht','glutherz','Letztes Licht','Tage überlebt mit nur einem Leben',()=>ZA('licht'),[5,10,20]],
- ['vered','leg','Meisterschmied','Mal Ausrüstung veredelt',()=>ZA('ver'),[1,10,30]],
- ['gefa','kern','Legende','Bedrohungsstufen bezwungen',()=>S.gf?S.gf.m-1:0,[1,5,10]],
+ ['vered','teile','Verwerter','Bauteile zu Schrott gemacht',()=>ZA('vwt'),[5,40,150]],
+ ['gefa','kern','Tresorknacker','gesicherte Kisten geknackt',()=>ZA('zk'),[1,5,15]],
  ['buch','stoff','Sammler','verschiedene Dinge gefunden',()=>fundN(),[30,60,90]]];
 const EST=['Bronze','Silber','Gold'],ELO=[15,40,90],EFA=['#c98a52','#c9d2da','#ffcf5a'];
 const erfStufe=e=>{const n=e[4]();return e[5].filter(z=>n>=z).length};

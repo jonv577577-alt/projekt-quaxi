@@ -10,7 +10,7 @@ const SCHN='Heimkehr',SCHIFF=[
  {n:'Mast und Segel',c:{holz:80,stoff:50,leder:20},v:'Segelmacher',vt:'Auch dein Floß segelt ab jetzt ein Viertel schneller.',t:'Das Segel hängt. Von weitem sieht er wieder aus wie ein richtiges Schiff.',lock:1},
  {n:'Proviant laden',c:{wasser:12,dose:12,medkit:3,kugel:80},v:'Kombüse',vt:'Du wirst ab jetzt langsamer hungrig und durstig.',t:'Die Vorratskammer ist voll. Fehlt nur noch, wer mitfährt.'},
  {n:'Mannschaft an Bord',c:{titan:10},v:'Fahrten',vt:'Schick den Kutter los. Er kommt mit Fracht zurück.',t:'',mann:3,licht:1}];
-const FAHRT={kueste:{n:'Die Küste entlang',d:1,t:'Baustoffe',l:[['metall',18,30],['schrott',40,70],['kohle',12,24],['stoff',10,20]]},hafen:{n:'Zum alten Hafen',d:1.5,t:'Waffen und Technik',l:[['kugel',40,70],['teile',8,14],['granate',2,4],['medkit',2,4],['pulver',10,18]]},eis:{n:'Ins Eismeer',d:2.5,t:'Seltenes Metall',l:[['titan',8,14],['gold',6,10],['leg',2,4],['adren',1,3]]}},FKOST={kohle:10,dose:2};
+const FAHRT={kueste:{n:'Die Küste entlang',d:1,t:'Baustoffe',l:[['metall',18,30],['schrott',40,70],['kohle',12,24],['stoff',10,20]]},hafen:{n:'Zum alten Hafen',d:1.5,t:'Waffen und Technik',l:[['kugel',40,70],['teile',8,14],['granate',2,4],['medkit',2,4],['pulver',10,18]]},eis:{n:'Ins Eismeer',d:2.5,t:'Seltenes Metall',l:[['titan',8,14],['gold',6,10],['hqm',6,12],['adren',1,3]]}},FKOST={kohle:10,dose:2};
 const schN=()=>S&&S.sch&&S.sch.x?S.sch.n:0,schDa=()=>!!(S.sch&&S.sch.x&&!S.sch.f),schNah=(d=5.8)=>!S.in&&!S.wo&&!S.tp&&S.sch&&S.sch.x&&!S.fz&&Math.abs(P.x/T-S.sch.x-.5)<d&&Math.abs(P.y/T-S.sch.y-.5)<d*.6;
 const schWerk=()=>schN()>=2&&schDa()&&schNah(),schZehr=()=>schN()>=5?.82:1,schSegel=()=>schN()>=4?1.25:1;
 // ---------- Platz an der Küste ----------

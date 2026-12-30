@@ -1,6 +1,6 @@
 const {chromium,devices}=require('playwright');const srv=require('./srv');
 (async()=>{const s=srv(8794),b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13'],deviceScaleFactor:1});await c.route(/fonts\./,r=>r.abort());const p=await c.newPage();p.on('pageerror',e=>console.log(e.stack));await p.goto('http://localhost:8794');await p.waitForFunction(()=>!$('go').disabled);await p.click('#go');
-console.log((await p.evaluate(()=>{const out=[];
+console.log((await p.evaluate(()=>{const out=[];STL.STATT={};
  // 1) Kiste mit Karte in vielen Bunkern: vorhanden?
  let no=0;for(let k=0;k<200;k++){const z=genBunker(k*977+5,1+k%5);if(z.o.indexOf(OID.kcrate)<0||z.o.indexOf(OID.bchest)<0||z.o.filter(x=>x===OID.ddoor).length!==2)no++}out.push('Bunker ohne Karte/Tresor/Tür: '+no);
  for(const[wp,arm,seed]of[['speer',null,1],['machete','weste',2],['pistole','panzer',3],['machete','panzer',4]]){paused=true;S=newState(7919);S.dun=genBunker(seed*50,1);S.in=1;S.back=[0,0];const R=S.dun.bossRoom;S.p.x=(R[0]+6)*16;S.p.y=(R[1]+9)*16;play();E=E.filter(e=>e.k==='boss');paused=true;P.inv0=0;P.arm=arm;add(wp,1);P.sel=0;if(wp==='pistole')add('kugel',60);add('verband',6);const B=E[0];let t=0,dmg=0,h=P.hp,st={};

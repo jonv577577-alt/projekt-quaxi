@@ -93,7 +93,7 @@ function meerTakt(dt){const r=S.raft,p=S.p;
   // Lava
   if(S.wo&&!dead&&P.roll<=0&&S.fz===0&&Z===S.over&&bodenArt(P.x,P.y+3)===G.LAVA&&Z.g[idx(tx(P.x),tx(P.y))]!==G.WOOD){if(!(P.lt>S.play)){P.lt=S.play+.5;hurt(11,P.x-(P.kx||1),P.y+4,'Lava');for(let k=0;k<8;k++)part(P.x,P.y,'#ff7a2e',60)}}
   angelTakt(dt);
-  if(S.wo){const f=S.over.poi[2],d=hyp(f.x*T+8-P.x,f.y*T+8-P.y);if(!dead&&d<92&&!sail()&&!E.some(e=>e.k==='fuerst')&&(!S.st.fuerst||S.t>(S.fuT||0))){const e=spawn('fuerst',f.x*T+8,f.y*T-30);e.on=1;e.st='chase';e.next=2;UI.big('Der Brandmeister','Weiche den roten Flächen aus');SND.fx('roar');shake=10}}
+  if(S.wo){const f=S.over.poi[2],d=hyp(f.x*T+8-P.x,f.y*T+8-P.y);if(!dead&&d<92&&!sail()&&!S.st.fuerst){S.st.fuerst=1;S.fuT=S.t;add('glutherz',1);for(const[i,q]of[['asche',1],['obsidian',10],['titan',8]])drop(i,q,P.x,P.y);SND.fx('quest');UI.big('Brennerdüse gefunden','Sie lag bei der alten Löschausrüstung');xp(60);quest();SAVE.now(S)}}
   if(!r)return;const X=flossX()+8,Y=flossY()+8;
   // Treibgut
   tgT-=dt*(r.sail&&hyp(r.vx,r.vy)>20?1:.35);if(tgT<=0&&TG.length<9&&anDeck()){tgT=1.7+Math.random()*1.8;const a=r.sail&&hyp(r.vx,r.vy)>20?Math.atan2(r.vy,r.vx)+(Math.random()-.5)*1.5:Math.random()*TAU,d=190+Math.random()*50,x=X+Math.cos(a)*d,y=Y+Math.sin(a)*d;if(inZ(tx(x),tx(y))&&S.over.g[tx(y)*S.over.w+tx(x)]===G.WATER){const q=Math.random();TG.push({x,y,k:q<.4?'planke':q<.62?'fass':q<.76?'kiste':'blatt',a:Math.random()*TAU,h:Math.random()*9})}}
@@ -122,7 +122,7 @@ let msT=0;
 function meerSpawner(dt){msT-=dt;if(msT>0)return;const ni=isNight(),bl=blood();msT=bl?2.5:ni?9:3;const X=P.x/T,Y=P.y/T;for(const e of E)if(!e.sp&&!e.m.sea&&e.k!=='fuerst'&&hyp(e.x-P.x,e.y-P.y)>330)e.gone=1;if(sail())return;const q=S.over.poi.find(q=>hyp(q.x-X,q.y-Y)<q.r*1.4);if(!q)return;
   const mon=E.filter(e=>!e.m.prey&&!e.m.sea).length,ha=E.filter(e=>e.m.prey).length,max=E.some(e=>e.k==='fuerst')?2:bl?7:Math.max(ortRest(q),ni?2:0);
   const pos=()=>{for(let t=0;t<16;t++){const a=Math.random()*TAU,r=165+Math.random()*75,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(inZ(tx(x),tx(y))&&!boxHit(x,y,6,1)&&!lit(x,y)&&!RD.has(idx(tx(x),tx(y))))return[x,y]}};
-  if(mon<max){const p=pos();if(p){const r=Math.random(),k={palme:ni?(r<.5?'schlurf':r<.75?'renner':'krabbe'):'krabbe',frost:r<.45?'frostling':r<.93?'eiswolf':'yeti',vulkan:r<.6?'glutling':r<.86?'speier':'brecher',turm:r<.6?'schlurf':'renner'}[q.k],ek0=echtArt(k);let ek=ek0;if((k==='yeti'||k==='brecher')&&E.some(e=>e.k===ek))return;const inf=INFK(ek);if(inf&&!ni&&!bl)ek=wachArt(mon);const n=k==='eiswolf'?2:1;for(let j=0;j<n;j++)if(!boxHit(p[0]+j*10,p[1],5,1)){const e=spawn(ek,p[0]+j*10,p[1]);if(bl)e.st='chase';else{e.lo=1;e.ort=ortK(q);e.os=ortSoll(q)||1}if(INFK(ek))e.nz=1}}}
+  if(mon<max){const p=pos();if(p){const r=Math.random(),k={palme:ni?(r<.5?'schlurf':r<.75?'renner':'krabbe'):'krabbe',frost:r<.45?'frostling':'eiswolf',vulkan:r<.6?'glutling':'speier',turm:r<.6?'schlurf':'renner'}[q.k],ek0=echtArt(k);let ek=ek0;if((k==='yeti'||k==='brecher')&&E.some(e=>e.k===ek))return;const inf=INFK(ek);if(inf&&!ni&&!bl)ek=wachArt(mon);const n=1;for(let j=0;j<n;j++)if(!boxHit(p[0]+j*10,p[1],5,1)){const e=spawn(ek,p[0]+j*10,p[1]);if(bl)e.st='chase';else{e.lo=1;e.ort=ortK(q);e.os=ortSoll(q)||1}if(INFK(ek))e.nz=1}}}
   if(ha<4&&q.k==='frost'&&Math.random()<.5){const p=pos();if(p)spawn('robbe',...p)}else if(ha<2&&q.k==='turm'&&Math.random()<.3){const p=pos();if(p)spawn('hase',...p)}}
 
 // ---------- Angeln ----------
@@ -132,9 +132,9 @@ function angeln(){if(!FI){const a=P.ang||0;let b=null,bd=1e9;for(let y=tx(P.y)-3
 function angelTakt(dt){if(!FI)return;if(P.mov||!angelH()||dead||sail()||hyp(P.x-FI.px,P.y-FI.py)>9){FI=null;return}if(FI.k)return drill(dt);FI.t-=dt;if(FI.t<=0){if(FI.b){FI=null;say('Der Fisch ist weg');return}FI.b=1;FI.t=1.15;SND.fx('splash');num(FI.x-4,FI.y-12,'!','#ffcf5a');for(let k=0;k<6;k++)part(FI.x,FI.y,'#cfeef2',35)}}
 
 // ---------- Leuchtturm ----------
-const TEILE=[['linse','die Linse aus dem Schiffswrack'],['frostk','das Kühlmittel vom Frostkap'],['glutherz','die Brennerdüse des Brandmeisters']];
+const TEILE=[['linse','die Linse aus dem Schiffswrack'],['frostk','das Kühlmittel vom Frostkap'],['glutherz','die Brennerdüse aus dem Krater']];
 function turmNutzen(){const t=S.turm=S.turm||{};if(t.an){say('Das Licht brennt. Es weist allen den Weg.');return}let n=0;for(const[k]of TEILE)if(!t[k]&&cnt(k)){take(k,1);t[k]=1;n++;SND.fx('craft')}const f=TEILE.filter(([k])=>!t[k]);if(f.length){say((n?'Eingesetzt. ':'')+'Es fehlt noch '+f.map(q=>q[1]).join(', '));if(!n)SND.fx('no');SAVE.now(S);return}
-  t.an=1;S.st.licht=1;shake=10;SND.fx('quest');add('leucht',1);UI.dialog('Das Restlicht brennt',`<p>Der Strahl schneidet durch die Nacht, weit über das Meer. Zum ersten Mal antworten andere Lichter.</p><p>Tag ${dayNo()}, ${dur(S.play)} gespielt, ${S.st.kill} Gegner besiegt.</p><p>Du bekommst die <b>schwere Schutzweste</b>. Alle drei Tage rückt ein neuer Brandmeister nach, und der Bunker wird mit jeder Stufe tiefer.</p>`,[['Weiter']]);quest();SAVE.now(S)}
+  t.an=1;S.st.licht=1;shake=10;SND.fx('quest');add('leucht',1);UI.dialog('Das Restlicht brennt',`<p>Der Strahl schneidet durch die Nacht, weit über das Meer. Zum ersten Mal antworten andere Lichter.</p><p>Tag ${dayNo()}, ${dur(S.play)} gespielt, ${S.st.kill} Gegner besiegt.</p><p>Du bekommst die <b>schwere Schutzweste</b>. Der Bunker wird mit jeder Stufe tiefer.</p>`,[['Weiter']]);quest();SAVE.now(S)}
 
 // ---------- Darstellung ----------
 // Bodenart am Bildpunkt, mit derselben Verzerrung wie auf dem gezeichneten Boden

@@ -3,7 +3,7 @@
 'use strict';
 ob('nkiste',{n:'Schmugglerware',so:1,inn:1,box:'nacht',lt:[34,'#ffd070']});
 Object.assign(I,{nglas:{n:'Nachtsichtgerät',r:3,k:'kl',sl:'kopf',df:.04,pal:{beanie:'#3a4038',beanie2:'#22261f',beanie3:'#7af08a'},d:'Kopf. Macht die Nacht hell. Nur bei Schmugglern zu finden.'}});
-LOOT.nacht=[4,5,[['gold',3,6,5],['teile',3,6,5],['leg',1,1,2.5],['titan',3,6,3],['kugel',10,20,4],['medkit',1,2,3],['adren',1,2,3],['spreng',1,1,1.6],['granate',2,3,2],['pulver',6,10,3],['daempf',1,1,1],['visier',1,1,1],['skarte',1,1,1.2],['nglas',1,1,.7]]];
+LOOT.nacht=[4,5,[['gold',3,6,5],['teile',3,6,5],['hqm',3,6,2.5],['titan',3,6,3],['kugel',10,20,4],['medkit',1,2,3],['adren',1,2,3],['spreng',1,1,1.6],['granate',2,3,2],['pulver',6,10,3],['daempf',1,1,1],['visier',1,1,1],['skarte',1,1,1.2],['nglas',1,1,.7]]];
 const nachtsicht=()=>!!(P&&P.kl&&P.kl.kopf==='nglas');
 let naT=0;
 function nachtPlatz(){const Z=S.over;for(let t=0;t<1400;t++){const a=Math.random()*TAU,r=22+Math.random()*(t>700?55:32),x=Math.round(tx(P.x)+Math.cos(a)*r),y=Math.round(tx(P.y)+Math.sin(a)*r);if(x<4||y<4||x>Z.w-5||y>Z.h-5||Z.poi.some(p=>hyp(p.x-x,p.y-y)<p.r+(p.k==='post'?14:3)))continue;let ok=1,sand=0;for(let b=-1;b<3&&ok;b++)for(let c=-1;c<3;c++){const i=idx(x+c,y+b);if(Z.o[i]||![G.SAND,G.GRASS,G.DIRT].includes(Z.g[i])||S.fl&&S.fl[i]!=null){ok=0;break}if(Z.g[i]===G.SAND)sand++}if(!ok)continue;
