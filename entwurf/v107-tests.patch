@@ -1,15 +1,17 @@
 diff -ruN '--exclude=*.png' n106/tests/alle.sh n107/tests/alle.sh
 --- n106/tests/alle.sh	2026-12-30 11:59:21.394409971 +0000
-+++ n107/tests/alle.sh	2026-12-30 12:03:28.531261520 +0000
-@@ -8,7 +8,7 @@
++++ n107/tests/alle.sh	2026-12-30 13:37:14.360597136 +0000
+@@ -8,8 +8,8 @@
  if [ "${2:-a}" = ab ]; then gruppe(){ V+=("$@"); }; V=(); eval "$(sed -n 's/^[ab]) \(.*\);;$/\1/p' alle.sh)"; vorrat "${V[@]}"; exit; fi
  case ${2:-a} in
  a) gruppe strom technik leben alt; gruppe tsave etagen reparatur; gruppe faellen handschlag techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
 -b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke einsturz start echt loch greifen umbau sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung physik vorhang rohstoffe mitspieler begegnung dauer "mitlang 42 9592";;
+-c1) gruppe endg finger schwung knoepfe; gruppe ego; gruppe sim3 ev tboss tperf;;
 +b) gruppe "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke einsturz start echt loch greifen umbau sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung physik vorhang rohstoffe mitspieler begegnung dauer presse ziele fern technikraum "mitlang 42 9592";;
- c1) gruppe endg finger schwung knoepfe; gruppe ego; gruppe sim3 ev tboss tperf;;
++c1) gruppe endg finger schwung knoepfe knopfplatz jagd; gruppe ego; gruppe sim3 ev tboss tperf;;
  c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
  s) gruppe tsave strom technik leben etagen;;
+ esac
 diff -ruN '--exclude=*.png' n106/tests/fern.js n107/tests/fern.js
 --- n106/tests/fern.js	1970-01-01 00:00:00.000000000 +0000
 +++ n107/tests/fern.js	2026-12-30 11:54:04.137026805 +0000
@@ -26,6 +28,24 @@ diff -ruN '--exclude=*.png' n106/tests/fern.js n107/tests/fern.js
 + const messen=(zeit,ort,yaw)=>{S.t=zeit;EGO.yaw=yaw;P.x=ort[0]*T+8;P.y=ort[1]*T+8;let n=0,nah=0,sicht=0,mi=1e9;for(let k=0;k<40;k++){E.length=0;monT=0;spT=0;S.ro={};S.rl={};spawner(1);for(const e of E){if(e.ms!=null||e.m.sea)continue;n++;const d=hyp(e.x-P.x,e.y-P.y);mi=Math.min(mi,d);let w=Math.atan2(e.y-P.y,e.x-P.x)-EGO.yaw;w=Math.abs(Math.atan2(Math.sin(w),Math.cos(w)));if(d<170&&!e.m.prey)nah++;if(w<1&&d<395&&!e.m.prey&&los(P.x,P.y-4,e.x,e.y-4))sicht++}}return[n,nah,sicht,Math.round(mi)]};
 + const st=S.over.poi.find(q=>q.k==='town')||S.over.poi[1];let g=[0,0,0];const alle=[];for(const[a,q]of[[6.45,[st.x-st.r-3,st.y]],[6.95,[st.x-st.r-3,st.y]],[7.02,[S.over.sx/T|0,(S.over.sy/T|0)-20]]])for(const y of[0,2,4]){const m=messen(a,q,y);alle.push(m);for(let k=0;k<3;k++)g[k]+=m[k]}t('es erscheinen genug',g[0]>60,alle);t('keiner nah',!g[1],g[1]);t('keiner im Blickfeld',!g[2],g[2]);
 + return o});for(const r of R)T(...r);console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
+diff -ruN '--exclude=*.png' n106/tests/jagd.js n107/tests/jagd.js
+--- n106/tests/jagd.js	1970-01-01 00:00:00.000000000 +0000
++++ n107/tests/jagd.js	2026-12-30 13:37:14.359978428 +0000
+@@ -0,0 +1,14 @@
++// Jagd: Wild äst, horcht, flieht; totes Tier bleibt liegen, Axt gibt mehr als Hand, übersteht Neuladen, verschwindet am Ende
++process.env.EGO='1';process.env.QUER='1';const srv=require('./srv'),{chromium,devices}=require('playwright');(async()=>{const PO=+process.env.PORT||9753,s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await(await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1.5,serviceWorkers:'block'})).newPage();let bad=0;p.on('pageerror',e=>{bad++;console.log('BAD Fehler',e.stack.slice(0,300))});const T=(n,ok,x='')=>{if(!ok)bad++;console.log(ok?'ok ':'BAD',n,x)};
++await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled,null,{timeout:60000});await p.evaluate(()=>{S=newState(1111);S.an={s:9};S.bew=1;S.t=2.42;play();$('vor').hidden=true;spawner=()=>{};E.length=0;UI.mq=[];VORH.ende();EGO.gel=1;window.lauf=(n,f)=>{for(let i=0;i<n;i++){hitstop=0;P.food=P.water=90;P.hp=100;f&&f(i);update(1/60)}};
++ window.wiese=()=>{const X=tx(P.x),Y=tx(P.y);for(let y=-22;y<=22;y++)for(let x=-6;x<=40;x++){const i=idx(X+x,Y+y);if(Z.o[i])setObj(i,0);Z.g[i]=G.GRASS}REN.reset&&REN.reset()};wiese();window.X0=P.x;window.Y0=P.y});
++const ki=await p.evaluate(()=>{const r={};P.mov=0;const e=spawn('hirsch',P.x+230,P.y);let kau=0,mv=0;lauf(60*14,()=>{if(e.kau>0)kau++;if(e.mv)mv++});r.aest=kau;r.lauf=mv;E.length=0;const f=spawn('hirsch',P.x+62,P.y);let al=0;lauf(60*8,()=>{if(f.al>0&&!(f.flee>0))al++});r.horcht=al;r.weg=Math.round(hyp(f.x-P.x,f.y-P.y));E.length=0;const h=[spawn('hirsch',P.x+30,P.y),spawn('hirsch',P.x+60,P.y+60)];let sprung=0,a=null;lauf(60*3,()=>{const w=h[0].fw;if(a!=null&&w!=null&&Math.abs(((w-a+Math.PI*3)%TAU)-Math.PI)>.3)sprung++;a=w});r.herde=h.map(e=>Math.round(hyp(e.x-P.x,e.y-P.y)));r.sprung=sprung;return r});
++T('äst ruhig',ki.aest>200&&ki.lauf<700,JSON.stringify(ki));T('horcht erst',ki.horcht>20);T('flieht dann',ki.weg>95,ki.weg);T('Herde flieht mit',ki.herde.every(d=>d>100));T('keine Zackenläufe',ki.sprung<8,ki.sprung);
++const zer=w=>p.evaluate(w=>{E.length=0;DR.length=0;S.kad=[];DEAD.length=0;P.x=X0;P.y=Y0;P.inv.fill(null);if(w)P.inv[0]={i:w,q:1};P.sel=0;EGO.yaw=0;P.ang=0;const g0=Math.random;Math.random=()=>.99;const e=spawn('hirsch',P.x+20,P.y);hurtMob(e,999,0,0);Math.random=g0;const r={dr:DR.length,k:S.kad.length};let n=0;lauf(60*9,i=>{if(kadVor()){P.ang=0;IN.act=true;IN.neu=1;n++}else IN.act=false});IN.act=false;r.fl=cnt('fleisch');r.le=cnt('leder');r.fe=cnt('fett');r.rest=S.kad.length;r.t=n;return r},w);
++const h=await zer(null),a=await zer('axt');T('nichts fällt einfach heraus',a.dr===0&&a.k===1,JSON.stringify(a));T('Axt gibt alles',a.fl>=3&&a.le>=2,JSON.stringify(a));T('Hand gibt weniger',h.fl<a.fl&&h.fl>0,JSON.stringify(h));T('danach weg',a.rest===0&&h.rest===0);
++await p.evaluate(()=>{E.length=0;const e=spawn('hirsch',P.x+26,P.y+2);hurtMob(e,999,0,0);EGO.nick=-.35;lauf(120)});await p.waitForTimeout(3500);await p.screenshot({path:(process.env.OUT||'')+'jagd.png'});
++const st=await p.evaluate(()=>{const j=JSON.parse(JSON.stringify(S));return{k:j.kad.length,bt:j.kad[0].bt.length}});T('steht im Spielstand',st.k===1&&st.bt>0,JSON.stringify(st));
++T('nach dem Laden da',await p.evaluate(()=>{S.kad=JSON.parse(JSON.stringify(S.kad));DEAD=[];lauf(5);return DEAD.length===1&&DEAD[0].bt&&!!kadVor()}));
++T('voller Rucksack verdoppelt nichts',await p.evaluate(()=>{const k=S.kad;S.kad=[];DEAD=[];P.inv.fill({i:'karte1',q:1});DR.length=0;const g0=Math.random;Math.random=()=>.99;const e=spawn('hirsch',P.x+20,P.y);hurtMob(e,999,0,0);Math.random=g0;P.inv[0]={i:'axt',q:1};const d=S.kad[0];while(d.n>0)zerlegen(d);const n=DR.filter(q=>q.i==='fleisch').reduce((a,q)=>a+q.q,0);P.inv.fill(null);DR.length=0;S.kad=k;DEAD=[];return n===4}));T('verwest',await p.evaluate(()=>{S.kad[0].zt=.5;lauf(200);return S.kad.length===0&&DEAD.length===0}));
++await p.evaluate(()=>{E.length=0;EGO.nick=-.05;const l=[spawn('hirsch',P.x+95,P.y-14),spawn('hirsch',P.x+110,P.y+16)];l[0].kau=l[0].jw=99;l[0].jg=0;l[1].al=1;mobKI=()=>{}});await p.waitForTimeout(3000);await p.screenshot({path:(process.env.OUT||'')+'jagd2.png'});
++console.log(bad?bad+' Probleme':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
 diff -ruN '--exclude=*.png' n106/tests/knopfplatz.js n107/tests/knopfplatz.js
 --- n106/tests/knopfplatz.js	1970-01-01 00:00:00.000000000 +0000
 +++ n107/tests/knopfplatz.js	2026-12-30 13:32:40.769650868 +0000
@@ -84,6 +104,18 @@ diff -ruN '--exclude=*.png' n106/tests/rohstoffe.js n107/tests/rohstoffe.js
   // Granate
   P.inv.fill(null);kampfTakt(0);FEU.length=0;const e=spawn('schlurf',P.x+60,P.y);const h=e.hp;landen({k:'phosgr',x1:P.x+60,y1:P.y,z:0});t('Phosphor brennt auf großer Fläche',FEU.length===5);P.inv0=99;for(let k=0;k<120;k++)kampfTakt(1/60);t('Feuer trifft Gegner',e.hp<h,e.hp);
   // Speichern
+diff -ruN '--exclude=*.png' n106/tests/symbole.js n107/tests/symbole.js
+--- n106/tests/symbole.js	2026-12-30 10:08:30.365571392 +0000
++++ n107/tests/symbole.js	2026-12-30 13:38:47.262350782 +0000
+@@ -49,7 +49,7 @@
+   R.render(SC,CA);const o=document.createElement('canvas');o.width=o.height=PX;const x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(R.domElement,0,0,PX,PX);return o};
+  function legen(L){for(const t of L)netz(t.p,t.n,t.c,t.i,mat(t.w))}
+  window.BLICK={karte:[.35,.2,-.25],skarte:[.25,.25,.1],teile:[.6,.75,0],fell:[.15,.1,0],wfell:[.15,.1,0],bfell:[.15,.1,0],fisch:[.35,.25,-.2],bfisch:[.35,.25,-.2],lauf:[.4,.3,0],daempf:[.4,.3,0],visier:[-.55,.3,0],schnell:[.35,.15,0],speer:[1.2,.1,-.72],verband:[.3,.4,0],pfeil:[.2,.15,-.6],schiene:[.4,.2,-.5],zahn:[.3,.15,0],kralle:[.3,.15,0],perlk:[.2,.2,0],wolfk:[.2,.15,0],baerk:[.2,.15,0],goldk:[.2,.15,0],mondk:[.2,.15,0],windk:[.2,.15,0],linse:[.35,.15,0],sattel:[.5,.3,0],mais:[.25,.15,-.4],gmais:[.25,.15,-.4],ruck:[.5,.2,0],saat:[.4,.35,0],kugel:[.3,.3,0],muschel:[.2,.1,0],bmuschel:[.2,.2,0],perle:[.3,.4,0],medkit:[.45,.3,0],fleisch:[.3,.3,0],braten:[.3,.3,0]};for(const k of['spiegel','kraeutp','suppe','fischs','jagdt','wintt','muscht','allerl','beerb','omel','kuchen','honigb','festm','kokosf'])window.BLICK[k]=[.5,.68,0]},PX);
+-const ks=LISTE?LISTE.split(','):await p.evaluate(()=>[...Object.keys(ICU),'hund','hundw']);const N=LISTE?Math.min(8,ks.length):16,ok=[],t0=Date.now();
++const ks=LISTE?LISTE.split(','):await p.evaluate(()=>[...new Set([...Object.keys(ICU),...Object.keys(SACHEN).filter(k=>I[k]),'hund','hundw'])]);const N=LISTE?Math.min(8,ks.length):16,ok=[],t0=Date.now();
+ await p.evaluate(([N,n,PX,g])=>{const c=window.AT=document.createElement('canvas');c.width=N*PX;c.height=Math.ceil(n/N)*PX;if(g){const x=c.getContext('2d');x.fillStyle='#2a2c2e';x.fillRect(0,0,c.width,c.height)}},[N,ks.length,PX,!!LISTE]);
+ await p.evaluate(async()=>{for(const k in ZEUG3.L)ZEUG3.teil(k);await Promise.all(Object.values(ZEUG3.T).map(t=>t.p))});for(const k of ks){const r=await p.evaluate(([k,i,N,PX])=>{try{const c=STUDIO(k);if(!c)return 0;AT.getContext('2d').drawImage(c,(i%N)*PX,(i/N|0)*PX);return 1}catch(e){console.log('BAD '+k+' '+e.stack.slice(0,300));return 0}},[k,ok.length,N,PX]);if(r)ok.push(k);else console.log('# ohne',k)}
+ const u=await p.evaluate(g=>AT.toDataURL('image/png'),0);fs.writeFileSync(ZIEL,Buffer.from(u.split(',')[1],'base64'));if(!LISTE)fs.writeFileSync(ZIEL.replace('.png','.json'),JSON.stringify(ok));console.log(ok.length,'Bilder',(Date.now()-t0)/1000|0,'s');await b.close();s.close()})()
 diff -ruN '--exclude=*.png' n106/tests/technikraum.js n107/tests/technikraum.js
 --- n106/tests/technikraum.js	1970-01-01 00:00:00.000000000 +0000
 +++ n107/tests/technikraum.js	2026-12-30 12:05:57.058711195 +0000
