@@ -312,8 +312,8 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/leben.js n105/restlicht/js/leben.
  const HOEHER={wall1:'wall2',wall2:'wall3'};
 diff -ruN '--exclude=*.webp' n104/restlicht/js/rohstoffe.js n105/restlicht/js/rohstoffe.js
 --- n104/restlicht/js/rohstoffe.js	1970-01-01 00:00:00.000000000 +0000
-+++ n105/restlicht/js/rohstoffe.js	2026-12-30 09:16:35.412737505 +0000
-@@ -0,0 +1,175 @@
++++ n105/restlicht/js/rohstoffe.js	2026-12-30 09:19:41.890189066 +0000
+@@ -0,0 +1,189 @@
 +// Restlicht: Rohstoffe. Drei Arten Erzbrocken, der Ofen schmilzt jedes Erz, dazu Tierfett, Brennstoff, Sprengmasse und gefundene Bauteile.
 +// Welche Art ein Brocken ist, ergibt sich aus seinem Platz auf der Karte: Die Karte selbst bleibt, wie sie ist.
 +'use strict';
@@ -489,6 +489,20 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/rohstoffe.js n105/restlicht/js/ro
 + o=>{for(const[x,y]of[[-.1,-.16],[.1,-.02],[-.04,.16]])o.st([x,y,.07],[x,y,.13],.13,.13,24)}];
 + ['kraft','haut','lauf','blut','hast','funke','licht','glueck'].forEach((k,n)=>SACHEN['r_'+k]=o=>{const R=(r,m=0)=>Array.from({length:32},(_,i)=>{const a=i/32*TAU,c=Math.cos(a),s=Math.sin(a),q=1/Math.pow(Math.pow(Math.abs(c),5)+Math.pow(Math.abs(s),5),.2);return[c*q*r*.88,s*q*r]});
 +  o._('metall','#8d9297').um(R(.56),-.05,.035,.02);o._('metall',F[n]).um(R(.49),.02,.06,.012);o._('metall',W);Zn[n](o);for(const x of[-1,1])for(const y of[-1,1])o._('metall','#b9bec3').ku([x*.36,y*.43,.06],[.035,.035,.025],0,10)})}
++// Steak mit Fettrand, T-Knochen und feiner Maserung; Kokosnuss mit Fasern; Saatbeutel zugebunden
++{const RND=(p,n=6)=>{const o=[];p.forEach((b,i)=>{const L=p.length,a=p[(i+L-1)%L],c=p[(i+1)%L],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],e=[(b[0]+c[0])/2,(b[1]+c[1])/2];for(let k=0;k<n;k++){const t=k/n,u=1-t;o.push([u*u*m[0]+2*u*t*b[0]+t*t*e[0],u*u*m[1]+2*u*t*b[1]+t*t*e[1]])}});return o},
++ U=[[-.5,.3],[-.15,.5],[.3,.44],[.56,.16],[.5,-.2],[.2,-.42],[-.2,-.5],[-.42,-.26],[-.58,.02]],skal=(L,k,x=0,y=0)=>L.map(q=>[q[0]*k+x,q[1]*k+y]),
++ A1=[[-.42,.2],[-.16,.3],[-.1,-.02],[-.12,-.36],[-.3,-.3],[-.46,-.04]],B1=[[.02,.26],[.3,.32],[.45,.1],[.38,-.18],[.14,-.33],[-.01,-.3],[.02,0]],
++ stk=(o,fett,rot,ader,knoch,gr)=>{o._('nass',fett).um(RND(U),-.1,.1,.05);o._('nass',rot);o.um(RND(A1),.06,.125,.02);o.um(RND(B1),.06,.125,.02);
++  o._('matt',knoch).um(RND([[-.42,.33],[-.4,.38],[-.05,.345],[.32,.4],[.34,.35],[.02,.29],[-.02,.2],[-.035,-.36],[-.075,-.36],[-.075,.2],[-.1,.28],[-.4,.29]],3),.06,.135,.008);
++  if(gr)for(const x of[-.36,-.2,.12,.27])o._('kohle',gr).rohr([[x-.06,.2-Math.abs(x)*.2,.128],[x+.1,-.22+Math.abs(x)*.25,.128]],.02,6,{fl:.5});
++  else{const R1=RNG(8);for(let i=0;i<13;i++){const l=i<5,x=l?-.36+R1()*.2:.08+R1()*.26,y=-.2+R1()*.36,a=R1()*3;o._('nass',ader).rohr([[x,y,.126],[x+Math.cos(a)*.05,y+Math.sin(a)*.05,.128],[x+Math.cos(a+.5)*.1,y+Math.sin(a+.5)*.09,.126]],.009,5,{fl:.4})}}o._('nass',ader||'#8a5a34');for(const[x,y,a]of[[.2,.05,.4],[-.28,-.05,1.2]])o.rohr(bogenP(t=>[x+(t-.5)*.24*Math.cos(a)+.02*Math.sin(t*9),y+(t-.5)*.24*Math.sin(a),.124],10),.011,5,{fl:.4})};
++ Object.assign(SACHEN,{fleisch:o=>o.an([0,0,0],[-.35,.25,.1],1,()=>stk(o,'#e3c3aa','#8a2329','#c9766f','#f1e8d8')),braten:o=>o.an([0,0,0],[-.35,.25,.1],1,()=>stk(o,'#b98046','#6b371c','','#e2d2b4','#1f130c')),
++  kokos:o=>{const R1=RNG(4),nuss=(r,n)=>{for(let i=0;i<n;i++){const u=1-2*R1(),a=R1()*TAU,w=Math.sqrt(1-u*u),p=[w*Math.cos(a)*r,u*r*1.06,w*Math.sin(a)*r],t=[p[0]+(R1()-.5)*.1,p[1]-.09-R1()*.06,p[2]+(R1()-.5)*.1],l=Math.hypot(...t)/(r*1.02);o._('fell',['#7d5a38','#5b3f27','#8f6a44'][i%3]).rohr([p,t.map(v=>v/l)],.008,4)}};
++   o.an([-.2,.06,-.1],[0,0,.3],1,()=>{o._('fell','#5f432b').ku([0,0,0],[.36,.39,.36],rau(3,5,.03),30);nuss(.37,130);for(const a of[0,2.1,4.2])o._('matt','#2c1d12').ku([Math.cos(a)*.09,.375,Math.sin(a)*.09],[.04,.02,.04],0,10)});
++   o.an([.26,-.2,.24],[.85,.1,-.25],1,()=>{o._('fell','#553a24').dreh([[0,-.33],[.16,-.29],[.28,-.17],[.335,0],[.33,.03]],34);o._('holz','#3b2616').dreh([[.33,.03],[.305,.035]],34);o._('keramik','#fbf8ee').dreh([[.305,.035],[.255,.03],[.235,-.05],[.17,-.17],[.08,-.225],[0,-.235]],34)})},
++  saat:o=>{const f=(a,h)=>1+.045*Math.sin(a*7+h*5)*(h>.1?2:.7);o._('stoff','#b39a6c').dreh([[0,-.5],[.3,-.5],[.38,-.42],[.4,-.2],[.35,.05],[.2,.22],[.11,.28],[.2,.4],[.25,.5],[.22,.5],[.1,.32]],40,{f:t=>1+.05*Math.sin(t*9)+.02*Math.sin(t*23)});o._('stoff','#7a4b2c').rohr(bogenP(t=>[Math.cos(t*TAU)*.13,.275,Math.sin(t*TAU)*.13],20),.03,8);o._('stoff','#7a4b2c').rohr([[.1,.27,.09],[.2,.2,.2],[.22,.06,.29]],.018,6);
++   o._('papier','#e4dcc4').tuch((u,v)=>[u*.17,v*.13-.16,.405-.16*u*u*.5],10);o._('blatt','#55793a').rohr([[0,-.24,.412],[0,-.1,.412]],.012,6);for(const s of[-1,1])o._('blatt','#55793a').ku([s*.055,-.12,.41],[.05,.026,.008],0,10);kornH(o,'#d9b45c',26,5)}})}
 diff -ruN '--exclude=*.webp' n104/restlicht/js/see.js n105/restlicht/js/see.js
 --- n104/restlicht/js/see.js	2026-12-30 07:07:48.605964370 +0000
 +++ n105/restlicht/js/see.js	2026-12-30 08:58:23.694332155 +0000
@@ -529,7 +543,7 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/see.js n105/restlicht/js/see.js
  // Bodenart am Bildpunkt, mit derselben Verzerrung wie auf dem gezeichneten Boden
 diff -ruN '--exclude=*.webp' n104/restlicht/js/symbole.js n105/restlicht/js/symbole.js
 --- n104/restlicht/js/symbole.js	2026-12-30 07:46:16.648487488 +0000
-+++ n105/restlicht/js/symbole.js	2026-12-30 09:18:23.790762099 +0000
++++ n105/restlicht/js/symbole.js	2026-12-30 09:21:38.325514617 +0000
 @@ -1,2 +1,2 @@
  // Reihenfolge der Bilder in symbole.webp, 16 je Zeile. Erzeugt mit tests/symbole.sh
 -const SYMB='hqm,c4,rakete,sprmun,raketw,holz,stein,schrott,stoff,leder,pulver,beere,pilz,fleisch,braten,suppe,dose,wasser,flasche,verband,medkit,brocken,fackel,axt,eaxt,hacke,ehacke,keule,speer,machete,glut,bogen,pistole,donner,pfeil,kugel,weste,panzer,waechter,wolfm,gewehr,mp,blutaxt,ruck,karte,kern,kokos,fisch,bfisch,fell,titan,obsidian,linse,frostk,glutherz,angel,harpune,taxt,thacke,obsk,asche,mantel,titanp,leucht,omel,maisb,honigb,beerb,fischs,jagdt,nachtt,pfannk,bergp,wintt,kokosf,festm,allerl,kamille,minze,mondb,muschel,bmuschel,perle,salbe,msud,muscht,kraeutp,zahn,kralle,wolfk,perlk,baerk,goldk,mondk,windk,gangel,schirm,halsband,hweste,nglas,tklinge,tkrone,tpanz,r_kraft,r_haut,r_lauf,r_blut,r_hast,r_funke,r_licht,r_glueck,rohw,tee,mais,gmais,erz,metall,spreng,jod,karab,schutz,platten,teile,holo,fern8,laser,lampe,magazin,bremse,visier,lauf,schnell,daempf,leg,wfell,wmantel,tarn,regen,muetze,fellm,bauh,mhelm,jeans,lederh,kampfh,turnsch,stiefel,kampfst,schiene,kohle,gold,kristall,stirn,stachel,huhn,ei,spiegel,saat,weizen,brot,kuchen,molo,granate,krach,adren,serum,benzin,sattel,bfell,baerm,honig,skarte,werfer,schloss_key,schloss_code,schloss_zu,b_fire,b_herd,b_bench,b_ofen,b_bench2,b_bench3,b_chest,b_bed,b_bed2,b_tonne,b_beet,b_stall,b_pritsche,b_wall1,b_wall2,b_wall3,b_wall4,b_fenster,b_stair,b_stairl,b_stairj,b_stairu,b_stairw,b_floor,b_decke,b_dachs,b_gittb,b_tisch,b_stuhl,b_sofa,b_regal,b_teppr,b_teppb,b_topf,b_kerze,b_kamin,b_troph,b_radio,b_kweg,b_zaunh,b_blumb,b_laternb,b_brunnenb,b_door,b_btuer,b_gtor,b_stuer,b_torch,b_spike,b_mine,b_turret,b_akku,b_windrad,b_solar,b_lampe,b_ezaun,b_spule,b_floss,b_segel,b_netz,b_destille,b_wschr,b_wleiter,b_seilm,b_palis,b_palist,b_paltor,b_stachb,b_luke,b_halbw,b_halbs,b_rahmen,b_gittw,b_glasw,b_gittf,b_fscha,b_flade,hund,hundw';
