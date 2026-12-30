@@ -1,6 +1,6 @@
 diff -ruN '--exclude=*.webp' n108/restlicht/index.html n109/restlicht/index.html
 --- n108/restlicht/index.html	2026-12-30 15:56:56.206165372 +0000
-+++ n109/restlicht/index.html	2026-12-30 17:43:07.189085435 +0000
++++ n109/restlicht/index.html	2026-12-30 18:05:00.903004901 +0000
 @@ -1,10 +1,10 @@
  <!DOCTYPE html>
 -<html lang="de" data-v="108"><head><meta charset="utf-8">
@@ -14,7 +14,7 @@ diff -ruN '--exclude=*.webp' n108/restlicht/index.html n109/restlicht/index.html
  <meta name="apple-mobile-web-app-title" content="Restlicht"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="referrer" content="no-referrer"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
  </head><body>
  <canvas id="game" aria-label="Spielfeld"></canvas><canvas id="g3" hidden></canvas><canvas id="eo" hidden></canvas><div id="pad"></div>
-@@ -22,16 +22,16 @@
+@@ -22,16 +22,17 @@
  <main id="title"><canvas id="art"></canvas><h1>Restlicht</h1><div><p id="inf">Wird geladen …</p><button id="go" class="go" disabled>Spiel starten</button><button id="nw" hidden>Welten</button></div></main>
  <dialog id="dlg"></dialog>
  <div id="dreh" hidden role="alert"><svg viewBox="0 0 120 120" width="150" aria-hidden="true"><g class="dh"><rect x="38" y="14" width="44" height="92" rx="8" fill="#23262a" stroke="#ffe3ad" stroke-width="4"/><circle cx="60" cy="96" r="3.5" fill="#ffe3ad"/></g></svg><b>Dreh dein Handy</b><p>Restlicht spielst du quer. Dein Spiel wartet solange.</p><small>Dreht sich nichts? Schalte im Kontrollzentrum die Ausrichtungssperre aus.</small></div>
@@ -41,8 +41,34 @@ diff -ruN '--exclude=*.webp' n108/restlicht/index.html n109/restlicht/index.html
 +<script src="js/stufen.js?v=109"></script><script src="js/quer.js?v=109"></script>
 +<script src="js/wacht.js?v=109"></script>
 +<script src="js/wegpunkt.js?v=109"></script><script src="js/schuetze.js?v=109"></script><script src="js/sprengung.js?v=109"></script><script src="js/techbaum.js?v=109"></script><script src="js/feindbasis.js?v=109"></script><script src="js/faellen.js?v=109"></script><script src="js/feuer.js?v=109"></script><script src="js/bauteile.js?v=109"></script>
-+<script src="js/treppen.js?v=109"></script><script src="js/decke.js?v=109"></script><script src="js/einsturz.js?v=109"></script><script src="js/ziehen.js?v=109"></script><script src="js/waffen4.js?v=109"></script><script src="js/waffen5.js?v=109"></script><script src="js/material.js?v=109"></script><script src="js/bodenstaendig.js?v=109"></script><script src="js/greifen.js?v=109"></script><script src="js/essen.js?v=109"></script><script src="js/kleider3.js?v=109"></script><script src="js/physik.js?v=109"></script><script src="js/vorhang.js?v=109"></script><script src="js/rohstoffe.js?v=109"></script><script src="js/mitspieler.js?v=109"></script><script src="js/begegnung.js?v=109"></script><script src="js/presse.js?v=109"></script><script src="js/ziele.js?v=109"></script><script src="js/fern.js?v=109"></script><script src="js/technikraum.js?v=109"></script><script src="js/jagd.js?v=109"></script><script src="js/leiste.js?v=109"></script><script src="js/knopfplatz.js?v=109"></script><script src="js/ruhe.js?v=109"></script><script src="js/schritte.js?v=109"></script><script src="js/vorlad.js?v=109"></script><script src="js/tour.js?v=109"></script><script src="js/suess.js?v=109"></script><script src="js/mahnung.js?v=109"></script><script src="js/taktik.js?v=109"></script><script src="js/web.js?v=109"></script>
++<script src="js/treppen.js?v=109"></script><script src="js/decke.js?v=109"></script><script src="js/einsturz.js?v=109"></script><script src="js/ziehen.js?v=109"></script><script src="js/waffen4.js?v=109"></script><script src="js/waffen5.js?v=109"></script><script src="js/material.js?v=109"></script><script src="js/bodenstaendig.js?v=109"></script><script src="js/greifen.js?v=109"></script><script src="js/essen.js?v=109"></script><script src="js/kleider3.js?v=109"></script><script src="js/physik.js?v=109"></script><script src="js/vorhang.js?v=109"></script><script src="js/rohstoffe.js?v=109"></script><script src="js/mitspieler.js?v=109"></script><script src="js/begegnung.js?v=109"></script><script src="js/presse.js?v=109"></script><script src="js/ziele.js?v=109"></script><script src="js/fern.js?v=109"></script><script src="js/technikraum.js?v=109"></script><script src="js/jagd.js?v=109"></script><script src="js/leiste.js?v=109"></script><script src="js/knopfplatz.js?v=109"></script><script src="js/ruhe.js?v=109"></script><script src="js/schritte.js?v=109"></script><script src="js/vorlad.js?v=109"></script><script src="js/tour.js?v=109"></script><script src="js/suess.js?v=109"></script><script src="js/mahnung.js?v=109"></script><script src="js/taktik.js?v=109"></script>
++<script src="js/frieden.js?v=109"></script><script src="js/web.js?v=109"></script>
  </body></html>
+diff -ruN '--exclude=*.webp' n108/restlicht/js/anfang.js n109/restlicht/js/anfang.js
+--- n108/restlicht/js/anfang.js	2026-12-30 15:16:56.037262973 +0000
++++ n109/restlicht/js/anfang.js	2026-12-30 18:05:00.889082677 +0000
+@@ -31,8 +31,7 @@
+   if(S.st.dawn){anSchritt(6);return}
+   if(a.s===4){anO=!S.in&&!S.fz?anOrt():null;if(a.o==null)a.o=S.st.orte||0;if((S.st.orte||0)-a.o>=3)add('stoff',4);if((S.st.orte||0)-a.o>=3||isNight()||!anOrt())anSchritt(5);else UI.dirty=1;return}
+   if(a.s===0){if(S.in||S.fz||isNight()||!(S.q>=5||S.play>200))return;if(!anLager()){anSchritt(3);return}anSchritt(1);UI.big('Rauch über den Bäumen','Da hat jemand ein Feuer gemacht');SND.fx('dawn');return}
+-  if(a.s===1&&!S.in&&hyp(a.i%S.over.w*T+8-P.x,(a.i/S.over.w|0)*T+8-P.y)<62){anSchritt(2);say('Das Feuer brennt noch. Niemand da.');
+-    onZ(S.over,()=>{for(const[c,b]of[[4,1],[-4,2],[4,-3],[-4,-3]]){const i=idx(a.i%Z.w+c,(a.i/Z.w|0)+b);if(!Z.o[i]&&Z.g[i]!==G.WATER){const e=spawn('schlurf',i%Z.w*T+8,(i/Z.w|0)*T+8);e.schl=0;break}}})}
++  if(a.s===1&&!S.in&&hyp(a.i%S.over.w*T+8-P.x,(a.i/S.over.w|0)*T+8-P.y)<62){anSchritt(2);say('Das Feuer brennt noch. Niemand da.')}
+   if((a.s===1||a.s===2)&&isNight()){anSchritt(5);return}
+   if(a.s===3){if(ANW()>=5){add('verband',2);add('stoff',4);xp(12);SND.fx('quest');UI.done('Baue 4 Wände und eine Tür');anSchritt(4)}else if(isNight())anSchritt(5)}}
+ {const o0=openBox;openBox=function(i,o){o0(i,o);const a=S.an;if(a&&a.i===i&&(a.s===1||a.s===2)&&!S.in&&!S.wo){anSchritt(3);SND.fx('quest');setTimeout(()=>{if(S&&S.an===a&&!dead)UI.big('Ein Zettel','„Sie kommen, wenn es dunkel wird. Bau dir Wände.“')},UI.p?60:0)}}}
+diff -ruN '--exclude=*.webp' n108/restlicht/js/auto.js n109/restlicht/js/auto.js
+--- n108/restlicht/js/auto.js	2026-12-30 15:16:56.037300356 +0000
++++ n109/restlicht/js/auto.js	2026-12-30 18:05:00.896551670 +0000
+@@ -15,7 +15,7 @@
+   if(k==='tank'){take('benzin',1);w.t=Math.min(100,w.t+50);SND.fx('drink');say('Tank: '+Math.round(w.t)+' %')}
+   if(k==='rep'){if(cnt('schrott')<4){SND.fx('no');return say('Zum Reparieren brauchst du 4 Schrott')}take('schrott',4);w.hp=Math.min(100,w.hp+25);SND.fx('metal');burst(w.x,w.y-8,['#ffe08a','#c2cbd0'],12,50);say('Wagen: '+Math.round(w.hp)+' %')}
+   if(k==='kof'){S.over.box[0]=S.over.box[0]||[];SND.fx('open');UI.open('box',0)}
+-  if(k==='rein'){if(P.bein)return say('Mit dem gebrochenen Bein kannst du nicht fahren');pfRaus();w.f=1;w.v=0;P.x=w.x;P.y=w.y;P.kx=P.ky=0;SND.fx('door');if(!S.auS){S.auS=1;UI.big('Einsteigen und los','Der Motor lockt Infizierte an')}if(w.t<=0)say('Der Tank ist leer')}
++  if(k==='rein'){if(P.bein)return say('Mit dem gebrochenen Bein kannst du nicht fahren');pfRaus();w.f=1;w.v=0;P.x=w.x;P.y=w.y;P.kx=P.ky=0;SND.fx('door');if(!S.auS){S.auS=1;UI.big('Einsteigen und los','Den Motor hört man weit')}if(w.t<=0)say('Der Tank ist leer')}
+   UI.dirty=1;SAVE.now(S)}
+ function aussteigen(){const w=S.auto;w.f=0;w.v=0;w.brems=0;for(let r=13;r<60;r+=3)for(const q of[1.57,-1.57,2.4,-2.4,.7,-.7,3.14,0]){const x=w.x+Math.cos(w.a+q)*r,y=w.y+Math.sin(w.a+q)*r;if(!boxHit(x,y,4)&&!autoBlock(x,y,3)&&zuFussNah(x,y,w)){P.x=x;P.y=y;SND.fx('door');SAVE.now(S);return}}unstick(P,4);SAVE.now(S)}
+ const zuFussNah=(x,y,w)=>{const n=Math.ceil(hyp(x-w.x,y-w.y)/5);for(let k=1;k<n;k++)if(solidAt(w.x+(x-w.x)*k/n,w.y+(y-w.y)*k/n))return false;return true};
 diff -ruN '--exclude=*.webp' n108/restlicht/js/foto.js n109/restlicht/js/foto.js
 --- n108/restlicht/js/foto.js	2026-12-30 15:16:56.037634396 +0000
 +++ n109/restlicht/js/foto.js	2026-12-30 17:46:12.109736796 +0000
@@ -68,9 +94,25 @@ diff -ruN '--exclude=*.webp' n108/restlicht/js/foto.js n109/restlicht/js/foto.js
    c.needsUpdate=true;return g}
  // ---------- Bäume ----------
  function fotoLaub(art,v,gr,seed){const N=new Netz(),r=RNG(seed),[L,m]=FOTO.kr[art],T=art==='eiche'?['lauba','laubb']:['laubc','laubc'];for(const[x,y,z,s]of L){const p=[x*gr,y*gr,z*gr],d=[x-m[0],y-m[1]+.35,z-m[2]],l=Math.hypot(...d)||1,n=d.map(q=>q/l),w=(s*2.6+.26)*gr*(.88+r()*.35),h=clamp(.95+l*.3+(y-m[1])*.2,.8,1.5);let a=r()*TAU;for(let k=0,K=r()<.45?2:1;k<K;k++){const c=Math.cos(a),q=Math.sin(a),ne=(r()-.5)*.9;FOTO.karte(N,T[k],p,[c*w,0,q*w],[-q*w*.75*Math.sin(ne),w*.75*Math.cos(ne),c*w*.75*Math.sin(ne)],n,GRAU3(h*.84),GRAU3(h*1.06));a+=1.3+r()*.5}}return N.fertig()}
+diff -ruN '--exclude=*.webp' n108/restlicht/js/frieden.js n109/restlicht/js/frieden.js
+--- n108/restlicht/js/frieden.js	1970-01-01 00:00:00.000000000 +0000
++++ n109/restlicht/js/frieden.js	2026-12-30 18:05:22.453464846 +0000
+@@ -0,0 +1,12 @@
++// Restlicht: Tagsüber gehört die Insel Menschen und Tieren. Infizierte kommen nur bei Dunkelheit heraus, und es sind wenige.
++// An großen Orten stehen dafür ein paar Wachen. Sie bleiben bei ihrem Ort und kommen nach einem Sieg gut einen halben Tag nicht wieder.
++'use strict';
++const INFK=k=>{const m=MOB[k];return!!m&&!m.mensch&&!m.prey&&!m.beast&&!m.sea&&(!!m.als||['schlurf','renner','brecher','heuler','blaeh','schild','koloss'].includes(k))};
++const ORTW={camp:2,kraft:2,klinik:2,stollen:1,turm:2,palme:1,frost:2,vulkan:2};
++const wachArt=k=>k%2?'schuetze':'pluend';
++// So viele Infizierte dürfen nachts höchstens unterwegs sein
++const nachtMax=()=>blood()?Math.min(2+nightNo()*.35,7):isNight()?Math.min(1+Math.floor((dayNo()-1)/4),3,nordl()?1:3):0;
++// Morgens verschwinden sie: wer nicht zu sehen ist, sofort, der Rest bricht nach ein paar Sekunden im Licht zusammen
++let friT=0;
++function friedTakt(dt){if(!S||S.in||isNight()||blood()||(friT-=dt)>0)return;friT=.5;for(const e of E){if(!e.nz||e.hp<=0||e.gone)continue;const d=hyp(e.x-P.x,e.y-P.y);if(d>120&&erscheintFrei(e.x,e.y)){e.gone=1;continue}if((e.nzt=(e.nzt||0)+.5)<5)continue;e.hp=0;SND.bei(e,'die');DEAD.push({z:e.z,k:e.k,d:e.dir,x:e.x,y:e.y,l:9,fo:e.m.fo||5,vx:0,vy:0})}}
++{const u0=update;update=function(dt){u0(dt);if(P===S?.p)friedTakt(dt)}}
 diff -ruN '--exclude=*.webp' n108/restlicht/js/game.js n109/restlicht/js/game.js
 --- n108/restlicht/js/game.js	2026-12-30 15:16:56.035968483 +0000
-+++ n109/restlicht/js/game.js	2026-12-30 17:52:17.889828513 +0000
++++ n109/restlicht/js/game.js	2026-12-30 18:05:22.463628823 +0000
 @@ -4,6 +4,9 @@
  const IN={x:0,y:0,act:false,roll:false,fix:false};
  const idx=(x,y)=>y*Z.w+x, tx=v=>v>>4;
@@ -101,21 +143,36 @@ diff -ruN '--exclude=*.webp' n108/restlicht/js/game.js n109/restlicht/js/game.js
    // Beute einsammeln
    for(const d of DR){d.l+=dt;d.wait-=dt;if((d.z||0)!==S.fz||heliHoch())continue;const q=hyp(P.x-d.x,P.y-d.y);if(d.wait<=0&&q<(anDeck()?70:34)){const v=90*dt;d.x+=(P.x-d.x)/(q||1)*Math.min(q,v);d.y+=(P.y-d.y)/(q||1)*Math.min(q,v);if(q<8){const n=addOnly(d.i,d.q);if(n){TX.push({x:P.x,y:Math.min(P.y-22,...TX.filter(t=>t.it&&t.l>.6).map(t=>t.y-9)),t:'+'+n+' '+I[d.i].n,c:RAR[I[d.i].r||0],l:1.3,it:1});SND.fx('pick');if(typeof GREIF==='object')GREIF.los(d.i)}d.q-=n;if(d.q>0){d.wait=2;say('Rucksack voll')}}}}DR=DR.filter(d=>d.q>0&&d.l<240);
    for(const t of TEL){t.l-=dt;if(t.l<=0&&!t.done){t.done=1;t.f()}}TEL=TEL.filter(t=>t.l>-.15);
-@@ -317,11 +320,11 @@
- function ortTot(e){if(!e.ort)return;const o=S.ro=S.ro||{},k=e.ort;o[k]=(o[k]||0)+1;if(o[k]>=ortSoll()){delete o[k];(S.rl=S.rl||{})[k]=+(S.t+.6).toFixed(3);for(const q in S.rl)if(S.rl[q]<S.t)delete S.rl[q];say('Hier ist es jetzt eine Weile ruhig')}}
+@@ -310,19 +313,20 @@
+   // Natur wächst nach
+   reT+=dt;if(reT>3&&!S.in)onZ(S.over,()=>{reT=0;Z.gone=Z.gone.filter(([i,id,t])=>{if(S.t<t)return true;const x=i%Z.w,y=i/Z.w|0;if(hyp(x*T-P.x,y*T-P.y)<260)return true;for(let b=-3;b<4;b++)for(let a=-3;a<4;a++){const o=objAt(x+a,y+b);if(o&&o.st)return true}if(S.fl&&S.fl[i]!=null)return true;if(!Z.o[i])Z.o[i]=OID[id];return false})});
+   svT+=dt;if(svT>10){svT=0;SAVE.now(S)}SAVE.push()}
+-// Jeder Ort hat eine feste Zahl Infizierter. Sind sie besiegt, bleibt er gut einen halben Tag ruhig. S.ro={Ort:besiegt}, S.rl={Ort:ruhig bis}
++// Große Orte haben eine feste Zahl Wachen (js/frieden.js). Sind sie besiegt, bleibt er gut einen halben Tag ruhig. S.ro={Ort:besiegt}, S.rl={Ort:ruhig bis}
+ let monT=20;
+-const ortK=p=>(S.wo||0)+':'+p.x+','+p.y,ortSoll=()=>3+Math.min(2,dayNo()>>2);
+-function ortRest(p){if(p.x==null)return 3;const k=ortK(p);return S.rl&&S.rl[k]>S.t?0:Math.max(0,ortSoll()-(S.ro&&S.ro[k]||0))}
+-function ortTot(e){if(!e.ort)return;const o=S.ro=S.ro||{},k=e.ort;o[k]=(o[k]||0)+1;if(o[k]>=ortSoll()){delete o[k];(S.rl=S.rl||{})[k]=+(S.t+.6).toFixed(3);for(const q in S.rl)if(S.rl[q]<S.t)delete S.rl[q];say('Hier ist es jetzt eine Weile ruhig')}}
++const ortK=p=>(S.wo||0)+':'+p.x+','+p.y,ortSoll=p=>{const n=ORTW[p.k]||0;return n>1&&dayNo()>6?n+1:n};
++function ortRest(p){const k=ortK(p);return S.rl&&S.rl[k]>S.t?0:Math.max(0,ortSoll(p)-(S.ro&&S.ro[k]||0))}
++function ortTot(e){if(!e.ort)return;const o=S.ro=S.ro||{},k=e.ort;o[k]=(o[k]||0)+1;if(o[k]>=(e.os||1)){delete o[k];(S.rl=S.rl||{})[k]=+(S.t+.6).toFixed(3);for(const q in S.rl)if(S.rl[q]<S.t)delete S.rl[q];say('Hier ist es jetzt eine Weile ruhig')}}
  // Wer dich lange nicht sieht, verliert die Spur
  function spurWeg(e,dt,d){if(!e.lo||e.raz)return;if(d<e.m.see*1.15&&los(e.x,e.y-4,P.x,P.y-4))e.sv=0;else if((e.sv=(e.sv||0)+dt)>10){e.sv=0;e.st='idle';e.wu=0;num(e.x,e.y-26,'?','#c9c4b8')}}
 -function spawner(dt){if(sail()&&!E.length)return;spT-=dt;if(spT>0||S.in)return;spT=2;monT-=2;const mon=E.filter(e=>e.ms==null&&!e.m.prey&&!e.m.sea).length,ha=E.filter(e=>e.m.prey&&e.ms==null).length,ni=isNight(),d=dayNo(),bl=blood();let max=ni?Math.min(1+Math.ceil(d/3),5):0,kind='schlurf';if(bl)max=Math.min(7+nightNo()*.3,12);else if(nordl())max=Math.min(max,1);const X=tx(P.x),Y=tx(P.y);const poi=Z.poi.find(p=>p.k!=='start'&&hyp(p.x-X,p.y-Y)<p.r+9)||(S.air&&!S.air.o&&hyp(S.air.i%Z.w-X,(S.air.i/Z.w|0)-Y)<16?{k:'camp'}:0);if(poi&&!bl)max=Math.max(ni?max:0,ortRest(poi));else if(!ni)max=hyp(X-80,Y-84)>24?1:0;
-+function spawner(dt){if(sail()&&!E.length)return;spT-=dt;if(spT>0||S.in)return;spT=2;monT-=2;const mon=E.filter(e=>e.ms==null&&!e.m.prey&&!e.m.sea).length,ha=E.filter(e=>e.m.prey&&e.ms==null).length,ni=isNight(),d=dayNo(),bl=blood();let max=ni?Math.min(1+Math.ceil(d/3),5):0,kind='schlurf';if(bl)max=Math.min(2+nightNo()*.45,9);else if(nordl())max=Math.min(max,1);const X=tx(P.x),Y=tx(P.y);const poi=Z.poi.find(p=>p.k!=='start'&&hyp(p.x-X,p.y-Y)<p.r+9)||(S.air&&!S.air.o&&hyp(S.air.i%Z.w-X,(S.air.i/Z.w|0)-Y)<16?{k:'camp'}:0);if(poi&&!bl)max=Math.max(ni?max:0,ortRest(poi));else if(!ni)max=hyp(X-80,Y-84)>24?1:0;
-   for(const e of E)if(!e.sp&&!e.m.sea&&e.k!=='spzr'&&(hyp(e.x-P.x,e.y-P.y)>(EGO.on?520:330)||(!ni&&frac()>.24&&frac()<.3&&!e.m.prey&&!poi)))e.gone=1;
+-  for(const e of E)if(!e.sp&&!e.m.sea&&e.k!=='spzr'&&(hyp(e.x-P.x,e.y-P.y)>(EGO.on?520:330)||(!ni&&frac()>.24&&frac()<.3&&!e.m.prey&&!poi)))e.gone=1;
++function spawner(dt){if(sail()&&!E.length)return;spT-=dt;if(spT>0||S.in)return;spT=2;monT-=2;const ha=E.filter(e=>e.m.prey&&e.ms==null).length,ni=isNight(),d=dayNo(),bl=blood();const inf=E.filter(e=>INFK(e.k)&&e.ms==null).length,wa=E.filter(e=>e.wache).length,max=nachtMax();let kind='schlurf';const X=tx(P.x),Y=tx(P.y);const poi=Z.poi.find(p=>p.k!=='start'&&hyp(p.x-X,p.y-Y)<p.r+9)||(S.air&&!S.air.o&&hyp(S.air.i%Z.w-X,(S.air.i/Z.w|0)-Y)<16?{k:'camp',x:S.air.i%Z.w,y:S.air.i/Z.w|0}:0);
++  for(const e of E)if(!e.sp&&!e.m.sea&&e.k!=='spzr'&&(hyp(e.x-P.x,e.y-P.y)>(EGO.on?520:330)))e.gone=1;
    const pos=()=>{for(let t=0;t<(EGO.on?26:14);t++){const a=Math.random()*TAU,r=EGO.on?200+Math.random()*240:175+Math.random()*70,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(erscheintFrei(x,y)&&inZ(tx(x),tx(y))&&!boxHit(x,y,6)&&!lit(x,y)&&!wsGeb(tx(x),tx(y))&&!(S.fl&&S.fl[idx(tx(x),tx(y))]!=null))return[x,y]}};
 -  if(mon<max&&(monT<=0||poi&&!bl&&mon<ortRest(poi))){const p=pos();if(p){monT=bl?3:ni?14+Math.random()*16:26+Math.random()*24;const r=Math.random();if(poi&&(poi.k==='camp'||poi.k==='kraft'||poi.k==='klinik')||d>=3)kind=r<.5?'schlurf':'renner';else if(d>=2||poi)kind=r<.75?'schlurf':'renner';if(d>=4&&ni&&!E.some(e=>e.k==='brecher')&&r<(bl?.5:.22))kind='brecher';kind=ortArt(artWahl(kind),poi,...p);const e=spawn(kind,...p);if(bl)e.st='chase';else{e.lo=1;schlafen(e,poi);if(poi&&poi.x!=null)e.ort=ortK(poi)}}}
 -  if(bl&&frac()>.86&&S.kolN!==nightNo()&&!E.some(e=>e.k==='koloss')){const p=pos();if(p){const e=spawn('koloss',...p);e.on=1;e.st='chase';UI.big('Der Koloss','Triff ihn hart, während er ausholt');SND.fx('roar');shake=8}}
-+  if(mon<max&&(monT<=0||poi&&!bl&&mon<ortRest(poi))){const p=pos();if(p){monT=bl?Math.max(3,9-nightNo()*.4):ni?14+Math.random()*16:26+Math.random()*24;const r=Math.random();if(poi&&(poi.k==='camp'||poi.k==='kraft'||poi.k==='klinik')||d>=3)kind=r<.5?'schlurf':'renner';else if(d>=2||poi)kind=r<.75?'schlurf':'renner';if(d>=4&&ni&&!E.some(e=>e.k==='brecher')&&r<(bl&&nightNo()>=10?.5:.22))kind='brecher';kind=ortArt(artWahl(kind),poi,...p);const e=spawn(kind,...p);if(bl)e.st='chase';else{e.lo=1;schlafen(e,poi);if(poi&&poi.x!=null)e.ort=ortK(poi)}}}
+-  if(d>=2&&!E.some(e=>e.k==='wolf')&&Z.g[idx(X,Y)]===G.FOREST&&Math.random()<(ni?.02:.008)){const p=pos();if(p){SND.fx('howl');for(let k=0;k<(d>5?3:2);k++){const x=p[0]+k*9-9,y=p[1]+(k%2)*8;if(!boxHit(x,y,5))spawn('wolf',x,y).st='chase'}}}
++  if(poi&&!bl&&wa<ortRest(poi)){const p=pos();if(p){const e=spawn(wachArt(wa),...p);e.lo=1;e.wache=1;e.ort=ortK(poi);e.os=ortSoll(poi)}}
++  if(inf<max&&monT<=0){const p=pos();if(p){monT=bl?Math.max(3,9-nightNo()*.4):ni?14+Math.random()*16:26+Math.random()*24;const r=Math.random();if(poi&&(poi.k==='camp'||poi.k==='kraft'||poi.k==='klinik')||d>=3)kind=r<.5?'schlurf':'renner';else if(d>=2||poi)kind=r<.75?'schlurf':'renner';if(d>=4&&ni&&!E.some(e=>e.k==='brecher')&&r<(bl&&nightNo()>=10?.5:.1))kind='brecher';kind=ortArt(artWahl(kind),poi,...p);const e=spawn(kind,...p);e.nz=1;if(bl)e.st='chase';else{e.lo=1;schlafen(e,poi)}}}
 +  if(bl&&nightNo()>=10&&frac()>.86&&S.kolN!==nightNo()&&!E.some(e=>e.k==='koloss')){const p=pos();if(p){const e=spawn('koloss',...p);e.on=1;e.st='chase';UI.big('Der Koloss','Triff ihn hart, während er ausholt');SND.fx('roar');shake=8}}
-   if(d>=2&&!E.some(e=>e.k==='wolf')&&Z.g[idx(X,Y)]===G.FOREST&&Math.random()<(ni?.02:.008)){const p=pos();if(p){SND.fx('howl');for(let k=0;k<(d>5?3:2);k++){const x=p[0]+k*9-9,y=p[1]+(k%2)*8;if(!boxHit(x,y,5))spawn('wolf',x,y).st='chase'}}}
++  if(d>=2&&!E.some(e=>e.k==='wolf')&&Z.g[idx(X,Y)]===G.FOREST&&Math.random()<(ni?.02:.008)){const p=pos();if(p){SND.fx('howl');for(let k=0;k<(ni?d>5?3:2:1);k++){const x=p[0]+k*9-9,y=p[1]+(k%2)*8;if(!boxHit(x,y,5)){const w=spawn('wolf',x,y);if(ni)w.st='chase'}}}}
    wildSpawn(pos,X,Y);
    if(ha<3&&Math.random()<.3){const p=pos();if(p&&[G.GRASS,G.FOREST].includes(Z.g[idx(tx(p[0]),tx(p[1]))]))spawn(['hirsch','hirsch','huhn','huhn','hase','hase'][Math.random()*6|0],...p)}}
+ 
 diff -ruN '--exclude=*.webp' n108/restlicht/js/haende.js n109/restlicht/js/haende.js
 --- n108/restlicht/js/haende.js	2026-12-30 15:16:56.036425845 +0000
 +++ n109/restlicht/js/haende.js	2026-12-30 17:46:12.112129745 +0000
@@ -128,6 +185,45 @@ diff -ruN '--exclude=*.webp' n108/restlicht/js/haende.js n109/restlicht/js/haend
    const U=h.userData={W,id:gun?id:null,it:id||null};if(G){const m=new THREE.Group();h.add(m);dahin=m;dazu(G.g,G.s);if(gun)U.t=schussTeile(m,id,G);dahin=null;const gz=GREIFZ[id];if(gz){m.scale.setScalar(gz[3]);m.position.set(gz[0],gz[1],gz[2])}m.updateMatrix();U.gm=[G.g,m.matrix.clone()];m.applyMatrix4(W)}else if(id&&IC[id]){const D=dingM(id),m=dazu(D.g,D.s),e=art==='eat'||art==='mat';const Q=new THREE.Matrix4();if(art==='wurf'){const gr=id==='granate'||id==='phosgr',z=gr?.1:.15;Q.makeTranslation(0,gr?-.048:-.06,-.012).multiply(L.clone().makeRotationZ(-.18)).multiply(L.clone().makeScale(z,z,z))}else if(e){const z=(UMFASS.G[id]||1)*(typeof ZEUG3!=='undefined'&&ZEUG3.E[id]&&ZEUG3.T[ZEUG3.E[id].m]?.da?({dose:.118,verband:.1,brot:.15}[id]||.14):.165);{/* Kleines und Dosen umfasst die Hand: Daumen vorn, Finger dahinter */if(!D.g.boundingBox)D.g.computeBoundingBox();const q=D.g.boundingBox,b=(q.max.x-q.min.x)*z/2,t=(q.max.z-q.min.z)*z/2,H9=(q.max.y-q.min.y)*z;U.um=UMFASS.mass(id,b,t,H9);const u=U.um;Q.makeTranslation(u.x,u.y,u.z).multiply(L.clone().makeRotationY(u.dreh||0)).multiply(L.clone().makeScale(z,z,z)).multiply(L.clone().makeTranslation(-(q.max.x+q.min.x)/2,-q.min.y,-(q.max.z+q.min.z)/2))}}else Q.makeRotationY(Math.PI/2).multiply(L.clone().makeRotationZ(Math.PI/4)).multiply(L.clone().makeScale(.56,.56,.56)).multiply(L.clone().makeTranslation(.27,-.22,0));U.gm=[D.g,Q.clone()];m.applyMatrix4(W.clone().multiply(Q))}
    const setz=(q,links)=>{dahin=new THREE.Group();h.add(dahin);U[links?'L':'R']=dahin;const[x,y,z,r,w,of]=q,Q=new THREE.Matrix4();if(r==='v'){Q.set(0,0,-1,0,-1,0,0,0,0,-1,0,0,0,0,0,1)}else{Q.makeRotationX(r);if(links)Q.multiply(new THREE.Matrix4().makeScale(-1,1,1))}Q.setPosition(x,y,z);let rd=0;if(HAND3.da&&U.gm&&r!=='v'&&!of&&!q[7]){const a=HAND3.mass(U.gm[0],Q.clone().invert().multiply(U.gm[1]),gun&&id!=='bogen'&&!(links&&id!=='pistole'));if(a&&!(id==='bogen'&&!links)){Q.multiply(L.clone().makeTranslation(a.x,0,a.z)).multiply(L.clone().makeScale(a.sx,1,a.sz));rd=a.r}}const M=W.clone().multiply(Q),b=(gun||id==='bogen')?links?V(-.26,-.92,-.42):V(.36,-1,-.4):links?V(-.2,-.62,-.34):V(.4,-.74,-.22);if(HAND3.da){HAND3.setz(dahin,M,b,q[7]?'flach':r==='v'||of?'offen':w<.56?'zug':w<.8?'faust':'griff',pal,q[7]?.5:r==='v'||of?.35:gun?.6:.75,rd);dahin=null;return}const wr0=V(.045*(.6+w*.4),-.012,.064),bl=b.clone().applyMatrix4(M.clone().invert()).sub(wr0),off=r==='v'||of,K=[w,off?1:0,q[6]||1,q[7]||0,haut].join();let H=HANDG.get(K);if(!H){H=handNetz(haut,{w,offen:r==='v'||of,hoch:q[6],flach:q[7]});HANDG.set(K,H)}
      const hm=dazu(H,[links&&r!=='v'?HAUTL():HAUT3(),LEDERM()]);hm.matrixAutoUpdate=false;hm.matrix.copy(M);const bn=bl.clone().normalize(),a=wr0.clone().add(bn.clone().multiplyScalar(.05)).applyMatrix4(M),hs=wr0.clone().applyMatrix4(M),TN=new Netz();TN.rohr(hs.toArray(),a.clone().add(a.clone().sub(hs).multiplyScalar(.35)).toArray(),.0225,.0258,18,farb(haut).map((v,i)=>v*[.9,.76,.67][i]));dazu(TN.fertig(),HAUT3()).userData.weg=1;{const LN=new Netz(),P0=t=>hs.clone().lerp(a,t).toArray(),lc=farb('#7a5636'),ld=farb('#4a3220');LN.rohr(P0(-.1),P0(.3),.0285,.0272,22,lc);LN.rohr(P0(.3),P0(.62),.0272,.0292,22,lc);LN.rohr(P0(.62),P0(.7),.0302,.0302,22,ld);LN.rohr(P0(.7),P0(.701),.0302,.021,22,ld);LN.rohr(P0(.6),P0(.62),.0292,.0302,22,ld);LN.rohr(P0(.22),P0(.46),.0291,.0294,22,ld);LN.rohr(P0(.46),P0(.461),.0294,.027,22,ld);LN.rohr(P0(.219),P0(.22),.027,.0291,22,ld);dazu(LN.fertig(),LEDERM()).userData.weg=1;const q=hs.clone().lerp(a,.34),up=V(-.35,.86,.3).normalize(),ax=a.clone().sub(hs).normalize();up.sub(ax.clone().multiplyScalar(up.dot(ax))).normalize();const se=ax.clone().cross(up),SN=new Netz(),pt=(u,v,w)=>q.clone().addScaledVector(se,u).addScaledVector(ax,v).addScaledVector(up,.0294+w).toArray(),me=farb('#b9bec4');for(const[p,o]of[[[-.0085,-.0085],[.0085,-.0085]],[[.0085,-.0085],[.0085,.0085]],[[.0085,.0085],[-.0085,.0085]],[[-.0085,.0085],[-.0085,-.0085]],[[0,-.0085],[0,.004]]])SN.rohr(pt(p[0],p[1],.0008),pt(o[0],o[1],.0008),.0013,.0013,6,me);dazu(SN.fertig(),M3.metallk||(M3.metallk=new THREE.MeshPhongMaterial({vertexColors:true,specular:new THREE.Color('#ffffff'),shininess:60}))).userData.weg=1}b.sub(a).multiplyScalar(1.5).add(a);dazu(aermel(a.toArray(),b.toArray(),pal),TUCH3()).userData.weg=1};
+diff -ruN '--exclude=*.webp' n108/restlicht/js/handel.js n109/restlicht/js/handel.js
+--- n108/restlicht/js/handel.js	2026-12-30 15:16:56.037812165 +0000
++++ n109/restlicht/js/handel.js	2026-12-30 18:05:22.479781803 +0000
+@@ -28,7 +28,7 @@
+ const STAMM=[['kugel',12],['pfeil',16],['verband',3],['dose',2],['wasser',2],['stoff',10],['pulver',5],['metall',5]];
+ const EXTRA=[['visier',1],['lauf',1],['schnell',1],['daempf',1],['gewehr',1],['mp',1],['karab',1],['platten',1],['medkit',2],['teile',4],['titan',6],['spreng',1],['adren',2],['serum',1],['benzin',2],['granate',2],['molo',2],['krach',3],['jod',3],['ruck',1],['panzer',1],['leder',8],['kugel',40],['fell',6],['regen',1],['muetze',1],['mhelm',1],['kampfh',1],['kampfst',1],['stiefel',1],['huhn',2],['saat',6]];
+ // Aufträge: bringen oder besiegen
+-const JOBS=[{t:'b',i:'holz',q:40},{t:'b',i:'fleisch',q:5},{t:'b',i:'braten',q:4},{t:'b',i:'leder',q:6},{t:'b',i:'stein',q:40},{t:'b',i:'erz',q:15},{t:'b',i:'verband',q:5},{t:'b',i:'suppe',q:3},{t:'b',i:'metall',q:10,v:6},{t:'b',i:'gmais',q:4,v:5},{t:'b',i:'fisch',q:3},{t:'k',m:'schlurf',q:12},{t:'k',m:'renner',q:7},{t:'k',m:'zarbeiter',q:4},{t:'k',m:'wolf',q:3},{t:'k',m:'brecher',q:2,v:5},{t:'k',m:'heuler',q:2,v:5},{t:'k',m:'schild',q:3,v:6},{t:'k',m:'blaeh',q:3,v:6},{t:'k',m:'pluend',q:4,v:4},{t:'k',m:'schuetze',q:3,v:4}];
++const JOBS=[{t:'b',i:'holz',q:40},{t:'b',i:'fleisch',q:5},{t:'b',i:'braten',q:4},{t:'b',i:'leder',q:6},{t:'b',i:'stein',q:40},{t:'b',i:'erz',q:15},{t:'b',i:'verband',q:5},{t:'b',i:'suppe',q:3},{t:'b',i:'metall',q:10,v:6},{t:'b',i:'gmais',q:4,v:5},{t:'b',i:'fisch',q:3},{t:'k',m:'schlurf',q:3},{t:'k',m:'renner',q:3},{t:'k',m:'zarbeiter',q:2},{t:'k',m:'wolf',q:3},{t:'k',m:'brecher',q:1,v:5},{t:'k',m:'heuler',q:1,v:5},{t:'k',m:'schild',q:1,v:6},{t:'k',m:'blaeh',q:1,v:6},{t:'k',m:'pluend',q:4,v:4},{t:'k',m:'schuetze',q:3,v:4}];
+ const jobN=j=>j.t==='b'?`Bring ${j.q}× ${I[j.i].n}`:`Besiege ${j.q} ${MOB[j.m].n==='Plünderer'?(j.m==='schuetze'?'Plünderer mit Gewehr':'Plünderer'):MOB[j.m].n.replace(/wolf$/,'wölfe')}`;
+ function jobNeu(r,d,l){const f=JOBS.filter(j=>(j.v||0)<=d&&!l.some(x=>x&&(x.i||x.m)===(j.i||j.m)));const j={...r.p(f),h:0};const w=j.t==='b'?wertVon(j.i)*j.q*.9+10:MOB[j.m].hp*j.q*.13+8;j.l=Math.round(w/5)*5+5;if(r()<.35)j.x=r.p([['teile',2],['pulver',6],['verband',3],['kugel',12]]);return j}
+ function handelTag(){const d=dayNo(),h=S.hd=S.hd||{d:0,a:[],j:[]};if(h.d===d)return h;const r=RNG((S.seed*31+d*7919)>>>0);h.d=d;h.a=[];h.rk=null;const l=EXTRA.filter(e=>d>=4||!['karab','platten','spreng'].includes(e[0]));while(h.a.length<4&&l.length){const[e]=l.splice(Math.floor(r()*l.length),1);if(e[0]==='ruck'&&P.inv.length>=35)continue;const rab=.75+r()*.35;h.a.push({i:e[0],q:e[1],p:kaufP(e[0],e[1],rab),n:1,rab:rab<.86?1:0})}
+diff -ruN '--exclude=*.webp' n108/restlicht/js/kleid.js n109/restlicht/js/kleid.js
+--- n108/restlicht/js/kleid.js	2026-12-30 15:16:56.037889087 +0000
++++ n109/restlicht/js/kleid.js	2026-12-30 18:05:00.892913739 +0000
+@@ -37,7 +37,7 @@
+   if((abT-=dt)>0||S.wo||S.in)return;abT=.8;const d=dayNo(),f=frac();
+   if(!a){if(d>=2&&d%4===2&&f>.36&&f<.66&&S.abD!==d&&!S.fz){S.abD=d;absturz(d)}return}
+   const X=(a.i%S.over.w)*T+8,Y=(a.i/S.over.w|0)*T+8,q=hyp(X-P.x,Y-P.y);if(S.t>a.t+1.7&&q>330&&!UI.p){onZ(S.over,()=>{for(const i of a.l){delete Z.box[i];delete Z.bt[i];setObj(i,0)}});S.ab=null;return}
+-  if(!a.g&&q<270){a.g=1;onZ(S.over,()=>{const n=5+Math.min(6,d>>1);for(let k=0;k<n;k++){const w=k*2.4,e=spawn(k%3===2?'renner':'schlurf',X+Math.cos(w)*(44+k*3),Y+Math.sin(w)*(36+k*2));unstick(e,5);e.sold=1}});UI.big('Absturzstelle','Militärbeute, aber du bist nicht allein')}}
++  if(!a.g&&q<270){a.g=1;onZ(S.over,()=>{const n=2+Math.min(2,d>>2);for(let k=0;k<n;k++){const w=k*2.4,e=spawn(wachArt(k),X+Math.cos(w)*(44+k*3),Y+Math.sin(w)*(36+k*2));unstick(e,5);e.sold=1}});UI.big('Absturzstelle','Militärbeute, aber du bist nicht allein')}}
+ function absturz(d){onZ(S.over,()=>{for(let t=0;t<900;t++){const a=Math.random()*TAU,r=26+Math.random()*26,x=Math.round(tx(P.x)+Math.cos(a)*r),y=Math.round(tx(P.y)+Math.sin(a)*r);if(!inZ(x,y)||abseits(x,y,60)||Z.poi.some(p=>hyp(p.x-x,p.y-y)<p.r+3))continue;let ok=1;for(let b=-3;b<4&&ok;b++)for(let c=-4;c<5;c++){const i=idx(x+c,y+b),o=O[Z.o[i]];if((o&&(o.st||o.box||o.use||o.wall))||![G.GRASS,G.DIRT,G.FOREST].includes(Z.g[i])||(S.fl&&S.fl[i]!=null)){ok=0;break}}if(!ok)continue;
+       for(let b=-3;b<4;b++)for(let c=-4;c<5;c++){const i=idx(x+c,y+b);delete Z.hp[i];if(Z.o[i])setObj(i,0)}const l=[];const p=(c,b,id)=>{const i=idx(x+c,y+b);setObj(i,id);l.push(i);return i};const i=p(0,0,'heli');p(-2,0,'sperr');p(-1,0,'sperr');p(1,0,'sperr');p(2,0,'sperr');p(-3,1,'heliki');p(2,2,'heliki');S.ab={i,l,t:S.t};SND.fx('thunder');shake=5;UI.big('Hubschrauber abgestürzt','Folge dem Rauch');SAVE.now(S);return}})}
+ 
+diff -ruN '--exclude=*.webp' n108/restlicht/js/leute.js n109/restlicht/js/leute.js
+--- n108/restlicht/js/leute.js	2026-12-30 15:16:56.037992866 +0000
++++ n109/restlicht/js/leute.js	2026-12-30 18:05:00.892625695 +0000
+@@ -21,9 +21,9 @@
+ const notDa=()=>E.some(e=>e.not&&e.hp>0&&!e.gone);
+ function notruf(frei){if(S.in||dead)return;const d=dayNo(),f=frac(),n=S.not;if(!n){if(S.fz||(S.le||[]).length>=LEMAX||d<(S.notN||2)||f<.32||f>.58)return;
+     onZ(S.over,()=>{for(let t=0;t<900;t++){const a=Math.random()*TAU,r=24+Math.random()*24,x=Math.round(tx(P.x)+Math.cos(a)*r),y=Math.round(tx(P.y)+Math.sin(a)*r);if(!inZ(x,y)||abseits(x,y,60)||Z.poi.some(p=>hyp(p.x-x,p.y-y)<p.r+(p.k==='post'?14:2)))continue;let ok=1;for(let b=-2;b<3&&ok;b++)for(let c=-2;c<3;c++){const i=idx(x+c,y+b),o=O[Z.o[i]];if((o&&o.so)||![G.GRASS,G.DIRT,G.FOREST].includes(Z.g[i])||(S.fl&&S.fl[i]!=null)){ok=0;break}}if(!ok||!zuFussIn(Z,idx(x,y),idx(tx(P.x),tx(P.y))))continue;
+-      const weg=(S.le||[]).map(s=>s.n),nam=NAMEN.filter(q=>!weg.includes(q)),k=Math.floor(Math.random()*nam.length);S.not={x:x*T+8,y:y*T+8,t:S.t,n:nam[k],c:NAMEN.indexOf(nam[k])%5,q:3+Math.min(5,Math.floor(d/2))};S.notN=d+3;UI.big('Hilferuf',nam[k]+' ist von Infizierten umzingelt');SND.fx('quest');SAVE.now(S);return}S.notN=d+1});return}
++      const weg=(S.le||[]).map(s=>s.n),nam=NAMEN.filter(q=>!weg.includes(q)),k=Math.floor(Math.random()*nam.length);S.not={x:x*T+8,y:y*T+8,t:S.t,n:nam[k],c:NAMEN.indexOf(nam[k])%5,q:2+(d>5?1:0)};S.notN=d+3;UI.big('Hilferuf',nam[k]+' wird von Plünderern festgehalten');SND.fx('quest');SAVE.now(S);return}S.notN=d+1});return}
+   if(S.t>n.t+(n.ok?2.4:1.3)&&hyp(n.x-P.x,n.y-P.y)>300){S.not=null;UI.toast(n.n+' ist weitergezogen');return}
+-  if(!n.g&&!S.fz&&hyp(n.x-P.x,n.y-P.y)<250){n.g=1;for(let k=0;k<n.q;k++){const w=k*TAU/n.q,e=spawn(k%3===2?'renner':'schlurf',n.x+Math.cos(w)*42,n.y+Math.sin(w)*34);unstick(e,5);e.not=1}}
++  if(!n.g&&!S.fz&&hyp(n.x-P.x,n.y-P.y)<250){n.g=1;for(let k=0,q=Math.min(n.q,3);k<q;k++){const w=k*TAU/q,e=spawn(k%3===2?'schuetze':'pluend',n.x+Math.cos(w)*42,n.y+Math.sin(w)*34);unstick(e,5);e.not=1}}
+   if(n.g&&!n.ok&&!notDa()&&hyp(n.x-P.x,n.y-P.y)<200){n.ok=1;UI.big(n.n+' ist frei',frei&&frei.length?'Sprich mit deinem Schützling':'Bau eine Pritsche, dann zieht jemand bei dir ein');SND.fx('quest');xp(20);SAVE.now(S)}
+   if(n.g&&!n.ok&&!E.some(e=>e.not)&&hyp(n.x-P.x,n.y-P.y)>300)n.g=0}
+ let leutNah=()=>S.in||S.wo?null:(GAST&&!notDa()&&GAST.n.ok&&hyp(GAST.x-P.x,GAST.y-P.y)<30?GAST:LEUT.find(e=>hyp(e.x-P.x,e.y-P.y)<25)||null);
 diff -ruN '--exclude=*.webp' n108/restlicht/js/mahnung.js n109/restlicht/js/mahnung.js
 --- n108/restlicht/js/mahnung.js	2026-12-30 15:55:55.605646527 +0000
 +++ n109/restlicht/js/mahnung.js	2026-12-30 17:54:04.024207774 +0000
@@ -159,6 +255,18 @@ diff -ruN '--exclude=*.webp' n108/restlicht/js/render.js n109/restlicht/js/rende
    goals(){const Z=S.in?S.dun:S.over,l=[],g=this.goal();if(g)l.push(g);if(!Z.lvl&&S.air&&!S.air.o)l.push({x:(S.air.i%Z.w)*16+8,y:(S.air.i/Z.w|0)*16+8,c:'#ff5a4a',n:'Abwurf'});weltPfeile(l);pferdPfeile(l);if(!Z.lvl&&S.fst&&!S.fst.leer&&!S.wo)l.push({x:S.fst.x*16+8,y:S.fst.y*16+8,c:'#ff7a5a',n:S.fst.hq?'Hauptquartier':'Festung'});if(!Z.lvl&&S.lag&&!S.wo)l.push({x:(S.lag.i%Z.w)*16+8,y:(S.lag.i/Z.w|0)*16+8,c:'#c58cff',n:'Plünderer'});if(!Z.lvl&&!S.wo&&S.ab&&S.ab.l.some(i=>O[S.over.o[i]]?.box&&(!S.over.box[i]||S.over.box[i].length)))l.push({x:(S.ab.i%Z.w)*16+8,y:(S.ab.i/Z.w|0)*16+8,c:'#9fb8a0',n:'Absturz'});if(!Z.lvl&&!S.wo&&S.not)l.push({x:S.not.x,y:S.not.y,c:'#ffb0c8',n:'Hilferuf'});if(!Z.lvl&&!S.wo&&S.vst)l.push({x:(S.vst.i%Z.w)*16+8,y:(S.vst.i/Z.w|0)*16+8,c:'#ffe08a',n:'Versteck'});if(!Z.lvl&&S.raz){if(S.raz.st==='on')for(const e of E)if(e.raz===1){l.push({x:e.x,y:e.y,c:'#ff5a4a',n:e.hat?'Dieb':'Überfall'});if(!e.hat)break}if(S.raz.st==='warn')l.push({x:S.raz.x*16+8,y:S.raz.y*16+8,c:'#ff5a4a',n:'Basis'})}if(!Z.lvl)l.push(...orteZiel(),...schiffPfeil(),...anPfeil());return l},
    arrow(X,ox,oy){malZiel(X,ox,oy,this.t);if(!dead)randPfeile(X,ox,oy,this.kompass(),this.t)},
    arrow1(X,ox,oy,g){const dx=g.x-P.x,dy=g.y-P.y,d=hyp(dx,dy);if(d<90)return;const a=Math.atan2(dy,dx),r=34+Math.sin(this.t*4)*2,x=P.x-ox+Math.cos(a)*r,y=P.y-8-oy+Math.sin(a)*r;for(let p=0;p<2;p++)for(let k=0;k<7;k++){const w=7-k;X.fillStyle=p?g.c:'#1b1a1f';for(let j=-w;j<=w;j++){const q=.55,X0=x+Math.cos(a)*k-Math.sin(a)*j*q,Y0=y+Math.sin(a)*k+Math.cos(a)*j*q;if(p)X.fillRect(X0|0,Y0|0,1,1);else X.fillRect((X0|0)-1,(Y0|0)-1,3,3)}}},
+diff -ruN '--exclude=*.webp' n108/restlicht/js/see.js n109/restlicht/js/see.js
+--- n108/restlicht/js/see.js	2026-12-30 15:16:56.036365513 +0000
++++ n109/restlicht/js/see.js	2026-12-30 18:05:00.886430561 +0000
+@@ -122,7 +122,7 @@
+ function meerSpawner(dt){msT-=dt;if(msT>0)return;const ni=isNight(),bl=blood();msT=bl?2.5:ni?9:3;const X=P.x/T,Y=P.y/T;for(const e of E)if(!e.sp&&!e.m.sea&&e.k!=='fuerst'&&hyp(e.x-P.x,e.y-P.y)>330)e.gone=1;if(sail())return;const q=S.over.poi.find(q=>hyp(q.x-X,q.y-Y)<q.r*1.4);if(!q)return;
+   const mon=E.filter(e=>!e.m.prey&&!e.m.sea).length,ha=E.filter(e=>e.m.prey).length,max=E.some(e=>e.k==='fuerst')?2:bl?7:Math.max(ortRest(q),ni?2:0);
+   const pos=()=>{for(let t=0;t<16;t++){const a=Math.random()*TAU,r=165+Math.random()*75,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(inZ(tx(x),tx(y))&&!boxHit(x,y,6,1)&&!lit(x,y)&&!RD.has(idx(tx(x),tx(y))))return[x,y]}};
+-  if(mon<max){const p=pos();if(p){const r=Math.random(),k={palme:ni?(r<.5?'schlurf':r<.75?'renner':'krabbe'):'krabbe',frost:r<.45?'frostling':r<.93?'eiswolf':'yeti',vulkan:r<.6?'glutling':r<.86?'speier':'brecher',turm:r<.6?'schlurf':'renner'}[q.k],ek=echtArt(k);if((k==='yeti'||k==='brecher')&&E.some(e=>e.k===ek))return;const n=k==='eiswolf'?2:1;for(let j=0;j<n;j++)if(!boxHit(p[0]+j*10,p[1],5,1)){const e=spawn(ek,p[0]+j*10,p[1]);if(bl)e.st='chase';else{e.lo=1;e.ort=ortK(q)}}}}
++  if(mon<max){const p=pos();if(p){const r=Math.random(),k={palme:ni?(r<.5?'schlurf':r<.75?'renner':'krabbe'):'krabbe',frost:r<.45?'frostling':r<.93?'eiswolf':'yeti',vulkan:r<.6?'glutling':r<.86?'speier':'brecher',turm:r<.6?'schlurf':'renner'}[q.k],ek0=echtArt(k);let ek=ek0;if((k==='yeti'||k==='brecher')&&E.some(e=>e.k===ek))return;const inf=INFK(ek);if(inf&&!ni&&!bl)ek=wachArt(mon);const n=k==='eiswolf'?2:1;for(let j=0;j<n;j++)if(!boxHit(p[0]+j*10,p[1],5,1)){const e=spawn(ek,p[0]+j*10,p[1]);if(bl)e.st='chase';else{e.lo=1;e.ort=ortK(q);e.os=ortSoll(q)||1}if(INFK(ek))e.nz=1}}}
+   if(ha<4&&q.k==='frost'&&Math.random()<.5){const p=pos();if(p)spawn('robbe',...p)}else if(ha<2&&q.k==='turm'&&Math.random()<.3){const p=pos();if(p)spawn('hase',...p)}}
+ 
+ // ---------- Angeln ----------
 diff -ruN '--exclude=*.webp' n108/restlicht/js/taktik.js n109/restlicht/js/taktik.js
 --- n108/restlicht/js/taktik.js	1970-01-01 00:00:00.000000000 +0000
 +++ n109/restlicht/js/taktik.js	2026-12-30 18:01:01.370820298 +0000
@@ -242,6 +350,18 @@ diff -ruN '--exclude=*.webp' n108/restlicht/js/vorrat.js n109/restlicht/js/vorra
      else if(w==='diele')I3(K(),FOTO.stoff('diele',{rx:.5,ry:.5,vs:1}));
      else if(w==='dach'){for(const f of[M3.dach0||stoff(bild()),stoff(bild())]){const m=new THREE.Mesh(K(),f);m.receiveShadow=true;this.merk(m)}}
      else if(w==='waffe'){I3(K(),WAF.stoff());I3(WAF.netz('brecher.auge'),M3.glutM||(M3.glutM=new THREE.MeshBasicMaterial({vertexColors:true})),{n:'g'})}
+diff -ruN '--exclude=*.webp' n108/restlicht/js/welt.js n109/restlicht/js/welt.js
+--- n108/restlicht/js/welt.js	2026-12-30 15:16:56.038533724 +0000
++++ n109/restlicht/js/welt.js	2026-12-30 18:05:00.893073955 +0000
+@@ -21,7 +21,7 @@
+   if(!w.m&&!METE&&n>=3&&n%4===3&&f>.8&&f<.93&&w.mN!==n&&!blood()&&!UI.p){w.mN=n;const i=meteorPlatz();if(i>=0){METE={i,t:0,s:Math.random()<.5?1:-1};SND.fx('plane');SND.fx('thunder')}}
+   if(w.m){const x=w.m.i%S.over.w*T+8,y=(w.m.i/S.over.w|0)*T+8,q=hyp(x-P.x,y-P.y);
+     if(Z.o[w.m.i]!==OID.meteor){Z.gone=Z.gone.filter(g=>g[0]!==w.m.i);w.m=null;S.st.meteor=(S.st.meteor||0)+1;xp(40);quest()}
+-    else if(q<210&&!w.m.g){w.m.g=1;for(let k=0;k<3+Math.min(3,d>>2);k++){const a=k*1.7+1,X=x+Math.cos(a)*34,Y=y+Math.sin(a)*28;if(!boxHit(X,Y,6)&&!nass(idx(tx(X),tx(Y))))spawn(k%3===2?'renner':'schlurf',X,Y)}}
++    else if(q<210&&!w.m.g){w.m.g=1;if(isNight())for(let k=0;k<2;k++){const a=k*1.7+1,X=x+Math.cos(a)*34,Y=y+Math.sin(a)*28;if(!boxHit(X,Y,6)&&!nass(idx(tx(X),tx(Y))))spawn(k%3===2?'renner':'schlurf',X,Y).nz=1}}
+     else if(S.t>w.m.t+2&&q>330){setObj(w.m.i,0);w.m=null}
+     else if(q<260)for(let k=0;k<3;k++)FX.push({x:x+Math.random()*16-8,y:y-6,vx:Math.random()*8-4,vy:-20,c:['#9fd8ff','#e2fbff','#55525a'][k],l:1.2,z:2,sm:k===2?1:0})}
+   // Polarlicht
 diff -ruN '--exclude=*.webp' n108/restlicht/version.txt n109/restlicht/version.txt
 --- n108/restlicht/version.txt	2026-12-30 15:17:49.962025905 +0000
 +++ n109/restlicht/version.txt	2026-12-30 17:09:06.418422773 +0000
