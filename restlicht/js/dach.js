@@ -48,6 +48,6 @@ let leiT=0;
 function schleichTakt(dt){const ml=hyp(IN.x,IN.y),l=P.mov&&ml<.62;leiT=l?Math.min(1,leiT+dt*3):Math.max(0,leiT-dt*4);P.leis=(leiT>.5||P.du)&&!faehrt()}
 const sichtK=()=>(tal(5,0)?.7:1)*(P.leis?.55:P.mov?1:.85)*(P.arm==='tarn'?!S.in&&Z.g[idx(tx(P.x),tx(P.y))]<2?.5:.75:1);
 // Wer dich noch nicht bemerkt hat, bekommt den ersten Hieb voll ab
-function ueberK(e){if(e.st!=='idle'||e.m.big||e.m.prey||e.m.sea||e.on||e.raz||e.k==='spzr'||e.k==='brutm')return 1;TX.push({x:e.x,y:e.y-30,t:'Überrascht!',c:'#8ff0a0',l:1.1});S.st.ueber=(S.st.ueber||0)+1;SND.fx('slam');return 2.4}
+function ueberK(e){if(e.st!=='idle'||e.m.big||e.m.prey||e.m.sea||e.on||e.raz||e.k==='spzr'||e.k==='brutm')return 1;S.st.ueber=(S.st.ueber||0)+1;SND.fx('slam');return 2.4}
 function dachFigur(){makeSet('p12',Object.assign({},PAL.p0,{coat:'#62753c',coat2:'#44542a',coat3:'#8ba055',scarf:'#8a7a44',cap:'#62753c',cap2:'#44542a',cap3:'#9db566',pack:'#55623a',pack2:'#3c4728',pack3:'#76874d',pants:'#5a5b36',pants2:'#434526',boot:'#33301f',hair:'#4f6030',hair3:'#7f9350'}))}
 function dachSymbol(mk){mk('tarn',c=>{R(c,4,3,8,11,'#62753c');R(c,2,4,3,7,'#44542a');R(c,11,4,3,7,'#44542a');for(const[x,y,k]of[[5,4,0],[9,5,1],[6,8,1],[10,9,0],[4,11,1],[8,12,0],[2,6,1],[12,7,0],[7,6,2],[9,11,2]])R(c,x,y,2,2,['#8ba055','#3a4824','#a98d4e'][k]);R(c,6,2,4,2,'#44542a')})}

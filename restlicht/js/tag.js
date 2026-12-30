@@ -51,4 +51,5 @@ function tagFenster(){const h=tagHeute(),b=tagBuch(),q=b.b[h.k],lauf=tagLauf(),a
 const tagMenu=()=>UI.head('Tagesprüfung')+`<div class="menu"><p class="sv"><b style="color:${TPR.c}">${TPR.n}</b> · Ebene ${S.tp.e} · ${S.tp.p.toLocaleString('de-DE')} Punkte</p><p class="sv">${TPR.t}</p><button data-a="close" class="go">Weiterspielen</button><button data-a="snd">Ton: ${SND.on?'an':'aus'}</button><button data-a="mus">Musik: ${SND.musOn?'an':'aus'}</button><button data-a="tagheim">Später weiterspielen</button><button data-a="tagaus">Prüfung beenden</button></div>`;
 function tagUI(k){if(k==='tag'){UI.close();tagFenster()}else if(k==='tagaus'){UI.close();tpEnde('selbst beendet')}else if(k==='tagheim'){SAVE.now(S);UI.close();tagHeim()}}
 const tagChip=()=>S.tp?`<i class="y">${S.tp.p.toLocaleString('de-DE')} Punkte</i>`:'';
-function tagKnopf(){const b=document.createElement('button');b.id='tgb';b.textContent='Tagesprüfung';b.onclick=()=>tagFenster();$('nw').after(b)}
+// Hier hängen sich die Knöpfe des Startbildschirms ein (Server). Die Tagesprüfung hat keinen eigenen Knopf mehr
+function tagKnopf(){}

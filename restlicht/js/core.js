@@ -270,7 +270,7 @@ const MOB={
   whirsch:{n:'Weißer Hirsch',hp:36,dmg:0,sp:82,r:5,see:112,prey:1,fo:4,dr:[['wfell',1,1,1],['fleisch',1,3,5],['leder',1,2,3]]},
   hirsch:{n:'Hirsch',hp:20,dmg:0,sp:72,r:5,see:78,prey:1,fo:4,dr:[['fleisch',1,3,4],['leder',1,2,3]]},
   spinne:{n:'Verwilderter Hund',hp:34,dmg:10,sp:62,r:5,atk:1.1,see:120,beast:1,fo:4,dr:[['stoff',.6,1,3],['kohle',.2,1,2]]},
-  brutm:{n:'Alte Bärin',hp:1150,dmg:27,sp:40,r:11,atk:1.25,see:150,beast:1,hv:1,fo:5,dr:[['kristall',1,2,4],['gold',1,4,8]]},
+  brutm:{n:'Alte Bärin',hp:640,dmg:27,sp:40,r:11,atk:1.25,see:150,beast:1,hv:1,fo:5,dr:[['kristall',1,2,4],['gold',1,4,8]]},
   huhn:{n:'Huhn',hp:5,dmg:0,sp:44,r:3,see:26,prey:1,beast:1,fo:3,dr:[['fleisch',1,1,1]]},
   hase:{n:'Hase',hp:6,dmg:0,sp:66,r:3,see:46,prey:1,fo:3,dr:[['fleisch',1,1,2],['leder',1,1,2]]},
   pluend:{n:'Plünderer',hp:58,dmg:13,sp:46,r:5,atk:1,see:130,mensch:1,dr:[['stoff',.5,1,3],['dose',.35,1,1],['schrott',.4,2,4],['verband',.25,1,1]]},
@@ -283,16 +283,16 @@ const MOB={
   glutling:{n:'Glutling',hp:46,dmg:14,sp:58,r:5,atk:.9,see:130,dr:[['pulver',.6,1,3],['obsidian',.3,1,1]]},
   robbe:{n:'Robbe',hp:26,dmg:0,sp:34,r:5,see:55,prey:1,fo:4,dr:[['fell',1,2,3],['fleisch',1,1,2]]},
   hai:{n:'Hai',hp:85,dmg:16,sp:0,r:9,see:0,sea:1,beast:1,fo:4,dr:[['fleisch',1,3,5],['leder',1,2,4]]},
-  fuerst:{n:'Der Brandmeister',hp:1700,dmg:30,sp:34,r:12,atk:1.7,see:900,hv:1,big:1,fo:7,dr:[]},
-  boss:{n:'Der Wärter',hp:950,dmg:24,sp:34,r:12,atk:1.6,see:400,hv:1,big:1,fo:5,dr:[]},
+  fuerst:{n:'Der Brandmeister',hp:760,dmg:30,sp:34,r:12,atk:1.7,see:900,hv:1,big:1,fo:7,dr:[]},
+  boss:{n:'Der Wärter',hp:560,dmg:24,sp:34,r:12,atk:1.6,see:400,hv:1,big:1,fo:5,dr:[]},
 };
 ob('bag',{n:'Dein Rucksack',box:'grave',flat:0,lt:[30,'#ffd98a']});
-ob('wall3',{n:'Stahlwand',so:1,wall:1,hp:3200,bd:{metall:5,stein:4},st:1,d:'Hält selbst Brecher lange auf.'});
+ob('wall3',{n:'Stahlwand',so:1,wall:1,hp:3200,bd:{metall:5,stein:4},st:1,d:'Hält Werkzeug und Kugeln lange stand.'});
 ob('turret',{n:'Geschützturm',so:1,inn:3,hp:220,bd:{schrott:24,holz:10,pulver:4},st:1,box:'own',tur:1,d:'Lege Kugeln hinein. Schießt von selbst, auch über deine Wände.'});
 ob('drop',{n:'Abwurf',so:1,inn:1,box:'air',lt:[60,'#ff6a4a'],pulse:1});
 ob('stair',{n:'Treppe',so:1,inn:1,hp:700,bd:{holz:16},st:1,use:'up',d:'Führt eine Etage höher. Decken setzt du selbst, bis zu drei Stockwerke.'});
 ob('stairo',{n:'Treppe nach unten',so:1,inn:2,hp:700,st:1,use:'down'});
-ob('bed2',{n:'Bett',so:1,inn:2,hp:140,bd:{holz:16,stoff:12,leder:2},st:1,use:'bed',d:'Überspringt die ganze Nacht, wenn dein Haus rundum zu ist. Nicht beim Blutmond.'});
+ob('bed2',{n:'Bett',so:1,inn:2,hp:140,bd:{holz:16,stoff:12,leder:2},st:1,use:'bed',d:'Überspringt die ganze Nacht, wenn dein Haus rundum zu ist. '});
 // Meer und Inseln
 ob('floss',{n:'Floß',bd:{holz:36,stoff:8,schrott:4},d:'Für die Küste. Damit segelst du zu neuen Inseln. Treibgut sammelst du unterwegs ein.'});
 ob('ruder',{n:'Ruder',so:1,inn:4,use:'ruder'});

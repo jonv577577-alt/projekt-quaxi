@@ -23,7 +23,7 @@ const r=await p.evaluate(()=>{const o=[],ok=(t,v,x='')=>o.push((v?'ok   ':'FEHL 
  // Bett
  for(let y=-2;y<3;y++)for(let x=-3;x<4;x++)Z.o[idx(cx+x,cy+y)]=0;for(let y=-2;y<3;y++)for(let x=-3;x<4;x++)if(Math.abs(x)===3||Math.abs(y)===2)setObj(idx(cx+x,cy+y),x===0&&y===2?'door':'wall1');
  const bd=idx(cx,cy);setObj(bd,'bed2');P.x=cx*16+8;P.y=(cy+1)*16+8;E=[];P.bed=bd;P.bedz=0;S.t=2.85;nachtschlaf();ok('Bett überspringt Nacht',S.t>3.2&&S.t<3.26,S.t);
- S.t=2.85;weg(idx(cx-3,cy));nachtschlaf();ok('Offenes Haus: kein Schlaf',S.t===2.85);setObj(idx(cx-3,cy),'wall1');S.t=5.85;nachtschlaf();ok('Blutmond: kein Schlaf',S.t===5.85);
+ S.t=2.85;weg(idx(cx-3,cy));nachtschlaf();ok('Offenes Haus: kein Schlaf',S.t===2.85);setObj(idx(cx-3,cy),'wall1');S.t=5.85;nachtschlaf();ok('fünfte Nacht: Schlaf wie sonst',S.t>5.85);
  ok('Wiederbelebung am Bett',(respawnState(),hyp(P.x-(cx*16+8),P.y-(cy*16+8))<30));
  // Abreißen über den Baumodus
  S.t=1.4;P.x=(cx-1)*16+8;P.y=cy*16+8;const h0=P.inv.reduce((t,q)=>t+(q&&q.i==='holz'?q.q:0),0);setObj(idx(cx-2,cy),'wall1');build={id:'x'};let g=null;for(const an of[Math.PI,0,1.57,-1.57]){P.ang=an;g=ghost();if(g&&g.ok)break}ok('Abreißen erlaubt',g&&g.ok);build=null;

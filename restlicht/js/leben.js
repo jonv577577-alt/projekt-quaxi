@@ -22,9 +22,12 @@ function koerper(dt){kT+=dt;if(P.blut>0){P.blut-=dt;P.hp-=.75*dt;if(Math.random(
 // ---------- Fähigkeiten ----------
 const FAE={kraft:['Kraft','8 % mehr Schaden'],zaeh:['Zäh','5 % weniger Schaden'],lauf:['Ausdauer','4 % schneller'],samm:['Sammler','15 % mehr Rohstoffe'],magen:['Genügsam','10 % weniger Hunger und Durst']};
 const fae=k=>(S.sk&&S.sk[k])||0,xpNoetig=()=>30+(S.stufe||0)*30;
-function xp(n){if(S.tp)return;n=Math.max(1,Math.round(n*weltMod().xp));if(ausK())n=Math.ceil(n*1.25);if(anh('xp'))n=Math.ceil(n*1.2);if(mahl('xp'))n=Math.ceil(n*(1+.25*mahl('xp')));S.xp=(S.xp||0)+n;while(S.xp>=xpNoetig()&&(S.stufe||0)<25){S.xp-=xpNoetig();S.stufe=(S.stufe||0)+1;S.pkt=(S.pkt||0)+1;SND.fx('quest');UI.big('Stufe '+S.stufe,TALENT[S.stufe]?'Ein Talent wartet im Rucksack':'Im Rucksack wartet ein Fähigkeitspunkt');UI.dirty=1}}
+// Es gibt keine Erfahrungspunkte und Stufen mehr. Voran bringt nur, was man besitzt und an der Werkbank gelernt hat.
+// Früher gelernte Fähigkeiten wirken weiter, offene Punkte werden einmal zu Schrott.
+function xp(){}
+function pktUm(){if(!S||S.tp||!(S.pkt>0)||dead)return;const n=S.pkt*40;S.pkt=0;const r=n-addOnly('schrott',n);if(r>0)drop('schrott',r,P.x,P.y+8);UI.toast('Belohnung: '+n+' Schrott');UI.dirty=1;SAVE.now(S)}
 function lerne(k){if(!(S.pkt>0)||!FAE[k]||fae(k)>=5)return;S.pkt--;(S.sk=S.sk||{})[k]=fae(k)+1;SND.fx('quest');SAVE.now(S)}
-function faeHTML(){const m=xpNoetig();return`${talOffen()?talHTML():''}<h3>Stufe ${S.stufe||0}${S.pkt>0?` · ${S.pkt} ${S.pkt>1?'Punkte':'Punkt'} frei`:''}</h3><div class="bar x"><u style="width:${Math.min(100,(S.xp||0)/m*100)}%"></u></div><div class="fae">${Object.entries(FAE).map(([k,[n,t]])=>`<button data-a="fae:${k}" ${S.pkt>0&&fae(k)<5?'':'disabled'}><b>${n}</b><span class="pkt5" aria-label="${fae(k)} von 5">${[1,2,3,4,5].map(q=>`<i${q<=fae(k)?' class="an"':''}></i>`).join('')}</span><small>${t}</small></button>`).join('')}</div>${talOffen()?'':talHTML()}`}
+const faeHTML=()=>'';
 
 // ---------- Wand vor mir verstärken ----------
 const HOEHER={wall1:'wall2',wall2:'wall3'};

@@ -2,7 +2,7 @@
 'use strict';
 const TALENT={5:[['Leichtfuß','Infizierte bemerken dich erst viel später'],['Wendig','Eine Rolle kostet nur noch halb so viel Ausdauer']],10:[['Handwerker','Reparieren kostet nur die Hälfte'],['Spürnase','In jeder dritten Kiste liegt ein Fund mehr']],15:[['Adlerauge','Schusswaffen und Bögen machen 15 % mehr Schaden'],['Raufbold','Nahkampf macht 15 % mehr Schaden']],20:[['Zweiter Atem','Einmal am Tag überlebst du einen tödlichen Treffer'],['Feldarzt','Heilmittel wirken anderthalbmal so stark']],25:[['Nachtmensch','Nachts bist du 10 % schneller und schlägst 10 % härter zu'],['Baumeister','An deinen Bauten machen Gegner ein Viertel weniger Schaden']]};
 const TLST=Object.keys(TALENT).map(Number),tal=(s,w)=>!!S&&!S.tp&&!!S.tal&&S.tal[s]===w;
-const talOffen=()=>S.tp?0:TLST.filter(s=>(S.stufe||0)>=s&&(S.tal||{})[s]==null).length;
+const talOffen=()=>0;
 function talWahl(v){const[s,w]=v.split('.').map(Number);if(!TALENT[s]||!TALENT[s][w]||(S.stufe||0)<s||(S.tal||{})[s]!=null)return;(S.tal=S.tal||{})[s]=w;SND.fx('quest');flash=.15;UI.toast('Talent: '+TALENT[s][w][0]);UI.dirty=1;SAVE.now(S)}
 function talHTML(){if(S.tp)return'';const st=S.stufe||0,o=TLST.filter(s=>st>=s&&(S.tal||{})[s]==null),h=TLST.filter(s=>(S.tal||{})[s]!=null),n=TLST.find(s=>s>st);let r='<h3>Talente</h3>';for(const s of o)r+=`<p class="talw">Stufe ${s}: Wähle eins. Die Wahl gilt für immer.</p><div class="tal">${TALENT[s].map(([a,b],k)=>`<button data-a="tal:${s}.${k}"><b>${a}</b><small>${b}</small></button>`).join('')}</div>`;
   for(const s of h){const[a,b]=TALENT[s][S.tal[s]];r+=`<p class="talh"><b>${a}</b> ${b}</p>`}if(n)r+=`<p class="dim">Nächstes Talent mit Stufe ${n}: ${TALENT[n][0][0]} oder ${TALENT[n][1][0]}</p>`;return r}

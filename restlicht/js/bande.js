@@ -45,7 +45,7 @@ function bandeRaub(g){const b=S.bd;if(bandAn()&&g.length&&b.m>0&&b.m<b.x){b.m++;
 function bandeTot(e){const b=S.bd;if(!b)return;if(e.m.mensch&&bandSieg(3)&&(e.raz||e.fst||e.lag))drop('schrott',4,e.x,e.y);if(!e.bdc)return;
   const a=bandArt(),n=b.n,neu=!bandSieg(n%4);if(neu)b.s.push(n%4);b.hq=0;b.m=-1;b.p=dayNo()+3;S.razN=Math.max(S.razN||0,dayNo()+3);if(S.razN%5===0)S.razN++;S.st.bande=(S.st.bande||0)+1;S.pkt=(S.pkt||0)+2;S.raz=null;
   for(const[i,q]of[['gold',6+Math.min(8,n*2)],['leg',4+Math.min(8,n)],['teile',6],['metall',20]])drop(i,q,e.x,e.y);xp(120+n*30);shake=10;SND.fx('quest');
-  UI.big('Die '+a.n+' sind zerschlagen','„'+a.c+'“ ist besiegt. Drei Tage Ruhe und 2 Fähigkeitspunkte');if(neu)UI.big('Neuer Vorteil: '+a.v,a.vt);UI.dirty=1;quest();SAVE.now(S)}
+  UI.big('Die '+a.n+' sind zerschlagen','„'+a.c+'“ ist besiegt. Drei Tage Ruhe und 80 Schrott');if(neu)UI.big('Neuer Vorteil: '+a.v,a.vt);UI.dirty=1;quest();SAVE.now(S)}
 // ---------- Fenster ----------
 const bandPreis=()=>({schrott:30+Math.min(6,S.bd.n)*12+(S.bd.x-Math.max(0,S.bd.m))*2,gold:2+Math.min(6,S.bd.n)});
 const bandHat=()=>Object.entries(bandPreis()).every(([k,n])=>cnt(k)>=n);

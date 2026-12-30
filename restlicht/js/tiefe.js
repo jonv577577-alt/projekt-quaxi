@@ -2,9 +2,9 @@
 // S.tie = aktuelle Ebene, wenn man nicht darin steht. S.tf={m: tiefste erreichte Ebene, r:{Rune:Anzahl}, a:[Auswahl], f:{gefundene Einzelstücke}}
 // Zone: tf=Ebene, za=Aufgabe, tor=Feld des Tors, auf=1 offen, rs=aktive Steine, hz=Restzeit beim Aushalten
 'use strict';
-const TART=[{n:'Der Südstollen',g:'GRUFT',w:'twand1',l:'tfack1',f:'#e8d9b0',am:[52,58,92],m:['schlurf','kumpel','kumpel','splitter','heuler']},
- {n:'Der nasse Stollen',g:'MOOS',w:'twand2',l:'tfack2',f:'#cfe0b0',am:[44,66,58],m:['spinne','kumpel','speier','spinne','blaeh']},
- {n:'Der Kesselraum',g:'GLUT',w:'twand3',l:'tfack3',f:'#ff9a42',am:[84,54,56],m:['zarbeiter','kumpel','schild','splitter','zarbeiter']}];
+const TART=[{n:'Der Südstollen',g:'GRUFT',w:'twand1',l:'tfack1',f:'#e8d9b0',am:[52,58,92],m:['schlurf','kumpel','kumpel','splitter','renner']},
+ {n:'Der nasse Stollen',g:'MOOS',w:'twand2',l:'tfack2',f:'#cfe0b0',am:[44,66,58],m:['spinne','kumpel','renner','spinne','zarbeiter']},
+ {n:'Der Kesselraum',g:'GLUT',w:'twand3',l:'tfack3',f:'#ff9a42',am:[84,54,56],m:['zarbeiter','kumpel','zpolizist','splitter','zarbeiter']}];
 const tArt=n=>TART[((n-1)/5|0)%3];
 const RUNEN={kraft:['Kraft','12 % mehr Schaden'],haut:['Dicke Haut','8 % weniger Schaden'],lauf:['Leichte Füße','6 % schneller laufen'],blut:['Zähigkeit','Jeder besiegte Gegner heilt 4 Leben'],hast:['Schnelle Hand','10 % schneller angreifen'],funke:['Funkenschlag','Besiegte Gegner explodieren und treffen andere'],licht:['Helle Lampe','Du siehst weiter'],glueck:['Glück','Mehr Gold in jeder Truhe']};
 const TZIEL={runen:['Drei Schaltkästen einschalten','Der Lärm lockt jedes Mal Gegner an'],jagd:['Den Obersteiger besiegen','Er trägt den Schlüssel zum Tor'],halt:['Die Glocke läuten','Halte danach 25 Sekunden durch'],hueter:['Den Grubenwart besiegen','Er bewacht das Tor und einen Schatz']};
@@ -91,7 +91,7 @@ LOOT.tschatz=[2,3,[['titan',3,6,3],['teile',3,6,3],['metall',10,18,3],['kugel',1
 Object.assign(MOB,{kumpel:{n:'Verschütteter',hp:54,dmg:13,sp:33,r:5,atk:1.1,see:118,dr:[['kohle',.35,1,3],['schrott',.3,1,3],['verband',.08,1,1]]},
  steiger:{n:'Obersteiger',hp:270,dmg:19,sp:37,r:7,atk:1.35,see:170,hv:1,dr:[['gold',1,2,4],['metall',1,4,8],['medkit',.6,1,1]]},
  splitter:{n:'Ratte',hp:26,dmg:9,sp:76,r:4,atk:1,see:128,beast:1,fo:4,dr:[['kristall',.12,1,1]]},
- hueter:{n:'Der Grubenwart',wer:'der Grubenwart',hp:1500,dmg:22,sp:33,r:12,atk:1.6,see:400,hv:1,big:1,fo:5,dr:[]}});
+ hueter:{n:'Der Grubenwart',wer:'der Grubenwart',hp:720,dmg:22,sp:33,r:12,atk:1.6,see:400,hv:1,big:1,fo:5,dr:[]}});
 Object.assign(I,{tklinge:{n:'Runenklinge',r:3,k:'wep',dmg:52,cd:.36,rg:29,kb:90,leech:1,light:1,d:'Aus dem Schlund. Lange Klinge, jeder Treffer heilt dich ein wenig.'},
  tkrone:{n:'Krone der Tiefe',r:3,k:'kl',sl:'kopf',df:.15,warm:.1,licht:1,pal:{helm:'#e0b23c',helm2:'#9a6f1c',helm3:'#ffe08a',visor:'#7fe0ff'},d:'Kopf. 15 % weniger Schaden, und ihr Kristall leuchtet dir den Weg.'},
  tpanz:{n:'Runenpanzer',r:3,k:'arm',df:.62,look:13,d:'62 % weniger Schaden. Die Runen darin glimmen noch.'}});

@@ -4,7 +4,7 @@
 Object.assign(I,{
  zahn:{n:'Wolfszahn',m:20,r:1,k:'mat',d:'Trophäe vom Wolf. Für einen Anhänger.'},
  kralle:{n:'Bärenkralle',m:20,r:2,k:'mat',d:'Trophäe vom Bären. Für einen Anhänger.'},
- perlk:{n:'Perlenkette',r:2,k:'kl',sl:'hals',anh:'xp',fb:'#f4f0fa',d:'Hals. 20 % mehr Erfahrung.'},
+ perlk:{n:'Perlenkette',r:2,k:'kl',sl:'hals',anh:'xp',fb:'#f4f0fa',d:'Hals. 10 % mehr Rohstoffe.'},
  wolfk:{n:'Wolfszahnkette',r:1,k:'kl',sl:'hals',anh:'kraft',fb:'#f0e6d0',d:'Hals. 10 % mehr Schaden.'},
  baerk:{n:'Bärenkralle am Band',r:2,k:'kl',sl:'hals',anh:'zaeh',fb:'#c9a078',d:'Hals. 8 % weniger Schaden.'},
  goldk:{n:'Goldene Münze',r:2,k:'kl',sl:'hals',anh:'samm',fb:'#ffcf5a',d:'Hals. 20 % mehr Rohstoffe beim Abbauen und Sammeln.'},

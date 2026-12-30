@@ -18,16 +18,16 @@ function weltTakt(dt){
   if(METE&&draus){const m=METE;m.t+=dt;if(m.t<1.5){LTS.push({x:P.x,y:P.y,r:230,l:.05,c:'#9fd8ff'})}else{METE=null;meteorEin(m)}}
   if((weT-=dt)>0)return;weT=.6;if(!draus)return;const w=WE(),d=dayNo(),n=nightNo(),f=frac();
   // Meteorit: alle vier Nächte
-  if(!w.m&&!METE&&n>=3&&n%4===3&&f>.8&&f<.93&&w.mN!==n&&!blood()&&!UI.p){w.mN=n;const i=meteorPlatz();if(i>=0){METE={i,t:0,s:Math.random()<.5?1:-1};SND.fx('plane');SND.fx('thunder')}}
+  if(0&&!w.m&&!METE&&n>=3&&n%4===3&&f>.8&&f<.93&&w.mN!==n&&!blood()&&!UI.p){w.mN=n;const i=meteorPlatz();if(i>=0){METE={i,t:0,s:Math.random()<.5?1:-1};SND.fx('plane');SND.fx('thunder')}}
   if(w.m){const x=w.m.i%S.over.w*T+8,y=(w.m.i/S.over.w|0)*T+8,q=hyp(x-P.x,y-P.y);
     if(Z.o[w.m.i]!==OID.meteor){Z.gone=Z.gone.filter(g=>g[0]!==w.m.i);w.m=null;S.st.meteor=(S.st.meteor||0)+1;xp(40);quest()}
-    else if(q<210&&!w.m.g){w.m.g=1;for(let k=0;k<3+Math.min(3,d>>2);k++){const a=k*1.7+1,X=x+Math.cos(a)*34,Y=y+Math.sin(a)*28;if(!boxHit(X,Y,6)&&!nass(idx(tx(X),tx(Y))))spawn(k%3===2?'renner':'schlurf',X,Y)}}
+    else if(q<210&&!w.m.g){w.m.g=1;if(isNight())for(let k=0;k<2;k++){const a=k*1.7+1,X=x+Math.cos(a)*34,Y=y+Math.sin(a)*28;if(!boxHit(X,Y,6)&&!nass(idx(tx(X),tx(Y))))spawn(k%3===2?'renner':'schlurf',X,Y).nz=1}}
     else if(S.t>w.m.t+2&&q>330){setObj(w.m.i,0);w.m=null}
     else if(q<260)for(let k=0;k<3;k++)FX.push({x:x+Math.random()*16-8,y:y-6,vx:Math.random()*8-4,vy:-20,c:['#9fd8ff','#e2fbff','#55525a'][k],l:1.2,z:2,sm:k===2?1:0})}
   // Polarlicht
   if(nordl()&&f>.8&&w.pN!==n){w.pN=n;UI.big('Polarlicht','Heute Nacht sind viel weniger Infizierte unterwegs')}
   // Wandernde Horde am Tag
-  if(d>=4&&d%6===4&&f>.36&&f<.6&&w.hD!==d&&!UI.p&&!S.raz&&!E.some(e=>!e.m.prey)){w.hD=d;horde(d)}
+  if(0&&d>=4&&d%6===4&&f>.36&&f<.6&&w.hD!==d&&!UI.p&&!S.raz&&!E.some(e=>!e.m.prey)){w.hD=d;horde(d)}
   if(w.ho&&!E.some(e=>e.hz))w.ho=null;
   // Weißer Hirsch
   if(d>=5&&d%4===1&&f>.4&&f<.68&&w.wD!==d&&!UI.p){for(let t=0;t<40;t++){const a=Math.random()*TAU,x=P.x+Math.cos(a)*200,y=P.y+Math.sin(a)*190;if(!inZ(tx(x),tx(y))||boxHit(x,y,6)||![G.GRASS,G.FOREST].includes(Z.g[idx(tx(x),tx(y))]))continue;w.wD=d;spawn('whirsch',x,y);UI.big('Ein weißer Hirsch','Er ist scheu und sehr selten. Auf der Karte weiß markiert');break}}}

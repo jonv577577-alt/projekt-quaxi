@@ -5,7 +5,7 @@
 const STUFE=[
  {n:'Ruhig',t:'Schwächere Gegner, weniger Hunger. Gut zum Bauen.',hp:.75,dm:.6,hu:.65,xp:.9,c:'#8fd6a0'},
  {n:'Normal',t:'So ist das Spiel gedacht.',hp:1,dm:1,hu:1,xp:1,c:'#ffe3ad'},
- {n:'Hart',t:'Zähere Gegner, mehr Hunger, mehr Erfahrung.',hp:1.22,dm:1.25,hu:1.25,xp:1.25,c:'#ff9f5a'},
+ {n:'Hart',t:'Zähere Gegner, mehr Hunger.',hp:1.22,dm:1.25,hu:1.25,xp:1.25,c:'#ff9f5a'},
  {n:'Letztes Licht',t:'Wie Hart, aber du hast nur ein Leben. Stirbst du, zählt dein Rekord und die Welt geht auf „Hart“ weiter.',hp:1.22,dm:1.25,hu:1.25,xp:1.4,c:'#ff6a5a'}];
 const weltMod=()=>STUFE[S&&S.mod?S.mod.s:1]||STUFE[1];
 const NAME1=['Krähen','Nebel','Salz','Sturm','Asche','Moos','Raben','Silber','Kiefern','Donner','Fuchs','Glut','Wolfs','Dornen','Treib','Mond'],NAME2=['bucht','fels','horn','riff','sand','hafen','holm','kap','grund','ufer','heide','wacht'];
@@ -19,7 +19,7 @@ const ERBE=[
  {n:'Werkzeugtasche',k:1,l:[['axt',1],['hacke',1],['stoff',6]],t:'Steinaxt, Steinhacke und Stoff.'},
  {n:'Vorratskiste',k:3,l:[['dose',6],['wasser',5],['verband',5],['medkit',1]],t:'Essen, Wasser und Verbände für die ersten Tage.'},
  {n:'Alte Pistole',k:5,l:[['pistole',1],['kugel',30],['weste',1]],t:'Rohrpistole, 30 Kugeln und eine Stoffweste.'},
- {n:'Erfahrung',k:7,pkt:4,l:[],t:'Du startest mit vier Fähigkeitspunkten.'},
+ {n:'Startgeld',k:7,l:[['schrott',90],['metall',8]],t:'90 Schrott und Metall für die ersten Baupläne.'},
  {n:'Baupläne',k:9,bp:1,l:[['schrott',40]],t:'Alle Baupläne, die du schon einmal erforscht hast, und 40 Schrott.'}];
 function erbe(){let e=null;try{e=JSON.parse(localStorage.getItem(LK+'erbe'))}catch{}return Object.assign({k:0,rek:0,bp:{}},e)}
 function erbeMerken(){if(!S||S.tp)return;const e=erbe(),v=JSON.stringify(e);e.k=Math.max(e.k,S.kap||0);Object.assign(e.bp,S.bp||{});if(S.mod&&S.mod.s===3)e.rek=Math.max(e.rek,dayNo());const n=JSON.stringify(e);if(n!==v)try{localStorage.setItem(LK+'erbe',n)}catch{}}

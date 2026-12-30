@@ -19,8 +19,8 @@ const FISA={
  papagei:{n:'Papageifisch',o:['palme'],g:[25,70],w:6,c:['#1f7a8a','#38c0b4','#ffe07a','#f0629a'],f:4,h:'Rund um die Palmeninsel.'},
  saibling:{n:'Eissaibling',o:['frost'],g:[30,85],w:7,c:['#4a7a9a','#8ac4dc','#ecfaff','#e88a7a'],f:0,p:1,h:'Im eiskalten Wasser am Frostkap.'},
  glutf:{n:'Glutflosser',o:['vulkan'],g:[30,100],w:4,c:['#3a1a18','#a83a1e','#ffb24a','#ff7a2e'],f:4,p:1,s:1,h:'Wo Lava das Meer am Aschehorn wärmt.'},
- blutf:{n:'Blutflosser',o:['see','kueste','meer'],z:'b',g:[60,180],w:6,c:['#3a0c14','#8f1a26','#ff6a5a','#c8242e'],f:1,s:1,h:'Beißt nur in der Nacht des Blutmonds.'}};
-const FISK=Object.keys(FISA),FBL=[[4,'40 Schrott und 6 Elektroteile',()=>{fbGib('schrott',40);fbGib('teile',6)}],[8,'die Meisterangel',()=>fbGib('gangel',1)],[12,'2 Perlen und 1 Fähigkeitspunkt',()=>{fbGib('perle',2);S.pkt=(S.pkt||0)+1}],[16,'12 Gold und 2 Fähigkeitspunkte',()=>{fbGib('gold',12);S.pkt=(S.pkt||0)+2}]];
+ blutf:{n:'Rotflosse',o:['see','kueste','meer'],z:'n',g:[60,180],w:.7,c:['#3a0c14','#8f1a26','#ff6a5a','#c8242e'],f:1,s:1,h:'Beißt nur nachts und sehr selten.'}};
+const FISK=Object.keys(FISA),FBL=[[4,'40 Schrott und 6 Elektroteile',()=>{fbGib('schrott',40);fbGib('teile',6)}],[8,'die Meisterangel',()=>fbGib('gangel',1)],[12,'3 Perlen',()=>{fbGib('perle',3)}],[16,'12 Gold und 80 Schrott',()=>{fbGib('gold',12);S.pkt=(S.pkt||0)+2}]];
 const fbGib=(i,q)=>drop(i,q,P.x,P.y+4),fbN=()=>Object.keys(S.fb||{}).filter(k=>FISA[k]).length,cmT=n=>n>=100?(n/100).toFixed(2).replace('.',',')+' m':n+' cm';
 function gewaesser(i){if(!S.wo)return salzig(i)?'kueste':'see';const x=i%S.over.w,y=i/S.over.w|0,q=S.over.poi.find(q=>['palme','frost','vulkan'].includes(q.k)&&hyp(q.x-x,q.y-y)<q.r*1.7);return q?q.k:'meer'}
 const fisZeit=z=>!z||(z==='t'?!isNight():z==='n'?isNight():z==='b'?isNight()&&blood():true);

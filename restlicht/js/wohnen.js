@@ -10,7 +10,7 @@ function gemMessen(){if(S.in||faehrt()||sail()||!dach())return[0,[]];const W=Z.w
 let gmT=0,gmS=0;
 function wohnTakt(dt){if((gmT-=dt)<=0){gmT=.8;const[n]=gemMessen();P.gem=n;if(n>(S.st.gem||0)){S.st.gem=n;const s=gemStufe();if(s>(S.st.gemS||0)){S.st.gemS=s;UI.big(GEMN[s],['','Hier heilst du schneller und wirst langsamer hungrig','Schlaf im Bett, dann bist du am Morgen ausgeruht','Schöner kann man hier nicht wohnen'][s]);SND.fx('quest');xp(15*s)}quest()}
     if(S.rad){const z=S.rad.w===(S.wo||0)?zone(S.rad.z):null;if(z&&O[z.o[S.rad.i]]?.id!=='radio')S.rad=null}}}
-const ausschlafen=()=>{if((P.gem||0)>=8){P.aus=S.t+.55;say('Du bist ausgeruht: mehr Erfahrung und Ausdauer')}};
+const ausschlafen=()=>{if((P.gem||0)>=8){P.aus=S.t+.55;say('Du bist ausgeruht: mehr Ausdauer')}};
 const RADIO=['post','meer','tag','klinik'],RADN=['Tanzmusik','Seemannslied','Morgenlied','Spieluhr'];
 function radioTun(i){const an=S.rad&&S.rad.i===i&&S.rad.z===S.fz&&S.rad.w===(S.wo||0),m=an?S.rad.m+1:0;SND.fx('ui');if(m>=RADIO.length){S.rad=null;say('Radio aus')}else{S.rad={i,z:S.fz,w:S.wo||0,m};say('♪ '+RADN[m])}SAVE.now(S)}
 const radioLied=()=>{const r=S.rad;return r&&!S.in&&r.w===(S.wo||0)&&hyp(r.i%Z.w*T+8-P.x,(r.i/Z.w|0)*T+8-P.y)<150&&RADIO[r.m]||null};
@@ -19,7 +19,7 @@ const fensterArt=(Q,i)=>{let n=0;for(const d of[1,-1,Q.w,-Q.w]){const k=O[Q.o[i+
 function malWohnen(X,o,x,y,ox,oy,t){const cx=x*16+8-ox,b=y*16+16-oy;
   if(o.id==='kamin')for(let q=0;q<5;q++){const h=5+Math.sin(t*9+q*2.1+x)*2.4-Math.abs(q-2)*1.4;X.fillStyle='#e2562a';X.fillRect(cx-5+q*2|0,b-4-h|0,2,h|0);X.fillStyle='#ffd06a';X.fillRect(cx-5+q*2|0,b-4-h*.5|0,2,h*.5|0)}
   else if(o.id==='kerze'){const h=3+Math.sin(t*8+x)*.8;X.fillStyle='#ffb545';X.fillRect(cx-1|0,b-19-h|0,2,h+1|0);X.fillStyle='#fff0b0';X.fillRect(cx-1|0,b-19,2,1)}
-  else if(o.id==='radio'&&S.rad&&S.rad.i===y*Z.w+x&&S.rad.z===S.fz&&Math.random()<.03)TX.push({x:x*16+8+Math.random()*8-4,y:y*16-2,t:'♪',c:'#ffe08a',l:1})}
+  else if(o.id==='radio'&&S.rad&&S.rad.i===y*Z.w+x&&S.rad.z===S.fz&&!EGO.on&&Math.random()<.03)TX.push({x:x*16+8+Math.random()*8-4,y:y*16-2,t:'♪',c:'#ffe08a',l:1})}
 // ---------- Bilder ----------
 function wohnBilder(wall,boxs){
   SP.fenster=['wall1','wall2','wall3'].map(w=>{const c=cv(16,SP[w][0].height),y0=SP[w][0].height-26;c.x.drawImage(SP[w][0],0,0);c.x.translate(0,y0);R(c,2,15,12,9,'#4a3220');R(c,3,16,10,7,'#7fb0c4');R(c,3,16,10,2,'#c8e6ee');line(c,5,22,9,17,'#dff4f8');R(c,8,16,1,7,'#4a3220');R(c,3,19,10,1,'#4a3220');R(c,1,24,14,1,'#c08c55');c.x.setTransform(1,0,0,1,0,0);return c});

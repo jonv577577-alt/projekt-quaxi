@@ -2,8 +2,8 @@
 // S.gf={s eingestellt, m höchste offene Stufe, p:[Fortschritt], z:[letzte Zählerstände], w Endstand gesehen} · S.ver={Gegenstand:0..5}
 'use strict';
 const GMAX=10,VMAX=5,VKOST=[[1,6,0],[2,10,0],[3,14,3],[5,20,6],[8,30,10]],VFA=['','#cfd3c6','#7fc4e8','#7fc4e8','#d79bf0','#ffb545'];
-const GAUF=[['Besiege den Koloss','kol',1,'Er kommt nur beim Blutmond',''],['Besiege den Wärter','boss',1,'Tief im Bunker','bunker'],['Besiege die alte Bärin','brut',1,'Sie lebt tief in der Mine','stollen'],['Raube eine Festung aus','fest',1,'Achte auf die Karte',''],['Zerstöre einen Spähpanzer','panz',1,'Er fährt am Militärlager','camp'],['Wehre einen Überfall ab','raz',1,'Verteidige deine Basis gegen andere Überlebende',''],['Überstehe einen Blutmond','moon',1,'Er kommt jede fünfte Nacht',''],['Erledige 2 Aufträge','job',2,'Beim Händler','post'],['Plündere einen Abwurf','air',1,'Er landet nach dem Signal','']];
-const gefS=()=>S&&S.gf?S.gf.s:0,gefBereit=()=>!!(S.mast&&S.st.kol);
+const GAUF=[['Knack eine gesicherte Kiste','zk',1,'Ein Hubschrauber wirft sie ab',''],['Besiege den Wärter','boss',1,'Tief im Bunker','bunker'],['Besiege die alte Bärin','brut',1,'Sie lebt tief in der Mine','stollen'],['Raube eine Festung aus','fest',1,'Achte auf die Karte',''],['Zerstöre einen Spähpanzer','panz',1,'Er fährt am Militärlager','camp'],['Wehre einen Überfall ab','raz',1,'Verteidige deine Basis gegen andere Überlebende',''],['Überlebe drei Nächte','dawn',3,'Ein fester Unterschlupf hilft',''],['Erledige 2 Aufträge','job',2,'Beim Händler','post'],['Plündere einen Abwurf','air',1,'Er landet nach dem Signal','']];
+const gefS=()=>S&&S.gf?S.gf.s:0,gefBereit=()=>!!(S.mast&&(S.st.kol||S.st.zk));
 const gefHP=()=>1+.14*gefS(),gefDM=()=>1+.07*gefS();
 // Drei Aufgaben je Stufe: eine Jagd und zwei wechselnde
 const gefAuf=(n=S.gf?S.gf.m:1)=>{const a=(S.seed+n*4)%GAUF.length,b=(a+3+n%3)%GAUF.length;return[['Besiege '+(20+n*5)+' Gegner','kill',20+n*5,'Nachts sind es am meisten',''],GAUF[a],GAUF[b]]};
@@ -17,14 +17,14 @@ function gefTakt(dt){
   if(g.s!==g.m||g.m>GMAX){g.z=null;return}
   const l=gefAuf(),z=l.map(a=>ZA(a[1]));if(g.z)l.forEach((a,k)=>{const d=z[k]-g.z[k];if(d>0&&g.p[k]<a[2]){g.p[k]=Math.min(a[2],g.p[k]+d);UI.dirty=1;if(g.p[k]>=a[2]){UI.done(a[0]);SND.fx('quest')}}});g.z=z;
   if(l.every((a,k)=>g.p[k]>=a[2]))gefFertig()}
-function gefFertig(){const g=S.gf,n=g.m,q=3+n;g.m++;g.p=[0,0,0];g.z=null;S.pkt=(S.pkt||0)+1;for(const[i,k]of[['leg',q],['gold',4+n]]){const r=k-addOnly(i,k);if(r>0)drop(i,r,P.x,P.y+8)}xp(60+n*20);SND.fx('quest');const f=FARB.find(f=>f[3]===n);
-  UI.big('Bedrohung '+n+' bezwungen',q+' Speziallegierung, '+(4+n)+' Gold, 1 Fähigkeitspunkt'+(f?', Jacke „'+f[0]+'“':''));UI.big(n>=GMAX?'Legende der Insel':'Bedrohung '+(n+1)+' ist frei',n>=GMAX?'Schlimmer wird es nicht mehr':'Stell sie am Funkmast ein');quest();SAVE.now(S)}
+function gefFertig(){const g=S.gf,n=g.m,q=3+n;g.m++;g.p=[0,0,0];g.z=null;for(const[i,k]of[['leg',q],['gold',4+n],['schrott',60]]){const r=k-addOnly(i,k);if(r>0)drop(i,r,P.x,P.y+8)}xp(60+n*20);SND.fx('quest');const f=FARB.find(f=>f[3]===n);
+  UI.big('Bedrohung '+n+' bezwungen',q+' Speziallegierung, '+(4+n)+' Gold'+(f?', Jacke „'+f[0]+'“':''));UI.big(n>=GMAX?'Legende der Insel':'Bedrohung '+(n+1)+' ist frei',n>=GMAX?'Schlimmer wird es nicht mehr':'Stell sie am Funkmast ein');quest();SAVE.now(S)}
 // Ziel oben links, wenn alle Kapitel geschafft sind
 function gefZiel(){if(!gefBereit())return null;const g=S.gf;if(!g||(g.s<g.m&&g.m<=GMAX))return['Stell am Funkmast Bedrohung '+(g?g.m:1)+' ein',()=>[0,1],'Stärkere Gegner, bessere Beute. Du kannst jederzeit zurück','mast'];if(g.m>GMAX)return null;const k=gefAuf().findIndex((a,k)=>g.p[k]<a[2]);if(k<0)return null;const a=gefAuf()[k];return[a[0],()=>[g.p[k],a[2]],'Bedrohung '+g.m+'. '+a[3],a[4]||undefined]}
 function gefHTML(){const g=S.gf||{s:0,m:1,p:[0,0,0]};let h=UI.head('Funkmast');
-  if(!gefBereit())return h+'<p>Das Signal steht. Besiege den Koloss, dann kannst du hier einstellen, wie gefährlich die Insel sein soll.</p>';
+  if(!gefBereit())return h+'<p>Das Signal steht. Knack eine gesicherte Kiste, dann kannst du hier einstellen, wie gefährlich die Insel sein soll.</p>';
   h+=`<p class="dim">Dein Signal lockt an, was sich sonst versteckt. Je höher die Bedrohung, desto stärker die Gegner und desto mehr Speziallegierung lassen Anführer und Endgegner fallen.</p>`;
-  if(g.m<=GMAX)h+=`<div class="kapi"><p>${g.s===g.m?'Aufgaben für':'Stell sie ein, dann zählt es:'} Bedrohung ${g.m}</p>${gefAuf(g.m).map((a,k)=>`<p>${g.p[k]>=a[2]?'✓ ':''}${a[0]}${a[2]>1?' '+g.p[k]+'/'+a[2]:''}</p>`).join('')}<div class="cost"><span>${pic('leg','s')}${3+g.m}</span><span>${pic('gold','s')}${4+g.m}</span><span>1 Fähigkeitspunkt</span></div></div>`;
+  if(g.m<=GMAX)h+=`<div class="kapi"><p>${g.s===g.m?'Aufgaben für':'Stell sie ein, dann zählt es:'} Bedrohung ${g.m}</p>${gefAuf(g.m).map((a,k)=>`<p>${g.p[k]>=a[2]?'✓ ':''}${a[0]}${a[2]>1?' '+g.p[k]+'/'+a[2]:''}</p>`).join('')}<div class="cost"><span>${pic('leg','s')}${3+g.m}</span><span>${pic('gold','s')}${4+g.m}</span></div></div>`;
   return h+'<div class="list">'+Array.from({length:Math.min(GMAX,g.m)+1},(_,n)=>n).reverse().map(n=>`<button class="rec erf${n===g.s?' an':''}" data-a="gef:${n}"><i class="fb" style="background:${n?`hsl(${40-n*4} 75% ${56-n*3}%)`:'#5f8f56'};border-color:#1b1a1f"></i><span><b>${n?'Bedrohung '+n:'Ruhige Welt'}</b><small>${n?`Gegner: ${n*14} % mehr Leben, ${n*7} % mehr Schaden. Beute: ${n*30} % mehr Legierung`:'So, wie du die Insel kennst'}${n===g.s?'. Gerade aktiv':n<g.m&&n?'. Geschafft':''}</small></span></button>`).join('')+'</div>'}
 // Anführer: selten, größer im Leben, glühen und lassen immer Legierung fallen
 function gefSpawn(e,src){const s=gefS();if(!s||e.m.prey)return;e.dmg=Math.round(e.dmg*gefDM());if(!src&&!e.m.big&&!e.m.sea&&e.k!=='spzr'&&e.k!=='brutm'&&Math.random()<.03+.009*s){e.el=1;e.hp=e.max=Math.round(e.max*2.3);e.dmg=Math.round(e.dmg*1.25)}}

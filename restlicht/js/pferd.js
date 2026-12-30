@@ -1,7 +1,7 @@
 // Restlicht: Wildnis. Eine Herde Wildpferde zum Zähmen und Reiten, Bären, die erst warnen, und Wildschweine, die anstürmen.
 // S.pf={x,y,v Art,n Name,hp,a Ausdauer,d Blick,r reitet,sat Sattel} · S.pfw=[{v,t Vertrauen}] Rest der Herde · Satteltaschen: Feld 1 der Karte (Meer)
 'use strict';
-const PFA=[{n:'Fuchs',k:'Zäh. Hält am meisten aus.',sp:112,au:1,hp:130,c:['#a4552c','#7c3d1f','#c97a45','#5e2c17','#e8c9a0']},
+const PFA=[{n:'Fuchs',k:'Zäh. Hält am meisten aus.',sp:112,au:1,hp:130,c:['#6e4632','#4f3022','#8a5f45','#241712','#cbb096']},
  {n:'Rappe',k:'Der Schnellste der Herde.',sp:126,au:.9,hp:90,c:['#35323c','#232129','#565264','#17151c','#6f6a80']},
  {n:'Schimmel',k:'Hält den Galopp am längsten durch.',sp:114,au:1.6,hp:100,c:['#d5d8dc','#a9aeb8','#f5f7f9','#8e95a3','#ffffff']},
  {n:'Falbe',k:'Ruhig und in allem gut.',sp:118,au:1.2,hp:110,c:['#c9a468','#a07c46','#e8cb92','#3a2a22','#f3e2ba']}];
@@ -14,9 +14,9 @@ const pfNeu=(v,x,y,q)=>({k:'pferd',v,x,y,d:2,an:0,mv:0,z:0,wt:Math.random()*3,wx
 function wildTakt(dt){if(S.wo||S.in){PW=null;return}S.pfw=S.pfw||PFA.map((_,v)=>({v,t:0}));const h=weide(),hx=h[0]*T+8,hy=h[1]*T+8,d=hyp(P.x-hx,P.y-hy);if(d>520){PW=null;return}
   if(!PW||PWO!==S.over||PW.length!==S.pfw.length){PWO=S.over;PW=S.pfw.map((w,i)=>{const e=pfNeu(w.v,hx+Math.cos(i*1.7)*42,hy+Math.sin(i*1.7)*30,{w});unstick(e,6);return e})}
   if(d<230&&!S.pfS){S.pfS=1;SND.fx('quest');SND.wiehern();UI.big('Wildpferde','Schleich dich langsam an und füttere eins mit Beeren, Mais oder Weizen')}
-  for(const e of PW){e.mv=0;e.kau=Math.max(0,(e.kau||0)-dt);e.scheu=Math.max(0,(e.scheu||0)-dt);const dx=e.x-P.x,dy=e.y-P.y,q=hyp(dx,dy)||1,v=e.w.t;
+  for(const e of PW){e.mv=0;e.kau=Math.max(0,(e.kau||0)-dt);e.scheu=Math.max(0,(e.scheu||0)-dt);if(e.pan>0){e.pan-=dt;e.scheu=Math.max(e.scheu,.3)}const dx=e.x-P.x,dy=e.y-P.y,q=hyp(dx,dy)||1,v=e.w.t;
     const laut=reitet()?0:faehrt()?150:P.sw>0&&P.shot?170:hyp(IN.x,IN.y)>.62?72-v*20:0;if(!e.kau&&(q<laut||E.some(m=>!m.m.prey&&m.hp>0&&m.st==='chase'&&hyp(m.x-e.x,m.y-e.y)<60))){if(!e.scheu&&Math.random()<.4)SND.wiehern(.6);e.scheu=1.3}
-    let vx=0,vy=0,sp=0;if(e.scheu>0&&q<230){const w=Math.sin(S.play*2+e.v)*.4,bx=(hx-e.x)/260,by=(hy-e.y)/260;vx=dx/q-dy/q*w+bx;vy=dy/q+dx/q*w+by;sp=132}else if(!e.kau&&q<50){e.d=P.x>e.x?2:3;e.wt=1;e.wx=e.wy=0}else if(!e.kau){if((e.wt-=dt)<=0){e.wt=2+Math.random()*4;if(Math.random()<.6)e.wx=e.wy=0;else{const a=Math.random()*TAU;e.wx=Math.cos(a)+(hx-e.x)/90;e.wy=Math.sin(a)*.7+(hy-e.y)/90}}vx=e.wx;vy=e.wy;sp=hyp(e.x-hx,e.y-hy)>110?60:20}
+    let vx=0,vy=0,sp=0;if(e.scheu>0&&(q<230||e.pan>0&&q<520)){const w=Math.sin(S.play*2+e.v)*.4,bx=(hx-e.x)/260,by=(hy-e.y)/260;vx=dx/q-dy/q*w+bx;vy=dy/q+dx/q*w+by;sp=e.w.hp<PFA[e.v].hp*.35?70:132}else if(!e.kau&&q<50){e.d=P.x>e.x?2:3;e.wt=1;e.wx=e.wy=0}else if(!e.kau){if((e.wt-=dt)<=0){e.wt=2+Math.random()*4;if(Math.random()<.6)e.wx=e.wy=0;else{const a=Math.random()*TAU;e.wx=Math.cos(a)+(hx-e.x)/90;e.wy=Math.sin(a)*.7+(hy-e.y)/90}}vx=e.wx;vy=e.wy;sp=hyp(e.x-hx,e.y-hy)>110?60:20}
     pfLauf(e,vx,vy,sp,dt)}}
 function pfLauf(e,vx,vy,sp,dt){const l=hyp(vx,vy);if(l<.1||!sp){e.mv=0;return 0}const x=e.x,y=e.y;move(e,vx/l*sp*dt,vy/l*sp*dt,6);const w=hyp(e.x-x,e.y-y);if(w>sp*dt*.2){e.mv=1;e.an+=w*.075;pfBlick(e,vx,vy);if(sp>90&&Math.random()<dt*9)part(e.x+Math.random()*12-6,e.y+3,'#a89a7c',14,.4)}else{e.mv=0;e.wx=-e.wx;e.wy=-e.wy}return w}
 const pfBlick=(e,x,y)=>{if(Math.abs(x)>Math.abs(y)*.75)e.d=x>0?2:3;else e.d=y>0?0:1};
@@ -45,7 +45,7 @@ function sporen(){const f=S.pf;if(f.gal>0)return;const k=34/PFA[f.v].au;if(f.a<k
 // Treffer teilen sich Reiter und Pferd
 function pferdTreffer(d){const f=S.pf;f.hp=Math.max(0,f.hp-d*.7);if(f.hp<=0){f.hp=1;absteigen();P.kx=70;SND.wiehern();UI.big(f.n+' ist verletzt','Es kann dich erst wieder tragen, wenn du es fütterst oder es sich erholt hat')}return d*.6}
 function pferdRuf(){const f=S.pf;if(!f)return;UI.close();if(S.in||S.wo||S.fz)return say('Hier kann es nicht hinkommen');if(f.r)return;SND.tone(1500,.16,{v:.12,to:2100});SND.tone(2100,.3,{v:.12,to:1500,w:.17});f.ruf=9;rufT=0;if(hyp(f.x-P.x,f.y-P.y)>300){let b=null;for(let t=0;t<60;t++){const a=Math.random()*TAU,x=P.x+Math.cos(a)*210,y=P.y+Math.sin(a)*210;if(inZ(tx(x),tx(y))&&!boxHit(x,y,6)&&flowDir({x,y,z:0})){b=[x,y];break}}if(!b)b=[P.x+18,P.y];f.x=b[0];f.y=b[1];unstick(f,6)}say(f.n+' kommt')}
-function pferdTakt(dt){onZ(S.over,()=>wildTakt(dt));const f=S.pf;if(!f)return;f.hp=Math.min(pfMax(f),f.hp+dt*.35);if(f.r){if(!reitet())f.r=0;return}f.a=Math.min(100,f.a+dt*14);f.mv=0;if(S.in||S.wo)return;
+function pferdTakt(dt){onZ(S.over,()=>wildTakt(dt));const f=S.pf;if(!f)return;f.hp=Math.min(pfMax(f),f.hp+dt*.12);if(f.r){if(!reitet())f.r=0;return}if(f.pan>0&&!S.in&&!S.wo&&!S.fz){f.pan-=dt;f.mv=0;onZ(S.over,()=>pfLauf(f,Math.cos(f.pa||0),Math.sin(f.pa||0),f.hp<35?70:125,dt));return}f.a=Math.min(100,f.a+dt*14);f.mv=0;if(S.in||S.wo)return;
   if(f.ruf>0){f.ruf-=dt;const d=hyp(P.x-f.x,P.y-f.y);if(d<24||S.fz){f.ruf=0;return}onZ(S.over,()=>{f.z=0;const q=d>40&&flowDir(f),w=pfLauf(f,q?q.x:P.x-f.x,q?q.y:P.y-f.y,d>60?165:80,dt);if(w<30*dt)rufT+=dt;if(rufT>1.2||f.ruf<=0){f.x=P.x+14;f.y=P.y+4;unstick(f,6);f.ruf=0}});delete f.z}}
 const pferdHTML=()=>{const f=S.pf;if(!f)return'';return`<button class="rec" data-a="pfruf">${pic('sattel','l')}<span><b>${f.n} rufen</b><small>${PFA[f.v].n}, Leben ${Math.round(f.hp/pfMax(f)*100)} %${f.sat?', gesattelt':''}. ${f.r?'Du sitzt gerade im Sattel.':'Kommt auf deinen Pfiff.'}</small></span></button>`};
 const pferdChip=()=>reitet()?`<i class="${S.pf.a<34?'r':'y'}">${S.pf.n} ${Math.round(S.pf.a)} %</i>`:'';

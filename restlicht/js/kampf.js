@@ -32,7 +32,7 @@ function platzen(e){const x=e.x,y=e.y,z=e.z;SND.fx('platz');shake=Math.max(shake
 function panzern(e,d,kx,ky){if(EG[e.k])return endSchaden(e,d);if(e.k==='spzr')return pzSchaden(e,d,kx,ky);if(e.k==='ramme')return rammSchild(e,d,kx,ky);if(e.k!=='schild')return d;if(e.pz==null)e.pz=70;if(e.pz<=0||(!kx&&!ky))return d;e.pz-=EXPL?999:d;if(e.pz<=0){SND.fx('metal');num(e.x,e.y-36,'Rüstung kaputt!','#ffcf5a');burst(e.x,e.y-12,['#a8b1bb','#5d6570'],16,90);return EXPL?d:d*.4}burst(e.x,e.y-12,['#d5dce2','#ffe08a'],4,60);return d*.25}
 const kampfTot=e=>{if(e.k==='blaeh')platzen(e)};
 // Welche Infizierten kommen? Neue Arten erscheinen nach und nach
-function artWahl(k){const d=dayNo(),r=Math.random(),n=q=>E.filter(e=>e.k===q).length;if(d<3||k==='brecher')return k;if(r<.09&&!n('heuler'))return'heuler';if(d>=4&&r<.2&&n('blaeh')<2)return'blaeh';if(d>=5&&r<.31&&n('schild')<2)return'schild';return k}
+const artWahl=k=>k; // Sonderarten (Heuler, Aufgeblähter, Schildträger) gibt es nicht mehr
 // ---------- Bilder ----------
 function kampfFiguren(){makeSet('heuler',{z:1,skin:'#d8d2cc',skin2:'#a59c98',hair:'#e8e4dc',hair3:'#ffffff',eye:'#c04a5a',mouth:'#3a0f14',coat:'#6a4a72',coat2:'#4b3452',coat3:'#8a6694',scarf:'#4b3a3a',belt:'#38253c',pants:'#4a3a50',pants2:'#36293b',boot:'#231a26'},1);
   makeSet('schild',{z:1,skin:'#8fa36f',skin2:'#6c7f52',hair:'#2a2c33',hair3:'#3f434b',eye:'#f3e27a',mouth:'#4b1f1f',coat:'#34445c',coat2:'#243044',coat3:'#4d6280',scarf:'#243044',belt:'#15181f',pants:'#2b3444',pants2:'#1f2632',boot:'#14161c',helm:'#3f5270',helm2:'#2a384e',helm3:'#6f88ac',visor:'#c5dd55',plate:'#4f6484',plate3:'#8fa6c8'},1);

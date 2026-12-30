@@ -16,7 +16,7 @@ const KAP=[
  {n:'Die große Jagd',t:'Jetzt drehst du den Spieß um.',l:[['adren',2],['kugel',40],['titan',4]],z:['Bring Strom','Besiege die alte Bärin','Zerstöre den Spähpanzer','Raube eine Festung','Stelle einen Schutzanzug','Finde das Kraftwerk','Sprenge den Stahltresor','Baue ein Spulengeschütz','Baue 6 Stahlwände','Wehre einen Überfall']},
  {n:'Hinaus aufs Meer',t:'Am Horizont sind andere Inseln zu sehen.',l:[['stoff',15],['metall',15],['jod',3]],z:['Baue ein Floß','Segle aufs','Erreiche die Palmeninsel','Durchsuche das Schiffswrack','Vergrößere dein Floß']},
  {n:'Eis und Feuer',t:'Kühlmittel und Brennerdüse fehlen noch, dann kann der Leuchtturm brennen.',l:[['titan',8],['medkit',3],['gold',6]],z:['Erreiche das Frostkap','Stelle einen Pelzmantel','Hole das Kühlmittel','Stelle eine Titanhacke','Erreiche das Aschehorn','Besiege den Brandmeister','Entzünde den Leuchtturm']},
- {n:'Herr der Insel',t:'Bleibt nur noch, was bei rotem Mond aus dem Nebel kommt.',l:[['karab',1],['granate',5],['gold',10]],z:['Überlebe einen Blutmond','Besiege den Koloss']}];
+ {n:'Herr der Insel',t:'Wer hier noch steht, holt sich, was alle wollen.',l:[['karab',1],['granate',5],['gold',10]],z:['Überlebe zehn Tage','Knack eine gesicherte Kiste']}];
 {const l=[];for(const k of KAP)k.q=k.z.map(a=>{const q=QALLE.find(q=>q[0].startsWith(a));if(q)l.push(q);return q}).filter(Boolean);for(const q of QALLE)if(!l.includes(q)){l.push(q);KAP[KAP.length-1].q.push(q)}Q22.push(...l.filter(q=>Q21.includes(q)));Q23.push(...l.filter(q=>q[0]!==Q23N));Q.splice(0,Q.length,...l)}
 // Neue Kapitel nur hinten anhängen: Dann bleibt jede gespeicherte Zielnummer gültig.
 {const q=[['Finde den alten Kutter',()=>[S.sch&&S.sch.g?1:0,1],'Er liegt am Strand. Die Karte zeigt ihn','kutter'],

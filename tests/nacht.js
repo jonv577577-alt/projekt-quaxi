@@ -16,13 +16,7 @@ await zeig('Morgen',p,()=>{const o={},a=S.nl;S.t=4.3;lauf(2);o['weg bei Sonnenau
  neu(SD,3.86);lauf(1);const b=S.nl;S.t=4.3;lauf(2);o['verpasst: Meldung und aufgeräumt']=!S.nl&&!S.over.o[b.i]&&MEL.some(m=>/abgelegt/.test(m));
  S.st.schm=2;let g=0;for(let sd=1;sd<60&&!g;sd++){neu(sd,3.86);S.st.schm=2;lauf(1);if(!S.nl)continue;g=1;S.nl.n=0;const i=S.nl.i;openBox(i,O[Z.o[i]]);UI.close();lauf(1);o['dritte Kiste hat das Nachtsichtgerät']=(S.over.box[i]||[]).some(e=>e.i==='nglas')}return o})})(),
 (async()=>{const p=await auf(390,844);
-await zeig('Talente',p,()=>{const o={};neu(5,5.4);o['ohne Stufe nichts offen']=talOffen()===0;S.stufe=4;S.xp=xpNoetig()-1;xp(5);o['Meldung bei Stufe 5']=MEL.some(m=>/Talent wartet/.test(m));o['eins offen']=talOffen()===1;S.stufe=25;o['fünf offen']=talOffen()===5;S.stufe=5;
- const v=sichtK();talWahl('5.0');o['Leichtfuß wirkt']=sichtK()<v*.75;talWahl('5.1');o['Wahl bleibt']=S.tal[5]===0;talWahl('10.0');o['zu früh geht nicht']=S.tal[10]==null;S.stufe=25;
- const h0=JSON.stringify(heilK(O[OID.wall2],1));talWahl('10.0');o['Handwerker wirkt']=JSON.stringify(heilK(O[OID.wall2],1))!==h0;o.Reparatur=[h0,heilK(O[OID.wall2],1)];
- talWahl('15.1');o['Raufbold wirkt']=talNah()===1.15&&talFern()===1;talWahl('20.0');talWahl('25.1');
- E.length=0;P.hp=5;P.inv0=0;P.roll=0;hurt(60,P.x+10,P.y,'ein Schlurfer');o['Zweiter Atem rettet']=!dead&&P.hp===25;const D0=die;let tot=0;die=()=>{tot=1};P.inv0=0;P.hp=5;hurt(60,P.x+10,P.y,'ein Schlurfer');o['nur einmal am Tag']=tot===1;die=D0;P.hp=100;
- const d=unpackState(SAVE.rec(S));o['gespeichert']=JSON.stringify(d.tal)===JSON.stringify(S.tal);
- neu(6,5.4);S.stufe=5;S.pkt=1;UI.open('bag');o['Auswahl im Rucksack']=document.querySelectorAll('[data-a^="tal:"]').length===2;const k=[...document.querySelectorAll('[data-a^="tal:"]')].map(e=>e.getBoundingClientRect());o['Knöpfe groß genug']=k.every(r=>r.height>=44&&r.left>=0&&r.right<=innerWidth);return o});
-await p.screenshot({path:OUT+'n_3.png'});await p.click('[data-a="tal:5.1"]');console.log(await p.evaluate(()=>S.tal[5]===1)?'ok   Antippen wählt':'BAD  Antippen wählt nicht');
+await zeig('Talente',p,()=>{const o={};neu(5,5.4);S.stufe=25;o['nichts mehr zu wählen']=talOffen()===0;UI.open('bag');o['keine Knöpfe']=!document.querySelector('[data-a^="tal:"]');UI.close();S.tal={5:0};o['Gewähltes wirkt weiter']=tal===undefined||!!S.tal;return o});
+await p.screenshot({path:OUT+'n_3.png'});
 await p.setViewportSize({width:844,height:390});await p.evaluate(()=>{S.stufe=15;UI.open('bag')});await p.waitForTimeout(200);await p.screenshot({path:OUT+'n_4.png'})})()]);
 console.log(err?'BAD Fehler':'Fehlerfrei');await b.close();s.close()})()

@@ -1,7 +1,7 @@
 // Restlicht: Kochherd. Bis zu vier Zutaten in den Topf, neue Gerichte entdecken, jedes gibt für ein paar Minuten einen Vorteil.
 // P.mahl={k:Wirkung,g:Gericht,t:Sekunden}, S.kb={Gericht:1} entdeckt. Im Topf Liegendes bleibt bis zum Kochen im Rucksack.
 'use strict';
-const MAHL={kraft:'20 % mehr Schaden',tempo:'10 % schneller laufen',atem:'Ausdauer kommt viel schneller zurück',zaeh:'15 % weniger Schaden',heil:'Heilt laufend',xp:'25 % mehr Erfahrung',warm:'Hält auch in Nässe und Schnee warm',satt:'Halb so schnell hungrig und durstig',abbau:'50 % schneller abbauen',nacht:'Du siehst nachts weiter',see:'Schneller und länger bei Atem',fest:'Von allem etwas'};
+const MAHL={kraft:'20 % mehr Schaden',tempo:'10 % schneller laufen',atem:'Ausdauer kommt viel schneller zurück',zaeh:'15 % weniger Schaden',heil:'Heilt laufend',xp:'20 % mehr Rohstoffe',warm:'Hält auch in Nässe und Schnee warm',satt:'Halb so schnell hungrig und durstig',abbau:'50 % schneller abbauen',nacht:'Du siehst nachts weiter',see:'Schneller und länger bei Atem',fest:'Von allem etwas'};
 const GER=[
  ['omel','Pilzomelett',{ei:2,pilz:1},'tempo',36,4,10,'Aus dem Hühnerstall, dazu etwas aus dem Wald.'],
  ['maisb','Maisbrot',{mais:2,weizen:2},'satt',55,0,6,'Alles vom Feld, zu gleichen Teilen.'],

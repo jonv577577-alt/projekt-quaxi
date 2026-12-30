@@ -21,15 +21,15 @@ function pzRein(){const p=pzPoi(),s=S.pz=S.pz||{hp:0};if(s.t!=null&&S.t-s.t>1)s.
     let b=-1;for(const j of F){const d=hyp(j%Z.w*T+8-P.x,(j/Z.w|0)*T+8-P.y)+hash(j,3,S.seed%97)*90;if(d>b){b=d;i=j}}}
   if(i<0)return;const e=spawn('spzr',i%Z.w*T+8,(i/Z.w|0)*T+8);e.F=F;e.pw=[];e.ta=e.ha=Math.random()*TAU;e.nx=2;e.fT=0;if(s.hp>0)e.hp=Math.min(e.max,s.hp);return e}
 function panzerTakt(dt){if(S.wo||S.in||sail())return;const p=pzPoi();if(!p)return;let e=E.find(q=>q.k==='spzr');const s=S.pz;
-  if((pzT-=dt)<=0){pzT=.7;const d=hyp(p.x*T-P.x,p.y*T-P.y);if(!e&&d<560&&d>150&&!dead&&dayNo()>=4&&!(s&&s.tot!=null&&S.t-s.tot<PZN)){if(s&&s.tot!=null)S.pz=null;onZ(S.over,()=>{e=pzRein()})}
+  if((pzT-=dt)<=0){pzT=.7;const d=hyp(p.x*T-P.x,p.y*T-P.y);if(!e&&!(s&&s.fr>S.t)&&d<560&&d>150&&!dead&&dayNo()>=4&&!(s&&s.tot!=null&&S.t-s.tot<PZN)){if(s&&s.tot!=null)S.pz=null;onZ(S.over,()=>{e=pzRein()})}
     if(e){S.pz=S.pz||{};S.pz.hp=Math.round(e.hp);S.pz.x=e.x|0;S.pz.y=e.y|0;S.pz.t=+S.t.toFixed(3);if(d>760){e.gone=1;return}
-      if(!S.pzS&&!S.fz&&hyp(e.x-P.x,e.y-P.y)<190){S.pzS=1;UI.big('Spähpanzer','Kugeln prallen fast ab. Granaten und Minen helfen')}}}
+      if(!S.pzS&&!S.fz&&hyp(e.x-P.x,e.y-P.y)<330){S.pzS=1;UI.big('Spähpanzer','Kugeln prallen fast ab. Halte Abstand, solange du keine Granaten hast')}}}
   if(e&&e.hp>0&&!S.fz&&!faehrt()&&(pzM-=dt)<=0){pzM=.09;const v=clamp(1-hyp(e.x-P.x,e.y-P.y)/330,0,1);if(v>0)SND.motor(30+(e.v||0)*.35,.035*v)}
   // Wrack raucht noch eine Weile
   if(s&&s.w!=null&&S.t-s.tot<.2&&Math.random()<dt*9){const x=s.w%S.over.w*T+8,y=(s.w/S.over.w|0)*T;if(hyp(x-P.x,y-P.y)<260)FX.push({x:x+Math.random()*12-6,y:y-6,vx:Math.random()*8-2,vy:-26,c:['#2c2a30','#55525a','#ff9a42'][Math.random()*3|0],l:1.3,z:3,sm:1})}}
 function pzAI(e,dt,dx,dy,d){e.fl=Math.max(0,e.fl-dt);e.kx=e.ky=0;const p=pzPoi(),kr=e.hp<e.max*.4,weit=hyp(P.x-p.x*T,P.y-p.y*T)>(PZR+7)*T;
   if(!e.F){e.F=pzFeld(p);e.pw=[]}if((e.fT+=dt)>9){e.fT=0;e.F=pzFeld(p)}
-  const see=!dead&&!weit&&d<235&&los(e.x,e.y-6,P.x,P.y-4);if(see){if(!e.on){e.on=1;e.nx=1.4;e.pw=[];SND.fx('chain');num(e.x,e.y-34,'!','#ff6a4a')}e.seh=S.play;e.lx=P.x;e.ly=P.y}
+  const see=!dead&&!weit&&d<(P.du?120:195)&&los(e.x,e.y-6,P.x,P.y-4);if(see){if(!e.on){e.on=1;e.nx=2.6;if(S.play>(e.wa||0)){e.wa=S.play+25;UI.toast('Der Panzer hat dich gesehen. Lauf hinter etwas Festes!')}e.pw=[];SND.fx('chain');num(e.x,e.y-34,'!','#ff6a4a')}e.seh=S.play;e.lx=P.x;e.ly=P.y}
   else if(e.st==='chase'&&!e.on&&!dead&&!weit){e.on=1;e.seh=S.play;e.lx=P.x;e.ly=P.y;e.nx=1.6;e.pw=[]}
   if(e.on&&(dead||weit||S.play-e.seh>14)){e.on=0;e.st='idle';e.pw=[]}
   // Turm dreht sich mit
@@ -40,7 +40,7 @@ function pzAI(e,dt,dx,dy,d){e.fl=Math.max(0,e.fl-dt);e.kx=e.ky=0;const p=pzPoi()
   for(const o of E)if(o!==e&&o.hp>0&&!o.m.big&&(e.v||0)>20&&o.z===e.z&&hyp(o.x-e.x,o.y-e.y)<16+o.m.r&&!(o.ut>S.play)){o.ut=S.play+.6;hurtMob(o,60,Math.cos(e.ha)*90,Math.sin(e.ha)*90)}
   let steh=0;
   // Maschinengewehr: Salve
-  if(e.salv>0){steh=1;e.st2-=dt;if(e.st2<=0){e.st2=.11;e.salv--;const a=e.ta+(Math.random()-.5)*.2,x=e.x+Math.cos(e.ta)*24,y=e.y-12+Math.sin(e.ta)*20;SH.push({z:0,b:1,wer:pzWer,x,y,vx:Math.cos(a)*210,vy:Math.sin(a)*210,d:Math.round(e.dmg*.32),l:1.15});LTS.push({x,y,r:70,l:.06,c:'#ffd98a'});SND.fx('tur')}}
+  if(e.salv>0){steh=1;e.st2-=dt;if(e.st2<=0){e.st2=.11;e.salv--;const a=e.ta+(Math.random()-.5)*(e.sn<4?.42:.2),x=e.x+Math.cos(e.ta)*24,y=e.y-12+Math.sin(e.ta)*20;SH.push({z:0,b:1,wer:pzWer,x,y,vx:Math.cos(a)*210,vy:Math.sin(a)*210,d:Math.round(e.dmg*.26),l:1.15});LTS.push({x,y,r:70,l:.06,c:'#ffd98a'});SND.fx('tur')}}
   // Kanone: der Einschlag wird am Boden angezeigt
   if(e.lad>0){steh=1;e.lad-=dt;if(e.lad<=0){const x=e.x+Math.cos(e.ta)*26,y=e.y-12+Math.sin(e.ta)*22;SND.fx('slam');SND.fx('shot');shake=Math.max(shake,5);LTS.push({x,y,r:130,l:.12,c:'#ffd98a'});for(let k=0;k<14;k++)part(x,y,['#ffe08a','#c9c4bb','#77737a'][k%3],60,.6)}}
   if(e.on&&!e.salv&&!(e.lad>0)&&e.ziel&&(e.nx-=dt*(kr?1.35:1))<=0&&(see||S.play-e.seh<2.5)){e.sn=(e.sn||0)+1;

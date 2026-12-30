@@ -3,7 +3,7 @@
 'use strict';
 const PALH=3.35,PALM=['palis','palist','paltor','paltoro'];
 ob('palis',{n:'Hohe Holzmauer',so:1,hoch:1,hp:900,bd:{holz:12},st:1,d:'Über drei Meter hoch. Stell sie um dein Grundstück, dann kommt niemand einfach an dein Haus heran.'});
-ob('palist',{n:'Hohe Steinmauer',so:1,hoch:1,hp:2400,bd:{stein:16,holz:3},st:1,d:'Die starke Außenmauer. Hält Brecher lange auf.'});
+ob('palist',{n:'Hohe Steinmauer',so:1,hoch:1,hp:2400,bd:{stein:16,holz:3},st:1,d:'Die starke Außenmauer. Nur Sprengstoff kommt schnell durch.'});
 ob('paltor',{n:'Hohes Tor',so:1,hoch:1,hp:1300,bd:{holz:16,metall:2},st:1,use:'door',tuer:1,auf:'paltoro',d:'Das Tor für deine Außenmauer. Du kannst ein Schloss einbauen.'});
 ob('paltoro',{n:'Hohes Tor',hp:1300,st:1,use:'door',offen:'paltor',flat:0});
 ob('stachb',{n:'Stachelbarrikade',so:1,inn:1,hp:240,bd:{holz:9,metall:1},st:1,d:'Angespitzte Pfähle mit Draht. Wer daran rüttelt, verletzt sich. Du kannst darüber schießen.'});

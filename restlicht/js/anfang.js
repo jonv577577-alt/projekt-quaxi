@@ -31,8 +31,7 @@ function anfangTakt(dt){const a=S.an;if(!a||S.tp||S.wo||a.s>5)return;
   if(S.st.dawn){anSchritt(6);return}
   if(a.s===4){anO=!S.in&&!S.fz?anOrt():null;if(a.o==null)a.o=S.st.orte||0;if((S.st.orte||0)-a.o>=3)add('stoff',4);if((S.st.orte||0)-a.o>=3||isNight()||!anOrt())anSchritt(5);else UI.dirty=1;return}
   if(a.s===0){if(S.in||S.fz||isNight()||!(S.q>=5||S.play>200))return;if(!anLager()){anSchritt(3);return}anSchritt(1);UI.big('Rauch über den Bäumen','Da hat jemand ein Feuer gemacht');SND.fx('dawn');return}
-  if(a.s===1&&!S.in&&hyp(a.i%S.over.w*T+8-P.x,(a.i/S.over.w|0)*T+8-P.y)<62){anSchritt(2);say('Das Feuer brennt noch. Niemand da.');
-    onZ(S.over,()=>{for(const[c,b]of[[4,1],[-4,2],[4,-3],[-4,-3]]){const i=idx(a.i%Z.w+c,(a.i/Z.w|0)+b);if(!Z.o[i]&&Z.g[i]!==G.WATER){const e=spawn('schlurf',i%Z.w*T+8,(i/Z.w|0)*T+8);e.schl=0;break}}})}
+  if(a.s===1&&!S.in&&hyp(a.i%S.over.w*T+8-P.x,(a.i/S.over.w|0)*T+8-P.y)<62){anSchritt(2);say('Das Feuer brennt noch. Niemand da.')}
   if((a.s===1||a.s===2)&&isNight()){anSchritt(5);return}
   if(a.s===3){if(ANW()>=5){add('verband',2);add('stoff',4);xp(12);SND.fx('quest');UI.done('Baue 4 Wände und eine Tür');anSchritt(4)}else if(isNight())anSchritt(5)}}
 {const o0=openBox;openBox=function(i,o){o0(i,o);const a=S.an;if(a&&a.i===i&&(a.s===1||a.s===2)&&!S.in&&!S.wo){anSchritt(3);SND.fx('quest');setTimeout(()=>{if(S&&S.an===a&&!dead)UI.big('Ein Zettel','„Sie kommen, wenn es dunkel wird. Bau dir Wände.“')},UI.p?60:0)}}}

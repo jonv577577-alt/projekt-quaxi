@@ -19,7 +19,7 @@ const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker
   // Häufige Beute: liegt sonst erst als Modell bereit, wenn ein Gegner sie fallen lässt
   beute:'verband kugel schrott teile stoff metall leder pulver medkit fleisch holz stein dose wasser granate pistole gold fell'.split(' '),
   // Grafikprogramme, die sonst erst mitten im Kampf oder beim ersten Bau entstehen: Wände, Dielen, Dächer, Waffen in fremder Hand, Bosse, Funken, Blut, Splitter, Risse
-  probe:['bau','wand','diele','dach','waffe','glanz','boss','hell','funk','blut','splitter','riss','glas','feuer','heli'],
+  probe:['schatten','beton','bau','wand','diele','dach','waffe','glanz','boss','hell','funk','blut','splitter','riss','glas','feuer','heli'],
   pr(w){const K=()=>new Netz().box(-.01,-90,-.01,.01,-89.9,.01).fertig(),bild=()=>texAus(cv(4,4)),I3=(g,s,o={})=>this.merk(EGO.topf('vp:'+w+(o.n||''),g,s,{sch:0,max:1,...o}).m),flach=(add)=>new THREE.MeshBasicMaterial({map:bild(),transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:1,vertexColors:false,opacity:1,fog:!add});
     if(w==='wand')for(const id of['wall1','fwand']){const q=wandTeil(id,'o');this.merk(EGO.topf('w:'+id+'o',q.g,q.s,{st:1,max:64}).m)}
     // Baumodus: Vorschau in Blau und Rot, Bauplan und Hammer in der Hand. Sonst ruckt es beim ersten Öffnen
@@ -27,6 +27,14 @@ const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker
       const g=REN.g;try{build={id:'wall1'};EGO.geist()}finally{build=null;REN.g=g;EGO.zv=null}for(const k in EGO.gm){EGO.gm[k].visible=false;this.merk(EGO.gm[k])}
       for(const d of['plan','hammer']){const h=new THREE.Group();haendeBau(h,d,'wep',LOOKP[/^p\d+/.exec(figur())[0]]||PAL.p0);h.traverse(m=>{if(m.isMesh)this.merk(m)})}
       if(typeof GREIF==='object'&&EGO.k&&!GREIF.g){GREIF.id='stein';GREIF.bau();GREIF.g.visible=false;this.stoffe.push(GREIF.m)}}
+    // Festungswand: das Programm entstand sonst erst beim Betreten
+    // Schattenprogramme: einzeln und als Schar, mit und ohne ausgeschnittene Blätter, ein- und beidseitig
+    else if(w==='schatten'){const r=EGO.r,z=new THREE.WebGLRenderTarget(4,4),v=r.getRenderTarget(),q=new THREE.Scene(),k=new THREE.PerspectiveCamera(40,1,.1,5),l=new THREE.DirectionalLight('#fff',1),c=l.shadow.camera,weg=[z];
+      q.fog=EGO.sz.fog;EGO.sz.traverse(x=>{if(x.isPointLight||x.isHemisphereLight)q.add(x.clone())});l.castShadow=true;l.shadow.mapSize.set(8,8);c.left=c.bottom=-3;c.right=c.top=3;c.near=.1;c.far=20;l.position.set(0,5,10);l.target.position.set(0,0,10);q.add(l,l.target);k.position.set(0,0,0);k.lookAt(0,0,-1);
+      // Die Kamera schaut weg: Es entstehen nur die Schatten, keine sichtbaren Bilder
+      const g=new Netz().box(-.1,-.1,-.1,.1,.1,.1).fertig();for(const schar of[0,1,2])for(const o of[{},{at:.4},{at:.4,ds:1},{ds:1}]){const s=stoff(bild(),o),m=schar?new THREE.InstancedMesh(g,s,1):new THREE.Mesh(g,s);if(schar)m.setMatrixAt(0,new THREE.Matrix4());if(schar>1)m.setColorAt(0,WEISS3());m.position.z=10;m.castShadow=m.receiveShadow=true;q.add(m)}
+      try{r.setRenderTarget(z);r.render(q,k)}finally{r.setRenderTarget(v)}l.shadow.map&&l.shadow.map.dispose();z.dispose();this.halt=q}
+    else if(w==='beton'){this.ding('dwall',0,0);this.ding('oak',2,2)}
     else if(w==='diele')I3(K(),FOTO.stoff('diele',{rx:.5,ry:.5,vs:1}));
     else if(w==='dach'){for(const f of[M3.dach0||stoff(bild()),stoff(bild())]){const m=new THREE.Mesh(K(),f);m.receiveShadow=true;this.merk(m)}}
     else if(w==='waffe'){I3(K(),WAF.stoff());I3(WAF.netz('brecher.auge'),M3.glutM||(M3.glutM=new THREE.MeshBasicMaterial({vertexColors:true})),{n:'g'})}
