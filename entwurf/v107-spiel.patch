@@ -9,17 +9,17 @@ diff -ruN '--exclude=*.webp' n106/restlicht/index.html n107/restlicht/index.html
 +<script src="js/treppen.js?v=106"></script><script src="js/decke.js?v=106"></script><script src="js/einsturz.js?v=106"></script><script src="js/ziehen.js?v=106"></script><script src="js/waffen4.js?v=106"></script><script src="js/waffen5.js?v=106"></script><script src="js/material.js?v=106"></script><script src="js/bodenstaendig.js?v=106"></script><script src="js/greifen.js?v=106"></script><script src="js/essen.js?v=106"></script><script src="js/kleider3.js?v=106"></script><script src="js/physik.js?v=106"></script><script src="js/vorhang.js?v=106"></script><script src="js/rohstoffe.js?v=106"></script><script src="js/mitspieler.js?v=106"></script><script src="js/begegnung.js?v=106"></script><script src="js/presse.js?v=106"></script><script src="js/ziele.js?v=106"></script><script src="js/fern.js?v=106"></script><script src="js/technikraum.js?v=106"></script><script src="js/web.js?v=106"></script>
  </body></html>
 diff -ruN '--exclude=*.webp' n106/restlicht/js/begegnung.js n107/restlicht/js/begegnung.js
---- n106/restlicht/js/begegnung.js	2026-12-30 11:40:02.873249158 +0000
-+++ n107/restlicht/js/begegnung.js	2026-12-30 11:49:35.469649470 +0000
+--- n106/restlicht/js/begegnung.js	2026-12-30 13:15:03.633688838 +0000
++++ n107/restlicht/js/begegnung.js	2026-12-30 13:15:03.672707731 +0000
 @@ -3,7 +3,7 @@
  'use strict';
  const BEG={t:0,k:140,kn:0,da:null,a:null,
    // Freier Platz im Abstand q um einen Punkt, nie im Blickfeld nah am Spieler
--  platz(x,y,q0,q1,min=330){for(let t=0;t<24;t++){const a=Math.random()*TAU,q=q0+Math.random()*(q1-q0),X=x+Math.cos(a)*q,Y=y+Math.sin(a)*q;if(MS.boden(tx(X),tx(Y))&&!boxHit(X,Y,6)&&!wsGeb(tx(X),tx(Y))&&hyp(X-P.x,Y-P.y)>=min)return[X,Y]}return null},
-+  platz(x,y,q0,q1,min=330){for(let t=0;t<60;t++){const a=Math.random()*TAU,q=q0+Math.random()*(q1-q0),X=x+Math.cos(a)*q,Y=y+Math.sin(a)*q;if(MS.boden(tx(X),tx(Y))&&!boxHit(X,Y,6)&&!wsGeb(tx(X),tx(Y))&&hyp(X-P.x,Y-P.y)>=min)return[X,Y]}return null},
+-  platz(x,y,q0,q1,min=330,ort=0){for(let t=0;t<24;t++){const a=Math.random()*TAU,q=q0+Math.random()*(q1-q0),X=x+Math.cos(a)*q,Y=y+Math.sin(a)*q;if((ort?inZ(tx(X),tx(Y))&&!nass(idx(tx(X),tx(Y)))&&!O[Z.o[idx(tx(X),tx(Y))]]?.so&&Z.g[idx(tx(X),tx(Y))]!==G.WOOD:MS.boden(tx(X),tx(Y)))&&!boxHit(X,Y,6)&&!wsGeb(tx(X),tx(Y))&&hyp(X-P.x,Y-P.y)>=min)return[X,Y]}return null},
++  platz(x,y,q0,q1,min=330,ort=0){for(let t=0;t<60;t++){const a=Math.random()*TAU,q=q0+Math.random()*(q1-q0),X=x+Math.cos(a)*q,Y=y+Math.sin(a)*q;if((ort?inZ(tx(X),tx(Y))&&!nass(idx(tx(X),tx(Y)))&&!O[Z.o[idx(tx(X),tx(Y))]]?.so&&Z.g[idx(tx(X),tx(Y))]!==G.WOOD:MS.boden(tx(X),tx(Y)))&&!boxHit(X,Y,6)&&!wsGeb(tx(X),tx(Y))&&hyp(X-P.x,Y-P.y)>=min)return[X,Y]}return null},
+   // Liegt kein Gewässer auf dem Weg? Sonst käme niemand zu Fuß hin
+   trocken(x,y,X,Y){const n=Math.ceil(hyp(X-x,Y-y)/12);for(let k=0;k<=n;k++){const u=tx(x+(X-x)*k/n),v=tx(y+(Y-y)*k/n);if(!inZ(u,v)||nass(idx(u,v)))return false}return true},
    frei(){return S.ms.l.filter(m=>!MS.e.has(m.id)&&!(m.to>S.t))},
-   luft(){const a=S.air;if(!a||a.o||S.over.o[a.i]!==OID.drop)return null;const w=S.over.w;return{i:a.i,x:(a.i%w)*T+8,y:(a.i/w|0)*T+8,a}},
-   takt(dt){if(!MS.da()||S.fz||S.raz||dead||(this.t-=dt)>0)return;this.t=1;
 diff -ruN '--exclude=*.webp' n106/restlicht/js/fern.js n107/restlicht/js/fern.js
 --- n106/restlicht/js/fern.js	1970-01-01 00:00:00.000000000 +0000
 +++ n107/restlicht/js/fern.js	2026-12-30 11:54:03.633474581 +0000
@@ -42,8 +42,8 @@ diff -ruN '--exclude=*.webp' n106/restlicht/js/fern.js n107/restlicht/js/fern.js
 +function erscheintFrei(x,y){if(!EGO.on||S.in)return true;const dx=x-P.x,dy=y-P.y,d=hyp(dx,dy);let w=Math.atan2(dy,dx)-EGO.yaw;w=Math.abs(Math.atan2(Math.sin(w),Math.cos(w)));if(w>1.05)return d>195;return d>400||d>195&&!los(P.x,P.y-4,x,y-4)}
 +{const u0=update;update=function(dt){u0(dt);if(S&&P&&S.ms&&!S.gast)FERNK.takt(dt)}}
 diff -ruN '--exclude=*.webp' n106/restlicht/js/game.js n107/restlicht/js/game.js
---- n106/restlicht/js/game.js	2026-12-30 10:12:04.083737973 +0000
-+++ n107/restlicht/js/game.js	2026-12-30 11:53:40.348169944 +0000
+--- n106/restlicht/js/game.js	2026-12-30 12:58:04.492122203 +0000
++++ n107/restlicht/js/game.js	2026-12-30 12:58:04.558372506 +0000
 @@ -146,7 +146,7 @@
    if(o.box){openBox(i,o);return}
    switch(o.use){
