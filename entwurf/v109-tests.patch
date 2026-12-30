@@ -12,8 +12,8 @@ diff -ruN '--exclude=*.png' n108/tests/alle.sh n109/tests/alle.sh
  c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
 diff -ruN '--exclude=*.png' n108/tests/frieden.js n109/tests/frieden.js
 --- n108/tests/frieden.js	1970-01-01 00:00:00.000000000 +0000
-+++ n109/tests/frieden.js	2026-12-30 18:05:55.132145249 +0000
-@@ -0,0 +1,17 @@
++++ n109/tests/frieden.js	2026-12-30 18:11:06.869417777 +0000
+@@ -0,0 +1,22 @@
 +// Tagsüber keine Infizierten draußen, nachts wenige, Wachen nur an großen Orten, morgens verschwinden die Nachtgestalten
 +process.env.EGO='1';process.env.QUER='1';const PO=+process.argv[2]||8986;const{chromium,devices}=require('playwright'),srv=require('./srv');(async()=>{const s=srv(PO),b=await chromium.launch(),c=await b.newContext({...devices['iPhone 13 landscape'],serviceWorkers:'block'}),p=await c.newPage();let F=0;const ok=(n,k,x)=>{console.log((k?'ok   ':'BAD  ')+n,x===undefined?'':JSON.stringify(x));if(!k)F++};p.on('pageerror',e=>ok('Fehler '+e.message,0));
 +await p.goto('http://localhost:'+PO+'/',{timeout:90000});await p.waitForFunction(()=>!$('go').disabled,null,{timeout:90000});
@@ -26,10 +26,15 @@ diff -ruN '--exclude=*.png' n108/tests/frieden.js n109/tests/frieden.js
 + leer();S.t=2.5;P.x=gross.x*T;P.y=gross.y*T;for(let k=0;k<40;k++){spT=0;spawner(2)}const n0=E.filter(e=>e.wache).length;for(const e of[...E])if(e.wache){ortTot(e);e.gone=1}E.length=0;for(let k=0;k<40;k++){spT=0;spawner(2)}o.ruhig=[n0,E.filter(e=>e.wache).length];
 + // Morgens
 + leer();S.t=2.95;P.x=wald[0]*T;P.y=wald[1]*T;const e=spawn('schlurf',P.x+60,P.y),t=spawn('schlurf',P.x-60,P.y);e.nz=1;S.t=3.4;for(let k=0;k<14;k++){friT=0;friedTakt(.5)}o.morgen=[e.gone||e.hp<=0?1:0,t.hp>0?1:0];
++ // Warnen, dann erst angreifen; wer geht, wird in Ruhe gelassen; wer schießt, bekommt Antwort
++ {const lauf=(weg,schuss)=>{leer();S.t=3.5;const f=freiPlatz();P.x=f[0];P.y=f[1];const e=spawn('schuetze',P.x+150,P.y);e.wache=1;let z=0;if(schuss)e.hp-=5;for(let i=0;i<30*12;i++){P.kx=P.ky=0;P.x=f[0]+(weg==='nah'?Math.min(90,i*.8):weg==='weg'?-Math.min(200,i*1.4):40);P.y=f[1];P.hp=100;update(1/30);if(e.zo&&!z)z=i/30}return z};
++ function freiPlatz(){const Z=S.over;for(let y=100;y<Z.h-100;y+=5)for(let x=100;x<Z.w-100;x+=5){let k=1;for(let b=-3;b<4&&k;b++)for(let a=-14;a<14;a++){const i=(y+b)*Z.w+x+a;if(Z.o[i]||![G.GRASS,G.DIRT].includes(Z.g[i])){k=0;break}}if(k)return[x*T+8,y*T+8]}return[0,0]}
++ o.warn={nah:lauf('nah'),weg:lauf('weg'),bleib:lauf('bleib'),schuss:lauf('weg',1)}}
 + // Orte liefern genug Stoff ohne Zombies
 + o.wolf=[];return o});
 +ok('tagsüber keine Infizierten, nirgends',Object.values(r.tag).flat().every(n=>n===0),r.tag);ok('Wachen am großen Ort',r.camp[1]>=1&&r.camp[1]<=3,r.camp);ok('Altstadt ohne Wachen',r.stadt[1]===0,r.stadt);
 +ok('nachts wenige',Object.values(r.nacht).every(([n,bl])=>n>=1&&n<=(bl?7:3)),r.nacht);ok('nach dem Sieg ruhig',r.ruhig[0]>=1&&r.ruhig[1]===0,r.ruhig);ok('morgens weg, andere bleiben',r.morgen[0]&&r.morgen[1],r.morgen);
++{const w=r.warn;ok('Wache warnt erst',w.nah>1.3&&w.nah<6,w);ok('wer geht, wird in Ruhe gelassen',w.weg===0);ok('wer bleibt, bekommt Ärger',w.bleib>5);ok('wer schießt, sofort',w.schuss>0&&w.schuss<.3||w.schuss===0&&false,w.schuss)}
 +console.log(F?F+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(F?1:0)})()
 diff -ruN '--exclude=*.png' n108/tests/mahnung.js n109/tests/mahnung.js
 --- n108/tests/mahnung.js	2026-12-30 15:57:27.062652033 +0000

@@ -96,8 +96,8 @@ diff -ruN '--exclude=*.webp' n108/restlicht/js/foto.js n109/restlicht/js/foto.js
  function fotoLaub(art,v,gr,seed){const N=new Netz(),r=RNG(seed),[L,m]=FOTO.kr[art],T=art==='eiche'?['lauba','laubb']:['laubc','laubc'];for(const[x,y,z,s]of L){const p=[x*gr,y*gr,z*gr],d=[x-m[0],y-m[1]+.35,z-m[2]],l=Math.hypot(...d)||1,n=d.map(q=>q/l),w=(s*2.6+.26)*gr*(.88+r()*.35),h=clamp(.95+l*.3+(y-m[1])*.2,.8,1.5);let a=r()*TAU;for(let k=0,K=r()<.45?2:1;k<K;k++){const c=Math.cos(a),q=Math.sin(a),ne=(r()-.5)*.9;FOTO.karte(N,T[k],p,[c*w,0,q*w],[-q*w*.75*Math.sin(ne),w*.75*Math.cos(ne),c*w*.75*Math.sin(ne)],n,GRAU3(h*.84),GRAU3(h*1.06));a+=1.3+r()*.5}}return N.fertig()}
 diff -ruN '--exclude=*.webp' n108/restlicht/js/frieden.js n109/restlicht/js/frieden.js
 --- n108/restlicht/js/frieden.js	1970-01-01 00:00:00.000000000 +0000
-+++ n109/restlicht/js/frieden.js	2026-12-30 18:05:22.453464846 +0000
-@@ -0,0 +1,12 @@
++++ n109/restlicht/js/frieden.js	2026-12-30 18:11:06.850362226 +0000
+@@ -0,0 +1,30 @@
 +// Restlicht: Tagsüber gehört die Insel Menschen und Tieren. Infizierte kommen nur bei Dunkelheit heraus, und es sind wenige.
 +// An großen Orten stehen dafür ein paar Wachen. Sie bleiben bei ihrem Ort und kommen nach einem Sieg gut einen halben Tag nicht wieder.
 +'use strict';
@@ -110,9 +110,27 @@ diff -ruN '--exclude=*.webp' n108/restlicht/js/frieden.js n109/restlicht/js/frie
 +let friT=0;
 +function friedTakt(dt){if(!S||S.in||isNight()||blood()||(friT-=dt)>0)return;friT=.5;for(const e of E){if(!e.nz||e.hp<=0||e.gone)continue;const d=hyp(e.x-P.x,e.y-P.y);if(d>120&&erscheintFrei(e.x,e.y)){e.gone=1;continue}if((e.nzt=(e.nzt||0)+.5)<5)continue;e.hp=0;SND.bei(e,'die');DEAD.push({z:e.z,k:e.k,d:e.dir,x:e.x,y:e.y,l:9,fo:e.m.fo||5,vx:0,vy:0})}}
 +{const u0=update;update=function(dt){u0(dt);if(P===S?.p)friedTakt(dt)}}
++// Wachen und Plünderer an Fundorten warnen erst. Sie greifen an, wenn man trotzdem näher kommt, zu lange bleibt oder zuerst schießt,
++// und verfolgen niemanden weit weg von ihrem Platz.
++const WARN={nah:78,sicht:175,frist:7,leine:250,ruf:['Stehen bleiben!','Hau ab hier!','Das gehört uns!','Keinen Schritt weiter!'],los:['Selbst schuld!','Schnapp ihn dir!','Feuer!'],
++  ist:e=>!!(e.wache||e.sold||e.not)&&e.ms==null&&!!e.m.mensch,
++  zorn(e){for(const o of E)if(o.hp>0&&!o.zo&&this.ist(o)&&hyp(o.x-e.x,o.y-e.y)<200){o.zo=1;o.heim=0;o.st='chase';o.sv=0;o.cd=Math.max(o.cd,.9+Math.random()*.6)}MS.sag(e,this.los[Math.random()*this.los.length|0])},
++  // true: die Wache handelt hier, das normale Angreifen bleibt aus
++  takt(e,dt){e.hx??=e.x;e.hy??=e.y;const dx=P.x-e.x,dy=P.y-e.y,d=hyp(dx,dy),h=hyp(e.hx-e.x,e.hy-e.y);
++    if(e.zo){if(h>this.leine||dead){e.zo=0;e.heim=1;e.wz=0;e.whp=e.hp;e.st='idle'}else{if(e.st==='idle'&&e.zw){e.zo=0;e.heim=1;e.wz=0;e.whp=e.hp}e.zw=e.st==='chase';return false}}
++    if(e.hp<(e.whp??e.max)){e.whp=e.hp;this.zorn(e);return false}
++    if(Math.abs(e.kx)+Math.abs(e.ky)>3)return false;
++    e.fl=Math.max(0,e.fl-dt);e.cd=Math.max(0,e.cd-dt);const see=!dead&&(e.z||0)===S.fz&&d<this.sicht*(P.du?.6:1)&&los(e.x,e.y-4,P.x,P.y-4);
++    if(see){e.wz=(e.wz||0)+dt;if(!(e.wr>S.play)){e.wr=S.play+5;if(e.wz<1||d<130)MS.sag(e,this.ruf[Math.random()*this.ruf.length|0])}
++      if(d<this.nah&&e.wz>1.4||e.wz>this.frist&&d<130){this.zorn(e);return false}
++      e.st='idle';e.mv=0;e.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?2:3):dy>0?0:1;return true}
++    e.wz=Math.max(0,(e.wz||0)-dt*.5);e.st='idle';
++    if(h>60)e.heim=1;if(h<24)e.heim=0;let vx=0,vy=0,v=0;if(e.heim){vx=(e.hx-e.x)/(h||1);vy=(e.hy-e.y)/(h||1);v=e.m.sp*.7}else{wander(e,dt);const l=hyp(e.wx,e.wy);if(l>.1){vx=e.wx/l;vy=e.wy/l;v=16}}
++    e.mv=v>0?1:0;if(v){move(e,vx*v*dt,vy*v*dt,4,1);e.an+=dt*v*.12;e.dir=Math.abs(vx)>Math.abs(vy)?(vx>0?2:3):vy>0?0:1}return true}};
++{const k0=mobKI;mobKI=function(e,dt){return WARN.ist(e)&&e.hp>0&&!(e.burn>0)&&!e.gh&&WARN.takt(e,dt)?true:k0.call(this,e,dt)}}
 diff -ruN '--exclude=*.webp' n108/restlicht/js/game.js n109/restlicht/js/game.js
 --- n108/restlicht/js/game.js	2026-12-30 15:16:56.035968483 +0000
-+++ n109/restlicht/js/game.js	2026-12-30 18:05:22.463628823 +0000
++++ n109/restlicht/js/game.js	2026-12-30 18:11:06.866362227 +0000
 @@ -4,6 +4,9 @@
  const IN={x:0,y:0,act:false,roll:false,fix:false};
  const idx=(x,y)=>y*Z.w+x, tx=v=>v>>4;
@@ -132,7 +150,15 @@ diff -ruN '--exclude=*.webp' n108/restlicht/js/game.js n109/restlicht/js/game.js
  ];
  // Kapitel Technik: vor dem Meer
  const kapTechnik=[
-@@ -300,8 +303,8 @@
+@@ -294,14 +297,14 @@
+   if(sail())segeln(dt,mx,my);else if(fliegt())heliFlug(dt,mx,my);else if(faehrt())fahren(dt,mx,my);else if(reitet())reiten(dt,mx,my);else if(P.roll>0)move(P,P.rx*185*dt,P.ry*185*dt,4);else if(P.mov){const v=66*(EGO.on?SPR.tk||1:1)*tempoK()*(1+.04*fae('lauf'))*(1+.07*anh('wind'))*(1+.1*mahl('tempo'))*(1+.06*runeN('lauf'))*adrK()*(Z.g[idx(tx(P.x),tx(P.y))]===G.ROAD||aufWeg()?1.12:1)*(P.sw>0?.6:1);move(P,mx*v*dt,my*v*dt,4);if(P.sw<=0)face(mx,my);P.tm=ml;P.an=(P.an||0)+dt*8.5*Math.max(.5,ml);const s=Math.floor(P.an/2);if(s!==P.step){P.step=s;SND.schritt();schrittStaub()}}else P.an=0;
+   if(Math.abs(P.kx)+Math.abs(P.ky)>4)move(P,P.kx*dt,P.ky*dt,4);
+   if(IN.act&&!build)act();if(IN.fix&&!build)flicken();
+-  // Hunger und Durst: rund 10 Minuten bis leer
+-  huT+=dt;if(huT>1){huT=0;{const g=(1-.1*fae('magen'))*gemZehr()*schZehr()*weltMod().hu*(1-.5*mahl('satt'));P.food=Math.max(0,P.food-.13*g);P.water=Math.max(0,P.water-.17*g)}if(P.food<=0||P.water<=0){P.hp-=1.2;if(P.hp<=0)return die(P.food<=0?'Hunger':'Durst')}else if(P.food>45&&P.water>45&&P.hp<100&&!(P.blut>0)&&!(P.krank>0))P.hp=Math.min(100,P.hp+.7*gemHeil());UI.bars=1}
++  // Hunger und Durst: rund 20 Minuten bis leer
++  huT+=dt;if(huT>1){huT=0;{const g=(1-.1*fae('magen'))*gemZehr()*schZehr()*weltMod().hu*(1-.5*mahl('satt'));P.food=Math.max(0,P.food-.07*g);P.water=Math.max(0,P.water-.09*g)}if(P.food<=0||P.water<=0){P.hp-=1.2;if(P.hp<=0)return die(P.food<=0?'Hunger':'Durst')}else if(P.food>45&&P.water>45&&P.hp<100&&!(P.blut>0)&&!(P.krank>0))P.hp=Math.min(100,P.hp+.7*gemHeil());UI.bars=1}
+   lebenTakt(dt);if(dead)return;kleidTakt(dt);leuteTakt(dt);klinikTakt(dt);erfolgTakt(dt);ideenTakt(dt);lebendigTakt(dt);kampfTakt(dt);autoTakt(dt);pferdTakt(dt);orteTakt(dt);festTakt(dt);gefTakt(dt);weltTakt(dt);dachTakt(dt);ruinenTakt(dt);weltenTakt(dt);schleichTakt(dt);wohnTakt(dt);kuecheTakt(dt);tiefeTakt(dt);tpTakt(dt);panzerTakt(dt);bunkerTakt(dt);einstiegTakt(dt);technikTakt(dt);if(dead)return;stromTakt(dt);raubTakt(dt);tuerTakt(dt);postenTakt(dt);
    // Wegsuche
    if(S.in){FLOW.t-=dt;if(FLOW.t<=0){FLOW.t=.35;flow()}for(const e of E)mobAI(e,dt)}else{onZ(S.over,()=>S.wo?meerSpawner(dt):spawner(dt));ebenen(dt);if(!dead&&S.fz&&Z.g[idx(tx(P.x),tx(P.y))]===G.VOID)fallen()}E=E.filter(e=>e.hp>0&&!e.gone);
    // Geschosse
@@ -226,7 +252,7 @@ diff -ruN '--exclude=*.webp' n108/restlicht/js/leute.js n109/restlicht/js/leute.
  let leutNah=()=>S.in||S.wo?null:(GAST&&!notDa()&&GAST.n.ok&&hyp(GAST.x-P.x,GAST.y-P.y)<30?GAST:LEUT.find(e=>hyp(e.x-P.x,e.y-P.y)<25)||null);
 diff -ruN '--exclude=*.webp' n108/restlicht/js/mahnung.js n109/restlicht/js/mahnung.js
 --- n108/restlicht/js/mahnung.js	2026-12-30 15:55:55.605646527 +0000
-+++ n109/restlicht/js/mahnung.js	2026-12-30 17:54:04.024207774 +0000
++++ n109/restlicht/js/mahnung.js	2026-12-30 18:11:06.869076071 +0000
 @@ -14,9 +14,12 @@
    if(n=this.stufe('w',100-P.water,75,92,6))return UI.toast((n>1?'Du verdurstest! ':'Du hast Durst. ')+this.durst());
    if(n=this.stufe('f',100-P.food,75,92,6))return UI.toast((n>1?'Du verhungerst! ':'Du hast Hunger. ')+this.hunger());
@@ -237,12 +263,34 @@ diff -ruN '--exclude=*.webp' n108/restlicht/js/mahnung.js n109/restlicht/js/mahn
   RAT:{Durst:'Nimm auf jede Tour Wasser mit. Aus Bächen und Seen kannst du trinken, abgekocht ist es sicher.',Hunger:'Beeren und gebratenes Fleisch reichen für den Anfang. Leg dir in der Kiste einen Vorrat an.','Kälte':'Nachts und in Nässe kühlst du aus. Feuer, warme Kleidung oder ein Dach halten dich am Leben.',Strahlung:'Am Kraftwerk hältst du es ohne Schutzanzug nur kurz aus. Jodtabletten senken die Strahlung.',Verblutet:'Hab immer einen Verband dabei. Er stoppt die Blutung sofort.',Giftgas:'Lauf aus der gelben Wolke, statt darin zu kämpfen.',Ertrinken:'Tauch auf, bevor die Luft ausgeht.',Sturz:'Spring nicht von hohen Dächern. Eine Leiter oder ein Fallschirm bringt dich sicher runter.'},
 - rat(w){return this.RAT[w]||(/^(ein|eine|der|die|das) /i.test(w)?'Du musst nicht jeden Kampf annehmen: Weglaufen, eine Tür dazwischen bringen oder aus der Ferne angreifen.':'')}};
 + /* Zweimal kurz nacheinander am selben Gegner: nicht wieder zum Rucksack schicken */
-+ tote(w){const l=this.l;this.dop=!!l&&l.g===S.gid&&l.w===w&&S.play-l.t<240;this.l={w,t:S.play,g:S.gid};if(typeof PHB==='object'&&PHB&&w===PHN&&PHB.st!=='sturz')phWeg(PHB)},
++ tote(w){const l=this.l;this.dop=!!l&&l.g===S.gid&&l.w===w&&S.play-l.t<240;this.l={w,t:S.play,g:S.gid};if(w===pzWer&&S.pz){/* Er zieht weiter: Zeit, den Rucksack zu holen */S.pz.fr=+(S.t+1).toFixed(3);for(const e of E)if(e.k==='spzr')e.gone=1}if(typeof PHB==='object'&&PHB&&w===PHN&&PHB.st!=='sturz')phWeg(PHB)},
 + rat(w){return this.dop?'Lass den Rucksack erst einmal liegen. Mach dir neue Werkzeuge und komm besser vorbereitet wieder.':this.RAT[w]||(/^(ein|eine|der|die|das) /i.test(w)?'Du musst nicht jeden Kampf annehmen: Weglaufen, eine Tür dazwischen bringen oder aus der Ferne angreifen.':'')}};
  {const u0=update;update=function(dt){u0(dt);MAHN.takt(dt)};
   const d0=UI.dialog;UI.dialog=function(t,h,...r){if(t==='Du bist gestorben'&&MAHN.w){const q=MAHN.rat(MAHN.w);MAHN.w='';if(q)h=h.replace('</p>','</p><p><b>Beim nächsten Mal:</b> '+q+'</p>')}return d0.call(this,t,h,...r)};
 - const e0=UI.death;UI.death=function(w,n){MAHN.w=String(w);MAHN.s={};return e0.call(this,w,n)}}
 + const e0=UI.death;UI.death=function(w,n){MAHN.w=String(w);MAHN.s={};MAHN.tote(MAHN.w);return e0.call(this,w,n)}}
+diff -ruN '--exclude=*.webp' n108/restlicht/js/panzer.js n109/restlicht/js/panzer.js
+--- n108/restlicht/js/panzer.js	2026-12-30 15:16:56.038149899 +0000
++++ n109/restlicht/js/panzer.js	2026-12-30 18:08:24.626559012 +0000
+@@ -21,15 +21,15 @@
+     let b=-1;for(const j of F){const d=hyp(j%Z.w*T+8-P.x,(j/Z.w|0)*T+8-P.y)+hash(j,3,S.seed%97)*90;if(d>b){b=d;i=j}}}
+   if(i<0)return;const e=spawn('spzr',i%Z.w*T+8,(i/Z.w|0)*T+8);e.F=F;e.pw=[];e.ta=e.ha=Math.random()*TAU;e.nx=2;e.fT=0;if(s.hp>0)e.hp=Math.min(e.max,s.hp);return e}
+ function panzerTakt(dt){if(S.wo||S.in||sail())return;const p=pzPoi();if(!p)return;let e=E.find(q=>q.k==='spzr');const s=S.pz;
+-  if((pzT-=dt)<=0){pzT=.7;const d=hyp(p.x*T-P.x,p.y*T-P.y);if(!e&&d<560&&d>150&&!dead&&dayNo()>=4&&!(s&&s.tot!=null&&S.t-s.tot<PZN)){if(s&&s.tot!=null)S.pz=null;onZ(S.over,()=>{e=pzRein()})}
++  if((pzT-=dt)<=0){pzT=.7;const d=hyp(p.x*T-P.x,p.y*T-P.y);if(!e&&!(s&&s.fr>S.t)&&d<560&&d>150&&!dead&&dayNo()>=4&&!(s&&s.tot!=null&&S.t-s.tot<PZN)){if(s&&s.tot!=null)S.pz=null;onZ(S.over,()=>{e=pzRein()})}
+     if(e){S.pz=S.pz||{};S.pz.hp=Math.round(e.hp);S.pz.x=e.x|0;S.pz.y=e.y|0;S.pz.t=+S.t.toFixed(3);if(d>760){e.gone=1;return}
+-      if(!S.pzS&&!S.fz&&hyp(e.x-P.x,e.y-P.y)<190){S.pzS=1;UI.big('Spähpanzer','Kugeln prallen fast ab. Granaten und Minen helfen')}}}
++      if(!S.pzS&&!S.fz&&hyp(e.x-P.x,e.y-P.y)<330){S.pzS=1;UI.big('Spähpanzer','Kugeln prallen fast ab. Halte Abstand, solange du keine Granaten hast')}}}
+   if(e&&e.hp>0&&!S.fz&&!faehrt()&&(pzM-=dt)<=0){pzM=.09;const v=clamp(1-hyp(e.x-P.x,e.y-P.y)/330,0,1);if(v>0)SND.motor(30+(e.v||0)*.35,.035*v)}
+   // Wrack raucht noch eine Weile
+   if(s&&s.w!=null&&S.t-s.tot<.2&&Math.random()<dt*9){const x=s.w%S.over.w*T+8,y=(s.w/S.over.w|0)*T;if(hyp(x-P.x,y-P.y)<260)FX.push({x:x+Math.random()*12-6,y:y-6,vx:Math.random()*8-2,vy:-26,c:['#2c2a30','#55525a','#ff9a42'][Math.random()*3|0],l:1.3,z:3,sm:1})}}
+ function pzAI(e,dt,dx,dy,d){e.fl=Math.max(0,e.fl-dt);e.kx=e.ky=0;const p=pzPoi(),kr=e.hp<e.max*.4,weit=hyp(P.x-p.x*T,P.y-p.y*T)>(PZR+7)*T;
+   if(!e.F){e.F=pzFeld(p);e.pw=[]}if((e.fT+=dt)>9){e.fT=0;e.F=pzFeld(p)}
+-  const see=!dead&&!weit&&d<235&&los(e.x,e.y-6,P.x,P.y-4);if(see){if(!e.on){e.on=1;e.nx=1.4;e.pw=[];SND.fx('chain');num(e.x,e.y-34,'!','#ff6a4a')}e.seh=S.play;e.lx=P.x;e.ly=P.y}
++  const see=!dead&&!weit&&d<(P.du?120:195)&&los(e.x,e.y-6,P.x,P.y-4);if(see){if(!e.on){e.on=1;e.nx=2.6;if(S.play>(e.wa||0)){e.wa=S.play+25;UI.toast('Der Panzer hat dich gesehen. Lauf hinter etwas Festes!')}e.pw=[];SND.fx('chain');num(e.x,e.y-34,'!','#ff6a4a')}e.seh=S.play;e.lx=P.x;e.ly=P.y}
+   else if(e.st==='chase'&&!e.on&&!dead&&!weit){e.on=1;e.seh=S.play;e.lx=P.x;e.ly=P.y;e.nx=1.6;e.pw=[]}
+   if(e.on&&(dead||weit||S.play-e.seh>14)){e.on=0;e.st='idle';e.pw=[]}
+   // Turm dreht sich mit
 diff -ruN '--exclude=*.webp' n108/restlicht/js/render.js n109/restlicht/js/render.js
 --- n108/restlicht/js/render.js	2026-12-30 15:16:56.038971513 +0000
 +++ n109/restlicht/js/render.js	2026-12-30 17:54:04.025198220 +0000
