@@ -3,7 +3,7 @@
 'use strict';
 const SPR={h:0,v:0,g:0,vx:0,vy:0,ne:0,vo:0,land:0,vl:0,bx:0,by:0,fl:0,luft:0,drang:0},HOEHE=new Map();
 // Wie hoch ist ein Hindernis wirklich? Bis Hüfthöhe kann man hinauf, was höher ist oder brennt und sticht, bleibt Hindernis.
-function niedrig(o){let h=HOEHE.get(o.id);if(h!==undefined)return h;h=0;if(!o.wall&&!o.win&&!o.dmg&&o.use!=='door'&&!/spike|zaun|fire|lagerf|kweg|torch|strahlf|haendler|wache|mine/.test(o.id)&&!o.npc&&EGO.da)try{let y=0;for(const t of EGO.teile(o.id,0,0)||[]){t.g.computeBoundingBox();y=Math.max(y,t.g.boundingBox.max.y)}if(y>.12&&y<=.98)h=y}catch{}HOEHE.set(o.id,h);return h}
+function niedrig(o){let h=HOEHE.get(o.id);if(h!==undefined)return h;h=0;if(!o.wall&&!o.win&&!o.dmg&&o.use!=='door'&&!/spike|stach|stairo|luke|meteor|zaun|fire|lagerf|kweg|torch|strahlf|haendler|wache|mine/.test(o.id)&&!o.npc&&EGO.da)try{let y=0;const z=EGO.bauZ;let l;EGO.bauZ=0;try{l=EGO.teile(o.id,0,0)}finally{EGO.bauZ=z}/* noch nicht fertig: später noch einmal messen statt für immer als hoch zu merken */if(!l)return 0;for(const t of l){t.g.computeBoundingBox();y=Math.max(y,t.g.boundingBox.max.y)}if(y>.12&&y<=.98)h=y}catch{}HOEHE.set(o.id,h);return h}
 // ---------- Höhen: Treppen, Dächer, Wandkronen ----------
 // Alles rechnet mit der Höhe A in Metern über dem Erdboden: A = Etage mal Raumhöhe + SPR.h. Daraus folgt, was im Weg steht, worauf man steht und in welcher Etage man ist.
 const TRI=[[0,-1],[1,0],[0,1],[-1,0]],hoeheP=()=>(S.fz||0)*EH+SPR.h,etagen=()=>S.in?0:(S.ups||[]).length;

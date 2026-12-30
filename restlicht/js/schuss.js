@@ -39,12 +39,14 @@ function huelse(E3,w){const g=M3.huelg||(M3.huelg=(()=>{const N=new Netz();N.roh
   // Drehpunkt ist die Schulter: beim Hochschlagen nicht nach oben wandern
   h.position.y-=Math.sin(SCH.p*(1-st))*.36;
   // Verschluss
-  let v=w.v&&o.t.schl?(id==='gewehr'?sanft3(SCH.seit,.3,.44)*(1-sanft3(SCH.seit,.56,.74)):SCH.seit<.03?1:1-sanft3(SCH.seit,.04,.11)):0;
+  let v=w.v&&o.t.schl?(id==='donner'?sanft3(SCH.seit,.2,.34)*(1-sanft3(SCH.seit,.42,.58)):id==='gewehr'?sanft3(SCH.seit,.3,.44)*(1-sanft3(SCH.seit,.56,.74)):SCH.seit<.03?1:1-sanft3(SCH.seit,.04,.11)):0;
   // Nachladen
   const L=o.L;if(L){L.position.set(0,0,0);L.visible=true}const T=o.t;if(T.mag){T.mag.position.set(0,0,0);T.mag.visible=true}
   if(lt>=0){const k=sanft3(lt,0,.13)*(1-sanft3(lt,.86,1));h.rotation.x+=.16*k;h.rotation.z+=(id==='pistole'?.32:.24)*k;h.position.y-=.09*k;h.position.x-=.09*k;const ru=Math.sin(clamp((lt-.62)/.06,0,1)*Math.PI);h.position.y+=ru*.018;
     if(T.mag){const aus=sanft3(lt,.16,.32),ein=sanft3(lt,.42,.62),m=aus-ein;T.mag.position.set(-.03*m,-.42*m,.1*m);T.mag.visible=m<.97;const zu=sanft3(lt,.04,.16)*(1-sanft3(lt,.66,.78)),mp=id==='pistole'?[0,0,0]:id==='mp'?[0,-.03,.02]:[0,-.1,.21];if(L)L.position.set(mp[0]*zu-.03*m,mp[1]*zu-.42*m,mp[2]*zu+.1*m);v=Math.max(v,sanft3(lt,.72,.78)*(1-sanft3(lt,.83,.86)))}
-    else if(L){let b=0;for(const c of[.22,.42,.62])b=Math.max(b,sanft3(lt,c-.1,c-.03)*(1-sanft3(lt,c,c+.07)));const w0=sanft3(lt,.03,.12)*(1-sanft3(lt,.76,.88));L.position.set(-.03*w0,(-.2+b*.17)*w0,(.16+b*.1)*w0);v=Math.max(v,sanft3(lt,.04,.12)*(1-sanft3(lt,.78,.86)))}}
+    else if(L){let b=0;for(const c of[.22,.42,.62])b=Math.max(b,sanft3(lt,c-.1,c-.03)*(1-sanft3(lt,c,c+.07)));const w0=sanft3(lt,.03,.12)*(1-sanft3(lt,.76,.88));L.position.set(-.03*w0,(-.2+b*.17)*w0,(.16+b*.1)*w0);v=Math.max(v,id==='donner'?sanft3(lt,.88,.93)*(1-sanft3(lt,.95,.99)):sanft3(lt,.04,.12)*(1-sanft3(lt,.78,.86)))}}
+  // Vorderschaft und linke Hand gehen beim Durchladen zusammen zurück
+  if(id==='donner'&&L)L.position.z+=v*(w.v||0);
   if(T.schl){T.schl.position.z=v*(w.v||0);if(id==='gewehr')T.schl.rotation.z=Math.min(1,v*3)*.7}
   // Bogen: Sehne ziehen, Pfeil liegt auf
   if(T.se){const da=cnt('pfeil')>0&&(SCH.seit>.34||P.cd<=0),z=da&&ZIEL.e&&!P.mov?.1+ZIEL.q*.17:da&&ZIEL.e?.07:0;if(typeof BOG!=='undefined'&&BOG.an)SCH.zug=.05+.3*Math.sin(BOG.z*Math.PI/2)+(BOG.h>1?Math.sin(REN.t*40)*.004*Math.min(2,BOG.h-1):0);else SCH.zug+=(z-SCH.zug)*(z>SCH.zug?1-Math.exp(-q*9):1);const sw=SCH.seit<.35?Math.sin(SCH.seit*95)*.016*Math.exp(-SCH.seit*11):0,d=SCH.zug+sw;T.se.forEach((m,k)=>{const s=k?-1:1,y=.48,l=Math.hypot(y,d);m.position.set(0,0,.15+d);m.scale.y=l;m.rotation.x=s>0?-Math.atan2(d,y):Math.PI+Math.atan2(d,y)});T.pf.visible=da;T.pf.position.set(.016,.012,.15+d);if(o.R){const R=SCH.R||(SCH.R=new THREE.Vector3());R.set(0,0,SCH.seit<.3?.05:SCH.zug).transformDirection(o.W).multiplyScalar(SCH.seit<.3?.05:SCH.zug);o.R.position.copy(R)}}

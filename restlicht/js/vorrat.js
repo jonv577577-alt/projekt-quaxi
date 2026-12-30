@@ -19,7 +19,7 @@ const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker
   // Häufige Beute: liegt sonst erst als Modell bereit, wenn ein Gegner sie fallen lässt
   beute:'verband kugel schrott teile stoff metall leder pulver medkit fleisch holz stein dose wasser granate pistole gold fell'.split(' '),
   // Grafikprogramme, die sonst erst mitten im Kampf oder beim ersten Bau entstehen: Wände, Dielen, Dächer, Waffen in fremder Hand, Bosse, Funken, Blut, Splitter, Risse
-  probe:['bau','wand','diele','dach','waffe','glanz','boss','hell','funk','blut','splitter','riss','glas','feuer'],
+  probe:['bau','wand','diele','dach','waffe','glanz','boss','hell','funk','blut','splitter','riss','glas','feuer','heli'],
   pr(w){const K=()=>new Netz().box(-.01,-90,-.01,.01,-89.9,.01).fertig(),bild=()=>texAus(cv(4,4)),I3=(g,s,o={})=>this.merk(EGO.topf('vp:'+w+(o.n||''),g,s,{sch:0,max:1,...o}).m),flach=(add)=>new THREE.MeshBasicMaterial({map:bild(),transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:1,vertexColors:false,opacity:1,fog:!add});
     if(w==='wand')for(const id of['wall1','fwand']){const q=wandTeil(id,'o');this.merk(EGO.topf('w:'+id+'o',q.g,q.s,{st:1,max:64}).m)}
     // Baumodus: Vorschau in Blau und Rot, Bauplan und Hammer in der Hand. Sonst ruckt es beim ersten Öffnen
@@ -35,6 +35,9 @@ const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker
     // Fensterglas und Lagerfeuer: samt Schatten auf dem Teil, sonst wird beim ersten Blick auf ein Haus neu übersetzt
     else if(w==='glas'){const o=O[OID.fenster],t=EGO.teil0?EGO.teil0(OID.fenster,o,0):null;if(t&&t[1])this.merk(EGO.topf('o:glas',t[1].g,t[1].s,{st:1,sch:0}).m)}
     else if(w==='feuer'){this.ding('fire',0,0);this.ding('fire',0,2)}
+    // Hubschrauber: nah und fern, mit Bildschirm. Der erste, den man sieht, nimmt dieses fertige Stück
+    else if(w==='heli'){if(typeof SCHRB!=='object'||SCHRB.vor||(EGO.heliS||[]).length)return;const f=SCHRB.neu(null);if(!f){if(!SCHRB.fehlt()&&(this.hn=(this.hn||0)+1)<40)setTimeout(()=>this.probe.push('heli'),1500);return}SCHRB.vor=f;const l=[];f.g.traverse(m=>{if(m.isMesh)l.push(m)});
+      for(const m of l){this.merk(m);if(m.material.isMeshPhongMaterial){const q=new THREE.Mesh(m.geometry,SCHRB.fern(m.material));q.receiveShadow=m.receiveShadow;q.castShadow=m.castShadow;this.merk(q)}}}
     else if(w==='hell')I3(K(),new THREE.MeshBasicMaterial({vertexColors:true}));
     else if(w==='funk')I3(new THREE.PlaneGeometry(.01,.01),flach(1));
     else if(w==='blut')I3(new THREE.PlaneGeometry(.01,.01),flach(0));

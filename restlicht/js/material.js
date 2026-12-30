@@ -6,7 +6,7 @@ const MATF={N:512,U:{value:null},da:0,
   leer(){const n=1,d=new Uint8Array(n*n*48);for(let i=0;i<12;i++)d.set(i<6?[128,0,[70,150,95,70,10,25][i],255]:[128,128,128,255],i*4);return this.tex(d,n)},
   tex(d,n){const t=new THREE.DataArrayTexture(d,n,n,12);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t},
   uni(){if(!this.U.value){this.U.value=this.leer();this.hol()}return this.U},
-  hol(){if(this.p)return this.p;return this.p=new Promise(ok=>{const i=new Image();i.decoding='async';i.onload=()=>{const N=this.N,c=document.createElement('canvas');c.width=N;c.height=N;const X=c.getContext('2d',{willReadFrequently:true}),d=new Uint8Array(N*N*48);let k=0;/* Lage für Lage, damit nichts stockt */const f=()=>{X.drawImage(i,0,-k*N);d.set(X.getImageData(0,0,N,N).data,k*N*N*4);if(++k<12)return setTimeout(f,12);const alt=this.U.value;this.U.value=this.tex(d,N);if(alt)alt.dispose();this.da=1;ok(1)};f()};i.onerror=()=>ok(0);i.src='bilder/stoffe.webp?v='+(document.documentElement.dataset.v||'')})},
+  hol(){if(this.p)return this.p;return this.p=new Promise(ok=>{const i=new Image();i.decoding='async';i.onload=()=>{const N=this.N,c=document.createElement('canvas');c.width=N;c.height=N;const X=c.getContext('2d',{willReadFrequently:true}),d=new Uint8Array(N*N*48);let k=0;/* Lage für Lage, damit nichts stockt */const f=()=>{const t0=performance.now();do{X.drawImage(i,0,-k*N);d.set(X.getImageData(0,0,N,N).data,k*N*N*4);k++}while(k<12&&performance.now()-t0<9);if(k<12)return setTimeout(f,12);const alt=this.U.value;this.U.value=this.tex(d,N);if(alt)alt.dispose();this.da=1;ok(1)};f()};i.onerror=()=>ok(0);i.src='bilder/stoffe.webp?v='+(document.documentElement.dataset.v||'')})},
   // vP Stelle am Modell, vN Richtung, vS wirkliche Größe, vB0..2 Achsen des Modells im Blickraum
   vert(s){return s.replace('#include <common>','#include <common>\nvarying vec3 sP,sN,sA,sB,sC;varying float sS;').replace('#include <begin_vertex>',`#include <begin_vertex>
 sP=position;sN=normal;{mat3 sM=mat3(modelViewMatrix);sS=length(modelMatrix[0].xyz);
@@ -45,4 +45,4 @@ stR=vec3(0.);float mL=floor((vMapUv.y+5.)/10.)-1.;`).replace('#include <color_fr
 if(mL>-.5){vec3 wt=stoffT(mL,mL>4.5?1.6:1.35,mL>4.5?.8:mL>1.5?.5:.55);float hl=mix(wt.x,wt.x*wt.x,.35);float ro=mL>4.5?0.:wt.y*(mL>1.5?.95:.8);diffuseColor.rgb=mix(diffuseColor.rgb*mix(1.,hl,mL>4.5?.85:1.),vec3(.13,.07,.04)*(.5+wt.x),clamp(ro,0.,.9));}`)
   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(normal+stR);')};m.customProgramCacheKey=()=>'moebst';return M3.moebst=m}
 // Schon beim Titelbild laden, damit die erste Waffe fertig aussieht
-setTimeout(()=>MATF.uni(),900);
+setTimeout(()=>MATF.uni(),150);
