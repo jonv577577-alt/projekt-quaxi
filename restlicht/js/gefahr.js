@@ -2,7 +2,7 @@
 // S.gf={s eingestellt, m höchste offene Stufe, p:[Fortschritt], z:[letzte Zählerstände], w Endstand gesehen} · S.ver={Gegenstand:0..5}
 'use strict';
 const GMAX=10,VMAX=5,VKOST=[[1,6,0],[2,10,0],[3,14,3],[5,20,6],[8,30,10]],VFA=['','#cfd3c6','#7fc4e8','#7fc4e8','#d79bf0','#ffb545'];
-const GAUF=[['Besiege den Koloss','kol',1,'Er kommt nur beim Blutmond',''],['Besiege den Wärter','boss',1,'Tief im Bunker','bunker'],['Besiege die Brutmutter','brut',1,'Sie lebt tief in der Mine','stollen'],['Raube eine Festung aus','fest',1,'Achte auf die Karte',''],['Zerstöre einen Spähpanzer','panz',1,'Er fährt am Militärlager','camp'],['Wehre einen Überfall ab','raz',1,'Plünderer kommen zu deiner Basis',''],['Überstehe einen Blutmond','moon',1,'Er kommt jede fünfte Nacht',''],['Erledige 2 Aufträge','job',2,'Beim Händler','post'],['Plündere einen Abwurf','air',1,'Er landet nach dem Signal','']];
+const GAUF=[['Besiege den Koloss','kol',1,'Er kommt nur beim Blutmond',''],['Besiege den Wärter','boss',1,'Tief im Bunker','bunker'],['Besiege die alte Bärin','brut',1,'Sie lebt tief in der Mine','stollen'],['Raube eine Festung aus','fest',1,'Achte auf die Karte',''],['Zerstöre einen Spähpanzer','panz',1,'Er fährt am Militärlager','camp'],['Wehre einen Überfall ab','raz',1,'Plünderer kommen zu deiner Basis',''],['Überstehe einen Blutmond','moon',1,'Er kommt jede fünfte Nacht',''],['Erledige 2 Aufträge','job',2,'Beim Händler','post'],['Plündere einen Abwurf','air',1,'Er landet nach dem Signal','']];
 const gefS=()=>S&&S.gf?S.gf.s:0,gefBereit=()=>!!(S.mast&&S.st.kol);
 const gefHP=()=>1+.14*gefS(),gefDM=()=>1+.07*gefS();
 // Drei Aufgaben je Stufe: eine Jagd und zwei wechselnde

@@ -3,8 +3,8 @@
 'use strict';
 const ZEUG3={T:{},W:{},
   // m: Vorlage, f: Farbe des Metalls, h: Farbe des Rests, g: Glut (Farbe ab Höhe y), s: Maß, d: zusätzliche Vorlage
-  L:{axt:{m:'axt2',f:[.62,.6,.56],h:[.9,.86,.8]},eaxt:{m:'beil'},taxt:{m:'beil',f:[.62,.95,1.25],s:1.1},blutaxt:{m:'axt3',f:[1.5,.42,.36],h:[.75,.6,.55],s:1.1},hacke:{m:'hacke',k:[.62,.56,.48],h:[.95,.8,.62]},ehacke:{m:'hacke',k:[1.15,1.2,1.28],h:[1.05,.72,.48]},thacke:{m:'hacke',k:[.45,.85,1.35],h:[.55,.55,.6]},
-    keule:{m:'keule',n:1},machete:{m:'machete'},glut:{m:'saebel',f:[1.2,.62,.4],g:[1.5,.42,.06],y:.09},obsk:{m:'katana',f:[.5,.36,.95],h:[.8,.7,1]},asche:{m:'estoc',f:[.8,.42,.34],g:[1.1,.2,.05],y:.09},stachel:{m:'dolch',f:[.75,1.05,.5]},tklinge:{m:'katana',f:[.6,.88,1.35]},hammer:{m:'hammer'},
+  L:{axt:{m:'axt2',f:[.62,.6,.56],h:[.9,.86,.8]},eaxt:{m:'beil'},taxt:{m:'beil',f:[.72,.76,.84],s:1.1},blutaxt:{m:'axt3',f:[1.7,.62,.5],h:[1.25,1.05,.85],s:1.1},hacke:{m:'hacke',k:[.62,.56,.48],h:[.95,.8,.62]},ehacke:{m:'hacke',k:[1.15,1.2,1.28],h:[1.05,.72,.48]},thacke:{m:'hacke',k:[.7,.74,.82],h:[.55,.55,.6]},
+    keule:{m:'keule',n:1},machete:{m:'machete'},glut:{m:'saebel'},obsk:{m:'katana',f:[.7,.7,.74],h:[.6,.55,.5]},asche:{m:'estoc'},stachel:{m:'dolch',f:[.86,.95,.78]},tklinge:{m:'katana'},hammer:{m:'hammer'},
     pistole:{m:'pistole'},gewehr:{m:'gewehr',d:'zielrohr'},karab:{m:'gewehr',h:[.78,.7,.62],z:.9}},
   E:{brot:{m:'brot'},kuchen:{m:'kuchen'},dose:{m:'dose'},suppe:{m:'schale'},tee:{m:'kanne'},wasser:{m:'flasche',h:[.8,.95,1.1]},rohw:{m:'flasche',h:[.72,.74,.55]},flasche:{m:'flasche'},verband:{m:'band'},benzin:{m:'kanister'},kugel:{m:'munition'}},
   hol(n){let t=this.T[n];if(!t){t=this.T[n]={da:0};const V='?v='+(document.documentElement.dataset.v||'');t.p=Promise.all([fetch('bilder/zeug/'+n+'.bin'+V).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),fotoBild('bilder/zeug/'+n+'.webp'+V)]).then(([b,bild])=>{

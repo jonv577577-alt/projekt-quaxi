@@ -14,7 +14,7 @@ REC.push({o:'salbe',c:{kamille:3,honig:1},s:1},{o:'bmuschel',c:{muschel:1},s:2},
 Object.assign(ROHW,{kamille:.8,minze:.8,mondb:7,muschel:1,perle:40});
 ob('kamp',{n:'Kamille',hp:1,pk:1,dr:[['kamille',1,3]],re:1.5});
 ob('minzp',{n:'Wilde Minze',hp:1,pk:1,dr:[['minze',1,3]],re:1.5});
-ob('mondp',{n:'Mondblume',hp:1,pk:1,dr:[['mondb',1,1]],re:3,lt:[40,'#8fb4ff']});
+ob('mondp',{n:'Schafgarbe',hp:1,pk:1,dr:[['mondb',1,1]],re:3});
 ob('farn',{n:'Farn',hp:1,pk:1,dr:[['stoff',0,1]],re:1.5});
 ob('schilf',{n:'Schilf',hp:1,pk:1,dr:[['stoff',1,2]],re:1.5});
 ob('stamm',{n:'Umgestürzter Stamm',so:1,hp:10,tl:'axe',inn:2,dr:[['holz',6,9],['pilz',0,2]],re:3});

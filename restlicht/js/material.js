@@ -38,5 +38,11 @@ const STLAGE={holz:0,rinde:0,metall:1,rost:1,edel:1,blech:2,plast:2,keramik:-1,l
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+MATF.kopf+'float stG;').replace('float q=vMapUv.y;',`float sm=floor(vMapUv.y+.0005)-1.,q=vMapUv.y;stR=vec3(0.);stG=vMapUv.x;if(sm>=0.){bool pl=sm>5.5;q=0.;float kl=smoothstep(.25,1.,sS);vec3 wt=stoffT(pl?2.:sm,sm<.5?mix(2.6*sS,1.1,kl):mix(3.4*max(sS,.12),1.5,kl)*(sm>2.5&&sm<4.5?2.4:1.),sm<.5?.3:sm<1.5?.45:pl?.3:sm>2.5&&sm<4.5?.4:.7);float ro=pl?0.:wt.y*(vMapUv.x<.5&&sm>.5&&sm<1.5?2.2:sm>1.5?.9:.6);
 float hl=sm<.5?mix(1.,wt.x,.75):mix(wt.x,wt.x*wt.x,.3);vec3 zc=vec3(mix(1.,hl,pl?.5:1.));if(sm<.5)zc*=mix(vec3(1.1,.94,.82),vec3(1.),clamp(hl,0.,1.));zc=mix(zc,vec3(.13,.07,.04)*(.5+wt.x)/max(vColor.rgb,vec3(.02)),clamp(ro,0.,.9));if(sm>.5&&sm<1.5)zc*=mix(1.,.62,smoothstep(.5,.85,dot(vColor.rgb,vec3(.33))));diffuseColor.rgb*=zc;stG=sm>2.5||sm<.5?wt.z*.5+vMapUv.x*.3:clamp(vMapUv.x*(.55+wt.z*.75)*(1.-ro*.7),0.,1.);}`)
    .replace('#include <opaque_fragment>','#include <opaque_fragment>').replace('float gl=vMapUv.x;','float gl=stG;').replace('normal=normalize(abs(de)*normal+sign(de)*(dFdx(hHo)*r1+dFdy(hHo)*r2));','normal=normalize(abs(de)*normal+sign(de)*(dFdx(hHo)*r1+dFdy(hHo)*r2));normal=normalize(normal+stR);')};m.customProgramCacheKey=()=>'glanzst';return m}}
+// Möbel und Geräte: uv.y trägt die Lage in Zehnerschritten, sonst bleibt der Grundstoff wie er war
+function MOEBSTOFF(){if(M3.moebst)return M3.moebst;const m=stoff(GLATTT().map,{});m.onBeforeCompile=s=>{s.uniforms.stT=MATF.uni();s.vertexShader=MATF.vert(s.vertexShader);
+  s.fragmentShader=MATF.kopf+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+stR=vec3(0.);float mL=floor((vMapUv.y+5.)/10.)-1.;`).replace('#include <color_fragment>',`#include <color_fragment>
+if(mL>-.5){vec3 wt=stoffT(mL,mL>4.5?1.6:1.35,mL>4.5?.8:mL>1.5?.5:.55);float hl=mix(wt.x,wt.x*wt.x,.35);float ro=mL>4.5?0.:wt.y*(mL>1.5?.95:.8);diffuseColor.rgb=mix(diffuseColor.rgb*mix(1.,hl,mL>4.5?.85:1.),vec3(.13,.07,.04)*(.5+wt.x),clamp(ro,0.,.9));}`)
+  .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(normal+stR);')};m.customProgramCacheKey=()=>'moebst';return M3.moebst=m}
 // Schon beim Titelbild laden, damit die erste Waffe fertig aussieht
 setTimeout(()=>MATF.uni(),900);

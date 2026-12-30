@@ -1,5 +1,5 @@
 // Restlicht: besondere Angriffe der Bosse. Jeder hat eigene, die man an der Haltung und am Boden erkennt und denen man ausweichen kann.
-// Wärter: Kettenhaken, Hammerwirbel · Koloss: Felswurf, Sprungschlag · Aschefürst: Feuerregen, Feueratem · Kristallhüter: Strahl, Kristallpanzer · Brutmutter: Netz, Säure
+// Wärter: Kettenhaken, Hammerwirbel · Koloss: Felswurf, Sprungschlag · Aschefürst: Feuerregen, Feueratem · Grubenwart: Schneidbrenner · Alte Bärin: Prankenhieb, Steinschlag
 'use strict';
 const BA={fl:[],pf:[],ke:null,st:[],
   leer(){this.fl.length=this.pf.length=this.st.length=0;this.ke=null},
@@ -20,11 +20,13 @@ const BA={fl:[],pf:[],ke:null,st:[],
   // ---------- Aschefürst ----------
   regen(e){e.wu=1.3;e.pose='hoch';SND.fx('roar');const n=7+(e.ph||0)*3;for(let k=0;k<n;k++){const w=k*2.4,q=k?26+(k%4)*22:0,x=P.x+Math.cos(w)*q,y=P.y+Math.sin(w)*q*.85,l=1.1+k*.17;TEL.push({e,k:'circ',x,y,r:19,l,max:l,f(){if(!BA.lebt(e))return;SND.bei({x,y},'fall');shake=Math.max(shake,5);LTS.push({x,y,r:85,l:.3,c:'#ff9a42'});for(let i=0;i<14;i++)part(x+Math.cos(i)*7,y+Math.sin(i)*5,['#ff7a2e','#ffd24a','#4a3a34'][i%3],95,.6);if(hyp(P.x-x,(P.y-y)*1.1)<21)hurt(e.dmg*.7,x,y,BA.wer(e));if(k%2===0)BA.pfuetze(e,'feuer',x,y,15,3.2)}});BA.flug({k:'glut',e,x0:x-34,y0:y-22,x,y,h0:15,wart:Math.max(0,l-.8),T:Math.min(.8,l),ho:0})}},
   atem(e){const a=this.winkel(e);e.wu=1;e.pose='brust';e.faech=1;SND.fx('growl');for(const s of[-.22,0,.22])TEL.push({e,k:'line',x:e.x,y:e.y,a:a+s,len:118,w:26,l:1,max:1,f(){e.faech=0;if(s||!BA.lebt(e))return;e.strahl=1.5;BA.st.push({k:'feuer',e,a,l:1.5,len:120,n:0});SND.fx('roar')}})},
-  // ---------- Kristallhüter ----------
-  strahl(e){const a=this.winkel(e),v=Math.random()<.5?1:-1,a0=a-v*.85;e.wu=1;SND.bei(e,'strom');TEL.push({e,k:'line',x:e.x,y:e.y,a:a0,len:200,w:9,l:1,max:1,f(){if(!BA.lebt(e))return;e.strahl=1.9;SND.fx('strom');BA.st.push({k:'licht',e,a:a0,v:v*.95,l:1.9,len:200,n:0})}})},
-  // ---------- Brutmutter ----------
-  netz(e){const a=this.winkel(e),x=P.x,y=P.y;e.wu=.7;e.faech=1;SND.bei(e,'spit');TEL.push({e,k:'circ',x,y,r:27,l:1.15,max:1.15,f(){e.faech=0;SND.bei({x,y},'spit');BA.pfuetze(e,'netz',x,y,27,6)}});BA.flug({k:'netz',e,x0:e.x+Math.cos(a)*10,y0:e.y+Math.sin(a)*10,x,y,h0:1.2,wart:.55,T:.6,ho:1.4})},
-  saeure(e){const a=this.winkel(e);e.wu=.8;e.faech=1;SND.fx('growl');for(let k=0;k<4;k++){const q=38+k*30,w=a+(k%2?.16:-.16),x=e.x+Math.cos(w)*q,y=e.y+Math.sin(w)*q,l=.75+k*.13;TEL.push({e,k:'circ',x,y,r:20,l,max:l,f(){e.faech=0;if(!BA.lebt(e))return;SND.bei({x,y},'spit');for(let i=0;i<9;i++)part(x,y,i%2?'#b9cf4a':'#7d9a2a',60,.5);if(hyp(P.x-x,(P.y-y)*1.1)<22)hurt(e.dmg*.55,x,y,BA.wer(e));BA.pfuetze(e,'saeure',x,y,19,5)}});BA.flug({k:'saeure',e,x0:e.x,y0:e.y,x,y,h0:1.1,wart:l-.5,T:.5,ho:.9})}},
+  // ---------- Grubenwart ----------
+  strahl(e){const a=this.winkel(e),v=Math.random()<.5?1:-1,a0=a-v*.85;e.wu=1;SND.bei(e,'strom');TEL.push({e,k:'line',x:e.x,y:e.y,a:a0,len:130,w:16,l:1,max:1,f(){if(!BA.lebt(e))return;e.strahl=1.9;SND.fx('roar');BA.st.push({k:'feuer',e,a:a0,v:v*.95,l:1.9,len:130,n:0})}})},
+  // ---------- Alte Bärin ----------
+  // Prankenhieb: ein breiter Streifen vor ihr, sie macht dabei einen Satz nach vorn
+  pranke(e){const a=this.winkel(e),l=.75;e.wu=l;e.faech=1;SND.fx('growl');TEL.push({e,k:'line',x:e.x,y:e.y,a,len:74,w:52,l,max:l,f(){e.faech=0;if(!BA.lebt(e))return;const x=e.x+Math.cos(a)*22,y=e.y+Math.sin(a)*22;if(!boxHit(x,y,6)){e.x=x;e.y=y}SND.bei(e,'swing');shake=Math.max(shake,5);for(let i=0;i<14;i++)part(e.x+Math.cos(a)*30+Math.cos(i)*16,e.y+Math.sin(a)*30+Math.sin(i)*12,'#8a8478',70,.5);const dx=P.x-e.x,dy=P.y-e.y,q=dx*Math.cos(a)+dy*Math.sin(a),s=Math.abs(dy*Math.cos(a)-dx*Math.sin(a));if(q>-8&&q<56&&s<27){hurt(e.dmg*.9,e.x,e.y,BA.wer(e));P.kx=Math.cos(a)*190;P.ky=Math.sin(a)*190}}})},
+  // Steinschlag: ihr Gebrüll löst Brocken von der Decke
+  geroell(e){e.wu=.9;e.pose='brust';e.faech=1;SND.fx('roar');shake=Math.max(shake,8);for(let k=0;k<6;k++){const w=k*2.4,x=k?P.x+Math.cos(w)*(26+k*9):P.x,y=k?P.y+Math.sin(w)*(22+k*8):P.y,l=.95+k*.14;if(boxHit(x,y,2))continue;TEL.push({e,k:'circ',x,y,r:19,l,max:l,f(){e.faech=0;SND.bei({x,y},'stone');shake=Math.max(shake,4);for(let i=0;i<12;i++)part(x+Math.cos(i)*8,y+Math.sin(i)*6,i%2?'#8f8a80':'#6f6a60',75,.6);if(BA.lebt(e)&&hyp(P.x-x,(P.y-y)*1.1)<21)hurt(e.dmg*.7,x,y,'herabfallende Steine')}});BA.flug({k:'fels',x0:x,y0:y,x,y,h0:4.2,wart:0,T:l,ho:0})}},
   // Welche Angriffe wann kommen. true: Der Angriff läuft
   wahl(e,d){const n=e.ba=(e.ba||0)+1,k=e.k;if(e.ket>0)return false;
     if(k==='boss'){const erst=!(Z.lvl>=2);if(n%(erst?3:2))return false;const q=(e.bb=(e.bb||0)+1)%2;if(q&&d>40&&d<160&&this.sicht(e)){this.haken(e);e.next=2.2;return true}if(!q&&d<130&&!erst){this.wirbel(e);e.next=2.4;return true}return false}
@@ -46,7 +48,7 @@ const BA={fl:[],pf:[],ke:null,st:[],
     this.st=this.st.filter(s=>s.l>0);
     P.netzt=0;for(const p of this.pf){p.l-=dt;p.n-=dt;if(p.a==='feuer'&&Math.random()<dt*9)part(p.x+(Math.random()-.5)*p.r*1.4,p.y+(Math.random()-.5)*p.r,'#ff9a42',18,.5);if(hyp(P.x-p.x,(P.y-p.y)*1.1)<p.r&&!dead&&!(P.roll>0)){if(p.a==='netz')P.netzt=1;else if(p.n<=0){p.n=.75;hurt(p.a==='feuer'?7:6,p.x,p.y,p.w)}}}this.pf=this.pf.filter(p=>p.l>0)}};
 {const a0=egAngriff;egAngriff=function(e,d){return EG[e.k]&&BA.wahl(e,d)?true:a0(e,d)};
- const t0=egTakt;egTakt=function(e,dt){if(e.k==='brutm'){if(e.pw>0||e.stun>0)return t0(e,dt);if(!e.spr&&e.st==='chase'&&!dead&&!(e.wu>0)){e.bn=(e.bn??3)-dt;const d=hyp(P.x-e.x,P.y-e.y);if(e.bn<=0&&d<150&&BA.sicht(e)){e.bn=5.5;e.eg=Math.max(e.eg||0,2);if((e.bb=(e.bb||0)+1)%2)BA.netz(e);else BA.saeure(e);return true}}return t0(e,dt)}
+ const t0=egTakt;egTakt=function(e,dt){if(e.k==='brutm'){if(e.pw>0||e.stun>0)return t0(e,dt);if(!e.spr&&e.st==='chase'&&!dead&&!(e.wu>0)){e.bn=(e.bn??3)-dt;const d=hyp(P.x-e.x,P.y-e.y);if(e.bn<=0&&d<150&&BA.sicht(e)){e.bn=5.5;e.eg=Math.max(e.eg||0,2);if((e.bb=(e.bb||0)+1)%2&&d<80)BA.pranke(e);else BA.geroell(e);return true}}return t0(e,dt)}
    if(!EG[e.k])return t0(e,dt);return BA.takt(e,dt)||t0(e,dt)};
  const u0=update;update=function(dt){u0(dt);if(S&&P)BA.welt(dt)};const e0=enter;enter=function(...a){BA.leer();return e0.apply(this,a)};}
 // ---------- Bild ----------

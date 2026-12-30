@@ -1,6 +1,6 @@
 // Restlicht: Abwechslung im Bunker. z.bx={art, tor:[Felder der Waffenkammertür], pult, la:[Lampen bei Stromausfall], n: Restzeit am Schaltpult, aus:1}
 'use strict';
-const BART={normal:['',''],dunkel:['Stromausfall','Das Schaltpult macht wieder Licht'],gas:['Gasleck','Halte dich von den grünen Wolken fern'],brut:['Nest','Krabbler haben sich eingenistet'],alarm:['Hochsicherheit','Überall Wachgeschütze']};
+const BART={normal:['',''],dunkel:['Stromausfall','Das Schaltpult macht wieder Licht'],gas:['Gasleck','Halte dich von den grünen Wolken fern'],brut:['Hundemeute','Verwilderte Hunde streunen herum'],alarm:['Hochsicherheit','Überall Wachgeschütze']};
 const BZEIT=9;
 function bunkerMehr(z,{cells,E,boss,start,key,gate,lvl,seed,lane}){const W=z.w,H=z.h,r=RNG((seed^0x6b1d)>>>0),at=(x,y)=>y*W+x;
   const art=lvl<2?'normal':['dunkel','gas','brut','alarm'][(((seed-lvl*976)%4)+4)%4],bx=z.bx={art};

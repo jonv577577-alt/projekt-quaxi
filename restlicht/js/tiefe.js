@@ -1,13 +1,13 @@
-// Restlicht: Der Schlund. Endloser Dungeon unter dem Nest der Brutmutter (S.in=3), jede Ebene neu gewürfelt.
+// Restlicht: Der Schlund. Endloser Dungeon unter dem Nest der alten Bärin (S.in=3), jede Ebene neu gewürfelt.
 // S.tie = aktuelle Ebene, wenn man nicht darin steht. S.tf={m: tiefste erreichte Ebene, r:{Rune:Anzahl}, a:[Auswahl], f:{gefundene Einzelstücke}}
 // Zone: tf=Ebene, za=Aufgabe, tor=Feld des Tors, auf=1 offen, rs=aktive Steine, hz=Restzeit beim Aushalten
 'use strict';
-const TART=[{n:'Die Gruft',g:'GRUFT',w:'twand1',l:'tfack1',f:'#7fc8ff',am:[52,58,92],m:['schlurf','kumpel','kumpel','splitter','heuler']},
- {n:'Die Wurzelhallen',g:'MOOS',w:'twand2',l:'tfack2',f:'#8fe07a',am:[44,66,58],m:['spinne','kumpel','speier','spinne','blaeh']},
- {n:'Die Glutkammern',g:'GLUT',w:'twand3',l:'tfack3',f:'#ff9a42',am:[84,54,56],m:['glutling','kumpel','schild','splitter','glutling']}];
+const TART=[{n:'Der Südstollen',g:'GRUFT',w:'twand1',l:'tfack1',f:'#e8d9b0',am:[52,58,92],m:['schlurf','kumpel','kumpel','splitter','heuler']},
+ {n:'Der nasse Stollen',g:'MOOS',w:'twand2',l:'tfack2',f:'#cfe0b0',am:[44,66,58],m:['spinne','kumpel','speier','spinne','blaeh']},
+ {n:'Der Kesselraum',g:'GLUT',w:'twand3',l:'tfack3',f:'#ff9a42',am:[84,54,56],m:['zarbeiter','kumpel','schild','splitter','zarbeiter']}];
 const tArt=n=>TART[((n-1)/5|0)%3];
-const RUNEN={kraft:['Rune der Kraft','12 % mehr Schaden'],haut:['Rune der Haut','8 % weniger Schaden'],lauf:['Rune des Windes','6 % schneller laufen'],blut:['Rune des Blutes','Jeder besiegte Gegner heilt 4 Leben'],hast:['Rune der Hast','10 % schneller angreifen'],funke:['Rune des Funkens','Besiegte Gegner explodieren und treffen andere'],licht:['Rune des Lichts','Du siehst weiter'],glueck:['Rune des Goldes','Mehr Gold in jeder Truhe']};
-const TZIEL={runen:['Drei Runensteine wecken','Jeder Stein ruft Gegner herbei'],jagd:['Den Obersteiger besiegen','Er trägt den Schlüssel zum Tor'],halt:['Die Glocke läuten','Halte danach 25 Sekunden durch'],hueter:['Den Kristallhüter besiegen','Er bewacht das Tor und einen Schatz']};
+const RUNEN={kraft:['Kraft','12 % mehr Schaden'],haut:['Dicke Haut','8 % weniger Schaden'],lauf:['Leichte Füße','6 % schneller laufen'],blut:['Zähigkeit','Jeder besiegte Gegner heilt 4 Leben'],hast:['Schnelle Hand','10 % schneller angreifen'],funke:['Funkenschlag','Besiegte Gegner explodieren und treffen andere'],licht:['Helle Lampe','Du siehst weiter'],glueck:['Glück','Mehr Gold in jeder Truhe']};
+const TZIEL={runen:['Drei Schaltkästen einschalten','Der Lärm lockt jedes Mal Gegner an'],jagd:['Den Obersteiger besiegen','Er trägt den Schlüssel zum Tor'],halt:['Die Glocke läuten','Halte danach 25 Sekunden durch'],hueter:['Den Grubenwart besiegen','Er bewacht das Tor und einen Schatz']};
 const runeN=k=>S&&S.in===3&&S.tf&&S.tf.r&&S.tf.r[k]||0;
 const tfS=()=>S.tf=S.tf||{m:1,r:{},f:{}};
 // Welche Zone gehört zu welchem Ort: 'bun' Bunker, 'hoe' Mine, 'tie' Schlund. Der betretene liegt immer in S.dun
@@ -50,7 +50,7 @@ function tHinauf(){if(S.tp)return;S.in=2;S.fz=0;const b=S.tb||[S.hoe.sx,S.hoe.sy
 function tOffen(){const z=Z;if(z.auf)return;z.auf=1;z.hz=0;setObj(z.tor,'ttoro');SND.fx('quest');SND.fx('metal');shake=8;LTS.push({x:z.tor%z.w*T+8,y:(z.tor/z.w|0)*T+8,r:170,l:.6,c:tArt(z.tf).f});xp(15+z.tf*3);UI.big('Das Tor ist offen','Die Karte zeigt dir den Weg nach unten');UI.dirty=1;SAVE.now(S)}
 function rufWelle(n,X,Y){const A=tArt(Z.tf);for(let k=0,t=0;k<n&&t<60;t++){const a=Math.random()*TAU,q=54+Math.random()*50,x=X+Math.cos(a)*q,y=Y+Math.sin(a)*q;if(!inZ(tx(x),tx(y))||Z.g[idx(tx(x),tx(y))]===G.VOID||boxHit(x,y,5)||!los(x,y-4,X,Y+10)&&t<40)continue;const e=spawn(A.m[Math.random()*A.m.length|0],x,y);e.st='chase';e.add=1;for(let i=0;i<10;i++)part(x+Math.random()*12-6,y-Math.random()*16,A.f,24,.7);k++}}
 function tiefeTun(u,i){const z=Z,X=i%z.w*T+8,Y=(i/z.w|0)*T+8;
-  if(u==='schlund'){if(nestZu()){SND.fx('no');return say('Erst die Brutmutter besiegen')}UI.open('schlund')}
+  if(u==='schlund'){if(nestZu()){SND.fx('no');return say('Erst die alte Bärin besiegen')}UI.open('schlund')}
   else if(u==='tauf')UI.open('tauf');
   else if(u==='tzu'){SND.fx('no');say(TZIEL[z.za][0]+', dann öffnet sich das Tor')}
   else if(u==='tab'){const t=tfS();if(!t.a){const k=Object.keys(RUNEN);t.a=[];const r=S.tp?RNG(tpSaat(Z.tf)+5):Math.random;while(t.a.length<3)t.a.push(k.splice(r()*k.length|0,1)[0])}UI.open('rune')}
@@ -58,16 +58,16 @@ function tiefeTun(u,i){const z=Z,X=i%z.w*T+8,Y=(i/z.w|0)*T+8;
   else if(u==='tglock'){if(z.auf)return say('Sie ist verstummt');if(z.hz>0)return say('Halte durch!');z.hz=25;z.hw=0;SND.tone(196,2.2,{v:.25});SND.tone(294,1.8,{v:.14});shake=6;UI.big('Die Glocke läutet','Halte 25 Sekunden durch');UI.dirty=1}}
 function tiefeUI(k,v){if(k==='tstart'){tfS().r={};UI.close();ebene(+v)}else if(k==='trueck'){tfS().r={};UI.close();S.tb=[P.x,P.y+3];tiefHin(S.tie,S.tie.tf)}else if(k==='thoch'){UI.close();tHinauf()}
   else if(k==='rwahl'){const t=tfS();if(!Z.auf||!t.a||!t.a.includes(v))return;t.r[v]=(t.r[v]||0)+1;SND.fx('quest');UI.close();ebene(Z.tf+1)}}
-const runHTML=()=>{const r=tfS().r,k=Object.keys(r).filter(q=>r[q]);return k.length?`<p class="dim">Deine Runen:</p><div class="cost">${k.map(q=>`<span>${pic('r_'+q)}${r[q]}</span>`).join('')}</div>`:''};
-function tiefeHTML(p){const t=tfS();if(p==='schlund'){const st=[1];for(let n=6;n<=t.m;n+=5)st.push(n);const g=tGrab()&&S.tie;return UI.head('Der Schlund')+`<div class="kapi"><p>Ein Schacht ohne Boden. Jede Ebene ist anders, und nach jeder wählst du eine Rune, die dich bis zum Ende des Abstiegs stärker macht.</p><p class="dim">Tiefste Ebene: ${S.st.tief||0}. Alle fünf Ebenen wartet ein Kristallhüter mit einem Schatz. Danach kannst du von dort aus starten.</p></div><div class="list">${g?`<button class="rec" data-a="trueck" style="--r:#ffcf5a">${pic('ruck','l')}<span><b>Zu deinem Rucksack</b><small>Er liegt auf Ebene ${S.tie.tf}.</small></span></button>`:''}${st.reverse().map(n=>`<button class="rec" data-a="tstart:${n}">${pic('r_licht','l')}<span><b>Ab Ebene ${n}</b><small>${tArt(n).n}</small></span></button>`).join('')}</div>`}
+const runHTML=()=>{const r=tfS().r,k=Object.keys(r).filter(q=>r[q]);return k.length?`<p class="dim">Deine Verbesserungen:</p><div class="cost">${k.map(q=>`<span>${pic('r_'+q)}${r[q]}</span>`).join('')}</div>`:''};
+function tiefeHTML(p){const t=tfS();if(p==='schlund'){const st=[1];for(let n=6;n<=t.m;n+=5)st.push(n);const g=tGrab()&&S.tie;return UI.head('Der Schlund')+`<div class="kapi"><p>Ein Schacht ohne Boden. Jede Ebene ist anders, und nach jeder wählst du eine Verbesserung, die dich bis zum Ende des Abstiegs stärker macht.</p><p class="dim">Tiefste Ebene: ${S.st.tief||0}. Alle fünf Ebenen wartet der Grubenwart mit einem Schatz. Danach kannst du von dort aus starten.</p></div><div class="list">${g?`<button class="rec" data-a="trueck" style="--r:#ffcf5a">${pic('ruck','l')}<span><b>Zu deinem Rucksack</b><small>Er liegt auf Ebene ${S.tie.tf}.</small></span></button>`:''}${st.reverse().map(n=>`<button class="rec" data-a="tstart:${n}">${pic('r_licht','l')}<span><b>Ab Ebene ${n}</b><small>${tArt(n).n}</small></span></button>`).join('')}</div>`}
   if(p==='tauf'&&S.tp)return UI.head('Prüfung beenden?')+`<div class="kapi"><p>Dein Ergebnis zählt: ${S.tp.p} Punkte, dazu dein Gold.</p><div class="row"><button class="go" data-a="tagaus">Beenden</button><button data-a="close">Weiter hinab</button></div></div>`;
-  if(p==='tauf')return UI.head('Zurück in die Mine?')+`<div class="kapi"><p>Deine Beute behältst du. Die Runen verlöschen, und der nächste Abstieg beginnt auf einer neuen Ebene.</p>${runHTML()}<div class="row"><button class="go" data-a="thoch">Hinauf</button><button data-a="close">Hier bleiben</button></div></div>`;
-  const n=Z.tf+1;return UI.head('Wähle eine Rune')+`<div class="list runen">${(t.a||[]).map(k=>`<button class="rec" data-a="rwahl:${k}" style="--r:${tArt(Z.tf).f}">${pic('r_'+k,'l')}<span><b>${RUNEN[k][0]}</b><small>${RUNEN[k][1]}${t.r[k]?' · du hast '+t.r[k]:''}</small></span></button>`).join('')}</div><p class="dim">Danach geht es hinab auf Ebene ${n}${n%5===0?'. Dort wartet ein Kristallhüter!':n%5===1?': '+tArt(n).n+'.':'.'}</p>${runHTML()}`}
-const tiefeChip=()=>{if(S.in!==3||!Z.tf||E.some(e=>e.k==='hueter'&&e.on&&e.hp>0))return'';const z=Z;return`<i>Ebene ${z.tf}</i>`+(z.auf?'<i class="g">Tor offen</i>':z.za==='runen'?`<i class="y">Runensteine ${z.rs}/3</i>`:z.hz>0?`<i class="r">Noch ${Math.ceil(z.hz)} s</i>`:`<i class="y">${{jagd:'Besiege den Obersteiger',halt:'Finde die Glocke',hueter:'Besiege den Hüter'}[z.za]}</i>`)};
+  if(p==='tauf')return UI.head('Zurück in die Mine?')+`<div class="kapi"><p>Deine Beute behältst du. Die Verbesserungen verfallen, und der nächste Abstieg beginnt auf einer neuen Ebene.</p>${runHTML()}<div class="row"><button class="go" data-a="thoch">Hinauf</button><button data-a="close">Hier bleiben</button></div></div>`;
+  const n=Z.tf+1;return UI.head('Wähle eine Verbesserung')+`<div class="list runen">${(t.a||[]).map(k=>`<button class="rec" data-a="rwahl:${k}" style="--r:${tArt(Z.tf).f}">${pic('r_'+k,'l')}<span><b>${RUNEN[k][0]}</b><small>${RUNEN[k][1]}${t.r[k]?' · du hast '+t.r[k]:''}</small></span></button>`).join('')}</div><p class="dim">Danach geht es hinab auf Ebene ${n}${n%5===0?'. Dort wartet der Grubenwart!':n%5===1?': '+tArt(n).n+'.':'.'}</p>${runHTML()}`}
+const tiefeChip=()=>{if(S.in!==3||!Z.tf||E.some(e=>e.k==='hueter'&&e.on&&e.hp>0))return'';const z=Z;return`<i>Ebene ${z.tf}</i>`+(z.auf?'<i class="g">Tor offen</i>':z.za==='runen'?`<i class="y">Schaltkästen ${z.rs}/3</i>`:z.hz>0?`<i class="r">Noch ${Math.ceil(z.hz)} s</i>`:`<i class="y">${{jagd:'Besiege den Obersteiger',halt:'Finde die Glocke',hueter:'Besiege den Grubenwart'}[z.za]}</i>`)};
 // ---------- Takt, Fallen, Tode ----------
 const dornP=i=>(S.play+i*.41)%3.4;// bis 1.7 unten, bis 2.2 Vorwarnung, danach oben
 // Licht, das Gegner im Schlund selbst abgeben
-const tiefeLicht=put=>{let n=0;for(const e of E){if(e.hp<=0)continue;if(e.k==='hueter')put(e.x,e.y-26,84,'#7fdcff',.85);else if(n<7&&e.k==='kumpel'){n++;put(e.x,e.y-16,24,'#ffd890',.55)}else if(n<7&&e.k==='splitter'){n++;put(e.x,e.y-6,20,'#7fdcff',.6)}}};
+const tiefeLicht=put=>{let n=0;for(const e of E){if(e.hp<=0)continue;if(e.k==='hueter')put(e.x,e.y-26,60,'#ffb060',.6);else if(n<7&&e.k==='kumpel'){n++;put(e.x,e.y-16,24,'#ffd890',.55)}}};
 let tdT=0;const DORN=new Map();
 function tiefeTakt(dt){if(S.in!==3||!Z.tf||dead)return;const z=Z;
   if(z.hz>0){z.hz-=dt;if((z.hw-=dt)<=0){z.hw=3.4;rufWelle(1+Math.min(3,z.tf/5|0)+(E.length<4?1:0),P.x,P.y);SND.tone(196,1.6,{v:.14})}if(z.hz<=0){for(const e of E)if(e.add&&e.hp>0){e.hp=0;burst(e.x,e.y-8,[tArt(z.tf).f,'#fff4e0'],14,70)}tOffen()}}
@@ -76,11 +76,11 @@ function tiefeTakt(dt){if(S.in!==3||!Z.tf||dead)return;const z=Z;
 function tiefeTot(e){if(S.in!==3||!Z.tf)return;tpTot(e);const b=runeN('blut'),f=runeN('funke');if(b&&P.hp>0){P.hp=Math.min(100,P.hp+4*b);UI.bars=1}
   if(f&&!e.fk){for(let k=0;k<16;k++)part(e.x+Math.cos(k)*8,e.y-6+Math.sin(k)*6,['#ffe08a','#7fc8ff'][k%2],110,.4);LTS.push({x:e.x,y:e.y-6,r:90,l:.16,c:'#bfe4ff'});for(const o of[...E])if(o!==e&&o.hp>0&&hyp(o.x-e.x,o.y-e.y)<46){o.fk=1;hurtMob(o,14*f*Z.lvl**.5,(o.x-e.x)*2,(o.y-e.y)*2);o.fk=0}}
   if(e.src&&e.src.tk){UI.big('Obersteiger besiegt','Sein Schlüssel passt ins Tor');tOffen()}
-  if(e.k==='hueter'){S.st.hueter=(S.st.hueter||0)+1;shake=14;for(const x of E)if(x!==e&&x.add)x.hp=0;const R=Z.bossRoom,i=(R[1]+2)*Z.w+R[0]+(R[2]>>1)+2;setObj(i,'tschatz');xp(60+Z.tf*4);tOffen();UI.big('Kristallhüter besiegt','Sein Schatz gehört dir. Der Weg nach unten ist frei.')}}
+  if(e.k==='hueter'){S.st.hueter=(S.st.hueter||0)+1;shake=14;for(const x of E)if(x!==e&&x.add)x.hp=0;const R=Z.bossRoom,i=(R[1]+2)*Z.w+R[0]+(R[2]>>1)+2;setObj(i,'tschatz');xp(60+Z.tf*4);tOffen();UI.big('Grubenwart besiegt','Sein Schatz gehört dir. Der Weg nach unten ist frei.')}}
 // Kristallhüter: Splitterfächer und Kristalle, die aus dem Boden brechen
-function kristallMehr(e,dx,dy,d){const n=e.an2=(e.an2||0)+1,c='#7fe0ff';
-  if(n%3===1){e.wu=.8;const a=Math.atan2(dy,dx),m=Z.tf>=10?3:2;for(let k=-m;k<=m;k++){const w=a+k*.34;TEL.push({e,k:'line',x:e.x,y:e.y-4,a:w,len:180,w:9,l:.75,max:.75,f(){if(e.hp<=0)return;SND.fx('shot');SH.push({z:0,b:1,wer:'der Kristallhüter',x:e.x+Math.cos(w)*14,y:e.y-10+Math.sin(w)*14,vx:Math.cos(w)*185,vy:Math.sin(w)*185,d:Math.round(e.dmg*.55),l:1.2})}})}return true}
-  if(n%3===2){e.wu=.9;SND.fx('roar');const R=Z.bossRoom;for(let k=0;k<5+Math.min(5,Z.tf/5|0);k++){const x=k?clamp(P.x+Math.random()*150-75,R[0]*T+10,(R[0]+R[2])*T-10):P.x,y=k?clamp(P.y+Math.random()*120-60,R[1]*T+10,(R[1]+R[3])*T-10):P.y,l=.85+k*.13;TEL.push({e,k:'circ',x,y,r:21,l,max:l,f(){if(e.hp<=0)return;SND.fx('stone');shake=Math.max(shake,4);for(let i=0;i<14;i++)part(x+Math.random()*20-10,y-Math.random()*18,i%2?c:'#e6fbff',40,.6);LTS.push({x,y,r:70,l:.25,c});if(hyp(P.x-x,(P.y-y)*1.15)<23)hurt(e.dmg*.85,x,y,'der Kristallhüter')}})}return true}
+function kristallMehr(e,dx,dy,d){const n=e.an2=(e.an2||0)+1,c='#ff9a42';
+  if(n%3===1){e.wu=.8;const a=Math.atan2(dy,dx),m=Z.tf>=10?3:2;for(let k=-m;k<=m;k++){const w=a+k*.34;TEL.push({e,k:'line',x:e.x,y:e.y-4,a:w,len:180,w:9,l:.75,max:.75,f(){if(e.hp<=0)return;SND.fx('shot');SH.push({z:0,b:1,wer:'der Grubenwart',x:e.x+Math.cos(w)*14,y:e.y-10+Math.sin(w)*14,vx:Math.cos(w)*185,vy:Math.sin(w)*185,d:Math.round(e.dmg*.55),l:1.2})}})}return true}
+  if(n%3===2){e.wu=.9;SND.fx('roar');const R=Z.bossRoom;for(let k=0;k<5+Math.min(5,Z.tf/5|0);k++){const x=k?clamp(P.x+Math.random()*150-75,R[0]*T+10,(R[0]+R[2])*T-10):P.x,y=k?clamp(P.y+Math.random()*120-60,R[1]*T+10,(R[1]+R[3])*T-10):P.y,l=.85+k*.13;TEL.push({e,k:'circ',x,y,r:21,l,max:l,f(){if(e.hp<=0)return;SND.fx('stone');shake=Math.max(shake,4);for(let i=0;i<14;i++)part(x+Math.random()*20-10,y-Math.random()*18,i%2?c:'#ffe9b0',40,.6);LTS.push({x,y,r:70,l:.25,c});if(hyp(P.x-x,(P.y-y)*1.15)<23)hurt(e.dmg*.85,x,y,'der Grubenwart')}})}return true}
   return false}
 // ---------- Beute ----------
 const TEINZ=['tklinge','tkrone','tpanz'];
@@ -90,8 +90,8 @@ LOOT.tiefe=[2,3,[['gold',1,3,2.2],['metall',4,9,4],['schrott',8,16,4],['kugel',8
 LOOT.tschatz=[2,3,[['titan',3,6,3],['teile',3,6,3],['metall',10,18,3],['kugel',18,34,3],['granate',2,4,2],['serum',1,2,1.5],['adren',1,2,2]]];
 Object.assign(MOB,{kumpel:{n:'Verschütteter',hp:54,dmg:13,sp:33,r:5,atk:1.1,see:118,dr:[['kohle',.35,1,3],['schrott',.3,1,3],['verband',.08,1,1]]},
  steiger:{n:'Obersteiger',hp:270,dmg:19,sp:37,r:7,atk:1.35,see:170,hv:1,dr:[['gold',1,2,4],['metall',1,4,8],['medkit',.6,1,1]]},
- splitter:{n:'Kristallkäfer',hp:26,dmg:9,sp:76,r:4,atk:1,see:128,beast:1,fo:4,dr:[['kristall',.12,1,1]]},
- hueter:{n:'Der Kristallhüter',wer:'der Kristallhüter',hp:1500,dmg:22,sp:33,r:12,atk:1.6,see:400,hv:1,big:1,fo:5,dr:[]}});
+ splitter:{n:'Ratte',hp:26,dmg:9,sp:76,r:4,atk:1,see:128,beast:1,fo:4,dr:[['kristall',.12,1,1]]},
+ hueter:{n:'Der Grubenwart',wer:'der Grubenwart',hp:1500,dmg:22,sp:33,r:12,atk:1.6,see:400,hv:1,big:1,fo:5,dr:[]}});
 Object.assign(I,{tklinge:{n:'Runenklinge',r:3,k:'wep',dmg:52,cd:.36,rg:29,kb:90,leech:1,light:1,d:'Aus dem Schlund. Lange Klinge, jeder Treffer heilt dich ein wenig.'},
  tkrone:{n:'Krone der Tiefe',r:3,k:'kl',sl:'kopf',df:.15,warm:.1,licht:1,pal:{helm:'#e0b23c',helm2:'#9a6f1c',helm3:'#ffe08a',visor:'#7fe0ff'},d:'Kopf. 15 % weniger Schaden, und ihr Kristall leuchtet dir den Weg.'},
  tpanz:{n:'Runenpanzer',r:3,k:'arm',df:.62,look:13,d:'62 % weniger Schaden. Die Runen darin glimmen noch.'}});
@@ -99,14 +99,14 @@ ob('schlund',{n:'Schlund',so:1,inn:0,use:'schlund',big:1,lt:[78,'#7fc8ff'],pulse
 ob('tleiter',{n:'Leiter nach oben',so:1,inn:2,use:'tauf',big:1,lt:[46,'#ffe0a8']});
 ob('ttor',{n:'Verschlossenes Tor',so:1,inn:0,use:'tzu',big:1});
 ob('ttoro',{n:'Tor in die Tiefe',so:1,inn:0,use:'tab',big:1,lt:[84,'#bfe4ff'],pulse:1});
-ob('runst',{n:'Runenstein',so:1,inn:2,use:'runst',big:1,lt:[34,'#8f8aff'],pulse:1});
-ob('runsta',{n:'Wacher Runenstein',so:1,inn:2,big:1,lt:[76,'#8fd8ff']});
+ob('runst',{n:'Schaltkasten',so:1,inn:2,use:'runst',big:1,lt:[22,'#ff6a4a']});
+ob('runsta',{n:'Schaltkasten, an',so:1,inn:2,big:1,lt:[60,'#9dffa8']});
 ob('tglock',{n:'Totenglocke',so:1,inn:1,use:'tglock',big:1,lt:[44,'#ffcf5a']});
 ob('tkiste',{n:'Alte Truhe',so:1,inn:1,box:'tiefe',once:1});
-ob('tschatz',{n:'Schatz des Hüters',so:1,inn:1,box:'tschatz',once:1,lt:[64,'#ffcf5a'],pulse:1});
+ob('tschatz',{n:'Kiste des Grubenwarts',so:1,inn:1,box:'tschatz',once:1,lt:[64,'#ffcf5a'],pulse:1});
 ob('tkrug',{n:'Urne',so:1,inn:4,hp:2,tl:'axe',dr:[['schrott',1,3]]});
 ob('tdorn',{n:'Stachelfalle',flat:1});
-TART.forEach((a,k)=>{ob(a.w,{n:'Mauer',so:1,wall:1,opq:1});ob(a.l,{n:'Runenlicht',so:1,inn:4,lt:[78,a.f]})});
+TART.forEach((a,k)=>{ob(a.w,{n:'Mauer',so:1,wall:1,opq:1});ob(a.l,{n:'Grubenlampe',so:1,inn:4,lt:[78,a.f]})});
 // ---------- Bilder ----------
 const TFM={tdorn:1,schlund:1,ttoro:1,runst:1,runsta:1,tglock:1,tfack1:1,tfack2:1,tfack3:1};
 function malTiefe(X,o,i,x,y,ox,oy,t){const cx=x*16+8-ox,b=y*16+16-oy,F=(c,a,d,w,h)=>{X.fillStyle=c;X.fillRect(Math.round(a),Math.round(d),w,h)};

@@ -1,7 +1,7 @@
 // Restlicht: Endgegner. Kampfphasen, Deckung gegen Dauerfeuer, Taumeln und neue Angriffe
 'use strict';
 // r: Schaden je Sekunde, den er voll nimmt, darüber geht er in Deckung. ph: Schwellen der Phasen. hp: Lebensfaktor
-const EG={boss:{n:'der Wärter',r:62,ph:[.66,.33],f:['#8a8478','#6b665c'],h:26},koloss:{n:'der Koloss',r:62,ph:[.66,.33],f:['#8a8478','#ff7a2e'],h:40},fuerst:{n:'der Aschefürst',r:70,ph:[.7,.4],f:['#ff7a2e','#ffd24a'],h:42},hueter:{n:'der Kristallhüter',r:66,ph:[.66,.33],f:['#7fe0ff','#4c587f'],h:36},brutm:{n:'die Brutmutter',r:75,ph:[.6,.3],f:['#7a5f78','#b9cf4a'],h:22}};
+const EG={boss:{n:'der Wärter',r:62,ph:[.66,.33],f:['#8a8478','#6b665c'],h:26},koloss:{n:'der Koloss',r:62,ph:[.66,.33],f:['#8a8478','#ff7a2e'],h:40},fuerst:{n:'der Aschefürst',r:70,ph:[.7,.4],f:['#ff7a2e','#ffd24a'],h:42},hueter:{n:'der Grubenwart',r:66,ph:[.66,.33],f:['#ff9a42','#6b665c'],h:36},brutm:{n:'die alte Bärin',r:75,ph:[.6,.3],f:['#6b5a48','#3a2a20'],h:22}};
 const egVon=e=>e.k==='boss'&&!(Z.lvl>=2)?null:EG[e.k];
 function endSchaden(e,d){const g=egVon(e);if(e.stun>0&&EG[e.k]){e.gelb=1;return d*(g?1.6:1.3)}e.gelb=0;if(!g)return d;if(e.pw>0){e.grau=1;return Math.min(d*.1,6)}
   const R=g.r*(1+.18*((Z.lvl||1)-1));let w=d;const zeit=S.play-(e.dz??S.play);e.dz=S.play;e.dk=Math.max(0,(e.dk||0)-zeit*R);e.grau=0;
@@ -18,9 +18,9 @@ function ringe(e,g,n){const x=e.x,y=e.y;e.wu=.8;for(let k=0;k<n;k++){const a=k*3
 function beben(e,g){const a=Math.atan2(P.y-e.y,P.x-e.x),x0=e.x,y0=e.y;e.wu=.9;SND.fx('roar');for(const s of e.ph>1?[-.38,0,.38]:[0])for(let k=1;k<7;k++){const x=x0+Math.cos(a+s)*k*27,y=y0+Math.sin(a+s)*k*27,l=.7+k*.12;if(S.in&&Z.g[idx(tx(x),tx(y))]===G.VOID)break;TEL.push({e,k:'circ',x,y,r:15,l,max:l,f(){if(!egWarn(e))return;SND.fx('fall');shake=Math.max(shake,4);for(let i=0;i<9;i++)part(x+Math.cos(i)*8,y+Math.sin(i)*6,g.f[i%2],75,.6);if(!S.in)smash(x,y,14,60);if(hyp(P.x-x,(P.y-y)*1.15)<17)hurt(e.dmg*.8,x,y,g.n)}})}}
 // Sturmkette: mehrere Anläufe hintereinander, danach ist er kurz außer Atem
 function sturm(e,g){if(!(e.ket>0))e.ket=e.ph+1;e.ket--;const a=Math.atan2(P.y-e.y,P.x-e.x);e.dx=Math.cos(a);e.dy=Math.sin(a);e.wu=.55;e.next=.05;const zu=e.ket;TEL.push({e,k:'line',x:e.x,y:e.y,a,len:175,w:22,l:.55,max:.55,f(){if(!egWarn(e))return;e.dash=.6;e.aus=zu?0:1}})}
-// Sprung der Brutmutter
+// Sprung der alten Bärin
 function sprung(e,g){const x=P.x,y=P.y,x0=e.x,y0=e.y;e.wu=.85;e.spr={x0,y0,x,y,t:0,d:.8};TEL.push({e,k:'circ',x,y,r:32,l:.8,max:.8,f(){e.spr=null;if(!egWarn(e))return;if(!boxHit(x,y,6)){e.x=x;e.y=y}SND.fx('slam');shake=Math.max(shake,8);for(let i=0;i<20;i++)part(x+Math.cos(i)*18,y+Math.sin(i)*14,g.f[i%2],80,.6);if(hyp(P.x-x,(P.y-y)*1.1)<34)hurt(e.dmg*.8,x,y,g.n)
-  if(e.ph>1)for(let k=0;k<9;k++){const w=k/9*TAU;SH.push({z:e.z,wer:g.n,x,y:y-8,vx:Math.cos(w)*95,vy:Math.sin(w)*95,d:Math.round(e.dmg*.45),l:1.3})}}})}
+  }})}
 // Vor dem normalen Verhalten. true: Dieser Takt ist verbraucht
 function egTakt(e,dt){const g=egVon(e);if(!g)return false;
   if(e.pw>0){e.pw-=dt;e.mv=0;e.x+=Math.sin(S.play*70)*.5;if(Math.random()<dt*30)part(e.x+Math.random()*26-13,e.y-Math.random()*g.h,g.f[1],26,.6);return true}

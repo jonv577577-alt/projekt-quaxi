@@ -105,7 +105,7 @@ const I={
   gold:{n:'Gold',m:99,k:'mat',r:2,d:'Tief in der Mine. Der Händler zahlt gut dafür.'},
   kristall:{n:'Kristall',m:99,k:'mat',r:2,d:'Leuchtet von selbst. Für die Stirnlampe.'},
   stirn:{n:'Stirnlampe',r:2,k:'kl',sl:'kopf',df:.04,licht:1,pal:{helm:'#4f565f',helm2:'#33373e',helm3:'#a9b0b8'},d:'Kopf. Leuchtet im Dunkeln viel weiter.'},
-  stachel:{n:'Giftstachel',r:3,k:'wep',dmg:58,cd:.4,rg:27,kb:70,stab:1,burn:2,d:'Von der Brutmutter. Vergiftet Gegner.'},
+  stachel:{n:'Giftstachel',r:3,k:'wep',dmg:58,cd:.4,rg:27,kb:70,stab:1,burn:2,d:'Von der alten Bärin. Vergiftet Gegner.'},
   huhn:{n:'Huhn',m:8,k:'mat',d:'Lebendig! Setz es in einen Hühnerstall.'},
   saat:{n:'Weizensaat',m:99,k:'mat',d:'Säe sie in ein Beet. Oft in Büschen.'},
   weizen:{n:'Weizen',m:99,k:'mat',d:'Für Brot und Kuchen. Hühner mögen ihn auch.'},
@@ -208,12 +208,12 @@ ob('hhart',{n:'Urgestein',so:1,wall:1,opq:1});
 ob('hkohle',{n:'Kohleader',so:1,wall:1,opq:1,hp:12,tl:'pick',dr:[['kohle',3,5]],erde:1});
 ob('herz',{n:'Erzader',so:1,wall:1,opq:1,hp:14,tl:'pick',dr:[['erz',4,6]],erde:1});
 ob('hgold',{n:'Goldader',so:1,wall:1,opq:1,hp:20,tl:'pick',min:4,mt:'Metallhacke',dr:[['gold',2,4]],erde:1});
-ob('hkrist',{n:'Kristalle',so:1,inn:2,hp:16,tl:'pick',min:4,mt:'Metallhacke',dr:[['kristall',1,2]],lt:[60,'#6fd0ff'],pulse:1});
-ob('hpilz',{n:'Leuchtpilze',hp:1,pk:1,dr:[['pilz',1,3]],lt:[36,'#4fe0c0']});
+ob('hkrist',{n:'Kristalle',so:1,inn:2,hp:16,tl:'pick',min:4,mt:'Metallhacke',dr:[['kristall',1,2]]});
+ob('hpilz',{n:'Höhlenpilze',hp:1,pk:1,dr:[['pilz',1,3]]});
 ob('hstal',{n:'Tropfstein',so:1,inn:4,hp:6,tl:'pick',dr:[['stein',2,4]]});
 ob('hkiste',{n:'Kiste der Bergleute',so:1,inn:1,box:'hoehle'});
-ob('hei',{n:'Spinnenei',so:1,inn:3,hp:8,tl:'axe',dr:[['stoff',2,4]]});
-ob('hnest',{n:'Schatz im Nest',so:1,inn:1,box:'hnest',lt:[50,'#ffcf5a']});
+ob('hei',{n:'Lumpenhaufen',so:1,inn:3,hp:8,tl:'axe',dr:[['stoff',2,4]]});
+ob('hnest',{n:'Rucksack eines Bergmanns',so:1,inn:1,box:'hnest',lt:[50,'#ffcf5a']});
 ob('stall',{n:'Hühnerstall',so:1,inn:1,hp:160,bd:{holz:18,stoff:4},st:1,box:'own',d:'Für bis zu 8 Hühner. Mit Mais, Weizen oder Saatgut legen sie Eier.'});
 ob('beetx',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet'});
 ob('beetxr',{n:'Beet',hp:60,bd:{holz:8},st:1,flat:1,use:'beet'});
@@ -269,8 +269,8 @@ const MOB={
   koloss:{n:'Der Koloss',hp:1100,dmg:26,sp:30,r:11,atk:1.8,see:900,hv:1,big:1,fo:7,dr:[]},
   whirsch:{n:'Weißer Hirsch',hp:36,dmg:0,sp:82,r:5,see:112,prey:1,fo:4,dr:[['wfell',1,1,1],['fleisch',1,3,5],['leder',1,2,3]]},
   hirsch:{n:'Hirsch',hp:20,dmg:0,sp:72,r:5,see:78,prey:1,fo:4,dr:[['fleisch',1,3,4],['leder',1,2,3]]},
-  spinne:{n:'Krabbler',hp:34,dmg:10,sp:62,r:5,atk:1.1,see:120,beast:1,fo:4,dr:[['stoff',.6,1,3],['kohle',.2,1,2]]},
-  brutm:{n:'Brutmutter',hp:1150,dmg:27,sp:40,r:11,atk:1.25,see:150,rng:110,beast:1,hv:1,fo:5,dr:[['kristall',1,2,4],['gold',1,4,8]]},
+  spinne:{n:'Verwilderter Hund',hp:34,dmg:10,sp:62,r:5,atk:1.1,see:120,beast:1,fo:4,dr:[['stoff',.6,1,3],['kohle',.2,1,2]]},
+  brutm:{n:'Alte Bärin',hp:1150,dmg:27,sp:40,r:11,atk:1.25,see:150,beast:1,hv:1,fo:5,dr:[['kristall',1,2,4],['gold',1,4,8]]},
   huhn:{n:'Huhn',hp:5,dmg:0,sp:44,r:3,see:26,prey:1,beast:1,fo:3,dr:[['fleisch',1,1,1]]},
   hase:{n:'Hase',hp:6,dmg:0,sp:66,r:3,see:46,prey:1,fo:3,dr:[['fleisch',1,1,2],['leder',1,1,2]]},
   pluend:{n:'Plünderer',hp:58,dmg:13,sp:46,r:5,atk:1,see:130,mensch:1,dr:[['stoff',.5,1,3],['dose',.35,1,1],['schrott',.4,2,4],['verband',.25,1,1]]},
