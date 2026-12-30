@@ -1,6 +1,6 @@
 diff -ruN '--exclude=*.webp' n104/restlicht/index.html n105/restlicht/index.html
 --- n104/restlicht/index.html	2026-12-30 07:43:51.056795281 +0000
-+++ n105/restlicht/index.html	2026-12-30 08:55:02.453013850 +0000
++++ n105/restlicht/index.html	2026-12-30 09:03:21.432822456 +0000
 @@ -1,10 +1,10 @@
  <!DOCTYPE html>
 -<html lang="de" data-v="104"><head><meta charset="utf-8">
@@ -41,7 +41,7 @@ diff -ruN '--exclude=*.webp' n104/restlicht/index.html n105/restlicht/index.html
 +<script src="js/stufen.js?v=105"></script><script src="js/quer.js?v=105"></script>
 +<script src="js/wacht.js?v=105"></script>
 +<script src="js/wegpunkt.js?v=105"></script><script src="js/schuetze.js?v=105"></script><script src="js/sprengung.js?v=105"></script><script src="js/techbaum.js?v=105"></script><script src="js/feindbasis.js?v=105"></script><script src="js/faellen.js?v=105"></script><script src="js/feuer.js?v=105"></script><script src="js/bauteile.js?v=105"></script>
-+<script src="js/treppen.js?v=105"></script><script src="js/decke.js?v=105"></script><script src="js/einsturz.js?v=105"></script><script src="js/ziehen.js?v=105"></script><script src="js/waffen4.js?v=105"></script><script src="js/waffen5.js?v=105"></script><script src="js/material.js?v=105"></script><script src="js/bodenstaendig.js?v=105"></script><script src="js/greifen.js?v=105"></script><script src="js/essen.js?v=105"></script><script src="js/kleider3.js?v=105"></script><script src="js/physik.js?v=105"></script><script src="js/vorhang.js?v=105"></script><script src="js/web.js?v=105"></script>
++<script src="js/treppen.js?v=105"></script><script src="js/decke.js?v=105"></script><script src="js/einsturz.js?v=105"></script><script src="js/ziehen.js?v=105"></script><script src="js/waffen4.js?v=105"></script><script src="js/waffen5.js?v=105"></script><script src="js/material.js?v=105"></script><script src="js/bodenstaendig.js?v=105"></script><script src="js/greifen.js?v=105"></script><script src="js/essen.js?v=105"></script><script src="js/kleider3.js?v=105"></script><script src="js/physik.js?v=105"></script><script src="js/vorhang.js?v=105"></script><script src="js/rohstoffe.js?v=105"></script><script src="js/web.js?v=105"></script>
  </body></html>
 diff -ruN '--exclude=*.webp' n104/restlicht/js/bodenstaendig.js n105/restlicht/js/bodenstaendig.js
 --- n104/restlicht/js/bodenstaendig.js	2026-12-30 07:07:48.604414309 +0000
@@ -71,7 +71,28 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/bodenstaendig.js n105/restlicht/j
 +  'k5.lanze':({rohr,umr,kug})=>{rohr([0,-.36,0],[0,.62,0],.021,.021,1,'#4a4d4f',14);rohr([0,-.12,0],[0,.06,0],.03,.03,3,'#2b2622',14);rohr([0,.28,0],[0,.44,0],.032,.032,3,'#3a2c22',14);rohr([0,.62,0],[0,.8,0],.034,.05,1,'#2f3133',18);for(let i=0;i<4;i++)rohr([0,.65+i*.036,0],[0,.662+i*.036,0],.046+i*.003,.046+i*.003,2,'#6e6a62',18);rohr([0,.8,0],[0,.812,0],.052,.044,1,'#17120e',18);rohr([.05,.4,0],[.05,.78,0],.008,.008,2,'#a8752c',8);rohr([0,.4,0],[.05,.4,0],.009,.009,2,'#a8752c',8);umr([[.02,-.08],[.075,-.13],[.085,-.1],[.03,-.03]],-.012,.012,1,'#4a4d4f',.004);rohr([0,-.36,0],[-.03,-.52,.06],.014,.014,3,'#1c1a18',8)}})}
 diff -ruN '--exclude=*.webp' n104/restlicht/js/core.js n105/restlicht/js/core.js
 --- n104/restlicht/js/core.js	2026-12-30 07:07:48.605354230 +0000
-+++ n105/restlicht/js/core.js	2026-12-30 08:58:23.668036374 +0000
++++ n105/restlicht/js/core.js	2026-12-30 09:04:08.941891709 +0000
+@@ -16,9 +16,9 @@
+ const I={
+   holz:{n:'Holz',m:99,k:'mat',d:'Zum Bauen und Herstellen. Schlage Bäume.'},
+   stein:{n:'Stein',m:99,k:'mat',d:'Liegt am Boden und steckt in Felsen.'},
+-  erz:{n:'Metallerz',m:99,k:'mat',d:'Aus Erzbrocken. Im Ofen wird daraus Metall.'},
++  erz:{n:'Metallerz',m:99,k:'mat',d:'Aus rötlich gesprenkelten Erzbrocken. Im Ofen wird daraus Metall.'},
+   metall:{n:'Metall',m:99,k:'mat',r:1,d:'Geschmolzen im Ofen. Für die besten Sachen.'},
+-  hqm:{n:'HQ-Metall',r:2,m:99,k:'mat',d:'Hochwertiges Metall. Selten im Erzbrocken, öfter in Militärkisten. Für die stärkste Ausbaustufe und Werkbank Stufe 3.'},
++  hqm:{n:'HQ-Metall',r:2,m:99,k:'mat',d:'Hochwertiges Metall. Aus HQ-Erz geschmolzen oder in Militärkisten. Für die stärkste Ausbaustufe und Werkbank Stufe 3.'},
+   spreng:{n:'Sprengsatz',m:5,k:'mat',r:2,d:'Öffnet den Stahltresor im Kraftwerk. Danach schnell weg!'},
+   jod:{n:'Jodtabletten',m:10,k:'eat',r:1,f:0,w:0,jod:1,d:'Senken die Strahlung in deinem Körper stark.'},
+   karab:{n:'Karabiner',r:2,k:'gun',dmg:30,cd:.2,rg:260,am:'kugel',sp:560,spr:.06,d:'Schnell, genau und stark. Das beste Gewehr zum Selberbauen.'},
+@@ -28,7 +28,7 @@
+   schrott:{n:'Schrott',m:99,k:'mat',d:'Metall aus Wracks, Fässern und Erzbrocken.'},
+   stoff:{n:'Stoff',m:99,k:'mat',d:'Aus Schränken, Büschen und von Infizierten.'},
+   leder:{n:'Leder',m:99,k:'mat',d:'Von Hasen.'},
+-  pulver:{n:'Schwarzpulver',m:99,k:'mat',r:1,d:'Für Kugeln. Oft beim Militär und im Bunker.'},
++  pulver:{n:'Schwarzpulver',m:99,k:'mat',r:1,d:'Aus Schwefel und Kohle gemischt, für Kugeln und Sprengstoff. Liegt auch beim Militär.'},
+   beere:{n:'Beeren',m:20,k:'eat',f:9,w:5,d:'Ein kleiner Snack.'},
+   pilz:{n:'Pilz',m:20,k:'eat',f:7,w:0,d:'Als Suppe viel besser.'},
+   fleisch:{roh:.3,n:'Rohes Fleisch',m:20,k:'eat',f:8,w:0,h:-8,d:'Erst am Lagerfeuer braten!'},
 @@ -85,7 +85,7 @@
    taxt:{n:'Titanaxt',r:2,k:'tool',tool:'axe',pw:8,dmg:26,cd:.42,rg:24,d:'Fällt Bäume mit zwei Schlägen.'},
    thacke:{n:'Titanhacke',r:2,k:'tool',tool:'pick',pw:8,dmg:24,cd:.44,rg:24,d:'Bricht sogar Obsidian.'},
@@ -81,6 +102,15 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/core.js n105/restlicht/js/core.js
    mantel:{n:'Pelzmantel',r:1,k:'arm',df:.24,look:5,warm:1,d:'24 % weniger Schaden. Schützt ganz vor Kälte.'},
    titanp:{n:'Titanpanzer',r:2,k:'arm',df:.52,look:6,warm:.5,d:'52 % weniger Schaden. Hält etwas warm.'},
    leucht:{n:'Leuchtpanzer',r:3,k:'arm',df:.58,look:7,warm:1,fast:1.08,d:'58 % weniger Schaden, warm und schnell. Der Lohn des Leuchtturms.'},
+@@ -101,7 +101,7 @@
+   stiefel:{n:'Lederstiefel',r:1,k:'kl',sl:'fuss',df:.03,warm:.1,nass:.15,halt:1,fast:1.02,pal:{boot:'#7a4a2c'},d:'Füße. Schützen vor Beinbrüchen.'},
+   kampfst:{n:'Kampfstiefel',r:2,k:'kl',sl:'fuss',df:.05,warm:.12,nass:.15,halt:1,fast:1.05,pal:{boot:'#2b2d33'},d:'Füße. Schnell, warm und fest.'},
+   schiene:{n:'Beinschiene',m:5,k:'eat',f:0,w:0,bein:1,d:'Für ein gebrochenes Bein.'},
+-  kohle:{n:'Kohle',m:99,k:'mat',d:'Aus der Mine. Ein Stück heizt den Ofen für 4 Barren.'},
++  kohle:{n:'Kohle',m:99,k:'mat',d:'Aus der Mine, oder als Rest von verbranntem Holz im Ofen. Ein Stück heizt den Ofen für 4 Barren.'},
+   gold:{n:'Gold',m:99,k:'mat',r:2,d:'Tief in der Mine. Der Händler zahlt gut dafür.'},
+   kristall:{n:'Kristall',m:99,k:'mat',r:2,d:'Leuchtet von selbst. Für die Stirnlampe.'},
+   stirn:{n:'Stirnlampe',r:2,k:'kl',sl:'kopf',df:.04,licht:1,pal:{helm:'#4f565f',helm2:'#33373e',helm3:'#a9b0b8'},d:'Kopf. Leuchtet im Dunkeln viel weiter.'},
 @@ -283,7 +283,7 @@
    glutling:{n:'Glutling',hp:46,dmg:14,sp:58,r:5,atk:.9,see:130,dr:[['pulver',.6,1,3],['obsidian',.3,1,1]]},
    robbe:{n:'Robbe',hp:26,dmg:0,sp:34,r:5,see:55,prey:1,fo:4,dr:[['fell',1,2,3],['fleisch',1,1,2]]},
@@ -102,9 +132,21 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/endg.js n105/restlicht/js/endg.js
  const egVon=e=>e.k==='boss'&&!(Z.lvl>=2)?null:EG[e.k];
  function endSchaden(e,d){const g=egVon(e);if(e.stun>0&&EG[e.k]){e.gelb=1;return d*(g?1.6:1.3)}e.gelb=0;if(!g)return d;if(e.pw>0){e.grau=1;return Math.min(d*.1,6)}
    const R=g.r*(1+.18*((Z.lvl||1)-1));let w=d;const zeit=S.play-(e.dz??S.play);e.dz=S.play;e.dk=Math.max(0,(e.dk||0)-zeit*R);e.grau=0;
+diff -ruN '--exclude=*.webp' n104/restlicht/js/foto.js n105/restlicht/js/foto.js
+--- n104/restlicht/js/foto.js	2026-12-30 07:07:48.605406247 +0000
++++ n105/restlicht/js/foto.js	2026-12-30 09:10:12.661137904 +0000
+@@ -71,7 +71,7 @@
+   if(id==='dead')return[{g:FOTO.skal(FOTO.K.eiche,.95+v*.1,-.05),s:M3.rindet||(M3.rindet=FOTO.rinde('stamm',.9))}];
+   if(id==='bush'){const a=t0.call(this,id,v,fern);a[0]={g:fotoBusch(v,fern),s:G({wind:.03,ab:.3})};return a}
+   if(id==='farn'){const N=new Netz();for(let k=0;k<3;k++){const a=k*1.05+.2;FOTO.karte(N,'farn',[0,.24,0],[Math.cos(a)*.56,0,Math.sin(a)*.56],[0,.28,0],[0,1,0],GRAU3(.6),GRAU3(1.1))}return[{g:N.fertig(),s:G({wind:.08,at:.35}),sch:0}]}
+-  const FE={rock:[.62,['#9aa0a8']],ore:[.62,['#7d7d84','#d08a48','#e0a565']],titanerz:[.56,['#6f7c90','#8fe0ff','#c8f2ff']],obsid:[.56,['#2a2036','#6a3fb0','#3b2c52']],meteor:[.8,['#3a4152','#7fc4ff','#4d5870']],pebble:[.2,['#9298a0']]}[id];if(FE)return fotoFels(v,FE[0],id==='rock'||id==='pebble'?null:FE[1]);
++  const FE={rock:[.62,['#9aa0a8']],ore:[.62,ERZA.k[v>>1]||ERZA.k[0]],titanerz:[.56,['#6f7c90','#8fe0ff','#c8f2ff']],obsid:[.56,['#2a2036','#6a3fb0','#3b2c52']],meteor:[.8,['#3a4152','#7fc4ff','#4d5870']],pebble:[.2,['#9298a0']]}[id];if(FE){const T=fotoFels(v,FE[0],id==='rock'||id==='pebble'?null:FE[1]);if(id==='ore')for(const t of T)t.g.scale(1.06,1.75,1.06);return T}
+   return t0.call(this,id,v,fern)}}
+ // ---------- Gras ----------
+ {const h0=EGO.halme;EGO.halme=function(){if(!FOTO.da)return h0.call(this);const N=new Netz(),T=['grasa','grasc','grasb','grasa'];for(let k=0;k<3;k++){const a=k*1.05+.3,c=Math.cos(a),s=Math.sin(a),o=(k%2-.5)*.26;FOTO.karte(N,T[k],[-s*o,.27,c*o],[c*.56,0,s*.56],[0,.29,0],[0,1,0],GRAU3(.72),GRAU3(1.3))}this.topf('gras',N.fertig(),FOTO.gruen({wind:.16,at:.3}),{st:1,sch:0,max:2600});const W=new Netz();for(let k=0;k<2;k++){const a=k*1.57+.3;FOTO.karte(W,k?'grasc':'grasa',[0,.27,0],[Math.cos(a)*.62,0,Math.sin(a)*.62],[0,.29,0],[0,1,0],GRAU3(.72),GRAU3(1.3))}this.topf('grasw',W.fertig(),FOTO.gruen({wind:.16,at:.3}),{st:1,sch:0,max:2600})}}
 diff -ruN '--exclude=*.webp' n104/restlicht/js/game.js n105/restlicht/js/game.js
 --- n104/restlicht/js/game.js	2026-12-30 07:07:48.606660477 +0000
-+++ n105/restlicht/js/game.js	2026-12-30 08:58:23.672934220 +0000
++++ n105/restlicht/js/game.js	2026-12-30 09:03:21.431350861 +0000
 @@ -230,7 +230,7 @@
    ['Hole das Kühlmittel aus der Station',()=>teil('frostk'),'Er liegt in der Kühlkammer','frost'],
    ['Stelle eine Titanhacke her',()=>[M('thacke'),1],'Titanerz braucht eine Metallhacke','frost'],
@@ -123,6 +165,15 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/game.js n105/restlicht/js/game.js
    if(e.k==='koloss'&&!isNight()){e.gone=1;UI.big('Der Koloss zieht ab','Er kommt wieder');return}
    if(dead){e.mv=0;return}trample(e);if(egTakt(e,dt))return;
    if(e.dash>0){e.dash-=dt;const x0=e.x,y0=e.y;move(e,e.dx*215*dt,e.dy*215*dt,6,1);part(e.x,e.y+4,'#8b7a5c',30);if(d<22)hurt(e.dmg,e.x,e.y,wer);if(hyp(e.x-x0,e.y-y0)<215*dt*.4){e.dash=0;e.stun=1.5;shake=11;SND.fx('slam');smash(e.x+e.dx*14,e.y+e.dy*14,24,170)}return}
+@@ -428,7 +428,7 @@
+ 
+ // ---------- Reparieren ----------
+ // Kosten steigen mit dem Schaden: ganz kaputt = halber Baupreis
+-const heilK=(o,q0,q=q0*(tal(10,0)?.5:1))=>Object.fromEntries(Object.entries((o.offen?O[OID[o.offen]]:o).bd||{holz:4}).filter(([k])=>k!=='teile').map(([k,n])=>k==='metall'?['schrott',Math.max(1,Math.ceil(n*q))]:[k,Math.max(1,Math.ceil(n*.5*q))])); // geflickt wird mit Schrott, neu gebaut mit Metall
++const heilK=(o,q0,q=q0*(tal(10,0)?.5:1))=>Object.fromEntries(Object.entries((o.offen?O[OID[o.offen]]:o).bd||{holz:4}).filter(([k])=>k!=='teile'&&k!=='zahnr').map(([k,n])=>k==='metall'?['schrott',Math.max(1,Math.ceil(n*q))]:[k,Math.max(1,Math.ceil(n*.5*q))])); // geflickt wird mit Schrott, neu gebaut mit Metall
+ // Nächstes beschädigtes Bauteil in Reichweite, bevorzugt in Blickrichtung
+ function schaden(){if(S.in)return null;let b=null,bd=38;const X=tx(P.x),Y=tx(P.y),a=P.ang||0;for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){if(!inZ(x,y))continue;const i=idx(x,y),o=O[Z.o[i]];if(!o||!o.st||Z.hp[i]==null||Z.hp[i]>=o.hp*.97)continue;const dx=x*T+8-P.x,dy=y*T+8-P.y,d=hyp(dx,dy),w=d-(dx*Math.cos(a)+dy*Math.sin(a))/(d||1)*7;if(d<38&&w<bd){bd=w;b={i,o,q:Z.hp[i]/o.hp}}}return b}
+ // Ein Hammerschlag heilt ein Drittel. Gedrückt halten arbeitet weiter, auch mitten im Angriff.
 diff -ruN '--exclude=*.webp' n104/restlicht/js/kapitel.js n105/restlicht/js/kapitel.js
 --- n104/restlicht/js/kapitel.js	2026-12-30 07:07:48.605696229 +0000
 +++ n105/restlicht/js/kapitel.js	2026-12-30 08:58:23.675511006 +0000
@@ -235,6 +286,162 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/leben.js n105/restlicht/js/leben.
  
  // ---------- Wand vor mir verstärken ----------
  const HOEHER={wall1:'wall2',wall2:'wall3'};
+diff -ruN '--exclude=*.webp' n104/restlicht/js/rohstoffe.js n105/restlicht/js/rohstoffe.js
+--- n104/restlicht/js/rohstoffe.js	1970-01-01 00:00:00.000000000 +0000
++++ n105/restlicht/js/rohstoffe.js	2026-12-30 09:08:41.709592909 +0000
+@@ -0,0 +1,152 @@
++// Restlicht: Rohstoffe. Drei Arten Erzbrocken, der Ofen schmilzt jedes Erz, dazu Tierfett, Brennstoff, Sprengmasse und gefundene Bauteile.
++// Welche Art ein Brocken ist, ergibt sich aus seinem Platz auf der Karte: Die Karte selbst bleibt, wie sie ist.
++'use strict';
++Object.assign(I,{
++  schwerz:{n:'Schwefelerz',m:99,k:'mat',d:'Aus gelb gesprenkelten Erzbrocken. Im Ofen wird daraus Schwefel.'},
++  phosg:{n:'Phosphatgestein',r:1,m:99,k:'mat',d:'Aus hellen, grünlichen Erzbrocken. Im Ofen wird daraus Phosphor.'},
++  hqerz:{n:'HQ-Erz',r:2,m:99,k:'mat',d:'Selten in Erzbrocken und Titanerz. Im Ofen wird daraus HQ-Metall.'},
++  schwefel:{n:'Schwefel',r:1,m:99,k:'mat',d:'Aus Schwefelerz geschmolzen. Mit Kohle wird daraus Schwarzpulver.'},
++  phosphor:{n:'Phosphor',r:2,m:99,k:'mat',d:'Entzündet sich an der Luft. Für Phosphorgranaten und Sprengmunition.'},
++  fett:{n:'Tierfett',m:99,k:'mat',d:'Von erlegten Tieren. Mit Stoff wird daraus Brennstoff.'},
++  brennst:{n:'Brennstoff',r:1,m:99,k:'mat',d:'Aus Tierfett und Stoff gekocht oder in Fässern gefunden. Für Brandflaschen und Sprengmasse.'},
++  sprengm:{n:'Sprengmasse',r:2,m:99,k:'mat',d:'Aus Schwarzpulver, Schwefel und Brennstoff. Steckt in C4 und Raketen.'},
++  rohrm:{n:'Metallrohr',r:1,m:20,k:'mat',teil:{schrott:4,metall:1},d:'Bauteil für Waffen. Liegt in Fässern, Autowracks und Kisten.'},
++  feder:{n:'Metallfeder',r:1,m:20,k:'mat',teil:{schrott:5},d:'Bauteil für Waffen mit Nachladung. Liegt in Fässern und Militärkisten.'},
++  zahnr:{n:'Zahnräder',r:1,m:20,k:'mat',teil:{schrott:6,metall:2},d:'Bauteil für Garagentor und schnelle Mechanik. Liegt in Autowracks und Kisten.'},
++  blechp:{n:'Blechplatte',r:1,m:20,k:'mat',teil:{schrott:3,metall:2},d:'Bauteil für Rüstung. Liegt in Autowracks und Fässern.'},
++  verschl:{n:'Waffenverschluss',r:2,m:10,k:'mat',teil:{schrott:12,metall:2},d:'Das Herz jeder automatischen Waffe. Nur in Militärkisten, Bunkern und Abwürfen.'},
++  seil:{n:'Seil',m:20,k:'mat',teil:{stoff:3},d:'Aus Stoff geflochten oder in Kisten gefunden.'},
++  naehz:{n:'Nähzeug',r:1,m:20,k:'mat',teil:{stoff:4},d:'Bauteil für Schutzkleidung. Liegt in Häusern und Kisten.'},
++  phosgr:{n:'Phosphorgranate',r:2,m:5,k:'wurf',d:'Setzt eine große Fläche in Brand. Nicht in der eigenen Basis werfen.'}});
++// ---------- Erzbrocken: Metall, Schwefel, Phosphat ----------
++const ERZA={k:[['#74747a','#b8683a','#c7ccd1'],['#8d8a7c','#e6c62c','#f4e47a'],['#a9aa98','#b9d0a4','#e6efd2']],
++  art(x,y){const q=hash(x,y,97);return q<.5?0:q<.82?1:2},n:['Metallerz-Brocken','Schwefelerz-Brocken','Phosphat-Brocken'],
++  dr:[[['erz',6,10],['stein',2,4],['schrott',1,3],['hqerz',0,1]],[['schwerz',6,10],['stein',2,4]],[['phosg',4,7],['stein',2,4],['schwerz',0,2]]],o:null,
++  von(o,i){if(!o||o.id!=='ore'||!Z)return o;const L=this.o||(this.o=this.dr.map((dr,k)=>Object.assign(Object.create(o),{dr,n:this.n[k]})));return L[this.art(i%Z.w,i/Z.w|0)]}};
++{const h0=hitObj;hitObj=function(i,o,...r){const a=O[Z.o[i]]?.id,z=h0.call(this,i,ERZA.von(o,i),...r);return z};
++ const s0=EGO.schau;EGO.schau=function(){s0.call(this);if(this.name===O[OID.ore].n){const i=harvestTarget();if(i>=0)this.name=ERZA.von(O[Z.o[i]],i).n}};
++ for(const d of O[OID.ore].dr)if(d[0]==='hqm')d[0]='hqerz';for(const d of O[OID.titanerz].dr)if(d[0]==='hqm')d[0]='hqerz';
++ O[OID.ore].dr.push(['schwerz',0,1],['phosg',0,1])}
++// ---------- Bauteile stecken in Wracks und Fässern ----------
++const FUNDT={car:[.8,['rohrm','zahnr','blechp','feder','blechp']],barrel:[.42,['rohrm','feder','blechp','brennst','seil']],wgesch:[1,['verschl','feder','rohrm']],fturm:[1,['zahnr','feder']],kbett:[.4,['feder','naehz']]};
++{const h0=hitObj;hitObj=function(i,o,pw,X,Y){const t=FUNDT[o.id],z=Z;h0.apply(this,arguments);if(t&&z===Z&&!Z.o[i]&&Math.random()<t[0]){const k=t[1][Math.random()*t[1].length|0],q=k==='brennst'?2:1;add(k,q);ernteZahl(k,q)}}}
++for(const[t,l]of Object.entries({crate:[['seil',1,2,1.4],['rohrm',1,1,1],['feder',1,1,.8],['naehz',1,1,1],['blechp',1,1,1],['brennst',2,4,1]],home:[['naehz',1,2,1],['seil',1,1,.8]],fund:[['seil',1,1,.7],['naehz',1,1,.6],['rohrm',1,1,.5]],
++  mil:[['verschl',1,1,.9],['feder',1,2,1.4],['rohrm',1,2,1.4],['schwefel',4,8,1.2],['zahnr',1,1,.8]],lager:[['verschl',1,1,1],['schwefel',8,14,2],['blechp',1,2,1.5],['feder',1,2,1.5]],bunker:[['verschl',1,1,.9],['schwefel',4,8,1.5],['rohrm',1,2,1.3]],
++  air:[['verschl',1,2,1.6],['feder',2,3,1.5],['sprengm',1,2,.8]],waffk:[['verschl',1,2,2],['phosgr',1,2,1]],labor:[['phosphor',2,5,2.5],['schwefel',4,8,2]],hoehle:[['schwerz',5,10,2],['phosg',2,5,1.2]],fest:[['verschl',1,2,1.6],['sprengm',2,4,1.4],['phosgr',1,2,1.2]],
++  phub:[['verschl',1,2,1.4],['sprengm',2,4,1]],phk:[['verschl',1,1,1],['zahnr',1,2,1]],panzer:[['sprengm',3,6,1.5],['verschl',1,2,1.2]]}))if(LOOT[t])LOOT[t][2].push(...l);
++for(const[k,a,b]of[['baer',3,5],['keiler',2,3],['hirsch',1,2],['whirsch',1,2],['wolf',1,2],['eiswolf',1,2]])if(MOB[k])MOB[k].dr.push(['fett',1,a,b]);
++// ---------- Rezepte ----------
++REC.push({o:'pulver',q:5,c:{schwefel:4,kohle:5},s:1},{o:'brennst',q:2,c:{fett:2,stoff:1},s:0},{o:'seil',c:{stoff:4},s:0},{o:'sprengm',c:{pulver:5,schwefel:3,brennst:1},s:3},{o:'phosgr',c:{metall:3,phosphor:4,pulver:2},s:3,bp:25});
++{const an=(o,c,s)=>{const r=REC.find(r=>r.o===o&&(!s||r.s===s));if(r)r.c=c};
++ an('molo',{flasche:1,stoff:1,brennst:2});an('pistole',{schrott:14,holz:6,rohrm:1});an('karab',{metall:14,holz:8,leder:2,rohrm:1,feder:1});an('mp',{metall:12,holz:4,feder:1,verschl:1});
++ an('gewehr',{metall:18,holz:10,hqm:2,rohrm:1,feder:2,verschl:1});an('werfer',{metall:20,hqm:4,rohrm:2,zahnr:1,teile:3});an('raketw',{metall:16,hqm:4,rohrm:3,teile:4});
++ an('c4',{sprengm:5,teile:4,stoff:4});an('rakete',{sprengm:3,rohrm:1,pulver:4});an('sprmun',{metall:3,pulver:4,schwefel:2,phosphor:1});an('spreng',{pulver:10,metall:4,seil:1,stoff:2});
++ an('panzer',{schrott:16,stoff:8,leder:4,blechp:1});an('platten',{metall:18,leder:4,stoff:4,blechp:2,naehz:1});an('mhelm',{metall:6,stoff:3,leder:2,blechp:1});an('schutz',{stoff:14,leder:3,schrott:8,naehz:1});
++ an('harpune',{schrott:12,holz:8,seil:1});an('schirm',{stoff:10,seil:2});an('schnell',{metall:6,feder:2,zahnr:1});an('lauf',{metall:12,rohrm:1,schrott:6})}
++{const n=TECH.findIndex(n=>n.k==='raketw');TECH.splice(n+1,0,{k:'phosgr',c:25,b:0,t:2,x:2,y:7,v:'benzin'});TECHK.set('phosgr',TECH[n+1])}
++Object.assign(ROHW,{schwerz:1.2,phosg:2,hqerz:14,schwefel:3,phosphor:7,fett:2,brennst:3,sprengm:28,rohrm:14,feder:16,zahnr:18,blechp:12,verschl:60,seil:5,naehz:9,phosgr:50});
++EXTRA.push(['schwefel',12],['phosphor',4],['rohrm',2],['feder',2],['verschl',1]);
++// ---------- Ofen: jedes Erz, Holz hinterlässt Holzkohle ----------
++// Holzkohle aus dem Ofen (rk:1) verbrennt er nicht gleich wieder
++const SCHM={erz:'metall',schwerz:'schwefel',phosg:'phosphor',hqerz:'hqm'};
++ofenTakt=function(dt){if((ofT+=dt)<1)return;ofT=0;const d=ofenS==null?0:S.t-ofenS;ofenS=S.t;if(!(d>0)||d>3||S.in)return;
++  for(const z of[S.over,...(S.ups||[])])onZ(z,()=>{for(const k in z.box){const i=+k,id=O[z.o[i]]&&O[z.o[i]].id;if(id!=='ofen'&&id!=='ofena')continue;const l=z.box[i],ks=S.ok=S.ok||{},erz=()=>l.find(q=>SCHM[q.i]&&q.q>0),holz=()=>l.find(q=>q.i==='holz'&&q.q>0),kl=()=>l.find(q=>q.i==='kohle'&&!q.rk&&q.q>0),an=()=>!!(erz()&&(ks[k]>0||kl()||holz()));
++    const dazu=(w,n,f)=>{for(const q of l)if(q.i===w&&!q.rk===!f&&q.q<99){const a=Math.min(n,99-q.q);q.q+=a;n-=a}if(n>0)l.push(f?{i:w,q:n,rk:1}:{i:w,q:n})};
++    if(an()){S.of=S.of||{};let n=(S.of[k]||0)+d*DAY/SEK,m=0,ho=0;const aus={};while(n>=1&&an()){const e=erz();if(ks[k]>0)ks[k]--;else if(kl()){kl().q--;ks[k]=3}else{holz().q--;ho++}e.q--;aus[SCHM[e.i]]=(aus[SCHM[e.i]]||0)+1;n--;m++}S.of[k]=Math.min(1,n);
++      if(m){for(const w in aus)dazu(w,aus[w]);if(ho){const g=(S.oh=S.oh||{}),v=(g[k]||0)+ho*.6+1e-6;g[k]=v%1;if(v>=1)dazu('kohle',v|0,1)}z.box[i]=l.filter(q=>q.q>0);S.st.guss=(S.st.guss||0)+(aus.metall||0);S.st.schm=(S.st.schm||0)+m;quest();if(UI.p==='box'&&UI.arg===i&&Z===z)UI.render()}}
++    const b=an();if(b!==(id==='ofena'))setObj(i,b?'ofena':'ofen')}})};
++ofenFuellen=function(i){const l=Z.box[i];let n=0;for(const[k,w]of[...Object.keys(SCHM).map(k=>[k,99]),cnt('holz')?['holz',99]:['kohle',40]]){const da=l.filter(q=>q.i===k&&!q.rk).reduce((a,q)=>a+q.q,0),q=Math.min(w-da,cnt(k));if(q>0){take(k,q);const e=l.find(o=>o.i===k&&!o.rk);if(e)e.q+=q;else l.push({i:k,q});n+=q}}UI.toast(n?'Eingelegt. Der Ofen schmilzt von selbst weiter.':'Du brauchst Erz und dazu Holz oder Kohle')};
++// ---------- Bauteile zerlegen ----------
++{const v0=verwertbar,w0=wert,z0=verwerte;verwertbar=function(){return[...v0(),...P.inv.map((e,s)=>({e,s})).filter(({e})=>e&&I[e.i].teil)]};wert=function(id){return I[id].teil?{...I[id].teil}:w0(id)};
++ verwerte=function(s){const e=P.inv[s];if(!e||!I[e.i].teil)return z0(s);const w=I[e.i].teil;if(--e.q<=0)P.inv[s]=null;for(const k in w)add(k,w[k]);SND.fx('metal');UI.toast(I[e.i].n+' zerlegt');SAVE.now(S)}}
++// ---------- Phosphorgranate ----------
++{const l0=landen;landen=function(w){if(w.k!=='phosgr')return l0(w);const i=inZ(tx(w.x1),tx(w.y1))?idx(tx(w.x1),tx(w.y1)):-1;if(i>=0&&zone(w.z)&&Z.g[i]===G.WATER&&!RD.has(i))return l0({...w,k:'molo'});
++  SND.fx('thunder');shake=Math.max(shake,6);LTS.push({x:w.x1,y:w.y1,r:160,l:.4,c:'#fff2d0'});for(let k=0;k<5;k++){const a=k/5*TAU+.3,q=k?26:0;FEU.push({x:w.x1+Math.cos(a)*q,y:w.y1+Math.sin(a)*q,r:24,l:10+k*.4,t:k*.09,z:w.z})}for(let k=0;k<40;k++)part(w.x1,w.y1,['#fffdf0','#ffe9a0','#d8dcd8'][k%3],130,1.1)}}
++// ---------- Symbole in der alten Bildwelt (nur Ersatz, falls das Bild fehlt) ----------
++{const b0=gartenBilder;gartenBilder=function(){b0();for(const[k,a,b]of[['schwerz','#8d8a7c','#e6c62c'],['phosg','#a9aa98','#cfe0b8'],['hqerz','#5d6570','#a9cbe6'],['schwefel','#e6c62c','#f7ea8c'],['phosphor','#e8e4c8','#fff8dc'],['fett','#e8d9b8','#fff4dc'],['brennst','#a8342a','#e0b23c'],['sprengm','#c9b98a','#6b5f3c'],['rohrm','#8b9198','#c9cdd0'],['feder','#9aa3aa','#e2e6ea'],['zahnr','#77838a','#b9bec4'],['blechp','#8f959b','#c3c8cc'],['verschl','#33383e','#8b9198'],['seil','#b99a63','#dcc58f'],['naehz','#7a2a24','#d9d5c8'],['phosgr','#d9d9d0','#b83a26']]){const c=cv(16,16);R(c,4,5,8,8,a);R(c,5,6,3,3,b);IC[k]=outline(c);ICU[k]=IC[k].toDataURL()}
++  while(SP.ore.length<6)SP.ore.push(SP.ore[SP.ore.length%2])}}
++{const d0=dingV;dingV=function(o,x,y){const v=d0(o,x,y);return o.id==='ore'?v%2+2*ERZA.art(x,y):v}}
++// ---------- Modelle ----------
++{const st=(o,w,L,r,s=1)=>L.forEach(([x,y,z,q],i)=>o._(w,Array.isArray(r)?r[i%r.length]:r).bro([x,y,z],[q,q*.8,q*.86],s+i*3,8+i%5)),
++ // Erz: grauer Bruchstein, Adern stecken flach in der Oberfläche
++ erz=(o,g,A,n,m='stein',s=3)=>{st(o,'stein',[[-.14,-.05,0,.4],[.27,-.17,.12,.27],[.02,-.27,.36,.18]],[g,...[g]],s);const R1=RNG(s*9);for(const[c,r,e]of[[[-.14,-.05,0],.4,n],[[.27,-.17,.12],.27,n*.5|0],[[.02,-.27,.36],.18,n*.2|0]])for(let i=0;i<e;i++){const u=1-1.7*R1(),a=R1()*TAU,q=Math.sqrt(Math.max(0,1-u*u)),k=r*(.74+R1()*.1),z=r*(.13+R1()*.17);o._(m,A[i%A.length]).bro([c[0]+q*Math.cos(a)*k,c[1]+u*k*.8,c[2]+q*Math.sin(a)*k*.86],[z,z*.75,z*.9],i+s,5,14)}},
++ haufen=(o,w,F,n,s,g=.09)=>{const R1=RNG(s);for(let i=0;i<n;i++){const t=Math.sqrt(R1())*.46,a=R1()*TAU,h=(1-t/.5)*.34,q=g*(.6+R1()*.8);o._(w,F[i%F.length]).bro([Math.cos(a)*t,-.3+h*R1()+q*.4,Math.sin(a)*t*.85],[q,q*.8,q],i+s,6,14)}},
++ // Zahnrad als Umriss mit Speichenlöchern: Kranz, Nabe, Speichen
++ rad=(o,r,n,d,c)=>{const L=[];for(let i=0;i<n;i++)for(const[a,q]of[[-.28,.84],[-.17,1],[.17,1],[.28,.84]]){const t=(i+a)/n*TAU;L.push([Math.cos(t)*r*q,Math.sin(t)*r*q])}const K=[],m=L.length;for(let i=0;i<m;i++){const a=L[i],b=L[(i+1)%m],t0=Math.atan2(a[1],a[0]),t1=Math.atan2(b[1],b[0]),e=r*.62;K.push([a,b,[Math.cos(t1)*e,Math.sin(t1)*e],[Math.cos(t0)*e,Math.sin(t0)*e]])}
++   const p=[],N=[],ix=[],fl=(V,g)=>{const k=p.length;p.push(...V);N.push(g,g,g,g);ix.push(k,k+1,k+2,k,k+2,k+3)};for(const[a,b,f,g]of K){fl([[...a,d],[...b,d],[...f,d],[...g,d]],[0,0,1]);fl([[...b,-d],[...a,-d],[...g,-d],[...f,-d]],[0,0,-1]);const e=[b[1]-a[1],a[0]-b[0],0];fl([[...a,-d],[...b,-d],[...b,d],[...a,d]],e);fl([[...f,-d],[...g,-d],[...g,d],[...f,d]],[-f[0],-f[1],0])}
++   o._('metall',c).add(p,N,ix);for(let i=0;i<5;i++)o.an([0,0,0],[0,0,i/5*TAU],1,()=>o.kiste(r*.16,-r*.075,-d*.6,r*.66,r*.075,d*.6,.008));o.st([0,0,-d*1.5],[0,0,d*1.5],r*.24,r*.24,22);o._('kohle','#17181a').st([0,0,d*1.48],[0,0,d*1.56],r*.12,r*.12,16)};
++ Object.assign(SACHEN,{
++  erz:o=>erz(o,'#6f6d6c',['#b0602f','#c9ced3','#8c4a28'],26,'metall',4),schwerz:o=>erz(o,'#8b877b',['#e8c71f','#f3df58','#cfa814'],30,'stein',7),phosg:o=>erz(o,'#a3a493',['#b7d29c','#e2edcf','#93b27a'],28,'glasb',11),
++  hqerz:o=>erz(o,'#4d525b',['#dfe9f2','#9fc0dc','#f4f8fb'],24,'edel',15),
++  schwefel:o=>{haufen(o,'pulver',['#e9cb23','#f2dc4e','#d8b417'],46,5,.1);st(o,'stein',[[-.12,-.08,.05,.17],[.2,-.17,.14,.13]],['#efd437','#e3c01c'],8)},
++  // Phosphor: helle, wachsartige Stangen im Glas unter Wasser
++  phosphor:o=>{for(const[x,z,h,k]of[[-.09,.03,.3,0],[.07,-.05,.36,1],[.05,.1,.22,2],[-.03,-.11,.26,3]])o._('keramik',['#efe7bd','#f6f0d2','#e4d89f','#efe7bd'][k]).st([x,-.4,z],[x*1.1,-.4+h+.12,z*1.1],.058,.056,16);o._('glasb','#b8cfcb').dreh([[0,-.46],[.235,-.46],[.245,-.43],[.245,.12],[0,.12]],28);o._('glas','#c4dcd8').dreh([[0,-.5],[.25,-.5],[.285,-.46],[.285,.2],[.25,.27],[.2,.3],[.2,.35]],32);o._('metall','#33363a').dreh([[.21,.31],[.235,.31],[.235,.46],[.22,.48],[0,.48]],32,{f:t=>1+Math.sin(t*30)*.012});o._('papier','#e0c640').dreh([[.288,-.3],[.291,-.3],[.291,.02],[.288,.02]],32);o._('papier','#23221f').an([0,-.14,.293],0,1,()=>o.um([[0,.1],[.1,-.07],[-.1,-.07]],0,.004,.001));o._('papier','#e0c640').an([0,-.145,.297],0,1,()=>o.um([[0,.058],[.058,-.042],[-.058,-.042]],0,.003,.001))},
++  fett:o=>{const w=(a,b)=>p=>mixF2(a,b,vnoise(p[0]*7+9,p[1]*9+p[2]*6+9,4)*1.6-.3);o._('nass','#ecdfc2').ku([-.12,-.1,0],[.36,.23,.27],rau(5,2.1,.26),30,w('#f3ead2','#d9bf98')).ku([.22,-.17,.12],[.23,.16,.2],rau(8,2.6,.28),26,w('#efe2c4','#d2ae88')).ku([.02,.1,-.04],[.22,.14,.18],rau(3,2.4,.26),26,w('#f7f0dc','#dcc7a0'))},
++  // Brennstoff: kleiner Blechkanister mit Griff und Ausguss
++  brennst:o=>{o._('blech','#8f2f22').kiste(-.27,-.46,-.15,.27,.24,.15,.045);for(const s of[-1,1])for(const a of[-1,1])o._('blech','#7d281d').an([0,-.11,s*.15],[0,0,a*.74],1,()=>o.kiste(-.33,-.018,-.008,.33,.018,.008,.006));o._('blech','#8f2f22').rohr([[-.17,.23,0],[-.15,.35,0],[.06,.35,0],[.08,.23,0]],.026,12);o._('metall','#a9adb0').st([.18,.22,0],[.18,.31,0],.062,.062,20);o._('metall','#2f3236').st([.18,.31,0],[.18,.375,0],.074,.07,20);o._('papier','#dfc890').kiste(-.15,-.2,.158,.15,-.03,.163,.002);o._('papier','#23221f').kiste(-.11,-.105,.163,.11,-.075,.166,.001).kiste(-.11,-.155,.163,.05,-.135,.166,.001)},
++  // Sprengmasse: Ziegel in Wachspapier, einer angeschnitten
++  sprengm:o=>{const z=(x,y,q,r)=>o.an([x,y,q],[0,r,0],1,()=>{o._('papier','#a78f5e').kiste(-.36,-.085,-.15,.36,.085,.15,.03);for(const s of[-1,1])o._('papier','#8f7747').kiste(s*.36-.012,-.075,-.14,s*.36+.012,.075,.14,.01);o._('stoff','#4d4636').kiste(-.03,-.09,-.155,.03,.09,.155,.01)});z(0,-.28,-.14,.06);z(.02,-.28,.19,-.05);o.an([-.02,-.1,.02],[0,.22,0],1,()=>{o._('papier','#a78f5e').kiste(-.36,-.085,-.15,.12,.085,.15,.03);o._('matt','#d9cfae').kiste(.1,-.07,-.135,.34,.07,.135,.03);o._('stoff','#4d4636').kiste(-.19,-.09,-.155,-.13,.09,.155,.01)})},
++  rohrm:o=>{const r=(a,b,q,c)=>{const d=[0,1,2].map(i=>a[i]+(b[i]-a[i])*.004);o._('metall',c).st(a,b,q,q,26);for(const[u,v]of[[a,b],[b,a]]){const w=u.map((e,i)=>e+(e-v[i])*.004),m=u.map((e,i)=>e-(e-v[i])*.06);o._('kohle','#111214').st(u,w,q*.72,q*.72,22);o._('metall','#7d848b').st(u.map((e,i)=>e-(e-v[i])*.004),m,q*1.1,q*1.1,26)}};r([-.52,-.24,.1],[.48,-.2,-.16],.085,'#8b9298');r([-.4,-.24,-.24],[.5,-.24,.22],.075,'#777e85');r([-.46,-.04,-.1],[.44,-.02,.1],.08,'#9aa1a7')},
++  feder:o=>{const f=(x,z,r,h,n,w,c)=>{o._('metall',c).rohr(bogenP(t=>{const e=t<.06?t*.35:t>.94?.979+(t-.94)*.35:.021+(t-.06)/.88*.958,a=t*n*TAU;return[x+Math.cos(a)*r,-.45+h*e,z+Math.sin(a)*r]},n*18),w,9)};f(-.17,-.02,.2,.86,8,.03,'#aab1b7');f(.27,.1,.14,.56,8,.022,'#8f979e')},
++  zahnr:o=>{o.an([-.13,.04,-.05],[0,.35,.1],1,()=>rad(o,.4,18,.055,'#8a9198'));o.an([.27,-.21,.17],[.15,.2,.2],1,()=>rad(o,.23,12,.06,'#a3aab0'))},
++  // Blechplatte: leicht gebogen, Bohrungen am Rand, Schleifspuren und Rost
++  blechp:o=>{for(const[y,r,c,s]of[[-.2,.06,'#7e858b',2],[-.1,-.12,'#9aa1a6',6]])o.an([0,y,0],[.12,r,0],1,()=>{o._('metall',c).tuch((u,v)=>[u*.5,.035*Math.cos(u*1.7)+.012*Math.sin(v*4+s),v*.34],20,p=>vnoise(p[0]*8+9,p[2]*8+9,s)>.66?farb('#8a5434'):mixF2('#747b81','#aab0b5',vnoise(p[0]*3+9,p[2]*22+9,s)),.035);for(const x of[-.42,.42])for(const z of[-.27,.27]){const h=.035*Math.cos(x*3.4)+.02;o._('metall','#c3c8cc').st([x,h,z],[x,h+.022,z],.038,.03,16);o._('kohle','#141517').st([x,h+.02,z],[x,h+.025,z],.012,.012,10)}})},
++  // Verschluss: Verschlussträger mit Schlitten, Auszieher und Feder
++  verschl:o=>o.an([0,-.08,0],[.35,.3,.08],1,()=>{const D='#3a3f45',H='#8d959c';o._('metall',D).kiste(-.44,-.11,-.12,.3,.1,.12,.03);o._('metall',H).st([-.36,.02,0],[.5,.02,0],.085,.085,24).st([.5,.02,0],[.56,.02,0],.066,.05,20);for(let i=0;i<6;i++)o._('metall','#22262a').kiste(-.4+i*.045,-.06,.118,-.382+i*.045,.08,.127,.002);o._('metall',H).kiste(-.08,.06,-.05,.1,.15,.05,.02).kiste(.02,.0,.11,.09,.05,.3,.018);o._('metall','#6d757c').st([.055,.025,.28],[.055,.025,.36],.045,.045,18);for(let i=0;i<5;i++)o._('metall',D).an([.44,.02,0],[i/5*TAU,0,0],1,()=>o.kiste(-.03,.07,-.022,.03,.115,.022,.006));o._('metall','#b4babf').rohr(bogenP(t=>[-.44-t*.22,Math.cos(t*7*TAU)*.045-.03,Math.sin(t*7*TAU)*.045],80),.011,7)}),
++  seil:o=>{const c=['#b3925c','#c9aa74'];for(let k=0;k<2;k++)o._('stoff',c[k]).rohr(bogenP(t=>{const a=t*5.2*TAU,r=.35+Math.sin(t*23)*.018,y=-.24+t*.36,w=t*150+k*Math.PI;return[Math.cos(a)*(r+Math.cos(w)*.024),y+Math.sin(w)*.024+.02*Math.sin(a*2+t*4),Math.sin(a)*(r+Math.cos(w)*.024)]},380),.036,7);o._('stoff',c[0]).rohr(bogenP(t=>{const a=t*TAU;return[.35+Math.cos(a)*.13,-.05+Math.sin(a)*.25,.03+Math.sin(a*2)*.02]},30),.034,9);o.rohr([[.44,-.2,.1],[.52,-.27,.18],[.5,-.3,.34],[.4,-.31,.42]],.034,9)},
++  // Nähzeug: Garnrollen, Nadel mit Faden, Flicken
++  naehz:o=>{const g=(x,y,z,c,h=.32)=>{for(const u of[y,y+h])o._('holz','#b98a55').dreh([[0,u-.025],[.14,u-.025],[.15,u],[.14,u+.025],[0,u+.025]].map(q=>[q[0],q[1]]),28);for(const t of o.t.slice(-2))for(let i=0;i<t.p.length;i+=3){t.p[i]+=x;t.p[i+2]+=z}o._('stoff',c).rohr(bogenP(t=>{const a=t*15*TAU;return[x+Math.cos(a)*.105,y+.035+t*(h-.07),z+Math.sin(a)*.105]},300),.0125,6)};o._('stoff','#5f6b52').kiste(-.46,-.42,-.32,.44,-.37,.34,.02);g(-.24,-.33,-.06,'#8c2f26');g(.06,-.33,-.16,'#d8cdb0',.38);g(.14,-.33,.17,'#2f4358',.26);o._('metall','#dfe3e6').rohr([[-.36,-.345,.24],[.1,-.345,.36]],t=>.011*(1-t*.8)+.002,8);o._('stoff','#d8cdb0').rohr(bogenP(t=>[-.36+Math.sin(t*5)*.1+t*.3,-.35,.24-t*.12+Math.sin(t*9)*.05],24),.007,6)},
++  // Metall: gegossene Platten und Bruchstücke statt noch eines Barrens
++  metall:o=>{const R1=RNG(21);for(let i=0;i<13;i++){const a=i*2.4,r=i<9?.3:.14,y=i<9?-.3+(i%3)*.05:-.12+(i%3)*.05,w=.13+R1()*.1,L=kreisP(1,6,w,w*.7,t=>.75+R1()*.5);o.an([Math.cos(a)*r,y,Math.sin(a)*r*.85],[-1.57+(R1()-.5)*.7,R1()*3,(R1()-.5)*.4],1,()=>o._('metall',['#8f979e','#a7aeb4','#747c84','#9a8d80'][i%4]).um(L,-.03,.03,.016))}},
++  // HQ-Metall: polierte Vierkantstäbe, mit Stahlband gebündelt
++  hqm:o=>{for(const[y,z,n]of[[-.24,-.21,0],[-.24,0,1],[-.24,.21,2],[-.05,-.105,3],[-.05,.105,4],[.14,0,5]])o._('metall',['#c3d2df','#d6e2ec','#b4c6d6'][n%3]).kiste(-.5+n%2*.04,y-.088,z-.095,.48-n%3*.03,y+.088,z+.095,.024);for(const x of[-.27,.27])o._('metall','#3b4249').rohr([[x,-.34,-.32],[x,-.34,.32],[x,-.12,.32],[x,.05,.215],[x,.245,.1],[x,.245,-.1],[x,.05,-.215],[x,-.12,-.32],[x,-.34,-.32]],.017,8)},
++  phosgr:o=>{o._('blech','#d3d4cb').dreh([[0,-.42],[.2,-.42],[.225,-.39],[.225,.16],[.2,.2],[.11,.22],[.11,.27]],34);o._('blech','#a8362a').dreh([[.227,-.06],[.23,-.06],[.23,.03],[.227,.03]],34);o._('metall','#777e85').dreh([[.11,.25],[.125,.25],[.125,.33],[.08,.36],[0,.36]],24);o._('metall','#9aa1a7').rohr([[.05,.345,0],[.17,.35,0],[.27,.25,0],[.275,-.12,0]],.022,10,{fl:1.8});o._('metall','#c9cdd0').rohr(bogenP(t=>[-.17+Math.cos(t*TAU)*.08,.29+Math.sin(t*TAU)*.08,.02],22),.012,8)}});}
++const mixF2C=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
++function mixF2(a,b,t){return mixF(a,b,clamp(t,0,1))}
++// Bruchstein: konvexe Hülle aus wenigen Punkten, dadurch klare Kanten und flache Bruchflächen
++Ding.prototype.hue=function(c,r,s=1,n=13,cs){if(!Array.isArray(r))r=[r,r,r];const R1=RNG(s*131+17),V=[];for(let i=0;i<n;i++){const u=1-2*(i+.5)/n,a=i*2.4+R1()*.9,q=Math.sqrt(1-u*u),k=.84+R1()*.3;V.push([q*Math.cos(a)*k,u*k,q*Math.sin(a)*k])}
++  const p=[],N=[],ix=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let d=b+1;d<n;d++){const A=V[a],U=V[b].map((v,i)=>v-A[i]),W=V[d].map((v,i)=>v-A[i]);let g=[U[1]*W[2]-U[2]*W[1],U[2]*W[0]-U[0]*W[2],U[0]*W[1]-U[1]*W[0]],m=0;const e=g[0]*A[0]+g[1]*A[1]+g[2]*A[2],t=e<0;if(t)g=g.map(v=>-v);const h=Math.abs(e);for(const q of V)if(q[0]*g[0]+q[1]*g[1]+q[2]*g[2]>h+1e-7){m=1;break}if(m)continue;
++    const w=g.map((v,i)=>v/r[i]),k=p.length;for(const q of t?[A,V[d],V[b]]:[A,V[b],V[d]]){p.push(q.map((v,i)=>c[i]+v*r[i]));N.push(w)}ix.push(k,k+1,k+2)}
++  return this.add(p,N,ix,cs)};
++// Gewachsener Fels: gebrochene Flächen mit abgestoßenen Kanten und rauer Haut
++Ding.prototype.fels=function(c,r,s=1,n=30,cs,e=11){const R1=RNG(s*77+5),E=[];for(let i=0;i<13;i++){const u=1-2*(i+.5)/13,a=i*2.4+R1()*1.1,q=Math.sqrt(1-u*u);E.push([q*Math.cos(a),u,q*Math.sin(a),.74+R1()*.3])}
++  return this.ku(c,r,d=>{let m=0;for(const q of E){const k=(d[0]*q[0]+d[1]*q[1]+d[2]*q[2])/q[3];if(k>0)m+=k**e}return Math.min(1.25,m**(-1/e))*(1+(vnoise(d[0]*4+9+s,d[1]*4+d[2]*3+9,s)-.5)*.09+(vnoise(d[0]*9+20,d[2]*9-d[1]*7+30,s+2)-.5)*.05)},n,cs)};
++// ---------- Gegenstände, die bisher zu glatt oder zu bunt waren ----------
++{const helm=(o,w,c,L,f,n=44)=>{o._(w,c).dreh(L,n,{f});return o},oval=t=>1+.13*Math.cos(t)**2,
++ // Zusammengelegtes Fell: zwei Lagen mit Haarrand, Beinzipfel hängen heraus, mit Riemen gebunden
++ fellR=(o,a,b,l)=>{const h=(p,s)=>mixF2(b,a,vnoise(p[0]*26+9,p[1]*9+p[2]*20+9,s)*.8+vnoise(p[0]*3+5,p[2]*4+5,s+2)*.6-.1),lage=(y,w,t,s,dk)=>o._('fell',a).tuch((u,v)=>{const r=1+.05*Math.sin(u*11+s)+.04*Math.sin(v*13+s*2);return[u*w*r,y+.05*Math.sin(u*2.4+s)*Math.cos(v*2)+(vnoise(u*6+9,v*6+9,s)-.5)*.07-.09*Math.pow(Math.abs(u),6)-.07*Math.pow(Math.abs(v),6),v*t*r]},30,p=>h(p,s),dk);
++  lage(-.2,.5,.35,3,.1);lage(-.06,.47,.33,5,.1);lage(.08,.44,.3,8,.09);for(const[x,z,r]of[[-.42,.3,.5],[.4,.32,-.4]])o.an([x,-.14,z],[0,r,0],1,()=>o._('fell',a).tuch((u,v)=>{const t=(v+1)/2;return[u*(.1-.05*t),-.05-t*.2+.01*Math.sin(u*9),.02+t*.1]},14,p=>h([p[0]+x,p[1],p[2]],7),.05));
++  o._('leder',l).rohr([[.02,-.27,-.37],[.02,-.02,-.385],[.02,.15,-.27],[.02,.165,0],[.02,.15,.27],[.02,-.02,.375],[.02,-.27,.36]],.026,9,{fl:2.2})};
++ Object.assign(SACHEN,{
++  stein:o=>{const c=(a,b,k)=>p=>mixF2(a,b,vnoise(p[0]*5+9,p[1]*5+p[2]*4+9,k)*1.5-.25);o._('stein','#8b8d8b').fels([-.14,-.07,-.02],[.4,.34,.36],4,34,c('#6f716f','#a3a39c',4));o.fels([.3,-.2,.14],[.25,.2,.22],9,26,c('#666967','#92938e',6));o.fels([-.03,-.3,.36],[.17,.12,.14],2,20,c('#7b7a74','#aeaca2',8));o.fels([-.39,-.33,.26],[.1,.08,.09],6,14,c('#5f6260','#868783',3))},
++  kohle:o=>{const L=[[-.2,-.13,0,.31],[.23,-.17,-.04,.28],[.03,.13,-.05,.25],[.06,-.25,.32,.2],[-.32,-.32,.27,.12],[.38,-.34,.24,.09]];L.forEach(([x,y,z,r],i)=>o._('kohle','#1d1d1f').fels([x,y,z],[r,r*.8,r*.9],i*5+3,r>.2?26:16,p=>mixF2('#141416','#3a393b',vnoise(p[0]*11+9,p[1]*15+p[2]*9+9,i)*1.4-.4),16))},
++  gold:o=>{barren(o,'#d9a032',.46,'gold')},
++  titan:o=>{for(const[y,z,n]of[[-.27,-.2,0],[-.27,.03,1],[-.27,.26,2],[-.09,-.085,3],[-.09,.145,4]]){const x=n%2*.05-.02,c=['#7e8b95','#92a0aa','#75818b'][n%3];o._('metall',c).st([-.48+x,y,z],[.46+x,y,z],.106,.106,28);for(const s of[-.482,.462])o._('metall','#c4cdd4').st([s+x-(s<0?.008:0),y,z],[s+x+(s<0?0:.008),y,z],.09,.098,28)}for(const x of[-.24,.24])o._('stoff','#3b3a36').rohr([[x,-.385,-.27],[x,-.39,.32],[x,-.25,.375],[x,-.02,.24],[x,.03,.14],[x,.03,-.09],[x,-.03,-.18],[x,-.24,-.315],[x,-.385,-.27]],.014,8,{fl:2.6})},
++  obsidian:o=>{o._('edel','#17161a').hue([-.1,-.02,0],[.34,.44,.24],12,12);o._('edel','#201f24').hue([.25,-.18,.1],[.21,.3,.15],7,11);o._('edel','#121114').hue([-.02,-.35,.3],[.2,.1,.11],3,10);o._('edel','#26242a').hue([-.36,-.33,.2],[.11,.12,.08],8,10)},
++  // Quarz: klare, leicht milchige Spitzen auf Muttergestein
++  kristall:o=>{for(const[a,b,r,c]of[[[0,-.36,0],[.05,.52,-.02],.155,'#e9eef0'],[[-.12,-.36,.07],[-.36,.24,.1],.11,'#dbe3e6'],[[.13,-.36,.05],[.38,.3,.06],.12,'#f3f5f5'],[[.02,-.36,.15],[.12,.08,.36],.085,'#e4eaec'],[[-.05,-.36,-.1],[-.2,.34,-.28],.095,'#d5dee2'],[[.22,-.36,-.1],[.42,.04,-.24],.075,'#e9eef0']])spitze(o,c,a,b,r);o._('stein','#77746c').fels([0,-.4,.02],[.4,.13,.33],6,26)},
++  muschel:o=>{const F=(u,v,s)=>{const t=(v+1)/2,a=u*1.28,r=.1+t*.78,w=1+.035*Math.cos(u*13*Math.PI/1.1)*t;return[Math.sin(a)*r*w,-.42+Math.cos(a)*r*w*.98,s*(.24*Math.sin(Math.min(1,t*1.02)*Math.PI*.86)*(1-u*u*.72)+.022*Math.cos(u*13*Math.PI/1.1)*t)]},f=(p)=>{const r=Math.hypot(p[0],p[1]+.42);return mixF2('#e9d3bd','#a4694f',.5+.5*Math.sin(r*34)*.45+(r-.5)*.5+(vnoise(p[0]*12+9,p[1]*12+9,4)-.5)*.5)};o.an([0,.02,.02],[-.32,.25,0],1,()=>{o._('keramik','#e0c2a8').tuch((u,v)=>F(u,v,1),44,f,.02);for(const s of[-1,1])o._('keramik','#d4ad8f').um([[s*.02,-.44],[s*.2,-.44],[s*.17,-.3],[s*.04,-.33]],-.03,.05,.02)})},
++  fell:o=>fellR(o,'#a5805a','#4e3621','#4a2f1c'),wfell:o=>fellR(o,'#f3f1ea','#b4b5b2','#5a3d26'),bfell:o=>fellR(o,'#5c3d28','#1f130c','#2e1d12'),
++  zahn:o=>{const z=(x,y,q,s)=>o.an([x,y,0],[0,.2,q],s,()=>{o._('keramik','#ece2c6').rohr(bogenP(t=>[Math.sin(t*1.25)*.3-.1,.36-t*.78,.02],24),t=>.16*Math.pow(1-t,.62)+.006,20,{fl:.72,cs:p=>mixF2('#a8895a','#f2ead6',(.36-p[1])*2.6+(vnoise(p[0]*14+9,p[1]*6+9,3)-.5)*.5)});o._('matt','#c4a273').ku([-.11,.42,.02],[.13,.15,.1],rau(4,2,.2),20)});z(-.14,.04,.1,1);z(.24,-.06,-.25,.72)},
++  // Brennerdüse: Flansch, Kühlrippen, Düsenmund, rußig und hitzeblau
++  glutherz:o=>o.an([0,-.02,0],[.5,.5,.25],1,()=>{o._('metall','#6c7177').dreh([[0,-.5],[.3,-.5],[.32,-.48],[.32,-.4],[.3,-.38],[.17,-.38],[.17,-.3]],36);for(let i=0;i<6;i++){const a=i/6*TAU;o._('metall','#a9afb4').st([Math.cos(a)*.245,-.385,Math.sin(a)*.245],[Math.cos(a)*.245,-.335,Math.sin(a)*.245],.034,.034,6)}for(let i=0;i<6;i++)o._('metall',i%2?'#7a7f86':'#686d74').dreh([[.16,-.29+i*.075],[.25,-.285+i*.075],[.25,-.255+i*.075],[.16,-.25+i*.075]],34);o._('metall','#5d6069').dreh([[.17,.14],[.19,.17],[.15,.27],[.17,.38],[.25,.5],[.265,.5]],36,{cs:p=>mixF2('#8a7a6a','#3b4a78',(p[1]-.15)*2.6)});o._('kohle','#17120f').dreh([[.25,.5],[.15,.38],[0,.34]],34);o._('gold','#b0813a').rohr([[.2,-.42,.1],[.4,-.36,.14],[.42,.02,.16],[.24,.1,.1]],.03,12)}),
++  // Kühlmittel: graue Druckflasche mit Ventil und Banderole
++  frostk:o=>{o._('blech','#c9ced2').dreh([[0,-.52],[.17,-.52],[.225,-.47],[.225,.12],[.19,.22],[.09,.29],[.075,.33]],36);o._('blech','#2d6f96').dreh([[.2275,-.2],[.23,-.2],[.23,.02],[.2275,.02]],36);o._('papier','#e9ecee').kiste(-.1,-.15,.226,.1,-.03,.234,.002);o._('papier','#1f2b33').kiste(-.07,-.075,.234,.07,-.055,.237,.001).kiste(-.07,-.115,.234,.03,-.095,.237,.001);o._('gold','#b08a3e').st([0,.32,0],[0,.44,0],.052,.052,18).st([0,.385,0],[.14,.385,0],.032,.032,14).st([.13,.385,0],[.17,.385,0],.045,.045,6);o._('blech','#a4322a').dreh([[0,.45],[.11,.45],[.125,.465],[.11,.485],[0,.485]],24,{f:t=>1+.09*Math.cos(t*6)});o._('metall','#8d949a').rohr(bogenP(t=>{const a=t*Math.PI;return[Math.cos(a)*.2,.2+Math.sin(a)*.36,-.02]},22),.016,9)},
++  // Militärhelm: Stoffbezug mit Nähten, Randgummi, Schiene, Kinnriemen
++  mhelm:o=>{o.an([0,-.06,0],[0,.5,0],1,()=>{helm(o,'stoff','#59624a',[[0,.36],[.16,.34],[.3,.25],[.375,.1],[.39,-.04],[.385,-.12]],t=>oval(t)*(1+.06*Math.max(0,-Math.cos(t))));const L=t=>oval(t)*(1+.06*Math.max(0,-Math.cos(t)));o._('stoff','#262a22').rohr(bogenP(t=>{const a=t*TAU,k=.387*L(a);return[Math.cos(a)*k,-.125,Math.sin(a)*k]},54),.02,10);o._('kohle','#1b1d18').dreh([[.375,-.12],[.35,.06],[.2,.26],[0,.31]],40,{f:L});
++    for(const s of[-1,1]){o._('plast','#33382c').kiste(-.17,-.085,s*.4-.018,.15,-.035,s*.4+.018,.012).kiste(-.06,-.03,s*.392-.018,.08,.025,s*.392+.016,.01);o._('stoff','#3a3f31').rohr([[-.2,-.12,s*.34],[-.05,-.3,s*.29],[.12,-.42,s*.12]],.02,8,{fl:.5}).rohr([[.2,-.12,s*.33],[.12,-.28,s*.27],[.12,-.42,s*.12]],.02,8,{fl:.5})}o._('plast','#22251d').kiste(.07,-.45,-.13,.17,-.39,.13,.02);
++    o._('metall','#4a4f45').kiste(.385,.0,-.055,.43,.1,.055,.012);for(let i=0;i<3;i++){const a=(i-1)*1.05;o._('stoff','#4a523d').rohr(bogenP(t=>{const e=t*1.5+.02;return[Math.sin(e)*.4*Math.cos(a)*L(a)*.985,.365*Math.cos(e)*1.0-.0,Math.sin(e)*.4*Math.sin(a)*.985]},18),.008,6)}})},
++  // Bauhelm: Rippen, Schirm vorn, Innenband
++  bauh:o=>o.an([0,-.06,0],[0,.55,0],1,()=>{const L=oval;helm(o,'plast','#dca21f',[[0,.37],[.14,.355],[.28,.27],[.36,.1],[.375,-.08],[.4,-.1],[.4,-.12],[.37,-.12],[.345,.05],[.2,.27],[0,.32]],L,48);for(const z of[-.075,0,.075])o._('plast','#e8b12e').rohr(bogenP(t=>{const e=-1.32+t*2.64,k=Math.abs(e);return[Math.sin(e)*.4,.02+.36*Math.cos(e*.98),z*(1-k*.12)]},24),z?.022:.03,10);o._('plast','#d3981a').tuch((u,v)=>{const a=u*1.05,k=.385+(v+1)*.075*(1-u*u);return[Math.cos(a)*k*(1+.13*Math.cos(a)**2),-.1-(v+1)*.025,Math.sin(a)*k]},22,null,.022);o._('plast','#2a2c2e').dreh([[.335,-.05],[.345,-.05],[.345,-.15],[.335,-.15]],40,{f:L});for(const s of[-1,1])o._('plast','#c08a16').kiste(-.06,-.06,s*.375-.014,.06,.0,s*.375+.02,.01)}),
++  // Grubenwart-Helm: verbeultes Messing mit Lampe
++  tkrone:o=>o.an([0,-.06,0],[0,-.55,0],1,()=>{const L=t=>oval(t)*(1+.012*Math.sin(t*7)+.01*Math.sin(t*13));helm(o,'metall','#8a7038',[[0,.36],[.15,.345],[.29,.26],[.37,.08],[.38,-.06],[.47,-.1],[.47,-.115],[.36,-.09],[.34,.05],[0,.3]],L,48);for(const a of[0,1.57])o.an([0,0,0],[0,a,0],1,()=>o._('metall','#6b5428').rohr(bogenP(t=>{const e=-1.4+t*2.8;return[Math.sin(e)*(a?.385:.425),.0+.365*Math.cos(e*.97),0]},26),.022,8,{fl:.6}));for(let i=0;i<14;i++){const a=i/14*TAU,k=.392*oval(a);o._('metall','#b39a5c').ku([Math.cos(a)*k,-.035,Math.sin(a)*k],.017,null,8)}
++    o._('metall','#5a4722').kiste(.38,.02,-.07,.47,.2,.07,.02);o._('metall','#a68a4a').st([.46,.11,0],[.56,.11,0],.1,.135,28);o._('licht','#fff0c0').ku([.555,.11,0],[.015,.06,.06],null,14);o._('glas','#dfeaf0').ku([.56,.11,0],[.03,.122,.122],null,20);for(const s of[-1,1])o._('leder','#3a2616').rohr([[-.05,-.08,s*.35],[.02,-.3,s*.27],[.05,-.42,0]],.02,8,{fl:.5})}),
++  // Stirnlampe: Gummiband, Gehäuse, Reflektor
++  stirn:o=>o.an([-.05,-.04,0],[.12,-.75,.0],1,()=>{const B=(y,c,w)=>o._('stoff',c).dreh([[.36,y-w],[.372,y-w],[.372,y+w],[.36,y+w],[.36,y-w]],48,{f:oval});B(0,'#33383d',.06);o._('stoff','#33383d').rohr(bogenP(t=>{const a=t*Math.PI;return[Math.cos(a)*.41,Math.sin(a)*.33,0]},26),.045,8,{fl:.25});o._('plast','#1d2023').kiste(.37,-.11,-.14,.47,.12,.14,.035);o._('plast','#2b2f33').st([.46,0,0],[.56,0,0],.115,.13,28);o._('metall','#dfe3e6').st([.555,0,0],[.563,0,0],.118,.118,28);o._('licht','#fff3cf').ku([.565,0,0],[.02,.05,.05],null,14);o._('glas','#dfeaf0').ku([.56,0,0],[.03,.12,.12],null,22);o._('plast','#a8452c').kiste(.4,.115,-.04,.45,.14,.04,.008);o._('plast','#1d2023').kiste(-.46,-.09,-.13,-.39,.09,.13,.025)})});
++ // Erze und Schwefel ebenfalls als Bruchstein
++ const erz=(o,g,A,n,m,s,q=1)=>{const K=[[-.14,-.05,0,.4],[.28,-.18,.12,.27],[.02,-.3,.36,.16]];K.forEach(([x,y,z,r],k)=>o._('stein',g[0]).fels([x,y,z],[r,r*.84,r*.9],s+k*4,k<2?40:22,p=>{const w=vnoise(p[0]*6+9+s,p[1]*6+p[2]*4+9,s),v=Math.abs(vnoise(p[0]*4.2+30,p[1]*5+p[2]*4+20,s+1)-.5),b=mixF2(g[1],g[0],w*1.6-.3),e=clamp((.05-v)*22,0,1)*clamp((w-.3)*5,0,1);return mixF2C(b,farb(A[k%A.length]),e)}));
++  const R1=RNG(s*9);K.forEach(([x,y,z,r],k)=>{for(let i=0;i<n*[1,.55,.2][k];i++){const u=1-1.6*R1(),a=R1()*TAU,w=Math.sqrt(Math.max(0,1-u*u)),e=r*(.76+R1()*.08),h=r*(.14+R1()*.17)*q;o._(m,A[i%A.length]).fels([x+w*Math.cos(a)*e,y+u*e*.84,z+w*Math.sin(a)*e*.9],[h,h*.85,h],i+s*3,10,null,14)}})};
++ Object.assign(SACHEN,{erz:o=>erz(o,['#6f6c69','#625f5d'],['#a8552c','#7c4326','#b9bfc4'],20,'metall',4),schwerz:o=>erz(o,['#87837a','#79766d'],['#e3c21d','#f0dc55','#c79f12'],22,'stein',7),phosg:o=>erz(o,['#9c9d8f','#8b8c80'],['#a9c78c','#d6e4c0','#88a86e'],20,'keramik',11),hqerz:o=>erz(o,['#4b5058','#40454c'],['#dfe9f2','#9fc0dc','#f4f8fb'],18,'metall',15,1.1),
++  schwefel:o=>{const R1=RNG(5);for(let i=0;i<54;i++){const t=Math.sqrt(R1())*.47,a=R1()*TAU,h=Math.max(0,1-t/.47)*.36,q=.05+R1()*.1;o._(i%3?'pulver':'stein',['#e3c524','#efd84c','#cfae18'][i%3]).fels([Math.cos(a)*t,-.36+h*R1()+q*.5,Math.sin(a)*t*.85],[q,q*.8,q],i,12)}},
++  metall:o=>{const R1=RNG(21);for(let i=0;i<24;i++){const t=i<14?.36:i<21?.2:.06,a=i*2.4,y=i<14?-.33+i%3*.035:i<21?-.21+i%3*.035:-.1+i%3*.03,w=.12+R1()*.1,L=kreisP(1,5+i%3,w,w*.68,t=>.72+R1()*.5);o.an([Math.cos(a)*t*(.6+R1()*.5),y,Math.sin(a)*t*(.55+R1()*.4)],[-1.57+(R1()-.5)*.8,R1()*3,(R1()-.5)*.4],1,()=>o._('metall',['#8f979e','#a7aeb4','#747c84','#8d7f73'][i%4]).um(L,-.028,.028,.014))}}});
++}
 diff -ruN '--exclude=*.webp' n104/restlicht/js/see.js n105/restlicht/js/see.js
 --- n104/restlicht/js/see.js	2026-12-30 07:07:48.605964370 +0000
 +++ n105/restlicht/js/see.js	2026-12-30 08:58:23.694332155 +0000
@@ -273,9 +480,16 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/see.js n105/restlicht/js/see.js
  
  // ---------- Darstellung ----------
  // Bodenart am Bildpunkt, mit derselben Verzerrung wie auf dem gezeichneten Boden
+diff -ruN '--exclude=*.webp' n104/restlicht/js/symbole.js n105/restlicht/js/symbole.js
+--- n104/restlicht/js/symbole.js	2026-12-30 07:46:16.648487488 +0000
++++ n105/restlicht/js/symbole.js	2026-12-30 09:09:12.870112007 +0000
+@@ -1,2 +1,2 @@
+ // Reihenfolge der Bilder in symbole.webp, 16 je Zeile. Erzeugt mit tests/symbole.sh
+-const SYMB='hqm,c4,rakete,sprmun,raketw,holz,stein,schrott,stoff,leder,pulver,beere,pilz,fleisch,braten,suppe,dose,wasser,flasche,verband,medkit,brocken,fackel,axt,eaxt,hacke,ehacke,keule,speer,machete,glut,bogen,pistole,donner,pfeil,kugel,weste,panzer,waechter,wolfm,gewehr,mp,blutaxt,ruck,karte,kern,kokos,fisch,bfisch,fell,titan,obsidian,linse,frostk,glutherz,angel,harpune,taxt,thacke,obsk,asche,mantel,titanp,leucht,omel,maisb,honigb,beerb,fischs,jagdt,nachtt,pfannk,bergp,wintt,kokosf,festm,allerl,kamille,minze,mondb,muschel,bmuschel,perle,salbe,msud,muscht,kraeutp,zahn,kralle,wolfk,perlk,baerk,goldk,mondk,windk,gangel,schirm,halsband,hweste,nglas,tklinge,tkrone,tpanz,r_kraft,r_haut,r_lauf,r_blut,r_hast,r_funke,r_licht,r_glueck,rohw,tee,mais,gmais,erz,metall,spreng,jod,karab,schutz,platten,teile,holo,fern8,laser,lampe,magazin,bremse,visier,lauf,schnell,daempf,leg,wfell,wmantel,tarn,regen,muetze,fellm,bauh,mhelm,jeans,lederh,kampfh,turnsch,stiefel,kampfst,schiene,kohle,gold,kristall,stirn,stachel,huhn,ei,spiegel,saat,weizen,brot,kuchen,molo,granate,krach,adren,serum,benzin,sattel,bfell,baerm,honig,skarte,werfer,schloss_key,schloss_code,schloss_zu,b_fire,b_herd,b_bench,b_ofen,b_bench2,b_bench3,b_chest,b_bed,b_bed2,b_tonne,b_beet,b_stall,b_pritsche,b_wall1,b_wall2,b_wall3,b_wall4,b_fenster,b_stair,b_stairl,b_stairj,b_stairu,b_stairw,b_floor,b_decke,b_dachs,b_gittb,b_tisch,b_stuhl,b_sofa,b_regal,b_teppr,b_teppb,b_topf,b_kerze,b_kamin,b_troph,b_radio,b_kweg,b_zaunh,b_blumb,b_laternb,b_brunnenb,b_door,b_btuer,b_gtor,b_stuer,b_torch,b_spike,b_mine,b_turret,b_akku,b_windrad,b_solar,b_lampe,b_ezaun,b_spule,b_floss,b_segel,b_netz,b_destille,b_wschr,b_wleiter,b_seilm,b_palis,b_palist,b_paltor,b_stachb,b_luke,b_halbw,b_halbs,b_rahmen,b_gittw,b_glasw,b_gittf,b_fscha,b_flade,hund,hundw';
++const SYMB='hqm,c4,rakete,sprmun,raketw,schwerz,phosg,hqerz,schwefel,phosphor,fett,brennst,sprengm,rohrm,feder,zahnr,blechp,verschl,seil,naehz,phosgr,holz,stein,schrott,stoff,leder,pulver,beere,pilz,fleisch,braten,suppe,dose,wasser,flasche,verband,medkit,brocken,fackel,axt,eaxt,hacke,ehacke,keule,speer,machete,glut,bogen,pistole,donner,pfeil,kugel,weste,panzer,waechter,wolfm,gewehr,mp,blutaxt,ruck,karte,kern,kokos,fisch,bfisch,fell,titan,obsidian,linse,frostk,glutherz,angel,harpune,taxt,thacke,obsk,asche,mantel,titanp,leucht,omel,maisb,honigb,beerb,fischs,jagdt,nachtt,pfannk,bergp,wintt,kokosf,festm,allerl,kamille,minze,mondb,muschel,bmuschel,perle,salbe,msud,muscht,kraeutp,zahn,kralle,wolfk,perlk,baerk,goldk,mondk,windk,gangel,schirm,halsband,hweste,nglas,tklinge,tkrone,tpanz,r_kraft,r_haut,r_lauf,r_blut,r_hast,r_funke,r_licht,r_glueck,rohw,tee,mais,gmais,erz,metall,spreng,jod,karab,schutz,platten,teile,holo,fern8,laser,lampe,magazin,bremse,visier,lauf,schnell,daempf,leg,wfell,wmantel,tarn,regen,muetze,fellm,bauh,mhelm,jeans,lederh,kampfh,turnsch,stiefel,kampfst,schiene,kohle,gold,kristall,stirn,stachel,huhn,ei,spiegel,saat,weizen,brot,kuchen,molo,granate,krach,adren,serum,benzin,sattel,bfell,baerm,honig,skarte,werfer,schloss_key,schloss_code,schloss_zu,b_fire,b_herd,b_bench,b_ofen,b_bench2,b_bench3,b_chest,b_bed,b_bed2,b_tonne,b_beet,b_stall,b_pritsche,b_wall1,b_wall2,b_wall3,b_wall4,b_fenster,b_stair,b_stairl,b_stairj,b_stairu,b_stairw,b_floor,b_decke,b_dachs,b_gittb,b_tisch,b_stuhl,b_sofa,b_regal,b_teppr,b_teppb,b_topf,b_kerze,b_kamin,b_troph,b_radio,b_kweg,b_zaunh,b_blumb,b_laternb,b_brunnenb,b_door,b_btuer,b_gtor,b_stuer,b_torch,b_spike,b_mine,b_turret,b_akku,b_windrad,b_solar,b_lampe,b_ezaun,b_spule,b_floss,b_segel,b_netz,b_destille,b_wschr,b_wleiter,b_seilm,b_palis,b_palist,b_paltor,b_stachb,b_luke,b_halbw,b_halbs,b_rahmen,b_gittw,b_glasw,b_gittf,b_fscha,b_flade,hund,hundw';
 diff -ruN '--exclude=*.webp' n104/restlicht/js/technik.js n105/restlicht/js/technik.js
 --- n104/restlicht/js/technik.js	2026-12-30 07:07:48.606042353 +0000
-+++ n105/restlicht/js/technik.js	2026-12-30 08:58:23.693170920 +0000
++++ n105/restlicht/js/technik.js	2026-12-30 09:05:03.211301474 +0000
 @@ -25,7 +25,7 @@
    z.poi.push({k:'kraft',x:X,y:Y,r:11,n:'Kraftwerk'})}
  // Neue Ziele kommen vor dem Meer. Wer schon weiter ist, springt einmal zurück, und Erledigtes wird still übersprungen.
@@ -285,6 +499,38 @@ diff -ruN '--exclude=*.webp' n104/restlicht/js/technik.js n105/restlicht/js/tech
  function zielUmzug(){if(S.zd&&S.zd.some(n=>ZNEU[n]))S.zd=S.zd.map(n=>ZNEU[n]||n);if(ZNEU[S.zw])S.zw=ZNEU[S.zw];if((S.qv||0)>=15)return;if((S.qv||0)<3&&(S.q>12||(S.qv>=1&&S.q>=12))){S.q=12;while(S.q<Q12.length){const[a,b]=Q12[S.q][1]();if(a<b)break;S.q++}}
    // Erledigtes nach Namen merken, vorn anfangen und still überspringen
    const alt=(S.qv||0)<4?Q12:S.qv<5?Q13:S.qv<6?Q14:S.qv<7?Q15:S.qv<8?Q16:S.qv<9?Q17:S.qv<10?Q18:S.qv<11?Q19:S.qv<12?Q20:S.qv<13?Q21:S.qv<14?Q22:Q23;if(S.q>6){const z=S.zd=[...new Set([...(S.zd||[]),...alt.slice(0,S.q).map(q=>q[0])])];S.q=0;while(S.q<Q.length){if(!z.includes(Q[S.q][0])){const[a,b]=Q[S.q][1]();if(a<b)break}S.q++}}S.qv=15}
+@@ -53,7 +53,7 @@
+ // ---------- Verwerter ----------
+ const KEINWERT=['brocken','fackel','axt','hacke','keule','speer'];
+ function wert(id){if(KEINWERT.includes(id))return{schrott:1};const r=REC.find(r=>r.o===id),w={};if(r){for(const k in r.c)if(['schrott','metall','titan','leder','stoff','obsidian'].includes(k)){const n=Math.floor(r.c[k]*.6);if(n)w[k]=n}}else{const s=I[id].r||0;w.schrott=8+s*8;if(s>1)w.metall=s*3;if(s&&I[id].k==='gun')w.teile=s}if(!Object.keys(w).length)w.schrott=2;return w}
+-const verwertbar=()=>P.inv.map((e,s)=>({e,s})).filter(({e})=>e&&['wep','gun','tool','arm','kl'].includes(I[e.i].k));
++let verwertbar=()=>P.inv.map((e,s)=>({e,s})).filter(({e})=>e&&['wep','gun','tool','arm','kl'].includes(I[e.i].k));
+ function verwHTML(){const l=verwertbar();return UI.head('Verwerter')+'<div class="list"><p>Zerlegt Waffen, Werkzeug und Rüstung in Rohstoffe.</p>'+(l.length?l.map(({e,s})=>`<button class="rec" data-a="verw:${s}" style="--r:${RAR[I[e.i].r||0]}">${pic(e.i,'l')}<span><b>${I[e.i].n}</b><small>Zerlegen gibt:</small></span><span class="cost">${Object.entries(wert(e.i)).map(([k,n])=>`<em>${pic(k)}${n}</em>`).join('')}</span></button>`).join(''):'<p>Du hast nichts zum Zerlegen dabei.</p>')+'</div>'}
+ function verwerte(s){const e=P.inv[s];if(!e||!['wep','gun','tool','arm','kl'].includes(I[e.i].k))return;const w=wert(e.i);if(--e.q<=0)P.inv[s]=null;for(const k in w)add(k,w[k]);SND.fx('metal');UI.toast(I[e.i].n+' zerlegt');SAVE.now(S)}
+ 
+diff -ruN '--exclude=*.webp' n104/restlicht/js/ui.js n105/restlicht/js/ui.js
+--- n104/restlicht/js/ui.js	2026-12-30 07:09:15.303361598 +0000
++++ n105/restlicht/js/ui.js	2026-12-30 09:03:21.431902331 +0000
+@@ -27,7 +27,7 @@
+     if(this.p==='bag')h=this.tabs()+tascheHTML(this);
+     if(this.p==='craft'){const st=[1,!!station(1),!!station(2),!!station(3),!!station(4)],nm=['Von Hand','Werkbank','Lagerfeuer','Werkbank Stufe 2','Werkbank Stufe 3'],ord=this.arg===4?[4,3,1,0,2]:this.arg===3?[3,4,1,0,2]:this.arg===2?[2,0,1,3,4]:this.arg===1?[1,0,2,3,4]:[0,2,1,3,4];const li=ord.map(k=>{const t=REC.map((r,i)=>r.s===k&&cGut(r,st[k])?!gelernt(r)?`<button class="rec${st[k]&&hab('schrott')>=r.bp?'':' off'}" data-a="bp:${i}" style="--r:${RAR[I[r.o].r||0]}">${pic(r.o,'l dunkel')}<span><b>${I[r.o].n}${r.q?' ×'+r.q:''}</b><small>Bauplan erforschen</small></span><span class="cost">${this.cost({schrott:r.bp})}</span></button>`:`<button class="rec${st[k]&&can(r.c)?'':' off'}" data-a="craft:${i}" style="--r:${RAR[I[r.o].r||0]}">${pic(r.o,'l')}<span><b>${I[r.o].n}${r.q?' ×'+r.q:''}</b><small>${I[r.o].d}</small></span><span class="cost">${this.cost(r.c)}</span></button>`:'').join('');return t?`<h3>${nm[k]}${st[k]?'':' <small>nicht in der Nähe</small>'}</h3>`+t:''}).join('');h=this.tabs()+'<div class="row tbr"><button data-a="tbauf">Techtree: Baupläne erforschen</button></div>'+chips('craft')+lagerText()+'<p class="dim">Halten stellt immer weiter her.</p><div class="list">'+(li||leerText('craft'))+ideenRest('craft')+'</div>'}
+     if(this.p==='build'){h=this.tabs()+(S.in?'':chips('build')+lagerText())+'<div class="list">'+(S.in===2?`<button class="rec" data-a="build:x">${pic('hacke','l')}<span><b>Abreißen</b><small>Eigene Fackeln abbauen.</small></span></button>`+['torch'].map(k=>{const d=O[OID[k]];return`<button class="rec${can(d.bd)?'':' off'}" data-a="build:${k}">${pic('b_'+k,'l')}<span><b>${d.n}</b><small>${d.d}</small></span><span class="cost">${this.cost(d.bd)}</span></button>`}).join('')+'<p>In der Mine kannst du nur Fackeln aufstellen.</p>':S.in?'<p>Im Bunker kannst du nicht bauen.</p>':`<button class="rec" data-a="build:x">${pic('hacke','l')}<span><b>Abreißen</b><small>Eigene Bauten abbauen. Du bekommst die Hälfte zurück.</small></span></button>`+(()=>{const l=schadenListe();return l.length?`<button class="rec" data-a="heil">${pic('axt','l')}<span><b>Alles reparieren</b><small>${l.length} beschädigte Bauteile in der Nähe</small>${this.cost(schadenKosten(l))}</span></button>`:''})()+(BGRUPPEN.map(([t,l],g)=>{const q=l.filter(k=>bGut(k,g));return q.length?`<h3>${t}</h3>`+q.map(k=>{const d=k==='floor'?FLOOR:O[OID[k]];return`<button class="rec${can(d.bd)?'':' off'}" data-a="build:${k}">${pic('b_'+k,'l')}<span><b>${d.n}</b><small>${d.d}</small></span><span class="cost">${this.cost(d.bd)}</span></button>`}).join(''):''}).join('')||leerText('build'))+ideenRest('build'))+'</div>'}
+-    if(this.p==='box'){const l=Z.box[this.arg]=Z.box[this.arg]||[],o=O[Z.o[this.arg]],own=o&&o.box==='own';h=this.head(o?o.n:'Kiste')+`<div class="bag"><section><div class="grid">${[...l,...Array(Math.max(0,(own?20:5)-l.length)).fill(null)].slice(0,own?24:10).map((e,i)=>this.slot(e,'out:'+i)).join('')}</div><div class="row"><button class="go" data-a="all">Alles nehmen</button>${own?`<button data-a="stash">${istStall(this.arg)?'Hühner und Futter einlegen':istOfen(this.arg)?'Erz und Brennstoff einlegen':'Material einlagern'}</button>${istStall(this.arg)||istOfen(this.arg)?'':'<button data-a="ord">Sortieren</button>'}`:''}</div>${istOfen(this.arg)?'<p class="dim">1 Erz und 1 Holz werden zu 1 Metall. Kohle reicht für 4. Der Ofen arbeitet auch, wenn du weg bist.</p>':istStall(this.arg)?'<p class="dim">Jedes Ei kostet ein Futter. Ab zwei Hühnern schlüpfen auch Küken.</p>':''}</section><section><h3>Dein Rucksack</h3><div class="grid">${P.inv.map((e,i)=>this.slot(e,'in:'+i)).join('')}</div></section></div>`}
++    if(this.p==='box'){const l=Z.box[this.arg]=Z.box[this.arg]||[],o=O[Z.o[this.arg]],own=o&&o.box==='own';h=this.head(o?o.n:'Kiste')+`<div class="bag"><section><div class="grid">${[...l,...Array(Math.max(0,(own?20:5)-l.length)).fill(null)].slice(0,own?24:10).map((e,i)=>this.slot(e,'out:'+i)).join('')}</div><div class="row"><button class="go" data-a="all">Alles nehmen</button>${own?`<button data-a="stash">${istStall(this.arg)?'Hühner und Futter einlegen':istOfen(this.arg)?'Erz und Brennstoff einlegen':'Material einlagern'}</button>${istStall(this.arg)||istOfen(this.arg)?'':'<button data-a="ord">Sortieren</button>'}`:''}</div>${istOfen(this.arg)?'<p class="dim">Schmilzt Metallerz, Schwefelerz, Phosphat und HQ-Erz. Holz reicht für 1 Erz und hinterlässt Kohle, Kohle reicht für 4. Der Ofen arbeitet auch, wenn du weg bist.</p>':istStall(this.arg)?'<p class="dim">Jedes Ei kostet ein Futter. Ab zwei Hühnern schlüpfen auch Küken.</p>':''}</section><section><h3>Dein Rucksack</h3><div class="grid">${P.inv.map((e,i)=>this.slot(e,'in:'+i)).join('')}</div></section></div>`}
+     if(this.p==='ziel')h=zielHTML()+bandeKarte()+schiffKarte();if(this.p==='schiff')h=schiffHTML();if(this.p==='gefahr')h=gefHTML();if(this.p==='leute')h=leuteHTML(this.arg);if(this.p==='notiz')h=notizHTML();if(this.p==='erfolg')h=erfolgHTML();if(this.p==='handel')h=handelHTML();if(this.p==='tuer')h=tuerHTML(this.arg);if(this.p==='akku')h=stromHTML(this.arg);
+     if(this.p==='verw')h=verwHTML();if(this.p==='koch')h=kochHTML();if(['schlund','tauf','rune'].includes(this.p))h=tiefeHTML(this.p);
+     if(this.p==='map'){h=this.head(Z.tf?'Der Schlund, Ebene '+Z.tf:Z.hoe?'Alte Mine':Z.lvl?'Bunker, Stufe '+Z.lvl:'Karte')+(Z.lvl?'':pferdHTML())+karteFenster()}
+diff -ruN '--exclude=*.webp' n104/restlicht/js/vorrat.js n105/restlicht/js/vorrat.js
+--- n104/restlicht/js/vorrat.js	2026-12-30 07:07:48.604593520 +0000
++++ n105/restlicht/js/vorrat.js	2026-12-30 09:03:21.430693891 +0000
+@@ -1,6 +1,6 @@
+ // Restlicht: Vorrat. Baut Modelle und Figuren aus der Umgebung, bevor sie ins Bild kommen, und übersetzt Grafikprogramme schon beim Laden.
+ 'use strict';
+-const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker stollen minzp sandbag crate chest mil rock.0 rock.1 ore.0 pebble bush.0 bush.1 barrel tonne bench stamm.0 stamm.1 treibh brunnen'.split(' '),
++const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker stollen minzp sandbag crate chest mil rock.0 rock.1 ore.0 ore.2 ore.4 pebble bush.0 bush.1 barrel tonne bench stamm.0 stamm.1 treibh brunnen'.split(' '),
+   leute:['schlurf','renner','zarbeiter','pluend','schuetze'],bek:new WeakSet(),bild:new WeakSet(),stoffe:[],bilder:[],n:0,
+   // Neue Stoffe merken: ihr Programm und ihr Bild kommen einzeln dran, nicht beim ersten Anblick
+   merk(m){for(const s of[].concat(m.material)){if(!s||this.bek.has(s))continue;this.bek.add(s);this.stoffe.push(m);const t=s.map;if(t&&!this.bild.has(t)){this.bild.add(t);if(t.image)this.bilder.push(t)}}},
 diff -ruN '--exclude=*.webp' n104/restlicht/style.css n105/restlicht/style.css
 --- n104/restlicht/style.css	2026-12-30 07:40:18.102804378 +0000
 +++ n105/restlicht/style.css	2026-12-30 08:57:01.865997047 +0000

@@ -1,3 +1,39 @@
+diff -ruN '--exclude=*.png' n104/tests/rohstoffe.js n105/tests/rohstoffe.js
+--- n104/tests/rohstoffe.js	1970-01-01 00:00:00.000000000 +0000
++++ n105/tests/rohstoffe.js	2026-12-30 09:08:41.709789378 +0000
+@@ -0,0 +1,32 @@
++// Rohstoffkette: drei Erzarten, Ofen, Pulver, Sprengmasse, Bauteile, Phosphorgranate, alte Stände
++process.env.EGO='1';process.env.QUER='1';const PO=9571;const {chromium,devices}=require('playwright');const srv=require('./srv');(async()=>{const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await(await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1})).newPage();p.on('pageerror',e=>console.log('BAD',e.stack.slice(0,500)));await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.click('#go');
++const r=await p.evaluate(()=>{const R=[],t=(n,b,x)=>R.push((b?'ok  ':'BAD ')+n+(b?'':' '+JSON.stringify(x)));SAVE.now=()=>{};UI.death=()=>{};const neu=()=>{dead=false;S=newState(4242);play();if(typeof VORH==='object')VORH.ende();paused=true;S.t=1.4;E=[];P.inv.fill(null);const X=tx(P.x),Y=tx(P.y);for(let y=-4;y<5;y++)for(let x=-4;x<5;x++){const i=idx(X+x,Y+y);Z.o[i]=0;delete Z.hp[i]}return[X,Y]};
++ let[X,Y]=neu();const z=[0,0,0];for(let i=0;i<Z.o.length;i++)if(Z.o[i]===OID.ore)z[ERZA.art(i%Z.w,i/Z.w|0)]++;const g=z[0]+z[1]+z[2];t('Alle drei Erze kommen vor, Metall am meisten',z[0]>z[1]&&z[1]>z[2]&&z[2]>g*.1,z);
++ const nimm={};const orte=[null,null,null];for(let y=-3;y<4;y++)for(let x=-3;x<4;x++)orte[ERZA.art(X+x,Y+y)]=idx(X+x,Y+y);
++ orte.forEach((i,k)=>{P.inv.fill(null);Z.o[i]=OID.ore;delete Z.hp[i];for(let n=0;n<40&&Z.o[i];n++)hitObj(i,O[OID.ore],2,P.x,P.y);nimm[k]=Object.fromEntries(P.inv.filter(Boolean).map(e=>[e.i,e.q]))});
++ t('Metallbrocken gibt Metallerz',nimm[0].erz>=6&&!nimm[0].schwerz,nimm[0]);t('Schwefelbrocken gibt nur Schwefelerz und Stein',nimm[1].schwerz>=6&&!nimm[1].erz,nimm[1]);t('Phosphatbrocken gibt Phosphat',nimm[2].phosg>=4&&!nimm[2].erz,nimm[2]);
++ t('Brocken heißen verschieden',new Set(orte.map(i=>ERZA.von(O[OID.ore],i).n)).size===3);t('Eigene Formen je Art',new Set(orte.map(i=>dingV(O[OID.ore],i%Z.w,i/Z.w|0)>>1)).size===3);
++ // Ofen
++ const i=idx(X+1,Y);const brenn=(l,T=2)=>{Z.o[i]=OID.ofen;Z.box[i]=l;S.of={};S.ok={};S.oh={};ofenS=S.t;for(let k=0;k<T*100;k++){S.t+=.01;ofT=1;ofenTakt(1)}return Object.fromEntries(Z.box[i].map(e=>[e.i,e.q]))};
++ let a=brenn([{i:'erz',q:5},{i:'schwerz',q:5},{i:'phosg',q:4},{i:'hqerz',q:2},{i:'holz',q:40}]);t('Ofen schmilzt alle vier Erze',a.metall===5&&a.schwefel===5&&a.phosphor===4&&a.hqm===2&&!a.erz&&a.holz===24,a);t('Holz hinterlässt Kohle',a.kohle>=8&&a.kohle<=10,a);t('Ofen ist danach aus',Z.o[i]===OID.ofen);
++ a=brenn([{i:'schwerz',q:30},{i:'holz',q:10}]);t('Eigene Holzkohle bleibt liegen',a.schwefel===10&&a.schwerz===20&&a.kohle===6,a);a=brenn([{i:'erz',q:30},{i:'kohle',q:3}]);t('Ein Stück Kohle reicht für vier',a.metall===12&&a.erz===18&&!a.kohle,a);
++ Z.box[i]=[];add('schwerz',12,1);add('phosg',3,1);add('holz',30,1);ofenFuellen(i);t('Einlegen nimmt alle Erze mit',!cnt('schwerz')&&!cnt('phosg')&&!cnt('holz'));
++ const l=[{i:'holz',q:50},{i:'erz',q:99}];l.push({i:'metall',q:98});a=brenn(l,1);t('Voller Stapel läuft in den nächsten',Z.box[i].filter(e=>e.i==='metall').reduce((s,e)=>s+e.q,0)===148,Z.box[i]);
++ // Vom Erz bis zur Ladung
++ [X,Y]=neu();setObj(idx(X+1,Y),'bench');setObj(idx(X+2,Y),'bench2');setObj(idx(X,Y+2),'bench3');S.tbv=1;S.bp={};for(const n of TECH)S.bp[(n.b?'b_':'')+n.k]=1;const mach=(k,n=1)=>{const r=REC.find(r=>r.o===k&&(r.c.schwefel||k!=='pulver'));let ok=true;for(let q=0;q<n;q++){P.xp=0;ok=craft(r)&&ok}return ok};
++ add('schwefel',60,1);add('kohle',60,1);add('fett',12,1);add('stoff',20,1);t('Schwarzpulver aus Schwefel und Kohle',mach('pulver',8)&&cnt('pulver')===40);t('Brennstoff aus Tierfett',mach('brennst',4)&&cnt('brennst')===8);t('Sprengmasse',mach('sprengm',5)&&cnt('sprengm')===5);add('teile',4,1);t('C4 aus Sprengmasse',mach('c4')&&cnt('c4')===1&&!cnt('sprengm'),P.inv.filter(Boolean));
++ t('Seil aus Stoff',mach('seil')&&cnt('seil')===1);add('metall',30,1);add('phosphor',4,1);t('Phosphorgranate',mach('phosgr')&&cnt('phosgr')===1);
++ // Jedes Rezept mit Bauteilen ist erreichbar
++ const Q0={};const Qu=k=>Q0[k]=1;for(const r of REC)Qu(r.o);for(const o of O)if(o)for(const d of o.dr||[])Qu(d[0]);for(const d of ERZA.dr.flat())Qu(d[0]);for(const k in LOOT)for(const e of LOOT[k][2])Qu(e[0]);for(const k in MOB)for(const d of MOB[k].dr||[])Qu(d[0]);Object.values(SCHM).forEach(Qu);
++ const f=[...new Set(REC.flatMap(r=>Object.keys(r.c)).filter(k=>!Q0[k]&&!['rohw','fisch','ei','weizen','honig'].includes(k)))];t('Jede Zutat hat eine Quelle',!f.length,f);const u=REC.flatMap(r=>[r.o,...Object.keys(r.c)]).filter(k=>!I[k]);t('Keine unbekannten Zutaten',!u.length,u);
++ const neuK=['schwerz','phosg','hqerz','schwefel','phosphor','fett','brennst','sprengm','rohrm','feder','zahnr','blechp','verschl','seil','naehz','phosgr'];t('Alle neuen Dinge haben Bild, Modell und Erklärung',neuK.every(k=>IC[k]&&SACHEN[k]&&I[k].d&&SYMI.has(k)),neuK.filter(k=>!SYMI.has(k)));
++ // Wrack gibt Bauteile
++ let n=0;for(let k=0;k<30;k++){P.inv.fill(null);const j=idx(X-2,Y);Z.o[j]=OID.car;delete Z.hp[j];for(let q=0;q<60&&Z.o[j];q++)hitObj(j,O[OID.car],3,P.x,P.y);if(P.inv.some(e=>e&&I[e.i].teil))n++}t('Autowracks geben meist ein Bauteil',n>=15,n);
++ P.inv.fill(null);add('zahnr',2,1);verwerte(P.inv.findIndex(Boolean));t('Verwerter nimmt Bauteile',cnt('zahnr')===1&&cnt('schrott')===6&&cnt('metall')===2);
++ // Granate
++ P.inv.fill(null);kampfTakt(0);FEU.length=0;const e=spawn('schlurf',P.x+60,P.y);const h=e.hp;landen({k:'phosgr',x1:P.x+60,y1:P.y,z:0});t('Phosphor brennt auf großer Fläche',FEU.length===5);P.inv0=99;for(let k=0;k<120;k++)kampfTakt(1/60);t('Feuer trifft Gegner',e.hp<h,e.hp);
++ // Speichern
++ P.inv.fill(null);add('phosphor',7,1);Z.box[idx(X+1,Y+2)]=[{i:'kohle',q:5,rk:1}];S=unpackState({v:1,d:packState(S)});play();t('Überlebt Speichern und Laden',cnt('phosphor')===7);
++ return R});console.log(r.join('\n'));
++if(process.env.OUT){const o=await p.evaluate(()=>{S=newState(4242);play();if(typeof VORH==='object')VORH.ende();paused=false;S.t=1.4;spawner=()=>{};E=[];const X=tx(P.x),Y=tx(P.y);for(let y=-9;y<3;y++)for(let x=-6;x<7;x++)Z.o[idx(X+x,Y+y)]=0;const fr=[-1.7,0,1.7];let k=0;for(let a=0;a<3;a++){let best=null;for(let y=-3;y<=-2;y++)for(let x=-3;x<4;x++)if(ERZA.art(X+x,Y+y)===a&&!Z.o[idx(X+x,Y+y)]&&(!best||Math.abs(x-fr[a])<Math.abs(best[0]-fr[a])))best=[x,y];if(best){Z.o[idx(X+best[0],Y+best[1])]=OID.ore;k++}}EGO.neu=1;EGO.yaw=-Math.PI/2;EGO.nick=-.28;return k});await p.waitForTimeout(9000);await p.screenshot({path:process.env.OUT+'erz.png'})}
++await b.close();s.close()})()
 diff -ruN '--exclude=*.png' n104/tests/symbole.js n105/tests/symbole.js
 --- n104/tests/symbole.js	2026-12-30 07:07:48.611653940 +0000
 +++ n105/tests/symbole.js	2026-12-30 08:56:22.780939514 +0000
