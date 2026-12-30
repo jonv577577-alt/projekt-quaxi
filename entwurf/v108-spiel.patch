@@ -1,6 +1,6 @@
 diff -ruN '--exclude=*.webp' n107/restlicht/index.html n108/restlicht/index.html
 --- n107/restlicht/index.html	2026-12-30 13:42:58.725655451 +0000
-+++ n108/restlicht/index.html	2026-12-30 15:33:42.074541674 +0000
++++ n108/restlicht/index.html	2026-12-30 15:56:56.206165372 +0000
 @@ -1,10 +1,10 @@
  <!DOCTYPE html>
 -<html lang="de" data-v="107"><head><meta charset="utf-8">
@@ -41,7 +41,7 @@ diff -ruN '--exclude=*.webp' n107/restlicht/index.html n108/restlicht/index.html
 +<script src="js/stufen.js?v=108"></script><script src="js/quer.js?v=108"></script>
 +<script src="js/wacht.js?v=108"></script>
 +<script src="js/wegpunkt.js?v=108"></script><script src="js/schuetze.js?v=108"></script><script src="js/sprengung.js?v=108"></script><script src="js/techbaum.js?v=108"></script><script src="js/feindbasis.js?v=108"></script><script src="js/faellen.js?v=108"></script><script src="js/feuer.js?v=108"></script><script src="js/bauteile.js?v=108"></script>
-+<script src="js/treppen.js?v=108"></script><script src="js/decke.js?v=108"></script><script src="js/einsturz.js?v=108"></script><script src="js/ziehen.js?v=108"></script><script src="js/waffen4.js?v=108"></script><script src="js/waffen5.js?v=108"></script><script src="js/material.js?v=108"></script><script src="js/bodenstaendig.js?v=108"></script><script src="js/greifen.js?v=108"></script><script src="js/essen.js?v=108"></script><script src="js/kleider3.js?v=108"></script><script src="js/physik.js?v=108"></script><script src="js/vorhang.js?v=108"></script><script src="js/rohstoffe.js?v=108"></script><script src="js/mitspieler.js?v=108"></script><script src="js/begegnung.js?v=108"></script><script src="js/presse.js?v=108"></script><script src="js/ziele.js?v=108"></script><script src="js/fern.js?v=108"></script><script src="js/technikraum.js?v=108"></script><script src="js/jagd.js?v=108"></script><script src="js/leiste.js?v=108"></script><script src="js/knopfplatz.js?v=108"></script><script src="js/ruhe.js?v=108"></script><script src="js/schritte.js?v=108"></script><script src="js/vorlad.js?v=108"></script><script src="js/tour.js?v=108"></script><script src="js/web.js?v=108"></script>
++<script src="js/treppen.js?v=108"></script><script src="js/decke.js?v=108"></script><script src="js/einsturz.js?v=108"></script><script src="js/ziehen.js?v=108"></script><script src="js/waffen4.js?v=108"></script><script src="js/waffen5.js?v=108"></script><script src="js/material.js?v=108"></script><script src="js/bodenstaendig.js?v=108"></script><script src="js/greifen.js?v=108"></script><script src="js/essen.js?v=108"></script><script src="js/kleider3.js?v=108"></script><script src="js/physik.js?v=108"></script><script src="js/vorhang.js?v=108"></script><script src="js/rohstoffe.js?v=108"></script><script src="js/mitspieler.js?v=108"></script><script src="js/begegnung.js?v=108"></script><script src="js/presse.js?v=108"></script><script src="js/ziele.js?v=108"></script><script src="js/fern.js?v=108"></script><script src="js/technikraum.js?v=108"></script><script src="js/jagd.js?v=108"></script><script src="js/leiste.js?v=108"></script><script src="js/knopfplatz.js?v=108"></script><script src="js/ruhe.js?v=108"></script><script src="js/schritte.js?v=108"></script><script src="js/vorlad.js?v=108"></script><script src="js/tour.js?v=108"></script><script src="js/suess.js?v=108"></script><script src="js/mahnung.js?v=108"></script><script src="js/web.js?v=108"></script>
  </body></html>
 diff -ruN '--exclude=*.webp' n107/restlicht/js/feuer.js n108/restlicht/js/feuer.js
 --- n107/restlicht/js/feuer.js	2026-12-30 11:46:14.140209808 +0000
@@ -74,6 +74,32 @@ diff -ruN '--exclude=*.webp' n107/restlicht/js/feuer.js n108/restlicht/js/feuer.
   const v0=ZON.von;ZON.von=function(e,s){if(!s.fv)return v0.call(this,e,s);const d=hyp(e.x-s.px,e.y-s.py)/T,ey=s.ey;s.ey=ey-4.9*(d/s.fv)**2;try{return v0.call(this,e,s)}finally{s.ey=ey}};
 - const u0=update;update=function(dt){u0(dt);if(S&&P)KUG.takt(dt)};const e0=enter;enter=function(...a){KUG.B=[];KUG.bl=0;return e0.apply(this,a)}}
 + const u0=update;update=function(dt){u0(dt);if(S&&P)KUG.takt(dt)};const e0=enter;enter=function(...a){KUG.B=[];KUG.bl=0;KUG.folge=0;return e0.apply(this,a)}}
+diff -ruN '--exclude=*.webp' n107/restlicht/js/mahnung.js n108/restlicht/js/mahnung.js
+--- n107/restlicht/js/mahnung.js	1970-01-01 00:00:00.000000000 +0000
++++ n108/restlicht/js/mahnung.js	2026-12-30 15:55:55.605646527 +0000
+@@ -0,0 +1,22 @@
++// Restlicht: Warnt rechtzeitig vor Durst, Hunger, Strahlung und Kälte, immer mit dem, was gerade hilft. Nach dem Tod steht da, was beim nächsten Mal hilft.
++'use strict';
++const MAHN={t:0,s:{},
++ // Nächstes trinkbares Wasser als Himmelsrichtung. Ringe von innen nach außen, jedes zweite Feld reicht
++ bach(){if(S.in||S.wo)return'';const z=S.over,X=tx(P.x),Y=tx(P.y),ist=(x,y)=>x>=0&&y>=0&&x<z.w&&y<z.o.length/z.w&&z.g[y*z.w+x]===G.WATER&&!salzig(y*z.w+x);
++  for(let r=2;r<=140;r+=2)for(let k=-r;k<=r;k+=2)for(const[a,b]of[[k,-r],[k,r],[-r,k],[r,k]])if(ist(X+a,Y+b))return r<8?'Süßwasser ist gleich nebenan':'Süßwasser findest du im '+FBH[Math.round(Math.atan2(b,a)/(Math.PI/4))+8&7];return''},
++ hat(k){return P.inv.some(e=>e&&I[e.i].k==='eat'&&I[e.i][k]>0&&!I[e.i].roh&&!(I[e.i].h<0))},
++ durst(){if(this.hat('w'))return'Trink etwas, du hast noch was dabei.';if(cnt('rohw'))return'Koch dein Wasser am Lagerfeuer ab, dann ist es sicher.';const b=this.bach();return b?b+'.':'Durchsuche Kisten nach Wasser oder iss Beeren.'},
++ hunger(){if(this.hat('f'))return'Iss etwas, du hast noch was dabei.';if(cnt('fleisch'))return'Brate dein Fleisch am Lagerfeuer.';return'Pflück Beeren, jag ein Tier oder durchsuche Kisten.'},
++ // Stufe 0 gut, 1 bald, 2 gefährlich. Gemeldet wird nur, wenn es schlimmer wird
++ stufe(k,v,a,b,luft){const s=this.s,n=v>=b?2:v>=a?1:0,o=s[k]||0;if(n>o){s[k]=n;return n}if(n<o&&v<(o>1?b:a)-luft)s[k]=n;return 0},
++ takt(dt){if((this.t-=dt)>0)return;this.t=1;if(!S||dead||S.tp)return;if(this.g!==S.gid){this.g=S.gid;this.s={}}
++  let n;
++  if(n=this.stufe('w',100-P.water,75,92,6))return UI.toast((n>1?'Du verdurstest! ':'Du hast Durst. ')+this.durst());
++  if(n=this.stufe('f',100-P.food,75,92,6))return UI.toast((n>1?'Du verhungerst! ':'Du hast Hunger. ')+this.hunger());
++  if(n=this.stufe('r',P.rad||0,28,42,10))return UI.toast((n>1?'Die Strahlung verletzt dich! ':'Die Strahlung steigt. ')+(cnt('jod')?'Nimm eine Jodtablette und geh weg vom Kraftwerk.':'Geh weg vom Kraftwerk, dann lässt sie nach.'));
++  if((n=this.stufe('k',P.cold||0,70,95,15))&&n>1)return UI.toast('Du erfrierst! '+(P.nass>30?'Du bist nass. ':'')+'Mach Feuer, zieh dich warm an oder geh in ein Haus.')},
++ RAT:{Durst:'Nimm auf jede Tour Wasser mit. Aus Bächen und Seen kannst du trinken, abgekocht ist es sicher.',Hunger:'Beeren und gebratenes Fleisch reichen für den Anfang. Leg dir in der Kiste einen Vorrat an.','Kälte':'Nachts und in Nässe kühlst du aus. Feuer, warme Kleidung oder ein Dach halten dich am Leben.',Strahlung:'Am Kraftwerk hältst du es ohne Schutzanzug nur kurz aus. Jodtabletten senken die Strahlung.',Verblutet:'Hab immer einen Verband dabei. Er stoppt die Blutung sofort.',Giftgas:'Lauf aus der gelben Wolke, statt darin zu kämpfen.',Ertrinken:'Tauch auf, bevor die Luft ausgeht.',Sturz:'Spring nicht von hohen Dächern. Eine Leiter oder ein Fallschirm bringt dich sicher runter.'},
++ rat(w){return this.RAT[w]||(/^(ein|eine|der|die|das) /i.test(w)?'Du musst nicht jeden Kampf annehmen: Weglaufen, eine Tür dazwischen bringen oder aus der Ferne angreifen.':'')}};
++{const u0=update;update=function(dt){u0(dt);MAHN.takt(dt)};
++ const d0=UI.dialog;UI.dialog=function(t,h,...r){if(t==='Du bist gestorben'&&MAHN.w){const q=MAHN.rat(MAHN.w);MAHN.w='';if(q)h=h.replace('</p>','</p><p><b>Beim nächsten Mal:</b> '+q+'</p>')}return d0.call(this,t,h,...r)};
++ const e0=UI.death;UI.death=function(w,n){MAHN.w=String(w);MAHN.s={};return e0.call(this,w,n)}}
 diff -ruN '--exclude=*.webp' n107/restlicht/js/schritte.js n108/restlicht/js/schritte.js
 --- n107/restlicht/js/schritte.js	1970-01-01 00:00:00.000000000 +0000
 +++ n108/restlicht/js/schritte.js	2026-12-30 15:53:16.405838637 +0000
@@ -102,6 +128,26 @@ diff -ruN '--exclude=*.webp' n107/restlicht/js/schritte.js n108/restlicht/js/sch
 + const w0=abwurf;abwurf=function(...a){if(S.airD===dayNo()&&!EVG.frei()){S.airD=0;return}const v=S.air;w0.apply(this,a);if(S.air!==v)EVG.war()};
 + const n0=notruf;notruf=function(...a){const v=S.not;if(!v&&(dayNo()<3||!EVG.frei()))return;n0.apply(this,a);if(!v&&S.not)EVG.war()};
 + const h0=horde;horde=function(d){if(!EVG.frei()){WE().hD=0;return}h0(d);if(WE().ho)EVG.war()}}
+diff -ruN '--exclude=*.webp' n107/restlicht/js/suess.js n108/restlicht/js/suess.js
+--- n107/restlicht/js/suess.js	1970-01-01 00:00:00.000000000 +0000
++++ n108/restlicht/js/suess.js	2026-12-30 15:58:06.547184053 +0000
+@@ -0,0 +1,16 @@
++// Restlicht: Süß oder salzig auf der großen Karte. Meer ist weites Wasser, das bis zum Kartenrand reicht. Flüsse, Bäche und Seen sind süß.
++'use strict';
++const SUESS={K:8,m:new WeakMap,
++ // Grobes Raster: offenes Wasser vom Rand her fluten, danach zwei Zellen Saum für Strand und Buchten
++ meer(z){let r=this.m.get(z);if(r)return r;const K=this.K,W=z.w,n=W/K|0,h=(z.o.length/W|0)/K|0,v=new Uint8Array(n*h),f=new Uint8Array(n*h),q=[];
++  for(let y=0;y<h;y++)for(let x=0;x<n;x++){let c=1;for(let b=1;b<K&&c;b+=3)for(let a=1;a<K;a+=3)if(z.g[(y*K+b)*W+x*K+a]!==G.WATER){c=0;break}v[y*n+x]=c}
++  const weit=(x,y)=>{for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){const X=x+a,Y=y+b;if(X>=0&&Y>=0&&X<n&&Y<h&&!v[Y*n+X])return false}return true},
++   auf=(x,y)=>{if(x<0||y<0||x>=n||y>=h||f[y*n+x]||!weit(x,y))return;f[y*n+x]=1;q.push(y*n+x)};
++  for(let k=0;k<n;k++){auf(k,0);auf(k,h-1)}for(let k=0;k<h;k++){auf(0,k);auf(n-1,k)}
++  for(let k=0;k<q.length;k++){const x=q[k]%n,y=q[k]/n|0;auf(x+1,y);auf(x-1,y);auf(x,y+1);auf(x,y-1)}
++  const s=new Uint8Array(n*h);for(const i of q){const x=i%n,y=i/n|0;for(let b=-2;b<3;b++)for(let a=-2;a<3;a++){const X=x+a,Y=y+b;if(X>=0&&Y>=0&&X<n&&Y<h)s[Y*n+X]=1}}
++  for(let k=0;k<n;k++)s[k]=s[(h-1)*n+k]=1;for(let k=0;k<h;k++)s[k*n]=s[k*n+n-1]=1;
++  r={s,n};this.m.set(z,r);return r}};
++{const s0=salzig;salzig=function(i){const z=S.over;if(S.in||S.wo||!z.kf)return s0(i);const x=i%z.w,y=i/z.w|0;if(x<KA&&y<KA)return s0(i);const m=SUESS.meer(z);return!!m.s[(y>>3)*m.n+(x>>3)]}}
++// Einmal beim Betreten der Welt berechnen, damit es am ersten Ufer nicht hakt
++{const p0=play;play=function(...a){const r=p0.apply(this,a);if(S&&S.over&&S.over.kf)SUESS.meer(S.over);return r}}
 diff -ruN '--exclude=*.webp' n107/restlicht/js/tour.js n108/restlicht/js/tour.js
 --- n107/restlicht/js/tour.js	1970-01-01 00:00:00.000000000 +0000
 +++ n108/restlicht/js/tour.js	2026-12-30 15:33:42.071009763 +0000
