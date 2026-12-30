@@ -283,3 +283,15 @@ diff -ruN '--exclude=*.png' n/tests/umbau.js n101/tests/umbau.js
 + t('alter Stand als Sicherung',!!SAVE.get('vorland:'+rec.gid),rec.gid);t('Orte auf Land',z.poi.every(q=>z.g[q.y*W+q.x]!==G.WATER||q.x<KA&&q.y<KA),z.poi.length);
 + return o}))ok(n,k,x);
 +console.log(F?F+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(F?1:0)})()
+diff -ruN '--exclude=*.png' n/tests/umzug.js n101/tests/umzug.js
+--- n/tests/umzug.js	2026-12-24 21:03:48.387043023 +0000
++++ n101/tests/umzug.js	2026-12-30 01:09:51.276901074 +0000
+@@ -10,7 +10,7 @@
+  S.ups=[newZone(160,160,G.VOID)];S.ups[0].g[S.p.bed]=G.WOOD;S.ups[0].o[S.p.bed]=OID.chest;S.ups[0].box[S.p.bed]=[{i:'stein',q:3}];S.seen={[5*20+7]:1};z.box[0]=[{i:'dose',q:4}];S.name='Umzug';
+  return[SAVE.rec(S),{L,o:Array.from(z.o,v=>v?O[v].id:''),g:Array.from(z.g),S:JSON.stringify({...S,over:{...z,o:0,g:0},ups:0,dun:0})}]})}else t('alte Fassung hat schon die große Karte, kein Umzug zu prüfen',1);await p.context().close();s.close()}
+ const[p,s]=await auf(9350,RN);
+-const r=await p.evaluate(([rec,soll])=>{const o={};const H=q=>{let h=2166136261;for(let i=0;i<q.length;i++)h=Math.imul(h^q[i],16777619);return(h>>>0).toString(36)};const a=grosseWelt(77);o.pruef=H(a.g)+'/'+H(a.o);const a2=(KBAS.length=0,grosseWelt(77));o.gleich=H(a2.g)+'/'+H(a2.o)===o.pruef;const kl=genWorld(77);o.ecke=0;for(let y=0;y<140;y++)for(let x=0;x<140;x++)if(kl.o[y*160+x]!==a.o[y*3072+x]&&a.g[y*3072+x]!==G.ROAD)o.ecke++;
++const r=await p.evaluate(([rec,soll])=>{const o={};const H=q=>{let h=2166136261;for(let i=0;i<q.length;i++)h=Math.imul(h^q[i],16777619);return(h>>>0).toString(36)};const a=grosseWelt(77,KF1);o.pruef=H(a.g)+'/'+H(a.o);const a2=(KBAS.length=0,grosseWelt(77,KF1));o.gleich=H(a2.g)+'/'+H(a2.o)===o.pruef;const kl=genWorld(77);o.ecke=0;for(let y=0;y<140;y++)for(let x=0;x<140;x++)if(kl.o[y*160+x]!==a.o[y*3072+x]&&a.g[y*3072+x]!==G.ROAD)o.ecke++;
+  if(!rec)return o;localStorage.clear();const W=3072,um=i=>(i/160|0)*W+i%160,d=unpackState(rec),z=d.over,vk=SAVE.get('vorkarte:'+rec.gid),F=[],e=(n,x)=>{if(!x)F.push(n)};o.w=z.w;let u=0;for(let i=0;i<25600;i++){if((z.o[um(i)]?O[z.o[um(i)]].id:'')!==soll.o[i])u++;if(z.g[um(i)]!==soll.g[i]&&soll.g[i]!==G.WATER)u++}o.unterschiede=u;
+  const A=JSON.parse(soll.S),B=d,P0=A.p,P1=B.p,ist=(n,i,j)=>e(n,j===um(i));ist('bed',P0.bed,P1.bed);ist('sb',P0.sb[0][0],P1.sb[0][0]);e('sb Insel',P1.sb[1][0]===P0.sb[1][0]);for(const k of['hp','box','bt','lock','tr','oz','akku'])for(const i in A.over[k])e(k+' '+i,JSON.stringify(A.over[k][i])===JSON.stringify(z[k][um(+i)]));
+  for(const g of A.over.gone)e('gone',z.gone.some(q=>q[0]===um(g[0])&&q[1]===g[1]));ist('fl',+Object.keys(A.fl)[0],+Object.keys(B.fl)[0]);ist('grab',A.graves[0][1],B.graves[0][1]);e('grab Bunker',B.graves[1][1]===500);for(const[n,k]of[['air','i'],['vst','i'],['lag','i'],['lag','f'],['nl','i'],['nl','f'],['sm','i'],['ab','i'],['rad','i'],['an','i'],['an','f'],['pz','w'],['pz','w0'],['fst','kt']])ist(n+'.'+k,A[n][k],B[n][k]);
