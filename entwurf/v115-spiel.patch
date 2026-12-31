@@ -88,8 +88,18 @@ diff -ruN '--exclude=*.webp' n114/restlicht/js/dranbleiben.js n115/restlicht/js/
 + const e0=NET.ende;NET.ende=function(t){if(this.n&&!/Verbindung/.test(t||''))DRANM.weg();return e0.call(this,t)}}
 diff -ruN '--exclude=*.webp' n114/restlicht/js/ego.js n115/restlicht/js/ego.js
 --- n114/restlicht/js/ego.js	2026-12-31 00:15:53.555181462 +0000
-+++ n115/restlicht/js/ego.js	2026-12-31 02:14:08.513929741 +0000
-@@ -204,10 +204,12 @@
++++ n115/restlicht/js/ego.js	2026-12-31 02:35:45.140955961 +0000
+@@ -5,6 +5,9 @@
+   links:[[0,0,0,0,0,0,0],[.18,.07,.05,-.02,.2,-.35,-.5],[.36,-.2,.02,-.14,-.75,.45,.85,1],[.5,-.24,-.05,-.1,-.9,.55,1],[1,0,0,0,0,0,0]],
+   rechts:[[0,0,0,0,0,0,0],[.18,-.12,.05,-.03,.15,.45,.75],[.36,-.02,.03,-.16,-.85,-.2,-.55,1],[.5,.05,-.04,-.12,-1,-.35,-.75],[1,0,0,0,0,0,0]]};
+ let TRAG=[0,.45,.05,.02,-.03,-.1];const TRAGL={brocken:[0,0,0,0,.02,0],axt:[-.12,.42,-.1,.035,-.05,-.17],hacke:[-.12,.42,-.1,.035,-.05,-.17],machete:[-.08,.45,.05,0,-.08,-.18],keule:[-.08,.45,.05,0,-.08,-.18],blutaxt:[-.08,.45,.05,0,-.08,-.18],tklinge:[-.08,.45,.05,0,-.08,-.18],speer:[-.36,.45,.28,0,-.03,-.09]}; // eigene Haltung für besonders lange Stücke
++// In Ruhe liegt das Werkzeug tiefer und schräg nach vorn, die Bildmitte bleibt frei; zum Hieb geht es in die Schlagbahn (TRAGL) über
++const TRAGR={axt:[-.5,.62,.1,.05,-.05,-.17],eaxt:[-.4,.6,.12,.05,-.04,-.13],hacke:[-.5,.62,.1,.05,-.05,-.17],ehacke:[-.62,.5,-.16,.05,-.09,-.13],taxt:[-.4,.6,.12,.05,-.04,-.13],thacke:[-.8,.42,-.26,.07,-.1,-.13],keule:[-.55,.4,-.18,.05,-.09,-.16],machete:[-.5,.4,-.2,.04,-.09,-.16]};
++function ruheLage(id,hz=9,hd=.3){const a=TRAGL[id]||TRAG,b=TRAGR[id];if(!b)return a;const r=hz<hd?clamp(1-hz/.09,0,1):clamp((hz-hd)/.28,0,1),k=r*r*(3-2*r);return a.map((v,i)=>v+(b[i]-v)*k)}
+ // Lampen, die gerade aus sind, sollen nichts kosten
+ {const C=THREE.ShaderChunk,k='lights_fragment_begin',a='getPointLightInfo( pointLight, geometryPosition, directLight );',i=C[k].indexOf(a),j=C[k].indexOf('RE_Direct( directLight',i),e=C[k].indexOf(';',j)+1;if(i>0&&j>0)C[k]=C[k].slice(0,i)+'if(pointLight.color.r+pointLight.color.g>0.){'+C[k].slice(i,e)+'}'+C[k].slice(e)}
+ // Wolkenmuster einmal vorab rechnen statt für jeden Bildpunkt neu: kachelt nach 32 Einheiten
+@@ -204,10 +207,12 @@
  // ---------- Bauen: durchsichtige Vorschau dort, wohin man sieht ----------
  zielRoh(){const n=Math.min(this.nick,-.12),d=clamp((this.augen)/Math.tan(-n),1.1,4.6);return[P.x/T+Math.cos(this.yaw)*d,P.y/T+Math.sin(this.yaw)*d]},
  // Einrasten: Ist das angepeilte Feld belegt, springt das Teil auf den nächsten freien Platz, am liebsten neben eine Wand
@@ -104,7 +114,16 @@ diff -ruN '--exclude=*.webp' n114/restlicht/js/ego.js n115/restlicht/js/ego.js
    // Kreideskizze: helle Kanten mit zarter Füllung. Rostrot heißt, hier geht es nicht
    const X=g.x??x,Y=g.y??y,HS=this.hs||(this.hs=[['#f3e6c4',.2],['#d9502b',.3]].map(([c,op])=>[new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:op,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.9,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3})])),pz=.88+Math.sin(REN.t*5)*.12;HS.forEach((q,n)=>{q[0].opacity=(n?.3:.2)*pz;q[1].opacity=.95*pz});const zeig=(kk,geo,a,yy=0)=>{for(let j=0;j<2;j++){let e=this.gm[kk+j];if(!e){e=this.gm[kk+j]=new THREE.Mesh(j?kreideKanten(geo()):geo(),HS[0][j]);e.renderOrder=6+j;this.sz.add(e)}e.material=HS[ok?0:1][j];e.visible=true;e.rotation.y=a;e.position.set(X+.5,S.fz*EH+yy+.01,Y+.5)}};
    const wid=id==='fenster'?'wall1':WANDT[id]?id:null,i=idx(X,Y);if(id==='floor')zeig('floor',()=>new THREE.BoxGeometry(1,.14,1),0,.07);else if(id==='x')zeig('x',()=>new THREE.BoxGeometry(.98,EH,.98),0,EH/2);
-@@ -274,8 +276,10 @@
+@@ -234,7 +239,7 @@
+   let rx=0,ry=0,rz=0,dx=0,dy=0,dz=0;if(HB);else if(build&&build.id!=='x'){rx=-f*.3;dz=-f*.12;dy=-f*.03}else if(stich){dz=-f*(id?.36:.3);dx=-f*.14;dy=f*.1;rx=id?-f*.6:-f*.1}else if(k3==='tool'){rx=-f*.95;ry=f*.42;rz=f*.18;dx=-f*.1;dy=f*.1;dz=-f*.16}else{rx=-f*.7;rz=f*(se>0?.95:.25);ry=f*(se>0?.5:.75);dx=-f*(se>0?.14:.22);dy=f*(se>0?.08:.14);dz=-f*.14}
+   
+   /* Hochformat: von schräg oben auf Hand und Waffe schauen statt den Arm entlang */const HV=!st?(id==='bogen'&&!build?[.1,0,0,.02]:k3==='gun'&&!build?[.16*(1-(SCH.a||0)),-.02,0,.05]:['wurf','eat','mat'].includes(k3)&&!build?/* links neben den Knöpfen, damit man den Gegenstand sieht */[.2,.06,-.115,.0]:[.26,.025,-.03,.02]):this.hv||(id==='bogen'&&!build?[.26,-.07,.02,.08]:k3==='gun'&&!build?[.3*(1-(SCH.a||0)),-.08,.02,.1]:[.55,-.15,-.02,.1]);rx+=HV[0];dy+=HV[1];dx+=HV[2];dz+=HV[3];
+-  if(build){dy-=.13;dx+=.05}/* Traghaltung langer Werkzeuge: schräg nach vorn geneigt, damit Klinge und Kopf im Bild sind. Im Hieb geht sie in die Schlagbahn über */if(!st&&(!stich||TRAGL[id])&&id&&!build&&(k3==='tool'||k3==='wep')&&id!=='bogen'){const t=1,q=TRAGL[id]||TRAG;rx+=q[0]*t;ry+=q[1]*t;rz+=q[2]*t;dx+=q[3]*t;dy+=q[4]*t;dz+=q[5]*t}
++  if(build){dy-=.13;dx+=.05}/* Traghaltung langer Werkzeuge: schräg nach vorn geneigt, damit Klinge und Kopf im Bild sind. Im Hieb geht sie in die Schlagbahn über */if(!st&&(!stich||TRAGL[id])&&id&&!build&&(k3==='tool'||k3==='wep')&&id!=='bogen'){const t=1,q=ruheLage(id,this.hz,this.hd3);rx+=q[0]*t;ry+=q[1]*t;rz+=q[2]*t;dx+=q[3]*t;dy+=q[4]*t;dz+=q[5]*t}
+   const R3=this.hq||(this.hq={e:new THREE.Euler(),v:new THREE.Vector3()});R3.e.set(rx,ry,rz,'YXZ');h.rotation.copy(R3.e);R3.v.set(.33,-.52,-.42);const pv=[.33,-.52,-.42];R3.v.applyEuler(R3.e);h.scale.setScalar(sc);h.position.set((pv[0]-R3.v.x)*sc+dx+bx-st*.1,(pv[1]-R3.v.y)*sc+dy-b+Math.sin(REN.t*1.8)*.005-(P.roll>0?.4:0)+(st?.12:.1)+0,(pv[2]-R3.v.z)*sc+dz-st*.22);if(HB&&HA&&!this.hs3)this.hieb(h,HB,q);else if(h.userData.kn){const R=h.userData.R;h.userData.kn=0;if(R){R.quaternion.set(0,0,0,1);R.position.set(0,0,0)}}},
+ // Hieb um die Faust: zurückziehen, durchschlagen, beim Aufprall kurz stecken, zurückfedern. Zeilen: Zeitpunkt, Verschiebung x y z, Drehung x y z
+ hieb(h,K,q){let i=0;while(i<K.length-2&&q>K[i+1][0])i++;const a=K[i],b=K[i+1];let t=clamp((q-a[0])/(b[0]-a[0]),0,1);t=b[7]?t*t:t*t*(3-2*t);const v=n=>lerp(a[n],b[n],t),H=this.hbq||(this.hbq={g:new THREE.Vector3(),q:new THREE.Quaternion(),e:new THREE.Euler()});h.updateMatrix();H.g.setFromMatrixPosition(h.userData.W).applyMatrix4(h.matrix);H.e.set(v(4),v(5),v(6),'YXZ');H.q.setFromEuler(H.e);h.quaternion.premultiply(H.q);h.position.sub(H.g).applyQuaternion(H.q).add(H.g);h.position.x+=v(1);h.position.y+=v(2);h.position.z+=v(3);
+@@ -274,8 +279,10 @@
    nearestMob=function(r,see){if(!EGO.on)return n0(r,see);let b=null,bd=1e9;const gun=see;for(const e of E){if(e.hp<=0||e.z>S.fz||(!see&&e.z!==S.fz))continue;const q=hyp(e.x-P.x,e.y-P.y)-e.m.r;if(q>=r)continue;const a=EGO.winkel(e.x,e.y),br=gun?Math.max(Math.min(.075,14/Math.max(1,q)),Math.atan2(e.m.r+7,q+8)):q<10?1.7:.95;if(a>br||gun&&!ZON.trifft(e))continue;const w=q*(gun?.35:1)+a*(gun?260:18);if(w<bd&&(!see||(e.z<S.fz?frei(P.x,P.y-4,e.x,e.y-4):los(P.x,P.y-4,e.x,e.y-4)))){bd=w;b=e}}return b};
    // Griffweite nach vorn verschoben: Man nimmt, worauf man schaut
    const vorn=(d,f)=>{const x=P.x,y=P.y;P.x+=Math.cos(EGO.yaw)*d;P.y+=Math.sin(EGO.yaw)*d;try{return f()}finally{P.x=x;P.y=y}};
