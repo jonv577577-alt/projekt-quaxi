@@ -1,6 +1,6 @@
 diff -ruN '--exclude=*.webp' n126/restlicht/index.html n127/restlicht/index.html
 --- n126/restlicht/index.html	2026-12-31 17:08:25.888605130 +0000
-+++ n127/restlicht/index.html	2026-12-31 19:13:59.053337460 +0000
++++ n127/restlicht/index.html	2026-12-31 21:30:18.938400352 +0000
 @@ -1,10 +1,10 @@
  <!DOCTYPE html>
 -<html lang="de" data-v="126"><head><meta charset="utf-8">
@@ -47,11 +47,11 @@ diff -ruN '--exclude=*.webp' n126/restlicht/index.html n127/restlicht/index.html
 +<script src="js/treppen.js?v=127"></script><script src="js/decke.js?v=127"></script><script src="js/einsturz.js?v=127"></script><script src="js/ziehen.js?v=127"></script><script src="js/waffen4.js?v=127"></script><script src="js/waffen5.js?v=127"></script><script src="js/material.js?v=127"></script><script src="js/bodenstaendig.js?v=127"></script><script src="js/greifen.js?v=127"></script><script src="js/essen.js?v=127"></script><script src="js/kleider3.js?v=127"></script><script src="js/physik.js?v=127"></script><script src="js/vorhang.js?v=127"></script><script src="js/rohstoffe.js?v=127"></script><script src="js/mitspieler.js?v=127"></script><script src="js/begegnung.js?v=127"></script><script src="js/presse.js?v=127"></script><script src="js/ziele.js?v=127"></script><script src="js/fern.js?v=127"></script><script src="js/technikraum.js?v=127"></script><script src="js/jagd.js?v=127"></script><script src="js/leiste.js?v=127"></script><script src="js/knopfplatz.js?v=127"></script><script src="js/ruhe.js?v=127"></script><script src="js/schritte.js?v=127"></script><script src="js/vorlad.js?v=127"></script><script src="js/tour.js?v=127"></script><script src="js/suess.js?v=127"></script><script src="js/mahnung.js?v=127"></script><script src="js/taktik.js?v=127"></script>
 +<script src="js/frieden.js?v=127"></script><script src="js/wege.js?v=127"></script><script src="js/zeitkiste.js?v=127"></script><script src="js/bogen2.js?v=127"></script><script src="js/still.js?v=127"></script><script src="js/stand.js?v=127"></script><script src="js/spur.js?v=127"></script><script src="js/boden.js?v=127"></script><script src="js/team.js?v=127"></script><script src="js/duell.js?v=127"></script><script src="js/gast.js?v=127"></script><script src="js/baufach.js?v=127"></script>
 +<script src="js/leib.js?v=127"></script><script src="js/mitfahren.js?v=127"></script><script src="js/vieh3.js?v=127"></script><script src="js/wunden.js?v=127"></script><script src="js/helfen.js?v=127"></script><script src="js/waffen6.js?v=127"></script><script src="js/forschung.js?v=127"></script><script src="js/motor.js?v=127"></script><script src="js/werk.js?v=127"></script><script src="js/chat.js?v=127"></script><script src="js/herstellen.js?v=127"></script><script src="js/leiser.js?v=127"></script><script src="js/kartenbild.js?v=127"></script><script src="js/dranbleiben.js?v=127"></script><script src="js/signal.js?v=127"></script><script src="js/fallen.js?v=127"></script><script src="js/boot.js?v=127"></script><script src="js/bohrer.js?v=127"></script>
-+<script src="js/kahn.js?v=127"></script><script src="js/stimme.js?v=127"></script><script src="js/teambett.js?v=127"></script><script src="js/teamkarte.js?v=127"></script><script src="js/lunte.js?v=127"></script><script src="js/modul.js?v=127"></script><script src="js/modulbild.js?v=127"></script><script src="js/modulmenue.js?v=127"></script><script src="js/kerben.js?v=127"></script><script src="js/weitsicht.js?v=127"></script><script src="js/nachbar.js?v=127"></script><script src="js/blickfrei.js?v=127"></script><script src="js/strahlen.js?v=127"></script><script src="js/zielwart.js?v=127"></script><script src="js/hoefe.js?v=127"></script><script src="js/aufstellen.js?v=127"></script><script>reliefAn()</script><script src="js/ankunft.js?v=127"></script><script src="js/web.js?v=127"></script>
++<script src="js/kahn.js?v=127"></script><script src="js/stimme.js?v=127"></script><script src="js/teambett.js?v=127"></script><script src="js/teamkarte.js?v=127"></script><script src="js/lunte.js?v=127"></script><script src="js/modul.js?v=127"></script><script src="js/modulbild.js?v=127"></script><script src="js/modulmenue.js?v=127"></script><script src="js/kerben.js?v=127"></script><script src="js/weitsicht.js?v=127"></script><script src="js/nachbar.js?v=127"></script><script src="js/blickfrei.js?v=127"></script><script src="js/strahlen.js?v=127"></script><script src="js/zielwart.js?v=127"></script><script src="js/hoefe.js?v=127"></script><script src="js/aufstellen.js?v=127"></script><script>reliefAn()</script><script src="js/ankunft.js?v=127"></script><script src="js/wald.js?v=127"></script><script src="js/web.js?v=127"></script>
  </body></html>
 diff -ruN '--exclude=*.webp' n126/restlicht/js/ankunft.js n127/restlicht/js/ankunft.js
 --- n126/restlicht/js/ankunft.js	1970-01-01 00:00:00.000000000 +0000
-+++ n127/restlicht/js/ankunft.js	2026-12-31 20:27:20.096619830 +0000
++++ n127/restlicht/js/ankunft.js	2026-12-31 21:30:18.837432578 +0000
 @@ -0,0 +1,25 @@
 +// Restlicht: Eine neue Welt beginnt in der Luft. Man hängt am Fallschirm über der Insel, sieht Berge und Küste und landet am Startplatz.
 +'use strict';
@@ -80,7 +80,7 @@ diff -ruN '--exclude=*.webp' n126/restlicht/js/ankunft.js n127/restlicht/js/anku
 + const g0=EGO.geist;EGO.geist=function(...a){const r=g0.apply(this,a);if(NET.n&&!S.in&&!S.wo&&!Z.lvl)try{for(const s of NET.sp.values()){const e=s.e;if(!e.schirm||e.weg||e.hp<=0||hyp(e.x-P.x,e.y-P.y)>400*T)continue;moebelM('gleitschirm').forEach((q,i)=>this.rein(this.topf('fsg'+i,q.g,q.s,{max:4}),this.dreh(-(e.ri||0),e.x/T,(e.hoch||0)/16-.1,e.y/T,1)))}}catch(e){reportError(e)}return r}}
 diff -ruN '--exclude=*.webp' n126/restlicht/js/fallschirm.js n127/restlicht/js/fallschirm.js
 --- n126/restlicht/js/fallschirm.js	2026-12-31 17:01:33.935058259 +0000
-+++ n127/restlicht/js/fallschirm.js	2026-12-31 19:17:48.916843008 +0000
++++ n127/restlicht/js/fallschirm.js	2026-12-31 21:30:18.863354074 +0000
 @@ -15,7 +15,7 @@
    const w=S.heli;if(HST.fall&&w){if(w.f||S.in||S.wo)HST.fall=0;else{w.a+=dt*1.1;w.h-=dt*4.6;const st=heliStand(w.x,w.y);if(w.h<=(st.ok?st.h:.3)){HST.fall=0;w.h=st.ok?st.h:0;w.vx=w.vy=0;w.hp=Math.max(8,w.hp-35);if(!st.ok)heliUfer(w);knallWolke(w.x,w.y,14);SND.fx('slam');say('Dein Hubschrauber ist hart aufgesetzt. Zustand: '+Math.round(w.hp)+' %');SAVE.now(S)}}}
    if(dead||faehrt()||reitet()||sail()||!EGO.on||S.in||S.wo){FS.an=0;return s0(dt)}
@@ -92,7 +92,7 @@ diff -ruN '--exclude=*.webp' n126/restlicht/js/fallschirm.js n127/restlicht/js/f
    if(SPR.luft>.3&&(FS.wind-=dt)<=0){FS.wind=.16;SND.noise(.22,FS.an?420:500+Math.min(900,-SPR.v*45),{v:FS.an?.03:Math.min(.12,.02-SPR.v*.006),to:FS.an?380:900})}};
 diff -ruN '--exclude=*.webp' n126/restlicht/js/freunde.js n127/restlicht/js/freunde.js
 --- n126/restlicht/js/freunde.js	2026-12-31 17:01:33.918079479 +0000
-+++ n127/restlicht/js/freunde.js	2026-12-31 19:28:54.747193774 +0000
++++ n127/restlicht/js/freunde.js	2026-12-31 21:30:18.840178901 +0000
 @@ -40,7 +40,7 @@
  NET.betreten=function(m){if(S&&!S.tp&&!S.gast&&!dead)SAVE.now(S);const w=unpackState({v:SAVE_V,d:m.d}),gid=nSauber(m.gid,20);let c=null;try{c=JSON.parse(localStorage.getItem(LK+'gast:'+gid));if(c&&c.c!==sum(c.d))c=null}catch{}
    const n={st:{kill:0,wood:0,box:0,town:0,boss:0,died:0,built:{},made:{}},q:0,lvl:1,play:0,bew:1,an:{s:9},p:newP(w.over)};let s=n;if(c)try{s={...n,...JSON.parse(c.d)}}catch{s=n}for(const k of NWELT)if(w[k]!==undefined)s[k]=w[k];else delete s[k];s.in=0;s.fz=0;s.dun=null;s.gid='g'+gid;s.gast={gid};s.rev=0;const p=s.p;p.inv=okItems(p.inv);while(p.inv.length<25)p.inv.push(null);if(!I[p.arm])p.arm=null;if(!(p.hp>0))p.hp=60;
@@ -113,7 +113,7 @@ diff -ruN '--exclude=*.webp' n126/restlicht/js/freunde.js n127/restlicht/js/freu
  // ---------- Fenster ----------
 diff -ruN '--exclude=*.webp' n126/restlicht/js/relief.js n127/restlicht/js/relief.js
 --- n126/restlicht/js/relief.js	2026-12-31 18:53:39.408220162 +0000
-+++ n127/restlicht/js/relief.js	2026-12-31 20:24:08.425175982 +0000
++++ n127/restlicht/js/relief.js	2026-12-31 21:30:18.837744083 +0000
 @@ -1,6 +1,8 @@
  // Restlicht: Hügel, Täler und Berge. Die Regeln der Welt rechnen weiter auf der Karte, die Höhe kommt im Bild dazu:
  // Alles, was gezeichnet wird, hebt sich um die Geländehöhe an seiner Stelle, abzüglich der Höhe unter den eigenen Füßen.
@@ -123,7 +123,7 @@ diff -ruN '--exclude=*.webp' n126/restlicht/js/relief.js n127/restlicht/js/relie
  const RL={C:4,/* Meter je Stützpunkt */S:null,H:null,n:0,an:1,hk:0,U:{T:{value:null},P:{value:null},M:[{value:0},{value:1},{value:2}]},
   // Höhe an einer Stelle in Metern (Felder), genau wie im Grafikprogramm
   h(x,y){const H=this.H,n=this.n;if(!H)return 0;x=x/this.C-.5;y=y/this.C-.5;const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,q=(i,j)=>H[clamp(j,0,n-1)*n+clamp(i,0,n-1)];return(q(a,b)*(1-u)+q(a+1,b)*u)*(1-v)+(q(a,b+1)*(1-u)+q(a+1,b+1)*u)*v},
-@@ -8,7 +10,7 @@
+@@ -8,13 +10,15 @@
   // Wie weit reicht ein Blick oder Schuss, bis er den Boden trifft (Meter)? w Richtung, n Neigung, h Höhe über den eigenen Füßen
   strecke(x,y,w,n,h,von,bis){const t=Math.tan(n);if(!this.da()||S.fz)return t<0?clamp(h/-t,von,bis):bis;const c=Math.cos(w),s=Math.sin(w);let d=0,a=h;while(d<bis){const q=d<8?.4:d<40?1:2.5,e=d+q,b=h+t*e-this.d(x+c*e,y+s*e);if(b<=0)return clamp(d+q*a/Math.max(1e-4,a-b),von,bis);d=e;a=b;if(b>90)break}return bis},
   // Höhe unter der Kamera. Hoch in der Luft gleitet man über die Buckel hinweg, statt jedem zu folgen
@@ -132,7 +132,15 @@ diff -ruN '--exclude=*.webp' n126/restlicht/js/relief.js n127/restlicht/js/relie
   // Verdeckt ein Hügel die Sicht zwischen zwei Köpfen?
   frei(ax,ay,bx,by){const l=hyp(bx-ax,by-ay);if(l<9||!this.da())return true;const a=this.h(ax,ay)+1.6,b=this.h(bx,by)+1.5,n=Math.min(12,Math.ceil(l/6));for(let i=1;i<n;i++){const t=i/n;if(this.h(ax+(bx-ax)*t,ay+(by-ay)*t)>a+(b-a)*t)return false}return true},
   // Unterschied zu den eigenen Füßen
-@@ -23,7 +25,7 @@
+  d(x,y){return this.da()?this.h(x,y)-this.hk:0},
+  // Höhenunterschied zwischen zwei Stellen (Karteneinheiten), für alles, was durch die Luft fliegt
+  st(a,b,c,d){return this.da()&&!S.fz?this.h(c/T,d/T)-this.h(a/T,b/T):0},
++ // Bilder außerhalb der Welt (Figur im Inventar, Baumbilder für die Ferne) kennen kein Gelände
++ ohne(f){const p=this.U.P.value,y=p?p.y:0;if(p)p.y=0;try{return f()}finally{if(p)p.y=y}},
+  // Weiches Rauschen
+  ra(x,y,s){const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,f=t=>t*t*t*(t*(t*6-15)+10),U=f(u),V=f(v),q=(i,j)=>hash(i,j,s);return(q(a,b)*(1-U)+q(a+1,b)*U)*(1-V)+(q(a,b+1)*(1-U)+q(a+1,b+1)*U)*V},
+  // Entfernung zum nächsten markierten Feld (in Stützpunkten), auf Wunsch mit dessen Nummer
+@@ -23,7 +27,7 @@
    for(let y=n-1;y>=0;y--)for(let x=n-1;x>=0;x--){const i=y*n+x;if(x<n-1)z(i,i+1,1);if(y<n-1){z(i,i+n,1);if(x<n-1)z(i,i+n+1,r);if(x)z(i,i+n-1,r)}}return d},
   bau(z){const C=this.C,n=this.n=Math.ceil(z.w/C),N=n*n,nass=new Uint8Array(N),fest=new Uint8Array(N),kalt=new Float32Array(N),H=new Float32Array(N),s=(z.seed||S.seed||7)&1023;
    const eben=new Uint8Array(O.length);O.forEach((o,k)=>{if(o&&(o.wall||o.use==='door'||o.offen)&&!/^h(wall|hart|kohle|erz|gold)$/.test(o.id))eben[k]=1});
@@ -141,7 +149,7 @@ diff -ruN '--exclude=*.webp' n126/restlicht/js/relief.js n127/restlicht/js/relie
    for(let y=0;y<z.h;y++){const J=(y>>2)*n;for(let x=0;x<z.w;x++){const i=y*z.w+x,k=J+(x>>2),g=z.g[i],F=gr[g];fr[k]+=F[0];fg[k]+=F[1];fb[k]+=F[2];if(baum[z.o[i]])wald[k]++;if(g===G.WATER)nass[k]=1;else if(g===G.SNOW||g===G.ROCK)kalt[k]+=1/16;const o=z.o[i];if(o&&eben[o])fest[k]=1}}
    for(const i in z.mb||{})fest[(i/z.w>>2)*n+(i%z.w>>2)]=1;
    for(const p of z.poi||[]){if(!p.w)continue;for(let y=(p.y>>2)-1;y<=(p.y+p.h>>2)+1;y++)for(let x=(p.x>>2)-1;x<=(p.x+p.w>>2)+1;x++)if(x>=0&&y>=0&&x<n&&y<n&&!nass[y*n+x])fest[y*n+x]=1}
-@@ -43,15 +45,17 @@
+@@ -43,15 +47,17 @@
    if(this.U.T.value)this.U.T.value.dispose();const D=new Uint16Array(N);for(let i=0;i<N;i++)D[i]=this.halb(H[i]);const t=new THREE.DataTexture(D,n,n,1028,THREE.HalfFloatType);t.magFilter=t.minFilter=THREE.LinearFilter;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.generateMipmaps=false;t.needsUpdate=true;this.U.T.value=t;
    if(this.ft)this.ft.dispose();const f=this.ft=new THREE.DataTexture(FB,n,n);f.colorSpace=THREE.SRGBColorSpace;f.minFilter=THREE.LinearMipmapLinearFilter;f.magFilter=THREE.LinearFilter;f.generateMipmaps=true;f.anisotropy=4;f.needsUpdate=true;if(this.fm)this.fm.material.uniforms.m.value=f},
   // Die ganze Insel bis zum Horizont, in einem einzigen Zeichenaufruf: ein Fächer rund um die Kamera, dessen Punkte der Geländehöhe folgen
@@ -165,7 +173,15 @@ diff -ruN '--exclude=*.webp' n126/restlicht/js/relief.js n127/restlicht/js/relie
  gl_FragColor=vec4(c,1.);
  #include <tonemapping_fragment>
  /* Dunst in genau der Farbe, die der Himmel am Horizont hat */gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(hc,vec3(.25,.33,.36)*(.25+length(hc)*.5),.38),smoothstep(f0,f1,vf));
-@@ -105,7 +109,7 @@
+@@ -97,6 +103,7 @@
+ 
+ // Einhängen: vor jedem Bild die Höhe unter den Füßen, dazu Wasser, Lampen, Himmel und Ferne
+ function reliefAn(){
++ {const f0=figurBild;figurBild=function(){return RL.ohne(f0)}}
+  // Regentropfen schlagen auf dem Hang auf, nicht auf einer gedachten Ebene
+  {const b0=EGO.regenBau;EGO.regenBau=function(){const e=b0.call(this),m=e.material;m.vertexShader=RL.kopf+m.vertexShader.replace('p=vec3(x.x,y0+','p=vec3(x.x,(rlP.y>.5?rlH(x)-rlP.z:0.)+y0+');return e}}
+  {const h0=EGO.himmel;EGO.himmel=function(){h0.call(this);this.him.vertexShader='varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w*.999999;}';const f=this.him.fragmentShader;this.him.uniforms.fe={value:0};this.him.fragmentShader='uniform float fe;'+f.replace('if(d.y<.17){','if(d.y<.17&&fe<.5){').replace('gl_FragColor=vec4(c,1.);','if(fe>.5){/* Dunst über dem Meer */c=mix(c,mix(h,vec3(.25,.33,.36)*(.25+length(h)*.5),.38),1.-smoothstep(0.,.085,d.y));}gl_FragColor=vec4(c,1.);')}}
+@@ -105,7 +112,7 @@
   const l0=EGO.licht;EGO.licht=function(){l0.call(this);if(!RL.da())return;for(const p of this.pl)if(p.intensity>0)p.position.y+=RL.d(p.position.x,p.position.z);
    // Klare Luft: Bei gutem Wetter sieht man weit, Regen, Nebel und Nacht holen den Dunst zurück
    if(WSI.zuFuss()){const F=this.sz.fog,k=(1-REN.rn)*(1-nebelJetzt())*WSI.auf*clamp((this.hell-.3)/.5,0,1);F.far=lerp(F.far,2300,k*k*k);F.near=lerp(F.near,60,k)}};
@@ -174,10 +190,93 @@ diff -ruN '--exclude=*.webp' n126/restlicht/js/relief.js n127/restlicht/js/relie
   const s0=EGO.start;EGO.start=function(){const vor=this.da,r=s0.call(this);if(r&&!vor&&this.k){this.k.far=3400;this.son.shadow.normalBias=.12;this.k.updateProjectionMatrix()}return r}}
  {const l0=los;los=function(a,b,c,d){return l0(a,b,c,d)&&RL.frei(a/T,b/T,c/T,d/T)}}
  
+diff -ruN '--exclude=*.webp' n126/restlicht/js/wald.js n127/restlicht/js/wald.js
+--- n126/restlicht/js/wald.js	1970-01-01 00:00:00.000000000 +0000
++++ n127/restlicht/js/wald.js	2026-12-31 21:30:18.836898593 +0000
+@@ -0,0 +1,48 @@
++// Restlicht: Wälder in der Ferne. Hinter der nahen Welt steht jeder Baum an seinem wahren Platz, als Bild des echten Modells.
++// Die Insel ist in Stücke von 256 m geteilt; ein Stück ist ein einziger Zeichenaufruf. Je weiter weg, desto weniger Bäume, dafür etwas größer.
++'use strict';
++const FW={B:256,k:new Map(),L:[],g:null,U:{E:{value:0}},it:null,ix:null,
++ weite(){if(REN.spar>1||!WSI.A||!RL.fm||!RL.fm.visible||!RL.da())return 0;const f=EGO.sz.fog.far;return Math.min(REN.spar?520:900,f*.8)},
++ stoff(){if(this.st&&this.sA===WSI.A)return this.st;this.sA=WSI.A;const l=WSI.licht,F=RL.fm?RL.fm.material.uniforms:{hc:{value:new THREE.Color()}};return this.st=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{m:{value:WSI.A.texture},E:this.U.E,lh:l.h,lb:l.b,ls:l.s,f0:l.n,f1:l.f,hc:F.hc},
++  vertexShader:RL.kopf+`attribute vec4 a;attribute vec3 b;uniform float E;varying vec2 vu;varying float vt,vf,vh;
++void main(){vec3 c=position;vec2 q=c.xz-rlK.xy;float d=length(q),rk=abs(a.w)-1.,fr=mix(1.1,.34,smoothstep(230.,900.,d));
++float gr=a.z*smoothstep(126.,160.,d)*(1.-smoothstep(E*.82,E,d))*(1.-smoothstep(fr-.1,fr,rk))*(1.+.35*smoothstep(260.,900.,d));
++vec2 r=normalize(cameraPosition.xz-c.xz+vec2(.0001));vec3 p=vec3(c.x,rlH(c.xz)-rlP.z-.15,c.z)+vec3(r.y*a.x*sign(a.w),a.y,-r.x*a.x*sign(a.w))*gr;
++vu=b.xy+vec2(.5+a.x,a.y)*.25*.985+.0018;vt=b.z;vh=a.y;vec4 w=viewMatrix*vec4(p,1.);vf=-w.z;gl_Position=projectionMatrix*w;if(gr<.05)gl_Position=vec4(2.,2.,2.,1.);}`,
++  fragmentShader:`uniform sampler2D m;uniform vec3 lh,lb,ls,hc;uniform float f0,f1;varying vec2 vu;varying float vt,vf,vh;
++void main(){vec4 t=texture2D(m,vu);if(t.a<mix(.3,.2,smoothstep(150.,500.,vf)))discard;vec3 c=t.rgb/max(t.a,.3)*vt;{float rb=smoothstep(1.12,1.4,c.r/max(c.g,.004));c*=mix(vec3(1.),vec3(.42,.46,.6),rb);}c*=mix(lb,lh,.3+.6*vh)+ls*(.2+.28*vh);gl_FragColor=vec4(c,1.);
++#include <tonemapping_fragment>
++gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(hc,vec3(.25,.33,.36)*(.25+length(hc)*.5),.38),smoothstep(f0,f1,vf));
++#include <colorspace_fragment>
++}`})},
++ // Ein Stück Insel in kleinen Schritten: je 4×4 m höchstens ein Baum, der dort wirklich steht
++ *bau(X,Y){const z=S.over,B=this.B,x0=X*B,y0=Y*B,w=Math.min(B,z.w-x0),h=Math.min(B,z.h-y0),ja=this.ja||(this.ja=O.map(o=>o&&/^(oak|pine|eistanne|palme)$/.test(o.id)?1:0)),L=[],be=new Uint8Array(B>>2);
++  for(let y=0;y<h;y++){if(!(y&3))be.fill(0);if(y%24===23)yield;const j=(y0+y)*z.w+x0;for(let x=0;x<w;x++){const k=z.o[j+x];if(k&&ja[k]&&!be[x>>2]){be[x>>2]=1;L.push([hash(x0+x,y0+y,71),x0+x,y0+y,O[k]])}}}
++  yield;if(!L.length)return null;L.sort((a,b)=>a[0]-b[0]);yield;const n=L.length,P0=new Float32Array(n*12),A=new Float32Array(n*16),C=new Float32Array(n*12);let v=0;
++  for(let i=0;i<n;i++){if(i%500===499)yield;const[rk,x,y,o]=L[i],M=WSI.M[WSI.feld(o.id,dingV(o,x,y))];if(!M)continue;const s=(.86+hash(x,y,33)*.34)*M.s,q=x+.5+(hash(x,y,7)*5-2)/16,t=.8+hash(x,y,61)*.34,r=(hash(x,y,31)>.5?1:-1)*(1+rk);for(let e=0;e<4;e++){const a=v*3,c=v*4;P0[a]=q;P0[a+2]=y+.5;A[c]=e===1||e===2?.5:-.5;A[c+1]=e>1?1:0;A[c+2]=s;A[c+3]=r;C[a]=M.u;C[a+1]=M.v;C[a+2]=t;v++}}
++  if(!v)return null;if(!this.ix){const N=(B>>2)*(B>>2),I0=new Uint16Array(N*6);for(let i=0;i<N;i++)I0.set([i*4,i*4+1,i*4+2,i*4,i*4+2,i*4+3],i*6);this.ix=new THREE.BufferAttribute(I0,1)}
++  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P0,3));g.setAttribute('a',new THREE.BufferAttribute(A,4));g.setAttribute('b',new THREE.BufferAttribute(C,3));g.setIndex(this.ix);yield;g.computeBoundingSphere();g.boundingSphere.radius+=14;const m=new THREE.Mesh(g,this.stoff());m.renderOrder=1.5;m.userData.n=v/4;return m},
++ leer(){for(const m of this.k.values())if(m){this.g.remove(m);this.weg(m)}this.k.clear();this.it=null},
++ // Der gemeinsame Index bleibt bestehen
++ weg(m){m.geometry.setIndex(null);m.geometry.dispose()},
++ takt(){const E=this.U.E.value=this.weite(),F=RL.fm;if(F)F.material.uniforms.we.value=E;if(!E){if(this.g)this.g.visible=false;return}
++  if(!this.g){this.g=new THREE.Group();EGO.sz.add(this.g)}this.g.visible=true;if(this.S!==S.over||this.A!==WSI.A){this.leer();this.S=S.over;this.A=WSI.A}
++  const z=S.over,B=this.B,px=P.x/T,py=P.y/T;if(this.it){const t=performance.now();let e;do e=this.it.it.next();while(!e.done&&performance.now()-t<1);if(e.done){const m=e.value;this.k.set(this.it.k,m);if(m)this.g.add(m);this.it=null}}
++  else{let b=null,bd=E;for(let y=Math.max(0,(py-E)/B|0);y<=(py+E)/B&&y*B<z.h;y++)for(let x=Math.max(0,(px-E)/B|0);x<=(px+E)/B&&x*B<z.w;x++){const d=hyp(clamp(px,x*B,x*B+B)-px,clamp(py,y*B,y*B+B)-py);if(d<bd&&!this.k.has(x+','+y)){bd=d;b=[x,y]}}if(b)this.it={k:b+'',it:this.bau(b[0],b[1])}}
++  // Weit entfernte Stücke zeichnen nur ihren Anteil; was hinter dem Rücken liegt, lässt die Kamera ohnehin weg
++  for(const[k,m]of this.k){const[x,y]=k.split(',').map(Number),d=hyp(clamp(px,x*B,x*B+B)-px,clamp(py,y*B,y*B+B)-py);if(d>1500){if(m){this.g.remove(m);this.weg(m)}this.k.delete(k);continue}if(!m)continue;m.visible=d<E;const q=clamp((d-230)/670,0,1),f=1.1-.76*q*q*(3-2*q);m.geometry.setDrawRange(0,Math.ceil(m.userData.n*Math.min(1,f))*6)}}};
++{const h0=EGO.hand;EGO.hand=function(dt){h0.call(this,dt);FW.takt()}}
++// Unter den Bäumen bleibt der Waldboden niedrig, erst ganz hinten wird aus dem Wald eine geschlossene Decke
++{const f0=RL.fernBau;RL.fernBau=function(){const e=f0.call(this),m=e.material;m.uniforms.we={value:0};m.vertexShader=m.vertexShader.replace('uniform sampler2D m;','uniform sampler2D m;uniform float we;').replace('w*7.*smoothstep(150.,240.,r)','w*7.*smoothstep(150.,240.,r)*(we>1.?mix(.2,1.,smoothstep(we*.6,we*.95,r)):1.)');m.needsUpdate=true;return e}}
++{const v0=WSI.verloren;WSI.verloren=function(){v0.call(this);if(FW.g)FW.leer();FW.st=null}}
++// Grafikprogramm schon beim Laden übersetzen, sonst stockt der erste Blick in die Ferne
++{const p0=VORRAT.pr;VORRAT.pr=function(w){if(w!=='wald')return p0.call(this,w);const A=WSI.A;if(!A)WSI.A={texture:null};try{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,0,0,0,0,0,0],3));const q=new THREE.Mesh(g,FW.stoff());FW.warm=q;this.merk(q);if(!A)WSI.A={texture:texAus(cv(4,4))};const h=M3.mbstoak,i=new THREE.InstancedMesh(new THREE.PlaneGeometry(.01,.01),(M3.mbstoak=undefined,BMB.stoff('oak')),1);if(h)M3.mbstoak=h;else delete M3.mbstoak;const c=i.geometry.attributes.position.count;i.geometry.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(c*3).fill(1),3));i.setColorAt(0,new THREE.Color(1,1,1));i.castShadow=true;i.receiveShadow=true;BMB.warm=i;this.merk(i)}finally{if(!A){WSI.A=A;FW.st=null}}};VORRAT.probe.push('wald')}
++// Mittlere Entfernung (15 bis 34 m): zwei gekreuzte Bilder des echten Baumes statt der alten, zu kleinen und zu hellen Pappbäume
++const BMB={ton:{oak:[.62,.62,.62],pine:[.7,.7,.7],eistanne:[.7,.7,.7]},K:[],
++ stoff(id){const k='mbst'+id;if(M3[k])return M3[k];const m=new THREE.MeshLambertMaterial({map:WSI.A.texture,vertexColors:true,alphaTest:.42,side:THREE.DoubleSide});m.color.setRGB(...this.ton[id]);m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb/=max(sampledDiffuseColor.a,.3);{float rb=smoothstep(1.12,1.4,diffuseColor.r/max(diffuseColor.g,.004));diffuseColor.rgb*=mix(vec3(1.),vec3(.42,.46,.6),rb);}').replace('#include <alphatest_fragment>',`/* die Karte, die man von der Kante sieht, verschwindet */{float kv=abs(dot(normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition))),normalize(vViewPosition)));diffuseColor.a*=smoothstep(.12,.42,kv);}
++#include <alphatest_fragment>`).replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(viewMatrix[1].xyz);').replace('#include <lights_fragment_begin>',THREE.ShaderChunk.lights_fragment_begin.replace(/#if defined\( USE_SHADOWMAP \)/g,'#if 0'))};m.customProgramCacheKey=()=>'mb1';return M3[k]=m},
++ form(M){const N=new Netz(),s=M.s,a=M.u+.0018,b=M.v+.0018,w=.25*.985;for(let k=0;k<2;k++){const c=k?0:s/2,q=k?s/2:0;N.quad([-c,-.02*s,-q],[c,-.02*s,q],[c,.98*s,q],[-c,.98*s,-q],[0,1,0],[a,b,a+w,b,a+w,b+w,a,b+w],[GRAU3(.82),GRAU3(.82),GRAU3(1.12),GRAU3(1.12)])}return N.fertig()},
++ raus(){for(const[k,b]of EGO.bat)if(/^o:(oak|pine|eistanne)\df/.test(k)){EGO.sz.remove(b.m);b.m.dispose();EGO.bat.delete(k)}for(const k of this.K)delete M3[k];for(const k of Object.keys(M3))if(k.startsWith('mbst')){M3[k].dispose();delete M3[k]}this.K=[]},
++ an(){this.raus();for(const id of['oak','pine','eistanne'])for(const v of[0,1,2]){const f=WSI.feld(id,v),M=WSI.M&&WSI.M[f];if(!M)continue;const k=id+v+'f';M3[k]=[{g:this.form(M),s:this.stoff(id)}];this.K.push(k)}EGO.frisch()}};
++{const r0=WSI.reif;WSI.reif=function(){const vor=this.A;r0.call(this);if(this.A&&this.A!==vor)BMB.an()};
++const v0=WSI.verloren;WSI.verloren=function(){const da=BMB.K.length;v0.call(this);if(da){BMB.raus();EGO.frisch()}}}
 diff -ruN '--exclude=*.webp' n126/restlicht/js/weitsicht.js n127/restlicht/js/weitsicht.js
 --- n126/restlicht/js/weitsicht.js	2026-12-31 18:57:43.630841977 +0000
-+++ n127/restlicht/js/weitsicht.js	2026-12-31 20:24:08.425871881 +0000
-@@ -36,15 +36,18 @@
++++ n127/restlicht/js/weitsicht.js	2026-12-31 21:30:18.836668589 +0000
+@@ -3,16 +3,17 @@
+ 'use strict';
+ const WSI={an:true,auf:0,W:150,soll(){/* wie viele Kacheln im Umkreis fehlen noch */const z=S.over,X=P.x/T/WK,Y=P.y/T/WK,R=1;let n=0;for(let y=Math.floor(Y-R);y<=Math.floor(Y+R);y++)for(let x=Math.floor(X-R);x<=Math.floor(X+R);x++)if(x>=0&&y>=0&&x*WK<z.w&&y*WK<z.h&&hyp(clamp(X,x,x+1)-X,clamp(Y,y,y+1)-Y)<R&&!WEIT.k?.get(x+','+y)?.userData.fertig)n++;return n},A:null,Z:[],
+  // Bilderbogen: [Name, Variante, Breite, Höhe in m]
+- L:[['oak',0],['oak',1],['oak',2],['pine',0],['pine',1],['pine',2],['eistanne',0],['eistanne',1],['dead',0],['dead',1],['palme',0],['bush',0],['bush',1],['rock',0],['rock',1],['ore',0]],
++ L:[['oak',0],['oak',1],['oak',2],['pine',0],['pine',1],['pine',2],['eistanne',0],['eistanne',1],['eistanne',2],['dead',0],['dead',1],['palme',0],['palme',1],['rock',0],['rock',1],['ore',0]],
+  licht:{h:{value:new THREE.Color()},b:{value:new THREE.Color()},s:{value:new THREE.Color()},r:{value:new THREE.Vector3(0,1,0)},n:{value:15},f:{value:170},c:{value:new THREE.Color()}},
++ ton:{oak:[1.62,1.56,1.12],pine:[1.45,1.45,1],eistanne:[1.3,1.2,.92],rock:[.66,.66,.66],ore:[.75,.75,.75]},
+  // Aufnehmen: 4×4 Felder auf einem Bild, weiches Licht von oben. Ein Feld je Bild; die Grafikprogramme übersetzt das Handy vorher nebenbei
+- *knips(){const N=4,G0=256,R=EGO.r,rt=new THREE.WebGLRenderTarget(N*G0,N*G0,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter}),q=new THREE.Scene(),k=new THREE.PerspectiveCamera(5,1,20,200),cc=new THREE.Color(),M=[],B=[];q.add(new THREE.HemisphereLight('#ffffff','#8d8a80',2.1));const l=new THREE.DirectionalLight('#ffffff',1.5);l.position.set(-.35,1,.55);q.add(l);
+-  const auf=f=>{const v=R.getRenderTarget(),ac=R.autoClear,sh=R.shadowMap.needsUpdate,ca=R.getClearAlpha();R.getClearColor(cc);R.shadowMap.needsUpdate=false;R.setRenderTarget(rt);try{f()}finally{R.setRenderTarget(v);R.autoClear=ac;R.setClearColor(cc,ca);R.shadowMap.needsUpdate=sh}};
++ *knips(){const N=4,G0=256,R=EGO.r,rt=new THREE.WebGLRenderTarget(N*G0,N*G0,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter}),q=new THREE.Scene(),k=new THREE.PerspectiveCamera(5,1,20,200),cc=new THREE.Color(),M=[],B=[];const hl=new THREE.HemisphereLight('#ffffff','#8d8a80',2.1);q.add(hl);const l=new THREE.DirectionalLight('#ffffff',1.5);l.position.set(-.35,1,.55);q.add(l);
++  const auf=f=>{const v=R.getRenderTarget(),ac=R.autoClear,sh=R.shadowMap.needsUpdate,ca=R.getClearAlpha();R.getClearColor(cc);R.shadowMap.needsUpdate=false;R.setRenderTarget(rt);try{RL.ohne(f)}finally{R.setRenderTarget(v);R.autoClear=ac;R.setClearColor(cc,ca);R.shadowMap.needsUpdate=sh}};
+   for(const[id,w]of this.L){const t=M3[id+w];B.push(t&&t.length?t.filter(p=>p&&p.g&&p.s).map(p=>{const m=new THREE.Mesh(p.g,p.s);m.frustumCulled=false;return m}):null)}
+   const st=new Set();for(const L of B)for(const m of L||[])if(!st.has(m.material)){st.add(m.material);q.add(m)}auf(()=>R.compile(q,k));for(const L of B)for(const m of L||[])q.remove(m);
+   const t0=performance.now();while(performance.now()-t0<450)yield;
+   auf(()=>{R.setClearColor(0x4a5230,0);R.clear()});
+-  for(let n=0;n<B.length;n++){const L=B[n];if(!L){M.push(null);continue}const a=new THREE.Vector3(9,9,9),b=new THREE.Vector3(-9,-9,-9);for(const m of L){m.geometry.computeBoundingBox();a.min(m.geometry.boundingBox.min);b.max(m.geometry.boundingBox.max);q.add(m)}const r=Math.max(-a.x,b.x,-a.z,b.z)*1.03,h=b.y*1.02,s=Math.max(r*2,h),d=s/2/Math.tan(2.5*Math.PI/180);/* lange Brennweite: fast ohne Fluchtpunkt */k.near=Math.max(.5,d-s);k.far=d+s;k.position.set(0,s*.48,d);k.updateProjectionMatrix();
++  for(let n=0;n<B.length;n++){const L=B[n];if(!L){M.push(null);continue}const a=new THREE.Vector3(9,9,9),b=new THREE.Vector3(-9,-9,-9);/* Farbe an den echten Baum in der Sonne angeglichen */{const f=WSI.ton[this.L[n][0]]||[1,1,1];hl.color.setRGB(...f);l.color.setRGB(...f)}for(const m of L){m.geometry.computeBoundingBox();a.min(m.geometry.boundingBox.min);b.max(m.geometry.boundingBox.max);q.add(m)}const r=Math.max(-a.x,b.x,-a.z,b.z)*1.03,h=b.y*1.02,s=Math.max(r*2,h),d=s/2/Math.tan(2.5*Math.PI/180);/* lange Brennweite: fast ohne Fluchtpunkt */k.near=Math.max(.5,d-s);k.far=d+s;k.position.set(0,s*.48,d);k.updateProjectionMatrix();
+    rt.viewport.set(n%N*G0,(n/N|0)*G0,G0,G0);rt.scissor.copy(rt.viewport);rt.scissorTest=true;auf(()=>{R.autoClear=false;R.render(q,k)});for(const m of L)q.remove(m);M.push({s,u:n%N/N,v:(n/N|0)/N});yield}
+   rt.scissorTest=false;rt.viewport.set(0,0,N*G0,N*G0);this.M=M;return rt},
+  nr:null,feld(id,w){if(!this.nr){this.nr=new Map();this.L.forEach(([a],i)=>{if(!this.nr.has(a))this.nr.set(a,[]);this.nr.get(a).push(i)})}const l=this.nr.get(/^(titanerz|schwefel)$/.test(id)?'ore':/^(obsid|meteor)$/.test(id)?'rock':id);return l?l[w%l.length]:-1},
+@@ -20,7 +21,7 @@
+   vertexShader:RL.kopf+`attribute vec4 a;attribute vec3 b;uniform vec3 fP;varying vec2 vu;varying vec3 vt;varying float vf,vh;
+ void main(){vec3 c=position;float d=distance(c.xz,fP.xy);vec2 r=normalize(cameraPosition.xz-c.xz+vec2(.0001));float gr=a.z*(1.-smoothstep(128.,168.,d));vec3 p=c+vec3(r.y,0.,-r.x)*a.x*gr*a.w+vec3(0.,a.y*gr,0.);if(rlP.y>.5)p.y+=rlH(c.xz)-rlP.z;if(d<fP.z)p.y=-600.;vu=b.xy+vec2(.5+a.x,a.y)*.25*.985+.0018;vt=vec3(b.z);vh=a.y;vec4 w=viewMatrix*vec4(p,1.);vf=-w.z;gl_Position=projectionMatrix*w;}`,
+   fragmentShader:`uniform sampler2D m;uniform vec3 lh,lb,ls,lr,fc;uniform float f0,f1;varying vec2 vu;varying vec3 vt;varying float vf,vh;
+-void main(){vec4 t=texture2D(m,vu);float fo=smoothstep(f0,f1,vf);/* ganz im Nebel löst sich das Laub auf, statt grau vor dem Himmel zu stehen */if(t.a<mix(.3,1.01,smoothstep(.9,1.,fo)))discard;vec3 c=t.rgb/max(t.a,.3)*vt;c*=mix(lb,lh,.3+.6*vh)+ls*(.2+.28*vh);c=mix(c,fc,fo);gl_FragColor=vec4(c,1.);
++void main(){vec4 t=texture2D(m,vu);float fo=smoothstep(f0,f1,vf);/* ganz im Nebel löst sich das Laub auf, statt grau vor dem Himmel zu stehen */if(t.a<mix(.3,1.01,smoothstep(.9,1.,fo)))discard;vec3 c=t.rgb/max(t.a,.3)*vt;/* Stämme so dunkel wie nah */{float rb=smoothstep(1.12,1.4,c.r/max(c.g,.004));c*=mix(vec3(1.),vec3(.42,.46,.6),rb);}c*=mix(lb,lh,.3+.6*vh)+ls*(.2+.28*vh);c=mix(c,fc,fo);gl_FragColor=vec4(c,1.);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ }`})},
+@@ -36,15 +37,18 @@
   wandS:new Map(),wand(id){let m=this.wandS.get(id);if(m)return m;const t=WANDT[id]?wandStoff(id).map:id==='rwin'?wandStoff('rwall').map:M3.beton&&M3.beton.map||null;m=EGO.weitForm().frei(new THREE.MeshLambertMaterial(t?{map:t}:{color:'#6d6a62'}),1);this.wandS.set(id,m);return m},
   // Welche Dinge aus der Ferne zu sehen sind
   sicht:o=>!o.st&&!o.wall&&/^(oak|pine|eistanne|dead|palme|rock|ore|titanerz|schwefel|obsid|meteor)$/.test(o.id),
@@ -199,7 +298,7 @@ diff -ruN '--exclude=*.webp' n126/restlicht/js/weitsicht.js n127/restlicht/js/we
      c.x.putImageData(im,0,0);yield;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;const b=new THREE.Mesh(new THREE.PlaneGeometry(WK,WK,WK/4,WK/4),F.frei(new THREE.MeshLambertMaterial({map:t,alphaTest:.5})));b.rotation.x=-Math.PI/2;b.position.set(x0+WK/2,-.07,y0+WK/2);g.add(b);yield}
    const m=WSI.A&&WSI.schar(L);if(m)g.add(m);yield;
    for(const[id,l]of H){const m=new THREE.InstancedMesh(WEIT.f.hs,WSI.wand(id),l.length),A=new THREE.Matrix4();l.forEach((q,i)=>{A.makeScale(q[2],EH,q[3]);A.setPosition(q[0],q[4]*EH,q[1]);m.setMatrixAt(i,A)});m.computeBoundingSphere();g.add(m)}g.userData.fertig=1};
-@@ -56,7 +59,7 @@
+@@ -56,7 +60,7 @@
  {EGO.weitKachel=function(cx,cy){const g=new THREE.Group(),k=cx+','+cy;WSI.jobs.push({g,k,it:WSI.bau(cx,cy,g)});return g};
   const ft=FOTO.tausch;FOTO.tausch=function(...a){const r=ft.apply(this,a);WSI.kn=null;if(WSI.A){WSI.A.dispose();WSI.verloren()}else WSI.wandS.clear();return r};
   // Dächer kommen nach und nach dazu, nicht alle in einem Bild
@@ -210,7 +309,7 @@ diff -ruN '--exclude=*.webp' n126/restlicht/js/weitsicht.js n127/restlicht/js/we
   const h0=EGO.hand;EGO.hand=function(dt){h0.call(this,dt);const wq=WSI.fuss?4:1;if(this.wm.scale.x!==wq)this.wm.scale.set(wq,1,wq);if(WEIT.f)WEIT.f.see.material.color.setRGB(...(WSI.fuss?[.02,.07,.08]:[.042,.156,.181]));if(WSI.fuss){const F=this.sz.fog,a=F.near,b=F.far;this.weit({x:P.x,y:P.y,h:0});/* Nebel zieht erst auf, wenn die Umgebung steht */if(WSI.soll()<1)WSI.auf=Math.min(1,WSI.auf+dt*.6);F.near=a;F.far=b;WEIT.f.see.position.y=-1.1;const u=this.was.uniforms;u.f0.value=a;u.f1.value=b}if(WEIT.an){WSI.takt(WSI.fuss?WSI.auf>0?2:4:3);const L=WSI.licht,F=this.sz.fog;L.n.value=F.near;L.f.value=F.far;L.c.value.copy(F.color);L.h.value.copy(this.hem.color).multiplyScalar(this.hem.intensity*.36);L.b.value.copy(this.hem.groundColor).multiplyScalar(this.hem.intensity*.36);L.s.value.copy(this.son.color).multiplyScalar(this.son.intensity*.3)}}}
 diff -ruN '--exclude=*.webp' n126/restlicht/style.css n127/restlicht/style.css
 --- n126/restlicht/style.css	2026-12-31 17:01:33.965057258 +0000
-+++ n127/restlicht/style.css	2026-12-31 19:17:59.013663806 +0000
++++ n127/restlicht/style.css	2026-12-31 21:30:18.902694578 +0000
 @@ -331,3 +331,5 @@
  .ruhig.ego.bld:not(.ham):not(.btl) #bbt{background:none;text-shadow:0 1px 3px #000e,0 0 2px #000c}.ruhig.ego.bld.mbau:not(.ringan) #bb>button,.ruhig.ego.bld.mbau.ham #bb>button{background:#15181a8c;box-shadow:inset 0 0 0 1px #ffffff2a;border:0}.ruhig.ego.bld.mbau #bb>#blist{background:#7a4526b8}}
  #strahl{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 46%,rgba(190,178,40,.62) 112%)}#strahl[hidden]{display:none}
@@ -219,7 +318,7 @@ diff -ruN '--exclude=*.webp' n126/restlicht/style.css n127/restlicht/style.css
 +#vor.luft{animation-duration:3.6s}#vor.luft p:nth-child(2){animation-delay:.8s}#vor.luft p:nth-child(3){animation-delay:1.6s}
 diff -ruN '--exclude=*.webp' n126/restlicht/version.txt n127/restlicht/version.txt
 --- n126/restlicht/version.txt	2026-12-31 17:03:15.217183282 +0000
-+++ n127/restlicht/version.txt	2026-12-31 19:13:59.133097495 +0000
++++ n127/restlicht/version.txt	2026-12-31 21:30:18.938400352 +0000
 @@ -1 +1 @@
 -126
 \ No newline at end of file
