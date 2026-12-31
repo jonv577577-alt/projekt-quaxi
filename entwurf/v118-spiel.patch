@@ -64,8 +64,8 @@ diff -ruN '--exclude=*.webp' n116/restlicht/js/ego.js n118/restlicht/js/ego.js
  hand(dt){let h=this.ha;if(!h){h=this.ha=new THREE.Group();this.k.add(h);this.hd={}}const w=weapon(),e=P.inv[P.sel];if(P.sw>(this.swa||0)+.001){this.hz=0;this.hd3=P.shot?.2:clamp(P.cd*.95,.26,.44);this.hit=P.shot?w.id:P.held;this.hs3=P.shot;this.hn=(this.hn||0)+1}this.swa=P.sw;this.hz=(this.hz??9)+dt;const HA=this.hz<this.hd3,id=HA?this.hit:handDa()||w.id;h.visible=!dead&&!faehrt()&&!(S.raft&&sail());if(!h.visible)return;const key=(build?'bau':id||'faust')+'|'+(P.arm||'')+figur()+(this.k.aspect<1?'h':'');if(this.hk!==key){this.hk=key;while(h.children.length){const m=h.children[0];h.remove(m);m.traverse(c=>{if(c.userData.weg)c.geometry.dispose()})}const pal=LOOKP[/^p\d+/.exec(figur())[0]]||PAL.p0;const it=build?(build.id==='x'?'hammer':'plan'):id;haendeBau(h,it,build?'wep':id&&I[id]?I[id].k:'',pal)}
 diff -ruN '--exclude=*.webp' n116/restlicht/js/figuren.js n118/restlicht/js/figuren.js
 --- n116/restlicht/js/figuren.js	2026-12-31 03:24:11.771037521 +0000
-+++ n118/restlicht/js/figuren.js	2026-12-31 05:50:20.160094375 +0000
-@@ -23,9 +23,9 @@
++++ n118/restlicht/js/figuren.js	2026-12-31 05:59:43.615616070 +0000
+@@ -23,18 +23,24 @@
  const F3HAUT=farb('#d9ad8c');
  const RAUSCH=()=>M3.hautB||(M3.hautB=hautBild());
  function leutStoff(A){const K='l3'+A.kk;if(M3[K])return M3[K];const{p,set,fv}=A,z=!!p.z,s=LEUTE3.sets[set],vg=z?.42:.4,f=(h,v=vg)=>vergrau(farb(h),v).map(q=>q*(z?.8:.62)),m=M3[K]=new THREE.MeshPhongMaterial({map:s.t,specular:new THREE.Color('#ffffff'),shininess:20,alphaTest:.42,side:THREE.DoubleSide});
@@ -73,11 +73,12 @@ diff -ruN '--exclude=*.webp' n116/restlicht/js/figuren.js n118/restlicht/js/figu
 +  const h=farb(p.skin||'#e9b48c').map((v,i)=>v/F3HAUT[i]),l=h[0]*.3+h[1]*.55+h[2]*.15,C=Array.from({length:21},()=>[.5,.5,.5]);C[0]=z?[lerp(h[0]/l,1,.6)*.5,lerp(h[1]/l,1,.6)*.54,lerp(h[2]/l,1,.6)*.56]:h.map(v=>lerp(lerp(v,l,.3),1,.35));
    C[1]=f(z&&F3COAT[fv]||p.coat);C[2]=f(z&&F3HOSE[(fv*3)%5]||p.pants);C[3]=f(p.boot||'#2a2622').map(v=>v*1.5+.01);C[4]=f(p.hair||'#3a2a20');C[5]=f(p.belt||'#3a3028');C[6]=f(p.scarf||p.coat2);C[7]=f(p.helm||p.cap||p.beanie||p.hair);C[8]=f(p.plate||p.pad||p.coat3||'#666666',.4).map(v=>Math.min(v,.3)*.6);C[9]=f(p.pack||'#6b5030');C[12]=f(p.coat2);C[14]=farb(p.visor||'#2a3a40').map(v=>v*.5);C[16]=farb('#17181b');C[20]=[1,1,1];
 -  const U={hB:{value:RAUSCH()},zf:{value:C.map(c=>new THREE.Vector3(...c))},kr:{value:z?1:0},ti:{value:new THREE.Vector3(1,1,1)},vs:{value:new THREE.Vector2(fv*.217,fv*.381)},km:{value:new THREE.Vector3(...s.k.km)},hu:{value:p.cap||p.beanie||p.fur||p.helm?1:0}};m.userData.U=U;
+-  m.onBeforeCompile=q=>{Object.assign(q.uniforms,U);q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nattribute float zo;uniform vec3 zf[21];varying vec3 vF;varying float vZ;varying vec3 vO;varying vec3 vP;').replace('#include <begin_vertex>','#include <begin_vertex>\nint zi=int(zo+.5);vF=zf[zi];vZ=zo;vO=position;vP=normal;');
 +  const U={hB:{value:RAUSCH()},zf:{value:C.map(c=>new THREE.Vector3(...c))},kr:{value:z?1:0},ti:{value:new THREE.Vector3(1,1,1)},vs:{value:new THREE.Vector2(fv*.217,fv*.381)},km:{value:new THREE.Vector3(...s.k.km)},hu:{value:p.helm?3:p.cap?1:p.beanie||p.fur?2:0}};m.userData.U=U;
-   m.onBeforeCompile=q=>{Object.assign(q.uniforms,U);q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nattribute float zo;uniform vec3 zf[21];varying vec3 vF;varying float vZ;varying vec3 vO;varying vec3 vP;').replace('#include <begin_vertex>','#include <begin_vertex>\nint zi=int(zo+.5);vF=zf[zi];vZ=zo;vO=position;vP=normal;');
++  m.onBeforeCompile=q=>{Object.assign(q.uniforms,U);q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nattribute float zo;uniform vec3 zf[21];varying vec3 vF;varying float vZ;varying vec3 vO;varying vec3 vP;').replace('#include <begin_vertex>','#include <begin_vertex>\nint zi=int(zo+.5);vF=zf[zi];vZ=zo;vO=position;vP=normal;if(zi==4)transformed+=normal*.004;');
      q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D hB;uniform float kr;uniform vec3 ti;uniform vec2 vs;uniform vec3 km;uniform float hu;varying vec3 vF;varying float vZ;varying vec3 vO;varying vec3 vP;float hGl,hHo;')
      .replace('#include <map_fragment>',`vec4 tx=texture2D(map,vMapUv);
-@@ -33,8 +33,14 @@
+ {float haut=1.-step(.5,vZ),aug=step(19.5,vZ),mund=step(9.5,vZ)*(1.-step(10.5,vZ)),haar=step(3.5,vZ)*(1.-step(4.5,vZ)),zeug=step(4.5,vZ)*(1.-step(19.,vZ))*(1.-mund),sto=1.-clamp(haut+aug+mund+haar+zeug,0.,1.);
  float glas=step(13.5,vZ)*(1.-step(14.5,vZ)),helm=step(6.5,vZ)*(1.-step(7.5,vZ));if(vZ>5.5&&vZ<6.5)sto=1.;
  float kx=smoothstep(.3,.7,abs(vP.z)/(abs(vP.x)+abs(vP.z)+.001));vec2 a=vO.xy+vs,c=vec2(vO.z+.37,vO.y)+vs;vec4 g=mix(texture2D(hB,c*1.3),texture2D(hB,a*1.3),kx),f=mix(texture2D(hB,c*14.),texture2D(hB,a*14.),kx);
  vec3 K=mix(tx.rgb*2.*vF,tx.rgb*vF,max(haut,max(aug,mund)));if(zeug>.5)K=vF*(.62+.5*f.b*(1.-glas)+.25*g.g);if(haar>.5){diffuseColor.a*=tx.a;if(hu>.5&&vO.y>km.y+.012)discard;}
@@ -98,7 +99,7 @@ diff -ruN '--exclude=*.webp' n116/restlicht/js/figuren.js n118/restlicht/js/figu
      .replace('#include <lights_phong_fragment>','#include <lights_phong_fragment>\nmaterial.specularShininess=6.+60.*hGl*hGl;')
      .replace('#include <opaque_fragment>',`{float fr=1.-clamp(dot(normalize(vViewPosition),normal),0.,1.);vec3 li=reflectedLight.indirectDiffuse/max(diffuseColor.rgb,vec3(.02));outgoingLight+=li*(pow(fr,3.)*(.04+hGl*.3)*vec3(.8,.92,1.)+diffuseColor.rgb*(1.-step(.5,vZ))*fr*vec3(.42,.12,.08));}
 -#include <opaque_fragment>`)};m.customProgramCacheKey=()=>'leute';return m}
-+#include <opaque_fragment>`)};m.customProgramCacheKey=()=>'leute2';return m}
++#include <opaque_fragment>`)};m.customProgramCacheKey=()=>'leute3';return m}
  // ---------- Körperhaltung ----------
  const F3=(()=>{if(!dreiDa())return null;const V=()=>new THREE.Vector3(),Q=()=>new THREE.Quaternion(),M=()=>new THREE.Matrix4();return{q:Q(),q2:Q(),v:V(),w:V(),e:new THREE.Euler(0,0,0,'YXZ'),m:M(),eins:new THREE.Vector3(1,1,1),ab:new THREE.Vector3(0,-1,0),a:V(),b:V(),c:V(),d:V()}})();
  class Mensch3{constructor(set,teile,stoff){const s=LEUTE3.sets[set];this.set=set;this.s=s;this.B=s.k.g.map(()=>{const b=new THREE.Bone();b.matrixAutoUpdate=b.matrixWorldAutoUpdate=false;return b});this.sk=new THREE.Skeleton(this.B,s.inv);const m=this.m=new THREE.SkinnedMesh(LEUTE3.geo(set,teile,0),stoff);m.bindMode='detached';m.bind(this.sk,new THREE.Matrix4());m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.matrixAutoUpdate=false;this.R=this.B.map(()=>new THREE.Quaternion());this.W=this.B.map(()=>new THREE.Matrix4());this.ti=new THREE.Vector3(1,1,1);const U=stoff.userData.U;m.onBeforeRender=()=>{if(!U.ti.value.equals(this.ti)){U.ti.value.copy(this.ti);stoff.uniformsNeedUpdate=true}}}
