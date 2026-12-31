@@ -146,6 +146,18 @@ diff -ruN '--exclude=*.webp' h120/restlicht/js/foto.js n121/restlicht/js/foto.js
  float ab=dot(vViewPosition,vViewPosition);if(T0.g<.5&&!ha(t0)&&ab<676.){vec2 w=clamp((bN2(bo*.75)-.5)*1.25+(bN2(bo*2.6+7.)-.5)*.55,-.5,.5);
  if(ab>90.){int q=tf(ivec2(floor(bo+w*.8)));if(q!=t0&&!ha(q))K=fo(q,u);}else{vec2 c=bo+w-.5,f=fract(c);ivec2 i=ivec2(floor(c));ivec4 t=ivec4(tf(i),tf(i+ivec2(1,0)),tf(i+ivec2(0,1)),tf(i+ivec2(1,1)));for(int k=0;k<4;k++)if(ha(t[k]))t[k]=t0;
  if(t.x==t.y&&t.y==t.z&&t.z==t.w){if(t.x!=t0)K=fo(t.x,u);}else{vec4 g=vec4((1.-f.x)*(1.-f.y),f.x*(1.-f.y),(1.-f.x)*f.y,f.x*f.y);if(t.y==t.x){g.x+=g.y;g.y=0.;}if(t.z==t.x){g.x+=g.z;g.z=0.;}else if(t.z==t.y){g.y+=g.z;g.z=0.;}if(t.w==t.x){g.x+=g.w;g.w=0.;}else if(t.w==t.y){g.y+=g.w;g.w=0.;}else if(t.w==t.z){g.z+=g.w;g.w=0.;}
+diff -ruN '--exclude=*.webp' h120/restlicht/js/grosses.js n121/restlicht/js/grosses.js
+--- h120/restlicht/js/grosses.js	2026-12-31 11:45:10.741953052 +0000
++++ n121/restlicht/js/grosses.js	2026-12-31 12:09:31.855495508 +0000
+@@ -15,7 +15,7 @@
+ Object.assign(MOEBB,{
+ haendler:()=>stehend('haendlerk'),wache:()=>stehend('wachek'),
+ barrel:o=>o.v?fassM(o,'#8f4a2e','#6b3420'):fassM(o,'#4a6a7a','#36505e'),tonne:o=>fassM(o,'#56707e','#3f545f','#1c2226'),tonnev:o=>fassM(o,'#56707e','#3f545f','#4f9ac4'),
+-stair:o=>stufenM(o),stairo:o=>{for(const s of[-1,1]){for(const z of[-.45,0,.45])o.w(s*.46-.03,0,z-.03,s*.46+.03,.9,z+.03,'#7a5231',1);o.w(s*.46-.035,.86,-.48,s*.46+.035,.93,.48,'#a97a4a');o.w(s*.46-.02,.45,-.48,s*.46+.02,.51,.48,'#8a5f3a')}o.w(-.46,.86,.43,.46,.93,.5,'#a97a4a');o.w(-.46,.45,.445,.46,.51,.485,'#8a5f3a')},ladder:o=>leiterM(o,2.3,'#8d979f'),tleiter:o=>leiterM(o,2.4),
++stair:o=>stufenM(o),stairo:o=>{for(const s of[-1,1]){for(const z of[-.45,0,.45])o.w(s*.46-.03,0,z-.03,s*.46+.03,.9,z+.03,'#7a5231',1);o.w(s*.46-.035,.86,-.48,s*.46+.035,.93,.48,'#a97a4a');o.w(s*.46-.02,.45,-.48,s*.46+.02,.51,.48,'#8a5f3a')}o.w(-.46,.86,.43,.46,.93,.5,'#a97a4a');o.w(-.46,.45,.445,.46,.51,.485,'#8a5f3a')},ladder:o=>leiterM(o,EH,'#8d979f'),tleiter:o=>leiterM(o,2.4),
+ beet:o=>beetM(o,0),beetw:o=>beetM(o,1),beetr:o=>beetM(o,2),beetx:o=>beetM(o,1,1),beetxr:o=>beetM(o,2,1),
+ brunnen:o=>{const n=14;for(let k=0;k<4;k++)for(let i=0;i<n;i++){const a=(i+(k%2)*.5)/n*TAU,x=Math.cos(a)*.5,z=Math.sin(a)*.5;o.m(x-.105,k*.17,z-.105,x+.105,k*.17+.165,z+.105,['#8d8a84','#75736f','#9d9890'][(i*3+k)%3],.045,2)}o.r([0,.3,0],[0,.302,0],.44,.001,'#2f6f96',16);for(const s of[-1,1])o.w(s*.52-.045,0,-.045,s*.52+.045,1.65,.045,'#6f4a2c',1);o.r([-.6,1.3,0],[.6,1.3,0],.045,.045,'#8a5f3a',10,o.A);o.r([.6,1.3,0],[.72,1.3,0],.02,.02,'#59636c',6);o.r([.72,1.3,0],[.72,1.12,0],.018,.018,'#59636c',6);o.r([-.13,1.3,0],[.13,1.3,0],.075,.075,'#cbb98e',10);o.r([0,1.3,.06],[0,.92,.06],.011,.011,'#cbb98e',5);o.r([0,.72,.06],[0,.92,.06],.085,.11,'#8a5f3a',12);o.r([0,.9,.06],[0,.902,.06],.1,.001,'#3f86ac',12);for(const s of[-1,1])for(let i=0;i<4;i++){const u=i/4,v=(i+1)/4,P=t=>[1.95-t*.42,s*t*.6];o.A.quad(...(s>0?[[-.72,P(v)[0],P(v)[1]],[.72,P(v)[0],P(v)[1]],[.72,P(u)[0]+.03,P(u)[1]],[-.72,P(u)[0]+.03,P(u)[1]]]:[[.72,P(v)[0],P(v)[1]],[-.72,P(v)[0],P(v)[1]],[-.72,P(u)[0]+.03,P(u)[1]],[.72,P(u)[0]+.03,P(u)[1]]]),[0,.8,s*.6],[0,i*.2,1.4,i*.2,1.4,i*.2+.19,0,i*.2+.19],farb(i%2?'#b05a38':'#9c4c2e'))}for(const s of[-1,1])o.C.quad([s*.6,1.95,0],[s*.6,1.55,s*.56],[s*.6,1.55,-s*.56],[s*.6,1.95,0],[s,0,0],undefined,farb('#7a5231'))},
+ server:o=>{o.m(-.32,0,-.3,.32,1.5,.28,'#2a2f38',.02);for(let i=0;i<8;i++){const y=.12+i*.165;o.m(-.28,y,.27,.28,y+.14,.3,i%3?'#3a414c':'#333a44',.008);for(let j=0;j<4;j++){const x=-.24+j*.05,q=hash(i,j,5);o.C.quad([x,y+.05,.302],[x+.028,y+.05,.302],[x+.028,y+.078,.302],[x,y+.078,.302],[0,0,1],undefined,farb(q>.7?'#ffb545':q>.25?'#58ffb0':'#1b2026').map(v=>v*(q>.25?1.8:1)))}for(let j=0;j<7;j++)o.m(.0+j*.036,y+.03,.299,.018+j*.036,y+.11,.304,'#1b1f26',.002)}},
 diff -ruN '--exclude=*.webp' h120/restlicht/js/heli.js n121/restlicht/js/heli.js
 --- h120/restlicht/js/heli.js	2026-12-31 11:45:10.744607989 +0000
 +++ n121/restlicht/js/heli.js	2026-12-31 10:55:27.726496984 +0000
@@ -166,6 +178,18 @@ diff -ruN '--exclude=*.webp' h120/restlicht/js/heli.js n121/restlicht/js/heli.js
    if(L.length){L.sort((a,b)=>a[0]-b[0]);for(const[,x,y]of L.slice(0,n)){const g=this.weitKachel(x,y);WEIT.k.set(x+','+y,g);WEIT.g.add(g)}}
    for(const k of[...WEIT.k.keys()]){const[x,y]=k.split(',').map(Number);if(hyp(clamp(X,x,x+1)-X,clamp(Y,y,y+1)-Y)>R+.6)this.weitWeg(k)}
    WEIT.f.see.position.set(P.x/T,-.09,P.y/T);
+diff -ruN '--exclude=*.webp' h120/restlicht/js/leiter.js n121/restlicht/js/leiter.js
+--- h120/restlicht/js/leiter.js	2026-12-31 11:45:10.742229212 +0000
++++ n121/restlicht/js/leiter.js	2026-12-31 12:09:31.853389323 +0000
+@@ -26,7 +26,7 @@
+ const s1=solidAt;solidAt=function(px,py,mob){if(!mob&&EGO.on&&SPR.wer===P&&!S.in){const x=px>>4,y=py>>4,A=hoeheP(),t=etagen();if(inZ(x,y)&&A>=(t+1)*EH-.35){const o=O[zone(t).o[idx(x,y)]];if(!o||!o.big)return false}}return s1(px,py,mob)};
+ const g0=ghost;ghost=function(){const r=g0();if(r&&build&&build.id==='wleiter'&&!r.rep){r.t='Leiter aufstellen';if(r.ok){const d=lRicht(Z,r.i,blickR());r.d=d;if(d<0){r.ok=false;r.why='Die Leiter braucht eine Wand zum Anlehnen'}else if(S.wo||!lHoehe(S.fz||0,r.i,d)){r.ok=false;r.why='Darüber ist kein Platz zum Hinaufklettern'}}}return r};
+ const d0=doBuild;doBuild=function(){const g=build&&build.id==='wleiter'&&ghost(),ok=g&&g.ok&&!g.rep;d0();if(ok&&O[Z.o[g.i]]?.id==='wleiter'){(Z.tr=Z.tr||{})[g.i]=g.d;if(EGO.da)EGO.schmutz(g.i);if(!S.heL){S.heL=1;say('Lauf gegen die Leiter, dann kletterst du')}}}}
+-MOEBB.wleiter=o=>{const h=EH+.32,z=-.4;for(const s of[-1,1]){o.r([s*.25,0,z+.06],[s*.235,h,z],.034,.03,'#8a6340',8,o.A);o.ku?.([s*.235,h,z],[.032,.02,.032],null,6)}for(let y=.24;y<h-.06;y+=.3)o.r([-.26,y,z+.06-y*.022],[.26,y,z+.06-y*.022],.022,.022,'#b08653',7,o.A);for(const y of[.54,1.44,2.34])for(const s of[-1,1])o.m(s*.25-.045,y-.03,z+.015-y*.022,s*.25+.045,y+.03,z+.105-y*.022,'#cbb489',.012)};
++MOEBB.wleiter=o=>{const h=EH+.32,z=-.4;for(const s of[-1,1]){o.r([s*.25,0,z+.06],[s*.235,h,z],.034,.03,'#8a6340',8,o.A);o.ku?.([s*.235,h,z],[.032,.02,.032],null,6)}for(let y=.24;y<h-.06;y+=.3)o.r([-.26,y,z+.06-y*.022],[.26,y,z+.06-y*.022],.022,.022,'#b08653',7,o.A);for(const y of[.54,1.44,2.34,2.94])for(const s of[-1,1])o.m(s*.25-.045,y-.03,z+.015-y*.022,s*.25+.045,y+.03,z+.105-y*.022,'#cbb489',.012)};
+ {const b0=gartenBilder;gartenBilder=function(){b0();const c=cv(20,32);R(c,5,1,2,30,'#a87748');R(c,13,1,2,30,'#7d5535');for(let y=4;y<30;y+=4){R(c,6,y,8,2,'#c99a6a');R(c,6,y+1,8,1,'#8a5f3a')}SP.wleiter=[outline(c)]}}
+ {const d0=EGO.ding;EGO.ding=function(o,z,i,x,y,y0,...r){d0.call(this,o,z,i,x,y,y0,...r);if(o.id==='wleiter'&&!S.in){const f=z===S.over?0:(S.ups||[]).indexOf(z)+1;const d=lRicht(z,i),n=lHoehe(f,i,d);if(n>1)d0.call(this,o,z,i,x,y,y0+EH,...r);if(n){const u=lOben(f,i,d,n)-(f+n)*EH;if(u>.3)d0.call(this,o,z,i,x,y,y0+(n-1)*EH+Math.ceil(u/.3)*.3,...r)}}}}
+ // Einrasten: Zeigt man auf eine Wand oder in ihre Nähe, stellt sich die Leiter von selbst davor
 diff -ruN '--exclude=*.webp' h120/restlicht/js/mitspieler.js n121/restlicht/js/mitspieler.js
 --- h120/restlicht/js/mitspieler.js	2026-12-31 11:45:10.740173590 +0000
 +++ n121/restlicht/js/mitspieler.js	2026-12-31 11:07:42.797844915 +0000
@@ -187,10 +211,68 @@ diff -ruN '--exclude=*.webp' h120/restlicht/js/mitspieler.js n121/restlicht/js/m
    // Live: Der Spieler ist da und kann seine Basis verteidigen
    live(p){const d=dayNo(),g=p.g.filter(m=>!(m.to>S.t)).slice(0,4);for(const m of g){const e=this.e.get(m.id);if(e){e.gone=1;this.e.delete(m.id)}}S.raz={d,st:'on',n:g.length,tot:g.length,w:1,chef:1,a:Math.atan2(p.m.y-p.b.y,p.m.x-p.b.x),x:p.b.x,y:p.b.y,g:[],ms:g.map(m=>m.id),k:p.m.id,sp:Math.floor(p.m.sp),t:S.play};S.raz.o=S.raz.ms.slice();this.danach();SAVE.now(S)},
    raid(dt){const r=S.raz;versteckTakt(dt);if(r&&!r.ms){for(const e of E)if(e.raz)e.gone=1;S.raz=null;if((r.g||[]).length){versteck(r.g,r);UI.toast('Gestohlenes liegt im Versteck auf der Karte')}SAVE.now(S);return}
+diff -ruN '--exclude=*.webp' h120/restlicht/js/modelle.js n121/restlicht/js/modelle.js
+--- h120/restlicht/js/modelle.js	2026-12-31 11:45:10.741808653 +0000
++++ n121/restlicht/js/modelle.js	2026-12-31 12:09:31.847446589 +0000
+@@ -1,7 +1,7 @@
+ // Restlicht 3D: Modelle. Aus den gezeichneten Bildern werden Körper, Bäume und Felsen entstehen aus eigenen Formen.
+ // 1 Einheit = 1 Feld. x nach Osten, z nach Süden, y nach oben.
+ 'use strict';
+-const EH=2.3,M3={};                      // Höhe einer Etage
++const EH=2.8,M3={};                      // Höhe einer Etage
+ const dreiDa=()=>typeof THREE!=='undefined';
+ // ---------- Geometrie sammeln ----------
+ class Netz{constructor(){this.p=[];this.n=[];this.u=[];this.c=[];this.i=[]}
+diff -ruN '--exclude=*.webp' h120/restlicht/js/modul.js n121/restlicht/js/modul.js
+--- h120/restlicht/js/modul.js	2026-12-31 11:45:10.745008419 +0000
++++ n121/restlicht/js/modul.js	2026-12-31 12:13:07.369010209 +0000
+@@ -86,7 +86,7 @@
+     const[i,q]=g,r={f,i,q,v:m.v},M=this.mid(z,i,q),E=this.eck(z,i,q).filter(j=>!this.karte(z).e.has(j));r.why=this.sperre(z,[...M,...E],{f});return r},
+   suchD(b,f,z,dach){const W=z.w,n=b.n,auf=n<-.32&&f>0&&!dach,F=auf?f:f+1,l=auf?b.d:n>.05?clamp((EH-EGO.augen)/Math.tan(n),.2,5):4,X=b.x+b.c*l,Y=b.y+b.s*l;if(F>2&&!dach)return{f:F,why:'Höher geht es nicht. Setze hier ein Dach.'};
+     const u=dach?z:(S.ups||[])[F-1],un=dach?z:zone(F-1),da=i=>dach?z.mr&&z.mr[i]:u&&u.mb&&u.mb[i],H=this.halt(),L=new Set(),K=(x,k)=>{for(const q in x||{})for(const d of k)L.add(+q+d)};K(un&&un.mb,[0]);K(dach?z.mr:u&&u.mb,[4,-4,4*W,-4*W]);
+-    let g=null,mi=1e9,zu=0;for(const i of L){const[x,y]=this.xy(z,i),s=hyp(x-X,y-Y);if(s>2.9||hyp(x-b.x,y-b.y)>MODR)continue;if(da(i)){if(s<1.4)zu=1;continue}if(s<mi){mi=s;g=i}}
++    let g=null,mi=1e9,zu=0;for(const i of L){const[x,y]=this.xy(z,i);let s=hyp(x-X,y-Y);if(s>2.9||hyp(x-b.x,y-b.y)>MODR)continue;if(da(i)){if(s<1.4)zu=1;continue}/* Lieber der Platz, der auch hält */if(!this.kante.some(([p,q])=>H[dach?f:F-1]?.w.get(i+p+q*W)))s+=1.3;if(s<mi){mi=s;g=i}}
+     if(g==null)return{f:dach?f:F,why:zu?dach?'Hier liegt schon ein Dach':'Hier liegt schon eine Decke':'Schau nach oben auf einen Raum mit Wänden'};
+     const r={f:dach?f:F,i:g};let h=0;for(const[x,y]of this.kante)h=Math.max(h,(H[dach?f:F-1]?.w.get(g+x+y*W)||0)*.88);for(const d of[4,-4,4*W,-4*W])h=Math.max(h,((dach?H[f].r:H[F]?.b)?.get(g+d)||0)*.6);r.h=h;
+     if(!dach&&z.mx&&un.mx&&un.mx[g])r.why='Hier führt die Treppe hinauf';else if(dach&&un.mx&&un.mx[g])r.why='Hier führt die Treppe hinauf';else if(dach&&this.fl(z,g,1).some(j=>dkBoden(f,j)))r.why='Darüber liegt schon eine Decke';else if(!dach&&un.mr&&un.mr[g])r.why='Reiß hier erst das Dach ab';else if(h<this.MIN)r.why=h?'Zu weit von der nächsten Wand, das hält nicht':'Darunter fehlt eine Wand';return r},
+diff -ruN '--exclude=*.webp' h120/restlicht/js/modulbild.js n121/restlicht/js/modulbild.js
+--- h120/restlicht/js/modulbild.js	2026-12-31 11:45:10.740080348 +0000
++++ n121/restlicht/js/modulbild.js	2026-12-31 12:09:31.857503324 +0000
+@@ -77,9 +77,17 @@
+    const e=C.e.get(i);if(e&&(MODW.includes(o.id)||/^halb[ws]$/.test(o.id))){let s=0,h=0;for(const k of e){s=Math.max(s,z.mw[k].s);if(z.mw[k].k!=='h')h=1}const H=h?EH:.96;this.rein(this.topf('mp'+s+h,()=>MB.pfosten(s,H).fertig(),()=>MB.stoff(s),{st:1,max:16}),this.dreh(0,x+.5,y0,y+.5));return}
+    return d0.apply(this,arguments)};
+  // ---------- Vorschau ----------
+- const g0=EGO.geist;EGO.geist=function(...r){const G1=this.mg||(this.mg={});for(const k in G1)G1[k].visible=false;if(!MOD.an()||dead){g0.apply(this,r);if(build&&build.id==='x'&&!dead)this.hamGeist();return}for(const k in this.gm||{})this.gm[k].visible=false;this.gebiet();const g=ghost();REN.g=g;const m=g.mod;if(m.i==null)return;this.modGeist(m,m.a,m.a==='w'?m.v:'',m.ok?0:1,m.i,m.f,m.q?-Math.PI/2:m.a==='x'?-m.d*Math.PI/2:0)};
+- EGO.modGeist=function(m,a,k,rot,i,f,w){const G1=this.mg,K=a+k,HS=this.mhs||(this.mhs=['#86c5ff','#ff5a3c','#ffd27a'].map((c,n)=>[new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.26,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),new THREE.MeshBasicMaterial({color:n?c:'#d8edff',transparent:true,opacity:.9,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3})]));
+-   for(let j=0;j<2;j++){let e=G1[K+j];if(!e){const g=G1[K+'g']?.geometry||MB.geist(a,k);e=G1[K+j]=new THREE.Mesh(j?kreideKanten(g):g,HS[0][j]);e.renderOrder=6+j;e.frustumCulled=false;this.sz.add(e)}e.material=HS[rot][j];if(rot===2&&!j){e.visible=false;continue}e.visible=true;const W=S.over.w;e.rotation.y=w;e.position.set(i%W+.5,(a==='r'?f+1:f)*EH+(a==='r'?.02:0),(i/W|0)+.5)}};
++ const g0=EGO.geist;EGO.geist=function(...r){const G1=this.mg||(this.mg={});for(const k in G1)G1[k].visible=false;if(!MOD.an()||dead){g0.apply(this,r);if(build&&build.id==='x'&&!dead)this.hamGeist();return}for(const k in this.gm||{})this.gm[k].visible=false;this.gebiet();const g=ghost();REN.g=g;const m=g.mod;if(m.i==null){/* Noch nichts zum Einrasten: Das Teil schwebt rot vor dir, damit man sieht, wie groß es ist */const q=MODK[build.id],b=q&&MOD.blick();if(b&&!/^Hier (steht|liegt)/.test(m.why||'')&&!S.in&&!S.wo)this.modGeist(m,q.a,q.a==='w'?q.v:'',1,0,m.f??(S.fz||0),-this.yaw-Math.PI/2,[b.x+b.c*(q.a==='w'?3.2:3.6),b.y+b.s*(q.a==='w'?3.2:3.6)]);return}this.modGeist(m,m.a,m.a==='w'?m.v:'',m.ok?0:1,m.i,m.f,m.q?-Math.PI/2:m.a==='x'?-m.d*Math.PI/2:0)};
++ // Durchscheinend in Blau (passt) oder Rot (geht nicht), mit Licht und Schatten, damit man das Geflecht erkennt
++ const GF=['#2f8dff','#ff3f24'],gStoff=n=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{c:{value:new THREE.Color(GF[n])},o:{value:.62}},
++  vertexShader:'varying vec3 vn;varying float vy;void main(){vn=mat3(modelMatrix)*normal;vy=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
++  fragmentShader:'uniform vec3 c;uniform float o;varying vec3 vn;varying float vy;void main(){vec3 n=normalize(vn);float l=.42+.34*(n.y*.5+.5)+.34*abs(n.x*.6+n.z*.8);gl_FragColor=vec4(mix(c*l*1.25,vec3(1.),.1),o);\n#include <colorspace_fragment>\n}'});
++ // Die Vorschau ist das Teil selbst: dieselbe Form und Größe, die danach dasteht
++ MB.echt=(a,k)=>{if(a==='w')return[MB.wand(0,k).fertig()];if(a==='b'||a==='d')return[MB.boden(0,0,a==='d').fertig()];if(a==='x')return moebelM('mtr0').map(q=>q.g);return[MB.geist(a,k)]};
++ EGO.modGeist=function(m,a,k,rot,i,f,w,frei){const G1=this.mg,K=a+k,HS=this.mhs||(this.mhs=[...GF,'#ffd27a'].map((c,n)=>[n<2?gStoff(n):null,new THREE.MeshBasicMaterial({color:n?c:'#d8edff',transparent:true,opacity:.9,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3})])),tief=this.mht||(this.mht=Object.assign(gStoff(0),{colorWrite:false,depthWrite:true}));
++   // Erst nur die Tiefe, dann einmal Farbe: Hintereinanderliegende Äste zählen nicht doppelt
++   let G=G1[K];if(!G){G=G1[K]=new THREE.Group();const g=(k,s,r)=>{const e=new THREE.Mesh(k,s);e.renderOrder=r;e.frustumCulled=false;G.add(e);return e},L=MB.echt(a,k);G.t=L.map(q=>g(q,tief,6));G.f=L.map(q=>g(q,HS[0][0],7));G.k=g(kreideKanten(MB.geist(a,k)),HS[0][1],8);G.b=a==='b';this.sz.add(G)}
++   const H=rot===2;for(const e of G.t)e.visible=!H;for(const e of G.f){e.visible=!H;if(!H)e.material=HS[rot][0]}G.k.material=G.b&&!H?HS[rot][2]||(HS[rot][2]=Object.assign(HS[rot][1].clone(),{depthTest:false})):HS[rot][1];if(!H)HS[rot][0].uniforms.o.value=.7+Math.sin(REN.t*4)*.06;G.visible=true;const W=S.over.w;G.rotation.y=w;const y=(a==='r'?f+1:f)*EH+(a==='r'?.02:0)+(H?0:G.b?.13:.008);if(frei)G.position.set(frei[0],y,frei[1]);else G.position.set(i%W+.5,y,(i/W|0)+.5)};
+  // Hammer: helle Kanten um das Teil, das er trifft
+  EGO.hamGeist=function(){const t=MOD.hamBlick();if(!t)return;const e=MOD.teil(t);if(!e)return;for(const k in this.gm||{})this.gm[k].visible=false;this.modGeist(null,t.a==='b'?t.f?'d':'b':t.a,t.a==='w'?e.k:'',2,t.i,t.f,t.a==='w'?e.q?-Math.PI/2:0:t.a==='x'?-e.d*Math.PI/2:0)}}
+ 
 diff -ruN '--exclude=*.webp' h120/restlicht/js/modulmenue.js n121/restlicht/js/modulmenue.js
 --- h120/restlicht/js/modulmenue.js	2026-12-31 11:45:10.744972206 +0000
-+++ n121/restlicht/js/modulmenue.js	2026-12-31 11:07:42.798359088 +0000
-@@ -67,12 +67,12 @@
++++ n121/restlicht/js/modulmenue.js	2026-12-31 12:02:32.898057128 +0000
+@@ -60,6 +60,9 @@
+  const i0=UI.startBuild;UI.startBuild=function(id){if(MODK[id])UI.lastB=id;return i0.apply(this,arguments)};
+  const n0=UI.endBuild;UI.endBuild=function(...q){RING.zu();MAUFS.zu();document.body.classList.remove('mbau');return n0.apply(this,q)};
+  const o0=UI.open;UI.open=function(...q){RING.zu();MAUFS.zu();return o0.apply(this,q)};
++ // Es gibt nur noch einen Weg zu bauen: Der Reiter „Bauen“ gibt den Bauplan in die Hand, und die alten schmalen Einzelteile werden zu großen
++ const GROSS={wall1:'m_wand',wall2:'m_wand',wall3:'m_wand',wall4:'m_wand',fenster:'m_fens',rahmen:'m_tuer',halbw:'m_halb',halbs:'m_halb',stair:'m_trep',floor:'m_fund',decke:'m_deck',dachs:'m_dach'};
++ const t0=UI.act;UI.act=function(a,...q){if(EGO.on&&!S.in&&!S.wo&&!dead&&!faehrt()&&!reitet()&&typeof a==='string'){if(a==='tab:build'){this.close();planAuf();return}if(a.startsWith('build:')&&GROSS[a.slice(6)]){this.startBuild(GROSS[a.slice(6)]);return}}return t0.call(this,a,...q)};
+  const w0=BFA.warum;BFA.warum=function(){if(MOD.an()){const g=REN.g,t=g&&!g.ok?g.why:'';if(t!==this.grund){this.grund=t;$('bwa').textContent=t}return}return w0.apply(this,arguments)};
+  // Was der Hammer sieht, steht neben dem Fadenkreuz
+  let ht=0,hv='';const e0=EGO.oben;EGO.oben=function(dt){e0.call(this,dt);if(!build||build.id!=='x'||UI.p||S.in||dead||RING.an)return;const X=this.x2;if((ht-=dt)<=0){ht=.12;const t=MOD.hamBlick();hv=t?[MODK[MOD.art(t)].n+' aus '+(MODS[MOD.teil(t).s]==='Zweige'?'Zweigen':MODS[MOD.teil(t).s]),Math.round(MOD.zustand(t)*100)+' % heil, Halt '+hamHalt(t)+' %']:''}if(!hv)return;const x=innerWidth/2,y=innerHeight/2+44;X.textAlign='center';X.lineWidth=4;X.strokeStyle='#15141acc';hv.forEach((t,i)=>{X.font=i?'500 15px "Barlow Semi Condensed",sans-serif':'19px "Kopf",sans-serif';X.strokeText(t,x,y+i*19);X.fillStyle=i?'#d9d2c2':'#fff6e4';X.fillText(t,x,y+i*19)})};
+@@ -67,12 +70,12 @@
   const s0=EGO.setz;EGO.setz=()=>{if(!build||RING.an||MAUFS.an)return;if(MOD.an()){const n=MOD.setz();EGO.neu=1;EGO.zv=null;if(n){EGO.hz=0;EGO.hd3=.3;EGO.hs3=0;shake=Math.max(shake,1.2);UI.buildBar()}return}if(build.id==='x'&&!S.in){IN.act=false;return hamRing()}return s0()}}
  const hamHalt=t=>{const h=MOD.halt()[t.f],m=t.a==='x'?h.b:h[t.a];return Math.round(clamp(m.get(t.i)||0,0,1)*100)};
  // Was der Bauplan zuerst in die Hand gibt
@@ -205,7 +287,7 @@ diff -ruN '--exclude=*.webp' h120/restlicht/js/modulmenue.js n121/restlicht/js/m
   teil(){const r=this.stand();return!r.f?'m_fund':r.w<3?'m_wand':!r.ra?'m_tuer':!r.t?'door':!r.d?'m_dach':'m_wand'},
   text(){const r=this.stand(),h=cnt('holz'),b=n=>h<n?' Holz '+h+'/'+n+'.':'';
    if(!r.f)return h<30?'Schritt 1 von 5: Sammle Holz '+h+'/30. Gefällte Bäume geben am meisten':'Schritt 1 von 5: Tippe auf „Bauen“ und setz ein Fundament';
-@@ -80,4 +80,4 @@
+@@ -80,4 +83,4 @@
    if(!r.t)return'Schritt 3 von 5: Hol dir unter „Aufstellen“ die Holztür und schau auf den Rahmen.'+b(8);
    if(!r.d)return'Schritt 4 von 5: Wähle „Dach“ und schau im Raum nach oben.'+b(5);
    if(r.g)return'Schritt 5 von 5: Nimm den Hammer und bau alles aus Zweigen zu Holz aus, es hält sonst nichts ab.'+b(16);return''}};
@@ -254,6 +336,35 @@ diff -ruN '--exclude=*.webp' h120/restlicht/js/nachbar.js n121/restlicht/js/nach
 + const h0=MOD.hamBlick;MOD.hamBlick=function(){const t=h0.call(this);if(t){const e=this.teil(t);if(e&&e.n)return null}return t};
 + const s0=MOD.such;MOD.such=function(){const r=s0.call(this);if(r&&r.ok&&r.i!=null){const z=S.over,q=r.a==='w'?[r.i-2*(r.q?1:z.w),r.i+2*(r.q?1:z.w)]:[r.i];if(q.some(i=>NBH.fremd(i))){r.ok=false;r.why='Dieses Haus gehört dir nicht'}}return r};
 + const g0=ghost;ghost=function(){const r=g0.apply(this,arguments);if(r&&r.ok&&build&&build.id==='x'&&r.dk&&!S.in&&!S.wo&&(S.fz||0)<2&&NBH.fremd(r.i)){r.ok=false;r.why='Das gehört dir nicht'}return r}}
+diff -ruN '--exclude=*.webp' h120/restlicht/js/schwung.js n121/restlicht/js/schwung.js
+--- h120/restlicht/js/schwung.js	2026-12-31 11:45:10.741994053 +0000
++++ n121/restlicht/js/schwung.js	2026-12-31 12:13:07.368392145 +0000
+@@ -19,13 +19,13 @@
+ // Worauf steht ein Punkt? Höchste Fläche, die nicht höher liegt als A
+ function flaecheAn(px,py,A,mitte){const x=px>>4,y=py>>4;if(!inZ(x,y))return 0;const i=idx(x,y);for(let f=etagen();f>=0;f--){const z=S.in?Z:zone(f),o=O[z.o[i]],y0=f*EH;if(!S.in){if(!(S.wo||f===etagen()&&A<y0+EH-.6))for(const r of DR_)if(r.f===f&&r.T.has(i)){const h=dachH(r,px,py);if(h<=A+.45)return h}
+       if(!f&&A>2)for(const r of RUI)if(x>=r.x0&&x<=r.x1&&y>=r.y0&&y<=r.y1){const h=dachH(r,px,py);if(h<=A+.45)return h}
+-      if(o&&(dZu(o)||o.win)&&y0+EH<=A+.3)return y0+EH;if(o&&o.id==='stair'&&mitte){const d=trRicht(f,i);if(d>=0){const h=y0+trT(d,i,z.w,px,py,z)*EH;if(h<=A+.6)return h}}
++      if(o&&(dZu(o)||o.win)&&y0+EH<=A+.3)return y0+EH;if(o&&o.id==='stair'&&mitte){const d=trRicht(f,i);if(d>=0){const h=y0+trT(d,i,z.w,px,py,z)*EH;if(h<=A+EH*.27)return h}}
+       if(f&&(z.g[i]===G.VOID||o&&(o.id==='stairo'||o.id==='lukeo')))continue}
+     if(o&&o.so){const n=o.inn||0,u=px&15,v=py&15;if(!n||u>=n&&u<16-n&&v>=n&&v<16-n){const q=niedrig(o);if(q&&y0+q<=A+.2)return y0+q}}if(!f||y0<=A+.35)return y0}return 0}
+-const aufTreppe=()=>{if(S.in)return null;const x=P.x>>4,y=P.y>>4;if(!inZ(x,y))return null;const i=idx(x,y),A=hoeheP();for(let f=Math.min(etagen()-1,1);f>=0;f--){const z=zone(f);if(O[z.o[i]]?.id==='stair'){const d=trRicht(f,i);if(d<0)continue;const t=trT(d,i,z.w,P.x,P.y,z),h=(f+t)*EH;if(A<h+.7&&A>h-.9)return{f,i,d,t,h}}}return null};
++const aufTreppe=()=>{if(S.in)return null;const x=P.x>>4,y=P.y>>4;if(!inZ(x,y))return null;const i=idx(x,y),A=hoeheP();for(let f=Math.min(etagen()-1,1);f>=0;f--){const z=zone(f);if(O[z.o[i]]?.id==='stair'){const d=trRicht(f,i);if(d<0)continue;const t=trT(d,i,z.w,P.x,P.y,z),h=(f+t)*EH;if(A<h+EH*.31&&A>h-EH*.4)return{f,i,d,t,h}}}return null};
+ function trittH(){const A=hoeheP(),m=flaecheAn(P.x,P.y,A,1),t=aufTreppe();if(t&&Math.abs(t.h-m)<.01)return m;let h=m;for(const[a,b]of[[-4,-4],[4,-4],[-4,4],[4,4]])h=Math.max(h,flaecheAn(P.x+a,P.y+b,A));return h}
+ {const s0=solidAt;solidAt=function(px,py,mob){if(mob||!EGO.on||SPR.wer!==P)return s0(px,py,mob);const x=px>>4,y=py>>4;if(!inZ(x,y))return true;const i=idx(x,y),A=hoeheP(),L=S.in?0:clamp(Math.floor((A+.6)/EH),0,etagen()),z=S.in?Z:zone(L),o=O[z.o[i]];
+-    if(!S.in){if(o&&o.id==='stair'){const d=trRicht(L,i),F=trForm(z,i);if(F)return!(P.x>>4===x&&P.y>>4===y)&&(d<0||!trTuer(z,i,d,0)||A-L*EH>.9);return d<0||(L+trT(d,i,z.w,px,py,z))*EH>A+.85}
++    if(!S.in){if(o&&o.id==='stair'){const d=trRicht(L,i),F=trForm(z,i);if(F)return!(P.x>>4===x&&P.y>>4===y)&&(d<0||!trTuer(z,i,d,0)||A-L*EH>.9);return d<0||(L+trT(d,i,z.w,px,py,z))*EH>A+EH*.38}
+       if(L&&o&&o.id==='stairo')return false; // offenes Loch: Wer nicht aufpasst, tritt hinein
+       if(L&&z.g[i]===G.VOID){const q=O[zone(L-1).o[i]];return!!(q&&q.so&&!niedrig(q)&&((dZu(q)||q.win)?A<L*EH-.35:q.id!=='stair'))}}
+     const Z0=Z;Z=z;let r;try{r=s0(px,py,mob)}finally{Z=Z0}if(!r||!o||z.g[i]===G.VOID||z.g[i]===G.WATER&&!deck(i))return r;const h=niedrig(o);return h&&A-L*EH>=h-.14?false:r}}
+@@ -39,7 +39,7 @@
+ const klemmt=()=>{const w=SPR.wer,n=WAS.an;SPR.wer=P;/* Wasser ist kein Hindernis, dort landet man und schwimmt */WAS.an=wasGeht()?1:0;try{return boxHit(P.x,P.y,4)}finally{SPR.wer=w;WAS.an=n}};
+ function freiRuecken(){if(!klemmt())return;const x=P.x,y=P.y;for(let r=1;r<26;r+=1)for(let a=0;a<12;a++){P.x=x+Math.cos(a/12*TAU)*r;P.y=y+Math.sin(a/12*TAU)*r;if(!klemmt()){/* das Auge gleitet nach, statt zu springen */SPR.ox=(SPR.ox||0)+(x-P.x)/T;SPR.oy=(SPR.oy||0)+(y-P.y)/T;return}}P.x=x;P.y=y;unstick(P,4)}
+ // Aufprall: Ein Stockwerk tut nicht weh, ab zwei wird es ernst
+-function aufprall(w){if(w<=10.2)return;const d=Math.round((w-9.6)*9);P.inv0=0;P.hp-=d;P.fl=.3;shake=Math.max(shake,6);SND.fx('fall');burst(P.x,P.y+3,['#c9b796','#8b7a5c'],10,40);UI.bars=1;if(w>11.4)beinBruch(.35);if(P.hp<=0)die('Sturz')}
++function aufprall(w){if(w<=11.4)return;const d=Math.round((w-10.8)*9);P.inv0=0;P.hp-=d;P.fl=.3;shake=Math.max(shake,6);SND.fx('fall');burst(P.x,P.y+3,['#c9b796','#8b7a5c'],10,40);UI.bars=1;if(w>12.4)beinBruch(.35);if(P.hp<=0)die('Sturz')}
+ function sprungTakt(dt){if(dead||faehrt()||reitet()||sail()||!EGO.on){SPR.h=SPR.v=SPR.luft=SPR.s=0;return}
+   let A=hoeheP();const b=trittH(),E0=A;SPR.s=(SPR.s||0)*Math.exp(-dt*13);
+   if(SPR.v>0||A>b+.5||SPR.luft>0&&A>b+.001){SPR.luft+=dt;SPR.v-=17*dt;A+=SPR.v*dt;
 diff -ruN '--exclude=*.webp' h120/restlicht/js/tour.js n121/restlicht/js/tour.js
 --- h120/restlicht/js/tour.js	2026-12-31 11:45:10.743254825 +0000
 +++ n121/restlicht/js/tour.js	2026-12-31 11:01:52.401383020 +0000
@@ -266,9 +377,35 @@ diff -ruN '--exclude=*.webp' h120/restlicht/js/tour.js n121/restlicht/js/tour.js
   takt(dt){if((this.t-=dt)>0)return;this.t=.7;if(dead||S.tp||S.wo||S.in||NET.n)return;const h=this.heim(),u=S.tour;if(!h){if(u&&!u.z)delete S.tour;return}
    const d=hyp(P.x-h.x,P.y-h.y);
    if(!u||u.z){if(d>this.WEG)S.tour={a:this.zahl(),t:Math.round(S.play)};return}
+diff -ruN '--exclude=*.webp' h120/restlicht/js/tueren3.js n121/restlicht/js/tueren3.js
+--- h120/restlicht/js/tueren3.js	2026-12-31 11:45:10.744117864 +0000
++++ n121/restlicht/js/tueren3.js	2026-12-31 12:09:31.850764126 +0000
+@@ -1,7 +1,7 @@
+ // Restlicht 3D: Alle Türen als echte Modelle mit Rahmen, Bändern, Beschlägen und sichtbarem Schloss.
+ 'use strict';
+-{const rahmen=(o,h=0)=>{const L=o.zwei?[-1]:[-1,1];if(h){for(const s of L)o.m(s>0?.435:-.5,0,-.085,s>0?.5:-.435,2.3,.085,'#4a525a',.008);o.m(-.5,2.215,-.085,.5,2.3,.085,'#4a525a',.008);for(const s of L)for(const y of[.3,1.15,2])for(const z of[-1,1])o.r([s*.467,y,z*.083],[s*.467,y,z*.094],.013,.009,'#8d979f',8)}
+-  else{for(const s of L)o.w(s>0?.435:-.5,0,-.08,s>0?.5:-.435,2.3,.08,'#6b4a2e',1);o.w(-.5,2.215,-.085,.5,2.3,.085,'#74512f')}};
++{const rahmen=(o,h=0)=>{const L=o.zwei?[-1]:[-1,1];if(h){for(const s of L)o.m(s>0?.435:-.5,0,-.085,s>0?.5:-.435,EH,.085,'#4a525a',.008);o.m(-.5,2.215,-.085,.5,EH,.085,'#4a525a',.008);o.m(-.38,2.3,-.098,.38,EH-.08,.098,'#59636c',.01);for(const s of L)for(const y of[.3,1.15,2])for(const z of[-1,1])o.r([s*.467,y,z*.083],[s*.467,y,z*.094],.013,.009,'#8d979f',8)}
++  else{for(const s of L)o.w(s>0?.435:-.5,0,-.08,s>0?.5:-.435,EH,.08,'#6b4a2e',1);{o.w(-.5,2.215,-.085,.5,2.32,.085,'#74512f');for(let k=0,n=3,h=(EH-2.4)/n;k<n;k++)o.w(-.44,2.32+k*h,-.06,.44,2.32+(k+1)*h-.006,.06,['#8a5e38','#96683f','#835833'][k],1);o.w(-.5,EH-.085,-.085,.5,EH,.085,'#74512f')}}};
+  // Zeichnet das Türblatt zu oder um das Band an der linken Kante aufgeschwenkt
+  const fl=(o,auf)=>{const k=o.zwei?1.0845:1,K=x=>(x+.43)*k-.43,D=auf?p=>[-.4-p[2],p[1],K(p[0])+.43]:p=>[K(p[0]),p[1],p[2]],B=f=>(a,b,c,d,e,g,...q)=>auf?f(-.4-g,b,K(a)+.43,-.4-c,e,K(d)+.43,...q):f(K(a),b,c,K(d),e,g,...q),dn=n=>auf?[-n[2],n[1],n[0]]:n;
+   // Schräges Brett von (x,y) nach (X,Y), h hoch, auf Seite s zwischen den Tiefen a und b
+@@ -22,10 +22,10 @@
+    // Handrad mit vier Speichen
+    l.r([0,1.11,s*.06],[0,1.11,s*.12],.03,.026,'#8d979f',10);for(let k=0;k<16;k++){const a=k/16*TAU,b=(k+1)/16*TAU;l.r([Math.cos(a)*.15,1.11+Math.sin(a)*.15,s*.115],[Math.cos(b)*.15,1.11+Math.sin(b)*.15,s*.115],.014,.014,'#b8452f',7)}for(let k=0;k<4;k++){const a=k*TAU/4+.4;l.r([0,1.11,s*.115],[Math.cos(a)*.15,1.11+Math.sin(a)*.15,s*.115],.01,.01,'#a83e2c',6)}}
+   for(const y of[.35,1.12,1.88])l.r([-.432,y-.1,0],[-.432,y+.1,0],.034,.034,'#3b444d',10)};
+- const rolltor=(o,auf)=>{for(const s of o.zwei?[-1]:[-1,1])o.m(s>0?.44:-.5,0,-.075,s>0?.5:-.44,2.3,.075,'#4a525a',.006);o.r([-.44,2.13,0],[o.zwei?.5:.44,2.13,0],.15,.15,auf?'#89949b':'#59636b',18);o.m(-.5,2.26,-.15,.5,2.3,.15,'#4a525a',.006);const n=14,h=1.98/n;for(let k=auf?n-2:0;k<n;k++){const y=.02+k*h,c=!auf&&k===0||auf&&k===n-2?'#d6a734':k%2?'#8b969d':'#828d94';const xr=o.zwei?.5:.45;if(k===(auf?n-2:0))o.m(-.45,y+.01,-.012,xr,2.1,.012,'#5d676e',.002);o.m(-.45,y+.004,-.022,xr,y+h-.004,.022,c,.01);for(const s of[-1,1])o.r([-.45,y+h*.5,s*.018],[xr,y+h*.5,s*.018],h*.27,h*.27,c,6)}
++ const rolltor=(o,auf)=>{for(const s of o.zwei?[-1]:[-1,1])o.m(s>0?.44:-.5,0,-.075,s>0?.5:-.44,EH,.075,'#4a525a',.006);o.r([-.44,2.13,0],[o.zwei?.5:.44,2.13,0],.15,.15,auf?'#89949b':'#59636b',18);o.m(-.5,2.27,-.15,.5,EH,.15,'#4a525a',.006);const n=14,h=1.98/n;for(let k=auf?n-2:0;k<n;k++){const y=.02+k*h,c=!auf&&k===0||auf&&k===n-2?'#d6a734':k%2?'#8b969d':'#828d94';const xr=o.zwei?.5:.45;if(k===(auf?n-2:0))o.m(-.45,y+.01,-.012,xr,2.1,.012,'#5d676e',.002);o.m(-.45,y+.004,-.022,xr,y+h-.004,.022,c,.01);for(const s of[-1,1])o.r([-.45,y+h*.5,s*.018],[xr,y+h*.5,s*.018],h*.27,h*.27,c,6)}
+   const y=auf?.02+(n-2)*h:.02;for(const s of[-1,1]){for(let k=0;k<6;k++)o.m(-.42+k*.15,y+.01,s>0?.03:-.046,-.35+k*.15,y+h-.012,s>0?.046:-.03,'#1c1f24',.003);if(!auf)o.m(-.09,.3,s>0?.03:-.07,.09,.34,s>0?.07:-.03,'#2c3238',.008)}};
+  // Bunkertür: dick, mit Zahnkranz und Warnstreifen
+- const panzer=(o,c,c2,rad)=>{rahmen(o,1);o.m(-.44,0,-.11,.44,2.24,.11,c,.02);for(const s of[-1,1]){const q=(x,y,X,Y,a,b,f,r=.008)=>s>0?o.m(x,y,a,X,Y,b,f,r):o.m(x,y,-b,X,Y,-a,f,r);q(-.38,.3,.38,2.1,.108,.128,c2);for(let k=0;k<6;k++)q(-.42+k*.143,.06,-.35+k*.143,.2,.108,.118,k%2?'#1c1f24':'#d6a734',.003);
++ const panzer=(o,c,c2,rad)=>{rahmen(o,1);o.m(-.44,0,-.11,.44,EH-.06,.11,c,.02);for(const s of[-1,1]){const q=(x,y,X,Y,a,b,f,r=.008)=>s>0?o.m(x,y,a,X,Y,b,f,r):o.m(x,y,-b,X,Y,-a,f,r);q(-.38,.3,.38,2.1,.108,.128,c2);for(let k=0;k<6;k++)q(-.42+k*.143,.06,-.35+k*.143,.2,.108,.118,k%2?'#1c1f24':'#d6a734',.003);
+    for(let k=0;k<20;k++){const a=k/20*TAU,b=(k+1)/20*TAU,R=.24;o.r([Math.cos(a)*R,1.25+Math.sin(a)*R,s*.15],[Math.cos(b)*R,1.25+Math.sin(b)*R,s*.15],.019,.019,rad,8)}for(let k=0;k<5;k++){const a=k*TAU/5+.3;o.r([0,1.25,s*.15],[Math.cos(a)*.24,1.25+Math.sin(a)*.24,s*.15],.013,.013,rad,7)}o.r([0,1.25,s*.12],[0,1.25,s*.18],.055,.045,'#aeb9c2',14);for(const x of[-.33,.33])for(const y of[.4,.8,1.25,1.7,2])o.r([x,y,s*.126],[x,y,s*.142],.022,.014,'#aeb9c2',8);
+    for(const y of[.55,1.9])o.r([-.36,y,s*.14],[.36,y,s*.14],.024,.024,'#8d979f',10)}};
+  Object.assign(MOEBB,{door:o=>holz(o,0),dooro:o=>holz(o,1),btuer:o=>blech(o,0),btuero:o=>blech(o,1),stuer:o=>stahl(o,0),stuero:o=>stahl(o,1),gtor:o=>rolltor(o,0),gtoro:o=>rolltor(o,1),ddoor:o=>panzer(o,'#4d5860','#5d6972','#c8a23a'),wktor:o=>panzer(o,'#5a4a3a','#6d5b46','#b8452f'),
 diff -ruN '--exclude=*.webp' h120/restlicht/js/weitsicht.js n121/restlicht/js/weitsicht.js
 --- h120/restlicht/js/weitsicht.js	1970-01-01 00:00:00.000000000 +0000
-+++ n121/restlicht/js/weitsicht.js	2026-12-31 11:02:22.796969289 +0000
++++ n121/restlicht/js/weitsicht.js	2026-12-31 11:57:32.322285955 +0000
 @@ -0,0 +1,73 @@
 +// Restlicht: Weitsicht zu Fuß. Hinter der echten Welt geht es weiter: Boden, Wälder, Felsen und Häuser bis zum Horizont.
 +// Bäume und Felsen sind dort Bilder der echten Modelle, einmal beim Laden aufgenommen, immer der Kamera zugewandt.
@@ -292,7 +429,7 @@ diff -ruN '--exclude=*.webp' h120/restlicht/js/weitsicht.js n121/restlicht/js/we
 +  vertexShader:`attribute vec4 a;attribute vec3 b;uniform vec3 fP;varying vec2 vu;varying vec3 vt;varying float vf,vh;
 +void main(){vec3 c=position;float d=distance(c.xz,fP.xy);vec2 r=normalize(cameraPosition.xz-c.xz+vec2(.0001));vec3 p=c+vec3(r.y,0.,-r.x)*a.x*a.z*a.w+vec3(0.,a.y*a.z,0.);if(d<fP.z)p.y=-60.;vu=b.xy+vec2(.5+a.x,a.y)*.25*.985+.0018;vt=vec3(b.z);vh=a.y;vec4 w=viewMatrix*vec4(p,1.);vf=-w.z;gl_Position=projectionMatrix*w;}`,
 +  fragmentShader:`uniform sampler2D m;uniform vec3 lh,lb,ls,lr,fc;uniform float f0,f1;varying vec2 vu;varying vec3 vt;varying float vf,vh;
-+void main(){vec4 t=texture2D(m,vu);if(t.a<.3)discard;vec3 c=t.rgb/max(t.a,.3)*vt;c*=mix(lb,lh,.3+.6*vh)+ls*(.2+.28*vh);c=mix(c,fc,smoothstep(f0,f1,vf));gl_FragColor=vec4(c,1.);
++void main(){vec4 t=texture2D(m,vu);float fo=smoothstep(f0,f1,vf);/* ganz im Nebel löst sich das Laub auf, statt grau vor dem Himmel zu stehen */if(t.a<mix(.3,1.01,smoothstep(.9,1.,fo)))discard;vec3 c=t.rgb/max(t.a,.3)*vt;c*=mix(lb,lh,.3+.6*vh)+ls*(.2+.28*vh);c=mix(c,fc,fo);gl_FragColor=vec4(c,1.);
 +#include <tonemapping_fragment>
 +#include <colorspace_fragment>
 +}`})},

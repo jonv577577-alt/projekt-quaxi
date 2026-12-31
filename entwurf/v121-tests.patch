@@ -1,12 +1,12 @@
 diff -ruN '--exclude=*.png' h120/tests/alle.sh n121/tests/alle.sh
 --- h120/tests/alle.sh	2026-12-31 11:45:10.762768026 +0000
-+++ n121/tests/alle.sh	2026-12-31 11:49:16.030533208 +0000
++++ n121/tests/alle.sh	2026-12-31 12:03:28.974635008 +0000
 @@ -7,7 +7,7 @@
  vorrat(){ export -f lauf; export L; printf '%s\n' "$@" | xargs -d '\n' -P3 -I{} bash -c 'lauf {}'; for t in "$@"; do melde "$(echo "$t"|tr ' ' _)"; done; }
  if [ "${2:-a}" = ab ]; then gruppe(){ V+=("$@"); }; V=(); eval "$(sed -n 's/^[ab]) \(.*\);;$/\1/p' alle.sh)"; vorrat "${V[@]}"; exit; fi
  case ${2:-a} in
 -a) gruppe modul modulnetz hausweg kerben lunte teambett bogen2 waffen6 werk forschung motor chat herstellen leiser kartenbild ansehen dranbleiben signal fallen boot bohrer kahn kahn2 stimme hammer still boden mitfahren wunden helfen stand strom technik leben alt schritte feuer2 tour mahnung suess taktik frieden zeitkiste leib verlust; gruppe tsave etagen reparatur; gruppe faellen handschlag techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
-+a) gruppe modul modulnetz hausweg kerben weitsicht nachbarbau blickfrei lunte teambett bogen2 waffen6 werk forschung motor chat herstellen leiser kartenbild ansehen dranbleiben signal fallen boot bohrer kahn kahn2 stimme hammer still boden mitfahren wunden helfen stand strom technik leben alt schritte feuer2 tour mahnung suess taktik frieden zeitkiste leib verlust; gruppe tsave etagen reparatur; gruppe faellen handschlag techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
++a) gruppe modul modulnetz hausweg kerben weitsicht nachbarbau blickfrei vorschau lunte teambett bogen2 waffen6 werk forschung motor chat herstellen leiser kartenbild ansehen dranbleiben signal fallen boot bohrer kahn kahn2 stimme hammer still boden mitfahren wunden helfen stand strom technik leben alt schritte feuer2 tour mahnung suess taktik frieden zeitkiste leib verlust; gruppe tsave etagen reparatur; gruppe faellen handschlag techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
  b) gruppe baufach "bauraus 0 6" "bauraus 6 12" "bauraus 12 18" "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" zuzweit heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke einsturz start echt loch greifen umbau sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung physik vorhang rohstoffe mitspieler begegnung dauer presse ziele fern technikraum "mitlang 42 9592";;
  c1) gruppe endg finger schwung knoepfe knopfplatz jagd; gruppe ego; gruppe sim3 ev tboss tperf;;
  c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
@@ -43,6 +43,17 @@ diff -ruN '--exclude=*.png' h120/tests/leiser.js n121/tests/leiser.js
  ok('Hütte, Schrank, Techtree vor der Nacht',r.folge.every((x,i)=>x>=0&&(!i||x>r.folge[i-1])),r.folge.join());ok('kein Ziel verloren oder doppelt',r.voll[0]===r.voll[1]+1&&r.voll[2]===r.voll[0]&&r.voll[3],r.voll.join());ok('alte Stände behalten alles',!r.weg.length,r.weg.join());ok('mitten im alten Stand: Hütte ist dran',/Hütte/.test(r.jetzt),r.jetzt);
  ok('höchstens vier Infizierte je Nacht',r.nacht<=5,r.nacht);ok('Durst erst nach gut 15 Minuten',r.durst>15&&r.durst<30,r.durst.toFixed(1));
  console.log(F?'FEHLER '+F:'ALLES OK');await b.close();s.close();process.exit(F?1:0)})().catch(e=>{console.log('FEHLER',e.message.slice(0,500));process.exit(1)});
+diff -ruN '--exclude=*.png' h120/tests/modulnetz.js n121/tests/modulnetz.js
+--- h120/tests/modulnetz.js	2026-12-31 11:45:10.755469242 +0000
++++ n121/tests/modulnetz.js	2026-12-31 11:57:37.592756276 +0000
+@@ -22,6 +22,6 @@
+  await A.evaluate(()=>{MOD.ausbau;P.inv.fill(null);['holz','stein','metall','hqm'].forEach((k,n)=>{P.inv[n+6]={i:k,q:999}});const k=Object.keys(S.over.mw)[0];MOD.ausbau({f:0,a:'w',i:+k},2)});await vergleich('Ausbau vom Gastgeber kommt an');
+  await B.evaluate(()=>{const k=Object.keys(S.over.mw)[1];MOD.ausbau({f:0,a:'w',i:+k},3)});await vergleich('Ausbau vom Gast kommt an');
+  await B.evaluate(()=>{for(const k of Object.keys(S.over.mw).slice(0,2))MOD.weg(0,'w',+k);MOD.pruefe()});await vergleich('Abriss vom Gast kommt an');
+- await A.evaluate(()=>{const k=+Object.keys(S.over.mw)[0];onZ(S.over,()=>weg(k+(S.over.mw[k].q?S.over.w:1)));MOD.pflege();MOD.pruefe()});await vergleich('Einsturz beim Gastgeber kommt an');const l=await A.evaluate(()=>[Object.keys(S.over.mw||{}).length,Object.keys((S.ups[0]||{}).mb||{}).length]);ok('Ohne Wände keine Decke',!l[0]&&!l[1],JSON.stringify(l));
++ await A.evaluate(()=>{const k=+Object.keys(S.over.mw).find(k=>!S.over.mw[k].n);onZ(S.over,()=>weg(k+(S.over.mw[k].q?S.over.w:1)));MOD.pflege();MOD.pruefe()});await vergleich('Einsturz beim Gastgeber kommt an');const l=await A.evaluate(()=>[Object.values(S.over.mw||{}).filter(w=>!w.n).length,Object.keys((S.ups[0]||{}).mb||{}).length]);ok('Ohne Wände keine Decke',!l[0]&&!l[1],JSON.stringify(l));
+ }
+ ok('keine Fehler',!er.length,er.join(' | ').slice(0,900));console.log(bad?bad+' BAD':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
 diff -ruN '--exclude=*.png' h120/tests/nachbarbau.js n121/tests/nachbarbau.js
 --- h120/tests/nachbarbau.js	1970-01-01 00:00:00.000000000 +0000
 +++ n121/tests/nachbarbau.js	2026-12-31 11:08:10.595069488 +0000
@@ -69,6 +80,48 @@ diff -ruN '--exclude=*.png' h120/tests/nachbarbau.js n121/tests/nachbarbau.js
 + REN.draw=d0;return o}).catch(e=>[['Ablauf',false,String(e.stack||e).slice(0,700)]]);for(const r of R)ok(...r);
 +if(process.env.BILD)for(const st of(process.env.ST||'1,2,3,4,5').split(',')){await p.evaluate(st=>{const m=S.ms.l.filter(m=>m.k===m.id)[1];if(m.b)MS.ab(m);m.p=+st+.2;for(const q of MS.bande(m))q.st=+st;m.bf=st==='3'?.75:1;let n=0;S.t=2.45;while(!m.b&&n++<30){P.x=(m.x+40)*T;P.y=m.y*T;MS.bau(m)}const b=m.b;P.x=(b.x+b.g+3)*T;P.y=(b.y+b.g+5)*T;unstick(P,4);EGO.yaw=Math.atan2(b.y-P.y/T,b.x-P.x/T);EGO.nick=0;EGO.neu=1;E.length=0;MS.takt=()=>{};paused=false},st);await p.waitForTimeout(9000);await p.screenshot({path:(process.env.OUT||'')+'nb'+st+'.png'})}
 +console.log(F?'FEHLER '+F:'ALLES OK');await b.close();s.close();process.exit(F?1:0)})()
+diff -ruN '--exclude=*.png' h120/tests/treppe.js n121/tests/treppe.js
+--- h120/tests/treppe.js	2026-12-31 11:45:10.758377108 +0000
++++ n121/tests/treppe.js	2026-12-31 12:13:07.369476052 +0000
+@@ -19,7 +19,7 @@
+  // Zwei Stockwerke
+  haus(0);{const s2=idx(CX,CY-2);S.ups[0].o[s2]=0;Z=S.ups[0];setObj(s2,'stair');landung(1,s2);for(let b=-3;b<4;b++)for(let a=-3;a<4;a++)S.ups[1].g[idx(CX+a,CY+b)]=G.WOOD;S.fz=2;Z=S.ups[1];P.x=(CX+2)*T+8;P.y=CY*T+8;P.hp=100;steh();lauf(110,0);t('zwei Stockwerke tun weh',S.fz===0&&P.hp<95&&P.hp>50,[S.fz,P.hp])}
+  // Unten hält die Wand, oben auf der Krone nicht
+- haus(0);P.x=(CX+1)*T+8;P.y=CY*T+8;steh();lauf(60,0);t('Wand hält',P.x<(CX+3)*T&&S.fz===0);paused=false;hopp();let k=0;lauf(40,null,0,()=>k=Math.max(k,hoeheP()));t('Decke bremst den Sprung',k<.62,+k.toFixed(2));
++ haus(0);P.x=(CX+1)*T+8;P.y=CY*T+8;steh();lauf(60,0);t('Wand hält',P.x<(CX+3)*T&&S.fz===0);paused=false;hopp();let k=0;lauf(40,null,0,()=>k=Math.max(k,hoeheP()));t('Decke bremst den Sprung',k<=EH-1.73,+k.toFixed(2));
+  // Stapel: Ab Kiste
+  // Rennen
+  feld();const weit=(v,y)=>{P.x=CX*T+8-80;P.y=CY*T+8;SPR.re=0;SPR.vx=SPR.vy=0;lauf(30,0,v);const x=P.x;lauf(60,0,v);return Math.abs(P.x-x)/T};const g=weit(.8),r=weit(1);P.x=CX*T;const zu=weit(-1);t('Rennen schneller als Gehen, rückwärts am langsamsten',r>g*1.3&&zu<r*.8,[g,r,zu].map(v=>+v.toFixed(2)));
+diff -ruN '--exclude=*.png' h120/tests/treppen.js n121/tests/treppen.js
+--- h120/tests/treppen.js	2026-12-31 11:45:10.758392667 +0000
++++ n121/tests/treppen.js	2026-12-31 12:13:07.369981153 +0000
+@@ -5,7 +5,7 @@
+  window.lauf=(n,yaw,vor=1,f)=>{if(yaw!=null)EGO.yaw=yaw;paused=false;EGO.sy=-vor;for(let i=0;i<n;i++){P.food=P.water=90;update(1/60);f&&f(i)}EGO.sy=0;paused=true};window.steh=()=>{SPR.vx=SPR.vy=0;lauf(20,null,0)};
+  window.haus=(d,k)=>{feld();const st=idx(CX,CY);for(let b=-3;b<4;b++)for(let a=-3;a<4;a++)if(Math.max(Math.abs(a),Math.abs(b))===3)setObj(idx(CX+a,CY+b),'wall1');setObj(st,'stair');Z.tr={[st]:d};Z.ts={[st]:k};landung(0,st);for(let b=-3;b<4;b++)for(let a=-3;a<4;a++)S.ups[0].g[idx(CX+a,CY+b)]=G.WOOD;Z.live=buildLights();return st};
+  for(const id in TRF){const F=TRF[id];for(let d=0;d<4;d++){haus(d,F.k);const[dx,dy]=TRI[d],yaw=Math.atan2(dy,dx);P.x=CX*T+8-dx*22;P.y=CY*T+8-dy*22;steh();let la=null,sp=0,n=0;lauf(170,yaw,1,i=>{const A=hoeheP();if(la!=null)sp=Math.max(sp,Math.abs(A-la));la=A;if(A>EH-.02&&!n)n=i;if(n&&i>n+6)EGO.sy=0});const q=TRI[(d+F.aus)&3],ox=P.x/T-CX-.5,oy=P.y/T-CY-.5;
+-   t(id+' '+d+': nur vorwärts, oben',S.fz===1&&Math.abs(SPR.h)<.01&&n>0,[S.fz,+SPR.h.toFixed(2),ox.toFixed(1),oy.toFixed(1),n]);t('  richtiger Ausstieg, ohne Sprung',ox*q[0]+oy*q[1]>.35&&sp<.25,+sp.toFixed(2));const hy=EGO.yaw;t('  Blick zeigt hinaus',Math.cos(hy-Math.atan2(q[1],q[0]))>.85,+(hy*57.3).toFixed(0));
++   t(id+' '+d+': nur vorwärts, oben',S.fz===1&&Math.abs(SPR.h)<.01&&n>0,[S.fz,+SPR.h.toFixed(2),ox.toFixed(1),oy.toFixed(1),n]);t('  richtiger Ausstieg, ohne Sprung',ox*q[0]+oy*q[1]>.35&&sp<EH*.13,+sp.toFixed(2));const hy=EGO.yaw;t('  Blick zeigt hinaus',Math.cos(hy-Math.atan2(q[1],q[0]))>.85,+(hy*57.3).toFixed(0));
+    // hinunter: umdrehen und wieder nur vorwärts
+    P.x=(CX+.5)*T+q[0]*20;P.y=(CY+.5)*T+q[1]*20;steh();lauf(170,Math.atan2(-q[1],-q[0]),1,()=>{if(hoeheP()<.02&&!((P.x>>4)===CX&&(P.y>>4)===CY))EGO.sy=0});const ux=P.x/T-CX-.5,uy=P.y/T-CY-.5;t('  und hinunter zum Eingang',S.fz===0&&Math.abs(SPR.h)<.01&&P.hp===100&&-(ux*dx+uy*dy)>.4,[S.fz,+SPR.h.toFixed(2),ux.toFixed(1),uy.toFixed(1)])}
+   // Rückwärts hinauf geht auch, stehen bleiben rutscht nicht
+diff -ruN '--exclude=*.png' h120/tests/vorschau.js n121/tests/vorschau.js
+--- h120/tests/vorschau.js	1970-01-01 00:00:00.000000000 +0000
++++ n121/tests/vorschau.js	2026-12-31 12:03:28.970106623 +0000
+@@ -0,0 +1,14 @@
++// Vorschau beim Bauen: dieselbe Größe wie das fertige Teil, rot schwebend ohne Fundament, und kein Weg mehr zu den alten schmalen Einzelteilen
++process.env.EGO='1';process.env.QUER='1';const PO=9975;const{chromium,devices}=require('playwright'),srv=require('./srv');(async()=>{let bad=0;const ok=(n,v,z='')=>{if(!v)bad++;console.log(v?'ok  ':'BAD ',n,z)};const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1,serviceWorkers:'block'}),p=await c.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));
++await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.evaluate(()=>{startNew();$('vor').hidden=true;S.bew=1;S.t=1.42;S.q=30;S.an={s:9};spawner=()=>{};EGO.r&&(EGO.r.render=()=>{})});await p.waitForFunction(()=>EGO.on&&!document.body.classList.contains('laden'),null,{timeout:60000});
++await p.evaluate(()=>{paused=true;E.length=0;P.inv.fill(null);for(const k of['holz','stein','metall'])add(k,400);const X=tx(P.x),Y=tx(P.y),W=S.over.w;for(let y=-14;y<15;y++)for(let x=-14;x<15;x++){const i=idx(X+x,Y+y);if(S.over.o[i])setObj(i,0);S.over.g[i]=G.GRASS}EGO.yaw=0;
++ window.maß=q=>{const G1=EGO.mg&&EGO.mg[q];if(!G1||!G1.visible)return null;let a=1e9,b=-1e9,h=-1e9;for(const e of G1.f){const v=e.geometry.attributes.position.array;for(let i=0;i<v.length;i+=3){a=Math.min(a,v[i]);b=Math.max(b,v[i]);h=Math.max(h,v[i+1])}}return{breit:+(b-a).toFixed(2),hoch:+h.toFixed(2),x:G1.position.x,z:G1.position.z,rot:G1.f[0].material.uniforms.c.value.r>.6}};
++ window.zeig=(k,n)=>{EGO.nick=n;UI.startBuild(k);MOD.zt=0;REN.draw(.016)}});
++let r=await p.evaluate(()=>{zeig('m_wand',-.05);const m=maß('ww');return{...m,weg:m&&hyp(m.x-P.x/T,m.z-P.y/T)}});ok('Ohne Fundament schwebt die Wand rot vor mir',r.breit>3.7&&r.rot&&r.weg>2.5&&r.weg<4.5,JSON.stringify(r));
++r=await p.evaluate(()=>{zeig('m_fund',-.5);const m=maß('b');EGO.setz();return{...m,n:Object.values(S.over.mb).filter(q=>!q.n).length}});ok('Fundament: vier Felder breit, blau, lässt sich setzen',r.breit>=4&&!r.rot&&r.n===1,JSON.stringify(r));
++r=await p.evaluate(()=>{zeig('m_wand',-.05);const m=maß('ww');EGO.setz();const k=+Object.keys(S.over.mw).find(k=>!S.over.mw[k].n),w=S.over.w,q=MB.wand(0,'w').fertig().attributes.position.array;let a=1e9,b=-1e9,h=0;for(let i=0;i<q.length;i+=3){a=Math.min(a,q[i]);b=Math.max(b,q[i]);h=Math.max(h,q[i+1])}return{...m,echt:[+(b-a).toFixed(2),+h.toFixed(2)],da:Math.abs(k%w+.5-m.x)+Math.abs((k/w|0)+.5-m.z)}});ok('Wand: Vorschau und Wand sind gleich groß und am selben Platz',r.breit===r.echt[0]&&r.hoch===r.echt[1]&&r.breit>3.7&&r.da<.01&&!r.rot,JSON.stringify(r));
++for(const[k,q]of[['m_tuer','wt'],['m_fens','wf'],['m_halb','wh'],['m_trep','x'],['m_deck','d'],['m_dach','r']]){r=await p.evaluate(([k,q])=>{EGO.yaw=k==='m_trep'||k==='m_deck'||k==='m_dach'?0:.6;zeig(k,k==='m_deck'||k==='m_dach'?.35:-.1);const m=maß(q);return m},[k,q]);ok(k+' zeigt sich',r&&r.breit>2.7,JSON.stringify(r))}
++r=await p.evaluate(()=>{UI.endBuild();UI.open('bag');UI.act('tab:build');return[build&&build.id,UI.p]});ok('Reiter „Bauen“ gibt den Bauplan in die Hand',r[0]&&/^m_/.test(r[0])&&!r[1],JSON.stringify(r));
++r=await p.evaluate(()=>['wall1','rahmen','fenster','stair','floor','decke','dachs','halbw'].map(k=>{UI.act('build:'+k);return build&&build.id}));ok('Alte Einzelteile werden zu großen',r.every(k=>/^m_/.test(k||'')),r.join(' '));
++r=await p.evaluate(()=>{UI.act('build:chest');const a=build.id;UI.endBuild();REN.draw(.016);return[a,Object.values(EGO.mg).some(g=>g.visible)]});ok('Möbel bleiben Möbel, Vorschau geht weg',r[0]==='chest'&&!r[1],JSON.stringify(r));
++ok('Keine Fehler',!er.length,er.slice(0,3).join(' | '));console.log(bad?'FEHLER '+bad:'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
 diff -ruN '--exclude=*.png' h120/tests/weitsicht.js n121/tests/weitsicht.js
 --- h120/tests/weitsicht.js	1970-01-01 00:00:00.000000000 +0000
 +++ n121/tests/weitsicht.js	2026-12-31 11:02:30.760931506 +0000
