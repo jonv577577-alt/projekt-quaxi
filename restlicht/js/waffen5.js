@@ -43,5 +43,5 @@ function schaftNetz(N,L,m,F,o={}){const n=o.n||22,e=2/(o.e||2.4),s=o.s||4,ay=o.a
  // Vorderschaft: gerilltes Holz, läuft beim Durchladen auf dem Röhrenmagazin zurück
  WAF.M['donner.schl']=({umr,N})=>{const L=[[-.252,.0315,.0165,.0185],[-.257,.0305,.0205,.0225]];for(let i=0;i<9;i++){const z=-.266-i*.0125;L.push([z,.0295,.0235,.0252],[z-.0085,.0295,.0235,.0252],[z-.0098,.0298,.0216,.0232],[z-.0112,.0298,.0216,.0232])}L.push([-.386,.0305,.0215,.0232],[-.394,.032,.0165,.018]);schaftNetz(N,L,0,HO,{hart:1,e:2.8});
   for(const s of[-1,1])umr([[-.15,.036],[-.262,.036],[-.262,.029],[-.15,.029]],s>0?.0132:-.0158,s>0?.0158:-.0132,2,'#8a8882',.0006)};
- Object.assign(SCHW.donner,{m:[0,.062,-.585],s:.0865,v:.1});Object.assign(GRIFFE.donner,{r:[0,-.006,.06,-.75,.94],l:[0,.014,-.32,'v',1.08]});
+ Object.assign(SCHW.donner,{m:[0,.062,-.585],s:.096,v:.1});Object.assign(GRIFFE.donner,{r:[0,-.006,.06,-.38,.94],l:[0,.014,-.32,'v',1.08]});
 }

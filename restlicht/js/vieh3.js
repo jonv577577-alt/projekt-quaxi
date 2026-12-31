@@ -4,7 +4,7 @@
 const V3ART=['pferd','hirsch','wolf','hund','keiler','baer','hase'];
 // st Schrittlänge je Gangart in Beinlängen, he Hub, gr Grasen [Hals, Hals oben, Kopf, Rumpf], rb halbe Breite im Liegen, fell [Korn, Kontrast, Glanz]
 const V3M={pferd:{st:[1.5,2.4,3.9],he:.13,gr:[1.16,.82,-1.3,.035],rb:.27,fell:[2.6,.55,.55]},hirsch:{st:[1.5,2.5,4.4],he:.13,gr:[1.24,.9,-1.4,.04],rb:.15,fell:[3.2,.8,.2]},wolf:{st:[1.6,2.5,4.4],he:.14,gr:[.7,.5,-.6,.05],rb:.12,fell:[3.4,1.1,.14]},hund:{st:[1.6,2.5,4.4],he:.14,gr:[.7,.5,-.6,.05],rb:.10,fell:[4.6,.7,.3]},keiler:{st:[1.5,2.4,3.8],he:.16,gr:[.45,.25,-.1,.06],rb:.16,fell:[2.6,1.25,.12]},baer:{st:[1.6,2.4,3.8],he:.15,gr:[.6,.4,-.5,.05],rb:.30,fell:[1.9,1.1,.14]},hase:{st:[4.2,6,9],he:.5,gr:[.35,.3,-.3,.04],rb:.055,hop:1,fell:[9,.9,.1]}};
-const V3G=[[0,.25,.5,.75],[0,.5,.5,1],[0,.55,.12,.7]],V3H=[[0,.45,.04,.52],[0,.45,.04,.52],[0,.5,.04,.57]],V3ST=[.62,.45,.3];
+const V3G=[[0,.25,.5,.75],[0,.5,.5,1],[0,.55,.12,.7]],V3H=[[.18,.40,.20,.46],[.18,.40,.20,.46],[.17,.42,.19,.47]],V3ST=[.62,.45,.3];
 const V3=dreiDa()?{e:new THREE.Euler(0,0,0,'YXZ'),q:new THREE.Quaternion(),v:new THREE.Vector3(),m:new THREE.Matrix4(),n:new THREE.Matrix4(),eins:new THREE.Vector3(1,1,1)}:null;
 const VIEH3={S:{},fehl:{},P:new Map(),Z:new WeakMap(),
  hat(k){const v=VK(k);return!!V3&&V3ART.includes(this.von(v))&&!this.fehl[this.von(v)]},von:v=>v==='eiswolf'?'wolf':v==='whirsch'?'hirsch':v,
@@ -48,13 +48,13 @@ diffuseColor.rgb*=K*ti*mix(.42,1.,ao);}`)
    const L=1-Math.exp(-dt*7),D=(a,b)=>((b-a+Math.PI*3)%TAU+TAU)%TAU-Math.PI;
    if(dt>0){Q.v+=((q?0:w/dt)-Q.v)*L;if(!o.fest&&!q){let zi=ga;if(w/dt>.35)zi=Math.atan2(dx,dz);else if(!(o.wu>0)&&Math.abs(D(Q.ga,ga))<1.3)zi=Q.ga;const d=D(Q.ga,zi),dr=clamp(d,-dt*(3+Q.v),dt*(3+Q.v))*Math.min(1,dt*9/Math.max(.001,dt*9))*Math.min(1,.25+Math.abs(d));Q.ga+=dr;Q.kd+=(clamp(d*.7,-.6,.6)-Q.kd)*L}else if(o.fest){Q.kd+=(clamp(D(Q.ga,ga)/Math.max(dt,.01)*.08,-.35,.35)-Q.kd)*L;Q.ga=ga}
      const n=Math.sqrt(9.8*H),r=Q.v/n,zg=r<.55?0:r<1.15?1:2;Q.g+=(zg-Q.g)*(1-Math.exp(-dt*5));Q.l+=((Q.v>.12?1:0)-Q.l)*(1-Math.exp(-dt*9));Q.fr+=((o.frisst&&!q?1:0)-Q.fr)*(1-Math.exp(-dt*2.6));Q.wu+=((o.wu>0?1:0)-Q.wu)*(1-Math.exp(-dt*14))}
-   const ge=Q.g,g0=Math.min(1,ge|0),gf=ge-g0,mi=A=>lerp(A[g0],A[g0+1],gf),GA=M.hop?V3H:V3G,sl=mi(M.st)*H,ste=mi(V3ST);if(!q)Q.ph=(Q.ph+Math.min(w,1)/sl)%1;
+   const ge=Q.g,g0=Math.min(1,ge|0),gf=ge-g0,mi=A=>lerp(A[g0],A[g0+1],gf),GA=M.hop?V3H:V3G,sl=mi(M.st)*H,ste=M.hop?Math.min(.28,.88*H/sl):mi(V3ST);if(!q)Q.ph=(Q.ph+Math.min(w,1)/sl)%1;
    const p=this.neu(k,v,(o.sattel?'sattel,zaum':o.weste?(o.band?'band,weste':'weste'):o.band?'band':'')),K=p.L[p.n-1],R=K.R,X=K.X,t=REN.t+Q.sd,d=hyp(x-P.x/T,z-P.y/T),l=Q.l,A=Q.ph*TAU;
    K.m.visible=true;K.m.geometry=p.g[d>(REN.spar?8:14)?1:0];K.m.castShadow=d<(REN.spar?10:20);K.ti.set(...(o.c||[1,1,1]));const hp=q?.25:this.leben(e);K.wd=hp<.97?clamp((1-hp)*1.15,.15,1):0;
    if(!K.W)K.W=K.B.map(()=>new THREE.Matrix4());
    // Körper: Auf und Ab, Nicken im Galopp, Atem
    const gal=clamp(ge-1,0,1)*l,fr=Q.fr*(1-l),wu=Q.wu,at=Math.sin(t*(1.5+Q.v*.4)+1),ein=clamp(q*1.35,0,1),to=ein*ein*(3-2*ein),hink=hp<.55&&!q?l*.5:0;
-   const by=-H*(.004+.024*l+.05*wu+.012*hink*(1+Math.sin(A*2)))+(M.hop?Math.abs(Math.sin(A/2*1))*H*.9*l:Math.sin(A*2+.8)*H*.018*l*(1-gal)+Math.sin(A+1.1)*H*.07*gal)+(l<.2?at*H*.002:0),bp=(M.hop?Math.sin(A)*.22*l:Math.sin(A+2.3)*.085*gal)+fr*M.gr[3]+wu*.05,bk=(M.hop?-Math.sin(A+.8)*.35*l:-Math.sin(A+1.6)*.13*gal);
+   /* Hase: Hinterläufe stoßen ab, Flug, Vorderpfoten landen, Hinterläufe setzen davor auf */const hu0=M.hop?clamp((Q.ph-.1)/.52,0,1):0,hB=4*hu0*(1-hu0);const by=-H*(.004+.024*l+.05*wu+.012*hink*(1+Math.sin(A*2)))+(M.hop?hB*H*(.34+.2*ge)*l:Math.sin(A*2+.8)*H*.018*l*(1-gal)+Math.sin(A+1.1)*H*.07*gal)+(l<.2?at*H*.002:0),bp=(M.hop?-Math.sin((Q.ph-.12)*TAU)*.2*l:Math.sin(A+2.3)*.085*gal)+fr*M.gr[3]+wu*.05,bk=(M.hop?(.5-hB)*.42*l:-Math.sin(A+1.6)*.13*gal);
    const V=V3.v,W=K.W,setz=(i,ax,ay=0,az=0)=>{V3.e.set(ax,ay,az);R[i].setFromEuler(V3.e)};
    // Wurzel in der Welt; beim Sterben knickt es ein und rollt auf die Seite
    const wu0=V3.m;V3.e.set(0,o.fest?ga:Q.ga,0);V3.q.setFromEuler(V3.e);wu0.compose(V.set(x,y,z),V3.q,V3.eins);const hc=H*1.02,roll=to*to*1.53*(o.wund?.72:1),se=Q.sd%2<1?1:-1;if(q>0){wu0.multiply(V3.n.makeTranslation(0,lerp(hc,M.rb,to)*1,0));wu0.multiply(V3.n.makeRotationZ(roll*se));wu0.multiply(V3.n.makeTranslation(0,-hc,0))}
@@ -66,7 +66,7 @@ diffuseColor.rgb*=K*ti*mix(.42,1.,ao);}`)
    const we=Math.sin(t*1.9)*Math.max(0,Math.sin(t*.41))*.45;kett(5,v==='hund'?-.1-.1*l:-gal*.75+Math.sin(A*2)*.06*l+to*.1,we*.5+(v==='hund'?Math.sin(t*9)*.35*(o.froh?1:.25):0),0);kett(6,-gal*.45+Math.sin(A*2-.8)*.10*l,we+(v==='hund'?Math.sin(t*9-.6)*.3*(o.froh?1:.25):0),0);
    // Beine: Lage des Hufs aus dem Schritt, Knie und Sprunggelenk ergeben sich
    const el=W;for(let b=0;b<4;b++){const vo=b&1?1:0,ri=b>1,i0=7+(ri?8:0)+(vo?0:4),gp=mi(GA.map(G=>G[b])),ph=((Q.ph+gp)%1+1)%1,a=sl*ste/2,O=J[i0],Uj=J[i0+1],Mj=J[i0+2],Fj=J[i0+3];let zo,hu=0,fu=0;if(ph<ste){zo=a*(1-2*ph/ste);fu=ph/ste>.75?(ph/ste-.75)*1.6:0}else{const u=(ph-ste)/(1-ste);zo=-a*Math.cos(Math.PI*u);hu=Math.sin(Math.PI*u)*H*M.he*(1+.5*ge)*(vo?1:.85);fu=Math.sin(Math.PI*Math.min(1,u*1.25))*(.9+.25*ge)*(u<.8?1:.3)}
-     zo=clamp(zo,-H*.52,H*.52)*l;hu*=l;fu*=l*(v==='pferd'||v==='hirsch'||v==='keiler'?1:.5);zo+=H*(vo?.10*wu:-.06*wu)+(l<.3&&!vo&&ri===Math.sin(t*.11)>0?-H*.03:0);if(M.hop){hu+=Math.max(0,by)*.9;zo*=.8}
+     zo=clamp(zo,-H*.52,H*.52)*l;hu*=l;fu*=l*(v==='pferd'||v==='hirsch'||v==='keiler'?1:.5);zo+=H*(vo?.10*wu:-.06*wu)+(l<.3&&!vo&&ri===Math.sin(t*.11)>0?-H*.03:0);if(M.hop)hu+=Math.max(0,by)*.9;
      if(to){const s1=ri?1:-1;zo=lerp(zo,H*(vo?.20:-.20)+s1*H*.07,to);hu=lerp(hu,H*(vo?.24:.13)+s1*H*.05,to);fu=lerp(fu,vo?.9:.5,to)}
      const pa=W[k0.e[i0]].elements,hp0=J[k0.e[i0]],rx=O[0]-hp0[0],ry=O[1]-hp0[1],rz=O[2]-hp0[2],Oy=pa[1]*rx+pa[5]*ry+pa[9]*rz+pa[13],Oz=pa[2]*rx+pa[6]*ry+pa[10]*rz+pa[14],Ox=pa[0]*rx+pa[4]*ry+pa[8]*rz+pa[12];
      const pr=vo?bp+bk:bp,ao=pr*.6-zo/H*(vo?.42:.5)-(vo?hu/H*.5:hu/H*.35),dr=(y,z,c,s1)=>[y*c-z*s1,y*s1+z*c],co=Math.cos(ao),si=Math.sin(ao),u=dr(Uj[1]-O[1],Uj[2]-O[2],co,si),Uy=Oy+u[0],Uz=Oz+u[1],ty=Fj[1]+hu,tz1=Fj[2]+zo,l1=hyp(Mj[1]-Uj[1],Mj[2]-Uj[2]),l2=hyp(Fj[1]-Mj[1],Fj[2]-Mj[2]);let ey=ty-Uy,ez=tz1-Uz,le=hyp(ey,ez)||1;const uy=ey/le,uz=ez/le;le=clamp(le,Math.abs(l1-l2)+.01,(l1+l2)*.9995);
