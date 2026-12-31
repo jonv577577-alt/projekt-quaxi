@@ -1,6 +1,6 @@
 diff -ruN '--exclude=*.webp' n115/restlicht/index.html n117/restlicht/index.html
 --- n115/restlicht/index.html	2026-12-31 03:16:07.099241314 +0000
-+++ n117/restlicht/index.html	2026-12-31 04:42:59.322226083 +0000
++++ n117/restlicht/index.html	2026-12-31 04:58:05.278233512 +0000
 @@ -1,10 +1,10 @@
  <!DOCTYPE html>
 -<html lang="de" data-v="115"><head><meta charset="utf-8">
@@ -55,7 +55,7 @@ diff -ruN '--exclude=*.webp' n115/restlicht/index.html n117/restlicht/index.html
 +<script src="js/treppen.js?v=117"></script><script src="js/decke.js?v=117"></script><script src="js/einsturz.js?v=117"></script><script src="js/ziehen.js?v=117"></script><script src="js/waffen4.js?v=117"></script><script src="js/waffen5.js?v=117"></script><script src="js/material.js?v=117"></script><script src="js/bodenstaendig.js?v=117"></script><script src="js/greifen.js?v=117"></script><script src="js/essen.js?v=117"></script><script src="js/kleider3.js?v=117"></script><script src="js/physik.js?v=117"></script><script src="js/vorhang.js?v=117"></script><script src="js/rohstoffe.js?v=117"></script><script src="js/mitspieler.js?v=117"></script><script src="js/begegnung.js?v=117"></script><script src="js/presse.js?v=117"></script><script src="js/ziele.js?v=117"></script><script src="js/fern.js?v=117"></script><script src="js/technikraum.js?v=117"></script><script src="js/jagd.js?v=117"></script><script src="js/leiste.js?v=117"></script><script src="js/knopfplatz.js?v=117"></script><script src="js/ruhe.js?v=117"></script><script src="js/schritte.js?v=117"></script><script src="js/vorlad.js?v=117"></script><script src="js/tour.js?v=117"></script><script src="js/suess.js?v=117"></script><script src="js/mahnung.js?v=117"></script><script src="js/taktik.js?v=117"></script>
 +<script src="js/frieden.js?v=117"></script><script src="js/wege.js?v=117"></script><script src="js/zeitkiste.js?v=117"></script><script src="js/bogen2.js?v=117"></script><script src="js/still.js?v=117"></script><script src="js/stand.js?v=117"></script><script src="js/spur.js?v=117"></script><script src="js/boden.js?v=117"></script><script src="js/team.js?v=117"></script><script src="js/duell.js?v=117"></script><script src="js/gast.js?v=117"></script><script src="js/baufach.js?v=117"></script>
 +<script src="js/leib.js?v=117"></script><script src="js/mitfahren.js?v=117"></script><script src="js/vieh3.js?v=117"></script><script src="js/wunden.js?v=117"></script><script src="js/helfen.js?v=117"></script><script src="js/waffen6.js?v=117"></script><script src="js/forschung.js?v=117"></script><script src="js/motor.js?v=117"></script><script src="js/werk.js?v=117"></script><script src="js/chat.js?v=117"></script><script src="js/herstellen.js?v=117"></script><script src="js/leiser.js?v=117"></script><script src="js/kartenbild.js?v=117"></script><script src="js/dranbleiben.js?v=117"></script><script src="js/signal.js?v=117"></script><script src="js/fallen.js?v=117"></script><script src="js/boot.js?v=117"></script><script src="js/bohrer.js?v=117"></script>
-+<script src="js/kahn.js?v=117"></script><script src="js/web.js?v=117"></script>
++<script src="js/kahn.js?v=117"></script><script src="js/stimme.js?v=117"></script><script src="js/web.js?v=117"></script>
  </body></html>
 diff -ruN '--exclude=*.webp' n115/restlicht/js/auto.js n117/restlicht/js/auto.js
 --- n115/restlicht/js/auto.js	2026-12-31 01:36:24.415253757 +0000
@@ -300,7 +300,7 @@ diff -ruN '--exclude=*.webp' n115/restlicht/js/hilfe.js n117/restlicht/js/hilfe.
  for(const k of['mil','lager','bunker','air','heli','fund','labor','waffk'])for(const e of LOOT[k][2])if(e[0]==='kugel'){e[1]=Math.ceil(e[1]*.45);e[2]=Math.ceil(e[2]*.5);e[3]*=.8}
 diff -ruN '--exclude=*.webp' n115/restlicht/js/kahn.js n117/restlicht/js/kahn.js
 --- n115/restlicht/js/kahn.js	1970-01-01 00:00:00.000000000 +0000
-+++ n117/restlicht/js/kahn.js	2026-12-31 04:48:45.076425540 +0000
++++ n117/restlicht/js/kahn.js	2026-12-31 04:51:53.463067707 +0000
 @@ -0,0 +1,84 @@
 +// Restlicht: Ein Frachtkahn ankert für eine Weile vor der Küste. Wer mit Boot, Floß oder Hubschrauber hinkommt, findet Fracht und Bewaffnete.
 +// S.kahn={x,y Mitte,q quer 0|1,t Tag der Ankunft,f Felder,w:[[Art,u,v]] lebende Wachen,ab legt gleich ab}. S.kaN = frühester Tag für den nächsten.
@@ -334,7 +334,7 @@ diff -ruN '--exclude=*.webp' n115/restlicht/js/kahn.js n117/restlicht/js/kahn.js
 + melde(){if(NET.n&&NET.rolle==='host')NET.an({a:'ka',k:S.kahn?{...S.kahn,f:0}:0})},
 + tot(u,v){const k=S.kahn;if(!k||!k.w)return;k.w=k.w.filter(w=>w[1]!==u||w[2]!==v)},
 + // Liegt ein Rucksack von jemandem an Deck, wartet der Kahn noch bis zu einem Tag
-+ fremd(k){return S.t<k.t+1.6&&k.f.some(i=>{const o=O[S.over.o[i]];return o&&o.box==='grave'})},
++ fremd(k){const l=[S.heli];if(NET.n)for(const s of NET.sp.values())l.push(s.heli);/* Ein Hubschrauber an Deck hält ihn fest */if(l.some(h=>h&&this.auf(h.x>>4,h.y>>4)))return true;return S.t<k.t+1.6&&k.f.some(i=>{const o=O[S.over.o[i]];return o&&o.box==='grave'})},
 + takt(dt){if(!S||!P||S.in||S.wo||S.tp||P!==S.p)return;const k=S.kahn;
 +   if(k&&(this.p-=dt)<=0){this.p=.8;/* Kamen zwei gleichzeitig an, behält der mit der kleineren Nummer seine Wachen */if(NET.n&&E.some(e=>e.kh)&&E.some(e=>e.gh&&e.gh<NET.id&&e.hp>0&&!e.sp&&e.m.mensch&&this.auf(e.x>>4,e.y>>4)))for(const e of E)if(e.kh)e.gone=1;if(this.meins(k))for(const w of k.w){const[x,y]=this.feld(k,w[1],w[2]),e=spawn(w[0],x*T+8,y*T+8);e.kh=w;e.wache=1;e.lo=1}
 +     if(S.gast)return;const d=this.nah(k);if(S.t>k.t+this.DAU&&!this.fremd(k)){if(!k.ab){k.ab=1;SND.fx('horn');UI.toast('Der Frachtkahn macht sich zum Ablegen bereit');k.abZ=S.play+70}else if(d>30*T&&S.play>k.abZ){this.weg();UI.toast('Der Frachtkahn ist abgefahren')}}}
@@ -469,6 +469,52 @@ diff -ruN '--exclude=*.webp' n115/restlicht/js/navi.js n117/restlicht/js/navi.js
      t=`<p class="dim">Weiß bist du, orange ist dein Ziel, rot ein Abwurf. Gelbe Rauten sind kleine Fundorte.${gr?' Verschieben mit dem Finger.':' Alle großen Orte stehen mit Namen da.'}</p>`;
    return gr?`<div class="kf"><div class="map gk"><div class="gki" data-z="${kzS}" style="width:${KZ[kzS]}%">${i}</div></div><div class="gkz"><button data-a="kz:-1" aria-label="Karte kleiner">−</button><button data-a="kz:0">Zu mir</button><button data-a="kz:1" aria-label="Karte größer">+</button></div></div>`+t:`<div class="map" style="aspect-ratio:${Z.w}/${Z.h}">${i}</div>`+t}
  function karteMal(){const x=$('mapc').getContext('2d'),n=$('mapn');if(!n)return x.drawImage(Z.lvl?REN.mapCanvas():NAVI.karte(1),0,0);x.drawImage(NAVI.gross(),0,0);const c=NAVI.karte(1),W=S.over.w,B=c.width/NAVI.P;n.width=c.width;n.height=c.height;n.getContext('2d').drawImage(c,0,0);Object.assign(n.style,{left:NAVI.x0/W*100+'%',top:NAVI.y0/W*100+'%',width:B/W*100+'%',height:B/W*100+'%'});karteHin()}
+diff -ruN '--exclude=*.webp' n115/restlicht/js/stimme.js n117/restlicht/js/stimme.js
+--- n115/restlicht/js/stimme.js	1970-01-01 00:00:00.000000000 +0000
++++ n117/restlicht/js/stimme.js	2026-12-31 04:58:29.505023250 +0000
+@@ -0,0 +1,42 @@
++// Restlicht: Miteinander reden. Wer sein Mikrofon einschaltet, ist für alle in der Nähe zu hören, je weiter weg, desto leiser und aus der richtigen Richtung.
++// Das eigene Team hört man überall, aus der Ferne klingt es wie durch ein Funkgerät. Das Mikrofon ist immer aus, bis man es selbst antippt.
++// Die Stimme geht direkt von Handy zu Handy, nur der Aufbau läuft über den Server: vo Angebot {n,s}, va Antwort {n,s}, vz Ende. Nichts wird aufgenommen.
++'use strict';
++const REDEN={an:0,st:null,tx:new Map(),rx:new Map(),stumm:new Set(),nr:1,w:0,
++ eis(){try{const c=NET.pe&&NET.pe.p&&NET.pe.p.options&&NET.pe.p.options.config;if(c&&c.iceServers)return{iceServers:c.iceServers}}catch{}return{iceServers:window.NETZTEST?[]:[{urls:'stun:stun.l.google.com:19302'}]}},
++ // Wartet, bis alle Wege gesammelt sind, höchstens zwei Sekunden, und schickt dann alles in einem Stück
++ fertig(pc){return new Promise(ok=>{if(pc.iceGatheringState==='complete')return ok();const t=setTimeout(ok,2000);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);ok()}})})},
++ sitz(v){try{if(navigator.audioSession)navigator.audioSession.type=v?'play-and-record':'auto'}catch{}},
++ async ein(){if(this.an||this.w)return;if(!NET.n)return;const md=navigator.mediaDevices;if(!md||!md.getUserMedia||!window.RTCPeerConnection)return UI.toast('Dieser Browser gibt kein Mikrofon frei');this.w=1;let st;try{st=await md.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){this.sitz(0);UI.toast(e&&e.name==='NotFoundError'?'Kein Mikrofon gefunden':'Das Mikrofon ist nicht erlaubt. Du kannst es in den Einstellungen des Browsers für diese Seite freigeben');return}finally{this.w=0}
++  if(!NET.n){st.getTracks().forEach(t=>t.stop());return}this.sitz(1);this.st=st;this.an=1;st.getAudioTracks().forEach(t=>t.onended=()=>this.aus());SND.start();try{const c=SND.ctx;this.eq=c.createMediaStreamSource(st);this.ea=c.createAnalyser();this.ea.fftSize=256;this.eq.connect(this.ea)}catch{}for(const id of NET.sp.keys())this.ruf(id);this.knopf();UI.toast('Mikrofon an. Dich hört, wer in der Nähe ist'+(TEAM.ich()?', und dein Team überall':''))},
++ aus(still){if(!this.an)return;this.an=0;for(const[id,q]of this.tx){q.pc.close();if(NET.n)NET.zu(id,{a:'vz'})}this.tx.clear();if(this.st)for(const t of this.st.getTracks()){t.onended=null;t.stop()}this.st=null;try{this.eq&&this.eq.disconnect()}catch{}this.eq=this.ea=null;this.sitz(0);this.knopf();if(!still)UI.toast('Mikrofon aus')},
++ async ruf(id,v=0){if(!this.an||!NET.sp.has(id))return;const a=this.tx.get(id);if(a)a.pc.close();const pc=new RTCPeerConnection(this.eis()),n=this.nr++,q={pc,n,v};this.tx.set(id,q);
++  // Bricht die Verbindung, wird sie höchstens dreimal neu aufgebaut
++  pc.onconnectionstatechange=()=>{if(this.tx.get(id)!==q)return;if(pc.connectionState==='connected')q.v=0;if(pc.connectionState==='failed'){pc.close();this.tx.delete(id);if(q.v<3)setTimeout(()=>this.ruf(id,q.v+1),2000)}};
++  try{for(const t of this.st.getAudioTracks())pc.addTrack(t,this.st);await pc.setLocalDescription(await pc.createOffer());await this.fertig(pc);if(this.tx.get(id)===q&&NET.n)NET.zu(id,{a:'vo',n,s:pc.localDescription.sdp})}catch(e){if(this.tx.get(id)===q)this.tx.delete(id);pc.close()}},
++ async angebot(id,m){const s=NET.sp.get(id);if(!s||typeof m.s!=='string'||m.s.length>14000||!window.RTCPeerConnection)return;const alt=this.rx.get(id);this.zu(id);const pc=new RTCPeerConnection(this.eis()),q={pc,n:m.n|0,lv:0};this.rx.set(id,q);
++  pc.ontrack=e=>{if(this.rx.get(id)!==q||e.track.kind!=='audio')return;this.ton(q,new MediaStream([e.track]))};
++  try{await pc.setRemoteDescription({type:'offer',sdp:m.s});await pc.setLocalDescription(await pc.createAnswer());await this.fertig(pc);if(this.rx.get(id)===q&&NET.n){NET.zu(id,{a:'va',n:q.n,s:pc.localDescription.sdp});if(!alt)UI.toast(s.name+' hat das Mikrofon an')}}catch(e){if(this.rx.get(id)===q)this.zu(id)}},
++ async antwort(id,m){const q=this.tx.get(id);if(!q||q.n!==(m.n|0)||typeof m.s!=='string'||m.s.length>14000||q.pc.signalingState!=='have-local-offer')return;try{await q.pc.setRemoteDescription({type:'answer',sdp:m.s})}catch{}},
++ // Ohne stummes Audio-Element liefern manche Browser fremde Stimmen nicht an den Mischer
++ ton(q,st){const c=SND.ctx;if(!c)return;q.au=new Audio();q.au.muted=true;q.au.srcObject=st;q.au.play().catch(()=>{});q.s=c.createMediaStreamSource(st);q.f=c.createBiquadFilter();q.f.type='allpass';q.g=c.createGain();q.g.gain.value=0;q.p=c.createStereoPanner?c.createStereoPanner():null;q.a=c.createAnalyser();q.a.fftSize=256;q.s.connect(q.a);q.s.connect(q.f);q.f.connect(q.g);if(q.p){q.g.connect(q.p);q.p.connect(SND.out)}else q.g.connect(SND.out)},
++ zu(id){const q=this.rx.get(id);if(!q)return;this.rx.delete(id);q.pc.close();for(const k of['s','f','g','p'])try{q[k]&&q[k].disconnect()}catch{}if(q.au){q.au.pause();q.au.srcObject=null}},
++ // Lautstärke nach Entfernung in Metern; 0 heißt nicht zu hören
++ laut(s){const e=s.e,te=TEAM.im(s.id);if(this.stumm.has(s.id))return[0,0];if(e.tx===-999||s.oo||e.weg||S.in||S.wo)return[te?.6:0,1];const d=hyp(e.x-P.x,e.y-P.y)/T+Math.abs((e.z||0)-S.fz)*4,g=d<4?1:Math.pow(Math.max(0,1-(d-4)/34),1.6);return te&&g<.6?[.6,1]:[g,0]},
++ pegel(a){if(!a)return 0;const b=this.b||(this.b=new Uint8Array(256));a.getByteTimeDomainData(b);let m=0;for(let i=0;i<a.fftSize;i++)m=Math.max(m,Math.abs(b[i]-128));return m/128},
++ takt(){if(!NET.n||!S||!P)return;const c=SND.ctx,l=[];for(const[id,q]of this.rx){const s=NET.sp.get(id);if(!s){this.zu(id);continue}if(!q.g||!c)continue;const[g,fu]=this.laut(s),t=c.currentTime;q.g.gain.setTargetAtTime(g*1.25,t,.08);const ty=fu?'bandpass':'allpass';if(q.f.type!==ty){q.f.type=ty;q.f.frequency.value=1500;q.f.Q.value=.8}
++   if(q.p){let r=0;if(!fu&&EGO.on){const a=Math.atan2(s.e.y-P.y,s.e.x-P.x)-EGO.yaw,d=hyp(s.e.x-P.x,s.e.y-P.y);r=Math.sin(a)*Math.min(.8,d/60)}q.p.pan.setTargetAtTime(r,t,.08)}q.lv=Math.max(this.pegel(q.a),q.lv*.7);if(g>.03&&q.lv>.045)l.push([s.name,fu])}
++  const k=JSON.stringify(l);if(k!==this.lk){this.lk=k;$('mil').replaceChildren(...l.map(([n,fu])=>{const d=document.createElement('div');d.textContent=n;if(fu)d.className='fu';return d}))}
++  if(this.an)$('mic').style.setProperty('--p',Math.min(1,this.pegel(this.ea)*3).toFixed(2))},
++ knopf(){const b=$('mic');b.classList.toggle('an',!!this.an);b.setAttribute('aria-pressed',this.an?'true':'false');b.setAttribute('aria-label',this.an?'Mikrofon ausschalten':'Mikrofon einschalten')},
++ rein(m,id){if(m.a==='vo')this.angebot(id,m);else if(m.a==='va')this.antwort(id,m);else this.zu(id)}};
++{const b=document.createElement('button'),l=document.createElement('div');b.id='mic';b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/><path class="x" d="M4 4l16 16"/></svg>';l.id='mil';l.setAttribute('aria-live','off');$('hud').append(b,l);REDEN.knopf();
++ for(const e of['pointerdown','touchstart'])b.addEventListener(e,x=>x.stopPropagation());b.onclick=()=>{SND.start();REDEN.an?REDEN.aus():REDEN.ein()};
++ setInterval(()=>REDEN.takt(),120);
++ const r0=NET.rein;NET.rein=function(m,v){if(!m||m.a!=='vo'&&m.a!=='va'&&m.a!=='vz')return r0.call(this,m,v);if(this.rolle==='host'){if(!v.da)return;/* höchstens 24 solcher Nachrichten in zehn Sekunden */const j=performance.now();v.vo=(v.vo||[]).filter(z=>j-z<10000);if(v.vo.length>=24)return;v.vo.push(j);const an=m.an|0||1;if(an!==1)return this.zu(an,{a:m.a,w:v.id,n:m.n|0,s:String(m.s||'').slice(0,14000)});return REDEN.rein(m,v.id)}REDEN.rein(m,m.w|0||1)};
++ const d0=NET.dazu;NET.dazu=function(id,...a){const r=d0.call(this,id,...a);if(REDEN.an)setTimeout(()=>REDEN.ruf(id),2500);return r};
++ const f0=NET.fort;NET.fort=function(id){const q=REDEN.tx.get(id);if(q){q.pc.close();REDEN.tx.delete(id)}REDEN.zu(id);REDEN.stumm.delete(id);return f0.call(this,id)};
++ const e0=NET.ende;NET.ende=function(...a){const r=e0.apply(this,a);REDEN.aus(1);for(const id of[...REDEN.rx.keys()])REDEN.zu(id);REDEN.stumm.clear();REDEN.lk='';$('mil').replaceChildren();return r};
++ // Im Server-Fenster lässt sich jeder einzeln stumm stellen
++ const z0=TEAM.zeilen;TEAM.zeilen=function(){return z0.call(this).replace(/<div class="tz">/g,'<div class="tz" data-z>')};
++ const l0=TEAM.liste;TEAM.liste=function(){l0.call(this);const q=$('tliste');if(!q||!NET.n)return;const ids=[...NET.sp.keys()];q.querySelectorAll('[data-z]').forEach((d,i)=>{const id=ids[i],k=document.createElement('button');k.className='stu';k.type='button';const t=()=>k.textContent=REDEN.stumm.has(id)?'Wieder hören':'Stumm';t();k.onclick=()=>{REDEN.stumm.has(id)?REDEN.stumm.delete(id):REDEN.stumm.add(id);t()};d.append(k)})}}
 diff -ruN '--exclude=*.webp' n115/restlicht/js/symbole.js n117/restlicht/js/symbole.js
 --- n115/restlicht/js/symbole.js	2026-12-31 03:18:07.073321355 +0000
 +++ n117/restlicht/js/symbole.js	2026-12-31 04:40:43.850589423 +0000
@@ -488,6 +534,43 @@ diff -ruN '--exclude=*.webp' n115/restlicht/js/tag.js n117/restlicht/js/tag.js
   {n:'Nagelkeule und Schrotflinte',l:[['keule',1],['donner',1],['verband',5],['medkit',1],['kugel',45]],a:'lederh'},
   {n:'Obsidianklinge, sonst nichts',l:[['obsk',1],['verband',4],['adren',2]],a:null}];
  const TREG=[{n:'Doppeltes Risiko',t:'Du teilst 60 % mehr Schaden aus und steckst 60 % mehr ein.',c:'#ff8a5a',aus:1.6,ein:1.6},
+diff -ruN '--exclude=*.webp' n115/restlicht/js/vieh3.js n117/restlicht/js/vieh3.js
+--- n115/restlicht/js/vieh3.js	2026-12-31 02:03:50.831229012 +0000
++++ n117/restlicht/js/vieh3.js	2026-12-31 04:53:36.014102914 +0000
+@@ -4,7 +4,7 @@
+ const V3ART=['pferd','hirsch','wolf','hund','keiler','baer','hase'];
+ // st Schrittlänge je Gangart in Beinlängen, he Hub, gr Grasen [Hals, Hals oben, Kopf, Rumpf], rb halbe Breite im Liegen, fell [Korn, Kontrast, Glanz]
+ const V3M={pferd:{st:[1.5,2.4,3.9],he:.13,gr:[1.16,.82,-1.3,.035],rb:.27,fell:[2.6,.55,.55]},hirsch:{st:[1.5,2.5,4.4],he:.13,gr:[1.24,.9,-1.4,.04],rb:.15,fell:[3.2,.8,.2]},wolf:{st:[1.6,2.5,4.4],he:.14,gr:[.7,.5,-.6,.05],rb:.12,fell:[3.4,1.1,.14]},hund:{st:[1.6,2.5,4.4],he:.14,gr:[.7,.5,-.6,.05],rb:.10,fell:[4.6,.7,.3]},keiler:{st:[1.5,2.4,3.8],he:.16,gr:[.45,.25,-.1,.06],rb:.16,fell:[2.6,1.25,.12]},baer:{st:[1.6,2.4,3.8],he:.15,gr:[.6,.4,-.5,.05],rb:.30,fell:[1.9,1.1,.14]},hase:{st:[4.2,6,9],he:.5,gr:[.35,.3,-.3,.04],rb:.055,hop:1,fell:[9,.9,.1]}};
+-const V3G=[[0,.25,.5,.75],[0,.5,.5,1],[0,.55,.12,.7]],V3H=[[0,.45,.04,.52],[0,.45,.04,.52],[0,.5,.04,.57]],V3ST=[.62,.45,.3];
++const V3G=[[0,.25,.5,.75],[0,.5,.5,1],[0,.55,.12,.7]],V3H=[[.18,.40,.20,.46],[.18,.40,.20,.46],[.17,.42,.19,.47]],V3ST=[.62,.45,.3];
+ const V3=dreiDa()?{e:new THREE.Euler(0,0,0,'YXZ'),q:new THREE.Quaternion(),v:new THREE.Vector3(),m:new THREE.Matrix4(),n:new THREE.Matrix4(),eins:new THREE.Vector3(1,1,1)}:null;
+ const VIEH3={S:{},fehl:{},P:new Map(),Z:new WeakMap(),
+  hat(k){const v=VK(k);return!!V3&&V3ART.includes(this.von(v))&&!this.fehl[this.von(v)]},von:v=>v==='eiswolf'?'wolf':v==='whirsch'?'hirsch':v,
+@@ -48,13 +48,13 @@
+    const L=1-Math.exp(-dt*7),D=(a,b)=>((b-a+Math.PI*3)%TAU+TAU)%TAU-Math.PI;
+    if(dt>0){Q.v+=((q?0:w/dt)-Q.v)*L;if(!o.fest&&!q){let zi=ga;if(w/dt>.35)zi=Math.atan2(dx,dz);else if(!(o.wu>0)&&Math.abs(D(Q.ga,ga))<1.3)zi=Q.ga;const d=D(Q.ga,zi),dr=clamp(d,-dt*(3+Q.v),dt*(3+Q.v))*Math.min(1,dt*9/Math.max(.001,dt*9))*Math.min(1,.25+Math.abs(d));Q.ga+=dr;Q.kd+=(clamp(d*.7,-.6,.6)-Q.kd)*L}else if(o.fest){Q.kd+=(clamp(D(Q.ga,ga)/Math.max(dt,.01)*.08,-.35,.35)-Q.kd)*L;Q.ga=ga}
+      const n=Math.sqrt(9.8*H),r=Q.v/n,zg=r<.55?0:r<1.15?1:2;Q.g+=(zg-Q.g)*(1-Math.exp(-dt*5));Q.l+=((Q.v>.12?1:0)-Q.l)*(1-Math.exp(-dt*9));Q.fr+=((o.frisst&&!q?1:0)-Q.fr)*(1-Math.exp(-dt*2.6));Q.wu+=((o.wu>0?1:0)-Q.wu)*(1-Math.exp(-dt*14))}
+-   const ge=Q.g,g0=Math.min(1,ge|0),gf=ge-g0,mi=A=>lerp(A[g0],A[g0+1],gf),GA=M.hop?V3H:V3G,sl=mi(M.st)*H,ste=mi(V3ST);if(!q)Q.ph=(Q.ph+Math.min(w,1)/sl)%1;
++   const ge=Q.g,g0=Math.min(1,ge|0),gf=ge-g0,mi=A=>lerp(A[g0],A[g0+1],gf),GA=M.hop?V3H:V3G,sl=mi(M.st)*H,ste=M.hop?Math.min(.28,.88*H/sl):mi(V3ST);if(!q)Q.ph=(Q.ph+Math.min(w,1)/sl)%1;
+    const p=this.neu(k,v,(o.sattel?'sattel,zaum':o.weste?(o.band?'band,weste':'weste'):o.band?'band':'')),K=p.L[p.n-1],R=K.R,X=K.X,t=REN.t+Q.sd,d=hyp(x-P.x/T,z-P.y/T),l=Q.l,A=Q.ph*TAU;
+    K.m.visible=true;K.m.geometry=p.g[d>(REN.spar?8:14)?1:0];K.m.castShadow=d<(REN.spar?10:20);K.ti.set(...(o.c||[1,1,1]));const hp=q?.25:this.leben(e);K.wd=hp<.97?clamp((1-hp)*1.15,.15,1):0;
+    if(!K.W)K.W=K.B.map(()=>new THREE.Matrix4());
+    // Körper: Auf und Ab, Nicken im Galopp, Atem
+    const gal=clamp(ge-1,0,1)*l,fr=Q.fr*(1-l),wu=Q.wu,at=Math.sin(t*(1.5+Q.v*.4)+1),ein=clamp(q*1.35,0,1),to=ein*ein*(3-2*ein),hink=hp<.55&&!q?l*.5:0;
+-   const by=-H*(.004+.024*l+.05*wu+.012*hink*(1+Math.sin(A*2)))+(M.hop?Math.abs(Math.sin(A/2*1))*H*.9*l:Math.sin(A*2+.8)*H*.018*l*(1-gal)+Math.sin(A+1.1)*H*.07*gal)+(l<.2?at*H*.002:0),bp=(M.hop?Math.sin(A)*.22*l:Math.sin(A+2.3)*.085*gal)+fr*M.gr[3]+wu*.05,bk=(M.hop?-Math.sin(A+.8)*.35*l:-Math.sin(A+1.6)*.13*gal);
++   /* Hase: Hinterläufe stoßen ab, Flug, Vorderpfoten landen, Hinterläufe setzen davor auf */const hu0=M.hop?clamp((Q.ph-.1)/.52,0,1):0,hB=4*hu0*(1-hu0);const by=-H*(.004+.024*l+.05*wu+.012*hink*(1+Math.sin(A*2)))+(M.hop?hB*H*(.34+.2*ge)*l:Math.sin(A*2+.8)*H*.018*l*(1-gal)+Math.sin(A+1.1)*H*.07*gal)+(l<.2?at*H*.002:0),bp=(M.hop?-Math.sin((Q.ph-.12)*TAU)*.2*l:Math.sin(A+2.3)*.085*gal)+fr*M.gr[3]+wu*.05,bk=(M.hop?(.5-hB)*.42*l:-Math.sin(A+1.6)*.13*gal);
+    const V=V3.v,W=K.W,setz=(i,ax,ay=0,az=0)=>{V3.e.set(ax,ay,az);R[i].setFromEuler(V3.e)};
+    // Wurzel in der Welt; beim Sterben knickt es ein und rollt auf die Seite
+    const wu0=V3.m;V3.e.set(0,o.fest?ga:Q.ga,0);V3.q.setFromEuler(V3.e);wu0.compose(V.set(x,y,z),V3.q,V3.eins);const hc=H*1.02,roll=to*to*1.53*(o.wund?.72:1),se=Q.sd%2<1?1:-1;if(q>0){wu0.multiply(V3.n.makeTranslation(0,lerp(hc,M.rb,to)*1,0));wu0.multiply(V3.n.makeRotationZ(roll*se));wu0.multiply(V3.n.makeTranslation(0,-hc,0))}
+@@ -66,7 +66,7 @@
+    const we=Math.sin(t*1.9)*Math.max(0,Math.sin(t*.41))*.45;kett(5,v==='hund'?-.1-.1*l:-gal*.75+Math.sin(A*2)*.06*l+to*.1,we*.5+(v==='hund'?Math.sin(t*9)*.35*(o.froh?1:.25):0),0);kett(6,-gal*.45+Math.sin(A*2-.8)*.10*l,we+(v==='hund'?Math.sin(t*9-.6)*.3*(o.froh?1:.25):0),0);
+    // Beine: Lage des Hufs aus dem Schritt, Knie und Sprunggelenk ergeben sich
+    const el=W;for(let b=0;b<4;b++){const vo=b&1?1:0,ri=b>1,i0=7+(ri?8:0)+(vo?0:4),gp=mi(GA.map(G=>G[b])),ph=((Q.ph+gp)%1+1)%1,a=sl*ste/2,O=J[i0],Uj=J[i0+1],Mj=J[i0+2],Fj=J[i0+3];let zo,hu=0,fu=0;if(ph<ste){zo=a*(1-2*ph/ste);fu=ph/ste>.75?(ph/ste-.75)*1.6:0}else{const u=(ph-ste)/(1-ste);zo=-a*Math.cos(Math.PI*u);hu=Math.sin(Math.PI*u)*H*M.he*(1+.5*ge)*(vo?1:.85);fu=Math.sin(Math.PI*Math.min(1,u*1.25))*(.9+.25*ge)*(u<.8?1:.3)}
+-     zo=clamp(zo,-H*.52,H*.52)*l;hu*=l;fu*=l*(v==='pferd'||v==='hirsch'||v==='keiler'?1:.5);zo+=H*(vo?.10*wu:-.06*wu)+(l<.3&&!vo&&ri===Math.sin(t*.11)>0?-H*.03:0);if(M.hop){hu+=Math.max(0,by)*.9;zo*=.8}
++     zo=clamp(zo,-H*.52,H*.52)*l;hu*=l;fu*=l*(v==='pferd'||v==='hirsch'||v==='keiler'?1:.5);zo+=H*(vo?.10*wu:-.06*wu)+(l<.3&&!vo&&ri===Math.sin(t*.11)>0?-H*.03:0);if(M.hop)hu+=Math.max(0,by)*.9;
+      if(to){const s1=ri?1:-1;zo=lerp(zo,H*(vo?.20:-.20)+s1*H*.07,to);hu=lerp(hu,H*(vo?.24:.13)+s1*H*.05,to);fu=lerp(fu,vo?.9:.5,to)}
+      const pa=W[k0.e[i0]].elements,hp0=J[k0.e[i0]],rx=O[0]-hp0[0],ry=O[1]-hp0[1],rz=O[2]-hp0[2],Oy=pa[1]*rx+pa[5]*ry+pa[9]*rz+pa[13],Oz=pa[2]*rx+pa[6]*ry+pa[10]*rz+pa[14],Ox=pa[0]*rx+pa[4]*ry+pa[8]*rz+pa[12];
+      const pr=vo?bp+bk:bp,ao=pr*.6-zo/H*(vo?.42:.5)-(vo?hu/H*.5:hu/H*.35),dr=(y,z,c,s1)=>[y*c-z*s1,y*s1+z*c],co=Math.cos(ao),si=Math.sin(ao),u=dr(Uj[1]-O[1],Uj[2]-O[2],co,si),Uy=Oy+u[0],Uz=Oz+u[1],ty=Fj[1]+hu,tz1=Fj[2]+zo,l1=hyp(Mj[1]-Uj[1],Mj[2]-Uj[2]),l2=hyp(Fj[1]-Mj[1],Fj[2]-Mj[2]);let ey=ty-Uy,ez=tz1-Uz,le=hyp(ey,ez)||1;const uy=ey/le,uz=ez/le;le=clamp(le,Math.abs(l1-l2)+.01,(l1+l2)*.9995);
 diff -ruN '--exclude=*.webp' n115/restlicht/js/wasser.js n117/restlicht/js/wasser.js
 --- n115/restlicht/js/wasser.js	2026-12-31 01:36:24.416897514 +0000
 +++ n117/restlicht/js/wasser.js	2026-12-31 04:40:43.850469323 +0000
@@ -502,14 +585,18 @@ diff -ruN '--exclude=*.webp' n115/restlicht/js/wasser.js n117/restlicht/js/wasse
  const schwimmt=()=>WAS.d>1&&SPR.h<=.05;
 diff -ruN '--exclude=*.webp' n115/restlicht/style.css n117/restlicht/style.css
 --- n115/restlicht/style.css	2026-12-31 04:27:20.036600181 +0000
-+++ n117/restlicht/style.css	2026-12-31 04:40:43.848277557 +0000
-@@ -291,5 +291,6 @@
++++ n117/restlicht/style.css	2026-12-31 04:58:05.278233512 +0000
+@@ -291,5 +291,10 @@
  #bb #ble:has(.stf) .hk[data-h=al]{display:none}
  
  /* Fernglas: zwei Kreise, kein Fadenkreuz */#glas.fglas{background:none}#glas.fglas i{width:100vw;height:100vh;border-radius:0;background:#050606;-webkit-mask:radial-gradient(circle at calc(50% - 27vh + var(--gx,0px)) calc(50% + var(--gy,0px)),#0000 43vh,#000a 46vh,#000 48vh),radial-gradient(circle at calc(50% + 27vh + var(--gx,0px)) calc(50% + var(--gy,0px)),#0000 43vh,#000a 46vh,#000 48vh);-webkit-mask-composite:source-in;mask-composite:intersect}#glas.fglas i::after{display:none}
 +#blend{position:fixed;inset:0;background:#fff;pointer-events:none;z-index:40}#blend[hidden]{display:none}
  body.ego.bld.ham #ble{justify-content:safe center}
  @media(orientation:landscape) and (max-height:560px) and (max-width:760px){body.ego.bld.ham #bb #ble .hk{min-width:104px;padding:6px 8px}body.ego.bld.ham #bb #ble .hk.stf{min-width:70px;padding:6px 5px}body.ego.bld.ham #bb #ble .hk.ab{min-width:0;padding:6px 9px}}
++
++#mic{display:none}body.netz #mic{display:grid;place-items:center;position:absolute;right:calc(60px + var(--r0,0px));top:calc(62px + env(safe-area-inset-top));width:44px;height:44px;padding:0;background:rgba(18,16,14,.62);color:#b9b2a4;border:0;border-radius:4px;pointer-events:auto;z-index:4}
++#mic.an{color:#f4efe4;background:linear-gradient(0deg,rgba(98,140,62,.95) calc(var(--p,0)*100%),rgba(58,84,38,.9) calc(var(--p,0)*100%))}#mic.an .x{display:none}
++#mil{position:absolute;right:calc(10px + var(--r0,0px));top:calc(112px + env(safe-area-inset-top));display:grid;gap:3px;justify-items:end;pointer-events:none;z-index:4;font-size:13px;line-height:1.2}#mil div{padding:3px 8px;background:rgba(18,16,14,.62);color:#efe9dd;border-right:3px solid #8fcf74;border-radius:3px}#mil .fu{border-color:#e8b04a}
 diff -ruN '--exclude=*.webp' n115/restlicht/version.txt n117/restlicht/version.txt
 --- n115/restlicht/version.txt	2026-12-31 01:36:24.440202357 +0000
 +++ n117/restlicht/version.txt	2026-12-31 04:40:43.868988645 +0000
