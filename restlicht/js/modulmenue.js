@@ -17,6 +17,7 @@ const RGZ={
  s4:'<path d="M9 11h30v26H9zM9 24h30M24 11v26"/><path d="M13 15h1M34 15h1M13 33h1M34 33h1M19 15h1M28 15h1M19 33h1M28 33h1"/>',
  re:'<path d="m11 37 15-15M28 9l11 11-6 6L22 15zM9 35l4 4"/>',
  dr:'<path d="M37 17A15 15 0 1 0 39 27M38 8v10H28"/>',
+ mit:'<path d="M12 26v14h24V26M24 31V8M15 17l9-9 9 9"/>',
  ab:'<path d="m13 13 22 22M35 13 13 35"/>'};
 const RING={an:0,L:[],z:null,
   // L: [{k,n,c Kosten,geht,akt,t Zusatz}]
@@ -34,8 +35,12 @@ const MODT={m_fund:'Der Anfang. Weitere rasten an.',m_wand:'Auf die Kante schaue
 // ---------- Hammer ----------
 function hamListe(){const t=MOD.hamBlick(),L=[];if(t){const e=MOD.teil(t),k=MOD.art(t),q=MOD.zustand(t);for(let s=1;s<5;s++){if(s<=e.s)continue;const c=MODK[k].k[s];L.push({k:'s'+s,n:MODS[s],c,geht:can(c),why:'Dafür fehlt '+fehltT(c),t:MODK[k].n,s,kz:Object.values(c).join('+')+' '+MODS[s].replace('HQ-Metall','HQ')})}if(q<.97){const c=MOD.repK(t);L.push({k:'re',n:'Reparieren',c,geht:can(c),why:'Dafür fehlt '+fehltT(c),t:Math.round(q*100)+' % heil'})}if(t.a==='x')L.push({k:'dr',n:'Drehen',geht:1});L.push({k:'ab',n:'Abreißen',geht:1,t:MOD.frisch(t)?'Die Hälfte kommt zurück.':'Nach zehn Minuten kommt nichts mehr zurück.'});return{t,L,n:MODK[k].n+', '+MODS[e.s]}}
   const f=hamFeld(),z=hamZiel(),g=ghost();if(f)for(let s=2;s<5;s++)if(s>f.s){const c=stufKost(f.z||Z,f.i,s,f.b);if(c)L.push({k:'s'+s,n:MODS[s],c,geht:can(c),why:'Dafür fehlt '+fehltT(c),alt:'u'+s,kz:Object.values(c).join('+')})}if(z){const q=Z.hp[z.i]==null?1:Z.hp[z.i]/z.o.hp;if(q<.97){const c=heilK(z.o,1-q);L.push({k:'re',n:'Reparieren',c,geht:can(c),why:'Dafür fehlt '+fehltT(c),alt:'re',t:Math.round(q*100)+' % heil'})}}
+  if(z&&mitGeht(z.o)){const q=Z.hp[z.i]==null?1:Z.hp[z.i]/z.o.hp,voll=(Z.box[z.i]||[]).length;L.unshift({k:'mit',n:'Mitnehmen',geht:!voll&&q>=.97,why:voll?'Räum es erst aus':'Repariere es erst',alt:'mit',t:Z.lock&&Z.lock[z.i]?'Alles kommt zurück, nur das Schloss nicht.':'Alles kommt zurück. Stell es gleich woanders auf.'})}
   if(g&&g.ok)L.push({k:'ab',n:z&&z.o.box?'Abbauen':'Abreißen',geht:1,alt:'ab',t:'Die Hälfte kommt zurück.'});return{L,n:z?z.o.n:g&&g.dk?g.n:g&&g.ok?'Boden':''}}
-function hamRing(){const h=hamListe();if(!h.L.length){SND.fx('no');return say('Schau auf ein Bauteil von dir')}const t=h.t;RING.auf(h.L,h.n,q=>{if(!build||build.id!=='x')return;if(q.alt)return hamTun(q.alt);if(!MOD.teil(t))return;if(q.s)MOD.ausbau(t,q.s);else if(q.k==='re')MOD.repar(t);else if(q.k==='dr')MOD.drehen(t);else MOD.abriss(t);EGO.hz=0;EGO.hd3=.3;EGO.hs3=0})}
+// Möbel, Geräte und Türen umstellen: unversehrt und leer kommt alles zurück, die Vorschau folgt sofort
+const mitGeht=o=>!!(o&&o.st&&o.id!=='floor'&&(o.use==='door'||!o.wall&&!o.win)&&!MAUFW.has(o.id)&&O[OID[tuerZu(o)]]?.bd&&!/^(wall|fwand|halb|rahmen|decke|dachs|gittb|stair)/.test(o.id));
+function mitnehmen(){const z=hamZiel();if(!z||!mitGeht(z.o))return;const id=tuerZu(z.o),b=O[OID[id]].bd,vor=Z.o[z.i];doBuild();if(Z.o[z.i]===vor)return;for(const k in b){const n=b[k]-(Math.floor(b[k]/2)||1);if(n>0)add(k,n)}if(build){MOD.dreh=0;UI.startBuild(id)}UI.dirty=1;SAVE.now(S)}
+function hamRing(){const h=hamListe();if(!h.L.length){SND.fx('no');return say('Schau auf ein Bauteil von dir')}const t=h.t;RING.auf(h.L,h.n,q=>{if(!build||build.id!=='x')return;if(q.alt==='mit')return mitnehmen();if(q.alt)return hamTun(q.alt);if(!MOD.teil(t))return;if(q.s)MOD.ausbau(t,q.s);else if(q.k==='re')MOD.repar(t);else if(q.k==='dr')MOD.drehen(t);else MOD.abriss(t);EGO.hz=0;EGO.hd3=.3;EGO.hs3=0})}
 // ---------- Aufstellen: alles, was kein Teil des Hauses ist ----------
 const MAUFW=new Set(['wall1','wall2','wall3','wall4','fenster','stair','floor','decke','dachs','gittb','rahmen','halbw','halbs',...Object.keys(TRF),/* passt nicht in dieses Spiel */'kweg','zaunh','blumb','laternb','brunnenb','topf','troph','teppb','kerze','segel','netz','floss']),
  MAUFG=[['Grundlagen',['fire','bench','bed','bed2','chest','wschr','door','ofen']],['Türen',['door','btuer','stuer','gtor','luke','wleiter','gittw','glasw','gittf','fscha','flade']],['Werkstatt',['fire','bench','bench2','bench3','forsch','ofen','herd','tonne','destille','beet']],['Lager und Möbel',['chest','wschr','regal','bed','bed2','tisch','stuhl','sofa','teppr','kamin','radio','pritsche']],['Verteidigung',null],['Strom',null],['Sonstiges',null]];
@@ -84,3 +89,5 @@ const HAUS={
   if(!r.d)return'Schritt 4 von 5: Wähle „Dach“ und schau im Raum nach oben.'+b(5);
   if(r.g)return'Schritt 5 von 5: Nimm den Hammer und bau alles aus Zweigen zu Holz aus, es hält sonst nichts ab.'+b(16);return''}};
 {const h0=SRT.huette;SRT.huette=function(){const B0=k=>S.st.built[k]||0;if(!NBH.mein('mb').length&&['wall1','wall2','wall3','wall4'].reduce((a,k)=>a+B0(k),0)>0)return h0.call(this);return HAUS.text()}}
+// Das erste Haus aus großen Teilen hat vier Wände: So steht es auch in der Zielzeile
+{const v0=anZiel;anZiel=function(q){const r=v0(q);if(!r||!r[0].startsWith('Verstärke 6 W')||r[1]()[1]!==4)return r;const n=r.slice();n[0]='Verstärke 4 Wände zu Stein';return n}}

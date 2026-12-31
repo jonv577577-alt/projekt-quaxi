@@ -9,7 +9,7 @@ let hiT=0,HI=null,HM=null,bewX=null;
 function einstiegTakt(dt){if(S.tp)return;if((hiT-=dt)>0)return;hiT=.3;
   if(!S.bew){if(S.q>0||S.play>240)S.bew=1;else{if(bewX&&bewX.g===S.gid){bewX.d+=Math.min(30,hyp(P.x-bewX.x,P.y-bewX.y));bewX.x=P.x;bewX.y=P.y;if(bewX.d>48)S.bew=1}else bewX={g:S.gid,x:P.x,y:P.y,d:0}}}
   HI=hilfe();HM=null;if(HI&&HI.m&&S.bew&&!S.in&&!S.fz&&S.q<6)HM=naechstes(HI.m)
-  const zu=HI&&HI.t&&HI.ok&&!UI.p&&!build&&!S.in;$('bcra').classList.toggle('puls',!!zu&&HI.t==='craft');$('bbui').classList.toggle('puls',!!zu&&HI.t==='build');
+  const zu=HI&&HI.t&&HI.ok&&(HI.t!=='craft'||station((REC.find(r=>r.o===HI.k)||{}).s||0))&&!UI.p&&!build&&!S.in;$('bcra').classList.toggle('puls',!!zu&&HI.t==='craft');$('bbui').classList.toggle('puls',!!zu&&HI.t==='build');
   $('act').classList.toggle('puls',!!HM&&S.q===0&&hyp(HM.x-P.x,HM.y+8-P.y)<30);$('weis').hidden=!!S.bew||!!UI.p||dead}
 function malZiel(X,ox,oy,t){if(!HM||dead)return;const x=Math.round(HM.x-ox),y=Math.round(HM.y-oy-HM.h+Math.sin(t*5)*3);for(let k=0;k<6;k++){X.fillStyle='#1b1a1f';X.fillRect(x-7+k,y+k*1-1,15-2*k,3)}for(let k=0;k<6;k++){X.fillStyle=k<2?'#fff0b8':'#ffcf5a';X.fillRect(x-5+k,y+k,11-2*k,1)}}
 // Das Gesuchte steht in den Listen ganz oben

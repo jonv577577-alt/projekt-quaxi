@@ -43,14 +43,15 @@ Object.assign(SACHEN,{kies:o=>{o._('matt','#c4b48f').dreh([[0,-.46],[.23,-.46],[
   o._('leder','#5a4a34').dreh([[.075,.33],[.098,.35],[.075,.375]],18);const R1=RNG(3);for(let i=0;i<13;i++){const a=R1()*TAU,q=.36+R1()*.2,r=.055+R1()*.05;o._('stein',['#7c7870','#97928a','#66625b'][i%3]).fels([Math.cos(a)*q,-.46+r*.6,Math.sin(a)*q],[r,r*.8,r],i+3,10)}}});
 // ---------- Ziele für den ersten Abend. Drei Dinge, die man daheim erledigen kann, stehen jetzt vor der Nacht ----------
 const ABEND={A:'Bau dir eine Luntenflinte',alt:Q.map(q=>q[0]),waffe:()=>M('lunte')>0||cnt('lunte')>0||BOGZ.waffe()?1:0};
+const STWK=()=>{const q=Q.find(q=>q[0].startsWith('Verstärke 6 W'));return q&&q[1]()[1]===4?MODK.m_wand.k[2]:O[OID.wall2].bd};
 {const qa=[ABEND.A,()=>[ABEND.waffe(),1],'Geht ohne Werkbank: 20 Holz, 8 Schrott, 2 Stoff'],k=KAP.find(k=>k.q.some(q=>q[0]===LEISE.NACHT)),n=ABEND.alt.indexOf(LEISE.NACHT);
  if(k&&n>0){const hol=t=>{for(const k of KAP){const i=k.q.findIndex(q=>q[0].startsWith(t));if(i>=0)return k.q.splice(i,1)[0]}return null},vor=[qa,hol('Verstärke 6 Wände'),hol('Stelle Metallwerkzeug')].filter(Boolean);
   k.q.splice(k.q.findIndex(q=>q[0]===LEISE.NACHT),0,...vor);QALLE.push(qa);for(const k of KAP)k.z=k.q.map(q=>q[0]);Q.splice(0,Q.length,...KAP.flatMap(k=>k.q));
-  HILF.push([ABEND.A,()=>({t:'craft',k:'lunte'})]);const w0=SRT.weiter;SRT.weiter=function(t){if(t.startsWith('Verstärke 6 W')){const q=Q.find(q=>q[0]===t),n=q?6-q[1]()[0]:0;if(n<=0)return'';const c=O[OID.wall2].bd;
+  HILF.push([ABEND.A,()=>({t:'craft',k:'lunte'})]);const w0=SRT.weiter;SRT.weiter=function(t){if(t.startsWith('Verstärke 6 W')){const q=Q.find(q=>q[0]===t),[a9,b9]=q?q[1]():[0,0],n=b9-a9;if(n<=0)return'';const c=b9===4?MODK.m_wand.k[2]:O[OID.wall2].bd;
     // Immer nur zwei Wände auf einmal rechnen: So muss niemand mit einem Berg Stein nach Hause laufen
     if(can(c))return'Nimm den Hammer, ziel auf eine Holzwand deiner Hütte und wähle Stein. Noch '+n+(n===1?' Wand':' Wände');const z=Math.min(2,n),f={};for(const k in c)f[k]=c[k]*z;return'Für '+(z===1?'eine Wand':'zwei Wände')+': '+this.satz(f)+'. Stein gibt es an Felsen'}
    return w0.call(this,t)};
-  HILF.push(['Verstärke 6 W',()=>({m:cnt('holz')<O[OID.wall2].bd.holz?'holz':cnt('stein')<O[OID.wall2].bd.stein?'stein':''})]);
+  HILF.push(['Verstärke 6 W',()=>{const c=STWK();return{m:Object.keys(c).find(k=>cnt(k)<c[k])||''}}]);
   // Stände der Fassung 19 zählen S.q in der alten Reihenfolge. Wer die Nacht hinter sich hat, holt nichts nach
   const u0=zielUmzug;zielUmzug=function(){const v=S.qv||0,q0=S.q;u0();if(v>=20)return;
    if(v===19&&q0>0){S.zd=[...new Set([...(S.zd||[]),...ABEND.alt.slice(0,q0),...(q0>n?vor.map(q=>q[0]):[])])];S.q=0;while(S.q<Q.length){if(!S.zd.includes(Q[S.q][0])){const[a,b]=Q[S.q][1]();if(a<b)break}S.q++}}S.qv=20}}}

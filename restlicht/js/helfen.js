@@ -68,4 +68,4 @@ for(const l of[Q,QALLE,...KAP.map(k=>k.q)])for(const q of l){if(q[0].startsWith(
  // Bauen und Herstellen: immer sagen, was noch fehlt
  Object.assign(SRT.BAU,{'Baue ein Spulengeschütz':'spule','Baue ein Floß':'floss'});
  const M={'Stelle einen Schutzanzug':'schutz','Stelle einen Pelzmantel':'mantel','Stelle eine Titanhacke':'thacke'},w0=SRT.weiter;
- SRT.weiter=function(t){for(const a in M)if(t.startsWith(a)){const k=M[a],p=this.plan(k);if(p)return p;const r=REC.find(r=>r.o===k);if(r)return this.satz(r.c)||'Du hast alles. Tippe auf „Herstellen“'}return w0.call(this,t)}}
+ SRT.weiter=function(t){for(const a in M)if(t.startsWith(a)){const k=M[a],p=this.plan(k);if(p)return p;const r=REC.find(r=>r.o===k);if(r)return this.satz(r.c)||this.werk(k)}return w0.call(this,t)}}

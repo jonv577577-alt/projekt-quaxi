@@ -9,6 +9,8 @@ const SRT={
   // Erst das ganze Holz, dann in einem Zug bauen. Wer schon angefangen hat, baut mit dem, was da ist, weiter
   if(w<6){const s=this.satz(c);if(s&&!(w&&can(W)))return'Schritt 1 von 3: '+s+'. Gefällte Bäume geben am meisten';return'Schritt 2 von 3: Setz im Baumenü noch '+(6-w)+(w===5?' Wand':' Wände')+' um dich herum'}
   if(!t)return'Schritt 3 von 3: '+(can(D)?'Setz eine Holztür in die Lücke':this.satz(D));return''},
+ // Alles da: herstellen, aber manches geht nur an der Werkbank oder am Feuer. Dann steht hier, wohin man gehen muss
+ werk(k){const s=(REC.find(r=>r.o===k)||{}).s||0;if(station(s))return'Du hast alles. Tippe auf „Herstellen“';return'Du hast alles. '+(s===2?'Stell dich ans Feuer':'Geh zu deiner Werkbank'+(s===3?' Stufe 2':s===4?' Stufe 3':''))+', nur dort lässt es sich herstellen'},
  // Bauziele: erst der Bauplan, dann der Rohstoff, dann das Setzen
  BAU:{'Baue einen Ofen':'ofen','Baue die Werkbank Stufe 2':'bench2','Baue einen Geschützturm':'turret'},
  // Bauplan noch nicht gelernt: günstigster Weg dorthin im Techtree
@@ -21,7 +23,7 @@ const SRT={
   // Schloss: Erst der Schrott, dann die Tür. Ohne Tür sagt die Hilfe unten, was sie kostet
   if(q[0].startsWith('Sichere eine Tür')&&['door','btuer','stuer'].some(k=>B(k))){const t=this.satz(SCHLOSS.key.bd);return t?t+'. Fässer an den Straßen geben Schrott':'Du hast alles. Stell dich an deine Tür und tippe auf „Schloss“'}
   const w=this.weiter(q[0]);if(w)return w;
-  const h=hilfe();if(!h||!h.t)return'';if(!h.ok)return this.satz(h.c);return h.t==='craft'?'Du hast alles. Tippe auf „Herstellen“':'Du hast alles. Öffne das Baumenü'}};
+  const h=hilfe();if(!h||!h.t)return'';if(!h.ok)return this.satz(h.c);return h.t==='craft'?this.werk(h.k):'Du hast alles. Öffne das Baumenü'}};
 {const a0=anZiel;anZiel=function(q){const r=a0(q);if(r!==q&&r[0]!==q[0])return r;const t=SRT.text(q);if(!t)return r;const n=r.slice();n[2]=t;return n}}
 // Ereignisse kommen einzeln: Nach jedem bleibt Zeit, hinzugehen. Was noch warten muss, kommt später am selben Tag
 const EVG={ruf:0,t:-999,g:null,pause:150,
