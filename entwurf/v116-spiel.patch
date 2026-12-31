@@ -1,6 +1,6 @@
 diff -ruN '--exclude=*.webp' n115/restlicht/index.html n116/restlicht/index.html
 --- n115/restlicht/index.html	2026-12-31 03:16:07.099241314 +0000
-+++ n116/restlicht/index.html	2026-12-31 03:26:10.159379759 +0000
++++ n116/restlicht/index.html	2026-12-31 03:51:56.919494953 +0000
 @@ -1,10 +1,10 @@
  <!DOCTYPE html>
 -<html lang="de" data-v="115"><head><meta charset="utf-8">
@@ -54,8 +54,87 @@ diff -ruN '--exclude=*.webp' n115/restlicht/index.html n116/restlicht/index.html
 +<script src="js/wegpunkt.js?v=116"></script><script src="js/schuetze.js?v=116"></script><script src="js/sprengung.js?v=116"></script><script src="js/techbaum.js?v=116"></script><script src="js/feindbasis.js?v=116"></script><script src="js/faellen.js?v=116"></script><script src="js/feuer.js?v=116"></script><script src="js/bauteile.js?v=116"></script>
 +<script src="js/treppen.js?v=116"></script><script src="js/decke.js?v=116"></script><script src="js/einsturz.js?v=116"></script><script src="js/ziehen.js?v=116"></script><script src="js/waffen4.js?v=116"></script><script src="js/waffen5.js?v=116"></script><script src="js/material.js?v=116"></script><script src="js/bodenstaendig.js?v=116"></script><script src="js/greifen.js?v=116"></script><script src="js/essen.js?v=116"></script><script src="js/kleider3.js?v=116"></script><script src="js/physik.js?v=116"></script><script src="js/vorhang.js?v=116"></script><script src="js/rohstoffe.js?v=116"></script><script src="js/mitspieler.js?v=116"></script><script src="js/begegnung.js?v=116"></script><script src="js/presse.js?v=116"></script><script src="js/ziele.js?v=116"></script><script src="js/fern.js?v=116"></script><script src="js/technikraum.js?v=116"></script><script src="js/jagd.js?v=116"></script><script src="js/leiste.js?v=116"></script><script src="js/knopfplatz.js?v=116"></script><script src="js/ruhe.js?v=116"></script><script src="js/schritte.js?v=116"></script><script src="js/vorlad.js?v=116"></script><script src="js/tour.js?v=116"></script><script src="js/suess.js?v=116"></script><script src="js/mahnung.js?v=116"></script><script src="js/taktik.js?v=116"></script>
 +<script src="js/frieden.js?v=116"></script><script src="js/wege.js?v=116"></script><script src="js/zeitkiste.js?v=116"></script><script src="js/bogen2.js?v=116"></script><script src="js/still.js?v=116"></script><script src="js/stand.js?v=116"></script><script src="js/spur.js?v=116"></script><script src="js/boden.js?v=116"></script><script src="js/team.js?v=116"></script><script src="js/duell.js?v=116"></script><script src="js/gast.js?v=116"></script><script src="js/baufach.js?v=116"></script>
-+<script src="js/leib.js?v=116"></script><script src="js/mitfahren.js?v=116"></script><script src="js/vieh3.js?v=116"></script><script src="js/wunden.js?v=116"></script><script src="js/helfen.js?v=116"></script><script src="js/waffen6.js?v=116"></script><script src="js/forschung.js?v=116"></script><script src="js/motor.js?v=116"></script><script src="js/werk.js?v=116"></script><script src="js/chat.js?v=116"></script><script src="js/herstellen.js?v=116"></script><script src="js/leiser.js?v=116"></script><script src="js/kartenbild.js?v=116"></script><script src="js/dranbleiben.js?v=116"></script><script src="js/signal.js?v=116"></script><script src="js/fallen.js?v=116"></script><script src="js/web.js?v=116"></script>
++<script src="js/leib.js?v=116"></script><script src="js/mitfahren.js?v=116"></script><script src="js/vieh3.js?v=116"></script><script src="js/wunden.js?v=116"></script><script src="js/helfen.js?v=116"></script><script src="js/waffen6.js?v=116"></script><script src="js/forschung.js?v=116"></script><script src="js/motor.js?v=116"></script><script src="js/werk.js?v=116"></script><script src="js/chat.js?v=116"></script><script src="js/herstellen.js?v=116"></script><script src="js/leiser.js?v=116"></script><script src="js/kartenbild.js?v=116"></script><script src="js/dranbleiben.js?v=116"></script><script src="js/signal.js?v=116"></script><script src="js/fallen.js?v=116"></script><script src="js/boot.js?v=116"></script><script src="js/web.js?v=116"></script>
  </body></html>
+diff -ruN '--exclude=*.webp' n115/restlicht/js/auto.js n116/restlicht/js/auto.js
+--- n115/restlicht/js/auto.js	2026-12-31 01:36:24.415253757 +0000
++++ n116/restlicht/js/auto.js	2026-12-31 03:51:56.912021357 +0000
+@@ -7,7 +7,7 @@
+   const setze=(id,w,h)=>{for(let t=0;t<900;t++){const q=4+t/60,x=Math.round(g.x+(r()*2-1)*q),y=Math.round(g.y+(r()*2-1)*q);if(!frei(x-1,y-1,w+2,h+2)||!zuFussIn(z,at(x,y+h),at(80,84)))continue;for(let b=0;b<h;b++)for(let a=0;a<w;a++){z.o[at(x+a,y+b)]=0;delete z.hp[at(x+a,y+b)]}z.gone=z.gone.filter(e=>!(e[0]%W>=x-1&&e[0]%W<=x+w&&(e[0]/W|0)>=y-1&&(e[0]/W|0)<=y+h));z.o[at(x+(w>>1),y+h-1)]=OID[id];if(w>1)for(const a of[0,w-1])z.o[at(x+a,y+h-1)]=OID.sperr;return true}return false};
+   setze('jeep',3,1);setze('zapf',1,1)}
+ const inZ0=(z,x,y)=>x>1&&y>1&&x<z.w-2&&y<z.h-2;
+-const faehrt=()=>!!(S&&(S.auto&&S.auto.f||S.heli&&S.heli.f));
++const faehrt=()=>!!(S&&(S.auto&&S.auto.f||S.heli&&S.heli.f||S.boot&&S.boot.f));
+ const autoDa=()=>S.auto&&!S.wo&&!S.in&&!S.fz&&hyp(S.auto.x-P.x,S.auto.y-P.y)<27;
+ function autoKnopf(){if(faehrt())return{t:Math.abs(S.auto.v)>25?'Bremsen':'Aussteigen',au:'raus'};if(!autoDa())return null;const w=S.auto,vor=(P.x-w.x)*Math.cos(w.a)+(P.y-w.y)*Math.sin(w.a);
+   if(w.t<8&&cnt('benzin')||vor>9&&w.t<=50&&cnt('benzin'))return{t:'Tanken',au:'tank'};if(w.hp<20||vor>9&&w.hp<90)return{t:'Reparieren',au:'rep'};return vor<-9?{t:'Kofferraum',au:'kof'}:{t:'Einsteigen',au:'rein'}}
+diff -ruN '--exclude=*.webp' n115/restlicht/js/boot.js n116/restlicht/js/boot.js
+--- n115/restlicht/js/boot.js	1970-01-01 00:00:00.000000000 +0000
++++ n116/restlicht/js/boot.js	2026-12-31 03:57:05.199823238 +0000
+@@ -0,0 +1,63 @@
++// Restlicht: ein offenes Aluminiumboot mit Außenborder. Es liegt am Ufer in der Nähe des Starts, gehört jedem, der einsteigt, und trägt einen Mitfahrer.
++// S.boot={x,y,a Richtung,v Tempo,hp 0-100,t Tank 0-100,f sitzt der Spieler drin,ge schon gefunden}
++'use strict';
++const BOOT_V=158,BOO={b:0,t:0,nr:0};
++// Das Fahrzeug, in dem der Spieler gerade sitzt (sonst der Wagen)
++const fzg=()=>S.heli&&S.heli.f?S.heli:S.boot&&S.boot.f?S.boot:S.auto;
++const imBoot=()=>!!(S&&S.boot&&S.boot.f);
++// Offenes Meer vom Kartenrand aus; Tümpel zählen nicht
++function bootMeer(z){if(BOO.z===z&&BOO.m)return BOO.m;const W=z.w,H=z.h,m=new Uint8Array(W*H),q=[];const rein=i=>{if(!m[i]&&z.g[i]===G.WATER){m[i]=1;q.push(i)}};for(let x=0;x<W;x++){rein(x);rein((H-1)*W+x)}for(let y=0;y<H;y++){rein(y*W);rein(y*W+W-1)}while(q.length){const i=q.pop(),x=i%W;if(x)rein(i-1);if(x<W-1)rein(i+1);if(i>=W)rein(i-W);if(i<W*(H-1))rein(i+W)}BOO.z=z;return BOO.m=m}
++// Ist hier Fahrwasser? Geprüft werden Mitte, Bug, Heck und die Seiten
++const bootNass=(z,x,y)=>{const X=x>>4,Y=y>>4;if(X<2||Y<2||X>=z.w-2||Y>=z.h-2)return false;const i=Y*z.w+X,o=O[z.o[i]];return z.g[i]===G.WATER&&!RD.has(i)&&!(o&&o.so)};
++function bootFrei(z,x,y,a){const c=Math.cos(a),s=Math.sin(a);for(const[u,v]of[[0,0],[22,0],[-20,0],[12,8],[12,-8],[-12,8],[-12,-8]])if(!bootNass(z,x+c*u-s*v,y+s*u+c*v))return false;return true}
++function bootBau(){if(S.boot||S.wo||S.tp||S.in||!S.over||!P)return;const z=S.over,W=z.w,m=bootMeer(z),px=P.x>>4,py=P.y>>4,L=[];
++  for(let y=4;y<z.h-4;y+=2)for(let x=4;x<W-4;x+=2){const i=y*W+x;if(!m[i])continue;let u=null;for(const[a,b]of[[2,0],[-2,0],[0,2],[0,-2]]){const g=z.g[i+b*W+a];if(g===G.SAND||g===G.GRASS||g===G.DIRT||g===G.FOREST){u=[a,b];break}}if(u)L.push([hyp(x-px,y-py),x,y,u])}
++  L.sort((a,b)=>a[0]-b[0]);let k=S.gast?(Math.max(2,NET.id||2)-1):0,vor=[];for(const[,x,y,u]of L){const X=x*T+8,Y=y*T+8,A=Math.atan2(-u[1],-u[0]);if(vor.some(q=>hyp(q[0]-X,q[1]-Y)<10*T)||!bootFrei(z,X,Y,A)||!bootFrei(z,X-u[0]*T*2,Y-u[1]*T*2,A))continue;vor.push([X,Y]);if(k-->0)continue;S.boot={x:X,y:Y,a:A,v:0,hp:100,t:30,f:0};return}}
++const bootNah=()=>S.boot&&!S.wo&&!S.in&&!S.fz&&!S.tp&&EGO.on&&!sail()&&!(P.bod>0)&&hyp(S.boot.x-P.x,S.boot.y-P.y)<46;
++function bootKnopf(){const w=S.boot;if(imBoot())return Math.abs(w.v)>40?{t:'Motor aus',au:'bbrems'}:{t:'Aussteigen',au:'braus'};if(!bootNah())return null;if(w.hp<20)return{t:'Boot flicken',au:'brep'};if(w.t<8&&cnt('benzin'))return{t:'Boot tanken',au:'btank'};return{t:'Ins Boot',au:'brein'}}
++function bootTun(k){const w=S.boot;if(!w)return;
++  if(k==='btank'){take('benzin',1);w.t=Math.min(100,w.t+50);SND.fx('drink');say('Tank: '+Math.round(w.t)+' %')}
++  if(k==='brep'){if(cnt('holz')<15){SND.fx('no');return say('Zum Flicken brauchst du 15 Holz')}take('holz',15);w.hp=Math.min(100,w.hp+40);SND.fx('metal');say('Boot: '+Math.round(w.hp)+' %')}
++  if(k==='bbrems'){w.aus=1;return}
++  if(k==='brein'){if(P.bein)return say('Mit dem gebrochenen Bein kommst du nicht hinein');pfRaus();SPR.h=SPR.v=SPR.luft=0;w.f=1;w.v=0;w.aus=0;w.ge=1;P.x=w.x;P.y=w.y;P.kx=P.ky=0;EGO.yaw=w.a;EGO.nick=-.12;SND.fx('splash');if(!S.booN){S.booN=1;UI.big('Der Motor springt an','Der Stick lenkt und gibt Gas. Ohne Benzin wird gepaddelt.')}if(w.t<=0)say('Der Tank ist leer, du paddelst')}
++  if(k==='braus')bootRaus();UI.dirty=1;SAVE.now(S)}
++// Aussteigen: am liebsten an Land, sonst neben das Boot ins Wasser
++function bootRaus(){const w=S.boot,z=S.over;w.f=0;w.v=0;w.aus=0;SND.fx('splash');for(let r=14;r<66;r+=5)for(const q of[0,.6,-.6,1.2,-1.2,1.8,-1.8,2.6,-2.6,3.14]){const x=w.x+Math.cos(w.a+q)*r,y=w.y+Math.sin(w.a+q)*r,i=(y>>4)*z.w+(x>>4);if(!inZ0(z,x>>4,y>>4)||z.g[i]===G.WATER&&!RD.has(i)||boxHit(x,y,4))continue;P.x=x;P.y=y;SAVE.now(S);return}P.x=w.x+Math.cos(w.a+1.57)*20;P.y=w.y+Math.sin(w.a+1.57)*20;SAVE.now(S)}
++function bootFahrt(dt,mx,my){const w=S.boot,ml=Math.min(1,hyp(mx,my)),leer=w.t<=0;let ziel=0;if(ml>.15){w.aus=0;const d=((Math.atan2(my,mx)-w.a+Math.PI*3)%TAU)-Math.PI;w.dr=(w.dr||0)+(clamp(d*1.6,-1,1)*(.5+Math.min(1,Math.abs(w.v)/70)*.95)-(w.dr||0))*Math.min(1,dt*3.2);ziel=ml*(leer?26:BOOT_V)*clamp(Math.cos(d)*1.2,.25,1)*(w.hp<30?.7:1);if(!leer){w.t=Math.max(0,w.t-dt*.3*(.35+ml*.65));if(w.t<=0){say('Der Tank ist leer, du paddelst');SND.fx('no')}}}else w.dr=(w.dr||0)*Math.pow(.04,dt);
++  /* Im Wasser bremst nichts schlagartig: lange ausgleiten, mit ausgeschaltetem Motor etwas schneller */w.v+=(ziel-w.v)*(1-Math.exp(-dt*(ziel>w.v?.95:w.aus?1.9:.7)));if(ziel===0&&w.v<3)w.v=0;const z=S.over,na=((w.a+w.dr*dt+Math.PI*3)%TAU)-Math.PI;if(bootFrei(z,w.x,w.y,na))w.a=na;else w.dr=0;
++  const c=Math.cos(w.a),s=Math.sin(w.a),nx=w.x+c*w.v*dt,ny=w.y+s*w.v*dt;if(bootFrei(z,nx,ny,w.a)){S.st.boot=(S.st.boot||0)+hyp(nx-w.x,ny-w.y)/T;w.x=nx;w.y=ny}else{if(w.v>95){w.hp=Math.max(0,w.hp-(w.v-80)*.1);SND.fx('slam');shake=Math.max(shake,5)}else if(w.v>30)SND.fx('step');/* Festgefahren: rückwärts wieder frei kommen */w.v=0;if(!bootFrei(z,w.x,w.y,w.a)||ml>.15){w.fest=(w.fest||0)+dt;if(w.fest>.6)for(let r=4;r<40;r+=4){let ok=0;for(const q of[3.14,2.4,-2.4,1.57,-1.57,.8,-.8]){const x=w.x+Math.cos(w.a+q)*r,y=w.y+Math.sin(w.a+q)*r,A=Math.atan2(my||s,mx||c);if(bootFrei(z,x,y,A)){w.x=x;w.y=y;w.a=A;ok=1;break}}if(ok){w.fest=0;break}}}}
++  P.x=w.x;P.y=w.y;P.ang=w.a;P.mov=false;P.roll=0;P.dir=Math.abs(c)>.7?(c>0?2:3):s>0?0:1;
++  if(w.v>28&&Math.random()<dt*w.v*.3){const q=Math.random()<.5?1:-1;part(w.x-c*30-s*q*6,w.y-s*30+c*q*6,'#e6f4f8',22+w.v*.12,.55)}if(w.v>70&&Math.random()<dt*w.v*.16){const q=Math.random()<.5?1:-1;part(w.x+c*16-s*q*13,w.y+s*16+c*q*13,'#d8edf4',26,.4)}
++  if((BOO.b-=dt)<=0){BOO.b=.09;if(!leer)SND.motor(58+w.v*.62,.018+w.v*.00018)}
++  if((BOO.t-=dt)<=0){BOO.t=1;if(leer&&ml>.15)SND.noise(.3,700,{v:.07,to:380});if(w.v>40&&!leer)for(const e of E)if(e.st==='idle'&&!e.m.prey&&!e.sp&&!e.m.mensch&&hyp(e.x-w.x,e.y-w.y)<120)e.st='chase'}
++  if(w.hp<=0){say('Das Boot ist leck geschlagen. Mit Holz lässt es sich flicken.');bootRaus()}}
++{const f0=fahren;fahren=function(dt,mx,my){return imBoot()?bootFahrt(dt,mx,my):f0(dt,mx,my)};
++ const k0=autoKnopf;autoKnopf=function(){if(imBoot())return bootKnopf();return k0()||bootKnopf()};
++ const a0=autoTun;autoTun=function(k){return /^(btank|brep|bbrems|brein|braus)$/.test(k)?bootTun(k):a0(k)};
++ const t0=aussteigen;aussteigen=function(){return imBoot()?bootRaus():t0()};
++ const d0=die;die=function(w){if(imBoot()){S.boot.f=0;S.boot.v=0}return d0(w)};
++ const e0=enter;enter=function(...a){const r=e0.apply(this,a);try{bootBau();if(imBoot()){if(S.in||S.wo||S.fz||!EGO.on)S.boot.f=0;else{P.x=S.boot.x;P.y=S.boot.y}}}catch(e){reportError(e)}return r};
++ // Kamera sitzt hinten auf der Bank, das Boot wiegt sich und hebt bei Fahrt die Nase
++ const h0=EGO.hand;EGO.hand=function(dt){if(imBoot())bootAuge(this.k,S.boot,-.95,0);return h0.call(this,dt)};
++ /* floss() läuft vor dem Abschluss der Bildliste, danach käme das Boot zu spät */const l0=EGO.floss;EGO.floss=function(...q){l0.apply(this,q);if(S.in||S.wo||Z.lvl)return;const w=S.boot;if(w){if(!w.ge&&hyp(w.x-P.x,w.y-P.y)<12*T)w.ge=1;if(hyp(w.x-P.x,w.y-P.y)<this.R*T*1.2)bootBild(this,w)}if(NET.n)for(const s of NET.sp.values())if(s.boot&&!s.oo&&hyp(s.boot.x-P.x,s.boot.y-P.y)<this.R*T*1.2)bootBild(this,s.boot)}}
++const bootLage=w=>{const f=Math.min(1,Math.abs(w.v||0)/BOOT_V),t=REN.t+(w.id||0);return{y:-.33+Math.sin(t*1.7)*.035+f*.06+(f>.4?Math.sin(t*11)*.012*f:0),n:f*.085+Math.sin(t*1.3)*.012,r:Math.sin(t*1.1)*.025+clamp((w.dr||0)*f*.13,-.16,.16)}};
++function bootMat(w,M){const l=bootLage(w),e=bootMat.e||(bootMat.e=new THREE.Euler()),q=bootMat.q||(bootMat.q=new THREE.Quaternion()),p=bootMat.p||(bootMat.p=new THREE.Vector3()),s=bootMat.s||(bootMat.s=new THREE.Vector3(1,1,1));e.set(l.r,-w.a,l.n,'YZX');q.setFromEuler(e);p.set(w.x/T,l.y,w.y/T);return M.compose(p,q,s)}
++function bootAuge(k,w,vor,seit){const M=bootMat(w,bootAuge.m||(bootAuge.m=new THREE.Matrix4())),v=bootAuge.v||(bootAuge.v=new THREE.Vector3());v.set(vor,1.2,seit).applyMatrix4(M);k.position.copy(v);k.rotation.z+=bootLage(w).r*.6;k.updateMatrixWorld()}
++function bootBild(e,w){const t=M3.bootx||(M3.bootx=moebelM('bootx')),M=bootMat(w,bootBild.m||(bootBild.m=new THREE.Matrix4()));t.forEach((q,k)=>e.rein(e.topf('boot'+k,q.g,q.s,{max:4}),M))}
++// Rumpf aus Querschnitten: außen Lack mit Kratzern, innen blankes Blech mit Boden über der Wasserlinie, dazu Spanten, Bänke, Paddel, Kanister und Motor
++MOEBB.bootx=o=>{const N=17,X=i=>-1.72+3.62*i/(N-1),be=x=>{const t=clamp((x-.35)/1.56,0,1);return(.7+Math.min(0,x+.6)*.05)*Math.sqrt(1-t*t*.985)},kie=x=>-.2+Math.pow(clamp((x-.5)/1.4,0,1),2)*.3,bor=x=>.4+Math.pow(clamp((x+.2)/2.1,0,1),2)*.2;
++  const quer=(x,d)=>{const b=Math.max(.012,be(x)-d),k=kie(x)+d,g=bor(x);return[[b*.93,g],[b,g-.03],[b*.985,lerp(k,g,.55)],[b*.86,lerp(k,g,.24)],[b*.5,k+.04],[0,k]]};
++  const nz=(p,f)=>vnoise(p[0]*f+40,p[1]*f*1.6+p[2]*f+40,3),A1=farb('#56684f'),A2=farb('#7d8b80'),B1=farb('#8f979a'),RO=farb('#6d5138');
++  const aus=p=>{const n=nz(p,5)*.6+nz(p,17)*.4,kr=clamp((n-.62)*7,0,1),al=clamp((-p[1]+.02)*5,0,.55),s=.82+nz(p,9)*.3;return A1.map((v,i)=>lerp(lerp(v,A2[i],kr*.8),[.13,.17,.11][i],al)*s)},inn=p=>{const n=nz(p,6),sch=clamp((.14-p[1])*4,0,.5),r=clamp((nz(p,13)-.7)*5,0,.7);return B1.map((v,i)=>lerp(lerp(v*(.72+n*.36),RO[i]*.7,r),.12,sch*.6))};
++  const flaeche=(d,col,um)=>{for(const m of[1,-1])for(let i=0;i<N-1;i++){const a=quer(X(i),d),b=quer(X(i+1),d);for(let j=0;j<5;j++){const p=[X(i),a[j][1],a[j][0]*m],q=[X(i+1),b[j][1],b[j][0]*m],r=[X(i+1),b[j+1][1],b[j+1][0]*m],s=[X(i),a[j+1][1],a[j+1][0]*m],u=q.map((v,k)=>r[k]-p[k]),w=q.map((v,k)=>s[k]-v);let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(v=>v/l);const raus=n[2]*m*(j<3?1:0)-n[1]*(j<3?0:1);if((raus<0)!==!!um)n=n.map(v=>-v);const c=[p,q,r,s].map(col);/* Ecken so ordnen, dass die Vorderseite zur Normale zeigt */const V=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],vorn=V[0]*n[0]+V[1]*n[1]+V[2]*n[2]>0;vorn?o.C.quad(p,q,r,s,n,undefined,c):o.C.quad(q,p,s,r,n,undefined,[c[1],c[0],c[3],c[2]])}}};
++  flaeche(0,aus,0);flaeche(.028,inn,1);
++  /* Spiegel hinten, Bordkante, Kiel */const h=quer(X(0),0);o.m(-1.75,-.16,-.6,-1.7,.12,.6,'#50604a',.02);o.m(-1.75,.1,-h[1][0],-1.7,.42,h[1][0],'#56684f',.02);o.m(-1.8,.2,-.2,-1.66,.47,.2,'#6b5236',.012);
++  for(const m of[1,-1])for(let i=0;i<N-1;i++){const a=quer(X(i),0)[1],b=quer(X(i+1),0)[1];o.r([X(i),a[1]+.03,a[0]*m],[X(i+1),b[1]+.03,b[0]*m],.022,.022,'#a3abad',7)}o.r([1.2,kie(1.2)-.01,0],[1.9,.56,0],.02,.016,'#9aa2a4',6);
++  /* Steven und kleines Vordeck schließen den Bug */o.m(1.84,kie(1.86)-.03,-.095,1.94,.63,.095,'#56684f',.02);o.m(1.9,.44,-.1,1.965,.52,.1,'#3a4046',.012);{const g=bor(1.42)+.035,h=.635,w=be(1.42),a=[1.42,g,w],b=[1.9,h,.1],c=[1.9,h,-.1],d=[1.42,g,-w],k=farb('#66775d');o.C.quad(a,b,c,d,[0,1,0],undefined,k);o.C.quad(b,a,d,c,[0,1,0],undefined,k);o.m(1.4,g-.05,-w+.02,1.43,g+.012,w-.02,'#56684f',.008)}
++  /* Boden über der Wasserlinie */for(let i=0;i<13;i++){const x=-1.64+i*.225,b=Math.max(.05,be(x+.1)*.86);if(x>1.2)break;o.m(x,.075,-b,x+.212,.1,b,i%3?'#7f8789':'#757d80',.006)}
++  for(const x of[-1.1,-.35,.4,1.02]){const q=quer(x,.03);for(const m of[1,-1])for(let j=1;j<4;j++)o.r([x,q[j][1],q[j][0]*m],[x,q[j+1][1],q[j+1][0]*m],.013,.013,'#8a9294',5)}
++  /* Bänke */for(const[x,b]of[[-1.18,.34],[-.12,.3],[.86,.28]]){const w=be(x)-.03;for(let k=0;k<2;k++)o.m(x-b/2+k*b/2+.004,.31,-w,x+k*b/2-.004,.345,w,k?'#8f6a42':'#84603a',.008);for(const s of[-1,1])o.m(x-.02,.09,s*w*.55-.02,x+.02,.315,s*w*.55+.02,'#7b8386',.006)}
++  /* Paddel, Kanister, Seil */o.r([-.95,.36,.5],[.75,.37,.46],.018,.016,'#9a7446',7);o.m(.72,.345,.395,1.1,.365,.525,'#8a653b',.01);o.m(-.68,.1,-.52,-.42,.42,-.36,'#8f2f24',.03,3);o.r([-.6,.42,-.44],[-.6,.46,-.44],.022,.022,'#1d1f22',8);for(let i=0;i<18;i++){const a=i/18*TAU,b=(i+1)/18*TAU;for(const[r,y]of[[.13,.12],[.105,.14]])o.r([1.13+Math.cos(a)*r,y,Math.sin(a)*r],[1.13+Math.cos(b)*r,y,Math.sin(b)*r],.014,.014,'#b7a47a',5)}
++  /* Außenborder: Haube, Schaft, Schraube, Pinne */o.m(-2.08,.5,-.14,-1.76,.6,.14,'#2b2f34',.03,3);o.m(-2.1,.58,-.155,-1.74,.84,.155,'#3d434a',.06,4);o.m(-2.105,.66,-.158,-1.735,.7,.158,'#b9502d',.02,3);o.m(-1.99,-.38,-.045,-1.86,.52,.045,'#33383e',.02);o.m(-2.1,-.3,-.09,-1.78,-.27,.09,'#33383e',.01);o.r([-2.06,-.42,0],[-1.8,-.42,0],.045,.03,'#2b2f34',8);o.m(-1.84,.28,-.09,-1.7,.5,.09,'#4a5057',.015);o.r([-1.78,.62,0],[-1.28,.7,.05],.018,.016,'#4a5057',7);o.r([-1.28,.7,.05],[-1.14,.715,.065],.024,.024,'#17181b',8)};
++// Andere stehen nicht auf dem Wasser, sondern waten und schwimmen darin
++{const m0=EGO.mensch;EGO.mensch=function(k,x,y,z,ga,o){const e=o&&o.e;if(e&&typeof e==='object'&&!e.z&&!S.fz&&!S.in&&!Z.lvl){const t=y<.5?wasserTiefe(x*T,z*T):0;if(t||e.wt){e.wt=(e.wt||0)+(t-(e.wt||0))*.12;if(e.wt<.02)e.wt=0;y-=e.wt-(e.wt>1?Math.sin(REN.t*2.1+x)*.05:0)}}return m0.call(this,k,x,y,z,ga,o)}}
 diff -ruN '--exclude=*.webp' n115/restlicht/js/core.js n116/restlicht/js/core.js
 --- n115/restlicht/js/core.js	2026-12-31 01:36:24.414600253 +0000
 +++ n116/restlicht/js/core.js	2026-12-31 03:34:00.035506549 +0000
@@ -68,6 +147,18 @@ diff -ruN '--exclude=*.webp' n115/restlicht/js/core.js n116/restlicht/js/core.js
    bogen:{n:'Bogen',k:'gun',dmg:19,cd:.62,rg:190,am:'pfeil',sp:260,d:'Halten spannt, Loslassen schießt. Leise, braucht Pfeile.'},
    pistole:{n:'Rohrpistole',r:1,k:'gun',dmg:30,cd:.48,rg:205,am:'kugel',sp:420,d:'Selbst gebaut. Braucht Kugeln.'},
    werfer:{n:'Granatwerfer',r:3,k:'gun',gr:1,dmg:120,cd:1.15,rg:190,am:'granate',sp:500,d:'Verschießt Granaten weit und genau. Halte Abstand zum Einschlag!'},
+diff -ruN '--exclude=*.webp' n115/restlicht/js/ego.js n116/restlicht/js/ego.js
+--- n115/restlicht/js/ego.js	2026-12-31 02:57:58.779195616 +0000
++++ n116/restlicht/js/ego.js	2026-12-31 03:51:56.913473999 +0000
+@@ -285,7 +285,7 @@
+   context=function(){if(!EGO.on)return c0();an=1;try{return vorn(8,c0)}finally{an=0}}}schaden=function(){return EGO.on?vorn(6,g0):g0()};vorWand=function(){return EGO.on?vorn(4,v0):v0()};
+   // Freier Schuss, auch wenn niemand im Visier ist
+   const a0=act;act=function(){if(EGO.on&&!(P.cd>0||P.roll>0)&&!faehrt()&&!wurfDa()){const w=weapon();if(w.k==='gun'&&P.inv[P.sel]&&P.inv[P.sel].i===w.id&&!laedt(w)&&!w.gr&&!nearestMob(w.rg,1)&&!nearestMob(40)&&harvestTarget()<0){const m={r:0,big:0},e={x:P.x+Math.cos(EGO.yaw)*w.rg,y:P.y+Math.sin(EGO.yaw)*w.rg,z:S.fz,hp:1,max:1,m},n1=nearestMob;nearestMob=()=>e;try{a0()}finally{nearestMob=n1}return}}a0()};
+-  update=function(dt){if(!EGO.on)return u0(dt);const x=EGO.sx,y=EGO.sy,c=Math.cos(EGO.yaw),s=Math.sin(EGO.yaw);if(!dead)EGO.schwung(dt,-c*y-s*x,-s*y+c*x);P.ang=EGO.yaw;const dir=Math.abs(c)>.7?(c>0?2:3):s>0?0:1;if(!faehrt())P.dir=dir;if(build&&IN.act&&(EGO.bt=(EGO.bt||0)-dt)<=0&&!paused){EGO.bt=.16;const f=EGO.zielRoh().map(Math.floor)+'';if(EGO.bf!==f){EGO.setz();EGO.bf=f}}else if(!IN.act){EGO.bf=null;EGO.bt=0}u0(dt);if(!faehrt()){P.ang=EGO.yaw;P.dir=dir}else if((EGO.sx||EGO.sy)&&!fliegt()){/* Blick folgt dem Wagen sanft */let d=((S.auto.a-EGO.yaw+Math.PI*3)%TAU)-Math.PI;if(!EGO.bl)EGO.yaw+=d*Math.min(1,dt*1.6)}};
++  update=function(dt){if(!EGO.on)return u0(dt);const x=EGO.sx,y=EGO.sy,c=Math.cos(EGO.yaw),s=Math.sin(EGO.yaw);if(!dead)EGO.schwung(dt,-c*y-s*x,-s*y+c*x);P.ang=EGO.yaw;const dir=Math.abs(c)>.7?(c>0?2:3):s>0?0:1;if(!faehrt())P.dir=dir;if(build&&IN.act&&(EGO.bt=(EGO.bt||0)-dt)<=0&&!paused){EGO.bt=.16;const f=EGO.zielRoh().map(Math.floor)+'';if(EGO.bf!==f){EGO.setz();EGO.bf=f}}else if(!IN.act){EGO.bf=null;EGO.bt=0}u0(dt);if(!faehrt()){P.ang=EGO.yaw;P.dir=dir}else if((EGO.sx||EGO.sy)&&!fliegt()){/* Blick folgt dem Wagen sanft */let d=((fzg().a-EGO.yaw+Math.PI*3)%TAU)-Math.PI;if(!EGO.bl)EGO.yaw+=d*Math.min(1,dt*1.6)}};
+   // Nach dem Tod bleibt der Blick dort, wo die Figur gefallen ist, auch wenn der Stand sie schon ans Bett gesetzt hat
+   let TODORT=null;const rs0=respawnState;respawnState=function(){TODORT={Z,x:P.x,y:P.y,in:S.in,fz:S.fz};rs0()};
+   REN.draw=function(dt){if(!EGO.on)return d0.call(this,dt);if((EGO.st=(EGO.st||0)-dt)<=0){EGO.st=.1;EGO.schau();if(!EGO.gel){$('weis2').hidden=!!UI.p||dead||!$('vor').hidden||!S.bew||!!build}}const t=dead&&TODORT&&TODORT.Z===Z?TODORT:null;if(!t)return EGO.draw(dt);const m=[P.x,P.y,S.in,S.fz];P.x=t.x;P.y=t.y;S.in=t.in;S.fz=t.fz;try{EGO.draw(dt)}finally{[P.x,P.y,S.in,S.fz]=m}};REN.dirty=function(i){ds.call(this,i);if(EGO.da)EGO.schmutz(i)};REN.resize=function(){rs.call(this);EGO.groesse()};REN.reset=function(){rr.call(this);if(EGO.da)EGO.frisch()};
 diff -ruN '--exclude=*.webp' n115/restlicht/js/fallen.js n116/restlicht/js/fallen.js
 --- n115/restlicht/js/fallen.js	1970-01-01 00:00:00.000000000 +0000
 +++ n116/restlicht/js/fallen.js	2026-12-31 03:31:29.302067555 +0000
@@ -126,6 +217,27 @@ diff -ruN '--exclude=*.webp' n115/restlicht/js/fallen.js n116/restlicht/js/falle
 + blendg:o=>{o._('matt','#2f3336').dreh([[0,-.42],[.14,-.42],[.17,-.4],[.17,-.33],[.15,-.31],[.15,.16],[.17,.18],[.17,.25],[.13,.27],[0,.27]],30);for(let r=0;r<4;r++)for(let i=0;i<7;i++){const a=(i+r%2*.5)/7*TAU,y=-.23+r*.1;o._('kohle','#0b0c0d').st([Math.cos(a)*.146,y,Math.sin(a)*.146],[Math.cos(a)*.153,y,Math.sin(a)*.153],.026,.026,12)}
 +  o._('metall','#8b9197').dreh([[.09,.26],[.1,.26],[.1,.35],[.07,.38],[0,.38]],24);o._('metall','#a5abb0').rohr([[.04,.365,0],[.14,.37,0],[.2,.28,0],[.205,-.1,0]],.02,10,{fl:1.8});o._('metall','#cfd2d4').rohr(bogenP(t=>[-.14+Math.cos(t*TAU)*.075,.32+Math.sin(t*TAU)*.075,.02],22),.012,8)}});
 +{const b0=gartenBilder;gartenBilder=function(){b0();for(const[k,a,b]of[['rauchg','#5d6a5a','#c9cbc4'],['blendg','#2f3336','#8b9197']]){const c=cv(16,16);R(c,4,5,8,8,a);R(c,5,6,3,3,b);IC[k]=outline(c);ICU[k]=IC[k].toDataURL()}}}
+diff -ruN '--exclude=*.webp' n115/restlicht/js/game.js n116/restlicht/js/game.js
+--- n115/restlicht/js/game.js	2026-12-31 01:52:24.084369959 +0000
++++ n116/restlicht/js/game.js	2026-12-31 03:51:56.912897533 +0000
+@@ -100,7 +100,7 @@
+     if(e.k==='boss'){S.st.boss++;Z.won=1;shake=12;SND.fx('quest');UI.big('Der Wärter ist besiegt','Im Tresor liegt der Funkkern');for(const x of E)if(x!==e&&x.add)x.hp=0;SAVE.now(S)}if(e.k==='koloss')kolossTot(e);pzTot(e);festTot(e);bandeTot(e);gefTot(e);weltTot(e);if(e.k==='fuerst')fuerstTot(e);quest()}}
+ let DZ=null;
+ function drop(i,q,x,y){DR.push({i,q,z:DZ??S.fz,x:x+Math.random()*12-6,y:y+Math.random()*8-4,l:0,wait:.35})}
+-function hurt(d,x,y,src){if(P!==S.p||(S.fz&&src==='der Koloss'))return;if(dead||P.inv0>0||P.roll>0)return;if(faehrt()){S.auto.hp=Math.max(0,S.auto.hp-d*.35);P.inv0=.3;SND.fx('metal');shake=Math.max(shake,2);if(S.auto.hp<=0)aussteigen();return}if(reitet())d=pferdTreffer(d);const a=schutzK();d=Math.max(1,Math.round(d*(1-a)*(1-.05*fae('zaeh'))*(1-.15*mahl('zaeh'))*(1-.08*anh('zaeh'))*.92**runeN('haut')*tpZahl('ein')*tpTief(.07)));P.hp-=d;verletzt(d,src);P.inv0=.55;P.fl=.15;shake=Math.max(shake,4);flash=.35;num(P.x,P.y-22,'-'+d,'#ff7a6a');SND.fx('hurt');gefechtWeh();const l=hyp(P.x-x,P.y-y)||1;P.kx=(P.x-x)/l*120;P.ky=(P.y-y)/l*120;UI.dirty=1;if(P.hp<=0&&!zweiterAtem())die(src||'Infizierte')}
++function hurt(d,x,y,src){if(P!==S.p||(S.fz&&src==='der Koloss'))return;if(dead||P.inv0>0||P.roll>0)return;if(faehrt()){const fw=fzg();fw.hp=Math.max(0,fw.hp-d*.35);P.inv0=.3;SND.fx('metal');shake=Math.max(shake,2);if(fw.hp<=0)aussteigen();return}if(reitet())d=pferdTreffer(d);const a=schutzK();d=Math.max(1,Math.round(d*(1-a)*(1-.05*fae('zaeh'))*(1-.15*mahl('zaeh'))*(1-.08*anh('zaeh'))*.92**runeN('haut')*tpZahl('ein')*tpTief(.07)));P.hp-=d;verletzt(d,src);P.inv0=.55;P.fl=.15;shake=Math.max(shake,4);flash=.35;num(P.x,P.y-22,'-'+d,'#ff7a6a');SND.fx('hurt');gefechtWeh();const l=hyp(P.x-x,P.y-y)||1;P.kx=(P.x-x)/l*120;P.ky=(P.y-y)/l*120;UI.dirty=1;if(P.hp<=0&&!zweiterAtem())die(src||'Infizierte')}
+ // Beim Tod liegt alles, was man bei sich trug, im Rucksack an der Stelle. Nur auf „Ruhig“ bleibt der Gürtel.
+ const gurtBleibt=()=>!!(S.mod&&S.mod.s===0);
+ function nachlass(){const l=[],r=gurtBleibt();P.inv.forEach((e,k)=>{if(e&&!(r&&k<5))l.push(k<5?{...e,s:k}:e)});if(!r){for(const k in P.kl||{})if(P.kl[k])l.push({i:P.kl[k],q:1,w:k});if(P.arm)l.push({i:P.arm,q:1,w:'arm'})}
+@@ -303,7 +303,7 @@
+   // Spieler
+   P.cd=Math.max(0,(P.cd||0)-dt);P.sw=Math.max(0,(P.sw||0)-dt);P.inv0=Math.max(0,(P.inv0||0)-dt);P.fl=Math.max(0,(P.fl||0)-dt);P.roll=Math.max(0,(P.roll||0)-dt);P.kx=(P.kx||0)*Math.pow(.002,dt);P.ky=(P.ky||0)*Math.pow(.002,dt);P.stam=Math.min(100,P.stam+dt*22*(1+.4*ausK()+.9*mahl('atem')));
+   let mx=IN.x,my=IN.y;const ml=hyp(mx,my);if(ml>1){mx/=ml;my/=ml}P.mov=ml>.12;
+-  if(IN.roll&&fliegt())IN.roll=false;if(IN.roll&&faehrt()){IN.roll=false;S.auto.brems=1}if(IN.roll&&reitet()){IN.roll=false;sporen()}
++  if(IN.roll&&fliegt())IN.roll=false;if(IN.roll&&faehrt()){IN.roll=false;fzg().brems=fzg().aus=1}if(IN.roll&&reitet()){IN.roll=false;sporen()}
+   if(IN.roll){IN.roll=false;if(P.bein)say('Mit dem gebrochenen Bein geht das nicht');else if(P.stam>=(tal(5,1)?18:35)&&P.roll<=0){P.stam-=tal(5,1)?18:35;P.roll=.3;P.rx=ml>.12?mx/Math.max(ml,1):Math.cos(P.ang||0);P.ry=ml>.12?my/Math.max(ml,1):Math.sin(P.ang||0);const l=hyp(P.rx,P.ry)||1;P.rx/=l;P.ry/=l;SND.fx('roll');ausweichen();rollStaub();burst(P.x,P.y+2,['#c9b796','#8b7a5c'],6,30)}}
+   if(sail())segeln(dt,mx,my);else if(fliegt())heliFlug(dt,mx,my);else if(faehrt())fahren(dt,mx,my);else if(reitet())reiten(dt,mx,my);else if(P.roll>0)move(P,P.rx*185*dt,P.ry*185*dt,4);else if(P.mov){const v=66*(EGO.on?SPR.tk||1:1)*tempoK()*(1+.04*fae('lauf'))*(1+.07*anh('wind'))*(1+.1*mahl('tempo'))*(1+.06*runeN('lauf'))*adrK()*(Z.g[idx(tx(P.x),tx(P.y))]===G.ROAD||aufWeg()?1.12:1)*(P.sw>0?.6:1);move(P,mx*v*dt,my*v*dt,4);if(P.sw<=0)face(mx,my);P.tm=ml;P.an=(P.an||0)+dt*8.5*Math.max(.5,ml);const s=Math.floor(P.an/2);if(s!==P.step){P.step=s;SND.schritt();schrittStaub()}}else P.an=0;
+   if(Math.abs(P.kx)+Math.abs(P.ky)>4)move(P,P.kx*dt,P.ky*dt,4);
 diff -ruN '--exclude=*.webp' n115/restlicht/js/haende.js n116/restlicht/js/haende.js
 --- n115/restlicht/js/haende.js	2026-12-31 03:19:36.362042095 +0000
 +++ n116/restlicht/js/haende.js	2026-12-31 03:26:10.154924681 +0000
@@ -152,6 +264,75 @@ diff -ruN '--exclude=*.webp' n115/restlicht/js/kampf.js n116/restlicht/js/kampf.
  function kampfTakt(dt){const ort=S.gid+S.in+(S.wo||0)+S.lvl;if(kaZ!==ort){kaZ=ort;WU=[];FEU=[];GAS=[];KR=null}
    for(const w of WU){w.t+=dt;if(w.t>=w.T&&!w.d){w.d=1;landen(w)}}WU=WU.filter(w=>!w.d);
    for(const f of FEU){f.l-=dt*(1+(S.in?0:rainNow()*2));f.t-=dt;if(Math.random()<dt*26){const a=Math.random()*TAU,q=Math.sqrt(Math.random())*f.r;part(f.x+Math.cos(a)*q,f.y+Math.sin(a)*q*.8,['#ffd24a','#ff7a2e','#e2562a','#4a4038'][Math.random()*4|0],22,.7)}
+diff -ruN '--exclude=*.webp' n115/restlicht/js/leben.js n116/restlicht/js/leben.js
+--- n115/restlicht/js/leben.js	2026-12-31 01:36:24.417579868 +0000
++++ n116/restlicht/js/leben.js	2026-12-31 03:51:56.913963986 +0000
+@@ -17,7 +17,7 @@
+ let kT=0,wT=0;
+ function koerper(dt){kT+=dt;if(P.blut>0){P.blut-=dt;P.hp-=.75*dt;if(Math.random()<dt*3)part(P.x+Math.random()*6-3,P.y,'#a8342e',8,1.2);UI.bars=1;if(P.hp<=0){P.blut=0;die('Verblutet');return}if(P.blut<=0)UI.dirty=1}
+   if(P.krank>0){P.krank-=dt;P.food=Math.max(0,P.food-.13*dt);P.water=Math.max(0,P.water-.22*dt);if(Math.random()<dt*1.5)part(P.x,P.y-16,'#9ccf5a',10,.8);if(P.krank<=0)say('Dir geht es wieder besser')}
+-  if(kT>1){kT=0;const t=[P.blut>0?'<i class="r">Blutet</i>':'',P.netzt?'<i class="r">Im Netz: rollen!</i>':'',P.krank>0?'<i class="g">Krank</i>':'',P.cold>25?'<i class="c">Friert</i>':'',P.nass>30?'<i class="c">Nass</i>':'',P.bein?'<i class="r">Bein gebrochen</i>':P.schT>0?'<i>Geschient</i>':'',S.raz&&S.raz.st==='on'?`<i class="r">Überfall: noch ${S.raz.n}</i>`:S.raz?'<i class="y">Überfall um 12 Uhr</i>':'',P.leis?'<i class="g">Schleicht</i>':'',gefS()?`<i class="r">Bedrohung ${gefS()}</i>`:'',gemStufe()?`<i class="g">${GEMN[gemStufe()]}</i>`:'',ausK()?'<i class="g">Ausgeruht</i>':'',mahlChip(),tagChip(),tiefeChip(),pferdChip(),P.adr>0?`<i class="y">Adrenalin ${Math.ceil(P.adr)}</i>`:'',P.ser>0?'<i class="g">Serum wirkt</i>':'',P.rad>8?`<i class="y">Strahlung ${Math.round(P.rad)} %</i>`:'',fliegt()?`<i>Tank ${Math.ceil(S.heli.t)} %</i>`:faehrt()?`<i>Tank ${Math.ceil(S.auto.t)} %</i><i class="${S.auto.hp<30?'r':''}">Wagen ${Math.ceil(S.auto.hp)} %</i>`:'',S.hund&&!S.hund.wild&&S.hund.ko>0?'<i>Hund ruht</i>':''].join('');if(t!==koerper.t){koerper.t=t;$('sta').innerHTML=t}}}
++  if(kT>1){kT=0;const t=[P.blut>0?'<i class="r">Blutet</i>':'',P.netzt?'<i class="r">Im Netz: rollen!</i>':'',P.krank>0?'<i class="g">Krank</i>':'',P.cold>25?'<i class="c">Friert</i>':'',P.nass>30?'<i class="c">Nass</i>':'',P.bein?'<i class="r">Bein gebrochen</i>':P.schT>0?'<i>Geschient</i>':'',S.raz&&S.raz.st==='on'?`<i class="r">Überfall: noch ${S.raz.n}</i>`:S.raz?'<i class="y">Überfall um 12 Uhr</i>':'',P.leis?'<i class="g">Schleicht</i>':'',gefS()?`<i class="r">Bedrohung ${gefS()}</i>`:'',gemStufe()?`<i class="g">${GEMN[gemStufe()]}</i>`:'',ausK()?'<i class="g">Ausgeruht</i>':'',mahlChip(),tagChip(),tiefeChip(),pferdChip(),P.adr>0?`<i class="y">Adrenalin ${Math.ceil(P.adr)}</i>`:'',P.ser>0?'<i class="g">Serum wirkt</i>':'',P.rad>8?`<i class="y">Strahlung ${Math.round(P.rad)} %</i>`:'',fliegt()?`<i>Tank ${Math.ceil(S.heli.t)} %</i>`:faehrt()?`<i>Tank ${Math.ceil(fzg().t)} %</i><i class="${fzg().hp<30?'r':''}">${imBoot()?'Boot':'Wagen'} ${Math.ceil(fzg().hp)} %</i>`:'',S.hund&&!S.hund.wild&&S.hund.ko>0?'<i>Hund ruht</i>':''].join('');if(t!==koerper.t){koerper.t=t;$('sta').innerHTML=t}}}
+ 
+ // ---------- Fähigkeiten ----------
+ const FAE={kraft:['Kraft','8 % mehr Schaden'],zaeh:['Zäh','5 % weniger Schaden'],lauf:['Ausdauer','4 % schneller'],samm:['Sammler','15 % mehr Rohstoffe'],magen:['Genügsam','10 % weniger Hunger und Durst']};
+diff -ruN '--exclude=*.webp' n115/restlicht/js/mitfahren.js n116/restlicht/js/mitfahren.js
+--- n115/restlicht/js/mitfahren.js	2026-12-31 01:36:24.415269688 +0000
++++ n116/restlicht/js/mitfahren.js	2026-12-31 03:57:05.202073094 +0000
+@@ -3,31 +3,31 @@
+ 'use strict';
+ const MIT={an:0,art:'',t:0,
+   // Fahrzeug von Spieler id, in dem gerade ein Fahrer sitzt
+-  von(id){const s=NET.n&&NET.sp.get(id);if(!s||s.oo)return null;if(s.heli&&s.heli.f)return{s,w:s.heli,art:'heli'};if(s.auto&&s.auto.f)return{s,w:s.auto,art:'auto'};return null},
++  von(id){const s=NET.n&&NET.sp.get(id);if(!s||s.oo)return null;if(s.heli&&s.heli.f)return{s,w:s.heli,art:'heli'};if(s.boot&&s.boot.f)return{s,w:s.boot,art:'boot'};if(s.auto&&s.auto.f)return{s,w:s.auto,art:'auto'};return null},
+   besetzt(id){for(const s of NET.sp.values())if(s.mf===id)return true;return false},
+-  nah(){if(!NET.n||S.in||S.wo||S.fz||dead||P.bod||!EGO.on||faehrt()||reitet()||sail())return null;let b=null,bd=48;for(const s of NET.sp.values()){const v=this.von(s.id);if(!v||this.besetzt(s.id))continue;if(v.art==='heli'&&Math.abs(v.w.h-hoeheP())>1.3)continue;if(v.art==='auto'&&Math.abs(v.w.v||0)>30)continue;const d=hyp(v.w.x-P.x,v.w.y-P.y);if(d<bd){bd=d;b=v}}return b},
++  nah(){if(!NET.n||S.in||S.wo||S.fz||dead||P.bod||!EGO.on||faehrt()||reitet()||sail())return null;let b=null,bd=48;for(const s of NET.sp.values()){const v=this.von(s.id);if(!v||this.besetzt(s.id))continue;if(v.art==='heli'&&Math.abs(v.w.h-hoeheP())>1.3)continue;if(v.art!=='heli'&&Math.abs(v.w.v||0)>30)continue;const d=hyp(v.w.x-P.x,v.w.y-P.y);if(d<bd){bd=d;b=v}}return b},
+   rein(v){this.an=v.s.id;this.art=v.art;this.t=1.2;SND.fx('door');SPR.h=SPR.v=SPR.luft=0;P.kx=P.ky=0;EGO.yaw=v.w.a;UI.toast('Du sitzt bei '+v.s.name+' mit drin');UI.dirty=1},
+   // Aussteigen: am Boden daneben, in der Luft fällt man (mit Fallschirm geht es gut)
+-  raus(){const v=this.von(this.an),h=this.art==='heli'?SPR.h:0,s=NET.sp.get(this.an);this.an=0;SND.fx('door');SPR.v=0;const w=v?v.w:s&&(s.heli||s.auto)||P,A=(w.a||0)-Math.PI/2;if(h>2.5){P.x=clamp(w.x+Math.cos(A)*30,40,(S.over.w-3)*T);P.y=clamp(w.y+Math.sin(A)*30,40,(S.over.h-3)*T);SPR.luft=.13;SPR.v=.5}
++  raus(){const v=this.von(this.an),h=this.art==='heli'?SPR.h:0,s=NET.sp.get(this.an);this.an=0;SND.fx('door');SPR.v=0;const w=v?v.w:s&&(this.art==='boot'?s.boot:s.heli||s.auto)||P,A=(w.a||0)-Math.PI/2;if(h>2.5){P.x=clamp(w.x+Math.cos(A)*30,40,(S.over.w-3)*T);P.y=clamp(w.y+Math.sin(A)*30,40,(S.over.h-3)*T);SPR.luft=.13;SPR.v=.5}
+     else for(const r of[24,34,46,58]){let ok=0;for(const q of[-1.57,1.57,-2.4,2.4,3.14,0]){const x=w.x+Math.cos((w.a||0)+q)*r,y=w.y+Math.sin((w.a||0)+q)*r;if(!boxHit(x,y,4)){P.x=x;P.y=y;ok=1;break}}if(ok)break}UI.dirty=1;SAVE.now(S)},
+   takt(){if(!this.an)return;const v=this.von(this.an);if(!v||dead||P.bod||S.in||S.wo){/* Fahrer ist ausgestiegen, weg oder ich liege am Boden */if(dead||P.bod||S.in||S.wo){this.an=0;return}return this.raus()}
+     const w=v.w;P.x=w.x;P.y=w.y;P.kx=P.ky=0;P.mov=false;if(v.art==='heli'){SPR.h=w.h;SPR.v=0;SPR.luft=0}},
+   // Sitzplatz im Gestell: [vor, hoch, rechts]
+   sitz:{heli:[-.55,1.62,.38],auto:[-.16,1.66,.36],fahrer:[-.12,.36]},
+-  auge(k,v){const w=v.w,o=this.sitz[v.art],c=Math.cos(w.a),s=Math.sin(w.a);k.position.set(w.x/T+o[0]*c-o[2]*s,(v.art==='heli'?w.h:0)+o[1],w.y/T+o[0]*s+o[2]*c);k.updateMatrixWorld()},
++  auge(k,v){if(v.art==='boot')return bootAuge(k,v.w,.72,0);const w=v.w,o=this.sitz[v.art],c=Math.cos(w.a),s=Math.sin(w.a);k.position.set(w.x/T+o[0]*c-o[2]*s,(v.art==='heli'?w.h:0)+o[1],w.y/T+o[0]*s+o[2]*c);k.updateMatrixWorld()},
+   // Sitzende Figur in Fahrzeug w: vor, seitlich, hoch gegenüber dem Pilotensitz
+   figur(e,w,h,vor,seit,hoch,d){if(!LEUTE3.da)return;const M=this.M||(this.M=new THREE.Matrix4()),c=Math.cos(w.a),s=Math.sin(w.a);M.makeRotationY(-w.a);M.setPosition(w.x/T+vor*c-seit*s,h+hoch,w.y/T+vor*s+seit*c);const q=EGO.mensch3(CH[e.k]?e.k:'p0',3);q.m.geometry=q.p.g[d>8?1:0];q.m.castShadow=d<14;SCHRB.sitz(q,M,{});q.ti.set(1,1,1)}};
+ {const zahl=(l,n)=>Array.isArray(l)&&l.length>=n&&l.every(Number.isFinite)?l:null,glatt=(s,k,l)=>{if(!l){s[k]=null;return null}const q=s[k]=s[k]||{x:l[0],y:l[1],a:l[2]};q.zx=l[0];q.zy=l[1];q.za=l[2];return q};
+- const a0=NET.an;NET.an=function(m,...r){if(m&&m.a==='p'&&m.w===this.id&&S&&!S.in&&!S.wo){const w=S.auto,f=S.pf;if(w)m.au=[w.x|0,w.y|0,+(w.a||0).toFixed(2),Math.round(w.v||0),w.f?1:0];if(f&&f.hp!==0)m.pf=[f.x|0,f.y|0,f.d|0,f.sat?1:0,f.v|0,f.r?1:0];if(MIT.an)m.mf=MIT.an}return a0.call(this,m,...r)};
+- const r0=NET.rein;NET.rein=function(m,v){const r=r0.call(this,m,v);if(!m||m.a!=='p')return r;const s=this.sp.get(this.rolle==='host'?v.id:m.w|0);if(!s)return r;const e=s.e;s.oo=m.o?1:0;s.mf=m.o?0:m.mf|0;let q=glatt(s,'auto',m.o?null:zahl(m.au,5));if(q){q.v=m.au[3];q.f=m.au[4]}q=m.o?null:zahl(m.pf,6);if(q){const p=s.pf=s.pf||{x:q[0],y:q[1],mv:0,an:0,hp:1};p.zx=q[0];p.zy=q[1];p.d=q[2]&3;p.sat=q[3];p.v=q[4];p.r=q[5]}else s.pf=null;if(s.auto&&s.auto.f||s.mf||s.pf&&s.pf.r)e.weg=1;return r};
+- const u0=update;update=function(dt){MIT.takt();u0(dt);if(!NET.n){MIT.an=0;return}const l=1-Math.pow(.002,dt);for(const s of NET.sp.values()){const w=s.auto,p=s.pf;if(w){w.x+=(w.zx-w.x)*l;w.y+=(w.zy-w.y)*l;w.a+=(((w.za-w.a+Math.PI*3)%TAU)-Math.PI)*l}if(p){const d=hyp(p.zx-p.x,p.zy-p.y);p.mv=d>1.5;p.gal=d>9?1:0;p.x+=(p.zx-p.x)*l;p.y+=(p.zy-p.y)*l;if(p.mv)p.an+=dt*9}
+-    /* Wer fährt oder mitfährt, steht nicht als Figur herum, bleibt für die Karte aber am richtigen Ort */const v=s.mf&&(s.mf===NET.id?{w:fliegt()?S.heli:S.auto}:MIT.von(s.mf)),f=v&&v.w||(s.heli&&s.heli.f?s.heli:w&&w.f?w:p&&p.r?p:null);if(f){s.e.x=f.x;s.e.y=f.y}}MIT.takt()};
++ const a0=NET.an;NET.an=function(m,...r){if(m&&m.a==='p'&&m.w===this.id&&S&&!S.in&&!S.wo){const w=S.auto,f=S.pf;const bo=S.boot;if(bo)m.bo=[bo.x|0,bo.y|0,+bo.a.toFixed(2),Math.round(bo.v||0),bo.f?1:0];if(w)m.au=[w.x|0,w.y|0,+(w.a||0).toFixed(2),Math.round(w.v||0),w.f?1:0];if(f&&f.hp!==0)m.pf=[f.x|0,f.y|0,f.d|0,f.sat?1:0,f.v|0,f.r?1:0];if(MIT.an)m.mf=MIT.an}return a0.call(this,m,...r)};
++ const r0=NET.rein;NET.rein=function(m,v){const r=r0.call(this,m,v);if(!m||m.a!=='p')return r;const s=this.sp.get(this.rolle==='host'?v.id:m.w|0);if(!s)return r;const e=s.e;s.oo=m.o?1:0;s.mf=m.o?0:m.mf|0;let q=glatt(s,'boot',m.o?null:zahl(m.bo,5));if(q){q.v=m.bo[3];q.f=m.bo[4]}q=glatt(s,'auto',m.o?null:zahl(m.au,5));if(q){q.v=m.au[3];q.f=m.au[4]}q=m.o?null:zahl(m.pf,6);if(q){const p=s.pf=s.pf||{x:q[0],y:q[1],mv:0,an:0,hp:1};p.zx=q[0];p.zy=q[1];p.d=q[2]&3;p.sat=q[3];p.v=q[4];p.r=q[5]}else s.pf=null;if(s.auto&&s.auto.f||s.boot&&s.boot.f||s.mf||s.pf&&s.pf.r)e.weg=1;return r};
++ const u0=update;update=function(dt){MIT.takt();u0(dt);if(!NET.n){MIT.an=0;return}const l=1-Math.pow(.002,dt);for(const s of NET.sp.values()){const p=s.pf;for(const w of[s.auto,s.boot])if(w){w.x+=(w.zx-w.x)*l;w.y+=(w.zy-w.y)*l;w.a+=(((w.za-w.a+Math.PI*3)%TAU)-Math.PI)*l}if(p){const d=hyp(p.zx-p.x,p.zy-p.y);p.mv=d>1.5;p.gal=d>9?1:0;p.x+=(p.zx-p.x)*l;p.y+=(p.zy-p.y)*l;if(p.mv)p.an+=dt*9}
++    /* Wer fährt oder mitfährt, steht nicht als Figur herum, bleibt für die Karte aber am richtigen Ort */const v=s.mf&&(s.mf===NET.id?{w:fzg()}:MIT.von(s.mf)),f=v&&v.w||(s.heli&&s.heli.f?s.heli:s.boot&&s.boot.f?s.boot:s.auto&&s.auto.f?s.auto:p&&p.r?p:null);if(f){s.e.x=f.x;s.e.y=f.y}}MIT.takt()};
+  const s0=sprungTakt;sprungTakt=function(dt){if(MIT.an)return;return s0(dt)};
+- const c0=context;context=function(){if(MIT.an)return{t:MIT.art==='heli'&&SPR.h>2.5?'Abspringen':'Aussteigen',mit:-1};const c=c0();if(NET.n&&(!c||c.te||c.le)){const v=MIT.nah();if(v)return{t:'Mitfahren',mit:v.s.id,v}}return c};
++ const c0=context;context=function(){if(MIT.an)return{t:MIT.art==='heli'&&SPR.h>2.5?'Abspringen':'Aussteigen',mit:-1};const c=c0();if(NET.n&&(!c||c.te||c.le||c.w)){const v=MIT.nah();if(v)return{t:'Mitfahren',mit:v.s.id,v}}return c};
+  const i0=interact;interact=function(...a){if(MIT.an)return MIT.raus();const c=NET.n?context():null;if(c&&c.mit>0)return MIT.rein(c.v);return i0.apply(this,a)};
+  const m0=malAuto;malAuto=function(L){m0(L);if(NET.n&&!S.in&&!S.wo)for(const s of NET.sp.values())if(s.auto&&hyp(s.auto.x-P.x,s.auto.y-P.y)<900)L.push([s.auto.y+5,11,s.auto])};
+  const p0=malPferde;malPferde=function(L){p0(L);if(NET.n&&!S.in&&!S.wo)for(const s of NET.sp.values())if(s.pf&&hyp(s.pf.x-P.x,s.pf.y-P.y)<600)L.push([s.pf.y+3,21,s.pf])};
+- const l0=EGO.lebend;EGO.lebend=function(dt){l0.call(this,dt);if(!NET.n||S.in||S.wo||Z.lvl)return;for(const s of NET.sp.values()){if(s.oo||s.e.hp<=0)continue;const da=w=>hyp(w.x-P.x,w.y-P.y)/T;if(s.auto&&s.auto.f&&da(s.auto)<50&&MIT.an!==s.id)MIT.figur(s.e,s.auto,0,-.72,-.36,-.28,da(s.auto));if(s.auto&&s.auto.f&&MIT.an===s.id)MIT.figur(s.e,s.auto,0,-.72,-.36,-.28,1);if(s.pf&&s.pf.r&&da(s.pf)<50)MIT.figur(s.e,{x:s.pf.x,y:s.pf.y,a:[Math.PI/2,-Math.PI/2,0,Math.PI][s.pf.d]||0},0,-.6,0,.62,da(s.pf));if(s.mf){const v=s.mf===NET.id?{w:fliegt()?S.heli:S.auto,art:fliegt()?'heli':'auto'}:MIT.von(s.mf);if(v&&v.w&&da(v.w)<60)v.art==='heli'?MIT.figur(s.e,v.w,v.w.h,-1.2,.38,.02,da(v.w)):MIT.figur(s.e,v.w,0,-.72,.36,-.28,da(v.w))}}};
++ const l0=EGO.lebend;EGO.lebend=function(dt){l0.call(this,dt);if(!NET.n||S.in||S.wo||Z.lvl)return;for(const s of NET.sp.values()){if(s.oo||s.e.hp<=0)continue;const da=w=>hyp(w.x-P.x,w.y-P.y)/T;if(s.auto&&s.auto.f&&da(s.auto)<50&&MIT.an!==s.id)MIT.figur(s.e,s.auto,0,-.72,-.36,-.28,da(s.auto));if(s.auto&&s.auto.f&&MIT.an===s.id)MIT.figur(s.e,s.auto,0,-.72,-.36,-.28,1);if(s.boot&&s.boot.f&&da(s.boot)<50)MIT.figur(s.e,s.boot,bootLage(s.boot).y,-1.18,0,-.08,da(s.boot));if(s.pf&&s.pf.r&&da(s.pf)<50)MIT.figur(s.e,{x:s.pf.x,y:s.pf.y,a:[Math.PI/2,-Math.PI/2,0,Math.PI][s.pf.d]||0},0,-.6,0,.62,da(s.pf));if(s.mf){const v=s.mf===NET.id?{w:fzg(),art:fliegt()?'heli':imBoot()?'boot':'auto'}:MIT.von(s.mf);if(v&&v.w&&da(v.w)<60)v.art==='boot'?MIT.figur(s.e,v.w,bootLage(v.w).y,.86,0,-.08,da(v.w)):v.art==='heli'?MIT.figur(s.e,v.w,v.w.h,-1.2,.38,.02,da(v.w)):MIT.figur(s.e,v.w,0,-.72,.36,-.28,da(v.w))}}};
+  const h0=EGO.hand;EGO.hand=function(dt){const v=MIT.an&&MIT.von(MIT.an);if(v)MIT.auge(this.k,v);return h0.call(this,dt)}}
+ 
+ // Auch das Pferd eines anderen ist verwundbar: Der Schaden geht an seinen Besitzer (pd), dort stirbt es und bleibt liegen
+diff -ruN '--exclude=*.webp' n115/restlicht/js/navi.js n116/restlicht/js/navi.js
+--- n115/restlicht/js/navi.js	2026-12-31 01:39:08.911556517 +0000
++++ n116/restlicht/js/navi.js	2026-12-31 03:51:56.914646698 +0000
+@@ -21,7 +21,7 @@
+ // Kartenfenster. Auf der großen Karte: drei Stufen, mit dem Finger verschieben; weit weg stehen nur die Städte und die alten Orte da
+ const KZ=[100,240,700];let kzS=1,kzM=null;
+ function karteFenster(){const gr=!Z.lvl&&S.over.w>400,pr=(x,w)=>x/w*100,N=NAVI.orte(),alt=p=>p.x<160&&p.y<160,rang=p=>alt(p)?(p.k==='town'?0:2):p.k==='town'?0:1;
+-  const i=`<canvas id="mapc" width="${Z.lvl?Z.w:gr?NAVI.gross().width:Z.w*NAVI.P}" height="${Z.lvl?Z.h:gr?NAVI.gross().height:Z.h*NAVI.P}"></canvas>${gr?'<canvas id="mapn"></canvas>':''}${Z.lvl?'':N.map(p=>`<span data-r="${gr?rang(p):0}" style="left:${pr(p.x,Z.w)}%;top:${pr(p.y,Z.h)}%">${p.n}</span>`).join('')+(S.wo?'':orteKarte()+(S.heli?`<span data-r="0" style="left:${pr(S.heli.x/16,Z.w)}%;top:${pr(S.heli.y/16,Z.h)}%;margin-top:20px;color:#8fd3ff">${S.heli.k?'Dein Hubschrauber':'Hubschrauber'}</span>`:''))}<i class="me" style="left:${pr(P.x/16,Z.w)}%;top:${pr(P.y/16,Z.h)}%"></i>${REN.goals().map(g=>`<i class="gl" style="left:${pr(g.x/16,Z.w)}%;top:${pr(g.y/16,Z.h)}%;background:${g.c}"></i>`).join('')}`,
++  const i=`<canvas id="mapc" width="${Z.lvl?Z.w:gr?NAVI.gross().width:Z.w*NAVI.P}" height="${Z.lvl?Z.h:gr?NAVI.gross().height:Z.h*NAVI.P}"></canvas>${gr?'<canvas id="mapn"></canvas>':''}${Z.lvl?'':N.map(p=>`<span data-r="${gr?rang(p):0}" style="left:${pr(p.x,Z.w)}%;top:${pr(p.y,Z.h)}%">${p.n}</span>`).join('')+(S.wo?'':orteKarte()+(S.heli?`<span data-r="0" style="left:${pr(S.heli.x/16,Z.w)}%;top:${pr(S.heli.y/16,Z.h)}%;margin-top:20px;color:#8fd3ff">${S.heli.k?'Dein Hubschrauber':'Hubschrauber'}</span>`:'')+(S.boot&&S.boot.ge?`<span data-r="0" style="left:${pr(S.boot.x/16,Z.w)}%;top:${pr(S.boot.y/16,Z.h)}%;margin-top:14px;color:#8fd3ff">Boot</span>`:''))}<i class="me" style="left:${pr(P.x/16,Z.w)}%;top:${pr(P.y/16,Z.h)}%"></i>${REN.goals().map(g=>`<i class="gl" style="left:${pr(g.x/16,Z.w)}%;top:${pr(g.y/16,Z.h)}%;background:${g.c}"></i>`).join('')}`,
+     t=`<p class="dim">Weiß bist du, orange ist dein Ziel, rot ein Abwurf. Gelbe Rauten sind kleine Fundorte.${gr?' Verschieben mit dem Finger.':' Alle großen Orte stehen mit Namen da.'}</p>`;
+   return gr?`<div class="kf"><div class="map gk"><div class="gki" data-z="${kzS}" style="width:${KZ[kzS]}%">${i}</div></div><div class="gkz"><button data-a="kz:-1" aria-label="Karte kleiner">−</button><button data-a="kz:0">Zu mir</button><button data-a="kz:1" aria-label="Karte größer">+</button></div></div>`+t:`<div class="map" style="aspect-ratio:${Z.w}/${Z.h}">${i}</div>`+t}
+ function karteMal(){const x=$('mapc').getContext('2d'),n=$('mapn');if(!n)return x.drawImage(Z.lvl?REN.mapCanvas():NAVI.karte(1),0,0);x.drawImage(NAVI.gross(),0,0);const c=NAVI.karte(1),W=S.over.w,B=c.width/NAVI.P;n.width=c.width;n.height=c.height;n.getContext('2d').drawImage(c,0,0);Object.assign(n.style,{left:NAVI.x0/W*100+'%',top:NAVI.y0/W*100+'%',width:B/W*100+'%',height:B/W*100+'%'});karteHin()}
 diff -ruN '--exclude=*.webp' n115/restlicht/js/tag.js n116/restlicht/js/tag.js
 --- n115/restlicht/js/tag.js	2026-12-31 01:36:24.415672688 +0000
 +++ n116/restlicht/js/tag.js	2026-12-31 03:34:00.039997637 +0000
@@ -164,6 +345,18 @@ diff -ruN '--exclude=*.webp' n115/restlicht/js/tag.js n116/restlicht/js/tag.js
   {n:'Nagelkeule und Schrotflinte',l:[['keule',1],['donner',1],['verband',5],['medkit',1],['kugel',45]],a:'lederh'},
   {n:'Obsidianklinge, sonst nichts',l:[['obsk',1],['verband',4],['adren',2]],a:null}];
  const TREG=[{n:'Doppeltes Risiko',t:'Du teilst 60 % mehr Schaden aus und steckst 60 % mehr ein.',c:'#ff8a5a',aus:1.6,ein:1.6},
+diff -ruN '--exclude=*.webp' n115/restlicht/js/wasser.js n116/restlicht/js/wasser.js
+--- n115/restlicht/js/wasser.js	2026-12-31 01:36:24.416897514 +0000
++++ n116/restlicht/js/wasser.js	2026-12-31 03:51:56.914139806 +0000
+@@ -1,7 +1,7 @@
+ // Restlicht: Durchs Wasser waten, schwimmen und darüber springen. Die Tiefe folgt dem Abstand zum Ufer und wird nie gespeichert.
+ 'use strict';
+ const WAS={d:0,t:0,st:0,not:0};
+-const wasGeht=()=>EGO.on&&!S.in&&!S.fz&&!dead&&!faehrt()&&!reitet()&&!sail()&&(!anDeck()||SPR.h>.05);
++const wasGeht=()=>EGO.on&&!S.in&&!S.fz&&!dead&&!faehrt()&&!reitet()&&!sail()&&!(typeof MIT==='object'&&MIT.an)&&(!anDeck()||SPR.h>.05);
+ // 0 an Land, dann knietief, hüfttief, schwimmtief
+ function wasserTiefe(px,py){const x=px>>4,y=py>>4,W=(a,b)=>!inZ(a,b)||Z.g[idx(a,b)]===G.WATER&&!deck(idx(a,b));if(!inZ(x,y)||!W(x,y))return 0;for(let r=1;r<3;r++)for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(!W(x+a,y+b))return r===1?.36:.78;return 1.3}
+ const schwimmt=()=>WAS.d>1&&SPR.h<=.05;
 diff -ruN '--exclude=*.webp' n115/restlicht/style.css n116/restlicht/style.css
 --- n115/restlicht/style.css	2026-12-31 03:16:07.100165851 +0000
 +++ n116/restlicht/style.css	2026-12-31 03:26:10.159379759 +0000
