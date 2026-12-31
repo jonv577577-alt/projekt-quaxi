@@ -96,5 +96,5 @@ function bindInput(){const pad=$('pad'),R0=46;
   let nmB=innerWidth;/* nur beim Drehen loslassen: eingeklappte Adressleiste darf Laufen und Umsehen nicht abbrechen */const neuM=()=>{REN.resize();if(innerWidth!==nmB){nmB=innerWidth;resetIn()}};addEventListener('resize',neuM);
   // Das iPhone meldet beim Drehen kurz noch die alten Maße: nachmessen, bis alles passt
   for(const n of['resize','orientationchange','pageshow'])addEventListener(n,()=>{for(const t of[60,250,600,1200])setTimeout(()=>{if(EGO.da){const[w,h]=EGO.masse();if(w!==EGO.gw||h!==EGO.gh)neuM()}},t)});setInterval(()=>{if(!EGO.da)return;const[w,h]=EGO.masse();if(w!==EGO.gw||h!==EGO.gh)neuM()},1000)}
-// Verstärken ist Bauarbeit: Mit einer Schusswaffe in der Hand kommt der Knopf nicht, das Türschloss schon
-function mitWaffe(v){return v&&!v.tuer&&P.inv[P.sel]&&I[P.inv[P.sel].i].k==='gun'?null:v}
+// Verstärken ist Bauarbeit und geht nur mit dem Hammer aus dem Bauplan. Das Türschloss bleibt ohne ihn erreichbar
+function mitWaffe(v){return v&&!v.tuer&&EGO.on?null:v}

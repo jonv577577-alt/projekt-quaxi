@@ -49,5 +49,5 @@ function festNah2(f,dt){const s=S.fst;S.fst=f;const k=f.kn;f.kn=0;f.y+=4;try{fes
  const p0=weltPfeile;weltPfeile=function(l){p0(l);if(!Z.lvl&&!S.wo&&S.fba&&S.fba.g&&!S.fba.leer)l.push({x:S.fba.x*16+8,y:S.fba.y*16+8,c:'#ff9a5a',n:'Fremde Basis'})};
  const k0=SPG.bum;SPG.bum=function(k,x,y,...r){if(S.fba&&hyp(S.fba.x*T-x,S.fba.y*T-y)<180)fbAlarm();return k0.call(this,k,x,y,...r)};
  // Beim Bauen zeigen Pfosten am Boden, wo das eigene Gebiet endet: grün geschützt, rot fremd
- const e0=EGO.geist;EGO.geist=function(...a){const r=e0.apply(this,a);if(build&&!S.in&&!S.wo&&!S.fz){const K=(x,y,R,c)=>{const n=Math.round(R*5);for(let k=0;k<n;k++){const w=k/n*TAU,X=x+.5+Math.cos(w)*R,Y=y+.5+Math.sin(w)*R;if(hyp(X-P.x/T,Y-P.y/T)<22)this.wuerfel(X,.03,Y,.05,.06,.62,-w,c,'wl')}};
-   for(const w of schraenke()){const t=wsTag(w);if(!w.f&&hyp(w.x-P.x/T,w.y-P.y/T)<30)K(w.x,w.y,WSR,t&&t.ok?'#8fe06a':'#ffcf5a')}if(S.fba&&!S.fba.tc&&hyp(S.fba.x-P.x/T,S.fba.y-P.y/T)<34)K(S.fba.x,S.fba.y,FBR,'#ff6a4a')}return r}}
+ const e0=EGO.geist;EGO.geist=function(...a){const r=e0.apply(this,a);this.gebiet();return r};EGO.gebiet=function(){if(build&&!S.in&&!S.wo&&!S.fz){const K=(x,y,R,c)=>{const n=Math.round(R*5);for(let k=0;k<n;k++){const w=k/n*TAU,X=x+.5+Math.cos(w)*R,Y=y+.5+Math.sin(w)*R;if(hyp(X-P.x/T,Y-P.y/T)<22)this.wuerfel(X,.03,Y,.05,.06,.62,-w,c,'wl')}};
+   for(const w of schraenke()){const t=wsTag(w);if(!w.f&&hyp(w.x-P.x/T,w.y-P.y/T)<30)K(w.x,w.y,WSR,t&&t.ok?'#8fe06a':'#ffcf5a')}if(S.fba&&!S.fba.tc&&hyp(S.fba.x-P.x/T,S.fba.y-P.y/T)<34)K(S.fba.x,S.fba.y,FBR,'#ff6a4a')}}}

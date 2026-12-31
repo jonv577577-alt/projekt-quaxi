@@ -9,7 +9,7 @@ const kenntR=r=>!!S.tp||!(r.o==='seil'&&!(S.fund&&(S.fund.seil||S.fund.schrott))
 let IDSP=null;
 const spaetB=k=>{IDSP=IDSP||new Set(BGRUPPEN.filter(g=>['Möbel und Deko','Draußen','Floß und Meer'].includes(g[0])).flatMap(g=>g[1]).concat('palis','palist','paltor','stachb','luke','halbw','halbs'));return IDSP.has(k)&&!(S.st.built.bed||S.st.built.bed2||S.st.built.door)&&S.q<6};
 const kenntB=k=>!!S.tp||S.st.built[k]>0||zielK('build')===k||!trNeu(k)&&!spaetB(k)&&kenntS((k==='floor'?FLOOR:O[OID[k]]).bd);
-const ideenListe=()=>[...REC.filter(kenntR).map(r=>I[r.o].n),...BUILDS.filter(k=>k==='floor'||OID[k]).filter(kenntB).map(k=>k==='floor'?FLOOR.n:O[OID[k]].n)];
+const ideenListe=()=>[...REC.filter(kenntR).map(r=>I[r.o].n),...BUILDS.filter(k=>(k==='floor'||OID[k])&&!(EGO.on&&MAUFW.has(k))).filter(kenntB).map(k=>k==='floor'?FLOOR.n:O[OID[k]].n)];
 function ideenRest(p){if(filt[p]==='all'||filt[p]==='ja')return'';const n=p==='craft'?REC.filter(r=>!kenntR(r)).length:BUILDS.filter(k=>(k==='floor'||OID[k])&&!kenntB(k)).length;return n?`<p class="dim ide">Noch ${n} ${p==='craft'?'Rezepte':'Bauteile'} verborgen. Neue Stoffe bringen neue Ideen.</p>`:''}
 let idT=0,idAlt=null;
 function ideenTakt(dt){if((idT-=dt)>0||S.tp)return;idT=1.2;const l=ideenListe();if(!idAlt||idAlt.g!==S.gid||S.id==null){idAlt={g:S.gid,l:new Set(l)};S.id=l.length;return}

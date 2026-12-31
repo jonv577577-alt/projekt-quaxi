@@ -11,8 +11,8 @@ const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').h
  t('Fels schrumpft',ernteGr(O[OID.rock],2)<ernteGr(O[OID.rock],14));
  // Bauplan
  for(let y=-6;y<7;y++)for(let x=-6;x<7;x++){const j=i+y*Z.w+x;Z.o[j]=0;Z.g[j]=G.GRASS}P.x=(i%Z.w)*T+8;P.y=(i/Z.w|0)*T+8;P.inv.fill(null);P.inv[6]={i:'holz',q:99};E.length=0;EGO.nick=-.4;EGO.yaw=0;EGO.neu=1;paused=false;UI.dirty=1;return o});for(const r of R)T(...r);
-await p.waitForTimeout(500);await p.tap('#bbui');await p.waitForTimeout(400);T('ein Tipp und der Bauplan ist da',await p.evaluate(()=>build&&build.id==='wall1'&&!UI.p));
+await p.waitForTimeout(500);await p.tap('#bbui');await p.waitForTimeout(400);T('ein Tipp und der Bauplan ist da',await p.evaluate(()=>build&&build.id==='m_fund'&&!UI.p));
 // Kürzester Tipp: Drücken und Loslassen im selben Augenblick
-const k=await p.evaluate(()=>{const a=$('act'),e=t=>a.dispatchEvent(new PointerEvent(t,{pointerId:7,bubbles:true,pointerType:'touch',clientX:330,clientY:390}));const h=cnt('holz');e('pointerdown');e('pointerup');return h});await p.waitForTimeout(700);T('kurzer Tipp setzt genau eine Wand',await p.evaluate(k=>k-cnt('holz')===O[OID.wall1].bd.holz,k),await p.evaluate(k=>k-cnt('holz'),k));T('danach losgelassen',await p.evaluate(()=>!IN.act&&!IN.los));
-await p.tap('#blist');await p.waitForTimeout(300);T('alle Teile erreichbar',await p.evaluate(()=>UI.p==='build'||document.body.classList.contains('btl')&&$('ble').querySelectorAll('[data-b]').length>8));
+const k=await p.evaluate(()=>{const a=$('act'),e=t=>a.dispatchEvent(new PointerEvent(t,{pointerId:7,bubbles:true,pointerType:'touch',clientX:330,clientY:390}));const h=cnt('holz');e('pointerdown');e('pointerup');return h});await p.waitForTimeout(700);T('kurzer Tipp setzt genau ein Fundament',await p.evaluate(k=>k-cnt('holz')===MODK.m_fund.k[0].holz&&Object.keys(S.over.mb||{}).length===1,k),await p.evaluate(k=>k-cnt('holz'),k));T('danach losgelassen',await p.evaluate(()=>!IN.act&&!IN.los));
+await p.tap('#blist');await p.waitForTimeout(300);T('alle Teile erreichbar',await p.evaluate(()=>RING.an&&document.querySelectorAll('#ring [data-r]').length===8));
 console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()

@@ -7,7 +7,7 @@ const Q24=Q.slice();
  nach('Überlebe die erste');
  // Aus der Nachbarschaft wird die Straße
  const N=KAP[1];N.n='Die Straße';N.t='An den Straßen liegt, was andere zurückgelassen haben. Hol es dir, bring es heim und schließ ab.';N.l=[['schrott',25],['kugel',15],['verband',2]];
- const H=[['Baue eine Hütte mit Tür',()=>[Math.min(6,wand())+Math.min(1,tuer()),7],'Sechs Wände und eine Tür reichen. Klein ist schneller fertig und fällt weniger auf']],
+ const H=[['Baue eine Hütte mit Tür',()=>[Math.min(6,wand())+Math.min(1,tuer()),7],'Fundament, drei Wände, ein Türrahmen mit Tür und ein Dach. Danach mit dem Hammer zu Holz ausbauen']],
   S1=[['Stell einen Werkzeugschrank auf',()=>[B('wschr'),1],'Er hält dein Haus instand. Ohne ihn darf hier jeder bauen']],
   F=[['Schlag 5 Fässer auf',()=>[S.st.fass||0,5],'Sie stehen an den Straßen. Darin stecken Schrott und Bauteile']],
   V=[['Mach 3 Bauteile am Verwerter zu Schrott',()=>[S.st.vwt||0,3],'Er steht an Tankstellen, Lagern und beim Handelsposten. Die Maschine ist laut','gas']],
@@ -21,7 +21,7 @@ const Q24=Q.slice();
  const K1=t=>N.q.findIndex(q=>q[0].startsWith(t));const sch=hol('Sichere eine Tür');
  N.q.unshift(...H,sch,...S1,...F);N.q.splice(K1('Stelle Metallwerkzeug'),0,...V,...T1);N.q.push(...A,TR1);
  const J=KAP.find(k=>k.n==='Die große Jagd');J.q.push(TR3,...R);
- const Z3=KAP.find(k=>k.n==='Ein richtiges Zuhause');Z3.t='Aus vier Wänden wird ein Ort, der einem Angriff standhält.';const st=['Verstärke 6 Wände zu Stein',()=>[(()=>{let n=0;const z=S.over;for(const i of besL(z)){const o=O[z.o[i]];if(o&&o.wall&&o.id!=='wall1'&&!fbEig(i,z))n++}return Math.min(6,n)})(),6],'Holz brennt und bricht schnell. Halte den Hammer auf eine Wand'];Z3.q.unshift(st);
+ const Z3=KAP.find(k=>k.n==='Ein richtiges Zuhause');Z3.t='Aus vier Wänden wird ein Ort, der einem Angriff standhält.';const st=['Verstärke 6 Wände zu Stein',()=>[(()=>{let n=0;const z=S.over,C=z.mw&&MOD.karte(z);for(const k in z.mw||{})if(z.mw[k].s>1)n++;for(const i of besL(z)){const o=O[z.o[i]];if(o&&o.wall&&!(C&&(C.m.has(i)||C.e.has(i)))&&!/^(wall1|gerw|rahmen)$/.test(o.id)&&!fbEig(i,z))n++}return Math.min(6,n)})(),6],'Holz brennt und bricht schnell. Halte den Hammer auf eine Wand'];Z3.q.unshift(st);
  QALLE.push(...H,...S1,...F,...V,...T1,...A,...R,st,TR1,TR3);
  KAP.push({n:'Nebenbei',t:'Muss niemand, macht aber Freude.',l:[['saat',6],['leder',8],['gold',4]],z:[],q:neben});
  for(const k of KAP)k.z=k.q.map(q=>q[0]);Q.splice(0,Q.length,...KAP.flatMap(k=>k.q))}
@@ -29,4 +29,4 @@ const Q24=Q.slice();
  const h0=hitObj;hitObj=function(i,o,...r){const z=Z,f=o.id==='barrel';h0.call(this,i,o,...r);if(f&&z===Z&&!Z.o[i]){S.st.fass=(S.st.fass||0)+1;quest()}};
  const f0=PRS.fertig;PRS.fertig=function(m){const t=!!I[m.e[0].i].teil;f0.call(this,m);if(t){S.st.vwt=(S.st.vwt||0)+1;quest()}};
  const t0=techLern;techLern=function(...a){const r=t0(...a);if(r){S.st.fors=(S.st.fors||0)+1;quest()}return r};
- HILF.push(['Baue eine Hütte',()=>({t:'build',k:B('wall1')<6?'wall1':'door'})],['Stell einen Werkzeugschrank',()=>({t:'build',k:'wschr'})])}
+ HILF.push(['Baue eine Hütte',()=>({t:'build',k:HAUS.teil()})],['Stell einen Werkzeugschrank',()=>({t:'build',k:'wschr'})])}

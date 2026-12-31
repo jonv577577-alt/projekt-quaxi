@@ -3,7 +3,7 @@
 const REIHE=new Set(['wall1','wall2','wall3','wall4','fenster','floor','spike','ezaun','zaunh','kweg','teppr','teppb','torch','mine','blumb']),BWEIT=128;
 const BSTR=['wall1','door','floor','fenster','stair','wall2','wall3','wall4','btuer','gtor','stuer'];
 let bau=null,bForm=0,RUECK=[],POP=[];
-const bKost=id=>id==='x'?null:id==='floor'?FLOOR.bd:O[OID[id]].bd;
+const bKost=id=>id==='x'?null:id[1]==='_'&&MODK[id]?MODK[id].k[0]:id==='floor'?FLOOR.bd:O[OID[id]].bd;
 // Holzboden auf dem Wasser vergrößert das Floß und kostet mehr
 const bKostAuf=(id,i)=>id==='floor'&&!S.fz&&Z.g[i]===G.WATER?FLOSSB:bKost(id);
 // Felder zwischen Start und Ende: gerade Reihe, mit Rechteck der Umriss (Boden, Wege und Teppiche füllen die Fläche)

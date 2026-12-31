@@ -34,7 +34,7 @@ const FAEL={L:[],St:[],Hi:[],C:new Map(),H:.42,still:0,
     for(const h of this.Hi)if((h.t-=dt)<=0){h.weg=1;if(h.Z===Z&&P===S.p&&!dead&&Z.o[h.i]&&O[Z.o[h.i]]===h.o){TREFF.vor=h.gut?h.i+1:0;try{hitObj(h.i,h.o,h.pw,h.X,h.Y)}finally{TREFF.vor=0}}}if(this.Hi.some(h=>h.weg))this.Hi=this.Hi.filter(h=>!h.weg)},
   mal(E3){if(!this.L.length&&!this.St.length)return;const M=this.M||(this.M=new THREE.Matrix4()),R=this.R||(this.R=new THREE.Matrix4()),A=this.A||(this.A=new THREE.Vector3()),nah=q=>hyp(q.px-P.x/T,q.pz-P.y/T)<45;
     for(const q of this.St)if(q.Z===Z&&nah(q)&&!(q.t>148))q.f.stumpf.forEach((p,k)=>E3.rein(E3.topf('st:'+q.f.K+k,p.g,p.s,{max:4}),E3.dreh(q.a,q.px,q.y0-Math.max(0,q.t-140)*.06,q.pz,q.s)));
-    for(const e of this.L){const h=this.H*e.s;A.set(Math.sin(e.w),0,-Math.cos(e.w));R.makeRotationAxis(A,e.th);R.setPosition(e.px,e.y0+h-e.sink,e.pz);M.copy(E3.dreh(e.a,0,-h,0,e.s));M.premultiply(R);e.f.oben.forEach((p,k)=>E3.rein(E3.topf('fa:'+e.f.K+k,p.g,p.s,{max:2}),M,e.T0))}}};
+    for(const e of this.L){const h=this.H*e.s;A.set(Math.sin(e.w),0,-Math.cos(e.w));R.makeRotationAxis(A,e.th);R.setPosition(e.px,e.y0+h-e.sink,e.pz);M.copy(E3.dreh(e.a,0,-h,0,e.s));M.premultiply(R);(e.M9||(e.M9=new THREE.Matrix4())).copy(M);e.f.oben.forEach((p,k)=>E3.rein(E3.topf('fa:'+e.f.K+k,p.g,p.s,{max:2}),M,e.T0))}}};
 {const f0=fell;fell=function(i,o,fx){if(EGO.on&&o.big&&o.tl==='axe')try{if(FAEL.los(i,o)){FAEL.still=1;return}}catch(e){reportError(e)}return f0(i,o,fx)};
  const h0=hitObj;hitObj=function(i,o,...a){try{return h0(i,o,...a)}finally{if(FAEL.still){FAEL.still=0;EGO.neu=1}}};
  const u0=update;update=function(dt){u0(dt);if(S&&P&&EGO.on)FAEL.takt(dt)};
