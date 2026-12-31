@@ -2,7 +2,7 @@
 'use strict';
 const WEGE={t:-9,z:null,g:null,
  // „180 m im Nordosten“, auf 20 m gerundet, damit die Zeile ruhig bleibt
- wo(x,y){const d=hyp(x-P.x,y-P.y)/T,a=Math.atan2(y-P.y,x-P.x);return Math.max(20,Math.round(d/20)*20)+' m im '+FBH[(Math.round(a/(Math.PI/4))+8)%8]},
+ wo(x,y){const d=hyp(x-P.x,y-P.y)/T,a=Math.atan2(y-P.y,x-P.x);return Math.max(20,Math.round(d/20)*20)+'\u00a0m im '+FBH[(Math.round(a/(Math.PI/4))+8)%8]},
  meide:new Set(['camp','kraft','klinik','start']),
  teile(){return P.inv.reduce((a,e)=>a+(e&&I[e.i].teil?e.q:0),0)},
  // Nächste Maschine, möglichst nicht dort, wo Wachen oder der Spähpanzer stehen

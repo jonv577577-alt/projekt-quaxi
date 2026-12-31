@@ -3,7 +3,7 @@
 'use strict';
 const V3ART=['pferd','hirsch','wolf','hund','keiler','baer','hase'];
 // st Schrittlänge je Gangart in Beinlängen, he Hub, gr Grasen [Hals, Hals oben, Kopf, Rumpf], rb halbe Breite im Liegen, fell [Korn, Kontrast, Glanz]
-const V3M={pferd:{st:[1.5,2.4,3.9],he:.13,gr:[1.05,.75,-1.25,.10],rb:.27,fell:[2.6,.55,.55]},hirsch:{st:[1.5,2.5,4.4],he:.13,gr:[1.15,.85,-1.35,.10],rb:.15,fell:[3.2,.8,.2]},wolf:{st:[1.6,2.5,4.4],he:.14,gr:[.7,.5,-.6,.05],rb:.12,fell:[3.4,1.1,.14]},hund:{st:[1.6,2.5,4.4],he:.14,gr:[.7,.5,-.6,.05],rb:.10,fell:[4.6,.7,.3]},keiler:{st:[1.5,2.4,3.8],he:.16,gr:[.45,.25,-.1,.06],rb:.16,fell:[2.6,1.25,.12]},baer:{st:[1.6,2.4,3.8],he:.15,gr:[.6,.4,-.5,.05],rb:.30,fell:[1.9,1.1,.14]},hase:{st:[4.2,6,9],he:.5,gr:[.35,.3,-.3,.04],rb:.055,hop:1,fell:[9,.9,.1]}};
+const V3M={pferd:{st:[1.5,2.4,3.9],he:.13,gr:[1.16,.82,-1.3,.035],rb:.27,fell:[2.6,.55,.55]},hirsch:{st:[1.5,2.5,4.4],he:.13,gr:[1.24,.9,-1.4,.04],rb:.15,fell:[3.2,.8,.2]},wolf:{st:[1.6,2.5,4.4],he:.14,gr:[.7,.5,-.6,.05],rb:.12,fell:[3.4,1.1,.14]},hund:{st:[1.6,2.5,4.4],he:.14,gr:[.7,.5,-.6,.05],rb:.10,fell:[4.6,.7,.3]},keiler:{st:[1.5,2.4,3.8],he:.16,gr:[.45,.25,-.1,.06],rb:.16,fell:[2.6,1.25,.12]},baer:{st:[1.6,2.4,3.8],he:.15,gr:[.6,.4,-.5,.05],rb:.30,fell:[1.9,1.1,.14]},hase:{st:[4.2,6,9],he:.5,gr:[.35,.3,-.3,.04],rb:.055,hop:1,fell:[9,.9,.1]}};
 const V3G=[[0,.25,.5,.75],[0,.5,.5,1],[0,.55,.12,.7]],V3H=[[0,.45,.04,.52],[0,.45,.04,.52],[0,.5,.04,.57]],V3ST=[.62,.45,.3];
 const V3=dreiDa()?{e:new THREE.Euler(0,0,0,'YXZ'),q:new THREE.Quaternion(),v:new THREE.Vector3(),m:new THREE.Matrix4(),n:new THREE.Matrix4(),eins:new THREE.Vector3(1,1,1)}:null;
 const VIEH3={S:{},fehl:{},P:new Map(),Z:new WeakMap(),

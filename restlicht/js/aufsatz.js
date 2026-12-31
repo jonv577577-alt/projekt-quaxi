@@ -1,13 +1,13 @@
 // Restlicht: Waffenaufsätze. Vier Plätze je Waffe: Visier, Mündung, Schiene, Innen. Dazu Zielen durchs Visier, Laser und Lampe.
 // S.aufs={Waffe:[Aufsätze]} wie bisher; ZIELN.on = der Spieler zielt gerade
 'use strict';
-const APLATZ={visier:'v',holo:'v',fern8:'v',lauf:'m',daempf:'m',bremse:'m',laser:'s',lampe:'s',schnell:'i',magazin:'i'},APN=[['v','Visier'],['m','Mündung'],['s','Schiene'],['i','Innen']],ZIELN={on:0,q:0},AZOOM={holo:1.35,visier:3,fern8:6};
+const APLATZ={visier:'v',holo:'v',fern8:'v',lauf:'m',daempf:'m',bremse:'m',laser:'s',lampe:'s',schnell:'i',magazin:'i'},APN=[['v','Visier'],['m','Mündung'],['s','Schiene'],['i','Innen']],ZIELN={on:0,q:0},AZOOM={holo:1.35,visier:3,fern8:6,fglas:5};
 Object.assign(I,{holo:{n:'Holovisier',r:2,m:5,k:'aufs',d:'Leuchtpunkt-Visier: schnelles, klares Ziel auf kurze Entfernung.'},fern8:{n:'8-fach-Zielfernrohr',r:3,m:5,k:'aufs',d:'Holt weit entfernte Ziele ganz nah heran. Die Waffe reicht viel weiter.'},laser:{n:'Waffenlaser',r:2,m:5,k:'aufs',d:'Roter Punkt genau dort, wohin du schießt. Trifft auch beim Laufen sicher.'},lampe:{n:'Waffenlampe',r:1,m:5,k:'aufs',d:'Leuchtet nachts und in Höhlen dorthin, wohin du zielst.'},magazin:{n:'Großes Magazin',r:2,m:5,k:'aufs',d:'Die Hälfte mehr Schuss, bevor du nachladen musst.'},bremse:{n:'Mündungsbremse',r:2,m:5,k:'aufs',d:'Halb so viel Rückstoß und ruhigere Schüsse, dafür 6 % weniger Schaden.'}});
 Object.assign(AUFS,{holo:'Zielt schneller, streut 40 % weniger',fern8:'Reichweite +60 %, 6-fach näher',visier:'Reichweite +25 %, trifft genauer, 3-fach näher',laser:'Streut 45 % weniger, auch beim Laufen',lampe:'Licht, wohin du zielst',magazin:'Magazin 50 % größer',bremse:'Halber Rückstoß, Streuung −30 %, Schaden −6 %'});
 REC.push({o:'holo',c:{metall:6,teile:3,flasche:1},s:3,bp:30},{o:'fern8',c:{metall:14,teile:5,flasche:4},s:3,bp:60},{o:'laser',c:{metall:6,teile:4},s:3,bp:40},{o:'lampe',c:{metall:4,teile:1,flasche:1},s:3,bp:20},{o:'magazin',c:{metall:12,schrott:8},s:3,bp:40},{o:'bremse',c:{metall:10,schrott:6},s:3,bp:35});EXTRA.push(['holo',1],['fern8',1],['laser',1],['lampe',1],['magazin',1],['bremse',1]);
 const aufL=id=>(S.aufs||{})[id]||[],aufHat=(id,x)=>aufL(id).includes(x);
 // Welche Vergrößerung hat die Waffe in der Hand? Das Jagdgewehr bringt sein eigenes Glas mit
-const optik=id=>aufL(id).find(x=>APLATZ[x]==='v')||(id==='gewehr'?'visier':'');
+const optik=id=>aufL(id).find(x=>APLATZ[x]==='v')||(id==='gewehr'?'visier':id==='fernglas'?'fglas':'');
 // ---------- Rucksack: vier Plätze an der Waffe ----------
 function aufsHTML(e){const d=I[e.i];if(d.k==='aufs'){const l=[...new Set(P.inv.filter(x=>x&&passtAuf(e.i,x.i)).map(x=>x.i))];return l.length?'<div class="row">'+l.map(w=>`<button class="go" data-a="auf:${w}">An ${I[w].n}</button>`).join('')+'</div>':'<p class="dim">Du hast gerade keine passende Waffe dabei.</p>'}
   if(d.k!=='gun')return'';const a=aufL(e.i),da=[...new Set(P.inv.filter(x=>x&&I[x.i].k==='aufs'&&passtAuf(x.i,e.i)&&!a.includes(x.i)).map(x=>x.i))];
@@ -19,12 +19,14 @@ function aufsTun(w){const e=P.inv[UI.sel];if(e&&I[e.i].k==='aufs'&&aufsRein(e.i,
 // ---------- Werte ----------
 {const w0=waffe;waffe=function(id){const b=w0(id),a=I[id].k==='gun'?aufL(id):[];if(!a.some(x=>/holo|fern8|laser|bremse/.test(x)))return b;const k='x'+id+':'+a+':'+verS(id);if(WMOD[k])return WMOD[k];const w=Object.assign({},b),s=q=>{w.spr=(w.spr||.05)*q};if(a.includes('holo'))s(.6);if(a.includes('fern8')){w.rg=Math.round(w.rg*1.6);w.sp*=1.25;s(.35)}if(a.includes('laser'))s(.55);if(a.includes('bremse')){s(.7);w.dmg*=.94}return WMOD[k]=w}}
 // ---------- Zielen ----------
-function zielKann(){const w=S&&P&&!dead?weapon():null;return!!(EGO.on&&w&&w.k==='gun'&&P.inv[P.sel]&&P.inv[P.sel].i===w.id&&SCHW[w.id]&&w.id!=='bogen'&&!build&&!UI.p&&!faehrt()&&!sail()&&!schwimmt())}
-function zielTakt(dt){const da=zielKann(),b=$('ziel');if(b.hidden===da)b.hidden=!da;if(!da||P.roll>0)ZIELN.on=0;const an=ZIELN.on&&!NLAD;if(b.classList.contains('an')!==!!ZIELN.on)b.classList.toggle('an',!!ZIELN.on);ZIELN.q+=((an?1:0)-ZIELN.q)*(1-Math.exp(-dt*(an?(aufHat(weapon().id,'holo')?15:10):14)));if(ZIELN.q<.002)ZIELN.q=0;
-  const o=da?optik(weapon().id):'',g=ZIELN.q>.8&&(o==='visier'||o==='fern8')?o:'',e=$('glas');if(e.className!==g){e.className=g;e.hidden=!g;if(g)SND.noise(.03,2600,{v:.08})}}
+// Das Fernglas zielt wie eine Waffe ohne Lauf
+const fernDa=()=>!!(EGO.on&&S&&P&&!dead&&!build&&!UI.p&&P.inv[P.sel]&&P.inv[P.sel].i==='fernglas'&&!faehrt()&&!sail()&&!schwimmt()&&!(P.bod>0)),zielW=()=>fernDa()?{id:'fernglas'}:weapon();
+function zielKann(){if(fernDa())return true;const w=S&&P&&!dead?weapon():null;return!!(EGO.on&&w&&w.k==='gun'&&P.inv[P.sel]&&P.inv[P.sel].i===w.id&&SCHW[w.id]&&w.id!=='bogen'&&!build&&!UI.p&&!faehrt()&&!sail()&&!schwimmt())}
+function zielTakt(dt){const da=zielKann(),b=$('ziel');if(b.hidden===da)b.hidden=!da;if(!da||P.roll>0)ZIELN.on=0;const an=ZIELN.on&&!NLAD;if(b.classList.contains('an')!==!!ZIELN.on)b.classList.toggle('an',!!ZIELN.on);ZIELN.q+=((an?1:0)-ZIELN.q)*(1-Math.exp(-dt*(an?(aufHat(zielW().id,'holo')?15:10):14)));if(ZIELN.q<.002)ZIELN.q=0;
+  const o=da?optik(zielW().id):'',g=ZIELN.q>.8&&(o==='visier'||o==='fern8'||o==='fglas')?o:'',e=$('glas');if(e.className!==g){e.className=g;e.hidden=!g;if(g)SND.noise(.03,2600,{v:.08})}}
 $('ziel').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();SND.start();ZIELN.on=ZIELN.on?0:1;if(ZIELN.on&&!S.ziN){S.ziN=1;say('Nochmal tippen zum Absetzen')}});
 addEventListener('mousedown',e=>{if(e.button===2&&zielKann())ZIELN.on=1});addEventListener('mouseup',e=>{if(e.button===2)ZIELN.on=0});
-const zielZoom=()=>{if(ZIELN.q<.01)return 1;const z=AZOOM[optik(weapon().id)]||1.2;return 1+(z-1)*ZIELN.q};
+const zielZoom=()=>{if(ZIELN.q<.01)return 1;const z=AZOOM[optik(zielW().id)]||1.2;return 1+(z-1)*ZIELN.q};
 const zielFov=f=>{const z=zielZoom();return z===1?f:2*Math.atan(Math.tan(f*Math.PI/360)/z)*180/Math.PI};
 {const u0=update;update=function(dt){u0(dt);if(S&&P)zielTakt(dt)};const m0=move;move=function(e,dx,dy,r,m){return e===P&&ZIELN.q>.4&&P.roll<=0?m0(e,dx*.62,dy*.62,r,m):m0(e,dx,dy,r,m)};
  const o0=EGO.oben;EGO.oben=function(dt){if(ZIELN.q>.5&&!$('glas').hidden){/* altes Bild wegwischen, sonst bleibt das Fadenkreuz im Fernrohr stehen */const X=this.x2;X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,X.canvas.width,X.canvas.height);return}o0.call(this,dt)}}

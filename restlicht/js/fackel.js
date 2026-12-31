@@ -8,6 +8,6 @@ const FAK={DAU:300,ort:{x:0,y:0,z:0},
 {const u0=update;update=function(dt){u0(dt);if(P===S.p)FAK.takt(dt)}}
 // Flamme sitzt am Kopf der Fackel und folgt der Hand
 {const g0=EGO.geist;EGO.geist=function(...a){const r=g0.apply(this,a);if(!FAK.an())return r;const h=this.ha,U=h&&h.userData,q=FAK.ort;
-    if(U&&U.it==='fackel'&&h.visible){const v=FAK.v||(FAK.v=new THREE.Vector3());h.updateMatrixWorld();v.set(0,.47,0).applyMatrix4(U.W).applyMatrix4(h.matrixWorld);const s=h.scale.x;
+    if(U&&U.it==='fackel'&&h.visible){const v=FAK.v||(FAK.v=new THREE.Vector3());h.updateMatrixWorld();v.set(0,.47,0);if(U.gm)v.applyMatrix4(U.gm[1])/* Größe und Sitz in der Faust */;v.applyMatrix4(U.W).applyMatrix4(h.matrixWorld);const s=h.scale.x;
       this.flamme(v.x,v.y-.02*s,v.z,.23*s,5);this.flamme(v.x+.012*s,v.y-.02*s,v.z,.17*s,9);q.x=v.x+Math.cos(this.yaw)*.3;q.y=v.y+.2;q.z=v.z+Math.sin(this.yaw)*.3}
     else{q.x=P.x/T+Math.cos(this.yaw)*.5;q.y=this.k.position.y;q.z=P.y/T+Math.sin(this.yaw)*.5}return r}}

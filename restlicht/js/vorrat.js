@@ -32,8 +32,16 @@ const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker
     else if(w==='schatten'){const r=EGO.r,z=new THREE.WebGLRenderTarget(4,4),v=r.getRenderTarget(),q=new THREE.Scene(),k=new THREE.PerspectiveCamera(40,1,.1,5),l=new THREE.DirectionalLight('#fff',1),c=l.shadow.camera,weg=[z];
       q.fog=EGO.sz.fog;EGO.sz.traverse(x=>{if(x.isPointLight||x.isHemisphereLight)q.add(x.clone())});l.castShadow=true;l.shadow.mapSize.set(8,8);c.left=c.bottom=-3;c.right=c.top=3;c.near=.1;c.far=20;l.position.set(0,5,10);l.target.position.set(0,0,10);q.add(l,l.target);k.position.set(0,0,0);k.lookAt(0,0,-1);
       // Die Kamera schaut weg: Es entstehen nur die Schatten, keine sichtbaren Bilder
-      const g=new Netz().box(-.1,-.1,-.1,.1,.1,.1).fertig();for(const schar of[0,1,2])for(const o of[{},{at:.4},{at:.4,ds:1},{ds:1}]){const s=stoff(bild(),o),m=schar?new THREE.InstancedMesh(g,s,1):new THREE.Mesh(g,s);if(schar)m.setMatrixAt(0,new THREE.Matrix4());if(schar>1)m.setColorAt(0,WEISS3());m.position.z=10;m.castShadow=m.receiveShadow=true;q.add(m)}
-      try{r.setRenderTarget(z);r.render(q,k)}finally{r.setRenderTarget(v)}l.shadow.map&&l.shadow.map.dispose();z.dispose();this.halt=q}
+      // Arten: einzeln, Schar, Schar mit Farbe, Figur mit Knochen (Menschen und Tiere)
+      const g=new Netz().box(-.1,-.1,-.1,.1,.1,.1).fertig(),n8=g.attributes.position.count,gk=g.clone();gk.setAttribute('skinIndex',new THREE.BufferAttribute(new Uint8Array(n8*4),4));gk.setAttribute('skinWeight',new THREE.BufferAttribute(new Float32Array(n8*4).map((_,i)=>i%4?0:1),4));
+      const stueck=(art,o)=>{const s=stoff(o.leer?null:bild(),o);let m;if(art===3){const b=new THREE.Bone();m=new THREE.SkinnedMesh(gk,s);m.add(b);m.bind(new THREE.Skeleton([b]));m.frustumCulled=false}else if(art){m=new THREE.InstancedMesh(g,s,1);m.setMatrixAt(0,new THREE.Matrix4());if(art>1)m.setColorAt(0,WEISS3())}else m=new THREE.Mesh(g,s);m.position.z=10;m.castShadow=m.receiveShadow=true;q.add(m)};
+      for(const art of[0,1,2,3]){for(const o of[{at:.4},{at:.4,ds:1}])stueck(art,o);
+        // Alles ohne ausgeschnittene Blätter teilt sich ein Schattenprogramm; es wechselt nur, wenn die Art wechselt. Darum jedes Mal eine andere Art davor
+        for(const o of[{},{ds:1},{leer:1},{leer:1,ds:1}]){stueck(art?0:1,{});stueck(art,o)}}
+      /* Schatten werden im Spiel nur auf Zuruf neu gerechnet. Ohne diesen Zuruf entstand hier manchmal nichts */const nu=r.shadowMap.needsUpdate;try{r.setRenderTarget(z);
+        // Erst ein leeres Bild: Die Schatten rechnen mit den Lichtern des vorigen Bildes, sonst entstünden Programme für „kein Licht", die das Spiel nie braucht
+        const l0=q.children.filter(m=>m.isMesh);for(const m of l0)m.visible=false;r.shadowMap.needsUpdate=true;r.render(q,k);
+        for(const m of l0)m.visible=true;r.shadowMap.needsUpdate=true;r.render(q,k)}finally{r.setRenderTarget(v);r.shadowMap.needsUpdate=nu||r.shadowMap.needsUpdate}l.shadow.map&&l.shadow.map.dispose();z.dispose();this.halt=q}
     else if(w==='beton'){this.ding('dwall',0,0);this.ding('oak',2,2)}
     else if(w==='diele')I3(K(),FOTO.stoff('diele',{rx:.5,ry:.5,vs:1}));
     else if(w==='dach'){for(const f of[M3.dach0||stoff(bild()),stoff(bild())]){const m=new THREE.Mesh(K(),f);m.receiveShadow=true;this.merk(m)}}

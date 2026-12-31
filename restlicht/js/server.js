@@ -28,7 +28,7 @@ function srvWach(neu){const q=NET.pe&&NET.pe.p;if(!NET.n||NET.rolle!=='host'||!q
 setInterval(()=>srvWach(),3000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)srvWeg=Date.now();else if(srvWeg&&Date.now()-srvWeg>4000)srvWach(1)});addEventListener('online',()=>srvWach(1));
 // Reißt die Leitung beim Gast ab, steht der Code zum Wiederkommen schon da
-{const e0=NET.ende;NET.ende=function(t){const c=this.n&&this.rolle==='gast'&&/Verbindung/.test(t||'')?this.code:'',r=e0.call(this,t);if(c)setTimeout(()=>{if(!NET.n){freundeFenster(c);srvMeld('Die Verbindung ist abgerissen. Tippe auf „Beitreten“, um zurückzukommen.',1)}},600);return r}}
+{const e0=NET.ende;NET.ende=function(t){const c=this.n&&this.rolle==='gast'&&/Verbindung/.test(t||'')?this.code:'',r=e0.call(this,t);if(c)setTimeout(()=>{if(!NET.n)DRAN.neu(c)},600);return r}}
 // Wer neu dazukommt, landet beim ersten Mal in der Nähe des Gastgebers, damit man sich auf der großen Insel findet; nie genau in einer anderen Figur und nie in einem Haus
 function srvPlatz(x,y){const X=x>>4,Y=y>>4,gut=(a,b)=>inZ(a,b)&&![G.WOOD,G.CONC,G.LAVA].includes(Z.g[idx(a,b)])&&!Z.o[idx(a,b)]&&[[2,2],[14,2],[2,14],[14,14]].every(([u,v])=>!solidAt(a*T+u,b*T+v));
   for(let r=2;r<22;r++)for(let k=0;k<r*6;k++){const w=k/(r*6)*TAU,a=X+Math.round(Math.cos(w)*r),b=Y+Math.round(Math.sin(w)*r);if(gut(a,b))return[a*T+8,b*T+8]}return null}

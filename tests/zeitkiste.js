@@ -12,6 +12,6 @@ const r=await p.evaluate(()=>{const d0=REN.draw;REN.draw=()=>{};window.requestAn
  // Bild
  S.zk=null;P.x=S.p0x;P.y=S.p0y;for(let k=0;k<20&&!S.zk;k++)ZKI.stell();o.moebb=typeof MOEBB.zkiste;const z=ZKI.ort();P.x=z.x+14;P.y=z.y+52;EGO.yaw=-Math.PI/2;S.t=3.42;E.length=0;REN.draw=d0;paused=false;return o});
 ok('Kiste landet ab Tag 3',r.da,r);if(r.da){ok('erreichbar entfernt',r.weit>30&&r.weit<80);ok('steht auf der Karte',r.karte);ok('Knopf und Start',r.knopf==='Schloss starten'&&r.laeuft===1);ok('Stand speicherbar',r.speichert);ok('Dauer 90 s',r.dauer>=88&&r.dauer<=92,r.dauer);ok('jemand kommt',r.gast===1);ok('er warnt und greift an',!!r.warn&&r.boese===1,r.warn);ok('offen mit Beute',r.offen===2&&r.beute.length>=4&&r.id==='heliki',[r.offen,r.beute.length,r.id]);ok('räumt sich weg',r.weg);
-ok('Bauteile fehlen',/Bauteile 0\/3/.test(r.t1),r.t1);ok('Maschine mit Richtung',/Verwerter steht \d+ m im (Nord|Süd|Ost|West)/.test(r.t2),r.t2);ok('Ziel ist die Maschine',r.ziel);ok('Ort mit Richtung',/\d+ m im /.test(r.t3),r.t3)}
+ok('Bauteile fehlen',/Bauteile 0\/3/.test(r.t1),r.t1);ok('Maschine mit Richtung',/Verwerter steht \d+\sm im (Nord|Süd|Ost|West)/.test(r.t2),r.t2);ok('Ziel ist die Maschine',r.ziel);ok('Ort mit Richtung',/\d+\sm im /.test(r.t3),r.t3)}
 if(process.env.BILD){await p.waitForTimeout(5000);await p.screenshot({path:process.env.OUT+'zk.png'})}
 console.log(F?F+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(F?1:0)})()

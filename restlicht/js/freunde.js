@@ -24,7 +24,9 @@ NET.weiter=function(o,von){const s=JSON.stringify(o);for(const v of this.V.value
 // Nachricht an einen bestimmten Spieler; Gäste schicken alles über den Gastgeber
 NET.zu=function(id,o){if(this.rolle==='host'){const v=[...this.V.values()].find(v=>v.id===id);if(v)this.an(o,v.c)}else this.an({...o,an:id})};
 // ---------- Gastgeber ----------
-NET.host=async function(){if(!S||S.tp||S.gast)return;if(S.wo||S.in)throw new Error('Öffne die Insel an der Oberfläche deiner Heimatinsel');let e;for(let k=0;k<4;k++){const c=Array.from({length:5},()=>NABC[Math.random()*NABC.length|0]).join('');try{await this.oeffnen(NPRE+c,v=>this.klopf(v));this.code=c;e=null;break}catch(x){e=x;if(x.message!=='belegt')break}}if(e)throw e;
+// Jede Insel behält ihren Code. Wird die Seite beendet, gibt der Vermittler ihn erst nach einer Weile wieder frei, darum mehrere Versuche
+NET.festCode=function(){let c='';try{c=localStorage.getItem(LK+'srvcode:'+S.gid)||''}catch{}if(!/^[A-Z2-9]{5}$/.test(c))c=Array.from({length:5},()=>NABC[Math.random()*NABC.length|0]).join('');return c};
+NET.host=async function(nurFest){if(!S||S.tp||S.gast)return;if(S.wo||S.in)throw new Error('Öffne die Insel an der Oberfläche deiner Heimatinsel');let e;const fest=this.festCode();for(let k=0;k<(nurFest?1:8);k++){if(k&&k<5)await new Promise(r=>setTimeout(r,2500));const c=k<5?fest:Array.from({length:5},()=>NABC[Math.random()*NABC.length|0]).join('');try{await this.oeffnen(NPRE+c,v=>this.klopf(v));this.code=c;try{localStorage.setItem(LK+'srvcode:'+S.gid,c)}catch{}e=null;break}catch(x){e=x;if(x.message!=='belegt')break}}if(e)throw e;
   this.beginn('host');this.id=1;this.nz=2;this.S0=S;UI.big('Dein Server läuft','Code '+this.code)};
 NET.klopf=function(c){const v={c,id:0,da:0};this.V.set(c.id,v);c.rx=d=>{try{this.rein(JSON.parse(d),v)}catch(e){reportError(e)}};c.weg=()=>this.ging(v)};
 NET.hallo=function(m,v){if(m.v!==document.documentElement.dataset.v)return this.an({a:'nein',t:'Ihr habt verschiedene Fassungen. Ladet beide das Spiel neu.'},v.c),0;if([...this.V.values()].filter(q=>q.da).length>=3)return this.an({a:'nein',t:'Der Server ist voll. Es können vier zusammen spielen.'},v.c),0;
