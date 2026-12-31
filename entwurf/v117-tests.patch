@@ -12,13 +12,14 @@ diff -ruN '--exclude=*.png' n115/tests/alle.sh n117/tests/alle.sh
  c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
 diff -ruN '--exclude=*.png' n115/tests/bohrer.js n117/tests/bohrer.js
 --- n115/tests/bohrer.js	1970-01-01 00:00:00.000000000 +0000
-+++ n117/tests/bohrer.js	2026-12-31 04:48:45.057706622 +0000
-@@ -0,0 +1,12 @@
++++ n117/tests/bohrer.js	2026-12-31 05:16:09.773046985 +0000
+@@ -0,0 +1,13 @@
 +// Bohrgerüst an der alten Mine: steht von selbst da, läuft mit Benzin, füllt das Fach, ist laut, hört wieder auf
 +process.env.EGO='1';process.env.QUER='1';const {chromium}=require('playwright'),srv=require('./srv');const PO=9794;(async()=>{let bad=0;const ok=(n,v,z='')=>{if(!v)bad++;console.log(v?'ok':'BAD',n,z)},er=[],OUT=process.env.OUT||'/tmp/';
 +const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),c=await b.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>er.push(e.message));await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled,null,{timeout:30000});
 +await p.evaluate(()=>{$('vor').hidden=true;startNew();S.bew=1;S.t=1.4;S.an={s:9};S.gel=1;spawner=()=>{};window.H=(n,d=.05)=>{for(let i=0;i<n;i++)update(d)}});
 +const a0=await p.evaluate(()=>{const m=S.over.poi.find(p=>p.k==='stollen');if(!m)return null;P.x=m.x*T+500;P.y=m.y*T;BOHR.stell();let i=-1;for(let y=-16;y<17;y++)for(let x=-16;x<17;x++)if(inZ(m.x+x,m.y+y)&&Z.o[idx(m.x+x,m.y+y)]===OID.bohrer)i=idx(m.x+x,m.y+y);window.Bi=i;return[i,O.length]});ok('Steht neben der Mine',a0&&a0[0]>0&&a0[1]<=256,a0+'');
++const lo=await p.evaluate(()=>{try{return rollLoot('bohr',Math.random).length}catch(e){return e.message}});ok('Leeres Fach stürzt nicht ab',lo===0,lo);
 +const a1=await p.evaluate(()=>{const X=Bi%Z.w,Y=Bi/Z.w|0;for(let y=-1;y<6;y++)for(let x=-3;x<4;x++){const i=idx(X+x,Y+y);if(Z.o[i]&&!(!y&&Math.abs(x)<2))setObj(i,0)}E.length=0;P.x=X*T+8;P.y=Y*T+26;P.ang=EGO.yaw=-Math.PI/2;EGO.nick=0;H(2);const c=context();return[c&&c.t,P.y-Y*T]});ok('Knopf am Gerüst',a1[0]==='Bohrgerüst',a1+'');
 +const a2=await p.evaluate(async()=>{interact();const t=$('dlg').textContent;const q=[...$('dlg').querySelectorAll('button')];q[0].click();await new Promise(r=>setTimeout(r,60));const leer=!BOHR.an(Bi);add('benzin',2);interact();[...$('dlg').querySelectorAll('button')][0].click();await new Promise(r=>setTimeout(r,60));return[/Steht still/.test(t),leer,!!BOHR.an(Bi),cnt('benzin'),paused]});ok('Ohne Benzin nichts, mit Benzin läuft es',a2[0]&&a2[1]&&a2[2]&&a2[3]===1&&!a2[4],a2+'');
 +await p.evaluate(()=>{const X=Bi%Z.w,Y=Bi/Z.w|0;P.x=X*T+34;P.y=Y*T+68;EGO.yaw=P.ang=-2.0;EGO.nick=.06;REN.reset()});await p.waitForTimeout(3000);await p.screenshot({path:OUT+'bohrer1.png'});
