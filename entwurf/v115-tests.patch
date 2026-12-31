@@ -1,0 +1,75 @@
+diff -ruN '--exclude=*.png' n114/tests/alle.sh n115/tests/alle.sh
+--- n114/tests/alle.sh	2026-12-31 01:31:27.400311885 +0000
++++ n115/tests/alle.sh	2026-12-31 01:58:34.010692440 +0000
+@@ -7,7 +7,7 @@
+ vorrat(){ export -f lauf; export L; printf '%s\n' "$@" | xargs -d '\n' -P3 -I{} bash -c 'lauf {}'; for t in "$@"; do melde "$(echo "$t"|tr ' ' _)"; done; }
+ if [ "${2:-a}" = ab ]; then gruppe(){ V+=("$@"); }; V=(); eval "$(sed -n 's/^[ab]) \(.*\);;$/\1/p' alle.sh)"; vorrat "${V[@]}"; exit; fi
+ case ${2:-a} in
+-a) gruppe bogen2 waffen6 werk forschung motor chat herstellen leiser still boden mitfahren wunden helfen stand strom technik leben alt schritte feuer2 tour mahnung suess taktik frieden zeitkiste leib verlust; gruppe tsave etagen reparatur; gruppe faellen handschlag techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
++a) gruppe bogen2 waffen6 werk forschung motor chat herstellen leiser kartenbild ansehen dranbleiben still boden mitfahren wunden helfen stand strom technik leben alt schritte feuer2 tour mahnung suess taktik frieden zeitkiste leib verlust; gruppe tsave etagen reparatur; gruppe faellen handschlag techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
+ b) gruppe baufach "bauraus 0 6" "bauraus 6 12" "bauraus 12 18" "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" zuzweit heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke einsturz start echt loch greifen umbau sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung physik vorhang rohstoffe mitspieler begegnung dauer presse ziele fern technikraum "mitlang 42 9592";;
+ c1) gruppe endg finger schwung knoepfe knopfplatz jagd; gruppe ego; gruppe sim3 ev tboss tperf;;
+ c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
+diff -ruN '--exclude=*.png' n114/tests/ansehen.js n115/tests/ansehen.js
+--- n114/tests/ansehen.js	1970-01-01 00:00:00.000000000 +0000
++++ n115/tests/ansehen.js	2026-12-31 01:47:23.348880178 +0000
+@@ -0,0 +1,13 @@
++// Man öffnet und sammelt, was man ansieht, und nie durch eine Wand
++process.env.EGO='1';process.env.QUER='1';const {chromium}=require('playwright'),srv=require('./srv'),PO=8990;let F=0;const ok=(t,b,x='')=>{console.log(b?'OK ':'FEHLER ',t,JSON.stringify(x));if(!b)F++};
++(async()=>{const s=srv(PO),b=await chromium.launch(),p=await(await b.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true,serviceWorkers:'block'})).newPage();p.on('pageerror',e=>{console.log('pageerror',e.message,(e.stack||'').slice(0,300));F++});await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);
++const r=await p.evaluate(()=>{$('vor').hidden=true;S=newState(1111);play();S.bew=1;S.an={s:9};spawner=()=>{};E=[];paused=true;REN.draw=()=>{};const X=tx(P.x),Y=tx(P.y),leer=()=>{for(let y=Y-5;y<=Y+5;y++)for(let x=X-5;x<=X+5;x++){setObj(idx(x,y),0);Z.g[idx(x,y)]=G.GRASS}},steh=(a,x=X,y=Y)=>{P.x=x*T+8;P.y=y*T+8;EGO.yaw=a;EGO.nick=0},c=()=>{const c=context();return c&&c.i!=null?c.i-idx(X,Y):null},o={};
++ leer();setObj(idx(X+2,Y),'chest');steh(0);o.vorn=c();steh(Math.PI);o.hinten=c();
++ setObj(idx(X+1,Y),'wall2');steh(0);o.wand=c();leer();setObj(idx(X+1,Y-1),'chest');setObj(idx(X+1,Y+1),'chest');steh(-Math.PI/4);o.links=c();steh(Math.PI/4);o.rechts=c();o.zl=idx(X+1,Y-1)-idx(X,Y);o.zr=idx(X+1,Y+1)-idx(X,Y);
++ // Kiste in der Ecke neben Wänden bleibt erreichbar, Tür auch
++ leer();for(let q=-2;q<=2;q++){setObj(idx(X+2,Y+q),'wall2');setObj(idx(X+q,Y-2),'wall2')}setObj(idx(X+1,Y-1),'chest');steh(-Math.PI/4);o.ecke=c();setObj(idx(X+2,Y),'door');steh(0);o.tuer=c();
++ leer();setObj(idx(X+2,Y),'twig');steh(0);o.ast=harvestTarget()===idx(X+2,Y);setObj(idx(X+1,Y),'wall2');o.astw=harvestTarget()===idx(X+2,Y);
++ // Unter den Füßen geht immer
++ leer();setObj(idx(X,Y),'chest');steh(2);o.fuss=c();o.st=Object.keys(OID).filter(k=>/ast|stick/.test(k));return o});
++ok('Kiste vor mir',r.vorn===2,r);ok('Kiste im Rücken nicht',r.hinten===null);ok('nicht durch die Wand',r.wand===null);ok('zwei Kisten: die angesehene',r.links===r.zl&&r.rechts===r.zr);ok('Kiste in der Ecke',r.ecke===r.zl);ok('Tür geht',r.tuer===2);ok('Äste nur ohne Wand davor',r.ast&&!r.astw);ok('unter den Füßen',r.fuss===0);
++console.log(F?'FEHLER '+F:'ALLES OK');await b.close();s.close();process.exit(F?1:0)})().catch(e=>{console.log('FEHLER',e.message.slice(0,500));process.exit(1)});
+diff -ruN '--exclude=*.png' n114/tests/dranbleiben.js n115/tests/dranbleiben.js
+--- n114/tests/dranbleiben.js	1970-01-01 00:00:00.000000000 +0000
++++ n115/tests/dranbleiben.js	2026-12-31 01:58:34.006446589 +0000
+@@ -0,0 +1,23 @@
++// Auf dem Server bleiben: Stocken, Abreißen, von selbst neu verbinden, kein Doppelgänger
++process.env.EGO='1';process.env.QUER='1';const {chromium}=require('playwright'),srv=require('./srv');(async()=>{const s=srv(8991),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),alle=[];
++const neu=async(W,H)=>{const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true,serviceWorkers:'block'});await c.exposeFunction('_post',(k,m)=>{for(const q of alle)q.evaluate(([k,m])=>window._bc&&_bc(k,m),[k,m]).catch(()=>{})});
++ await c.addInitScript(()=>{window.NETZTEST=1;const L=new Set();window._bc=(k,m)=>{if(window.STUMM)return;for(const q of L)if(q.k===k&&q.onmessage)q.onmessage({data:JSON.parse(m)})};window.BroadcastChannel=class{constructor(k){this.k=k;L.add(this)}postMessage(m){_post(this.k,JSON.stringify(m))}close(){L.delete(this)}}});
++ const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://localhost:8991/');await p.waitForFunction(()=>!$('go').disabled,null,{timeout:30000});alle.push(p);await p.evaluate(()=>{$('vor').hidden=true;startNew();S.bew=1;spawner=()=>{};S.t=1.45;S.an={s:9}});return p};
++const w0=0,w=ms=>new Promise(r=>setTimeout(r,ms)),A=await neu(200,110),B=await neu(...(process.env.BILD?[844,390]:[844,390]));await A.evaluate(()=>{EGO.r.render=()=>{}});if(!process.env.BILD)await B.evaluate(()=>{EGO.r.render=()=>{}});let bad=0;const ok=(n,c,i)=>{console.log((c?'ok ':'BAD ')+n+' '+(i??''));if(!c)bad++},bild=n=>process.env.BILD&&w(2500).then(()=>B.screenshot({path:process.env.BILD+n+'.png'}));const code=await A.evaluate(async()=>{NET.name='Anna';await NET.host();return NET.code});await B.evaluate(async c=>{NET.name='Ben';await NET.bei(c)},code);await w(2500);
++
++
++ const warte=(p,f,t=15000,...a)=>p.waitForFunction(f,...(a.length?a:[null]),{timeout:t}).then(()=>1,()=>0);
++ ok('verbunden',await B.evaluate(()=>NET.n&&NET.rolle==='gast'));await B.evaluate(()=>{add('stoff',7);window.st0=cnt('stoff');DRAN.W=1500;DRAN.TOT=5000;DRAN.LANG=60000});
++ // Der Gastgeber wechselt kurz die App: Warten, dann geht es ohne Zutun weiter
++ await A.evaluate(()=>{window.ta=NET.takt;NET.takt=()=>{}});ok('Stocken: Hinweis und Pause',await warte(B,()=>$('dlg').open&&/Anna/.test($('dbt')?.textContent||'')&&paused));
++ await B.evaluate(()=>WACHT&&(P.x+=0));await A.evaluate(()=>{NET.takt=ta});ok('geht von selbst weiter',await warte(B,()=>!$('dlg').open&&!paused&&NET.n));
++ // Leitung tot, Gastgeber erst weg, dann wieder da
++ await B.evaluate(()=>{window.STUMM=1});ok('neu verbinden beginnt',await warte(B,()=>DRAN.lauf&&/verbinde dich neu/.test($('dbt')?.textContent||''),20000));
++ if(process.env.OUT)await B.screenshot({path:process.env.OUT+'dran.png'});await B.evaluate(()=>{window.STUMM=0});
++ ok('von selbst wieder da',await warte(B,()=>NET.n&&NET.rolle==='gast'&&!$('dlg').open&&!paused,45000));await w(900);
++ let r=await A.evaluate(()=>[NET.sp.size,[...NET.V.values()].filter(v=>v.da).length,E.filter(e=>e.sp&&!e.gone).length]);ok('kein Doppelgänger beim Gastgeber',r.join()==='1,1,1',r.join());
++ r=await B.evaluate(()=>[cnt('stoff'),st0,NET.sp.size]);ok('Rucksack noch da',r[0]===r[1]&&r[2]===1,r.join());
++ // Abbrechen lässt in Ruhe
++ await B.evaluate(()=>{window.STUMM=1});await warte(B,()=>DRAN.lauf&&$('dbt')&&$('dlg').open,20000);await B.evaluate(()=>{$('dlg').querySelector('.btns button').click();window.STUMM=0});await w(5500);
++ r=await B.evaluate(()=>[NET.n?1:0,$('dlg').open?1:0,S.gast?1:0,paused?1:0]);ok('Auf meine Insel',r.join()==='0,0,0,0',r.join());
++ console.log(bad?'FEHLER '+bad:'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})().catch(e=>{console.log('BAD',e.message.slice(0,400));process.exit(1)});
+diff -ruN '--exclude=*.png' n114/tests/kartenbild.js n115/tests/kartenbild.js
+--- n114/tests/kartenbild.js	1970-01-01 00:00:00.000000000 +0000
++++ n115/tests/kartenbild.js	2026-12-31 01:42:42.659624513 +0000
+@@ -0,0 +1,15 @@
++// Große Karte: füllt den Bildschirm, scharfer Ausschnitt an der richtigen Stelle, schnell genug, Wegpunkt trifft die getippte Stelle
++process.env.EGO='1';process.env.QUER='1';const {chromium}=require('playwright'),srv=require('./srv'),PO=8989;let F=0;const ok=(t,b,x='')=>{console.log(b?'OK ':'FEHLER ',t,x);if(!b)F++};
++(async()=>{const s=srv(PO),b=await chromium.launch(),p=await(await b.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true,serviceWorkers:'block'})).newPage();p.on('pageerror',e=>{console.log('pageerror',e.message,(e.stack||'').slice(0,300));F++});await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);
++await p.evaluate(()=>{$('vor').hidden=true;S=newState(1111);play();S.bew=1;S.an={s:9};spawner=()=>{};E=[];S.t=1.45;paused=true;const h=setInterval(()=>{const v=$('vorh');if(v)v.style.display='none'},50)});
++const r=await p.evaluate(()=>{const o={};const u=KBD.neben(S.over);o.leer=u.b;for(let i=0;i<200;i++){hitstop=0;P.hp=100;update(1/60)}o.neben=u.b;const t=performance.now();UI.open('map');o.auf=performance.now()-t;const g=document.querySelector('.gk').getBoundingClientRect();o.voll=[g.width/innerWidth,g.height/innerHeight];return o});
++ok('Übersicht entsteht nebenher',r.neben>r.leer,r.neben);ok('Karte füllt den Bildschirm',r.voll[0]>.97&&r.voll[1]>.97,r.voll.map(x=>x.toFixed(2)).join());
++for(const z of[1,2]){await p.evaluate(()=>UI.act('kz:1'));await p.waitForTimeout(200);const da=await p.waitForFunction(()=>$('mapn').style.opacity==='1',null,{timeout:30000}).then(()=>1,()=>0);ok('scharf in Stufe '+(z+1),da);
++ // Farben an echten Feldern: Wasser blau, Sand hell, dort wo sie wirklich liegen
++ const q=await p.evaluate(()=>{const n=$('mapn'),c=n.getContext('2d'),i=document.querySelector('.gki'),W=S.over.w,x0=parseFloat(n.style.left)/100*W,y0=parseFloat(n.style.top)/100*W,bw=parseFloat(n.style.width)/100*W,k=n.width/bw;let gut=0,alle=0;for(let t=0;t<4000&&alle<200;t++){const x=x0+2+Math.random()*(bw-4)|0,y=y0+2+Math.random()*(n.height/k-4)|0;if(x<2||y<2)continue;const w=[0,1,-1].every(a=>[0,1,-1].every(b=>S.over.g[(y+b)*W+x+a]===G.WATER)),l=[0,1,-1].every(a=>[0,1,-1].every(b=>S.over.g[(y+b)*W+x+a]===G.GRASS&&!S.over.o[(y+b)*W+x+a]));if(!w&&!l)continue;const d=c.getImageData((x+.5-x0)*k,(y+.5-y0)*k,1,1).data;alle++;if(w?d[2]>d[0]+20:d[1]>d[2]+15)gut++}return[gut,alle]});ok('Bild liegt genau auf der Welt',q[1]>50&&q[0]/q[1]>.98,q.join('/'));}
++const m=await p.evaluate(()=>{const g=document.querySelector('.gk'),B=g.firstElementChild.offsetWidth,W=S.over.w,t=performance.now(),x0=g.scrollLeft/B*W,y0=g.scrollTop/B*W,bw=g.clientWidth/B*W;const f=KBD.felder(S.over,x0-2|0,y0-2|0,x0+bw+3|0,y0+bw/2+3|0),d=new Uint8ClampedArray(4);for(let i=0;i<200000;i++)KBD.punkt(S.over,f,x0+(i%1000)*bw/1000,y0+(i/1000|0)*.05,bw/1100,d,0);return performance.now()-t});ok('Rechenzeit klein',m<260,m.toFixed(0)+' ms');
++// Wegpunkt genau dort, wo getippt wird
++await p.touchscreen.tap(420,200);await p.waitForTimeout(500);const w=await p.evaluate(()=>{const e=document.querySelector('.wp');if(!e)return null;const r=e.getBoundingClientRect();return[r.left+r.width/2,r.bottom]});ok('Wegpunkt sitzt am Finger',w&&Math.abs(w[0]-420)<9&&Math.abs(w[1]-200)<12,w);
++ok('Schließen und Knöpfe erreichbar',await p.evaluate(()=>['#sheet .x','[data-a="kz:1"]','[data-a="kz:0"]'].every(q=>{const e=document.querySelector(q),r=e.getBoundingClientRect(),t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return e===t||e.contains(t)})));
++if(process.env.OUT)await p.screenshot({path:process.env.OUT+'kbd.png'});await p.tap('#sheet .x');ok('schließt',await p.evaluate(()=>!UI.p));
++console.log(F?'FEHLER '+F:'ALLES OK');await b.close();s.close();process.exit(F?1:0)})().catch(e=>{console.log('FEHLER',e.message.slice(0,500));process.exit(1)});
