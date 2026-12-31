@@ -22,6 +22,8 @@ const SRT={
  text(q){if(!S||S.wo||S.in)return'';if(q[0].startsWith('Baue eine Hütte'))return this.huette();
   // Schloss: Erst der Schrott, dann die Tür. Ohne Tür sagt die Hilfe unten, was sie kostet
   if(q[0].startsWith('Sichere eine Tür')&&['door','btuer','stuer'].some(k=>B(k))){const t=this.satz(SCHLOSS.key.bd);return t?t+'. Fässer an den Straßen geben Schrott':'Du hast alles. Stell dich an deine Tür und tippe auf „Schloss“'}
+  // Liegt schon eine Rüstung im Rucksack, muss man sie nur noch anziehen
+  if(q[0].startsWith('Trage eine R')){const e=P.inv.filter(e=>e&&I[e.i].k==='arm').sort((a,b)=>I[b.i].df-I[a.i].df)[0];if(e)return'Du hast: '+I[e.i].n+'. Tippe im Rucksack darauf und wähle „Anziehen“'}
   const w=this.weiter(q[0]);if(w)return w;
   const h=hilfe();if(!h||!h.t)return'';if(!h.ok)return this.satz(h.c);return h.t==='craft'?this.werk(h.k):'Du hast alles. Öffne das Baumenü'}};
 {const a0=anZiel;anZiel=function(q){const r=a0(q);if(r!==q&&r[0]!==q[0])return r;const t=SRT.text(q);if(!t)return r;const n=r.slice();n[2]=t;return n}}
