@@ -52,7 +52,7 @@ diff -ruN '--exclude=*.png' n111/tests/boden.js n113/tests/boden.js
 + ok('ohne Fehler',!er.length,er.join(' | ').slice(0,600));await b.close();s.close();console.log(bad?'FEHLER '+bad:'ALLES OK');process.exit()})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,500));process.exit(1)});
 diff -ruN '--exclude=*.png' n111/tests/freunde.js n113/tests/freunde.js
 --- n111/tests/freunde.js	2026-12-30 19:45:21.039458417 +0000
-+++ n113/tests/freunde.js	2026-12-30 22:47:39.581804020 +0000
++++ n113/tests/freunde.js	2026-12-31 00:12:51.338274241 +0000
 @@ -1,7 +1,7 @@
  // Zwei bis drei Geräte (eigene Speicher) spielen auf einer Insel. Statt Internet dient der Testprozess als Leitung.
  const {chromium,devices}=require('playwright'),srv=require('./srv');const MODI=process.argv[2]?[process.argv[2]]:['mit','gegen'],PO=MODI[0]==='gegen'?8972:8971;(async()=>{let bad=0;const ok=(n,v,z='')=>{if(!v)bad++;console.log(v?'ok':'BAD',n,z)};
@@ -62,7 +62,7 @@ diff -ruN '--exclude=*.png' n111/tests/freunde.js n113/tests/freunde.js
   await c.addInitScript(()=>{window.NETZTEST=1;const L=new Set();window._bc=(k,m,ich)=>{for(const q of L)if(q.k===k&&q.onmessage)q.onmessage({data:JSON.parse(m)})};window.BroadcastChannel=class{constructor(k){this.k=k;L.add(this)}postMessage(m){_post(this.k,JSON.stringify(m),'')}close(){L.delete(this)}}});
   const p=await c.newPage();p.on('pageerror',e=>er.push(n+': '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load|404/.test(m.text()))er.push(n+': '+m.text().slice(0,300))});await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled,null,{timeout:20000});alle.push(p);return p};
  const w=ms=>new Promise(r=>setTimeout(r,ms));
-@@ -10,7 +10,7 @@
+@@ -10,11 +10,11 @@
   for(const p of[A,B])await p.evaluate(()=>{$('vor').hidden=true;S.bew=1;spawner=()=>{};S.t=1.4;S.an={s:9};SAVE.now(S)});
   const heim=await B.evaluate(()=>({gid:S.gid,x:P.x}));
   await A.evaluate(()=>{const i=idx(tx(P.x)+3,tx(P.y));setObj(i,'chest');Z.box[i]=[{i:'gold',q:7}];window.K=i;setObj(idx(tx(P.x)+3,tx(P.y)+2),'door');S.ups=[];for(let y=-9;y<10;y++)for(let x=-14;x<8;x++){const j=idx(tx(P.x)+x,tx(P.y)+y);if(!Z.o[j]||!O[Z.o[j]].st)Z.o[j]=0;Z.g[j]=G.GRASS}Z.live=buildLights();setInterval(()=>{for(const e of E)if(e.m.prey&&!e.sp)e.gone=1},50)});
@@ -71,6 +71,11 @@ diff -ruN '--exclude=*.png' n111/tests/freunde.js n113/tests/freunde.js
   const f=await B.evaluate(async()=>{NET.name='Ben';try{await NET.bei('ZZZZZ')}catch(e){return e.message}}).catch(e=>e.message);ok(modus+' falscher Code meldet sich',/antwortet nicht/.test(f),f);
   await B.evaluate(async c=>{NET.name='Ben';await NET.bei(c)},code);await w(1500);
   const g=()=>Promise.all([A,B].map(p=>p.evaluate(()=>({n:NET.n,sp:[...NET.sp.values()].map(s=>[s.name,Math.round(s.e.x),Math.round(s.e.y),s.e.weg]),x:P.x,y:P.y,sum:[S.over,...(S.ups||[])].map(nSumme),t:S.t,E:E.map(e=>[e.k,e.gh||0,e.nid,Math.round(e.hp)]),DR:DR.map(d=>[d.i,d.q]),hp:P.hp}))));
+- let[a,c]=await g();ok(modus+' sehen sich',a.sp[0]?.[0]==='Ben'&&c.sp[0]?.[0]==='Anna'&&!a.sp[0][3],JSON.stringify([a.sp,c.sp]));ok(modus+' Welt gleich',a.sum.join()===c.sum.join());ok(modus+' Uhr gleich',Math.abs(a.t-c.t)<.02);
++ let[a,c]=await g();ok(modus+' sehen sich',a.sp[0]?.[0]==='Ben'&&c.sp[0]?.[0]==='Anna'&&!a.sp[0][3],JSON.stringify([a.sp,c.sp]));{let x='';if(a.sum.join()!==c.sum.join()){const R=p=>p.evaluate(()=>{const z=S.over,l=[];for(let y=0;y<z.h;y++){let q=0;for(let x=0;x<z.w;x++)q=(q*31+z.o[y*z.w+x]*(x%97+1))|0;l.push(q)}return l}),[u,v]=await Promise.all([R(A),R(B)]),y=[];u.forEach((q,k)=>{if(q!==v[k]&&y.length<4)y.push(k)});const Z1=p=>p.evaluate(y=>y.map(k=>[...S.over.o.slice(k*S.over.w,(k+1)*S.over.w)].map((v,x)=>v)),y),[m,n]=await Promise.all([Z1(A),Z1(B)]),d=[];y.forEach((k,e)=>m[e].forEach((q,x)=>{if(q!==n[e][x]&&d.length<14)d.push([x,k,q,n[e][x]])}));x=await A.evaluate(d=>JSON.stringify([d.map(q=>[q[0],q[1],O[q[2]]?.id||0,O[q[3]]?.id||0]),Math.round(P.x/16),Math.round(P.y/16),(S.over.gone||[]).filter(e=>d.some(q=>e[0]===q[1]*S.over.w+q[0])).slice(0,5),S.over.hd]),d)+await B.evaluate(d=>JSON.stringify([(S.over.gone||[]).filter(e=>d.some(q=>e[0]===q[1]*S.over.w+q[0])).slice(0,5),S.over.hd,S.poS]),d)}ok(modus+' Welt gleich',!x,x)}ok(modus+' Uhr gleich',Math.abs(a.t-c.t)<.02);
+  await B.evaluate(()=>{P.x+=20;P.y+=6});await w(900);[a,c]=await g();ok(modus+' Bewegung kommt an',Math.hypot(a.sp[0][1]-c.x,a.sp[0][2]-c.y)<4,JSON.stringify([a.sp[0],c.x,c.y]));
+  // Bauen, Kiste, Beute
+  const bau=await B.evaluate(()=>{const i=idx(tx(S.over.sx)-3,tx(S.over.sy)-2);NET.bau=1;setObj(i,'wall2');NET.bau=0;Z.hp[i]=50;const l=Z.box[Object.keys(Z.box).find(k=>Z.box[k].some?.(e=>e.i==='gold'&&e.q===7))];l[0].q=3;drop('holz',5,P.x+60,P.y+60);return i});await w(1200);
 @@ -27,6 +27,24 @@
   await B.evaluate(()=>{/* weg von der Testkiste, die sonst den Weg versperrt */P.x=S.over.sx;P.y=S.over.sy});await w(900);await A.evaluate(()=>{spawn('schlurf',NET.sp.values().next().value.v.x-30,NET.sp.values().next().value.v.y);P.x=S.over.sx-200;P.y=S.over.sy;E.forEach(e=>{e.st='chase';e.schl=0})});await B.evaluate(()=>{P.hp=100;P.arm=null});let min=100;for(let k=0;k<24&&min>99;k++){await w(500);min=await B.evaluate(()=>P.hp)}ok(modus+' Gegner greift den Gast an',min<100,min);await A.evaluate(()=>{for(const e of E)if(!e.sp)e.gone=1});
   // Spieler treffen
