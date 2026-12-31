@@ -1,6 +1,6 @@
 diff -ruN '--exclude=*.webp' n124/restlicht/index.html n125/restlicht/index.html
 --- n124/restlicht/index.html	2026-12-31 16:33:43.552742218 +0000
-+++ n125/restlicht/index.html	2026-12-31 16:39:36.762294190 +0000
++++ n125/restlicht/index.html	2026-12-31 16:55:24.201155283 +0000
 @@ -1,10 +1,10 @@
  <!DOCTYPE html>
 -<html lang="de" data-v="124"><head><meta charset="utf-8">
@@ -47,8 +47,53 @@ diff -ruN '--exclude=*.webp' n124/restlicht/index.html n125/restlicht/index.html
 +<script src="js/treppen.js?v=125"></script><script src="js/decke.js?v=125"></script><script src="js/einsturz.js?v=125"></script><script src="js/ziehen.js?v=125"></script><script src="js/waffen4.js?v=125"></script><script src="js/waffen5.js?v=125"></script><script src="js/material.js?v=125"></script><script src="js/bodenstaendig.js?v=125"></script><script src="js/greifen.js?v=125"></script><script src="js/essen.js?v=125"></script><script src="js/kleider3.js?v=125"></script><script src="js/physik.js?v=125"></script><script src="js/vorhang.js?v=125"></script><script src="js/rohstoffe.js?v=125"></script><script src="js/mitspieler.js?v=125"></script><script src="js/begegnung.js?v=125"></script><script src="js/presse.js?v=125"></script><script src="js/ziele.js?v=125"></script><script src="js/fern.js?v=125"></script><script src="js/technikraum.js?v=125"></script><script src="js/jagd.js?v=125"></script><script src="js/leiste.js?v=125"></script><script src="js/knopfplatz.js?v=125"></script><script src="js/ruhe.js?v=125"></script><script src="js/schritte.js?v=125"></script><script src="js/vorlad.js?v=125"></script><script src="js/tour.js?v=125"></script><script src="js/suess.js?v=125"></script><script src="js/mahnung.js?v=125"></script><script src="js/taktik.js?v=125"></script>
 +<script src="js/frieden.js?v=125"></script><script src="js/wege.js?v=125"></script><script src="js/zeitkiste.js?v=125"></script><script src="js/bogen2.js?v=125"></script><script src="js/still.js?v=125"></script><script src="js/stand.js?v=125"></script><script src="js/spur.js?v=125"></script><script src="js/boden.js?v=125"></script><script src="js/team.js?v=125"></script><script src="js/duell.js?v=125"></script><script src="js/gast.js?v=125"></script><script src="js/baufach.js?v=125"></script>
 +<script src="js/leib.js?v=125"></script><script src="js/mitfahren.js?v=125"></script><script src="js/vieh3.js?v=125"></script><script src="js/wunden.js?v=125"></script><script src="js/helfen.js?v=125"></script><script src="js/waffen6.js?v=125"></script><script src="js/forschung.js?v=125"></script><script src="js/motor.js?v=125"></script><script src="js/werk.js?v=125"></script><script src="js/chat.js?v=125"></script><script src="js/herstellen.js?v=125"></script><script src="js/leiser.js?v=125"></script><script src="js/kartenbild.js?v=125"></script><script src="js/dranbleiben.js?v=125"></script><script src="js/signal.js?v=125"></script><script src="js/fallen.js?v=125"></script><script src="js/boot.js?v=125"></script><script src="js/bohrer.js?v=125"></script>
-+<script src="js/kahn.js?v=125"></script><script src="js/stimme.js?v=125"></script><script src="js/teambett.js?v=125"></script><script src="js/teamkarte.js?v=125"></script><script src="js/lunte.js?v=125"></script><script src="js/modul.js?v=125"></script><script src="js/modulbild.js?v=125"></script><script src="js/modulmenue.js?v=125"></script><script src="js/kerben.js?v=125"></script><script src="js/weitsicht.js?v=125"></script><script src="js/nachbar.js?v=125"></script><script src="js/blickfrei.js?v=125"></script><script src="js/strahlen.js?v=125"></script><script src="js/zielwart.js?v=125"></script><script src="js/web.js?v=125"></script>
++<script src="js/kahn.js?v=125"></script><script src="js/stimme.js?v=125"></script><script src="js/teambett.js?v=125"></script><script src="js/teamkarte.js?v=125"></script><script src="js/lunte.js?v=125"></script><script src="js/modul.js?v=125"></script><script src="js/modulbild.js?v=125"></script><script src="js/modulmenue.js?v=125"></script><script src="js/kerben.js?v=125"></script><script src="js/weitsicht.js?v=125"></script><script src="js/nachbar.js?v=125"></script><script src="js/blickfrei.js?v=125"></script><script src="js/strahlen.js?v=125"></script><script src="js/zielwart.js?v=125"></script><script src="js/hoefe.js?v=125"></script><script src="js/aufstellen.js?v=125"></script><script src="js/web.js?v=125"></script>
  </body></html>
+diff -ruN '--exclude=*.webp' n124/restlicht/js/aufstellen.js n125/restlicht/js/aufstellen.js
+--- n124/restlicht/js/aufstellen.js	1970-01-01 00:00:00.000000000 +0000
++++ n125/restlicht/js/aufstellen.js	2026-12-31 16:56:12.675698776 +0000
+@@ -0,0 +1,24 @@
++// Restlicht: Kisten, Betten, Türen, Öfen und Geräte sind Gegenstände. Man stellt sie her, trägt sie im Rucksack und stellt sie auf.
++// Mit dem Hammer mitgenommen kommen sie als Gegenstand zurück. Kennung: 'a_' + Kennung des Bauteils.
++'use strict';
++const AUFST={mit:0,
++  // Gegenstand, der gerade aufgestellt wird (Bauteil-Kennung), und der letzte Blick auf die Leiste
++  id:null,leiste:0,w:undefined,
++  hat(c){if(!build||build.id==='x'||!P||!O[OID[build.id]]||O[OID[build.id]].bd!==c)return false;const k='a_'+build.id;return!!I[k]&&P.inv.some(e=>e&&e.i===k)},
++  weg(){this.id=build.id;take('a_'+build.id,1)},
++  darf(){if(S.in){say('Hier kannst du nichts aufstellen');return false}return EGO.on&&!dead&&!P.bod&&!faehrt()&&!reitet()},
++  los(i,s){const k=i.slice(2);if(!this.darf())return SND.fx('no');MOD.dreh=0;SND.fx('ui');UI.startBuild(k);this.id=k;this.leiste=s<5?1:0;this.w=this.jetzt()},
++  jetzt(){const e=P.inv[P.sel];return P.sel+'|'+(e&&I[e.i].k==='auf'?e.i:'')},
++  takt(){if(!S||!P||P!==S.p)return;if(this.id&&(!build||build.id!==this.id)){this.id=null;this.leiste=0}
++    // Nichts mehr davon da: zurück ins Spiel, statt still Material zu nehmen
++    if(this.id&&!cnt('a_'+this.id)){this.id=null;this.leiste=0;this.w=this.jetzt();UI.endBuild();return}
++    if(UI.p||dead)return;const w=this.jetzt();if(this.w===undefined||this.s!==S){this.s=S;this.w=w;return}if(w===this.w)return;this.w=w;const k=w.split('|')[1];
++    // In der Leiste gewählt: Die Vorschau folgt der Hand, beim Wechsel verschwindet sie
++    if(k){if(!build||this.id){if(this.darf())this.los(k,P.sel)}}else if(this.id&&this.leiste){this.id=null;this.leiste=0;UI.endBuild()}}};
++// Kleinkram ist schnell gebaut, Großes dauert
++for(const k of BUILDS){const o=OID[k]!=null&&O[OID[k]];if(!o||MAUFW.has(k)||!o.bd||I['a_'+k])continue;const n=Object.values(o.bd).reduce((a,b)=>a+b,0);
++  I['a_'+k]={n:o.n,k:'auf',m:o.use==='door'||n<12?5:3,r:0,d:(o.d||'Zum Aufstellen in deiner Basis.')+(/aufstell/i.test(o.d||'')?'':' Zum Aufstellen antippen.')};REC.push({o:'a_'+k,c:o.bd,s:0,auf:k});WERK.DAUER['a_'+k]=clamp(Math.round(2+n/9),2,15)}
++// Auf dem Boden liegt es als Bündel aus Holz
++{const d0=dingM;dingM=function(k){return d0.call(this,k[0]==='a'&&k[1]==='_'?'holz':k)};
++ const u0=update;update=function(dt){u0(dt);AUFST.takt()};
++ const b0=UI.buildBar;UI.buildBar=function(...q){const v=b0.apply(this,q);if(build&&build.id!=='x'&&!MOD.an()&&I['a_'+build.id]){const n=cnt('a_'+build.id);if(n)$('bbt').innerHTML=`<b>${O[OID[build.id]].n}</b><span>${n>1?n+' im Rucksack':'Aus dem Rucksack'}</span>`}return v}}
+diff -ruN '--exclude=*.webp' n124/restlicht/js/bequem.js n125/restlicht/js/bequem.js
+--- n124/restlicht/js/bequem.js	2026-12-31 16:25:50.350640522 +0000
++++ n125/restlicht/js/bequem.js	2026-12-31 16:55:24.169310926 +0000
+@@ -16,11 +16,11 @@
+ // Legt ab, wovon in einer nahen Kiste schon etwas liegt. Gürtel, passende Munition und Heilmittel bleiben beim Spieler.
+ function einsortieren(){const L=nahLager(),mun=new Set(P.inv.filter(e=>e&&I[e.i].k==='gun').map(e=>I[e.i].am));let n=0;for(let s=5;s<P.inv.length;s++){const e=P.inv[s];if(!e||KEY(e.i)||mun.has(e.i)||(I[e.i].k==='eat'&&I[e.i].h>0))continue;const v=e.q;for(const l of L)if(e.q&&l.some(o=>o.i===e.i))legRein(l,e);n+=v-e.q;if(!e.q)P.inv[s]=null}return n}
+ // ---------- Filter ----------
+-const CFI=[['','Bekannt'],['ja','Machbar'],['w','Waffen'],['k','Kleidung'],['e','Versorgung'],['m','Material'],['all','Alle']],CFK={wep:'w',gun:'w',tool:'w',wurf:'w',aufs:'w',arm:'k',kl:'k',bag:'k',eat:'e',flasche:'e',rod:'e'};
++const CFI=[['','Bekannt'],['ja','Machbar'],['w','Waffen'],['k','Kleidung'],['e','Versorgung'],['m','Material'],['b','Aufstellen'],['all','Alle']],CFK={wep:'w',gun:'w',tool:'w',wurf:'w',aufs:'w',arm:'k',kl:'k',bag:'k',eat:'e',flasche:'e',rod:'e',auf:'b'};
+ const BFI=[['','Bekannt'],['ja','Machbar'],['b','Basis'],['h','Haus'],['o','Möbel'],['a','Abwehr'],['s','Strom'],['f','Floß'],['all','Alle']],BFG=['b','b','h','o','o','h','a','s','f'];
+ const filt={craft:'',build:''};
+ const chips=p=>`<div class="chips">${(p==='craft'?CFI:BFI).filter(([k])=>!k||k==='ja'||k==='all'||filt[p]===k||(p==='craft'?REC.filter(kenntR):BUILDS.filter(b=>b==='floor'||OID[b]).filter(kenntB)).length>17).map(([k,n])=>`<button data-a="fil:${k}" class="${filt[p]===k?'on':''}">${n}</button>`).join('')}</div>`;
+-const cGut=(r,nah)=>{const f=filt.craft;if(f==='all')return true;return kenntR(r)&&(!f||(f==='ja'?nah&&(gelernt(r)?can(r.c):hab('schrott')>=r.bp):(CFK[I[r.o].k]||'m')===f))};
++const cGut=(r,nah)=>{const f=filt.craft;if(f==='all')return true;/* Möbel und Geräte haben ihre eigene Gruppe */if(r.auf&&f!=='b')return zielK('craft')===r.o;return kenntR(r)&&(!f||(f==='ja'?nah&&(gelernt(r)?can(r.c):hab('schrott')>=r.bp):(CFK[I[r.o].k]||'m')===f))};
+ const bGut=(k,g)=>{const f=filt.build;if(f==='all')return true;return kenntB(k)&&(!f||(f==='ja'?can((k==='floor'?FLOOR:O[OID[k]]).bd):BFG[g]===f))};
+ const lagerText=()=>nahLager().length?'<p class="dim lagt">Blau: liegt in deinen Kisten in der Nähe und wird von dort genommen.</p>':'';
+ const leerText=p=>filt[p]==='ja'?'<p class="dim">Dafür reicht dein Material gerade nicht. Tippe auf „Bekannt“, um zu sehen, was fehlt.</p>':'<p class="dim">Hier gibt es noch nichts.</p>';
 diff -ruN '--exclude=*.webp' n124/restlicht/js/bogen2.js n125/restlicht/js/bogen2.js
 --- n124/restlicht/js/bogen2.js	2026-12-31 16:25:50.340531056 +0000
 +++ n125/restlicht/js/bogen2.js	2026-12-31 16:40:02.740846284 +0000
@@ -70,6 +115,125 @@ diff -ruN '--exclude=*.webp' n124/restlicht/js/bogen2.js n125/restlicht/js/bogen
   const u0=zielUmzug;zielUmzug=function(){const v=S.qv||0,q0=S.q;u0();if(v>=18)return;const q=S.q;
    // Bis hierher zählt S.q in der alten Reihenfolge. Ganz frühe Stände (höchstens 6 Ziele) hat noch kein Umzug nach Namen gemerkt
    if((v>=16||q0<=6)&&q>0)S.zd=[...new Set([...(S.zd||[]),...BOGZ.alt.slice(0,q)])];
+diff -ruN '--exclude=*.webp' n124/restlicht/js/game.js n125/restlicht/js/game.js
+--- n124/restlicht/js/game.js	2026-12-31 16:31:17.999932335 +0000
++++ n125/restlicht/js/game.js	2026-12-31 16:56:12.676319799 +0000
+@@ -40,11 +40,12 @@
+ function add(i,q,quiet){if(KEY(i)){P.keys[i]=(P.keys[i]||0)+q;if(!quiet)TX.push({x:P.x,y:P.y-20,t:'+'+mzahl(q,I[i].n),c:RAR[I[i].r],l:2,it:1});UI.dirty=1;return q}let n=q;for(const e of P.inv)if(e&&e.i===i&&e.q<cap(i)){const a=Math.min(n,cap(i)-e.q);e.q+=a;n-=a;if(!n)break}
+   // Material zuerst in den Rucksack, Waffen und Essen gern in den Gürtel
+   // Granaten und Sprengstoff kommen nie von selbst in die Leiste, die legt man selbst hinein
+-  const order=[...P.inv.keys()].filter(s=>s>4||I[i].k!=='wurf');if(I[i].k==='mat')order.sort((a,b)=>(a<5)-(b<5));for(const s of order){if(!n)break;if(!P.inv[s]){const a=Math.min(n,cap(i));P.inv[s]={i,q:a};n-=a}}
++  const order=[...P.inv.keys()].filter(s=>s>4||I[i].k!=='wurf'&&I[i].k!=='auf');if(I[i].k==='mat')order.sort((a,b)=>(a<5)-(b<5));for(const s of order){if(!n)break;if(!P.inv[s]){const a=Math.min(n,cap(i));P.inv[s]={i,q:a};n-=a}}
+   if(q-n&&!quiet)TX.push({x:P.x,y:Math.min(P.y-20,...TX.filter(t=>t.it&&t.l>.6).map(t=>t.y-9)),t:'+'+(q-n)+' '+I[i].n,c:RAR[I[i].r||0],l:1.5,it:1});
+   if(n){DR.push({z:S.fz,i,q:n,x:P.x+Math.random()*16-8,y:P.y+8,l:0,wait:3});if(!quiet)say('Rucksack voll')}UI.dirty=1;return q-n}
+ function take(i,q){if(KEY(i)){P.keys[i]=Math.max(0,(P.keys[i]||0)-q);UI.dirty=1;return}for(let s=P.inv.length-1;s>=0&&q>0;s--){const e=P.inv[s];if(e&&e.i===i){const a=Math.min(q,e.q);e.q-=a;q-=a;if(!e.q)P.inv[s]=null}}UI.dirty=1}
+-const can=c=>Object.entries(c).every(([k,n])=>hab(k)>=n), pay=c=>{for(const k in c)zahle(k,c[k])};
++// Beim Aufstellen zählt zuerst der fertige Gegenstand aus dem Rucksack, sonst das Material
++const can=c=>AUFST.hat(c)||Object.entries(c).every(([k,n])=>hab(k)>=n), pay=c=>{if(AUFST.hat(c))return AUFST.weg();for(const k in c)zahle(k,c[k])};
+ const nearObj=(id,d=44)=>{const X=tx(P.x),Y=tx(P.y);for(let y=Y-3;y<=Y+3;y++)for(let x=X-3;x<=X+3;x++){const o=objAt(x,y);if(o&&o.id===id&&hyp(x*T+8-P.x,y*T+8-P.y)<d)return true}return false};
+ const station=s=>s===0||(s===1||s===3)&&schWerk()||(s===4?nearObj('bench3'):s===3?nearObj('bench2')||nearObj('bench3'):s===1?nearObj('bench')||nearObj('bench2')||nearObj('bench3'):nearObj('fire')||nearObj('kamin',52)||nearObj('herd',52));
+ function craft(r){if(!gelernt(r)||!station(r.s)||!can(r.c)){SND.fx('no');return false}pay(r.c);add(r.o,r.q||1);S.st.made[r.o]=(S.st.made[r.o]||0)+1;SND.fx('craft');quest();SAVE.now(S);return true}
+@@ -54,6 +55,7 @@
+   else if(d.k==='kl')anziehen(s);
+   else if(d.k==='arm'){const o=P.arm;P.arm=e.i;P.inv[s]=o?{i:o,q:1}:null;SND.fx('craft')}
+   else if(d.k==='aufs')return say('Im Rucksack antippen und einbauen');
++  else if(d.k==='auf'){if(s<5)P.sel=s;AUFST.los(e.i,s)}
+   else if(d.k==='bag'){if(P.inv.length>=35)return say('Du trägst schon einen');P.inv[s]=null;while(P.inv.length<35)P.inv.push(null);SND.fx('craft');say('10 Plätze mehr!')}
+   else if(s<5)P.sel=s;
+   else{const t=P.inv.slice(0,5).findIndex(x=>!x),k=t<0?P.sel:t;[P.inv[k],P.inv[s]]=[P.inv[s],P.inv[k]];P.sel=k;SND.fx('ui')}
+@@ -194,7 +196,7 @@
+ const bKlang=()=>{if(!build||!build.still)SND.fx('build')};
+ function doBuild(){if(!build)return;if(S.in&&!(S.in===2&&['torch','x'].includes(build.id))){say('Hier kannst du das nicht bauen');return}const g=ghost();if(!g||!g.ok){SND.fx('no');if(g&&g.why)return say(g.why);const c=build.id==='floor'?FLOOR.bd:build.id!=='x'?O[OID[build.id]].bd:null;if(c&&!can(c))say('Dir fehlt '+fehltT(c));return}
+   const X=g.x*T+8,Y=g.y*T+8,o=O[Z.o[g.i]];
+-  if(build.id==='x'){if(o){if(o.box&&(Z.box[g.i]||[]).length){say('Die Kiste ist nicht leer');return}delete Z.box[g.i];delete Z.hp[g.i];const b=O[OID[tuerZu(o)]].bd;for(const k in b)add(k,Math.floor(b[k]/2)||1);weg(g.i)}else if(S.fz){Z.g[g.i]=G.VOID;add('holz',1)}else if(deck(g.i)){abFeld(relK(g.x,g.y));add('holz',2)}else{const w=S.fl[g.i]===G.WATER;setGround(g.i,S.fl[g.i]);delete S.fl[g.i];add('holz',w?2:1);if(w)stegNeu()}SND.fx('fall')}
++  if(build.id==='x'){if(o){if(o.box&&(Z.box[g.i]||[]).length){say('Die Kiste ist nicht leer');return}delete Z.box[g.i];delete Z.hp[g.i];const b=O[OID[tuerZu(o)]].bd;if(AUFST.mit&&I['a_'+tuerZu(o)]){AUFST.mit=0;add('a_'+tuerZu(o),1)}else for(const k in b)add(k,Math.floor(b[k]/2)||1);weg(g.i)}else if(S.fz){Z.g[g.i]=G.VOID;add('holz',1)}else if(deck(g.i)){abFeld(relK(g.x,g.y));add('holz',2)}else{const w=S.fl[g.i]===G.WATER;setGround(g.i,S.fl[g.i]);delete S.fl[g.i];add('holz',w?2:1);if(w)stegNeu()}SND.fx('fall')}
+   else if(build.id==='floor'&&S.fz){pay(FLOOR.bd);Z.g[g.i]=G.WOOD;S.st.up=(S.st.up||0)+1;bKlang()}
+   else if(g.steg)stegBau(g.i);
+   else if(build.id==='floor'&&Z.g[g.i]===G.WATER){pay(FLOSSB);S.raft.t[relK(g.x,g.y)]=1;S.st.feld=Object.keys(S.raft.t).length;decks();FLOW.t=0;bKlang();SND.fx('splash')}
+diff -ruN '--exclude=*.webp' n124/restlicht/js/hoefe.js n125/restlicht/js/hoefe.js
+--- n124/restlicht/js/hoefe.js	1970-01-01 00:00:00.000000000 +0000
++++ n125/restlicht/js/hoefe.js	2026-12-31 16:51:28.842412920 +0000
+@@ -0,0 +1,31 @@
++// Restlicht: Höfe, Tankstellen und Posten draußen bekommen ihre Gebäude. Beim Erzeugen der Karte lief die Straße oft mitten durch den Bauplatz,
++// dann blieb nur der Ortsname übrig. Die Karte selbst bleibt unverändert: Gebaut wird einmal je Ort, wenn sich jemand nähert, nie auf Eigenem.
++// S.hof={'x,y':1} erledigte Orte
++'use strict';
++const HOF={t:0,nah:960,fern:2700,
++  wer(){return[P,...(NET.n?[...NET.sp.values()].filter(s=>!s.oo&&s.e.tx!==-999).map(s=>s.e):[])]},
++  takt(dt){if((this.t-=dt)>0)return;this.t=1.1;const z=S.over;if(!z||!z.kf||!z.poi||S.in||S.wo||S.tp||S.gast||S.fz||Z!==z)return;const o=S.hof=S.hof||{},W=this.wer();
++    for(const p of z.poi){if(!HOFB[p.k]||p.x<KA&&p.y<KA)continue;const k=p.x+','+p.y;if(o[k])continue;const d=Math.min(...W.map(q=>hyp(p.x*T-q.x,p.y*T-q.y)));if(d>this.fern||d<this.nah)continue;o[k]=1;this.ort(z,p);return}},
++  // Steht dort schon etwas Festes, bleibt der Ort, wie er ist
++  steht(z,p){const r=p.r+5;let n=0;for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const i=(p.y+y)*z.w+p.x+x,o=O[z.o[i]];if(o&&(o.id==='rwall'||o.id==='rwin'))n++;if(o&&o.st||z.mb&&z.mb[i]||S.fl&&S.fl[i]!=null||(S.ups||[]).some(u=>u.g[i]!==G.VOID))return 99}return n},
++  ort(z,p){if(this.steht(z,p)>=10)return 0;const W=z.w,at=(x,y)=>y*W+x,r=RNG(((p.x*6151)^(p.y*92821)^S.seed)>>>0),tabu=new Set((S.graves||[]).filter(g=>!g[0]).map(g=>g[1]));for(const q of[S.air,S.vst,S.sm])if(q)tabu.add(q.i);if(S.ab)for(const i of S.ab.l)tabu.add(i);if(P.bed!=null)tabu.add(P.bed);for(const e of P.sb||[])tabu.add(e[0]);
++    const FZ=[S.auto,S.pf,S.heli,S.boot,S.hund,S.pz].filter(q=>q&&q.x>=0),weich=o=>!o||!o.st&&!o.box&&!o.use&&!o.wall&&(o.pk||o.tl)&&o.id!=='barrel'&&o.id!=='sandbag',
++     frei=(x,y,hart)=>{const i=at(x,y),g=z.g[i];return x>3&&y>3&&x<W-4&&y<z.h-4&&![G.WATER,G.CONC,G.WOOD].includes(g)&&(!hart||g!==G.ROAD)&&weich(O[z.o[i]])&&!tabu.has(i)},
++     // Der Platz mit dem kürzesten Weg zur Ortsmitte gewinnt, ein Feld Rand bleibt frei
++     platz=(w,h)=>{let b=null,bd=1e9;for(let n=0;n<220;n++){const R=p.r+6,x=p.x+r.i(-R,R-w),y=p.y+r.i(-R,R-h),d=hyp(x+w/2-p.x,y+h/2-p.y)+r()*3;if(d>=bd||FZ.some(q=>Math.abs(q.x/T-x-w/2)<w/2+4&&Math.abs(q.y/T-y-h/2)<h/2+4))continue;let ok=1;for(let v=-1;v<=h&&ok;v++)for(let u=-1;u<=w;u++)if(!frei(x+u,y+v,1)){ok=0;break}if(ok){bd=d;b=[x,y]}}return b},
++     setz=(x,y,id)=>{const i=at(x,y);if((z.o[i]?O[z.o[i]].id:0)!==(id||0))setObj(i,id||0);delete z.hp[i]},boden=(x,y,g)=>{const i=at(x,y);if(z.g[i]!==g)setGround(i,g)},
++     raeum=(x,y,w,h)=>{z.gone=z.gone.filter(e=>{const a=e[0]%W-x,b=(e[0]/W|0)-y;return a<-1||b<-1||a>w||b>h});for(let v=-1;v<=h;v++)for(let u=-1;u<=w;u++)setz(x+u,y+v,0)};
++    // Haus: Ring aus Mauern mit Lücken und Fenstern, breite Türöffnung zur Ortsmitte, Beute an den Wänden
++    const haus=(w,h,g,innen,tor,luecke)=>{const q=platz(w,h);if(!q)return null;const[x,y]=q;raeum(x,y,w,h);const oben=y+h/2>p.y,tx0=r.i(2,w-3-tor),ty=oben?0:h-1;
++      for(let v=0;v<h;v++)for(let u=0;u<w;u++){boden(x+u,y+v,g);const e=!u||!v||u===w-1||v===h-1;if(!e)continue;const c=(!u||u===w-1)&&(!v||v===h-1),t=v===ty&&u>=tx0&&u<=tx0+tor;if(!t&&(c||r()>luecke))setz(x+u,y+v,!c&&r()<.2?'rwin':'rwall')}
++      const wd=[];for(let v=1;v<h-1;v++)for(let u=1;u<w-1;u++)if((u===1||v===1||u===w-2||v===h-2)&&!(Math.abs(v-ty)<3&&u>=tx0-1&&u<=tx0+tor+1))wd.push([x+u,y+v]);for(const id of innen){if(!wd.length)break;const[a,b]=wd.splice(r()*wd.length|0,1)[0];setz(a,b,id)}return{x,y,w,h}};
++    HOFB[p.k]({z,p,r,haus,platz,setz,boden,raeum,frei,at});REN.map=null;return 1}};
++const HOFB={
++  farm(q){const{r}=q;q.haus(8,7,G.WOOD,['cabinet','cabinet',r()<.5?'crate':'koff','table'],1,.05);q.haus(9,6,G.WOOD,['heu','heu','heu','crate'],2,.08);
++    // Verwildertes Feld mit Zaun, Vogelscheuche und Brunnen
++    const w=11,h=7,f=q.platz(w,h);if(f){const[x,y]=f;q.raeum(x,y,w,h);for(let v=0;v<h;v++)for(let u=0;u<w;u++){const e=!u||!v||u===w-1||v===h-1;if(!e)q.boden(x+u,y+v,G.MUD);if(e){if(r()<.62&&!(v===h-1&&u>3&&u<7))q.setz(x+u,y+v,'fence')}else if(v%2&&r()<.42)q.setz(x+u,y+v,r()<.7?'bush':'shroom')}q.setz(x+5,y+3,'vogels')}
++    for(const id of['brunnen','heu','heu','barrel']){const s=q.platz(1,1);if(s)q.setz(s[0],s[1],id)}},
++  gas(q){const{r}=q;q.haus(8,6,G.CONC,['cabinet','cabinet','koff'],1,.05);const w=7,h=4,f=q.platz(w,h);if(f){const[x,y]=f;q.raeum(x,y,w,h);for(let v=0;v<h;v++)for(let u=0;u<w;u++)q.boden(x+u,y+v,G.CONC);q.setz(x+2,y+1,'zapf');q.setz(x+4,y+1,'zapf');q.setz(x,y+3,'sperr');q.setz(x+6,y,'barrel');if(r()<.6)q.setz(x+6,y+3,'koff')}
++    for(const id of['barrel','sign']){const s=q.platz(1,1);if(s)q.setz(s[0],s[1],id)}},
++  camp(q){q.haus(8,6,G.CONC,['cabinet','table'],1,.05)}};
++{const u0=update;update=function(dt){u0(dt);if(S&&P===S.p&&!dead)HOF.takt(dt)}}
+diff -ruN '--exclude=*.webp' n124/restlicht/js/ideen.js n125/restlicht/js/ideen.js
+--- n124/restlicht/js/ideen.js	2026-12-31 16:25:50.145627446 +0000
++++ n125/restlicht/js/ideen.js	2026-12-31 16:55:24.167799108 +0000
+@@ -4,13 +4,13 @@
+ const IDB={holz:1,stein:1,stoff:1};
+ const kenntS=c=>Object.keys(c).every(k=>IDB[k]||S.fund&&S.fund[k]||cnt(k)>0);
+ const zielK=t=>{const h=S.tp?null:hilfe();return h&&h.t===t?h.k:null};
+-const kenntR=r=>!!S.tp||!(r.o==='seil'&&!(S.fund&&(S.fund.seil||S.fund.schrott)))&&kenntR0(r),kenntR0=r=>S.fund&&!!S.fund[r.o]||zielK('craft')===r.o||(r.bp&&!gelernt(r)?r.frei?kenntS(r.c):!!(station(3)||S.st.built.bench2||S.fund&&S.fund.teile):kenntS(r.c));
++const kenntR=r=>r.auf?kenntB(r.auf):!!S.tp||!(r.o==='seil'&&!(S.fund&&(S.fund.seil||S.fund.schrott)))&&kenntR0(r),kenntR0=r=>S.fund&&!!S.fund[r.o]||zielK('craft')===r.o||(r.bp&&!gelernt(r)?r.frei?kenntS(r.c):!!(station(3)||S.st.built.bench2||S.fund&&S.fund.teile):kenntS(r.c));
+ // Schönes und Seefahrt kommen erst nach dem ersten eigenen Bett oder der ersten Tür
+ let IDSP=null;
+ const spaetB=k=>{IDSP=IDSP||new Set(BGRUPPEN.filter(g=>['Möbel und Deko','Draußen','Floß und Meer'].includes(g[0])).flatMap(g=>g[1]).concat('palis','palist','paltor','stachb','luke','halbw','halbs'));return IDSP.has(k)&&!(S.st.built.bed||S.st.built.bed2||S.st.built.door)&&S.q<6};
+ const kenntB=k=>!!S.tp||S.st.built[k]>0||zielK('build')===k||!trNeu(k)&&!spaetB(k)&&kenntS((k==='floor'?FLOOR:O[OID[k]]).bd);
+-const ideenListe=()=>[...REC.filter(kenntR).map(r=>I[r.o].n),...BUILDS.filter(k=>(k==='floor'||OID[k])&&!(EGO.on&&MAUFW.has(k))).filter(kenntB).map(k=>k==='floor'?FLOOR.n:O[OID[k]].n)];
+-function ideenRest(p){if(filt[p]==='all'||filt[p]==='ja')return'';const n=p==='craft'?REC.filter(r=>!kenntR(r)).length:BUILDS.filter(k=>(k==='floor'||OID[k])&&!kenntB(k)).length;return n?`<p class="dim ide">Noch ${n} ${p==='craft'?'Rezepte':'Bauteile'} verborgen. Neue Stoffe bringen neue Ideen.</p>`:''}
++const ideenListe=()=>[...REC.filter(r=>!r.auf&&kenntR(r)).map(r=>I[r.o].n),...BUILDS.filter(k=>(k==='floor'||OID[k])&&!(EGO.on&&MAUFW.has(k))).filter(kenntB).map(k=>k==='floor'?FLOOR.n:O[OID[k]].n)];
++function ideenRest(p){if(filt[p]==='all'||filt[p]==='ja')return'';const n=p==='craft'?REC.filter(r=>!r.auf&&!kenntR(r)).length:BUILDS.filter(k=>(k==='floor'||OID[k])&&!kenntB(k)).length;return n?`<p class="dim ide">Noch ${n} ${p==='craft'?'Rezepte':'Bauteile'} verborgen. Neue Stoffe bringen neue Ideen.</p>`:''}
+ let idT=0,idAlt=null;
+ function ideenTakt(dt){if((idT-=dt)>0||S.tp)return;idT=1.2;const l=ideenListe();if(!idAlt||idAlt.g!==S.gid||S.id==null){idAlt={g:S.gid,l:new Set(l)};S.id=l.length;return}
+   const neu=[...new Set(l.filter(n=>!idAlt.l.has(n)))];if(!neu.length)return;idAlt.l=new Set(l);S.id=l.length;for(const p of['bcra','bbui'])$(p).classList.add('neu');SND.fx('pick');say(neu.length>2?`Neue Ideen: ${neu.slice(0,2).join(', ')} und ${neu.length-2} mehr`:`Neue Idee: ${neu.join(', ')}`)}
+diff -ruN '--exclude=*.webp' n124/restlicht/js/modulmenue.js n125/restlicht/js/modulmenue.js
+--- n124/restlicht/js/modulmenue.js	2026-12-31 16:25:49.991876981 +0000
++++ n125/restlicht/js/modulmenue.js	2026-12-31 16:56:12.677347065 +0000
+@@ -35,21 +35,21 @@
+ // ---------- Hammer ----------
+ function hamListe(){const t=MOD.hamBlick(),L=[];if(t){const e=MOD.teil(t),k=MOD.art(t),q=MOD.zustand(t);for(let s=1;s<5;s++){if(s<=e.s)continue;const c=MODK[k].k[s];L.push({k:'s'+s,n:MODS[s],c,geht:can(c),why:'Dafür fehlt '+fehltT(c),t:MODK[k].n,s,kz:Object.values(c).join('+')+' '+MODS[s].replace('HQ-Metall','HQ')})}if(q<.97){const c=MOD.repK(t);L.push({k:'re',n:'Reparieren',c,geht:can(c),why:'Dafür fehlt '+fehltT(c),t:Math.round(q*100)+' % heil'})}if(t.a==='x')L.push({k:'dr',n:'Drehen',geht:1});L.push({k:'ab',n:'Abreißen',geht:1,t:MOD.frisch(t)?'Die Hälfte kommt zurück.':'Nach zehn Minuten kommt nichts mehr zurück.'});return{t,L,n:MODK[k].n+', '+MODS[e.s]}}
+   const f=hamFeld(),z=hamZiel(),g=ghost();if(f)for(let s=2;s<5;s++)if(s>f.s){const c=stufKost(f.z||Z,f.i,s,f.b);if(c)L.push({k:'s'+s,n:MODS[s],c,geht:can(c),why:'Dafür fehlt '+fehltT(c),alt:'u'+s,kz:Object.values(c).join('+')})}if(z){const q=Z.hp[z.i]==null?1:Z.hp[z.i]/z.o.hp;if(q<.97){const c=heilK(z.o,1-q);L.push({k:'re',n:'Reparieren',c,geht:can(c),why:'Dafür fehlt '+fehltT(c),alt:'re',t:Math.round(q*100)+' % heil'})}}
+-  if(z&&mitGeht(z.o)){const q=Z.hp[z.i]==null?1:Z.hp[z.i]/z.o.hp,voll=(Z.box[z.i]||[]).length;L.unshift({k:'mit',n:'Mitnehmen',geht:!voll&&q>=.97,why:voll?'Räum es erst aus':'Repariere es erst',alt:'mit',t:Z.lock&&Z.lock[z.i]?'Alles kommt zurück, nur das Schloss nicht.':'Alles kommt zurück. Stell es gleich woanders auf.'})}
++  if(z&&mitGeht(z.o)){const q=Z.hp[z.i]==null?1:Z.hp[z.i]/z.o.hp,voll=(Z.box[z.i]||[]).length;L.unshift({k:'mit',n:'Mitnehmen',geht:!voll&&q>=.97,why:voll?'Räum es erst aus':'Repariere es erst',alt:'mit',t:Z.lock&&Z.lock[z.i]?'Kommt in den Rucksack, nur das Schloss nicht.':'Kommt in den Rucksack. Stell es wieder auf, wo du willst.'})}
+   if(g&&g.ok)L.push({k:'ab',n:z&&z.o.box?'Abbauen':'Abreißen',geht:1,alt:'ab',t:'Die Hälfte kommt zurück.'});return{L,n:z?z.o.n:g&&g.dk?g.n:g&&g.ok?'Boden':''}}
+ // Möbel, Geräte und Türen umstellen: unversehrt und leer kommt alles zurück, die Vorschau folgt sofort
+ const mitGeht=o=>!!(o&&o.st&&o.id!=='floor'&&(o.use==='door'||!o.wall&&!o.win)&&!MAUFW.has(o.id)&&O[OID[tuerZu(o)]]?.bd&&!/^(wall|fwand|halb|rahmen|decke|dachs|gittb|stair)/.test(o.id));
+-function mitnehmen(){const z=hamZiel();if(!z||!mitGeht(z.o))return;const id=tuerZu(z.o),b=O[OID[id]].bd,vor=Z.o[z.i];doBuild();if(Z.o[z.i]===vor)return;for(const k in b){const n=b[k]-(Math.floor(b[k]/2)||1);if(n>0)add(k,n)}if(build){MOD.dreh=0;UI.startBuild(id)}UI.dirty=1;SAVE.now(S)}
++function mitnehmen(){const z=hamZiel();if(!z||!mitGeht(z.o))return;const id=tuerZu(z.o),b=O[OID[id]].bd,vor=Z.o[z.i];AUFST.mit=1;doBuild();const ding=!AUFST.mit;AUFST.mit=0;if(Z.o[z.i]===vor)return;if(!ding)for(const k in b){const n=b[k]-(Math.floor(b[k]/2)||1);if(n>0)add(k,n)}if(build){MOD.dreh=0;UI.startBuild(id);if(ding)AUFST.id=id}UI.dirty=1;SAVE.now(S)}
+ function hamRing(){const h=hamListe();if(!h.L.length){SND.fx('no');return say('Schau auf ein Bauteil von dir')}const t=h.t;RING.auf(h.L,h.n,q=>{if(!build||build.id!=='x')return;if(q.alt==='mit')return mitnehmen();if(q.alt)return hamTun(q.alt);if(!MOD.teil(t))return;if(q.s)MOD.ausbau(t,q.s);else if(q.k==='re')MOD.repar(t);else if(q.k==='dr')MOD.drehen(t);else MOD.abriss(t);EGO.hz=0;EGO.hd3=.3;EGO.hs3=0})}
+ // ---------- Aufstellen: alles, was kein Teil des Hauses ist ----------
+ const MAUFW=new Set(['wall1','wall2','wall3','wall4','fenster','stair','floor','decke','dachs','gittb','rahmen','halbw','halbs',...Object.keys(TRF),/* passt nicht in dieses Spiel */'kweg','zaunh','blumb','laternb','brunnenb','topf','troph','teppb','kerze','segel','netz','floss']),
+  MAUFG=[['Grundlagen',['fire','bench','bed','bed2','chest','wschr','door','ofen']],['Türen',['door','btuer','stuer','gtor','luke','wleiter','gittw','glasw','gittf','fscha','flade']],['Werkstatt',['fire','bench','bench2','bench3','forsch','ofen','herd','tonne','destille','beet']],['Lager und Möbel',['chest','wschr','regal','bed','bed2','tisch','stuhl','sofa','teppr','kamin','radio','pritsche']],['Verteidigung',null],['Strom',null],['Sonstiges',null]];
+ const MAUFS={an:0,g:0,
+   geht(k){return OID[k]!=null&&!MAUFW.has(k)&&kenntB(k)},
+-  gruppen(){const da=new Set(),R=[];for(const[n,L]of MAUFG){let l=L;if(!l)l=n==='Sonstiges'?BUILDS:(BGRUPPEN.find(g=>g[0]===n)||[0,[]])[1];l=[...new Set(l)].filter(k=>this.geht(k)&&(n!=='Sonstiges'||!da.has(k)));if(n==='Sonstiges')for(const k of['floss','kweg','zaunh'])if(zielK('build')===k&&OID[k]!=null)l.unshift(k);l.forEach(k=>da.add(k));if(l.length)R.push([n,l])}return R},
++  gruppen(){const da=new Set(),R=[],dab=BUILDS.filter(k=>I['a_'+k]&&cnt('a_'+k));if(dab.length)R.push(['Dabei',dab]);for(const[n,L]of MAUFG){let l=L;if(!l)l=n==='Sonstiges'?BUILDS:(BGRUPPEN.find(g=>g[0]===n)||[0,[]])[1];l=[...new Set(l)].filter(k=>this.geht(k)&&(n!=='Sonstiges'||!da.has(k)));if(n==='Sonstiges')for(const k of['floss','kweg','zaunh'])if(zielK('build')===k&&OID[k]!=null)l.unshift(k);l.forEach(k=>da.add(k));if(l.length)R.push([n,l])}return R},
+   auf(){RING.zu();this.an=1;$('auf').hidden=false;document.body.classList.add('ringan');IN.act=false;this.mal();SND.fx('ui')},
+   zu(){if(!this.an)return;this.an=0;$('auf').hidden=true;document.body.classList.remove('ringan')},
+-  mal(){const G1=this.gruppen();this.g=Math.min(this.g,G1.length-1);const L=G1[this.g][1];$('auf').innerHTML=`<div class="kopf"><b>Aufstellen</b><button data-z aria-label="Schließen">Zurück</button></div><nav>${G1.map((g,i)=>`<button data-g="${i}" class="${i===this.g?'on':''}">${g[0]}</button>`).join('')}</nav><div class="kk">${L.map(k=>{const c=bKost(k),f=bauFrei(k);return`<button data-k="${k}" class="${f&&can(c)?'':'off'}${f?'':' zu'}">${pic('b_'+k,'l')}<b>${O[OID[k]].n}</b><span class="cost">${f?UI.cost(c):'Erst erforschen'}</span></button>`}).join('')}</div>`},
++  mal(){const G1=this.gruppen();this.g=Math.min(this.g,G1.length-1);const L=G1[this.g][1];$('auf').innerHTML=`<div class="kopf"><b>Aufstellen</b><button data-z aria-label="Schließen">Zurück</button></div><nav>${G1.map((g,i)=>`<button data-g="${i}" class="${i===this.g?'on':''}">${g[0]}</button>`).join('')}</nav><div class="kk">${L.map(k=>{const c=bKost(k),f=bauFrei(k),da=cnt('a_'+k);return`<button data-k="${k}" class="${da||f&&can(c)?'':'off'}${f||da?'':' zu'}${da?' da':''}">${pic('b_'+k,'l')}<b>${O[OID[k]].n}</b><span class="cost">${da?da+' im Rucksack':f?UI.cost(c):'Erst erforschen'}</span></button>`}).join('')}</div>`},
+   tipp(e){const g=e.target.closest('[data-g]'),k=e.target.closest('[data-k]');if(e.target.closest('[data-z]')||e.target.id==='auf')return this.zu();if(g){this.g=+g.dataset.g;SND.fx('ui');return this.mal()}if(k){this.zu();SND.fx('ui');UI.startBuild(k.dataset.k)}}};
+ // ---------- Leiste unten ----------
+ {const r=document.createElement('div');r.id='ring';r.hidden=true;const a=document.createElement('div');a.id='auf';a.hidden=true;$('bb').after(r,a);
 diff -ruN '--exclude=*.webp' n124/restlicht/js/nachbar.js n125/restlicht/js/nachbar.js
 --- n124/restlicht/js/nachbar.js	2026-12-31 16:25:50.145049828 +0000
 +++ n125/restlicht/js/nachbar.js	2026-12-31 16:44:49.079611196 +0000
@@ -101,6 +265,50 @@ diff -ruN '--exclude=*.webp' n124/restlicht/js/nachbar.js n125/restlicht/js/nach
 - const s0=MOD.such;MOD.such=function(){const r=s0.call(this);if(r&&r.ok&&r.i!=null){const z=S.over,q=r.a==='w'?[r.i-2*(r.q?1:z.w),r.i+2*(r.q?1:z.w)]:[r.i];if(q.some(i=>NBH.fremd(i))){r.ok=false;r.why='Dieses Haus gehört dir nicht'}}return r};
 + const s0=MOD.such;MOD.such=function(){const r=s0.call(this);if(r&&r.ok&&r.i!=null){const z=S.over,q=r.a==='w'?[r.i-2*(r.q?1:z.w),r.i+2*(r.q?1:z.w)]:/* auch nicht von außen an ihre Wand hängen */[r.i,r.i-4,r.i+4,r.i-4*z.w,r.i+4*z.w];if(q.some(i=>NBH.fremd(i))){r.ok=false;r.why='Dieses Haus gehört dir nicht'}}return r};
   const g0=ghost;ghost=function(){const r=g0.apply(this,arguments);if(r&&r.ok&&build&&build.id==='x'&&r.dk&&!S.in&&!S.wo&&(S.fz||0)<2&&NBH.fremd(r.i)){r.ok=false;r.why='Das gehört dir nicht'}return r}}
+diff -ruN '--exclude=*.webp' n124/restlicht/js/tasche.js n125/restlicht/js/tasche.js
+--- n124/restlicht/js/tasche.js	2026-12-31 16:25:50.358174832 +0000
++++ n125/restlicht/js/tasche.js	2026-12-31 16:55:24.165651430 +0000
+@@ -2,7 +2,7 @@
+ 'use strict';
+ const klPlatz=(k,n,id)=>`<button class="slot kp${id?'':' leer'}" data-a="aus:${k}" aria-label="${n}${id?': '+I[id].n:' leer'}"${id?` style="--r:${RAR[I[id].r||0]}"`:''}>${id?pic(id):''}<small>${id?I[id].n:n}</small></button>`;
+ function tascheHTML(u){const e=u.sel!=null?P.inv[u.sel]:null,d=e&&I[e.i],l=P.kl||{},voll=P.inv.filter(Boolean).length,frei=S.pkt>0||talOffen(),w=(n,v)=>`<span><b>${Math.round(v*100)} %</b>${n}</span>`;
+-  const tun=e&&{eat:d.bein?'Schienen':d.f||!d.h?(d.w>20&&!d.f?'Trinken':'Essen'):'Heilen',arm:'Anziehen',kl:'Anziehen',bag:'Aufsetzen',les:'Lesen'}[d.k];
++  const tun=e&&{eat:d.bein?'Schienen':d.f||!d.h?(d.w>20&&!d.f?'Trinken':'Essen'):'Heilen',arm:'Anziehen',kl:'Anziehen',bag:'Aufsetzen',les:'Lesen',auf:'Aufstellen'}[d.k];
+   const info=e?`<div class="ik" style="--r:${RAR[d.r||0]}">${pic(e.i)}<h3>${d.n}${e.q>1?`<small>${e.q} Stück</small>`:''}</h3></div><p>${d.d}</p>${dingHilfe(e.i)}${d.dmg&&d.k==='tool'?`<p>Schaden ${Math.round(waffe(e.i).dmg)}${d.pw>1?', Abbauen ×'+d.pw:''}</p>`:''}${vglHTML(e)}${aufsHTML(e)}<div class="row">${d.k!=='mat'&&d.k!=='aufs'?`<button class="go" data-a="use">${tun||(u.sel<5?'In die Hand':'In den Gürtel')}</button>`:''}${e.q>1?'<button data-a="split">Teilen</button>':''}${e.i==='kern'||e.i==='karte'?'':'<button data-a="drop">Wegwerfen</button>'}</div>${verHTML(e)}<p class="dim">Tippe auf einen anderen Platz zum Verschieben.</p>`
+     :`${P.arm?`<div class="ik" style="--r:${RAR[I[P.arm].r||0]}">${pic(P.arm)}<h3>${I[P.arm].n}</h3></div><p>${I[P.arm].d}</p>${verHTML({i:P.arm})}<div class="row"><button data-a="unarm">Ausziehen</button></div>`:'<p class="dim">Tippe auf einen Gegenstand, um zu sehen, was er kann.</p>'}${KEYS.filter(k=>cnt(k)).map(k=>`<div class="ik" style="--r:${RAR[I[k].r||0]}">${pic(k)}<h3>${I[k].n}</h3></div><p>${I[k].d}</p>`).join('')}${frei?'':faeHTML()}${hundHTML()}<p class="dim">Tag ${dayNo()}, ${S.st.kill} Infizierte besiegt</p>`;
+   return`<div class="bag inv"><section class="fig"><div class="kl">${klPlatz('kopf','Kopf',l.kopf)}${klPlatz('koerper','Körper',P.arm)}${klPlatz('beine','Beine',l.beine)}${klPlatz('fuss','Füße',l.fuss)}${l.hals?klPlatz('hals','Hals',l.hals):''}</div><canvas id="figc" width="10" height="10"></canvas><div class="fw">${w('Schutz',schutzK())}${w('Wärme',waermeK())}${w('Regen',trockenK())}</div></section>
+diff -ruN '--exclude=*.webp' n124/restlicht/js/technik.js n125/restlicht/js/technik.js
+--- n124/restlicht/js/technik.js	2026-12-31 16:25:50.345433184 +0000
++++ n125/restlicht/js/technik.js	2026-12-31 16:55:24.166313068 +0000
+@@ -47,7 +47,7 @@
+ 
+ // ---------- Baupläne: Stufe-2-Rezepte erst erforschen ----------
+ // r.frei: Baupläne, die es in älteren Ständen noch nicht gab. Dort bleiben sie frei, nur neue Welten (S.tbv) erforschen sie
+-const gelernt=r=>!r.bp||!!(S.bp&&S.bp[r.o])||!!r.frei&&(!!S.tp||!S.tbv);
++const gelernt=r=>r.auf?bauFrei(r.auf):!r.bp||!!(S.bp&&S.bp[r.o])||!!r.frei&&(!!S.tp||!S.tbv);
+ function erforsche(r){return techLern(r.o)}
+ 
+ // ---------- Verwerter ----------
+diff -ruN '--exclude=*.webp' n124/restlicht/js/ui.js n125/restlicht/js/ui.js
+--- n124/restlicht/js/ui.js	2026-12-31 16:25:50.348009754 +0000
++++ n125/restlicht/js/ui.js	2026-12-31 16:55:24.171567806 +0000
+@@ -5,7 +5,7 @@
+ const $=i=>document.getElementById(i);
+ // Symbole: Fotos der 3D-Modelle in einem Bild (symbole.webp, Reihenfolge in symbole.js)
+ const SYMI=new Map(SYMB.split(',').map((k,i)=>[k,i])),SYMZ=Math.ceil(SYMI.size/16);
+-const pic=(k,c='')=>{const i=SYMI.get(k);return i==null?`<i class="px ${c}" style="background-image:url(${ICU[k]})"></i>`:`<i class="px sy ${c}" style="background-position:${+((i%16)/15*100).toFixed(3)}% ${+((i>>4)/(SYMZ-1)*100).toFixed(3)}%"></i>`};
++const pic=(k,c='')=>{if(k[0]==='a'&&k[1]==='_')k='b'+k.slice(1);const i=SYMI.get(k);return i==null?`<i class="px ${c}" style="background-image:url(${ICU[k]})"></i>`:`<i class="px sy ${c}" style="background-position:${+((i%16)/15*100).toFixed(3)}% ${+((i>>4)/(SYMZ-1)*100).toFixed(3)}%"></i>`};
+ const when=t=>{const d=new Date(t);return d.toLocaleDateString('de-DE',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};
+ const dur=s=>s<60?'unter 1 Min.':s<3600?Math.floor(s/60)+' Min.':Math.floor(s/3600)+' Std. '+Math.floor(s%3600/60)+' Min.';
+ const UI={dirty:1,bars:1,p:null,arg:null,sel:null,
+diff -ruN '--exclude=*.webp' n124/restlicht/style.css n125/restlicht/style.css
+--- n124/restlicht/style.css	2026-12-31 16:31:41.296289158 +0000
++++ n125/restlicht/style.css	2026-12-31 16:57:13.809161798 +0000
+@@ -330,3 +330,4 @@
+ @media(orientation:landscape) and (max-height:560px){body.ego.bld:not(.ham) #bbt b,body.ego.bld:not(.ham) #bbt span{flex:none}body.ego.bld.mbau:not(.ham) #bbt small{flex:0 1 auto;min-width:0}
+ .ruhig.ego.bld:not(.ham):not(.btl) #bbt{background:none;text-shadow:0 1px 3px #000e,0 0 2px #000c}.ruhig.ego.bld.mbau:not(.ringan) #bb>button,.ruhig.ego.bld.mbau.ham #bb>button{background:#15181a8c;box-shadow:inset 0 0 0 1px #ffffff2a;border:0}.ruhig.ego.bld.mbau #bb>#blist{background:#7a4526b8}}
+ #strahl{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 46%,rgba(190,178,40,.62) 112%)}#strahl[hidden]{display:none}
++.inv .ik h3{min-width:0;font-size:18px;line-height:1.1;overflow-wrap:anywhere;hyphens:auto}
 diff -ruN '--exclude=*.webp' n124/restlicht/version.txt n125/restlicht/version.txt
 --- n124/restlicht/version.txt	2026-12-31 16:26:19.649910490 +0000
 +++ n125/restlicht/version.txt	2026-12-31 16:39:36.762467255 +0000
