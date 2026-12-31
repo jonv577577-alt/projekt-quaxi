@@ -70,12 +70,12 @@ diff -ruN '--exclude=*.webp' n115/restlicht/js/auto.js n116/restlicht/js/auto.js
    if(w.t<8&&cnt('benzin')||vor>9&&w.t<=50&&cnt('benzin'))return{t:'Tanken',au:'tank'};if(w.hp<20||vor>9&&w.hp<90)return{t:'Reparieren',au:'rep'};return vor<-9?{t:'Kofferraum',au:'kof'}:{t:'Einsteigen',au:'rein'}}
 diff -ruN '--exclude=*.webp' n115/restlicht/js/bohrer.js n116/restlicht/js/bohrer.js
 --- n115/restlicht/js/bohrer.js	1970-01-01 00:00:00.000000000 +0000
-+++ n116/restlicht/js/bohrer.js	2026-12-31 03:58:30.288736225 +0000
++++ n116/restlicht/js/bohrer.js	2026-12-31 03:59:51.356513818 +0000
 @@ -0,0 +1,31 @@
 +// Restlicht: Das Bohrgerüst an der alten Mine. Mit Benzin fördert es von selbst Stein und Erz, ist aber weit zu hören, und jeder kann das Fach leeren.
 +// S.bohr={[Feld]:{r Restsekunden,t Takt}} läuft bei dem, der es betankt hat; der Ertrag liegt für alle im Fach (Z.box)
 +'use strict';
-+ob('bohrer',{n:'Bohrgerüst',so:1,big:1,inn:0,use:'bohr'});
++ob('bohrer',{n:'Bohrgerüst',so:1,big:1,inn:0,box:'bohr',use:'bohr'});
 +const BOHR={dau:100,takt0:5,je:{stein:36,erz:20,schwerz:8,hqerz:1},l:0,t:0,
 +  an(i){const m=S.bohr&&S.bohr[i];return m&&m.r>0?m:null},
 +  // Ein Gerüst neben jeder alten Mine, immer an derselben Stelle, nie auf Gebautem und nie vor den Augen des Spielers
