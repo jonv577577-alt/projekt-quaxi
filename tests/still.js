@@ -28,6 +28,6 @@ const ok=(n,v,z='')=>{if(!v)bad++;console.log((v?'ok   ':'BAD  ')+n+' '+z)};
  // Bunker und Mine: Räume betreten, Kiste öffnet ohne Boss
  const c=await p.evaluate(()=>{E=[];const v=S.st.brut||0;mineHinein();const i=Z.o.indexOf(OID.hnest);openBox(i,O[OID.hnest]);return[!E.some(e=>e.k==='brutm'),UI.p==='box',(S.st.brut||0)===v+1]});ok('Mine: Rucksack frei zugänglich und gezählt',c.every(Boolean),c.join());
  // Bunker: kein Boss, Tresor zählt beim Öffnen
- const d=await p.evaluate(()=>{S.in=0;const z=genBunker(4242,1);S.in=1;S.bun=z;const v=S.st.boss||0;z.lvl=z.lvl||1;Z=z;E=z.mobs.map(m=>spawn(m.k,m.x,m.y,m));STL.raum();const i=z.o.indexOf(OID.bchest);if(UI.p)UI.close();openBox(i,O[OID.bchest]);return[!E.some(e=>e.k==='boss'),!z.mobs.some(m=>m.k==='boss'),UI.p==='box',(S.st.boss||0)===v+1]}).catch(e=>[String(e).slice(0,200)]);ok('Bunker: Tresor ohne Boss',d.length===4&&d.every(Boolean),d.join());
+ const d=await p.evaluate(()=>{S.in=0;const z=genBunker(4242,1);S.in=1;S.bun=z;const v=S.st.boss||0;z.lvl=z.lvl||1;Z=z;z.live=buildLights();E=z.mobs.map(m=>spawn(m.k,m.x,m.y,m));STL.raum();const i=z.o.indexOf(OID.bchest);if(UI.p)UI.close();openBox(i,O[OID.bchest]);return[!E.some(e=>e.k==='boss'),!z.mobs.some(m=>m.k==='boss'),UI.p==='box',(S.st.boss||0)===v+1]}).catch(e=>[String(e).slice(0,200)]);ok('Bunker: Tresor ohne Boss',d.length===4&&d.every(Boolean),d.join());
  // Wie viele Bewaffnete und Leute sieht man in 20 Spielminuten beim Umherlaufen?
  await b.close();s.close();console.log(bad?'FEHLER '+bad:'ALLES OK');process.exit(bad?1:0)})();

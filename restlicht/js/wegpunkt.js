@@ -17,7 +17,8 @@ const wpHeim=()=>{if(P.bed!=null&&!P.bedw)return[P.bed%S.over.w,P.bed/S.over.w|0
  const a0=UI.act;UI.act=function(a){if(!/^wp:/.test(a))return a0.call(this,a);const k=a.slice(3);if(k==='x'){S.wp=[];SND.fx('ui');SAVE.now(S)}else{const q=k==='h'?wpHeim():(g=>g&&[g.x/T-.5,g.y/T-.5])(REN.goal());if(q&&!wpL().some(w=>hyp(w.x-q[0],w.y-q[1])<2))wpSetz(q[0],q[1])}wpNeu()};
  // Neu zeichnen, ohne dass die Karte wegspringt
  function wpNeu(){const s=$('sheet').scrollTop,m=kzM;UI.render();kzM=m;if(m)karteHin(m);$('sheet').scrollTop=s}
- $('sheet').addEventListener('click',e=>{if(UI.p!=='map'||!wpDa())return;const m=e.target.closest('.gki,.map:not(.gk)');if(!m||e.target.closest('button'))return;const r=m.getBoundingClientRect(),W=S.over,l=wpL();
+ $('sheet').addEventListener('click',e=>{if(UI.p!=='map'||!wpDa())return;const m=e.target.closest('.gki,.map:not(.gk)');if(!m||e.target.closest('button'))return;const r0=m.getBoundingClientRect(),r={left:r0.left+m.clientLeft,top:r0.top+m.clientTop,width:m.clientWidth,height:m.clientHeight},W=S.over,l=wpL();
   // Knapp daneben zählt auch: Fingerspitzen sind breit
   let b=-1,bd=24;l.forEach((w,i)=>{const d=hyp(r.left+(w.x+.5)/W.w*r.width-e.clientX,r.top+(w.y+.5)/W.h*r.height-e.clientY);if(d<bd){bd=d;b=i}});
+  const ux=(e.clientX-r.left)/r.width,uy=(e.clientY-r.top)/r.height;if(b<0&&(ux<0||uy<0||ux>1||uy>1))return;/* neben der Karte */
   if(b>=0)wpWeg(b);else wpSetz((e.clientX-r.left)/r.width*W.w-.5,(e.clientY-r.top)/r.height*W.h-.5);wpNeu()})}

@@ -4,7 +4,7 @@ const c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:
 await p.evaluate(()=>{startNew();$('vor').hidden=true;spawner=()=>{};S.an={s:9};S.bew=1;P.bed=idx(tx(P.x)+6,tx(P.y)+4);P.bedw=0;S.lag={i:idx(tx(P.x)+20,tx(P.y)),n:2,f:0,t:S.t+9}});await p.waitForTimeout(1500);
 T('Kompass leer, obwohl es Ziele gibt',await p.evaluate(()=>REN.kompass().length===0&&REN.goals().length>0),await p.evaluate(()=>REN.goals().map(g=>g.n||'Ziel')));await p.screenshot({path:OUT+'w1.png'});
 await p.evaluate(()=>UI.open('map'));await p.waitForTimeout(700);T('Zuhause auf der Karte',await p.locator('.map .heim').count()===1);
-const box=await p.evaluate(()=>{const e=document.querySelector('.gk,.map'),r=e.getBoundingClientRect(),y1=Math.min(r.bottom,innerHeight);return[r.left+r.width*.3,r.top+(y1-r.top)*.4,r.left+r.width*.7,r.top+(y1-r.top)*.6]});
+const box=await p.evaluate(()=>{const e=document.querySelector('.gk,.map'),r=e.getBoundingClientRect(),y1=Math.min(r.bottom,innerHeight);return[r.left+r.width*.56,r.top+(y1-r.top)*.55,r.left+r.width*.72,r.top+(y1-r.top)*.72]});
 await p.touchscreen.tap(box[0],box[1]);await p.waitForTimeout(500);await p.touchscreen.tap(box[2],box[3]);await p.waitForTimeout(500);let l=await p.evaluate(()=>S.wp);T('zwei Wegpunkte gesetzt',l&&l.length===2,l);
 const wo=await p.evaluate(()=>[...document.querySelectorAll('.wp')].map(e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.bottom]}));T('Nadel sitzt am Finger',Math.hypot(wo[0][0]-box[0],wo[0][1]-box[1])<6,[wo[0],box.slice(0,2)]);await p.screenshot({path:OUT+'w2.png'});
 await p.touchscreen.tap(box[0]+6,box[1]-4);await p.waitForTimeout(400);T('Antippen löscht',await p.evaluate(()=>S.wp.length)===1);
