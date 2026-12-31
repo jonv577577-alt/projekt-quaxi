@@ -83,6 +83,7 @@ EGO.lukeIn=(z,k)=>MOD.fl(z,k).some(j=>/^lukeo?$/.test(O[z.o[j]]?.id));
   vertexShader:'varying vec3 vn;varying float vy;void main(){vn=mat3(modelMatrix)*normal;vy=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:'uniform vec3 c;uniform float o;varying vec3 vn;varying float vy;void main(){vec3 n=normalize(vn);float l=.42+.34*(n.y*.5+.5)+.34*abs(n.x*.6+n.z*.8);gl_FragColor=vec4(mix(c*l*1.25,vec3(1.),.1),o);\n#include <colorspace_fragment>\n}'});
  // Die Vorschau ist das Teil selbst: dieselbe Form und Größe, die danach dasteht
+ EGO.gStoff=gStoff;
  MB.echt=(a,k)=>{if(a==='w')return[MB.wand(0,k).fertig()];if(a==='b'||a==='d')return[MB.boden(0,0,a==='d').fertig()];if(a==='x')return moebelM('mtr0').map(q=>q.g);return[MB.geist(a,k)]};
  EGO.modGeist=function(m,a,k,rot,i,f,w,frei){const G1=this.mg,K=a+k,HS=this.mhs||(this.mhs=[...GF,'#ffd27a'].map((c,n)=>[n<2?gStoff(n):null,new THREE.MeshBasicMaterial({color:n?c:'#d8edff',transparent:true,opacity:.9,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3})])),tief=this.mht||(this.mht=Object.assign(gStoff(0),{colorWrite:false,depthWrite:true}));
    // Erst nur die Tiefe, dann einmal Farbe: Hintereinanderliegende Äste zählen nicht doppelt
