@@ -1,6 +1,8 @@
 // Restlicht: Hügel, Täler und Berge. Die Regeln der Welt rechnen weiter auf der Karte, die Höhe kommt im Bild dazu:
 // Alles, was gezeichnet wird, hebt sich um die Geländehöhe an seiner Stelle, abzüglich der Höhe unter den eigenen Füßen.
 'use strict';
+// Farben des Bodens aus der Ferne: Fels grau statt violett, Schnee kühl statt cremefarben
+const FERNF=k=>k===G.ROCK?[102,97,92]:k===G.SNOW?[178,196,222]:k===G.FOREST?[72,94,50]:k===G.GRASS?[98,126,60]:GR[k]&&GR[k][2]||[90,90,80];
 const RL={C:4,/* Meter je Stützpunkt */S:null,H:null,n:0,an:1,hk:0,U:{T:{value:null},P:{value:null},M:[{value:0},{value:1},{value:2}]},
  // Höhe an einer Stelle in Metern (Felder), genau wie im Grafikprogramm
  h(x,y){const H=this.H,n=this.n;if(!H)return 0;x=x/this.C-.5;y=y/this.C-.5;const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,q=(i,j)=>H[clamp(j,0,n-1)*n+clamp(i,0,n-1)];return(q(a,b)*(1-u)+q(a+1,b)*u)*(1-v)+(q(a,b+1)*(1-u)+q(a+1,b+1)*u)*v},
@@ -8,13 +10,15 @@ const RL={C:4,/* Meter je Stützpunkt */S:null,H:null,n:0,an:1,hk:0,U:{T:{value:
  // Wie weit reicht ein Blick oder Schuss, bis er den Boden trifft (Meter)? w Richtung, n Neigung, h Höhe über den eigenen Füßen
  strecke(x,y,w,n,h,von,bis){const t=Math.tan(n);if(!this.da()||S.fz)return t<0?clamp(h/-t,von,bis):bis;const c=Math.cos(w),s=Math.sin(w);let d=0,a=h;while(d<bis){const q=d<8?.4:d<40?1:2.5,e=d+q,b=h+t*e-this.d(x+c*e,y+s*e);if(b<=0)return clamp(d+q*a/Math.max(1e-4,a-b),von,bis);d=e;a=b;if(b>90)break}return bis},
  // Höhe unter der Kamera. Hoch in der Luft gleitet man über die Buckel hinweg, statt jedem zu folgen
- unten(){const x=P.x/T,y=P.y/T,h=this.h(x,y),f=typeof fliegt==='function'&&fliegt()?S.heli.h:Math.max(0,hoeheP()-(S.fz||0)*EH),k=clamp((f-2)/9,0,1);if(!k){this.hg=null;return h}let m=h;for(let i=0;i<8;i++){const a=i*TAU/8;m+=this.h(x+Math.cos(a)*45,y+Math.sin(a)*45)+this.h(x+Math.cos(a)*22,y+Math.sin(a)*22)}m/=17;return Math.max(lerp(h,m,k),h+1.8-f)},
+ unten(){const x=P.x/T,y=P.y/T,h=this.h(x,y),f=typeof fliegt==='function'&&fliegt()?S.heli.h:0/* beim Springen und am Fallschirm trägt SPR.h die wahre Höhe, siehe ankunft.js */,k=clamp((f-2)/9,0,1);if(!k){this.hg=null;return h}let m=h;for(let i=0;i<8;i++){const a=i*TAU/8;m+=this.h(x+Math.cos(a)*45,y+Math.sin(a)*45)+this.h(x+Math.cos(a)*22,y+Math.sin(a)*22)}m/=17;return Math.max(lerp(h,m,k),h+1.8-f)},
  // Verdeckt ein Hügel die Sicht zwischen zwei Köpfen?
  frei(ax,ay,bx,by){const l=hyp(bx-ax,by-ay);if(l<9||!this.da())return true;const a=this.h(ax,ay)+1.6,b=this.h(bx,by)+1.5,n=Math.min(12,Math.ceil(l/6));for(let i=1;i<n;i++){const t=i/n;if(this.h(ax+(bx-ax)*t,ay+(by-ay)*t)>a+(b-a)*t)return false}return true},
  // Unterschied zu den eigenen Füßen
  d(x,y){return this.da()?this.h(x,y)-this.hk:0},
  // Höhenunterschied zwischen zwei Stellen (Karteneinheiten), für alles, was durch die Luft fliegt
  st(a,b,c,d){return this.da()&&!S.fz?this.h(c/T,d/T)-this.h(a/T,b/T):0},
+ // Bilder außerhalb der Welt (Figur im Inventar, Baumbilder für die Ferne) kennen kein Gelände
+ ohne(f){const p=this.U.P.value,y=p?p.y:0;if(p)p.y=0;try{return f()}finally{if(p)p.y=y}},
  // Weiches Rauschen
  ra(x,y,s){const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,f=t=>t*t*t*(t*(t*6-15)+10),U=f(u),V=f(v),q=(i,j)=>hash(i,j,s);return(q(a,b)*(1-U)+q(a+1,b)*U)*(1-V)+(q(a,b+1)*(1-U)+q(a+1,b+1)*U)*V},
  // Entfernung zum nächsten markierten Feld (in Stützpunkten), auf Wunsch mit dessen Nummer
@@ -23,7 +27,7 @@ const RL={C:4,/* Meter je Stützpunkt */S:null,H:null,n:0,an:1,hk:0,U:{T:{value:
   for(let y=n-1;y>=0;y--)for(let x=n-1;x>=0;x--){const i=y*n+x;if(x<n-1)z(i,i+1,1);if(y<n-1){z(i,i+n,1);if(x<n-1)z(i,i+n+1,r);if(x)z(i,i+n-1,r)}}return d},
  bau(z){const C=this.C,n=this.n=Math.ceil(z.w/C),N=n*n,nass=new Uint8Array(N),fest=new Uint8Array(N),kalt=new Float32Array(N),H=new Float32Array(N),s=(z.seed||S.seed||7)&1023;
   const eben=new Uint8Array(O.length);O.forEach((o,k)=>{if(o&&(o.wall||o.use==='door'||o.offen)&&!/^h(wall|hart|kohle|erz|gold)$/.test(o.id))eben[k]=1});
-  const FB=this.FB=new Uint8Array(N*4),fr=new Float32Array(N),fg=new Float32Array(N),fb=new Float32Array(N),wald=new Uint8Array(N),baum=new Uint8Array(O.length),gr=Array.from({length:32},(_,k)=>GR[k]&&GR[k][2]||[90,90,80]);O.forEach((o,k)=>{if(o&&/^(oak|pine|eistanne|palme)$/.test(o.id))baum[k]=1});
+  const FB=this.FB=new Uint8Array(N*4),fr=new Float32Array(N),fg=new Float32Array(N),fb=new Float32Array(N),wald=new Uint8Array(N),baum=new Uint8Array(O.length),gr=Array.from({length:32},(_,k)=>FERNF(k));O.forEach((o,k)=>{if(o&&/^(oak|pine|eistanne|palme)$/.test(o.id))baum[k]=1});
   for(let y=0;y<z.h;y++){const J=(y>>2)*n;for(let x=0;x<z.w;x++){const i=y*z.w+x,k=J+(x>>2),g=z.g[i],F=gr[g];fr[k]+=F[0];fg[k]+=F[1];fb[k]+=F[2];if(baum[z.o[i]])wald[k]++;if(g===G.WATER)nass[k]=1;else if(g===G.SNOW||g===G.ROCK)kalt[k]+=1/16;const o=z.o[i];if(o&&eben[o])fest[k]=1}}
   for(const i in z.mb||{})fest[(i/z.w>>2)*n+(i%z.w>>2)]=1;
   for(const p of z.poi||[]){if(!p.w)continue;for(let y=(p.y>>2)-1;y<=(p.y+p.h>>2)+1;y++)for(let x=(p.x>>2)-1;x<=(p.x+p.w>>2)+1;x++)if(x>=0&&y>=0&&x<n&&y<n&&!nass[y*n+x])fest[y*n+x]=1}
@@ -43,15 +47,17 @@ const RL={C:4,/* Meter je Stützpunkt */S:null,H:null,n:0,an:1,hk:0,U:{T:{value:
   if(this.U.T.value)this.U.T.value.dispose();const D=new Uint16Array(N);for(let i=0;i<N;i++)D[i]=this.halb(H[i]);const t=new THREE.DataTexture(D,n,n,1028,THREE.HalfFloatType);t.magFilter=t.minFilter=THREE.LinearFilter;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.generateMipmaps=false;t.needsUpdate=true;this.U.T.value=t;
   if(this.ft)this.ft.dispose();const f=this.ft=new THREE.DataTexture(FB,n,n);f.colorSpace=THREE.SRGBColorSpace;f.minFilter=THREE.LinearMipmapLinearFilter;f.magFilter=THREE.LinearFilter;f.generateMipmaps=true;f.anisotropy=4;f.needsUpdate=true;if(this.fm)this.fm.material.uniforms.m.value=f},
  // Die ganze Insel bis zum Horizont, in einem einzigen Zeichenaufruf: ein Fächer rund um die Kamera, dessen Punkte der Geländehöhe folgen
- fernBau(){const RI=64,SE=240,p=[],ix=[];for(let j=0;j<=RI;j++){const r=146*Math.pow(19,j/RI);for(let i=0;i<=SE;i++){const a=i/SE*TAU;p.push(Math.cos(a)*r,0,Math.sin(a)*r)}}for(let j=0;j<RI;j++)for(let i=0;i<SE;i++){const a=j*(SE+1)+i,b=a+SE+1;ix.push(a,a+1,b,a+1,b+1,b)}
+ fernBau(){const RI=64,SE=240,p=[],ix=[];for(let j=0;j<=RI;j++){const r=146*Math.pow(19,j/RI);for(let i=0;i<=SE;i++){const a=i/SE*TAU;p.push(Math.cos(a)*r,0,Math.sin(a)*r)}}for(let j=0;j<RI;j++)for(let i=0;i<SE;i++){const a=j*(SE+1)+i,b=a+SE+1;ix.push(a,a+1,b,a+1,b+1,b)}const VF=ix.length;/* dazu das Wasser zwischen naher Welt und Ferne, für den Blick von oben (y=1 heißt: immer Wasser) */{const o=p.length/3,Q=6;for(let j=0;j<=Q;j++)for(let i=0;i<=60;i++){const a=i/60*TAU,r=j/Q*196;p.push(Math.cos(a)*r,1,Math.sin(a)*r)}for(let j=0;j<Q;j++)for(let i=0;i<60;i++){const a=o+j*61+i,b=a+61;ix.push(a,a+1,b,a+1,b+1,b)}}this.vf=VF;this.va=ix.length;
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(ix);const L=WSI.licht,m=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{m:{value:this.ft},lh:L.h,lb:L.b,ls:L.s,lr:EGO.him.uniforms.s,f0:L.n,f1:L.f,fc:L.c,hc:{value:new THREE.Color()},oz:EGO.was.uniforms.o,wl:EGO.was.uniforms.l},
-   vertexShader:RL.kopf+`uniform sampler2D m;varying vec3 vw;varying float vf;
-void main(){vec2 q=position.xz+rlK.xy;float r=length(position.xz),w=max(texture2D(m,q*rlP.x).a*1.31-.31,0.);vec3 p=vec3(q.x,rlH(q)-rlP.z-.5*(1.-smoothstep(150.,190.,r))-.25+w*7.*smoothstep(150.,240.,r),q.y);vw=p;vec4 e=viewMatrix*vec4(p,1.);vf=-e.z;gl_Position=projectionMatrix*e;}`,
-   fragmentShader:RL.kopf+`uniform sampler2D m;uniform vec3 lh,lb,ls,lr,fc,hc,oz;uniform float f0,f1,wl;varying vec3 vw;varying float vf;
+   vertexShader:RL.kopf+`uniform sampler2D m;varying vec3 vw;varying float vf,vn;
+void main(){vec2 q=position.xz+rlK.xy;float r=length(position.xz),w=max(texture2D(m,q*rlP.x).a*1.31-.31,0.);vec3 p=vec3(q.x,rlH(q)-rlP.z-.5*(1.-smoothstep(150.,190.,r))-.25+w*7.*smoothstep(150.,240.,r),q.y);vn=position.y;if(vn>.5)p.y=-rlP.z-.34;vw=p;vec4 e=viewMatrix*vec4(p,1.);vf=-e.z;gl_Position=projectionMatrix*e;}`,
+   fragmentShader:RL.kopf+`uniform sampler2D m;uniform vec3 lh,lb,ls,lr,fc,hc,oz;uniform float f0,f1,wl;varying vec3 vw;varying float vf,vn;
 float H2(vec2 p){return fract(sin(dot(floor(p),vec2(12.9898,78.233)))*43758.5453);}float N2(vec2 p){vec2 f=fract(p);f=f*f*(3.-2.*f);return mix(mix(H2(p),H2(p+vec2(1.,0.)),f.x),mix(H2(p+vec2(0.,1.)),H2(p+vec2(1.,1.)),f.x),f.y);}
 void main(){vec2 u=vw.xz*rlP.x;vec4 t=texture2D(m,u);float w=max(t.a*1.31-.31,0.);vec3 V=normalize(cameraPosition-vw);vec3 c;
-if(t.a<.1){/* See und Meer: Himmel spiegelt sich, je flacher der Blick, desto heller */float f=pow(1.-max(V.y,0.),4.);float we=H2(vw.xz/vec2(9.,4.))*.03;vec3 R=reflect(-V,normalize(vec3(we,1.,we)));float gl=pow(max(dot(R,lr),0.),180.);/* am Rand der nahen Welt genau wie das Wasser dort */float na=1.-smoothstep(150.,620.,vf);c=mix(mix(t.rgb*(lh*.55+ls*.22),vec3(.035,.17,.2)*wl*vec3(.62,.74,.82),na),mix(hc,oz,mix(.12,.75,na))*vec3(.62,.74,.83),clamp(.06+f*mix(.62,.9,na),0.,.7))+ls*gl*.5;}
-else{float e=4.;vec2 g=vec2(rlH(vw.xz+vec2(e,0.))-rlH(vw.xz-vec2(e,0.)),rlH(vw.xz+vec2(0.,e))-rlH(vw.xz-vec2(0.,e)))/(2.*e);float k=mix(.86,1.14,N2(vw.xz/3.7));g+=(vec2(N2(vw.xz/4.3),N2(vw.zx/4.9+7.))-.5)*w*1.5*(1.-smoothstep(200.,900.,vf));vec3 n=normalize(vec3(-g.x*1.7,1.,-g.y*1.7));float d=max(dot(n,lr),0.);vec3 b=t.rgb;/* Schnee blendet aus der Ferne nicht */b*=mix(1.,.88,smoothstep(.45,.8,min(b.r,b.b)));/* einzelne Kronen */float kr=smoothstep(.25,.8,N2(vw.xz/2.6)*.65+N2(vw.zx/6.1+3.)*.35)*w;b*=1.-.42*kr*(1.-smoothstep(260.,1100.,vf));float st=smoothstep(.42,.75,length(g))*(1.-w);b=mix(b,vec3(.20,.19,.17),st*.8);c=b*(mix(lb,lh,.5+.5*n.y)*1.05+ls*d*1.15+hc*.07)*mix(1.,k,.6);}
+if(vn>.5)t=vec4(.0052,.0648,.1221,0.);if(t.a<.1){/* See und Meer: Himmel spiegelt sich, je flacher der Blick, desto heller */float f=pow(1.-max(V.y,0.),4.);float we=H2(vw.xz/vec2(9.,4.))*.03;vec3 R=reflect(-V,normalize(vec3(we,1.,we)));float gl=pow(max(dot(R,lr),0.),180.);/* am Rand der nahen Welt genau wie das Wasser dort */float na=1.-smoothstep(150.,620.,vf);c=mix(mix(t.rgb*(lh*.55+ls*.22),vec3(.035,.17,.2)*wl*vec3(.62,.74,.82),na),mix(hc,oz,mix(.12,.75,na))*vec3(.62,.74,.83),clamp(.06+f*mix(.62,.9,na),0.,.7))+ls*gl*.5;}
+else{float e=4.;vec2 g=vec2(rlH(vw.xz+vec2(e,0.))-rlH(vw.xz-vec2(e,0.)),rlH(vw.xz+vec2(0.,e))-rlH(vw.xz-vec2(0.,e)))/(2.*e);float k=mix(.86,1.14,N2(vw.xz/3.7));g+=(vec2(N2(vw.xz/4.3),N2(vw.zx/4.9+7.))-.5)*w*1.5*(1.-smoothstep(200.,900.,vf));vec3 b=t.rgb;/* Fels und Schnee: scharfe Kanten statt verwischter Flecken. Schnee bleibt auf flachen Stellen liegen, steile Wände sind kahl */
+/* Wiesen mal saftig, mal trocken */float wg=smoothstep(.01,.09,b.g-max(b.r,b.b))*(1.-w*.6);b=mix(b,b*vec3(1.3,.93,.72)+vec3(.012,.004,0.),wg*(.35+.65*N2(vw.xz/47.+5.)));float hi=max(b.r,max(b.g,b.b)),ne=(1.-smoothstep(.12,.34,(hi-min(b.r,min(b.g,b.b)))/max(hi,.01)))*(1.-w);if(ne>.01){float r1=N2(vw.xz/21.+3.),r2=N2(vw.zx/8.+9.),r3=N2(vw.xz/3.1),na2=1.-smoothstep(500.,1500.,vf);vec2 q=vec2(N2((vw.xz+vec2(3.,0.))/11.)-N2((vw.xz-vec2(3.,0.))/11.),N2((vw.xz+vec2(0.,3.))/11.)-N2((vw.xz-vec2(0.,3.))/11.));float sn=smoothstep(.06,.5,hi)+(r1*.5+r2*.35+r3*.15-.5)*.95-smoothstep(.35,1.1,length(g))*.55;sn=smoothstep(.5-.07-.2*(1.-na2),.5+.07+.2*(1.-na2),sn);vec3 fel=mix(vec3(.085,.082,.085),vec3(.21,.195,.18),r2*.6+r3*.4);b=mix(b,mix(fel,vec3(.66,.71,.78),sn),ne);g+=q*mix(.95,.3,sn)*ne*na2;}
+vec3 n=normalize(vec3(-g.x*1.7,1.,-g.y*1.7));float d=max(dot(n,lr),0.);/* Schnee blendet aus der Ferne nicht */b*=mix(1.,.88,smoothstep(.45,.8,min(b.r,b.b)));/* einzelne Kronen */float kr=smoothstep(.25,.8,N2(vw.xz/2.6)*.65+N2(vw.zx/6.1+3.)*.35)*w;b*=1.-.42*kr*(1.-smoothstep(260.,1100.,vf));float st=smoothstep(.42,.75,length(g))*(1.-w);b=mix(b,vec3(.20,.19,.17),st*.8);c=b*(mix(lb,lh,.5+.5*n.y)*1.05+ls*d*1.15+hc*.07)*mix(1.,k,.6);}
 gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
 /* Dunst in genau der Farbe, die der Himmel am Horizont hat */gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(hc,vec3(.25,.33,.36)*(.25+length(hc)*.5),.38),smoothstep(f0,f1,vf));
@@ -97,6 +103,7 @@ mvPosition = modelViewMatrix * mvPosition;mvPosition.xyz+=(viewMatrix*vec4(0.,rl
 
 // Einhängen: vor jedem Bild die Höhe unter den Füßen, dazu Wasser, Lampen, Himmel und Ferne
 function reliefAn(){
+ {const f0=figurBild;figurBild=function(){return RL.ohne(f0)}}
  // Regentropfen schlagen auf dem Hang auf, nicht auf einer gedachten Ebene
  {const b0=EGO.regenBau;EGO.regenBau=function(){const e=b0.call(this),m=e.material;m.vertexShader=RL.kopf+m.vertexShader.replace('p=vec3(x.x,y0+','p=vec3(x.x,(rlP.y>.5?rlH(x)-rlP.z:0.)+y0+');return e}}
  {const h0=EGO.himmel;EGO.himmel=function(){h0.call(this);this.him.vertexShader='varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w*.999999;}';const f=this.him.fragmentShader;this.him.uniforms.fe={value:0};this.him.fragmentShader='uniform float fe;'+f.replace('if(d.y<.17){','if(d.y<.17&&fe<.5){').replace('gl_FragColor=vec4(c,1.);','if(fe>.5){/* Dunst über dem Meer */c=mix(c,mix(h,vec3(.25,.33,.36)*(.25+length(h)*.5),.38),1.-smoothstep(0.,.085,d.y));}gl_FragColor=vec4(c,1.);')}}
@@ -105,7 +112,7 @@ function reliefAn(){
  const l0=EGO.licht;EGO.licht=function(){l0.call(this);if(!RL.da())return;for(const p of this.pl)if(p.intensity>0)p.position.y+=RL.d(p.position.x,p.position.z);
   // Klare Luft: Bei gutem Wetter sieht man weit, Regen, Nebel und Nacht holen den Dunst zurück
   if(WSI.zuFuss()){const F=this.sz.fog,k=(1-REN.rn)*(1-nebelJetzt())*WSI.auf*clamp((this.hell-.3)/.5,0,1);F.far=lerp(F.far,2300,k*k*k);F.near=lerp(F.near,60,k)}};
- const h0=EGO.hand;EGO.hand=function(dt){h0.call(this,dt);if(this.wm)this.wm.position.y=-.26-RL.hk;const an=RL.da()&&WEIT.an&&WSI.A;if(an&&!RL.fm&&RL.ft)RL.fernBau();if(RL.fm){RL.fm.visible=!!an;this.him.uniforms.fe.value=an&&WSI.zuFuss()||an&&fliegt()?1:0;if(an){RL.fm.material.uniforms.hc.value.copy(this.him.uniforms.h.value);WEIT.f.see.position.y-=RL.hk}}};
+ const h0=EGO.hand;EGO.hand=function(dt){h0.call(this,dt);if(this.wm)this.wm.position.y=-.26-RL.hk;const an=RL.da()&&WEIT.an&&WSI.A;if(an&&!RL.fm&&RL.ft)RL.fernBau();if(RL.fm){RL.fm.visible=!!an;const oben=an&&WSI.hoch();this.him.uniforms.fe.value=an&&WSI.zuFuss()||oben?1:0;RL.fm.geometry.setDrawRange(0,oben?RL.va:RL.vf);WEIT.f.see.visible=!oben;if(an){RL.fm.material.uniforms.hc.value.copy(this.him.uniforms.h.value);WEIT.f.see.position.y-=RL.hk}}};
  const s0=EGO.start;EGO.start=function(){const vor=this.da,r=s0.call(this);if(r&&!vor&&this.k){this.k.far=3400;this.son.shadow.normalBias=.12;this.k.updateProjectionMatrix()}return r}}
 {const l0=los;los=function(a,b,c,d){return l0(a,b,c,d)&&RL.frei(a/T,b/T,c/T,d/T)}}
 

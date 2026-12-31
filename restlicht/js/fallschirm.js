@@ -15,7 +15,7 @@ function heliSprung(){const w=S.heli,frei=w.h-heliStand(w.x,w.y).h;if(!fliegt()|
   const w=S.heli;if(HST.fall&&w){if(w.f||S.in||S.wo)HST.fall=0;else{w.a+=dt*1.1;w.h-=dt*4.6;const st=heliStand(w.x,w.y);if(w.h<=(st.ok?st.h:.3)){HST.fall=0;w.h=st.ok?st.h:0;w.vx=w.vy=0;w.hp=Math.max(8,w.hp-35);if(!st.ok)heliUfer(w);knallWolke(w.x,w.y,14);SND.fx('slam');say('Dein Hubschrauber ist hart aufgesetzt. Zustand: '+Math.round(w.hp)+' %');SAVE.now(S)}}}
   if(dead||faehrt()||reitet()||sail()||!EGO.on||S.in||S.wo){FS.an=0;return s0(dt)}
   if(SPR.luft>.1&&!FS.an){FS.t+=dt;if(FS.selbst&&FS.t>1.15)schirmAuf()}else if(!FS.an)FS.t=0;
-  if(FS.an){FS.q=Math.min(1,FS.q+dt*1.7);SPR.v+=(-2.5-SPR.v)*(1-Math.exp(-dt*3.4));SPR.v+=17*dt;const vor=SPR.vx*Math.cos(EGO.yaw)+SPR.vy*Math.sin(EGO.yaw),v=(vor<-.3?1.4:5.6+Math.max(0,vor)*1.2)*T*FS.q*dt;move(P,Math.cos(EGO.yaw)*v,Math.sin(EGO.yaw)*v,4)}
+  if(FS.an){FS.q=Math.min(1,FS.q+dt*1.7);SPR.v+=(-2.5-SPR.v)*(1-Math.exp(-dt*3.4));SPR.v+=17*dt;const vor=SPR.vx*Math.cos(EGO.yaw)+SPR.vy*Math.sin(EGO.yaw),v=(vor<-.3?1.4:5.6+Math.max(0,vor)*1.2)*(FS.tempo||1)*T*FS.q*dt;move(P,Math.cos(EGO.yaw)*v,Math.sin(EGO.yaw)*v,4)}
   s0(dt);
   if(FS.an&&SPR.luft===0){FS.an=0;FS.selbst=0;SND.noise(.35,900,{v:.12,to:300});for(let k=0;k<4;k++)schrittStaub()}
   if(SPR.luft>.3&&(FS.wind-=dt)<=0){FS.wind=.16;SND.noise(.22,FS.an?420:500+Math.min(900,-SPR.v*45),{v:FS.an?.03:Math.min(.12,.02-SPR.v*.006),to:FS.an?380:900})}};

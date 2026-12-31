@@ -1,0 +1,18 @@
+// Ankunft am Fallschirm: Blick übers Land, wahre Höhe über Tälern, Landung am Startplatz, Schließen mitten im Flug
+process.env.EGO='1';process.env.QUER='1';process.env.ANKUNFT='1';const {chromium}=require('playwright'),srv=require('./srv'),PO=9990;let F=0;const ok=(t,b,x='')=>{console.log(b?'OK ':'BAD',t,x);if(!b)F++};
+(async()=>{const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),c=await b.newContext({viewport:{width:640,height:300},hasTouch:true,isMobile:true,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>{console.log('BAD Fehler',e.message,(e.stack||'').slice(0,200));F++});
+await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled,null,{timeout:60000});
+await p.evaluate(()=>{EGO.gel=1;const r=EGO.r;if(r)r.render=()=>{};startNew();paused=true;spawner=()=>{};E.length=0});
+const a=await p.evaluate(()=>({q:ANK.q,h:SPR.h,w:hyp(P.x-ANK.zu[0],P.y-ANK.zu[1])/T,ank:!!S.ank,cl:document.body.classList.contains('ank'),vor:$('vor').textContent,wasser:0}));
+ok('Neue Welt beginnt in der Luft',a.q&&a.h>45&&a.w>45&&a.ank&&a.cl,JSON.stringify(a));
+const f=await p.evaluate(()=>{paused=false;$('vor').hidden=true;P.inv0=60;const L=[];let sp=0,l=null,n=0;while(ANK.q&&n++<2400){update(1/30);const A=RL.h(P.x/T,P.y/T)+SPR.h;if(l!==null&&ANK.q)sp=Math.max(sp,Math.abs(A-l));l=A;if(n===60)L.push(EGO.ha?(EGO.hand(.016),EGO.ha.visible):null,document.body.classList.contains('gleit'))}paused=true;return{n,sp,hand:L,w:hyp(P.x-ANK.zu[0],P.y-ANK.zu[1])/T,hp:P.hp,ank:S.ank,cl:document.body.className,h:SPR.h,wa:WAS.an}});
+ok('Gleitet stetig, ohne mit den Hügeln zu springen',f.sp<.3,f.sp.toFixed(3));ok('Beide Hände an den Leinen, Bildschirm frei',f.hand[0]===false&&f.hand[1]===true,f.hand+'');
+ok('Landet heil am Startplatz',f.w<8&&f.hp===100&&f.n/30<40&&!f.wa,JSON.stringify(f));ok('Danach normale Anzeige',!/\bank\b|gleit/.test(f.cl)&&!f.ank,f.cl);
+// Mitten im Flug schließen und wieder öffnen
+const g=await p.evaluate(()=>{startNew();paused=false;$('vor').hidden=true;for(let i=0;i<150;i++)update(1/30);const z=S.ank.slice(),d=unpackState({v:1,d:packState(S)});const luft=SPR.h;S=d;play();for(let i=0;i<5;i++)update(1/30);return{luft,z,p:[P.x,P.y],h:SPR.h,q:ANK.q,an:FS.an,ank:S.ank}});
+ok('Mitten im Flug geschlossen: man wacht am Startplatz auf',g.luft>10&&hyp2(g.z,g.p)<40&&g.h<1&&!g.q&&!g.an&&!g.ank,JSON.stringify(g));function hyp2(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
+// Viele Welten: immer ein guter Startpunkt
+const w=await p.evaluate(()=>{const o=[];for(const k of[3,42,1111,2026,5150]){S=newState(k);play();RL.takt();const b=ANK.weg(P.x/T,P.y/T,ANK.H);o.push(b?[k,+b.v.toFixed(2),b.X|0,b.Y|0]:[k,0])}return o});ok('In jeder Welt gibt es einen Flugweg',w.every(q=>q[1]>.3),JSON.stringify(w));
+// Sprung aus dem Hubschrauber über einem Tal
+const j=await p.evaluate(()=>{S=newState(777);play();spawner=()=>{};E.length=0;RL.takt();let b=null;for(let y=40;y<S.over.h-40&&!b;y+=16)for(let x=40;x<S.over.w-40;x+=16)if(RL.h(x,y)>22){b=[x,y];break}if(!b)return null;P.x=b[0]*T;P.y=b[1]*T;S.heli={x:P.x,y:P.y,a:0,v:0,vx:0,vy:0,h:40,f:1,t:80,hp:100,fs:1};P.inv[3]={i:'schirm',q:1};paused=false;const A0=RL.unten()+40;heliSprung();const A1=RL.h(P.x/T,P.y/T)+SPR.h;let n=0,sp=0,l=A1;while(SPR.luft>0&&n++<1500){update(1/30);const A=RL.h(P.x/T,P.y/T)+SPR.h;if(SPR.luft>0)sp=Math.max(sp,Math.abs(A-l));l=A}paused=true;return{A0,A1,n,sp,hp:P.hp,dead}});ok('Absprung über den Bergen',j&&Math.abs(j.A0-j.A1)<1&&j.sp<.8&&!j.dead&&j.hp>60,JSON.stringify(j));
+console.log(F?'FEHLER '+F:'ALLES OK');await b.close();s.close();process.exit(F?1:0)})().catch(e=>{console.log('FEHLER',e.message.slice(0,500));process.exit(1)});
