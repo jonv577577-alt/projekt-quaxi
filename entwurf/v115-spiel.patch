@@ -1,3 +1,7 @@
+Binary files n114/restlicht/bilder/frau.bin and n115/restlicht/bilder/frau.bin differ
+Binary files n114/restlicht/bilder/hemd.bin and n115/restlicht/bilder/hemd.bin differ
+Binary files n114/restlicht/bilder/jacke.bin and n115/restlicht/bilder/jacke.bin differ
+Binary files n114/restlicht/bilder/latz.bin and n115/restlicht/bilder/latz.bin differ
 Binary files n114/restlicht/bilder/tier/hund.bin and n115/restlicht/bilder/tier/hund.bin differ
 diff -ruN '--exclude=*.webp' n114/restlicht/index.html n115/restlicht/index.html
 --- n114/restlicht/index.html	2026-12-31 01:29:16.417655550 +0000
@@ -88,13 +92,13 @@ diff -ruN '--exclude=*.webp' n114/restlicht/js/dranbleiben.js n115/restlicht/js/
 + const e0=NET.ende;NET.ende=function(t){if(this.n&&!/Verbindung/.test(t||''))DRANM.weg();return e0.call(this,t)}}
 diff -ruN '--exclude=*.webp' n114/restlicht/js/ego.js n115/restlicht/js/ego.js
 --- n114/restlicht/js/ego.js	2026-12-31 00:15:53.555181462 +0000
-+++ n115/restlicht/js/ego.js	2026-12-31 02:35:45.140955961 +0000
++++ n115/restlicht/js/ego.js	2026-12-31 02:57:58.779195616 +0000
 @@ -5,6 +5,9 @@
    links:[[0,0,0,0,0,0,0],[.18,.07,.05,-.02,.2,-.35,-.5],[.36,-.2,.02,-.14,-.75,.45,.85,1],[.5,-.24,-.05,-.1,-.9,.55,1],[1,0,0,0,0,0,0]],
    rechts:[[0,0,0,0,0,0,0],[.18,-.12,.05,-.03,.15,.45,.75],[.36,-.02,.03,-.16,-.85,-.2,-.55,1],[.5,.05,-.04,-.12,-1,-.35,-.75],[1,0,0,0,0,0,0]]};
  let TRAG=[0,.45,.05,.02,-.03,-.1];const TRAGL={brocken:[0,0,0,0,.02,0],axt:[-.12,.42,-.1,.035,-.05,-.17],hacke:[-.12,.42,-.1,.035,-.05,-.17],machete:[-.08,.45,.05,0,-.08,-.18],keule:[-.08,.45,.05,0,-.08,-.18],blutaxt:[-.08,.45,.05,0,-.08,-.18],tklinge:[-.08,.45,.05,0,-.08,-.18],speer:[-.36,.45,.28,0,-.03,-.09]}; // eigene Haltung für besonders lange Stücke
 +// In Ruhe liegt das Werkzeug tiefer und schräg nach vorn, die Bildmitte bleibt frei; zum Hieb geht es in die Schlagbahn (TRAGL) über
-+const TRAGR={axt:[-.5,.62,.1,.05,-.05,-.17],eaxt:[-.4,.6,.12,.05,-.04,-.13],hacke:[-.5,.62,.1,.05,-.05,-.17],ehacke:[-.62,.5,-.16,.05,-.09,-.13],taxt:[-.4,.6,.12,.05,-.04,-.13],thacke:[-.8,.42,-.26,.07,-.1,-.13],keule:[-.55,.4,-.18,.05,-.09,-.16],machete:[-.5,.4,-.2,.04,-.09,-.16]};
++const TRAGR={fackel:[-.3,.5,-.12,.05,-.09,-.14],axt:[-.5,.62,.1,.05,-.05,-.17],eaxt:[-.4,.6,.12,.05,-.04,-.13],hacke:[-.5,.62,.1,.05,-.05,-.17],ehacke:[-.62,.5,-.16,.05,-.09,-.13],taxt:[-.4,.6,.12,.05,-.04,-.13],thacke:[-.8,.42,-.26,.07,-.1,-.13],keule:[-.55,.4,-.18,.05,-.09,-.16],machete:[-.5,.4,-.2,.04,-.09,-.16]};
 +function ruheLage(id,hz=9,hd=.3){const a=TRAGL[id]||TRAG,b=TRAGR[id];if(!b)return a;const r=hz<hd?clamp(1-hz/.09,0,1):clamp((hz-hd)/.28,0,1),k=r*r*(3-2*r);return a.map((v,i)=>v+(b[i]-v)*k)}
  // Lampen, die gerade aus sind, sollen nichts kosten
  {const C=THREE.ShaderChunk,k='lights_fragment_begin',a='getPointLightInfo( pointLight, geometryPosition, directLight );',i=C[k].indexOf(a),j=C[k].indexOf('RE_Direct( directLight',i),e=C[k].indexOf(';',j)+1;if(i>0&&j>0)C[k]=C[k].slice(0,i)+'if(pointLight.color.r+pointLight.color.g>0.){'+C[k].slice(i,e)+'}'+C[k].slice(e)}
@@ -136,6 +140,68 @@ diff -ruN '--exclude=*.webp' n114/restlicht/js/ego.js n115/restlicht/js/ego.js
    // Freier Schuss, auch wenn niemand im Visier ist
    const a0=act;act=function(){if(EGO.on&&!(P.cd>0||P.roll>0)&&!faehrt()&&!wurfDa()){const w=weapon();if(w.k==='gun'&&P.inv[P.sel]&&P.inv[P.sel].i===w.id&&!laedt(w)&&!w.gr&&!nearestMob(w.rg,1)&&!nearestMob(40)&&harvestTarget()<0){const m={r:0,big:0},e={x:P.x+Math.cos(EGO.yaw)*w.rg,y:P.y+Math.sin(EGO.yaw)*w.rg,z:S.fz,hp:1,max:1,m},n1=nearestMob;nearestMob=()=>e;try{a0()}finally{nearestMob=n1}return}}a0()};
    update=function(dt){if(!EGO.on)return u0(dt);const x=EGO.sx,y=EGO.sy,c=Math.cos(EGO.yaw),s=Math.sin(EGO.yaw);if(!dead)EGO.schwung(dt,-c*y-s*x,-s*y+c*x);P.ang=EGO.yaw;const dir=Math.abs(c)>.7?(c>0?2:3):s>0?0:1;if(!faehrt())P.dir=dir;if(build&&IN.act&&(EGO.bt=(EGO.bt||0)-dt)<=0&&!paused){EGO.bt=.16;const f=EGO.zielRoh().map(Math.floor)+'';if(EGO.bf!==f){EGO.setz();EGO.bf=f}}else if(!IN.act){EGO.bf=null;EGO.bt=0}u0(dt);if(!faehrt()){P.ang=EGO.yaw;P.dir=dir}else if((EGO.sx||EGO.sy)&&!fliegt()){/* Blick folgt dem Wagen sanft */let d=((S.auto.a-EGO.yaw+Math.PI*3)%TAU)-Math.PI;if(!EGO.bl)EGO.yaw+=d*Math.min(1,dt*1.6)}};
+diff -ruN '--exclude=*.webp' n114/restlicht/js/fackel.js n115/restlicht/js/fackel.js
+--- n114/restlicht/js/fackel.js	2026-12-31 00:15:53.557493441 +0000
++++ n115/restlicht/js/fackel.js	2026-12-31 02:57:58.778357743 +0000
+@@ -8,6 +8,6 @@
+ {const u0=update;update=function(dt){u0(dt);if(P===S.p)FAK.takt(dt)}}
+ // Flamme sitzt am Kopf der Fackel und folgt der Hand
+ {const g0=EGO.geist;EGO.geist=function(...a){const r=g0.apply(this,a);if(!FAK.an())return r;const h=this.ha,U=h&&h.userData,q=FAK.ort;
+-    if(U&&U.it==='fackel'&&h.visible){const v=FAK.v||(FAK.v=new THREE.Vector3());h.updateMatrixWorld();v.set(0,.47,0).applyMatrix4(U.W).applyMatrix4(h.matrixWorld);const s=h.scale.x;
++    if(U&&U.it==='fackel'&&h.visible){const v=FAK.v||(FAK.v=new THREE.Vector3());h.updateMatrixWorld();v.set(0,.47,0);if(U.gm)v.applyMatrix4(U.gm[1])/* Größe und Sitz in der Faust */;v.applyMatrix4(U.W).applyMatrix4(h.matrixWorld);const s=h.scale.x;
+       this.flamme(v.x,v.y-.02*s,v.z,.23*s,5);this.flamme(v.x+.012*s,v.y-.02*s,v.z,.17*s,9);q.x=v.x+Math.cos(this.yaw)*.3;q.y=v.y+.2;q.z=v.z+Math.sin(this.yaw)*.3}
+     else{q.x=P.x/T+Math.cos(this.yaw)*.5;q.y=this.k.position.y;q.z=P.y/T+Math.sin(this.yaw)*.5}return r}}
+diff -ruN '--exclude=*.webp' n114/restlicht/js/figuren.js n115/restlicht/js/figuren.js
+--- n114/restlicht/js/figuren.js	2026-12-31 00:42:22.870987764 +0000
++++ n115/restlicht/js/figuren.js	2026-12-31 03:04:37.015134604 +0000
+@@ -4,12 +4,14 @@
+ const FELTERN=[-1,0,1,2,3,2,5,6,2,8,9,0,11,12,0,14,15];
+ const LEUTE3={sets:{},n:0,da:false,fehl:0,
+   laden(){if(this.los)return this.los;const hol=async n=>{const V='?v='+(document.documentElement.dataset.v||''),b=await(await fetch('bilder/'+n+'.bin'+V)).arrayBuffer(),l=new DataView(b).getUint32(0,true),k=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,l)));let o=4+l;const N=k.n,nim=(T,c)=>{const a=new T(b,o,c);o+=a.byteLength;return a};
+-      const p=nim(Int16Array,N*4),P3=new Float32Array(N*3);for(let i=0;i<N;i++)for(let a=0;a<3;a++)P3[i*3+a]=p[i*4+a]/32767*k.s[a];const no=nim(Int8Array,N*4),uv=nim(Uint16Array,N*2),j=nim(Uint8Array,N*4),w=nim(Uint8Array,N*4),z=nim(Uint8Array,N);o=o+3&~3;const ix=nim(Uint16Array,k.i);
++      const p=nim(Int16Array,N*4),P3=new Float32Array(N*3);for(let i=0;i<N;i++)for(let a=0;a<3;a++)P3[i*3+a]=p[i*4+a]/32767*k.s[a];const no=nim(Int8Array,N*4),uv=nim(Uint16Array,N*2),j=nim(Uint8Array,N*4),w=nim(Uint8Array,N*4),z=nim(Uint8Array,N);o=o+3&~3;const ix=nim(Uint16Array,k.i);o=o+3&~3;const fi=nim(Uint16Array,k.f||0);o=o+3&~3;const fp=nim(Int16Array,(k.f||0)*4),fn=nim(Int8Array,(k.f||0)*4);
+       const A={position:new THREE.BufferAttribute(P3,3),normal:new THREE.BufferAttribute(no,4,true),uv:new THREE.BufferAttribute(uv,2,true),skinIndex:new THREE.BufferAttribute(j,4),skinWeight:new THREE.BufferAttribute(w,4,true),zo:new THREE.BufferAttribute(z,1)};
+-      const t=await fotoBild('bilder/'+n+'.webp'+V);t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;this.sets[n]={A,ix,k,t,g:new Map(),inv:k.g.map(q=>new THREE.Matrix4().makeTranslation(-q[0],-q[1],-q[2]))};this.n++};
++      // Zweite Handhaltung: die Faust, die etwas festhält. Alles andere teilt sie sich mit der lockeren Hand
++      let F=null;if(k.f){const P4=P3.slice(),N4=no.slice();for(let i=0;i<k.f;i++){const v=fi[i];for(let a=0;a<3;a++){P4[v*3+a]=fp[i*4+a]/32767*k.s[a];N4[v*4+a]=fn[i*4+a]}}F={position:new THREE.BufferAttribute(P4,3),normal:new THREE.BufferAttribute(N4,4,true)}}
++      const t=await fotoBild('bilder/'+n+'.webp'+V);t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;this.sets[n]={A,F,ix,k,t,g:new Map(),inv:k.g.map(q=>new THREE.Matrix4().makeTranslation(-q[0],-q[1],-q[2]))};this.n++};
+     return this.los=Promise.all(['jacke','hemd','latz','frau'].map(hol)).then(()=>{this.da=true}).catch(e=>{this.fehl=1})},
+   // Aus einem Satz die passenden Teile zusammenstellen; alle Fassungen teilen sich dieselben Punkte
+-  geo(set,teile,fern){const s=this.sets[set],K=teile.join()+(fern?'f':'');let g=s.g.get(K);if(g)return g;const Q=teile.map(t=>s.k.t[t]).filter(q=>q).map(q=>fern?[q[2],q[3]]:[q[0],q[1]]),I0=new Uint32Array(Q.reduce((n,q)=>n+q[1],0));let o=0;for(const[a,n]of Q){I0.set(s.ix.subarray(a,a+n),o);o+=n}g=new THREE.BufferGeometry();for(const a in s.A)g.setAttribute(a,s.A[a]);g.setIndex(new THREE.BufferAttribute(I0,1));s.g.set(K,g);return g}};
++  geo(set,teile,fern,faust){const s=this.sets[set],K=teile.join()+(fern?'f':'')+(faust&&s.F?'g':'');let g=s.g.get(K);if(g)return g;const Q=teile.map(t=>s.k.t[t]).filter(q=>q).map(q=>fern?[q[2],q[3]]:[q[0],q[1]]),I0=new Uint32Array(Q.reduce((n,q)=>n+q[1],0));let o=0;for(const[a,n]of Q){I0.set(s.ix.subarray(a,a+n),o);o+=n}g=new THREE.BufferGeometry();for(const a in s.A)g.setAttribute(a,faust&&s.F&&s.F[a]||s.A[a]);g.setIndex(new THREE.BufferAttribute(I0,1));s.g.set(K,g);return g}};
+ // Bild laden, das notfalls erst später kommt
+ function fotoBild(u,o={}){return new Promise((ok,nein)=>{const i=new Image();i.decoding='async';i.onload=()=>{const t=new THREE.Texture(i);t.colorSpace=o.roh?'':THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=o.an||4;t.needsUpdate=true;ok(t)};i.onerror=()=>nein(new Error('Bild fehlt: '+u));i.src=u})}
+ // ---------- Aussehen ----------
+@@ -58,7 +60,9 @@
+     this.dr(0,ne*.34+geh*.05,c*.1,s*.03+(z?Math.sin(sd*3)*.04:0));this.dr(1,ne*.33+at*.012,-c*.06,-s*.03);this.dr(2,ne*.33-at*.02+geh*.02,-c*.13,-s*.02+(z?Math.sin(sd*5)*.07:0));this.dr(3,(o.kn||0)*.4-ne*.3,c*.04,(o.kr||0)*.4);this.dr(4,(o.kn||0)*.6-ne*.35,(o.kd||0)+c*.05,(o.kr||0)*.6);
+     // Beine: Schwung, Knie beugt beim Vorziehen, Fuß rollt ab
+     const hk=z&&geh?.18*(Math.sin(sd*7)>0?1:-1):0;for(const[i,v]of[[11,1],[14,-1]]){const S1=s*v,C1=c*v,sch=Math.max(0,-C1);const hu=-S1*(.56-Math.abs(hk)*.4)-d*.95-ne*.34-geh*.05,kn=geh?.08+Math.max(0,-C1*.55+S1*.12+.18)*1.15*(1-(hk*v>0?.6:0)):.05;this.dr(i,hu,0,v*(-.012+d*.05));this.dr(i+1,kn+d*1.55);this.dr(i+2,-(d*.55)+(geh?S1*.22-kn*.25+.06:-.02),v*.12)}
+-    const arm=(i,v,w)=>{const r=w??-s*v*.6+ne*.3-.05;const hoch=r<-1;this.dr(i,r,hoch?v*-.12:0,v*(.05+(hoch?-.06:0)+(o.lz||0)));this.dr(i+1,hoch?-.22:-.24-geh*.4-Math.max(0,-r)*.25,0,0);this.dr(i+2,z?.35:.05,0,0)};arm(5,1,la);arm(8,-1,ra);
++    const arm=(i,v,w,eb)=>{const r=w??-s*v*.6+ne*.3-.05;const hoch=r<-1;this.dr(i,r,hoch?v*-.12:0,v*(.05+(hoch?-.06:0)+(o.lz||0)));this.dr(i+1,eb??(hoch?-.22:-.24-geh*.4-Math.max(0,-r)*.25),0,0);this.dr(i+2,z?.35:.05,0,0)};arm(5,1,la,o.el);arm(8,-1,ra,o.er);
++    // Gewehr gesenkt: der Lauf zeigt schräg nach unten links, beide Hände bleiben daran
++    if(o.ziel===4){const w=F3.m.makeRotationFromEuler(F3.e.set(.62+at*.02,.62,0)),h=o.hz||0;(this.G4||(this.G4=new THREE.Matrix4())).copy(w).setPosition(-.135,-.075-h*.5+s*.008,.235);const g=this.g4||(this.g4=new THREE.Vector3());g.set(.075,-.035,.215).applyMatrix4(this.G4);this.greif(8,-.145,-.095-h*.5+s*.008,.195,[-.8,-.5,-.6]);this.greif(5,g.x,g.y,g.z,[.9,-.6,-.2]);this.R[10].identity();this.dr(7,0,-1.1,0);this.kette();return}
+     if(o.ziel===3){/* Bogen: links vorn der Griff, rechts die Sehne */const h=o.hz||0;this.greif(8,-.07,.17-h,.27,[-.9,-.6,-.2]);this.greif(5,-.03,.165-h,.57,[.8,-1,0]);this.R[10].identity();this.R[7].identity()}else if(o.ziel){const b=o.ziel===2?0:1,h=o.hz||0;this.greif(8,-.10,.18-h,.30,[-.7,-1,-.1]);this.greif(5,b?.02:-.07,b?.16-h:.15-h,b?.52:.33,[.8,-1,0]);this.R[10].identity();this.R[7].identity()}
+     this.kette()}
+ }
+@@ -69,11 +73,15 @@
+ EGO.leer=function(st){l0.call(this,st);if(!st)for(const p of this.l3.values())p.n=0};
+ EGO.fertig=function(st){f0.call(this,st);if(!st)for(const[k,p]of this.l3){for(let i=p.n;i<p.L.length;i++)p.L[i].m.visible=false;if(p.n)p.t=REN.t;else if(this.l3.size>40&&REN.t-(p.t||0)>30){for(const q of p.L){this.sz.remove(q.m);q.sk.dispose()}this.l3.delete(k)}}};
+ EGO.mensch3=function(k,n){const A=aussehen(k,n),kk=k+A.K;let p=this.l3.get(kk);if(!p){A.kk=kk;p={L:[],n:0,A,T:f3Teile(A.p,A.set),s:leutStoff(A)};p.g=[LEUTE3.geo(A.set,p.T,0),LEUTE3.geo(A.set,p.T,1)];this.l3.set(kk,p)}let q=p.L[p.n];if(!q){q=new Mensch3(A.set,p.T,p.s);p.L.push(q);this.sz.add(q.m)}p.n++;q.m.visible=true;q.p=p;return q};
+-EGO.mensch=function(k,x,y,z,ga,o){if(!LEUTE3.da||RIESEN[k])return m0.call(this,k,x,y,z,ga,o);const n=o.nr??this.l3Nr(o.e),q=this.mensch3(k,n),s=(o.s||1)*(.97+(n%7)*.01),d=hyp(x-P.x/T,z-P.y/T);q.m.geometry=q.p.g[d>(REN.spar?6:10)?1:0];q.m.castShadow=d<14;q.wu=q.wu||new THREE.Matrix4();F3.e.set(0,ga,0);F3.q.setFromEuler(F3.e);q.wu.compose(F3.w.set(x,y,z),F3.q,F3.v.set(s,s,s));if(o.tot)q.wu.multiply(F3.m.makeRotationX(-o.tot));o.z=q.p.A.p.z;if(o.ziel===1&&(o.wf==='pistole'||o.wf==='revolver'))o.ziel=2;else if(o.ziel===1&&o.wf==='bogen')o.ziel=3;q.stell(o,REN.t,n);q.fertig();q.ti.set(...(o.c||[1,1,1]));
+-  if(o.wf){const G=geraet(o.wf);if(G){const M=this.M5||(this.M5=new THREE.Matrix4());if(o.ziel)M.makeTranslation(o.ziel===3?-.045:-.09,.20-(o.hz||0),o.ziel===3?.585:.34).multiply(F3.m.makeRotationY(Math.PI));else{M.makeRotationFromEuler(F3.e.set(I[o.wf]?.k==='gun'?.9:1.75,Math.PI,0));M.setPosition(-.01,-.09,.03);M.premultiply(F3.m.makeTranslation(0,0,0))}M.premultiply(q.W[o.ziel?2:10]);this.rein(this.topf('hw'+o.wf,G.g,G.s,{max:8}),M,o.c)}}}}
++EGO.mensch=function(k,x,y,z,ga,o){if(!LEUTE3.da||RIESEN[k])return m0.call(this,k,x,y,z,ga,o);const n=o.nr??this.l3Nr(o.e),q=this.mensch3(k,n),s=(o.s||1)*(.97+(n%7)*.01),d=hyp(x-P.x/T,z-P.y/T);q.m.geometry=d>(REN.spar?6:10)?q.p.g[1]:o.wf&&q.p.T?q.p.gf||(q.p.gf=LEUTE3.geo(q.set,q.p.T,0,1)):q.p.g[0];q.m.castShadow=d<14;q.wu=q.wu||new THREE.Matrix4();F3.e.set(0,ga,0);F3.q.setFromEuler(F3.e);q.wu.compose(F3.w.set(x,y,z),F3.q,F3.v.set(s,s,s));if(o.tot)q.wu.multiply(F3.m.makeRotationX(-o.tot));o.z=q.p.A.p.z;if(o.ziel===1&&(o.wf==='pistole'||o.wf==='revolver'))o.ziel=2;else if(o.ziel===1&&o.wf==='bogen')o.ziel=3;this.trage(o);q.stell(o,REN.t,n);q.fertig();q.ti.set(...(o.c||[1,1,1]));
++  if(o.wf){const G=geraet(o.wf);if(G){const M=this.M5||(this.M5=new THREE.Matrix4());if(o.ziel===4)M.copy(q.G4).multiply(F3.m.makeRotationY(Math.PI));else if(o.ziel)M.makeTranslation(o.ziel===3?-.045:-.09,.20-(o.hz||0),o.ziel===3?.585:.34).multiply(F3.m.makeRotationY(Math.PI));else{M.makeRotationFromEuler(F3.e.set(I[o.wf]?.k==='gun'?.9:-1.39,Math.PI,0));M.setPosition(.03,-.088,.004)}M.premultiply(q.W[o.ziel?2:10]);this.rein(this.topf('hw'+o.wf,G.g,G.s,{max:8}),M,o.c)}}}}
++// Wer nicht zielt, trägt sein Zeug auch so: Gewehr gesenkt vor dem Körper, Werkzeug am leicht gebeugten Arm. Im Nahkampf Arme hoch, nie wie ein Gewehr an der Schulter
++const KURZW=new Set(['pistole','revolver','mp']);
++EGO.trage=function(o){if(!o.wf||o.tot||o.liegt)return;const gun=I[o.wf]?.k==='gun';if(!gun){if(o.ziel){o.ziel=0;const q=o.e&&o.e.sw>0?Math.min(1,(.3-o.e.sw)/.3):-1;if(q>=0){o.ra=-2.5+q*1.9;o.er=-1.1+q*.9}else{o.ra=-.62;o.er=-1.55}o.la=-.7;o.el=-1.45;o.neig=(o.neig||0)+.1}else if(o.ra==null)o.er=-.55-(o.geh||0)*.35;return}
++  if(!o.ziel&&o.ra==null&&!KURZW.has(o.wf)&&o.wf!=='bogen')o.ziel=4};
+ // Besiegte fallen mit demselben Körper; er sinkt am Ende ein
+ EGO.tot3=function(d,q,y){if(!LEUTE3.da||RIESEN[d.k])return false;const n=this.l3Nr(d),v=n%2?1:-1;this.mensch(d.k,d.x/T,y+.13*q,d.y/T,this.fallR(d),{nr:n,tot:q*1.5,an:.7,geh:0,la:-.35*q-.9*(1-q)*q*2,ra:.25*q-.7*(1-q)*q*2,lz:.55*q,kd:.5*v*q,duck:.12*q});return true};
+ // Eigene Figur für das Inventar
+-function figur3(){if(!LEUTE3.da)return null;const k=figur(),A=aussehen(k,0),T3=f3Teile(A.p,A.set),q=new Mensch3(A.set,T3,leutStoff(A));q.wu=new THREE.Matrix4();const e=P.inv[P.sel],W=e&&geraet(e.i),gun=W&&I[e.i].k==='gun';q.stell({z:0,an:0,geh:0,ziel:gun?2:0,hz:gun?.22:0,ra:W&&!gun?-.55:undefined},2.2,0);q.fertig();const G=new THREE.Group();G.add(q.m);if(W){const w=new THREE.Mesh(W.g,W.s),M=new THREE.Matrix4();if(gun)M.makeTranslation(-.09,-.02,.34).multiply(new THREE.Matrix4().makeRotationY(Math.PI));else{M.makeRotationFromEuler(new THREE.Euler(1.75,Math.PI,0,'YXZ'));M.setPosition(-.01,-.09,.03)}w.matrixAutoUpdate=false;w.matrix.multiplyMatrices(q.W[gun?2:10],M);G.add(w)}q.m.receiveShadow=false;G.userData.q=q;return G}
++function figur3(){if(!LEUTE3.da)return null;const k=figur(),A=aussehen(k,0),T3=f3Teile(A.p,A.set),q=new Mensch3(A.set,T3,leutStoff(A));q.wu=new THREE.Matrix4();const e=P.inv[P.sel],W=e&&geraet(e.i),gun=W&&I[e.i].k==='gun';if(W)q.m.geometry=LEUTE3.geo(A.set,T3,0,1);q.stell({z:0,an:0,geh:0,ziel:gun?2:0,hz:gun?.22:0,ra:W&&!gun?-.55:undefined},2.2,0);q.fertig();const G=new THREE.Group();G.add(q.m);if(W){const w=new THREE.Mesh(W.g,W.s),M=new THREE.Matrix4();if(gun)M.makeTranslation(-.09,-.02,.34).multiply(new THREE.Matrix4().makeRotationY(Math.PI));else{M.makeRotationFromEuler(new THREE.Euler(1.75,Math.PI,0,'YXZ'));M.setPosition(-.01,-.09,.03)}w.matrixAutoUpdate=false;w.matrix.multiplyMatrices(q.W[gun?2:10],M);G.add(w)}q.m.receiveShadow=false;G.userData.q=q;return G}
+ // Erst laden, wenn die 3D-Ansicht steht; bis dahin gelten die alten Körper
+ if(dreiDa())LEUTE3.laden();
 diff -ruN '--exclude=*.webp' n114/restlicht/js/freunde.js n115/restlicht/js/freunde.js
 --- n114/restlicht/js/freunde.js	2026-12-31 00:15:53.558013808 +0000
 +++ n115/restlicht/js/freunde.js	2026-12-31 02:17:57.300926913 +0000
