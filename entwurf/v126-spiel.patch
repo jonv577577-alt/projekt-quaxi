@@ -358,7 +358,16 @@ diff -ruN '--exclude=*.webp' n124/restlicht/js/kartenbild.js n126/restlicht/js/k
   // Übersicht: Mittel über F × F Felder, Straßen und Mauern bleiben sichtbar
 diff -ruN '--exclude=*.webp' n124/restlicht/js/kerben.js n126/restlicht/js/kerben.js
 --- n124/restlicht/js/kerben.js	2026-12-31 16:25:50.143464670 +0000
-+++ n126/restlicht/js/kerben.js	2026-12-31 18:23:31.202028756 +0000
++++ n126/restlicht/js/kerben.js	2026-12-31 19:04:45.777411287 +0000
+@@ -3,7 +3,7 @@
+ 'use strict';
+ const KERB={L:new Map(),MAX:12,
+   // Lage des Modells in der Welt, genau so, wie es auch gemalt wird
+-  lage(i,o){if(!EGO.dreh)return null;const x=i%Z.w,y=i/Z.w|0,v=dingV(o,x,y),t=EGO.teile(o.id,v,0);if(!t)return null;const g=o.big?FAEL.stamm(t):t[0];if(!g)return null;const gg=this.mitIndex(g.g);const px=x+.5+(hash(x,y,7)*5-2)/16,pz=y+.5,s=(.86+hash(x,y,33)*.34)*ernteGr(o,Z.hp[i]),y0=S.fz*EH+(!S.fz&&!Z.lvl?EGO.bh(px,pz):0);
++  lage(i,o){if(!EGO.dreh)return null;const x=i%Z.w,y=i/Z.w|0,v=dingV(o,x,y);/* auch wenn dieses Bild schon viel gebaut hat: ein Schlag braucht das Modell sofort */const bz=EGO.bauZ;EGO.bauZ=0;let t;try{t=EGO.teile(o.id,v,0)}finally{EGO.bauZ=bz}if(!t)return null;const g=o.big?FAEL.stamm(t):t[0];if(!g)return null;const gg=this.mitIndex(g.g);const px=x+.5+(hash(x,y,7)*5-2)/16,pz=y+.5,s=(.86+hash(x,y,33)*.34)*ernteGr(o,Z.hp[i]),y0=S.fz*EH+(!S.fz&&!Z.lvl?EGO.bh(px,pz):0);
+     return{g:gg,M:new THREE.Matrix4().copy(EGO.dreh(-hash(x,y,31)*TAU,px,y0,pz,s)),s,px,pz,y0}},
+   mitIndex(g){if(g.index)return g;if(!g.kix){const n=g.attributes.position.count,a=new Uint32Array(n);for(let k=0;k<n;k++)a[k]=k;g.kix={attributes:g.attributes,index:{array:a}}}return g.kix},
+   // Schnitt eines beliebigen Strahls mit den Dreiecken, Abstand oder 1e9
 @@ -15,7 +15,7 @@
    nah(E,A,B,lauf){const a=E.g.attributes.position.array,ix=E.g.index.array,V=new THREE.Vector3(),D=EGO.k.getWorldDirection(new THREE.Vector3()),L=[];const st=Math.max(1,ix.length/3/900|0)*3;for(let q=0;q<ix.length;q+=st){const i=ix[q]*3,j=ix[q+1]*3,k=ix[q+2]*3;V.set((a[i]+a[j]+a[k])/3,(a[i+1]+a[j+1]+a[k+1])/3,(a[i+2]+a[j+2]+a[k+2])/3).applyMatrix4(E.M);if(V.y<E.y0||V.y>E.y0+2)continue;const d=V.distanceTo(A);if(d>3.6)continue;L.push([V.clone().sub(A).normalize().dot(D),V.clone()])}
      L.sort((x,y)=>y[0]-x[0]);for(let q=0;q<Math.min(8,L.length);q++){B.copy(L[q][1]).sub(A).normalize();const p=lauf();if(p)return p}return null},
@@ -486,7 +495,7 @@ diff -ruN '--exclude=*.webp' n124/restlicht/js/nachbar.js n126/restlicht/js/nach
   const g0=ghost;ghost=function(){const r=g0.apply(this,arguments);if(r&&r.ok&&build&&build.id==='x'&&r.dk&&!S.in&&!S.wo&&(S.fz||0)<2&&NBH.fremd(r.i)){r.ok=false;r.why='Das gehört dir nicht'}return r}}
 diff -ruN '--exclude=*.webp' n124/restlicht/js/relief.js n126/restlicht/js/relief.js
 --- n124/restlicht/js/relief.js	1970-01-01 00:00:00.000000000 +0000
-+++ n126/restlicht/js/relief.js	2026-12-31 18:23:31.203169862 +0000
++++ n126/restlicht/js/relief.js	2026-12-31 18:53:39.408220162 +0000
 @@ -0,0 +1,111 @@
 +// Restlicht: Hügel, Täler und Berge. Die Regeln der Welt rechnen weiter auf der Karte, die Höhe kommt im Bild dazu:
 +// Alles, was gezeichnet wird, hebt sich um die Geländehöhe an seiner Stelle, abzüglich der Höhe unter den eigenen Füßen.
@@ -534,13 +543,13 @@ diff -ruN '--exclude=*.webp' n124/restlicht/js/relief.js n126/restlicht/js/relie
 +  if(this.ft)this.ft.dispose();const f=this.ft=new THREE.DataTexture(FB,n,n);f.colorSpace=THREE.SRGBColorSpace;f.minFilter=THREE.LinearMipmapLinearFilter;f.magFilter=THREE.LinearFilter;f.generateMipmaps=true;f.anisotropy=4;f.needsUpdate=true;if(this.fm)this.fm.material.uniforms.m.value=f},
 + // Die ganze Insel bis zum Horizont, in einem einzigen Zeichenaufruf: ein Fächer rund um die Kamera, dessen Punkte der Geländehöhe folgen
 + fernBau(){const RI=64,SE=240,p=[],ix=[];for(let j=0;j<=RI;j++){const r=146*Math.pow(19,j/RI);for(let i=0;i<=SE;i++){const a=i/SE*TAU;p.push(Math.cos(a)*r,0,Math.sin(a)*r)}}for(let j=0;j<RI;j++)for(let i=0;i<SE;i++){const a=j*(SE+1)+i,b=a+SE+1;ix.push(a,a+1,b,a+1,b+1,b)}
-+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(ix);const L=WSI.licht,m=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{m:{value:this.ft},lh:L.h,lb:L.b,ls:L.s,lr:EGO.him.uniforms.s,f0:L.n,f1:L.f,fc:L.c,hc:{value:new THREE.Color()}},
++  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(ix);const L=WSI.licht,m=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{m:{value:this.ft},lh:L.h,lb:L.b,ls:L.s,lr:EGO.him.uniforms.s,f0:L.n,f1:L.f,fc:L.c,hc:{value:new THREE.Color()},oz:EGO.was.uniforms.o,wl:EGO.was.uniforms.l},
 +   vertexShader:RL.kopf+`uniform sampler2D m;varying vec3 vw;varying float vf;
 +void main(){vec2 q=position.xz+rlK.xy;float r=length(position.xz),w=max(texture2D(m,q*rlP.x).a*1.31-.31,0.);vec3 p=vec3(q.x,rlH(q)-rlP.z-.5*(1.-smoothstep(150.,190.,r))-.25+w*7.*smoothstep(150.,240.,r),q.y);vw=p;vec4 e=viewMatrix*vec4(p,1.);vf=-e.z;gl_Position=projectionMatrix*e;}`,
-+   fragmentShader:RL.kopf+`uniform sampler2D m;uniform vec3 lh,lb,ls,lr,fc,hc;uniform float f0,f1;varying vec3 vw;varying float vf;
++   fragmentShader:RL.kopf+`uniform sampler2D m;uniform vec3 lh,lb,ls,lr,fc,hc,oz;uniform float f0,f1,wl;varying vec3 vw;varying float vf;
 +float H2(vec2 p){return fract(sin(dot(floor(p),vec2(12.9898,78.233)))*43758.5453);}float N2(vec2 p){vec2 f=fract(p);f=f*f*(3.-2.*f);return mix(mix(H2(p),H2(p+vec2(1.,0.)),f.x),mix(H2(p+vec2(0.,1.)),H2(p+vec2(1.,1.)),f.x),f.y);}
 +void main(){vec2 u=vw.xz*rlP.x;vec4 t=texture2D(m,u);float w=max(t.a*1.31-.31,0.);vec3 V=normalize(cameraPosition-vw);vec3 c;
-+if(t.a<.1){/* See und Meer: Himmel spiegelt sich, je flacher der Blick, desto heller */float f=pow(1.-max(V.y,0.),4.);float we=H2(vw.xz/vec2(9.,4.))*.03;vec3 R=reflect(-V,normalize(vec3(we,1.,we)));float gl=pow(max(dot(R,lr),0.),180.);c=mix(t.rgb*(lh*.55+ls*.22),hc*vec3(.62,.74,.84),clamp(.06+f*.62,0.,.68))+ls*gl*.5;}
++if(t.a<.1){/* See und Meer: Himmel spiegelt sich, je flacher der Blick, desto heller */float f=pow(1.-max(V.y,0.),4.);float we=H2(vw.xz/vec2(9.,4.))*.03;vec3 R=reflect(-V,normalize(vec3(we,1.,we)));float gl=pow(max(dot(R,lr),0.),180.);/* am Rand der nahen Welt genau wie das Wasser dort */float na=1.-smoothstep(150.,620.,vf);c=mix(mix(t.rgb*(lh*.55+ls*.22),vec3(.035,.17,.2)*wl*vec3(.62,.74,.82),na),mix(hc,oz,mix(.12,.75,na))*vec3(.62,.74,.83),clamp(.06+f*mix(.62,.9,na),0.,.7))+ls*gl*.5;}
 +else{float e=4.;vec2 g=vec2(rlH(vw.xz+vec2(e,0.))-rlH(vw.xz-vec2(e,0.)),rlH(vw.xz+vec2(0.,e))-rlH(vw.xz-vec2(0.,e)))/(2.*e);float k=mix(.86,1.14,N2(vw.xz/3.7));g+=(vec2(N2(vw.xz/4.3),N2(vw.zx/4.9+7.))-.5)*w*1.5*(1.-smoothstep(200.,900.,vf));vec3 n=normalize(vec3(-g.x*1.7,1.,-g.y*1.7));float d=max(dot(n,lr),0.);vec3 b=t.rgb;/* Schnee blendet aus der Ferne nicht */b*=mix(1.,.88,smoothstep(.45,.8,min(b.r,b.b)));/* einzelne Kronen */float kr=smoothstep(.25,.8,N2(vw.xz/2.6)*.65+N2(vw.zx/6.1+3.)*.35)*w;b*=1.-.42*kr*(1.-smoothstep(260.,1100.,vf));float st=smoothstep(.42,.75,length(g))*(1.-w);b=mix(b,vec3(.20,.19,.17),st*.8);c=b*(mix(lb,lh,.5+.5*n.y)*1.05+ls*d*1.15+hc*.07)*mix(1.,k,.6);}
 +gl_FragColor=vec4(c,1.);
 +#include <tonemapping_fragment>
@@ -576,7 +585,7 @@ diff -ruN '--exclude=*.webp' n124/restlicht/js/relief.js n126/restlicht/js/relie
 + rq=instanceMatrix*rq;
 +#endif
 + vec2 rp=(modelMatrix*rq).xz;vec2 rg=vec2(rlH(rp+vec2(2.,0.))-rlH(rp-vec2(2.,0.)),rlH(rp+vec2(0.,2.))-rlH(rp-vec2(0.,2.)))*.25;transformedNormal-=(viewMatrix*vec4(rg.x,0.,rg.y,0.)).xyz*dot(transformedNormal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz);}}`;
-+ K.common=K.common; K.defaultnormal_vertex=K.defaultnormal_vertex.replace('transformed_rl()','position');
++ K.defaultnormal_vertex=K.defaultnormal_vertex.replace('transformed_rl()','position');
 + K.project_vertex=K.project_vertex.replace('mvPosition = modelViewMatrix * mvPosition;',`if(rlP.y>.5&&rlM<1.5){${orig} bool ei=rlM>.5||dot(rlO.xz,rlO.xz)<.01;vec2 rp=(modelMatrix*mvPosition).xz;rlDy=rlH(rp)-rlP.z;
 +#ifndef USE_INSTANCING
 + if(!ei)rlDy*=smoothstep(.9,2.2,distance(rlO.xz,rlK.xy));
@@ -668,7 +677,7 @@ diff -ruN '--exclude=*.webp' n124/restlicht/js/ui.js n126/restlicht/js/ui.js
  const UI={dirty:1,bars:1,p:null,arg:null,sel:null,
 diff -ruN '--exclude=*.webp' n124/restlicht/js/weitsicht.js n126/restlicht/js/weitsicht.js
 --- n124/restlicht/js/weitsicht.js	2026-12-31 16:25:50.143777283 +0000
-+++ n126/restlicht/js/weitsicht.js	2026-12-31 17:08:25.785161887 +0000
++++ n126/restlicht/js/weitsicht.js	2026-12-31 18:57:43.630841977 +0000
 @@ -17,8 +17,8 @@
    rt.scissorTest=false;rt.viewport.set(0,0,N*G0,N*G0);this.M=M;return rt},
   nr:null,feld(id,w){if(!this.nr){this.nr=new Map();this.L.forEach(([a],i)=>{if(!this.nr.has(a))this.nr.set(a,[]);this.nr.get(a).push(i)})}const l=this.nr.get(/^(titanerz|schwefel)$/.test(id)?'ore':/^(obsid|meteor)$/.test(id)?'rock':id);return l?l[w%l.length]:-1},
@@ -680,11 +689,14 @@ diff -ruN '--exclude=*.webp' n124/restlicht/js/weitsicht.js n126/restlicht/js/we
    fragmentShader:`uniform sampler2D m;uniform vec3 lh,lb,ls,lr,fc;uniform float f0,f1;varying vec2 vu;varying vec3 vt;varying float vf,vh;
  void main(){vec4 t=texture2D(m,vu);float fo=smoothstep(f0,f1,vf);/* ganz im Nebel löst sich das Laub auf, statt grau vor dem Himmel zu stehen */if(t.a<mix(.3,1.01,smoothstep(.9,1.,fo)))discard;vec3 c=t.rgb/max(t.a,.3)*vt;c*=mix(lb,lh,.3+.6*vh)+ls*(.2+.28*vh);c=mix(c,fc,fo);gl_FragColor=vec4(c,1.);
  #include <tonemapping_fragment>
-@@ -44,7 +44,7 @@
+@@ -43,8 +43,9 @@
+   const zs=[z,...(S.ups||[]).filter(u=>u&&u.o&&u.w===z.w)];
    for(let y=0;y<h;y++){if(y%10===9)yield;for(let x=0;x<w;x++){const i=(y0+y)*z.w+x0+x;if(z.g[i]!==G.WATER)land=1;const k=z.o[i];if(!k)continue;const o=O[k];if(!o)continue;if(WSI.sicht(o)){L.push([x0+x,y0+y,o.id]);sum+=i%9973+k}}}
    zs.forEach((a,f)=>{for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y0+y)*z.w+x0+x,k=a.o[i];if(!k)continue;const o=O[k];if(!o||!o.wall||/^h(wall|hart|kohle|erz|gold)$/.test(o.id))continue;sum+=(i%9973+k)*(f+2);const q=wd(a,i-1)||wd(a,i+1),s=wd(a,i-z.w)||wd(a,i+z.w),d=o.st||WANDT[o.id]?.34:1,l=H.get(o.id)||H.set(o.id,[]).get(o.id),X=x0+x+.5,Y=y0+y+.5;if(d===1||!q&&!s)l.push([X,Y,1.004,1.004,f]);else{if(q)l.push([X,Y,1.004,d,f]);if(s)l.push([X,Y,d,1.004,f])}}});g.userData.sum=sum;yield;
-   if(land){const c=cv(n,n),im=c.x.createImageData(n,n),d=im.data;for(let Y=0;Y<n;Y++){if(Y%12===11)yield;for(let X=0;X<n;X++){const x=x0+(X/Q|0),y=y0+(Y/Q|0),Xw=x0*Q+X,Yw=y0*Q+Y,k=(Y*n+X)*4;let gi=G.WATER;if(x<z.w&&y<z.h){const m=z.g[y*z.w+x];if(m===G.WATER)gi=m;else{const u=clamp(x+(hash(Xw,Yw,3)*2.2-1.1|0),0,z.w-1),v=clamp(y+(hash(Xw,Yw,4)*2.2-1.1|0),0,z.h-1);gi=z.g[v*z.w+u];if(gi===G.WATER)gi=m}}const nw=gi===G.WATER,q=nw?[96,92,70]:GR[gi][2],r0=nw?1:.84+hash(Xw,Yw,7)*.13+hash(Xw>>4,Yw>>4,8)*.12;for(let a=0;a<3;a++)d[k+a]=q[a]*r0;d[k+3]=nw?0:255}}
+-  if(land){const c=cv(n,n),im=c.x.createImageData(n,n),d=im.data;for(let Y=0;Y<n;Y++){if(Y%12===11)yield;for(let X=0;X<n;X++){const x=x0+(X/Q|0),y=y0+(Y/Q|0),Xw=x0*Q+X,Yw=y0*Q+Y,k=(Y*n+X)*4;let gi=G.WATER;if(x<z.w&&y<z.h){const m=z.g[y*z.w+x];if(m===G.WATER)gi=m;else{const u=clamp(x+(hash(Xw,Yw,3)*2.2-1.1|0),0,z.w-1),v=clamp(y+(hash(Xw,Yw,4)*2.2-1.1|0),0,z.h-1);gi=z.g[v*z.w+u];if(gi===G.WATER)gi=m}}const nw=gi===G.WATER,q=nw?[96,92,70]:GR[gi][2],r0=nw?1:.84+hash(Xw,Yw,7)*.13+hash(Xw>>4,Yw>>4,8)*.12;for(let a=0;a<3;a++)d[k+a]=q[a]*r0;d[k+3]=nw?0:255}}
 -    c.x.putImageData(im,0,0);yield;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;const b=new THREE.Mesh(new THREE.PlaneGeometry(WK,WK),F.frei(new THREE.MeshLambertMaterial({map:t,alphaTest:.5})));b.rotation.x=-Math.PI/2;b.position.set(x0+WK/2,-.07,y0+WK/2);g.add(b);yield}
++  if(land){/* weiche Flecken in der Wiese statt Quadraten */const gx=x0*Q>>4,gy=y0*Q>>4,gn=(n>>4)+3,gw=new Float32Array(gn*gn);for(let k=0;k<gw.length;k++)gw[k]=hash(gx+k%gn,gy+(k/gn|0),8);const wo=(X,Y)=>{const a=(X>>4)-gx,b=(Y>>4)-gy,k=b*gn+a;let u=(X&15)/16,v=(Y&15)/16;u=u*u*(3-2*u);v=v*v*(3-2*v);return(gw[k]*(1-u)+gw[k+1]*u)*(1-v)+(gw[k+gn]*(1-u)+gw[k+gn+1]*u)*v};
++  const c=cv(n,n),im=c.x.createImageData(n,n),d=im.data;for(let Y=0;Y<n;Y++){if(Y%12===11)yield;for(let X=0;X<n;X++){const x=x0+(X/Q|0),y=y0+(Y/Q|0),Xw=x0*Q+X,Yw=y0*Q+Y,k=(Y*n+X)*4;let gi=G.WATER;if(x<z.w&&y<z.h){const m=z.g[y*z.w+x];if(m===G.WATER)gi=m;else{const u=clamp(x+(hash(Xw,Yw,3)*2.2-1.1|0),0,z.w-1),v=clamp(y+(hash(Xw,Yw,4)*2.2-1.1|0),0,z.h-1);gi=z.g[v*z.w+u];if(gi===G.WATER)gi=m}}const nw=gi===G.WATER,q=nw?[96,92,70]:GR[gi][2],r0=nw?1:.84+hash(Xw,Yw,7)*.13+wo(Xw,Yw)*.16;for(let a=0;a<3;a++)d[k+a]=q[a]*r0;d[k+3]=nw?0:255}}
 +    c.x.putImageData(im,0,0);yield;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;const b=new THREE.Mesh(new THREE.PlaneGeometry(WK,WK,WK/4,WK/4),F.frei(new THREE.MeshLambertMaterial({map:t,alphaTest:.5})));b.rotation.x=-Math.PI/2;b.position.set(x0+WK/2,-.07,y0+WK/2);g.add(b);yield}
    const m=WSI.A&&WSI.schar(L);if(m)g.add(m);yield;
    for(const[id,l]of H){const m=new THREE.InstancedMesh(WEIT.f.hs,WSI.wand(id),l.length),A=new THREE.Matrix4();l.forEach((q,i)=>{A.makeScale(q[2],EH,q[3]);A.setPosition(q[0],q[4]*EH,q[1]);m.setMatrixAt(i,A)});m.computeBoundingSphere();g.add(m)}g.userData.fertig=1};
