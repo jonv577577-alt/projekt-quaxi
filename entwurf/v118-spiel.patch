@@ -1,6 +1,6 @@
 diff -ruN '--exclude=*.webp' n116/restlicht/index.html n118/restlicht/index.html
 --- n116/restlicht/index.html	2026-12-31 03:58:30.293349703 +0000
-+++ n118/restlicht/index.html	2026-12-31 05:50:40.364810881 +0000
++++ n118/restlicht/index.html	2026-12-31 06:46:42.904556653 +0000
 @@ -1,10 +1,10 @@
  <!DOCTYPE html>
 -<html lang="de" data-v="116"><head><meta charset="utf-8">
@@ -46,7 +46,7 @@ diff -ruN '--exclude=*.webp' n116/restlicht/index.html n118/restlicht/index.html
 +<script src="js/treppen.js?v=118"></script><script src="js/decke.js?v=118"></script><script src="js/einsturz.js?v=118"></script><script src="js/ziehen.js?v=118"></script><script src="js/waffen4.js?v=118"></script><script src="js/waffen5.js?v=118"></script><script src="js/material.js?v=118"></script><script src="js/bodenstaendig.js?v=118"></script><script src="js/greifen.js?v=118"></script><script src="js/essen.js?v=118"></script><script src="js/kleider3.js?v=118"></script><script src="js/physik.js?v=118"></script><script src="js/vorhang.js?v=118"></script><script src="js/rohstoffe.js?v=118"></script><script src="js/mitspieler.js?v=118"></script><script src="js/begegnung.js?v=118"></script><script src="js/presse.js?v=118"></script><script src="js/ziele.js?v=118"></script><script src="js/fern.js?v=118"></script><script src="js/technikraum.js?v=118"></script><script src="js/jagd.js?v=118"></script><script src="js/leiste.js?v=118"></script><script src="js/knopfplatz.js?v=118"></script><script src="js/ruhe.js?v=118"></script><script src="js/schritte.js?v=118"></script><script src="js/vorlad.js?v=118"></script><script src="js/tour.js?v=118"></script><script src="js/suess.js?v=118"></script><script src="js/mahnung.js?v=118"></script><script src="js/taktik.js?v=118"></script>
 +<script src="js/frieden.js?v=118"></script><script src="js/wege.js?v=118"></script><script src="js/zeitkiste.js?v=118"></script><script src="js/bogen2.js?v=118"></script><script src="js/still.js?v=118"></script><script src="js/stand.js?v=118"></script><script src="js/spur.js?v=118"></script><script src="js/boden.js?v=118"></script><script src="js/team.js?v=118"></script><script src="js/duell.js?v=118"></script><script src="js/gast.js?v=118"></script><script src="js/baufach.js?v=118"></script>
 +<script src="js/leib.js?v=118"></script><script src="js/mitfahren.js?v=118"></script><script src="js/vieh3.js?v=118"></script><script src="js/wunden.js?v=118"></script><script src="js/helfen.js?v=118"></script><script src="js/waffen6.js?v=118"></script><script src="js/forschung.js?v=118"></script><script src="js/motor.js?v=118"></script><script src="js/werk.js?v=118"></script><script src="js/chat.js?v=118"></script><script src="js/herstellen.js?v=118"></script><script src="js/leiser.js?v=118"></script><script src="js/kartenbild.js?v=118"></script><script src="js/dranbleiben.js?v=118"></script><script src="js/signal.js?v=118"></script><script src="js/fallen.js?v=118"></script><script src="js/boot.js?v=118"></script><script src="js/bohrer.js?v=118"></script>
-+<script src="js/kahn.js?v=118"></script><script src="js/stimme.js?v=118"></script><script src="js/teambett.js?v=118"></script><script src="js/web.js?v=118"></script>
++<script src="js/kahn.js?v=118"></script><script src="js/stimme.js?v=118"></script><script src="js/teambett.js?v=118"></script><script src="js/teamkarte.js?v=118"></script><script src="js/web.js?v=118"></script>
  </body></html>
 diff -ruN '--exclude=*.webp' n116/restlicht/js/ego.js n118/restlicht/js/ego.js
 --- n116/restlicht/js/ego.js	2026-12-31 03:51:56.913473999 +0000
@@ -223,6 +223,30 @@ diff -ruN '--exclude=*.webp' n116/restlicht/js/kahn.js n118/restlicht/js/kahn.js
 + // Kleinzeug: Taurollen, Lukendeckel, Kisten unter Plane
 + for(const[u,v]of[[-9.7,-2],[7.4,2.6],[-5.7,1.2]])for(let k=0;k<3;k++)for(let i=0;i<14;i++){const a=i/14*TAU,b=(i+1)/14*TAU,r=.3-k*.045;o.r([u+Math.cos(a)*r,.11+k*.05,v+Math.sin(a)*r],[u+Math.cos(b)*r,.11+k*.05,v+Math.sin(b)*r],.03,.03,'#b39a68',5)}
 + for(const[u,v]of[[-2.6,.1],[3,.9]]){o.m(u-.42,.06,v-.42,u+.42,.11,v+.42,GR,.02);o.r([u-.16,.13,v],[u+.16,.13,v],.02,.02,GE,6)}};
+diff -ruN '--exclude=*.webp' n116/restlicht/js/kartenbild.js n118/restlicht/js/kartenbild.js
+--- n116/restlicht/js/kartenbild.js	2026-12-31 04:00:59.662644746 +0000
++++ n118/restlicht/js/kartenbild.js	2026-12-31 06:48:12.709198002 +0000
+@@ -34,7 +34,7 @@
+   const tx=Math.floor(fx),ty=Math.floor(fy);if(tx>=0&&ty>=0&&tx<z.w&&ty<z.h){const o=O[z.o[ty*z.w+tx]];if(o){if(o.wall||o.use==='door'||o.st&&!o.tl){if(o.st)r=224,g=158,l=62;else r=62,g=55,l=52}else if(o.tl==='axe'&&o.so&&o.id!=='bush'){const nd=/pine|eis|tanne/.test(o.id);if(p>.4){r=r*.9+(nd?44:72)*.1;g=g*.9+(nd?72:98)*.1;l=l*.9+5}else{const H=hash(tx,ty,7),cx=tx+.5+(H-.5)*.4,cy=ty+.5+(hash(tx,ty,8)-.5)*.4,E=hyp(fx-cx,fy-cy),R=.36+H*.16;if(E<R){const q=1.12-((fx-cx)+(fy-cy))*.75-(E>R-.12?.22:0);r=(nd?44:72)*q;g=(nd?72:98)*q;l=(nd?52:46)*q}else if(hyp(fx-cx-.16,fy-cy-.16)<R)r*=.72,g*=.72,l*=.72}}else if(p<=.4&&o.tl==='pick'&&o.so){if(hyp(fx-tx-.5,fy-ty-.5)<.36){const q=1.15-((fx-tx)+(fy-ty)-1)*.6;r=132*q;g=130*q;l=126*q}}}}
+   aus[n]=r;aus[n+1]=g;aus[n+2]=l},
+  // Scharfer Ausschnitt; läuft in kleinen Stücken und bricht ab, sobald weitergeschoben wird
+- scharf(){const g=document.querySelector('.gk'),n=$('mapn');if(!g||!n)return;const id=++this.id,i=g.firstElementChild,z=S.over,B=i.offsetWidth,w=Math.min(g.clientWidth,B),h=Math.min(g.clientHeight,B),q=1.3,x0=g.scrollLeft/B*z.w,y0=g.scrollTop/B*z.w,bw=w/B*z.w,bh=h/B*z.w,p=bw/(w*q);/* Karte ist schon wieder zu */if(!(w>0&&h>0))return;
++ scharf(){const g=document.querySelector('.gk'),n=$('mapn');if(!g||!n)return;const id=++this.id,i=g.firstElementChild,z=S.over,B=i.clientWidth,w=Math.min(g.clientWidth,B),h=Math.min(g.clientHeight,B),q=1.3,x0=(g.scrollLeft-i.clientLeft)/B*z.w,y0=(g.scrollTop-i.clientTop)/B*z.w,bw=w/B*z.w,bh=h/B*z.w,p=bw/(w*q);/* Karte ist schon wieder zu */if(!(w>0&&h>0))return;
+   if(p>.9){n.style.opacity=0;return}const N=Math.round(bw/p),M=Math.round(bh/p),im=new ImageData(N,M),d=im.data;let y=0,f=null;
+   const los=()=>{if(id!==this.id||UI.p!=='map'||!n.isConnected)return;const t=performance.now();if(!f)f=this.felder(z,Math.floor(x0)-2,Math.floor(y0)-2,Math.ceil(x0+bw)+3,Math.ceil(y0+bh)+3);while(y<M&&performance.now()-t<12){const fy=y0+(y+.5)*p;let k=y*N*4;for(let x=0;x<N;x++,k+=4){this.punkt(z,f,x0+(x+.5)*p,fy,p,d,k);d[k+3]=255}y++}
+    if(y<M)return requestAnimationFrame(los);n.width=N;n.height=M;n.getContext('2d').putImageData(im,0,0);Object.assign(n.style,{left:x0/z.w*100+'%',top:y0/z.w*100+'%',width:bw/z.w*100+'%',height:bh/z.w*100+'%',opacity:1})};los()},
+diff -ruN '--exclude=*.webp' n116/restlicht/js/navi.js n118/restlicht/js/navi.js
+--- n116/restlicht/js/navi.js	2026-12-31 03:51:56.914646698 +0000
++++ n118/restlicht/js/navi.js	2026-12-31 06:48:12.708513784 +0000
+@@ -25,7 +25,7 @@
+     t=`<p class="dim">Weiß bist du, orange ist dein Ziel, rot ein Abwurf. Gelbe Rauten sind kleine Fundorte.${gr?' Verschieben mit dem Finger.':' Alle großen Orte stehen mit Namen da.'}</p>`;
+   return gr?`<div class="kf"><div class="map gk"><div class="gki" data-z="${kzS}" style="width:${KZ[kzS]}%">${i}</div></div><div class="gkz"><button data-a="kz:-1" aria-label="Karte kleiner">−</button><button data-a="kz:0">Zu mir</button><button data-a="kz:1" aria-label="Karte größer">+</button></div></div>`+t:`<div class="map" style="aspect-ratio:${Z.w}/${Z.h}">${i}</div>`+t}
+ function karteMal(){const x=$('mapc').getContext('2d'),n=$('mapn');if(!n)return x.drawImage(Z.lvl?REN.mapCanvas():NAVI.karte(1),0,0);x.drawImage(NAVI.gross(),0,0);const c=NAVI.karte(1),W=S.over.w,B=c.width/NAVI.P;n.width=c.width;n.height=c.height;n.getContext('2d').drawImage(c,0,0);Object.assign(n.style,{left:NAVI.x0/W*100+'%',top:NAVI.y0/W*100+'%',width:B/W*100+'%',height:B/W*100+'%'});karteHin()}
+-function karteHin(m){const g=document.querySelector('.gk');if(!g)return;const i=g.firstElementChild,q=m||kzM||[P.x/T/S.over.w,P.y/T/S.over.h];g.scrollLeft=q[0]*i.offsetWidth-g.clientWidth/2;g.scrollTop=q[1]*i.offsetHeight-g.clientHeight/2;g.onscroll=()=>{kzM=[(g.scrollLeft+g.clientWidth/2)/i.offsetWidth,(g.scrollTop+g.clientHeight/2)/i.offsetHeight]}}
++function karteHin(m){const g=document.querySelector('.gk');if(!g)return;const i=g.firstElementChild,q=m||kzM||[P.x/T/S.over.w,P.y/T/S.over.h];/* Ein Rand aus Meer (border) lässt auch Orte am Kartenrand in die Mitte rücken */g.scrollLeft=q[0]*i.clientWidth+i.clientLeft-g.clientWidth/2;g.scrollTop=q[1]*i.clientHeight+i.clientTop-g.clientHeight/2;g.onscroll=()=>{kzM=[(g.scrollLeft-i.clientLeft+g.clientWidth/2)/i.clientWidth,(g.scrollTop-i.clientTop+g.clientHeight/2)/i.clientHeight]}}
+ function karteZoom(d){const g=document.querySelector('.gk');if(!g)return;const m=kzM;if(!d){kzM=null;if(!kzS)kzS=1}else kzS=clamp(kzS+d,0,KZ.length-1);const i=g.firstElementChild;i.dataset.z=kzS;g.onscroll=null;i.style.width=KZ[kzS]+'%';karteHin(d?m:null)}
+ {const o0=UI.open;UI.open=function(p,...a){if(p==='map'&&this.p!=='map')kzM=null;return o0.call(this,p,...a)}}
+ // Links schmal die Flugdaten, rechts groß die Karte. Vorn ist oben, alle Ortsnamen stehen aufrecht
 diff -ruN '--exclude=*.webp' n116/restlicht/js/stimme.js n118/restlicht/js/stimme.js
 --- n116/restlicht/js/stimme.js	1970-01-01 00:00:00.000000000 +0000
 +++ n118/restlicht/js/stimme.js	2026-12-31 05:50:20.160019531 +0000
@@ -291,6 +315,28 @@ diff -ruN '--exclude=*.webp' n116/restlicht/js/teambett.js n118/restlicht/js/tea
 + const b0=NET.beginn;NET.beginn=function(...a){TBETT.l.clear();TBETT.v='';return b0.apply(this,a)};
 + const f0=NET.fort;NET.fort=function(id){f0.call(this,id);TBETT.l.delete(id)};
 + const u0=update;update=function(dt){u0(dt);if(NET.n&&(TBETT.t-=dt)<=0){TBETT.t=3;TBETT.sende()}}}
+diff -ruN '--exclude=*.webp' n116/restlicht/js/teamkarte.js n118/restlicht/js/teamkarte.js
+--- n116/restlicht/js/teamkarte.js	1970-01-01 00:00:00.000000000 +0000
++++ n118/restlicht/js/teamkarte.js	2026-12-31 06:46:42.902688068 +0000
+@@ -0,0 +1,18 @@
++// Restlicht: Wegpunkte im Team. Was ein Teamkollege auf der Karte markiert, steht auch auf der eigenen Karte und im Kompass.
++// Nachricht tw = Liste [x, y, Farbe]; löschen kann sie nur, wer sie gesetzt hat.
++'use strict';
++const TWP={l:new Map(),v:'',t:0,
++  sende(neu){if(!NET.n||!S||!TEAM.ich())return;const l=wpL().map(w=>[w.x,w.y,w.f%5]),v=JSON.stringify(l);if(!neu&&v===this.v)return;this.v=v;NET.an({a:'tw',l})},
++  setz(id,l){const W=S.over,n=(Array.isArray(l)?l:[]).slice(0,WPMAX).filter(q=>Array.isArray(q)&&Number.isInteger(q[0])&&Number.isInteger(q[1])&&q[0]>=0&&q[1]>=0&&q[0]<W.w&&q[1]<W.h).map(q=>[q[0],q[1],(q[2]|0)%5<0?0:(q[2]|0)%5]),
++    alt=new Set((this.l.get(id)||[]).map(q=>q[0]+','+q[1])),da=this.l.has(id),s=NET.sp.get(id);this.l.set(id,n);
++    if(da&&s&&TEAM.im(id)&&n.some(q=>!alt.has(q[0]+','+q[1])))UI.toast(s.name+' hat etwas auf der Karte markiert')},
++  da(){if(!NET.n||!TEAM.ich())return[];const r=[];for(const[id,s]of NET.sp)if(TEAM.im(id))for(const q of this.l.get(id)||[])r.push({n:s.name,x:q[0],y:q[1],f:q[2]});return r}};
++{const k0=REN.kompass;REN.kompass=()=>{const l=k0();return wpDa()?[...l,...TWP.da().map(w=>({x:w.x*T+8,y:w.y*T+8,c:WPF[w.f],n:''}))]:l};
++ const f0=karteFenster;karteFenster=function(){const h=f0(),l=wpDa()?TWP.da():[];if(!l.length)return h;const W=S.over;return h.replace('<i class="me"',l.map(w=>`<b class="wp te" style="left:${(w.x+.5)/W.w*100}%;top:${(w.y+.5)/W.h*100}%;--c:${WPF[w.f]}">${ESC(w.n)}</b>`).join('')+'<i class="me"')};
++ const r0=NET.rein;NET.rein=function(m,v){if(!m||m.a!=='tw')return r0.call(this,m,v);if(this.rolle==='host'){if(!v.da)return;TWP.setz(v.id,m.l);this.weiter({a:'tw',w:v.id,l:TWP.l.get(v.id)},v.id)}else TWP.setz(m.w||1,m.l)};
++ const s0=TEAM.setz;TEAM.setz=function(m){s0.call(this,m);setTimeout(()=>TWP.sende(1),90)};
++ const b0=NET.beginn;NET.beginn=function(...a){TWP.l.clear();TWP.v='';return b0.apply(this,a)};
++ const g0=NET.fort;NET.fort=function(id){g0.call(this,id);TWP.l.delete(id)};
++ // Die Karte hält das Spiel an, darum gleich beim Setzen und Löschen senden
++ const w1=wpSetz;wpSetz=function(...a){const r=w1.apply(this,a);TWP.sende();return r};const w2=wpWeg;wpWeg=function(...a){const r=w2.apply(this,a);TWP.sende();return r};
++ const u0=update;update=function(dt){u0(dt);if(NET.n&&(TWP.t-=dt)<=0){TWP.t=1.5;TWP.sende()}}}
 diff -ruN '--exclude=*.webp' n116/restlicht/js/vieh3.js n118/restlicht/js/vieh3.js
 --- n116/restlicht/js/vieh3.js	2026-12-31 03:24:11.770955419 +0000
 +++ n118/restlicht/js/vieh3.js	2026-12-31 05:50:20.155598331 +0000
@@ -350,9 +396,31 @@ diff -ruN '--exclude=*.webp' n116/restlicht/js/waffen6.js n118/restlicht/js/waff
  Object.assign(RSTM,{revolver:{h:.036,m:[.5,-.4,.7,-.6],z:.85},dopp:{h:.085,m:[1.2,-1.4],z:.85},armb:{h:.012,m:[.2],z:.9},sturm:{h:.0185,m:[0,.3,.8,1,.4,-.5,-1.3,-1.7,-1.4,-.4,.8,1.7,2,1.5,.3,-1,-1.8,-1.6,-.6,.7],z:.42}});
  Object.assign(LAST.lang,{dopp:.8,armb:.9,sturm:1});
  Object.assign(KNALL,{revolver:[.72,2100,.19,112,.7],dopp:[1,1200,.42,64,.95],sturm:[.76,2500,.19,104,.75]});for(const k of['revolver','dopp','sturm'])probeWill('knall:'+k);
+diff -ruN '--exclude=*.webp' n116/restlicht/js/wegpunkt.js n118/restlicht/js/wegpunkt.js
+--- n116/restlicht/js/wegpunkt.js	2026-12-31 03:24:11.780560025 +0000
++++ n118/restlicht/js/wegpunkt.js	2026-12-31 06:48:12.709709471 +0000
+@@ -17,7 +17,8 @@
+  const a0=UI.act;UI.act=function(a){if(!/^wp:/.test(a))return a0.call(this,a);const k=a.slice(3);if(k==='x'){S.wp=[];SND.fx('ui');SAVE.now(S)}else{const q=k==='h'?wpHeim():(g=>g&&[g.x/T-.5,g.y/T-.5])(REN.goal());if(q&&!wpL().some(w=>hyp(w.x-q[0],w.y-q[1])<2))wpSetz(q[0],q[1])}wpNeu()};
+  // Neu zeichnen, ohne dass die Karte wegspringt
+  function wpNeu(){const s=$('sheet').scrollTop,m=kzM;UI.render();kzM=m;if(m)karteHin(m);$('sheet').scrollTop=s}
+- $('sheet').addEventListener('click',e=>{if(UI.p!=='map'||!wpDa())return;const m=e.target.closest('.gki,.map:not(.gk)');if(!m||e.target.closest('button'))return;const r=m.getBoundingClientRect(),W=S.over,l=wpL();
++ $('sheet').addEventListener('click',e=>{if(UI.p!=='map'||!wpDa())return;const m=e.target.closest('.gki,.map:not(.gk)');if(!m||e.target.closest('button'))return;const r0=m.getBoundingClientRect(),r={left:r0.left+m.clientLeft,top:r0.top+m.clientTop,width:m.clientWidth,height:m.clientHeight},W=S.over,l=wpL();
+   // Knapp daneben zählt auch: Fingerspitzen sind breit
+   let b=-1,bd=24;l.forEach((w,i)=>{const d=hyp(r.left+(w.x+.5)/W.w*r.width-e.clientX,r.top+(w.y+.5)/W.h*r.height-e.clientY);if(d<bd){bd=d;b=i}});
++  const ux=(e.clientX-r.left)/r.width,uy=(e.clientY-r.top)/r.height;if(b<0&&(ux<0||uy<0||ux>1||uy>1))return;/* neben der Karte */
+   if(b>=0)wpWeg(b);else wpSetz((e.clientX-r.left)/r.width*W.w-.5,(e.clientY-r.top)/r.height*W.h-.5);wpNeu()})}
 diff -ruN '--exclude=*.webp' n116/restlicht/style.css n118/restlicht/style.css
 --- n116/restlicht/style.css	2026-12-31 05:09:41.656814218 +0000
-+++ n118/restlicht/style.css	2026-12-31 05:50:20.150347658 +0000
++++ n118/restlicht/style.css	2026-12-31 06:48:12.710467884 +0000
+@@ -280,7 +280,7 @@
+ .gki #mapn{-webkit-mask:none;mask:none;transition:opacity .18s}
+ @media(orientation:landscape){#sheet[data-p=map]:has(.gk){max-width:none;max-height:none;top:0;padding:0;overflow:hidden;background:#264860}
+ #sheet[data-p=map]:has(.gk) nav{position:absolute;z-index:6;top:0;left:0;right:0;padding:0;margin:0;background:none;border:0;pointer-events:none}#sheet[data-p=map]:has(.gk) nav h2{margin:10px 0 0 calc(14px + var(--l));text-shadow:0 1px 3px #000c;font-size:22px}#sheet[data-p=map]:has(.gk) nav .x{pointer-events:auto;position:absolute;right:calc(12px + var(--r0,0px));top:10px}
+-#sheet[data-p=map] .kf{display:block;position:absolute;inset:0}#sheet[data-p=map] .kf .map.gk{height:100%;width:100%}#sheet[data-p=map] .kf .gkz{position:absolute;right:calc(12px + var(--r0,0px));bottom:14px;z-index:5}#sheet[data-p=map] .gkz button{background:#1b1e21e6;min-width:68px}
++#sheet[data-p=map] .kf{display:block;position:absolute;inset:0}#sheet[data-p=map] .kf .map.gk{height:100%;width:100%}#sheet[data-p=map] .gki{box-sizing:content-box;border:38dvh solid #264860;border-width:38dvh 36vw}#sheet[data-p=map] .kf .gkz{position:absolute;right:calc(12px + var(--r0,0px));bottom:14px;z-index:5}#sheet[data-p=map] .gkz button{background:#1b1e21e6;min-width:68px}
+ #sheet[data-p=map]:has(.gk) .kf+p{animation:kfz .6s 6s forwards;position:absolute;left:0;right:0;top:12px;margin:0 auto;width:max-content;max-width:min(56vw,440px);z-index:5;padding:5px 12px;background:#15181ac9;color:#e4e0d4;font-size:13.5px;line-height:1.25;text-align:center;pointer-events:none}
+ #sheet[data-p=map]:has(.gk)>.rec{position:absolute;z-index:5;left:calc(12px + var(--l));top:46px;width:auto;max-width:250px;margin:0;padding:4px 10px}}
+ @keyframes kfz{to{opacity:0}}
 @@ -294,3 +294,7 @@
  #blend{position:fixed;inset:0;background:#fff;pointer-events:none;z-index:40}#blend[hidden]{display:none}
  body.ego.bld.ham #ble{justify-content:safe center}
