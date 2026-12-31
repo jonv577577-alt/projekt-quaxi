@@ -40,11 +40,12 @@ const cap=i=>I[i].m||1;
 function add(i,q,quiet){if(KEY(i)){P.keys[i]=(P.keys[i]||0)+q;if(!quiet)TX.push({x:P.x,y:P.y-20,t:'+'+mzahl(q,I[i].n),c:RAR[I[i].r],l:2,it:1});UI.dirty=1;return q}let n=q;for(const e of P.inv)if(e&&e.i===i&&e.q<cap(i)){const a=Math.min(n,cap(i)-e.q);e.q+=a;n-=a;if(!n)break}
   // Material zuerst in den Rucksack, Waffen und Essen gern in den Gürtel
   // Granaten und Sprengstoff kommen nie von selbst in die Leiste, die legt man selbst hinein
-  const order=[...P.inv.keys()].filter(s=>s>4||I[i].k!=='wurf');if(I[i].k==='mat')order.sort((a,b)=>(a<5)-(b<5));for(const s of order){if(!n)break;if(!P.inv[s]){const a=Math.min(n,cap(i));P.inv[s]={i,q:a};n-=a}}
+  const order=[...P.inv.keys()].filter(s=>s>4||I[i].k!=='wurf'&&I[i].k!=='auf');if(I[i].k==='mat')order.sort((a,b)=>(a<5)-(b<5));for(const s of order){if(!n)break;if(!P.inv[s]){const a=Math.min(n,cap(i));P.inv[s]={i,q:a};n-=a}}
   if(q-n&&!quiet)TX.push({x:P.x,y:Math.min(P.y-20,...TX.filter(t=>t.it&&t.l>.6).map(t=>t.y-9)),t:'+'+(q-n)+' '+I[i].n,c:RAR[I[i].r||0],l:1.5,it:1});
   if(n){DR.push({z:S.fz,i,q:n,x:P.x+Math.random()*16-8,y:P.y+8,l:0,wait:3});if(!quiet)say('Rucksack voll')}UI.dirty=1;return q-n}
 function take(i,q){if(KEY(i)){P.keys[i]=Math.max(0,(P.keys[i]||0)-q);UI.dirty=1;return}for(let s=P.inv.length-1;s>=0&&q>0;s--){const e=P.inv[s];if(e&&e.i===i){const a=Math.min(q,e.q);e.q-=a;q-=a;if(!e.q)P.inv[s]=null}}UI.dirty=1}
-const can=c=>Object.entries(c).every(([k,n])=>hab(k)>=n), pay=c=>{for(const k in c)zahle(k,c[k])};
+// Beim Aufstellen zählt zuerst der fertige Gegenstand aus dem Rucksack, sonst das Material
+const can=c=>AUFST.hat(c)||Object.entries(c).every(([k,n])=>hab(k)>=n), pay=c=>{if(AUFST.hat(c))return AUFST.weg();for(const k in c)zahle(k,c[k])};
 const nearObj=(id,d=44)=>{const X=tx(P.x),Y=tx(P.y);for(let y=Y-3;y<=Y+3;y++)for(let x=X-3;x<=X+3;x++){const o=objAt(x,y);if(o&&o.id===id&&hyp(x*T+8-P.x,y*T+8-P.y)<d)return true}return false};
 const station=s=>s===0||(s===1||s===3)&&schWerk()||(s===4?nearObj('bench3'):s===3?nearObj('bench2')||nearObj('bench3'):s===1?nearObj('bench')||nearObj('bench2')||nearObj('bench3'):nearObj('fire')||nearObj('kamin',52)||nearObj('herd',52));
 function craft(r){if(!gelernt(r)||!station(r.s)||!can(r.c)){SND.fx('no');return false}pay(r.c);add(r.o,r.q||1);S.st.made[r.o]=(S.st.made[r.o]||0)+1;SND.fx('craft');quest();SAVE.now(S);return true}
@@ -54,6 +55,7 @@ function useItem(s){const e=P.inv[s];if(!e)return;const d=I[e.i];
   else if(d.k==='kl')anziehen(s);
   else if(d.k==='arm'){const o=P.arm;P.arm=e.i;P.inv[s]=o?{i:o,q:1}:null;SND.fx('craft')}
   else if(d.k==='aufs')return say('Im Rucksack antippen und einbauen');
+  else if(d.k==='auf'){if(s<5)P.sel=s;AUFST.los(e.i,s)}
   else if(d.k==='bag'){if(P.inv.length>=35)return say('Du trägst schon einen');P.inv[s]=null;while(P.inv.length<35)P.inv.push(null);SND.fx('craft');say('10 Plätze mehr!')}
   else if(s<5)P.sel=s;
   else{const t=P.inv.slice(0,5).findIndex(x=>!x),k=t<0?P.sel:t;[P.inv[k],P.inv[s]]=[P.inv[s],P.inv[k]];P.sel=k;SND.fx('ui')}
@@ -194,7 +196,7 @@ const half=c=>Object.fromEntries(Object.entries(c).map(([k,n])=>[k,Math.ceil(n/2
 const bKlang=()=>{if(!build||!build.still)SND.fx('build')};
 function doBuild(){if(!build)return;if(S.in&&!(S.in===2&&['torch','x'].includes(build.id))){say('Hier kannst du das nicht bauen');return}const g=ghost();if(!g||!g.ok){SND.fx('no');if(g&&g.why)return say(g.why);const c=build.id==='floor'?FLOOR.bd:build.id!=='x'?O[OID[build.id]].bd:null;if(c&&!can(c))say('Dir fehlt '+fehltT(c));return}
   const X=g.x*T+8,Y=g.y*T+8,o=O[Z.o[g.i]];
-  if(build.id==='x'){if(o){if(o.box&&(Z.box[g.i]||[]).length){say('Die Kiste ist nicht leer');return}delete Z.box[g.i];delete Z.hp[g.i];const b=O[OID[tuerZu(o)]].bd;for(const k in b)add(k,Math.floor(b[k]/2)||1);weg(g.i)}else if(S.fz){Z.g[g.i]=G.VOID;add('holz',1)}else if(deck(g.i)){abFeld(relK(g.x,g.y));add('holz',2)}else{const w=S.fl[g.i]===G.WATER;setGround(g.i,S.fl[g.i]);delete S.fl[g.i];add('holz',w?2:1);if(w)stegNeu()}SND.fx('fall')}
+  if(build.id==='x'){if(o){if(o.box&&(Z.box[g.i]||[]).length){say('Die Kiste ist nicht leer');return}delete Z.box[g.i];delete Z.hp[g.i];const b=O[OID[tuerZu(o)]].bd;if(AUFST.mit&&I['a_'+tuerZu(o)]){AUFST.mit=0;add('a_'+tuerZu(o),1)}else for(const k in b)add(k,Math.floor(b[k]/2)||1);weg(g.i)}else if(S.fz){Z.g[g.i]=G.VOID;add('holz',1)}else if(deck(g.i)){abFeld(relK(g.x,g.y));add('holz',2)}else{const w=S.fl[g.i]===G.WATER;setGround(g.i,S.fl[g.i]);delete S.fl[g.i];add('holz',w?2:1);if(w)stegNeu()}SND.fx('fall')}
   else if(build.id==='floor'&&S.fz){pay(FLOOR.bd);Z.g[g.i]=G.WOOD;S.st.up=(S.st.up||0)+1;bKlang()}
   else if(g.steg)stegBau(g.i);
   else if(build.id==='floor'&&Z.g[g.i]===G.WATER){pay(FLOSSB);S.raft.t[relK(g.x,g.y)]=1;S.st.feld=Object.keys(S.raft.t).length;decks();FLOW.t=0;bKlang();SND.fx('splash')}

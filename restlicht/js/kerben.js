@@ -3,7 +3,7 @@
 'use strict';
 const KERB={L:new Map(),MAX:12,
   // Lage des Modells in der Welt, genau so, wie es auch gemalt wird
-  lage(i,o){if(!EGO.dreh)return null;const x=i%Z.w,y=i/Z.w|0,v=dingV(o,x,y),t=EGO.teile(o.id,v,0);if(!t)return null;const g=o.big?FAEL.stamm(t):t[0];if(!g)return null;const gg=this.mitIndex(g.g);const px=x+.5+(hash(x,y,7)*5-2)/16,pz=y+.5,s=(.86+hash(x,y,33)*.34)*ernteGr(o,Z.hp[i]),y0=S.fz*EH+(!S.fz&&!Z.lvl?EGO.bh(px,pz):0);
+  lage(i,o){if(!EGO.dreh)return null;const x=i%Z.w,y=i/Z.w|0,v=dingV(o,x,y);/* auch wenn dieses Bild schon viel gebaut hat: ein Schlag braucht das Modell sofort */const bz=EGO.bauZ;EGO.bauZ=0;let t;try{t=EGO.teile(o.id,v,0)}finally{EGO.bauZ=bz}if(!t)return null;const g=o.big?FAEL.stamm(t):t[0];if(!g)return null;const gg=this.mitIndex(g.g);const px=x+.5+(hash(x,y,7)*5-2)/16,pz=y+.5,s=(.86+hash(x,y,33)*.34)*ernteGr(o,Z.hp[i]),y0=S.fz*EH+(!S.fz&&!Z.lvl?EGO.bh(px,pz):0);
     return{g:gg,M:new THREE.Matrix4().copy(EGO.dreh(-hash(x,y,31)*TAU,px,y0,pz,s)),s,px,pz,y0}},
   mitIndex(g){if(g.index)return g;if(!g.kix){const n=g.attributes.position.count,a=new Uint32Array(n);for(let k=0;k<n;k++)a[k]=k;g.kix={attributes:g.attributes,index:{array:a}}}return g.kix},
   // Schnitt eines beliebigen Strahls mit den Dreiecken, Abstand oder 1e9
@@ -15,7 +15,7 @@ const KERB={L:new Map(),MAX:12,
   nah(E,A,B,lauf){const a=E.g.attributes.position.array,ix=E.g.index.array,V=new THREE.Vector3(),D=EGO.k.getWorldDirection(new THREE.Vector3()),L=[];const st=Math.max(1,ix.length/3/900|0)*3;for(let q=0;q<ix.length;q+=st){const i=ix[q]*3,j=ix[q+1]*3,k=ix[q+2]*3;V.set((a[i]+a[j]+a[k])/3,(a[i+1]+a[j+1]+a[k+1])/3,(a[i+2]+a[j+2]+a[k+2])/3).applyMatrix4(E.M);if(V.y<E.y0||V.y>E.y0+2)continue;const d=V.distanceTo(A);if(d>3.6)continue;L.push([V.clone().sub(A).normalize().dot(D),V.clone()])}
     L.sort((x,y)=>y[0]-x[0]);for(let q=0;q<Math.min(8,L.length);q++){B.copy(L[q][1]).sub(A).normalize();const p=lauf();if(p)return p}return null},
   farbe(o){return farb(o.tl==='axe'?(o.id==='dead'?'#b9a182':'#dcb67c'):{ore:'#cdc3a4',schwefel:'#d8c878',titanerz:'#b9cbd8',obsid:'#6a5a86',eisblock:'#e6f6fb'}[o.id]||'#c3beb3')},
-  schlag(i,o,gut){const E=this.lage(i,o);if(!E)return;const inv=new THREE.Matrix4().copy(E.M).invert(),c=EGO.k.position,A=new THREE.Vector3().copy(c),B=new THREE.Vector3();
+  schlag(i,o,gut){const E=this.lage(i,o);if(!E)return;const inv=new THREE.Matrix4().copy(E.M).invert(),c=EGO.k.position,A=new THREE.Vector3(c.x,c.y-(S.fz?0:RL.d(E.px,E.pz)),c.z),B=new THREE.Vector3();
     const q=gut&&treffOrt(i,o);if(q)B.set(q[0]/T,q[2],q[1]/T).sub(A);else EGO.k.getWorldDirection(B);B.normalize();
     const lauf=()=>{const a=A.clone().applyMatrix4(inv),b=B.clone().transformDirection(inv),t=this.strahl(E.g,[a.x,a.y,a.z],[b.x,b.y,b.z]);return t==null?null:a.addScaledVector(b,t)};
     let p=lauf();if(!p){/* knapp vorbeigezielt: dann in Blickhöhe auf die Mitte */const e=hyp(E.px-A.x,E.pz-A.z)||1,h=clamp(A.y+B.y/Math.max(.3,hyp(B.x,B.z))*e,E.y0+(o.big?.45:.15),E.y0+(o.big?1.75:.5));B.set(E.px-A.x,h-A.y,E.pz-A.z).normalize();p=lauf();if(!p)p=this.nah(E,A,B,lauf);if(!p)return}
@@ -24,7 +24,9 @@ const KERB={L:new Map(),MAX:12,
     let b=null,bd=(art===2?.13:.1);for(const l of e.L){const d=Math.hypot(l.p.x-p.x,l.p.y-p.y,l.p.z-p.z);if(d<bd){bd=d;b=l}}
     const G=[[.085,.034,.07],[.046,.05,.09],[.1,.085,.045],[.11,.014,.09]][art];
     if(b&&b.art===art){b.w=Math.min(G[0]*1.9,b.w*1.13);b.h=Math.min(G[1]*2.5,b.h*1.2);b.d=Math.min(G[2]*2.4,b.d*1.22);this.fleck(E.g,b)}
-    else{const r=RNG(i*31+e.n*7+3),l={art,p,w:G[0]*(.85+r()*.35)*(gut?1.18:1),h:G[1]*(.85+r()*.35)*(gut?1.25:1),d:G[2]*(.85+r()*.3)*(gut?1.3:1),k:art===3?0:art===2?r()*TAU:(e.n&1?1:-1)*(.22+r()*.3),s:r()};let da=this.fleck(E.g,l);/* dünner Ast: kleinere Kerbe */for(let q=0;q<3&&!da;q++){l.w*=.6;l.h*=.75;l.d*=.65;da=this.fleck(E.g,l)}if(!da)return;e.L.push(l);if(e.L.length>this.MAX)e.L.shift()}
+    else{const r=RNG(i*31+e.n*7+3),l={art,p,w:G[0]*(.85+r()*.35)*(gut?1.18:1),h:G[1]*(.85+r()*.35)*(gut?1.25:1),d:G[2]*(.85+r()*.3)*(gut?1.3:1),k:art===3?0:art===2?r()*TAU:(e.n&1?1:-1)*(.22+r()*.3),s:r()};let da=this.fleck(E.g,l);/* dünner Ast: kleinere Kerbe */for(let q=0;q<3&&!da;q++){l.w*=.6;l.h*=.75;l.d*=.65;da=this.fleck(E.g,l)}
+      /* Kante oder Unterseite getroffen: die nächste Stelle weiter zur Mitte nehmen */for(const h of o.big?[]:[.35,.5,.2]){if(da)break;B.set(E.px-A.x,E.y0+h-A.y,E.pz-A.z).normalize();const q=lauf();if(!q)continue;l.p=q;l.n=l.b=null;for(let k=0;k<2&&!da;k++){da=this.fleck(E.g,l);if(!da){l.w*=.75;l.h*=.8;l.d*=.8}}}
+      if(!da)return;e.L.push(l);if(e.L.length>this.MAX)e.L.shift()}
     this.netz(e);this.span(wp,o,art,gut);if(this.L.size>24){let a=null;for(const x of this.L.values())if(!a||x.t<a.t)a=x;this.weg(a);this.L.delete(a.i)}},
   // Stück Oberfläche rund um den Einschlag, der Rinde oder dem Fels angeschmiegt
   fleck(g,l){const p=l.p,R=Math.max(l.w,l.h)*1.15+.03,vom=(ax,n)=>{const o=[p.x+ax[0]+n.x*.3,p.y+ax[1]+n.y*.3,p.z+ax[2]+n.z*.3],t=KERB.ray(l.b,...o,-n.x,-n.y,-n.z);return t>.62?null:new THREE.Vector3(o[0]-n.x*t,o[1]-n.y*t,o[2]-n.z*t)};

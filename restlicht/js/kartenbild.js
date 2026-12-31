@@ -3,9 +3,9 @@
 'use strict';
 const KBD={F:{},WT:[38,72,92],WF:[92,146,156],id:0,
  land(t){return this.F[t]||this.F[G.GRASS]},
- // Geländeschatten: Licht von links oben über sanfte Hügel; nur Zeichnung, keine Aussage über den Boden
+ // Geländeschatten: Licht von links oben über sanfte Hügel, solange das Gelände noch nicht gerechnet ist
  hoch(x,y){return vnoise(x*.021,y*.021,41)*1.5+vnoise(x*.06,y*.06,42)*.55+vnoise(x*.17,y*.17,43)*.16},
- relief(x,y,t){const h=this.hoch(x,y),v=(this.hoch(x-2.2,y-2.2)-h)*(t===G.ROCK?-3.4:t===G.SNOW?-1.7:-2.1);return clamp(1+v,.66,1.3)},
+ relief(x,y,t){if(RL.H&&RL.S===S.over){/* die echten Berge und Täler */const g=(RL.h(x+4,y+4)-RL.h(x-4,y-4))/11.3;return clamp(1+g*(t===G.SNOW?1.25:1.7)+(vnoise(x*.17,y*.17,43)-.5)*.05,.48,1.36)}const h=this.hoch(x,y),v=(this.hoch(x-2.2,y-2.2)-h)*(t===G.ROCK?-3.4:t===G.SNOW?-1.7:-2.1);return clamp(1+v,.66,1.3)},
  // Wassertiefe: 0 am Ufer, 1 ab sechs Feldern
  tief(z,x,y){for(let r=1;r<7;r++)for(const[a,b]of[[r,0],[-r,0],[0,r],[0,-r],[r*.7,r*.7],[-r*.7,r*.7],[r*.7,-r*.7],[-r*.7,-r*.7]]){const X=x+a|0,Y=y+b|0;if(X>=0&&Y>=0&&X<z.w&&Y<z.h&&z.g[Y*z.w+X]!==G.WATER)return(r-1)/6}return 1},
  // Übersicht: Mittel über F × F Felder, Straßen und Mauern bleiben sichtbar

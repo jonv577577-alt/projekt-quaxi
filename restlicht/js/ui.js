@@ -5,7 +5,7 @@ const TRN={},trennN=n=>TRN[n]||(TRN[n]=n.replace(/\b(Metall|Stein|Titan|Raketen|
 const $=i=>document.getElementById(i);
 // Symbole: Fotos der 3D-Modelle in einem Bild (symbole.webp, Reihenfolge in symbole.js)
 const SYMI=new Map(SYMB.split(',').map((k,i)=>[k,i])),SYMZ=Math.ceil(SYMI.size/16);
-const pic=(k,c='')=>{const i=SYMI.get(k);return i==null?`<i class="px ${c}" style="background-image:url(${ICU[k]})"></i>`:`<i class="px sy ${c}" style="background-position:${+((i%16)/15*100).toFixed(3)}% ${+((i>>4)/(SYMZ-1)*100).toFixed(3)}%"></i>`};
+const pic=(k,c='')=>{if(k[0]==='a'&&k[1]==='_')k='b'+k.slice(1);const i=SYMI.get(k);return i==null?`<i class="px ${c}" style="background-image:url(${ICU[k]})"></i>`:`<i class="px sy ${c}" style="background-position:${+((i%16)/15*100).toFixed(3)}% ${+((i>>4)/(SYMZ-1)*100).toFixed(3)}%"></i>`};
 const when=t=>{const d=new Date(t);return d.toLocaleDateString('de-DE',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};
 const dur=s=>s<60?'unter 1 Min.':s<3600?Math.floor(s/60)+' Min.':Math.floor(s/3600)+' Std. '+Math.floor(s%3600/60)+' Min.';
 const UI={dirty:1,bars:1,p:null,arg:null,sel:null,

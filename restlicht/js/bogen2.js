@@ -3,6 +3,8 @@
 'use strict';
 const BOGZ={alt:Q.map(q=>q[0]),
  waffe:()=>P.inv.some(e=>e&&I[e.i].k==='gun'&&e.i!=='bogen')||['pistole','mp','karab','gewehr'].some(k=>S.st.made[k])?1:0,
+ // Nächster Ort mit Wachen, verstrahlte nur im Schutzanzug
+ wachen(){if(S.in||S.wo)return null;let b=null,bd=1e9;for(const q of S.over.poi){if(!q.n||ortSoll(q)<1||q.k==='kraft'&&!STRL.dicht())continue;const r=ortRest(q);if(r<1)continue;const d=hyp(q.x*T-P.x,q.y*T-P.y);if(d<bd){bd=d;b=q}}return b},
  // Der Hubschrauber bringt die Kiste an jedem ungeraden Tag ab dem dritten
  kiste(){if(S.zk){const o=ZKI.ort();return S.zk.s===1?'Das Schloss läuft. Bleib in Deckung, der Lärm lockt andere an':'Sie liegt '+WEGE.wo(o.x,o.y)}
   return''}};
@@ -15,7 +17,7 @@ const BOGZ={alt:Q.map(q=>q[0]),
  S3.q.splice(1,0,...spaeter);QALLE.push(Z1,Z2);
  for(const k of KAP)k.z=k.q.map(q=>q[0]);Q.splice(0,Q.length,...KAP.flatMap(k=>k.q));
  HILF.push(['Besorg dir eine',()=>({t:'craft',k:'pistole'})]);
- const w0=SRT.weiter;SRT.weiter=function(t){if(t.startsWith('Besorg dir eine')){const p=this.plan('pistole');if(p)return p}if(t.startsWith('Knack eine')){const k=BOGZ.kiste();if(k)return k}return w0.call(this,t)};
+ const w0=SRT.weiter;SRT.weiter=function(t){if(t.startsWith('Besorg dir eine')){const p=this.plan('pistole');if(p)return p}if(t.startsWith('Besiege 3 Bew')||t.startsWith('Räume einen bew')){const q=BOGZ.wachen();if(q)return'Nächster bewachter Ort: '+q.n+', '+WEGE.wo(q.x*T+8,q.y*T+8)+'. Schieß aus der Deckung, einen nach dem anderen'}if(t.startsWith('Knack eine')){const k=BOGZ.kiste();if(k)return k}return w0.call(this,t)};
  const u0=zielUmzug;zielUmzug=function(){const v=S.qv||0,q0=S.q;u0();if(v>=18)return;const q=S.q;
   // Bis hierher zählt S.q in der alten Reihenfolge. Ganz frühe Stände (höchstens 6 Ziele) hat noch kein Umzug nach Namen gemerkt
   if((v>=16||q0<=6)&&q>0)S.zd=[...new Set([...(S.zd||[]),...BOGZ.alt.slice(0,q)])];

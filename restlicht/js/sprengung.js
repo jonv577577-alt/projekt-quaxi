@@ -52,13 +52,13 @@ const SPG={R:[],D:[],W:[],B:new Map(),N3:0,
     // Der Rückstrahl verbrennt, wer dicht dahinter steht
     for(const e of E)if(e.hp>0&&e.z===S.fz){const dx=e.x-P.x,dy=e.y-P.y,q=hyp(dx,dy);if(q<36&&(dx*Math.cos(a)+dy*Math.sin(a))/(q||1)<-.8)hurtMob(e,30,dx*4,dy*4,1)}
     LTS.push({x:P.x+Math.cos(a)*14,y:P.y+Math.sin(a)*14,r:110,l:.12,c:'#ffd98a'});for(const m of E)if(m.st==='idle'&&hyp(m.x-P.x,m.y-P.y)<260)m.st='chase';waffeLeer(w.am);magNach(w);UI.dirty=1;S.st.raketen=(S.st.raketen||0)+1},
-  flug(g,dt){for(let r=dt;r>1e-6&&!g.weg;r-=1/160){const d=Math.min(r,1/160),v=Math.hypot(g.vx,g.vy,g.vh),b=1+Math.max(0,(24-v)/24)*d*2.2;g.t+=d;g.vx*=b;g.vy*=b;g.vh=g.vh*b-1.1*d;const x0=g.x,y0=g.y;g.x+=g.vx*d*T;g.y+=g.vy*d*T;g.h+=g.vh*d;const q=this.feld(g.x,g.y,g.h),f=S.in?S.fz:clamp(Math.floor((g.h+.05)/EH),0,etagen());
+  flug(g,dt){for(let r=dt;r>1e-6&&!g.weg;r-=1/160){const d=Math.min(r,1/160),v=Math.hypot(g.vx,g.vy,g.vh),b=1+Math.max(0,(24-v)/24)*d*2.2;g.t+=d;g.vx*=b;g.vy*=b;g.vh=g.vh*b-1.1*d;const x0=g.x,y0=g.y;g.x+=g.vx*d*T;g.y+=g.vy*d*T;g.h+=g.vh*d-RL.st(x0,y0,g.x,g.y);const q=this.feld(g.x,g.y,g.h),f=S.in?S.fz:clamp(Math.floor((g.h+.05)/EH),0,etagen());
       if(q){g.weg=1;if(!q.o){break}this.bum('rakete',x0,y0,g.h,q.f,!S.in&&this.ziel_(q.o)?q.i:-1);break}
       const bo=S.in?0:flaecheAn(g.x,g.y,g.h+.3);if(g.h<=bo+.03){g.weg=1;this.bum('rakete',x0,y0,bo+.1,f,-1);break}
       const e=g.t>.03&&E.find(e=>e.hp>0&&e.z===f&&hyp(e.x-g.x,e.y-g.y)<e.m.r+4&&g.h-f*EH<(e.m.big?3.2:2));if(e){g.weg=1;hurtMob(e,e.m.big?160:220,g.vx*6,g.vy*6);this.bum('rakete',g.x,g.y,g.h,f,-1);break}
       if(g.t>5)g.weg=1}
     if(!g.weg&&(g.ra-=dt)<=0){g.ra=.022;this.rauch(g.x-g.vx*.35,g.y-g.vy*.35,g.h,'#d3cec4',{vx:0,vy:-2,g:.3,l:1.1})}},
-  wurfflug(g,dt){for(let r=dt;r>1e-6&&!g.weg;r-=1/120){const d=Math.min(r,1/120);g.t+=d;g.vh-=13*d;const nx=g.x+g.vx*d*T,ny=g.y+g.vy*d*T,nh=g.h+g.vh*d,q=this.feld(nx,ny,nh);
+  wurfflug(g,dt){for(let r=dt;r>1e-6&&!g.weg;r-=1/120){const d=Math.min(r,1/120);g.t+=d;g.vh-=13*d;const nx=g.x+g.vx*d*T,ny=g.y+g.vy*d*T,nh=g.h+g.vh*d-RL.st(g.x,g.y,nx,ny),q=this.feld(nx,ny,nh);
       if(q){g.weg=1;this.haft(g.k,q.o?{...q,x:g.x,y:g.y,h:g.h}:{boden:1,x:g.x,y:g.y,h:flaecheAn(g.x,g.y,g.h+.2),f:g.f||0},g.a);break}
       const b=flaecheAn(nx,ny,g.h+.25);g.x=nx;g.y=ny;g.h=nh;if(nh<=b+.03||g.t>6){g.weg=1;this.haft(g.k,{boden:1,x:nx,y:ny,h:b,f:clamp(Math.floor((b+.3)/EH),0,etagen())},g.a)}}},
   takt(dt){for(const g of this.W)this.wurfflug(g,dt);if(this.W.some(g=>g.weg))this.W=this.W.filter(g=>!g.weg);for(const g of this.R)this.flug(g,dt);if(this.R.some(g=>g.weg))this.R=this.R.filter(g=>!g.weg);

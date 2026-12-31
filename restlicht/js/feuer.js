@@ -15,7 +15,7 @@ for(const k in KUG.W){const q=KUG.W[k],w=I[k];if(!w){delete KUG.W[k];continue}w.
      // Auf den Hubschrauber fliegt die Kugel gemächlicher, sonst springt sie durch ihn hindurch
      if(s.luft){const m=Math.min(1,900/v);s.vx*=m;s.vy*=m;s.l/=m;if(s.l0)s.l0/=m;if(s.lz)s.lz/=m;continue}if(s.tn==null)continue;
      const a=Math.random()*TAU,d=(w.pel?Math.sqrt(Math.random()):Math.random())*k,b=EGO.yaw+Math.cos(a)*d;s.ya=b;s.tn=Math.tan(clamp(EGO.nick+Math.sin(a)*d,-1.5,1.5));s.vx=Math.cos(b)*v;s.vy=Math.sin(b)*v;s.fv=v/T;
-     if(s.tn<0&&!s.hi){const D=(s.ey-(S.fz||0)*EH)/-s.tn*T;if(D<w.rg){const x=s.px+Math.cos(b)*D,y=s.py-6+Math.sin(b)*D;s.l=Math.min(s.l,(D+7)/v);KUG.B.push({s,x,y,v,t:D/v+.02,Z})}}}return r};
+     if((s.tn<0||RL.da())&&!s.hi){const D=RL.da()&&!S.fz?RL.strecke(P.x/T,P.y/T,b,Math.atan(s.tn),s.ey,.3,w.rg/T+9)*T:s.tn<0?(s.ey-(S.fz||0)*EH)/-s.tn*T:1e9;if(D<w.rg){const x=s.px+Math.cos(b)*D,y=s.py-6+Math.sin(b)*D;s.l=Math.min(s.l,(D+7)/v);KUG.B.push({s,x,y,v,t:D/v+.02,Z})}}}return r};
  // Die Kugel fällt: auf 60 Meter eine Handbreit
  const v0=ZON.von;ZON.von=function(e,s){if(!s.fv)return v0.call(this,e,s);const d=hyp(e.x-s.px,e.y-s.py)/T,ey=s.ey;s.ey=ey-4.9*(d/s.fv)**2;try{return v0.call(this,e,s)}finally{s.ey=ey}};
  const u0=update;update=function(dt){u0(dt);if(S&&P)KUG.takt(dt)};const e0=enter;enter=function(...a){KUG.B=[];KUG.bl=0;KUG.folge=0;return e0.apply(this,a)}}

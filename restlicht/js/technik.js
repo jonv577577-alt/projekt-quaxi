@@ -47,7 +47,7 @@ function ofenFuellen(i){const l=Z.box[i];let n=0;for(const[k,w]of[['erz',99],cnt
 
 // ---------- Baupläne: Stufe-2-Rezepte erst erforschen ----------
 // r.frei: Baupläne, die es in älteren Ständen noch nicht gab. Dort bleiben sie frei, nur neue Welten (S.tbv) erforschen sie
-const gelernt=r=>!r.bp||!!(S.bp&&S.bp[r.o])||!!r.frei&&(!!S.tp||!S.tbv);
+const gelernt=r=>r.auf?bauFrei(r.auf):!r.bp||!!(S.bp&&S.bp[r.o])||!!r.frei&&(!!S.tp||!S.tbv);
 function erforsche(r){return techLern(r.o)}
 
 // ---------- Verwerter ----------

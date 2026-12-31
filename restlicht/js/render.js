@@ -74,7 +74,7 @@ const REN={lv:0,cv:null,x:null,lc:null,ch:new Map(),q:new Set(),cx:0,cy:0,map:nu
     case 9:malBau(X,l,ox,oy);break;
     case 8:this.corpse(X,l[2],ox,oy);break;
     case 7:this.al=l[2]?this.ua:1;this.obj(X,l[3],l[4],l[5],l[6],ox,l[8],l[7]);this.al=1;break;
-    case 2:{const d=l[2],b=Math.abs(Math.sin(this.t*3+d.x))*3;X.fillStyle='rgba(10,12,20,.3)';X.fillRect(d.x-ox-4|0,d.y-oy+3|0,8,2);const im=IC[d.i],r=I[d.i].r||0;if(r>1){X.globalAlpha=.55;X.drawImage(glow(RAR[r]),d.x-ox-16|0,d.y-oy-20|0,32,32);X.fillStyle=RAR[r];X.globalAlpha=.35+.15*Math.sin(this.t*4);X.fillRect(d.x-ox-1|0,d.y-oy-46|0,2,40);X.globalAlpha=1}X.drawImage(im,Math.round(d.x-ox-6),Math.round(d.y-oy-9-b),12,12)}}},
+    case 2:{const d=l[2],b=Math.abs(Math.sin(this.t*3+d.x))*3;X.fillStyle='rgba(10,12,20,.3)';X.fillRect(d.x-ox-4|0,d.y-oy+3|0,8,2);const im=IC[d.i]||IC.holz,r=I[d.i].r||0;if(r>1){X.globalAlpha=.55;X.drawImage(glow(RAR[r]),d.x-ox-16|0,d.y-oy-20|0,32,32);X.fillStyle=RAR[r];X.globalAlpha=.35+.15*Math.sin(this.t*4);X.fillRect(d.x-ox-1|0,d.y-oy-46|0,2,40);X.globalAlpha=1}X.drawImage(im,Math.round(d.x-ox-6),Math.round(d.y-oy-9-b),12,12)}}},
   al:1,
   ring(X,x,y,a,b){const h=b*.8;for(let j=-h|0;j<=h;j++){const w=b*Math.sqrt(Math.max(0,1-(j/h)**2))|0,v=a*Math.sqrt(Math.max(0,1-(j/(a*.8))**2))|0;if(v>0){X.fillRect(x-w|0,y+j|0,w-v,1);X.fillRect(x+v|0,y+j|0,w-v,1)}else X.fillRect(x-w|0,y+j|0,w*2,1)}},
   disc(X,x,y,rx,ry){for(let j=-ry|0;j<=ry;j+=1){const w=rx*Math.sqrt(Math.max(0,1-(j/ry)**2))|0;X.fillRect(x-w|0,y+j|0,w*2,1)}},

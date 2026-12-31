@@ -330,3 +330,4 @@ body.ringan #act,body.ringan #bb,body.ringan #stk,body.ringan #jmp{visibility:hi
 @media(orientation:landscape) and (max-height:560px){body.ego.bld:not(.ham) #bbt b,body.ego.bld:not(.ham) #bbt span{flex:none}body.ego.bld.mbau:not(.ham) #bbt small{flex:0 1 auto;min-width:0}
 .ruhig.ego.bld:not(.ham):not(.btl) #bbt{background:none;text-shadow:0 1px 3px #000e,0 0 2px #000c}.ruhig.ego.bld.mbau:not(.ringan) #bb>button,.ruhig.ego.bld.mbau.ham #bb>button{background:#15181a8c;box-shadow:inset 0 0 0 1px #ffffff2a;border:0}.ruhig.ego.bld.mbau #bb>#blist{background:#7a4526b8}}
 #strahl{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 46%,rgba(190,178,40,.62) 112%)}#strahl[hidden]{display:none}
+.inv .ik h3{min-width:0;font-size:18px;line-height:1.1;overflow-wrap:anywhere;hyphens:auto}
