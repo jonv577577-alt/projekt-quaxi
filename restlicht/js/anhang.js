@@ -1,19 +1,19 @@
-// Restlicht: Anhänger (P.kl.hals) aus Trophäen, Perlen und Kristall. Einer zur Zeit, jeder ändert die Spielweise.
+// Restlicht: alter Schmuck (P.kl.hals) und Trophäen, nur noch zum Verkaufen.
 // Dazu der Vergleich im Rucksack: besser oder schlechter als das, was du trägst.
 'use strict';
 Object.assign(I,{
- zahn:{n:'Wolfszahn',m:20,r:1,k:'mat',d:'Trophäe vom Wolf. Für einen Anhänger.'},
- kralle:{n:'Bärenkralle',m:20,r:2,k:'mat',d:'Trophäe vom Bären. Für einen Anhänger.'},
- perlk:{n:'Perlenkette',r:2,k:'kl',sl:'hals',anh:'xp',fb:'#f4f0fa',d:'Hals. 10 % mehr Rohstoffe.'},
- wolfk:{n:'Wolfszahnkette',r:1,k:'kl',sl:'hals',anh:'kraft',fb:'#f0e6d0',d:'Hals. 10 % mehr Schaden.'},
- baerk:{n:'Bärenkralle am Band',r:2,k:'kl',sl:'hals',anh:'zaeh',fb:'#c9a078',d:'Hals. 8 % weniger Schaden.'},
- goldk:{n:'Goldene Münze',r:2,k:'kl',sl:'hals',anh:'samm',fb:'#ffcf5a',d:'Hals. 20 % mehr Rohstoffe beim Abbauen und Sammeln.'},
- mondk:{n:'Silberanhänger',r:3,k:'kl',sl:'hals',anh:'heil',fb:'#9fb8ff',d:'Hals. Heilt dich langsam, solange du nicht hungerst oder dürstest.'},
- windk:{n:'Windstein',r:3,k:'kl',sl:'hals',anh:'wind',fb:'#8ff0d8',d:'Hals. 7 % schneller laufen.'}});
-REC.push({o:'wolfk',c:{zahn:3,leder:2},s:1},{o:'perlk',c:{perle:3,leder:2},s:1},{o:'baerk',c:{kralle:2,leder:3},s:1},{o:'goldk',c:{gold:6,leder:2},s:1},{o:'mondk',c:{mondb:5,kristall:3,gold:2},s:3},{o:'windk',c:{titan:4,kristall:4,leder:2},s:3});
+ zahn:{n:'Wolfszahn',m:20,r:1,k:'mat',d:'Trophäe vom Wolf. Händler zahlen dafür.'},
+ kralle:{n:'Bärenkralle',m:20,r:2,k:'mat',d:'Trophäe vom Bären. Händler zahlen gut dafür.'},
+ perlk:{n:'Perlenkette',r:2,k:'kl',sl:'hals',anh:'xp',fb:'#f4f0fa',d:'Schmuck aus alten Zeiten. Er nützt dir nichts mehr, aber Händler zahlen dafür.'},
+ wolfk:{n:'Wolfszahnkette',r:1,k:'kl',sl:'hals',anh:'kraft',fb:'#f0e6d0',d:'Schmuck aus alten Zeiten. Er nützt dir nichts mehr, aber Händler zahlen dafür.'},
+ baerk:{n:'Bärenkralle am Band',r:2,k:'kl',sl:'hals',anh:'zaeh',fb:'#c9a078',d:'Schmuck aus alten Zeiten. Er nützt dir nichts mehr, aber Händler zahlen dafür.'},
+ goldk:{n:'Goldene Münze',r:2,k:'kl',sl:'hals',anh:'samm',fb:'#ffcf5a',d:'Schmuck aus alten Zeiten. Er nützt dir nichts mehr, aber Händler zahlen dafür.'},
+ mondk:{n:'Silberanhänger',r:3,k:'kl',sl:'hals',anh:'heil',fb:'#9fb8ff',d:'Schmuck aus alten Zeiten. Er nützt dir nichts mehr, aber Händler zahlen dafür.'},
+ windk:{n:'Windstein',r:3,k:'kl',sl:'hals',anh:'wind',fb:'#8ff0d8',d:'Schmuck aus alten Zeiten. Er nützt dir nichts mehr, aber Händler zahlen dafür.'}});
+// Schmuck mit Zauberwirkung passt nicht in eine echte Welt: Er lässt sich nicht mehr herstellen und wirkt nicht. Wer noch welchen hat, kann ihn verkaufen.
 Object.assign(ROHW,{zahn:6,kralle:22});
 MOB.wolf.dr.push(['zahn',.35,1,1]);MOB.baer.dr.push(['kralle',1,1,2]);
-const anh=k=>P&&P.kl&&P.kl.hals&&I[P.kl.hals]&&I[P.kl.hals].anh===k?1:0;
+const anh=()=>0;
 function anhTakt(dt){if(anh('heil')&&!dead&&P.hp>0&&P.hp<100&&P.food>10&&P.water>10){P.hp=Math.min(100,P.hp+dt*.45);UI.bars=1}}
 // Schmuck auf der Brust, passt sich der Blickrichtung an
 function anhMal(X,x,y){const d=P.kl&&P.kl.hals&&I[P.kl.hals];if(!d||P.dir===1||P.roll>0)return;const k=P.dir===2?2:P.dir===3?-3:-1;X.fillStyle='#2a1e1a';X.fillRect(x+k-1,y-18,4,1);X.fillRect(x+k-1,y-17,4,3);X.fillStyle=d.fb;X.fillRect(x+k,y-17,2,2);if(d.r>2&&Math.sin(REN.t*2.4)>.6){X.fillStyle='#ffffff';X.fillRect(x+k,y-17,1,1)}}

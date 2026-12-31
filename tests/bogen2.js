@@ -4,9 +4,9 @@ const r=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').h
  t('kein altes Ziel verloren',A.every(n=>N.includes(n)),A.filter(n=>!N.includes(n)));t('keins doppelt',new Set(N).size===N.length&&N.length===A.length+2,[N.length,A.length]);
  t('Waffe vor Rüstung vor Wachen vor Kiste vor Handel',wo('Besorg')<wo('Trage eine Rü')&&wo('Trage eine Rü')<wo('Besiege 3')&&wo('Besiege 3')<wo('Knack')&&wo('Knack')<wo('Finde den Handels'),[wo('Besorg'),wo('Knack')]);
  // Jeder Stand der Fassungen 16 und 17: Was erledigt war, bleibt erledigt, das neue Ziel ist offen
- const FI=A.findIndex(n=>n.startsWith('Stelle einen Schutzanzug')),schlecht=[];for(const v of[16,17])for(let q=1;q<A.length;q++){neu(S=>{S.qv=v;S.q=q;S.kap=0});const weg=A.slice(0,v===16&&q>FI?q-1:q),z=S.zd||[];if(v===16&&q>FI&&z.includes(A[q-1]))schlecht.push([v,q,'zu viel']);if(S.qv!==18||weg.some(n=>!z.includes(n))||S.q<Q.length&&z.includes(Q[S.q][0]))schlecht.push([v,q,S.q])}
+ const FI=A.findIndex(n=>n.startsWith('Stelle einen Schutzanzug')),schlecht=[];for(const v of[16,17])for(let q=1;q<A.length;q++){neu(S=>{S.qv=v;S.q=q;S.kap=0});const weg=A.slice(0,v===16&&q>FI?q-1:q),z=S.zd||[];if(v===16&&q>FI&&z.includes(A[q-1]))schlecht.push([v,q,'zu viel']);if(S.qv!==19||weg.some(n=>!z.includes(n))||S.q<Q.length&&z.includes(Q[S.q][0]))schlecht.push([v,q,S.q])}
  t('Umzug von 16 und 17: nichts verloren, nichts geschenkt',!schlecht.length,schlecht.slice(0,6));
- neu();t('neuer Stand beginnt vorn',S.q===0&&S.qv===18&&!(S.zd||[]).length,[S.q,S.qv]);
+ neu();t('neuer Stand beginnt vorn',S.q===0&&S.qv===19&&!(S.zd||[]).length,[S.q,S.qv]);
  neu(S=>{S.qv=17;S.q=12});const z1=JSON.stringify([S.q,S.zd]);S=unpackState(SAVE.rec(S));play();paused=true;t('zweites Laden ändert nichts',JSON.stringify([S.q,S.zd])===z1,z1.slice(0,60));
  const q=a=>Q.find(q=>q[0].startsWith(a))[1]();neu();t('ohne Waffe offen',q('Besorg')[0]===0);add('bogen',1);t('Bogen zählt nicht',q('Besorg')[0]===0);add('pistole',1);t('gefundene Pistole zählt',q('Besorg')[0]===1);
  neu();E.length=0;const e=spawn('pluend',P.x+60,P.y);hurtMob(e,9999,0,0);const f=spawn('schuetze',P.x+60,P.y);MS.bot=1;hurtMob(f,9999,0,0);MS.bot=0;const g=spawn('schlurf',P.x+60,P.y);hurtMob(g,9999,0,0);t('nur eigene Siege über Bewaffnete zählen',S.st.wach===1,S.st.wach);

@@ -89,7 +89,7 @@ function meerTakt(dt){const r=S.raft,p=S.p;
   // Kälte
   const kalt=S.wo&&!dead&&!sail()&&S.over.poi[1]&&hyp(S.over.poi[1].x-p.x/T,S.over.poi[1].y-p.y/T)<S.over.poi[1].r*1.25&&!anDeck()||!S.wo&&!S.in&&!dead&&!!S.over.kf&&!faehrt()&&!fliegt()&&S.over.g[tx(p.y)*S.over.w+tx(p.x)]===G.SNOW,wa=waermeK()+.8*mahl('warm'),c0=P.cold||0;
   if(kalt&&!lit(P.x,P.y)&&wa<1)P.cold=Math.min(100,c0+dt*(isNight()?2.6:1.7)*(1-wa));else if(c0&&(S.wo||S.in))P.cold=Math.max(0,c0-dt*(kalt?14:9));
-  if(c0<45&&P.cold>=45)say('Dir wird kalt! Mach Feuer oder zieh dich warm an.');if(P.cold>=100&&!dead){p.ct=(p.ct||0)+dt;if(p.ct>1){p.ct=0;const kd=S.wo?4:2;p.hp-=kd;UI.bars=1;num(p.x,p.y-22,'-'+kd,'#a5dcf7');if(p.hp<=0)return die('Kälte')}}
+  if(c0<45&&P.cold>=45)say('Dir wird kalt! Mach Feuer oder zieh dich warm an.');if(P.cold>=100&&!dead){p.ct=(p.ct||0)+dt;if(p.ct>1){p.ct=0;const kd=S.wo?4:2;/* Nässe und Nacht schwächen nur, tödlich ist Kälte im Schnee und auf den anderen Inseln */if(S.wo||kalt||p.hp>26){p.hp-=kd;UI.bars=1;num(p.x,p.y-22,'-'+kd,'#a5dcf7');if(p.hp<=0)return die('Kälte')}}}
   // Lava
   if(S.wo&&!dead&&P.roll<=0&&S.fz===0&&Z===S.over&&bodenArt(P.x,P.y+3)===G.LAVA&&Z.g[idx(tx(P.x),tx(P.y))]!==G.WOOD){if(!(P.lt>S.play)){P.lt=S.play+.5;hurt(11,P.x-(P.kx||1),P.y+4,'Lava');for(let k=0;k<8;k++)part(P.x,P.y,'#ff7a2e',60)}}
   angelTakt(dt);

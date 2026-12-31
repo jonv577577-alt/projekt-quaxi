@@ -1,6 +1,7 @@
 #!/bin/bash
 # Veröffentlichen: tests/online.sh "Text". Committet, lädt hoch und vergleicht die Dateien im Netz.
 cd "$(dirname "$0")/.."; V=$(cat restlicht/version.txt); B=https://jonv577577-alt.github.io/projekt-quaxi/restlicht
+[[ "$V" =~ ^[0-9]+$ ]] || { echo "version.txt ist leer oder kaputt"; exit 1; }
 grep -q "data-v=\"$V\"" restlicht/index.html && ! grep -o '?v=[0-9]*' restlicht/index.html | grep -vqx "?v=$V" || { echo "Versionsnummern passen nicht"; exit 1; }
 git add restlicht tests && git commit -qm "$1
 

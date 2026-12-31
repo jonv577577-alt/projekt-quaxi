@@ -7,7 +7,7 @@ const a=await p.evaluate(()=>{const cx=80,cy=84;for(let y=-6;y<7;y++)for(let x=-
 await p.waitForTimeout(400);await p.close();s.close();s=mk(NEU,8831);const q=await c.newPage();q.on('pageerror',e=>errs.push(e.stack));await q.goto('http://localhost:8831/');await q.waitForFunction(()=>!$('go').disabled);await q.waitForTimeout(500);
 await q.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.offsetParent&&/Weiterspielen/.test(b.textContent));b.click()});await q.waitForTimeout(600);
 const ok=(t,v,x='')=>console.log((v?'ok   ':'FEHL ')+t+' '+x);
-const r=await q.evaluate(()=>{spawner=()=>{};E=[];return{holz:cnt('holz'),q:S.q,n:Q[S.q][0],zd:S.zd||[],k:Z.box[idx(77,84)],w:Z.o[idx(80,81)]===OID.wall2,fz:S.fz}});ok('Alter Stand geladen',r.holz===a.holz&&(r.q===a.q||(!a.alt.includes(r.n)&&a.alt.slice(0,a.q).every(n=>r.zd.includes(n))))&&r.k&&r.k[0].q===9&&r.w&&r.fz===0,JSON.stringify({...a,alt:0})+JSON.stringify({...r,zd:r.zd.length}));
+const r=await q.evaluate(()=>{spawner=()=>{};E=[];return{holz:cnt('holz'),q:S.q,n:Q[S.q][0],zd:S.zd||[],k:Z.box[idx(77,84)],w:Z.o[idx(80,81)]===OID.wall2,fz:S.fz}});ok('Alter Stand geladen',r.holz===a.holz&&(r.q===a.q||r.n===a.alt[a.q]||(!a.alt.includes(r.n)&&a.alt.slice(0,a.q).every(n=>r.zd.includes(n))))&&r.k&&r.k[0].q===9&&r.w&&r.fz===0,JSON.stringify({...a,alt:0})+JSON.stringify({...r,zd:r.zd.length}));
 const bau=async id=>{await q.evaluate(()=>UI.open('build'));await q.tap(`[data-a="build:${id}"]`);await q.waitForTimeout(150)};
 await bau('stair');await q.evaluate(()=>{P.ang=0});await q.waitForTimeout(150);await q.screenshot({path:path.join(OUT,'bau1.png')});
 const tapPut=async()=>{await q.evaluate(()=>doBuild());await q.waitForTimeout(200)};

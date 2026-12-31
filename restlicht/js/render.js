@@ -182,4 +182,4 @@ const REN={lv:0,cv:null,x:null,lc:null,ch:new Map(),q:new Set(),cx:0,cy:0,map:nu
   mapCanvas(){const Z=S.in?S.dun:S.over;if(this.map)return this.map;const F=this.mapF=Math.max(1,Math.ceil(Z.w/1024)),w=Math.ceil(Z.w/F),h=Math.ceil(Z.h/F),c=cv(w,h),im=c.x.createImageData(w,h),s=S.seen||{},R=Z.w>>3;for(let b=0;b<h;b++)for(let a=0;a<w;a++){const x=Math.min(Z.w-1,a*F+(F>>1)),y=Math.min(Z.h-1,b*F+(F>>1)),i=y*Z.w+x,k=(y>>3)*R+(x>>3);let q=GR[Z.g[i]][2],o=O[Z.o[i]];if(o){if(o.wall)q=[196,184,170];else if(o.id==='sperr')q=[150,110,80];else if(o.id==='oak'||o.id==='pine')q=[43,76,46];else if(o.st)q=[240,190,90];else if(o.tl==='pick')q=[130,134,140]}const v=Z.lvl||s[k]?1:0;if(!v)q=[(a+b)%4===0?52:44,(a+b)%4===0?48:41,46];s4(im.data,(b*w+a)*4,q[0],q[1],q[2],255)}c.x.putImageData(im,0,0);return this.map=c}
 };
 // Regen: hängt nur von Spielzeit und Welt ab, ist nach dem Laden also gleich. Nie an Tag 1 und nie beim Blutmond.
-function rainNow(){if(!S||S.in||S.t<2.1||blood())return 0;return clamp((vnoise(S.t*3.4,.5,(S.seed&4095)+17)-.66)*7,0,1)}
+function rainNow(){if(!S||S.in||S.t<2.1||blood())return 0;return clamp((vnoise(S.t*3.4/NWK,.5,(S.seed&4095)+17)-.66)*7,0,1)}

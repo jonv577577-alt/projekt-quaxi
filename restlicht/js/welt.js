@@ -14,7 +14,7 @@ function weltTakt(dt){
   for(let k=BRAND.length-1;k>=0;k--){const b=BRAND[k],o=Z===S.over&&O[Z.o[b.i]];b.t-=dt;const x=b.i%S.over.w*T+8,y=(b.i/S.over.w|0)*T+8;if(Z!==S.over)continue;if(!o||o.id!==b.id){BRAND.splice(k,1);continue}
     for(let q=0;q<2;q++)if(Math.random()<dt*26)FX.push({x:x+Math.random()*18-9,y:y-8-Math.random()*26,vx:Math.random()*10-5,vy:-30,c:['#ffe08a','#ff9a2e','#e2562a','#3a3438'][Math.random()*4|0],l:.8,z:2+(Math.random()*2|0),sm:Math.random()<.2?1:0});
     if((b.l=(b.l||0)-dt)<=0){b.l=.1;LTS.push({x,y:y-14,r:78+Math.random()*12,l:.14,c:'#ff9a42'})}
-    if(b.t<=0){BRAND.splice(k,1);fell(b.i,o,x-4);delete Z.hp[b.i];Z.gone.push([b.i,o.id,+(S.t+(o.re||2)).toFixed(2)]);setObj(b.i,0);SND.fx('fall');drop('kohle',2+Math.floor(Math.random()*3),x,y);drop('holz',5,x+7,y+4)}}
+    if(b.t<=0){BRAND.splice(k,1);fell(b.i,o,x-4);delete Z.hp[b.i];Z.gone.push([b.i,o.id,+(S.t+(o.re||2)*NWK).toFixed(2)]);setObj(b.i,0);SND.fx('fall');drop('kohle',2+Math.floor(Math.random()*3),x,y);drop('holz',5,x+7,y+4)}}
   if(METE&&draus){const m=METE;m.t+=dt;if(m.t<1.5){LTS.push({x:P.x,y:P.y,r:230,l:.05,c:'#9fd8ff'})}else{METE=null;meteorEin(m)}}
   if((weT-=dt)>0)return;weT=.6;if(!draus)return;const w=WE(),d=dayNo(),n=nightNo(),f=frac();
   // Meteorit: alle vier Nächte

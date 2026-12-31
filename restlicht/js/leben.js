@@ -45,7 +45,7 @@ function beetTun(i,o){
   else return say('Es wächst noch');SAVE.now(S)}
 function tonneTun(i,o){if(o.id==='tonne')return say('Noch leer. Bei Regen füllt sie sich schnell.');const n=Math.min(4,cnt('flasche'));if(!n&&P.water>=98)return say('Bring leere Flaschen mit');if(n){take('flasche',n);add('wasser',n)}else P.water=Math.min(100,P.water+60);setObj(i,'tonne');SND.fx('drink');UI.dirty=1;SAVE.now(S)}
 let wachsS=null;
-function wachsen(){const d=wachsS==null?0:S.t-wachsS;wachsS=S.t;if(!(d>0)||d>3)return;stallTakt(d);const rn=rainNow()>.15,a=OID.beetw,b=OID.tonne;for(const z of[S.over,...(S.ups||[])])onZ(z,()=>{for(const i of besL(z)){const o=z.o[i];if(o===a){if(Math.random()<d*(rn?1.6:1.1))setObj(i,'beetr')}else if(o===OID.beetx){if(Math.random()<d*(rn?1.6:1.1))setObj(i,'beetxr')}else if(o===b&&Math.random()<d*(rn?14:1.3))setObj(i,'tonnev')}})}
+function wachsen(){const d=wachsS==null?0:(S.t-wachsS)/NWK;wachsS=S.t;if(!(d>0)||d>3)return;stallTakt(d);const rn=rainNow()>.15,a=OID.beetw,b=OID.tonne;for(const z of[S.over,...(S.ups||[])])onZ(z,()=>{for(const i of besL(z)){const o=z.o[i];if(o===a){if(Math.random()<d*(rn?1.6:1.1))setObj(i,'beetr')}else if(o===OID.beetx){if(Math.random()<d*(rn?1.6:1.1))setObj(i,'beetxr')}else if(o===b&&Math.random()<d*(rn?14:1.3))setObj(i,'tonnev')}})}
 
 // ---------- Hund ----------
 let DOG=null;

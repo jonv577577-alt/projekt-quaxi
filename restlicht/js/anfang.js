@@ -8,8 +8,8 @@ const ANF=[null,
   ['Baue 4 Wände und eine Tür',()=>[ANW(),5],'Am besten um deinen Schlafsack herum'],
   ['Entdecke 3 Orte in der Nähe',()=>[(S.st.orte||0)-(S.an.o??(S.st.orte||0)),3],'Schau auf die Karte. Vor der Dunkelheit wieder daheim sein!'],
   ['Überlebe die erste Nacht',()=>[S.st.dawn||0,1],'Ab Mitternacht kannst du im Schlafsack bis zum Morgen schlafen']];
-// Was oben links steht: solange die erste Nacht das Ziel ist, führt der erste Tag
-function anZiel(q){const a=S.an;return a&&a.s>0&&!S.wo&&!S.in&&q&&q[0].startsWith('Überlebe die erste')?ANF[a.s]||q:q}
+// Was oben links steht: Rauch, Koffer und die ersten Wände gehen dem Ziel „Hütte“ voraus, danach zählen die normalen Ziele
+function anZiel(q){const a=S.an;return a&&a.s>0&&!S.wo&&!S.in&&q&&(q[0].startsWith('Überlebe die erste')||a.s<4&&q[0].startsWith('Baue eine Hütte'))?ANF[a.s]||q:q}
 // Nächster kleiner Ort, den man noch nicht kennt
 const anOrt=()=>(S.over.fo||[]).filter(f=>!f.s).sort((a,b)=>hyp(a.x*T-P.x,a.y*T-P.y)-hyp(b.x*T-P.x,b.y*T-P.y))[0];
 const anPfeil=()=>S.an&&!S.wo&&!S.in&&S.an.s===4&&anO?[{x:anO.x*T+8,y:anO.y*T+8,c:'#ffffff',n:FO[anO.k].n}]:S.an&&!S.wo&&!S.in&&(S.an.s===1||S.an.s===2)?[{x:S.an.i%S.over.w*T+8,y:(S.an.i/S.over.w|0)*T+8,c:'#ffffff',n:'Rauch'}]:[];
@@ -33,7 +33,7 @@ function anfangTakt(dt){const a=S.an;if(!a||S.tp||S.wo||a.s>5)return;
   if(a.s===0){if(S.in||S.fz||isNight()||!(S.q>=5||S.play>200))return;if(!anLager()){anSchritt(3);return}anSchritt(1);UI.big('Rauch über den Bäumen','Da hat jemand ein Feuer gemacht');SND.fx('dawn');return}
   if(a.s===1&&!S.in&&hyp(a.i%S.over.w*T+8-P.x,(a.i/S.over.w|0)*T+8-P.y)<62){anSchritt(2);say('Das Feuer brennt noch. Niemand da.')}
   if((a.s===1||a.s===2)&&isNight()){anSchritt(5);return}
-  if(a.s===3){if(ANW()>=5){add('verband',2);add('stoff',4);xp(12);SND.fx('quest');UI.done('Baue 4 Wände und eine Tür');anSchritt(4)}else if(isNight())anSchritt(5)}}
+  if(a.s===3){if(ANW()>=5){add('verband',2);add('stoff',4);xp(12);SND.fx('quest');UI.done('Baue 4 Wände und eine Tür');anSchritt(5)}else if(isNight())anSchritt(5)}}
 {const o0=openBox;openBox=function(i,o){o0(i,o);const a=S.an;if(a&&a.i===i&&(a.s===1||a.s===2)&&!S.in&&!S.wo){anSchritt(3);SND.fx('quest');setTimeout(()=>{if(S&&S.an===a&&!dead)UI.big('Ein Zettel','„Sie kommen, wenn es dunkel wird. Bau dir Wände.“')},UI.p?60:0)}}}
 // Auftakt: drei Zeilen auf Schwarz, dann schlägt man die Augen auf. Steuern geht sofort.
 function auftakt(){const d=$('vor');if(!d)return;d.hidden=false;d.classList.remove('an');void d.offsetWidth;d.classList.add('an');clearTimeout(auftakt.t);auftakt.t=setTimeout(()=>{d.hidden=true},6200)}

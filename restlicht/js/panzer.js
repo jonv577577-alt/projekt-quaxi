@@ -7,7 +7,7 @@ const pzWer='der Spähpanzer';
 let pzT=0,pzM=0,pzL=0;
 // Bäume und Zäune walzt er um
 const pzHolz=o=>o&&o.so&&o.tl==='axe'&&!o.st&&o.dr;
-function pzWalz(e){const X=tx(e.x),Y=tx(e.y);for(let y=Y-1;y<=Y+1;y++)for(let x=X-1;x<=X+1;x++){const o=objAt(x,y);if(!pzHolz(o)||hyp(x*T+8-e.x,y*T+8-e.y)>21)continue;const i=idx(x,y);fell(i,o,e.x);delete Z.hp[i];Z.gone.push([i,o.id,+(S.t+(o.re||2)).toFixed(2)]);setObj(i,0);if(hyp(x*T-P.x,y*T-P.y)<260)SND.fx('fall')}}
+function pzWalz(e){const X=tx(e.x),Y=tx(e.y);for(let y=Y-1;y<=Y+1;y++)for(let x=X-1;x<=X+1;x++){const o=objAt(x,y);if(!pzHolz(o)||hyp(x*T+8-e.x,y*T+8-e.y)>21)continue;const i=idx(x,y);fell(i,o,e.x);delete Z.hp[i];Z.gone.push([i,o.id,+(S.t+(o.re||2)*NWK).toFixed(2)]);setObj(i,0);if(hyp(x*T-P.x,y*T-P.y)<260)SND.fx('fall')}}
 // Alle Felder rund ums Lager, auf die der Panzer passt
 function pzFeld(p){const W=Z.w,s=new Set(),so=new Uint8Array(W*Z.h),x0=Math.max(2,p.x-PZR),x1=Math.min(W-3,p.x+PZR),y0=Math.max(2,p.y-PZR),y1=Math.min(Z.h-3,p.y+PZR);
   for(let y=y0-1;y<=y1+1;y++)for(let x=x0-1;x<=x1+1;x++){const i=y*W+x,o=O[Z.o[i]];so[i]=Z.g[i]===G.WATER||Z.g[i]===G.VOID||Z.g[i]===G.LAVA||o&&o.so&&!pzHolz(o)?1:0}
