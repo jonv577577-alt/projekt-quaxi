@@ -155,8 +155,8 @@ diff -ruN '--exclude=*.png' n115/tests/signal.js n117/tests/signal.js
   await c.addInitScript(()=>{window.NETZTEST=1;const L=new Set();window._bc=(k,m)=>{for(const q of L)if(q.k===k&&q.onmessage)q.onmessage({data:JSON.parse(m)})};window.BroadcastChannel=class{constructor(k){this.k=k;L.add(this)}postMessage(m){_post(this.k,JSON.stringify(m))}close(){L.delete(this)}}});
 diff -ruN '--exclude=*.png' n115/tests/stimme.js n117/tests/stimme.js
 --- n115/tests/stimme.js	1970-01-01 00:00:00.000000000 +0000
-+++ n117/tests/stimme.js	2026-12-31 05:05:12.547468700 +0000
-@@ -0,0 +1,28 @@
++++ n117/tests/stimme.js	2026-12-31 05:08:04.283939353 +0000
+@@ -0,0 +1,30 @@
 +// Miteinander reden: Mikrofon ist aus, bis man tippt; Stimme kommt an, wird mit der Entfernung leiser, Team überall, Stumm, Ende
 +process.env.EGO='1';process.env.QUER='1';const {chromium,devices}=require('playwright'),srv=require('./srv');const PO=9797;(async()=>{let bad=0;const ok=(n,v,z='')=>{if(!v)bad++;console.log(v?'ok':'BAD',n,z)};
 +const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--disable-features=WebRtcHideLocalIpsWithMdns','--allow-loopback-in-peer-connection','--autoplay-policy=no-user-gesture-required']}),alle=[],er=[];
@@ -168,7 +168,7 @@ diff -ruN '--exclude=*.png' n115/tests/stimme.js n117/tests/stimme.js
 +await A.evaluate(()=>{window.H=(n,d=.05)=>{for(let i=0;i<n;i++)update(d)}});await B.evaluate(()=>{window.H=(n,d=.05)=>{for(let i=0;i<n;i++)update(d)}});
 +const code=await A.evaluate(async()=>{NET.name='Anna';await NET.host();return NET.code});await B.evaluate(async c=>{NET.name='Ben';await NET.bei(c)},code);await w(1500);
 +for(const p of[A,B])await p.evaluate(()=>{window.TO=[];REN.draw=(d=>{let n=0;return function(...a){if(n++%8===0)return d.apply(this,a)}})(REN.draw);UI.toast=t=>TO.push(t);SND.start();const n=navigator.mediaDevices,g=n.getUserMedia.bind(n);window.MI=0;n.getUserMedia=(...a)=>{MI++;return g(...a)}});
-+const nah=async d=>{const o=await A.evaluate(()=>{const s=S.over;P.x=s.sx;P.y=s.sy;return[P.x,P.y]});await B.evaluate(([o,d])=>{P.x=o[0]+d*T;P.y=o[1];if(boxHit(P.x,P.y,4))P.y+=T},[o,d]);await w(1300)};await nah(2);
++const nah=async d=>{const o=await A.evaluate(()=>{const s=S.over;P.x=s.sx;P.y=s.sy;return[P.x,P.y]});await B.evaluate(([o,d])=>{P.x=o[0]+d*T;P.y=o[1];if(boxHit(P.x,P.y,4))P.y+=T},[o,d]);for(let i=0;i<40;i++){await w(300);if(await A.evaluate(d=>{const s=NET.sp.get(2);return Math.abs(hyp(s.e.x-P.x,s.e.y-P.y)/T-d)<2},d))break}};await nah(2);
 +const st=await Promise.all([A,B].map(p=>p.evaluate(()=>[MI,REDEN.an,getComputedStyle($('mic')).display,!$('mic').classList.contains('an')])));ok('Mikrofon ist von selbst aus',st.every(q=>!q[0]&&!q[1]&&q[2]==='grid'&&q[3]),JSON.stringify(st));
 +await B.evaluate(()=>$('mic').click());let q=null;for(let i=0;i<24;i++){await w(500);q=await A.evaluate(()=>{const q=REDEN.rx.get(2);return q&&[q.pc.connectionState,!!q.g,q.g?+q.g.gain.value.toFixed(2):0,+q.lv.toFixed(2)]});if(q&&q[0]==='connected'&&q[2]>.6&&q[3]>.03)break}
 +ok('Gast redet, Gastgeber hört ihn',q&&q[0]==='connected'&&q[2]>.6&&q[3]>.03,JSON.stringify(q));
@@ -178,6 +178,8 @@ diff -ruN '--exclude=*.png' n115/tests/stimme.js n117/tests/stimme.js
 +await nah(18);const g1=await g();await nah(60);const g2=await g();ok('Leiser mit der Entfernung, weit weg nichts',g1[1]>.1&&g1[1]<.6&&g2[1]===0,g1+' | '+g2);
 +await A.evaluate(()=>{TEAM.l=new Map([[1,1],[2,1]])});const g3=await g();ok('Team hört man überall wie durch Funk',g3[1]===.6&&g3[2]===1,g3+'');
 +await A.evaluate(()=>REDEN.stumm.add(2));const g4=await g();ok('Einzelne stumm stellen',g4[1]===0);await A.evaluate(()=>REDEN.stumm.clear());
++// Kein Knopf liegt auf einem anderen
++for(const[b,h]of[[844,390],[750,342],[667,375],[932,430],[812,375]]){await A.setViewportSize({width:b,height:h});await w(500);const u=await A.evaluate(()=>{const R=[...document.querySelectorAll('#hud button')].filter(q=>q.offsetParent&&getComputedStyle(q).visibility!=='hidden'&&+getComputedStyle(q).opacity>.05).map(q=>[q.id||q.className,q.getBoundingClientRect()]).filter(q=>q[1].width>4),l=[];for(const[n,a]of R)if(n==='mic'||n==='chb')for(const[m,c]of R)if(m!==n&&Math.min(a.right,c.right)-Math.max(a.left,c.left)>1&&Math.min(a.bottom,c.bottom)-Math.max(a.top,c.top)>1)l.push(n+'/'+m);return l});ok('Knöpfe frei bei '+b+'x'+h,!u.length,u.join())}
 +// Beide zugleich
 +await A.evaluate(()=>$('mic').click());let r=null;for(let i=0;i<24;i++){await w(500);r=await B.evaluate(()=>{const q=REDEN.rx.get(1);return q&&q.pc.connectionState});if(r==='connected')break}ok('Beide können zugleich reden',r==='connected'&&await A.evaluate(()=>REDEN.rx.get(2)?.pc.connectionState)==='connected',r);
 +await B.evaluate(()=>$('mic').click());await w(900);const z=await Promise.all([A.evaluate(()=>[REDEN.rx.size,REDEN.an]),B.evaluate(()=>[REDEN.an,REDEN.st,REDEN.tx.size,REDEN.rx.size])]);ok('Ausschalten beendet nur die eigene Leitung',z[0][0]===0&&z[0][1]===1&&!z[1][0]&&!z[1][1]&&z[1][2]===0&&z[1][3]===1,JSON.stringify(z));
