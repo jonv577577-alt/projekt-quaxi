@@ -1,6 +1,6 @@
 // Restlicht: Ton. Hall je nach Ort, Schüsse je Waffe, Treffer aus mehreren Schichten, Geräusche aus der Ferne. Alles erzeugt, keine Dateien.
 'use strict';
-let HS=0; // wie viel des nächsten Klangs in den Hall geht
+let KNW='',HS=0; // wie viel des nächsten Klangs in den Hall geht
 const HALL={offen:[1.5,2.6,.30,.22],haus:[.4,2.2,.34,.5],bunker:[1.7,2,.42,.4],hoehle:[2.6,1.7,.5,.24]},IRS={};
 // Raumantwort: abklingendes Rauschen, erst dunkler gefiltert, mit einzelnen frühen Rückwürfen
 function raumHall(c,k){if(IRS[k])return IRS[k];const[T0,p,,hell]=HALL[k],n=Math.floor(c.sampleRate*T0),b=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let l=0;for(let i=0;i<n;i++){const q=i/n;l+=((Math.random()*2-1)-l)*hell*(1-q*.6);d[i]=l*Math.pow(1-q,p*2)}for(let j=0;j<5;j++){const i=Math.floor(c.sampleRate*((k==='offen'?.07:.012)*(j+1)*(1+ch*.13)));if(i<n)d[i]+=.5*(j%2?-1:1)/(j+1)}}return IRS[k]=b}
@@ -13,7 +13,7 @@ const f0=SND.fx;SND.fx=function(n){const f=TON[n];if(!f)return f0.call(this,n);c
 const KNALL={pistole:[.62,2300,.16,130,.5],karab:[.7,2700,.17,115,.7],gewehr:[.95,1900,.34,84,1],mp:[.46,3000,.1,150,.4],donner:[.95,1300,.38,70,.9]};
 const klinge=()=>['machete','glut','blutaxt','asche','obsk','tklinge','steinaxt','axt'].includes(P&&P.held);
 const TON={
-  shot(r){const[v,f,d,s,h]=KNALL[!ORT&&P?weapon().id:'karab']||KNALL.karab;HS=h;this.noise(.014,5600,{t:'highpass',v:v*.75});this.noise(d,f*r,{t:'lowpass',to:170,v});this.tone(s*r,.17,{to:36,v:v*.62,t:'sine'});HS=h*.5;this.noise(d*2.6,700*r,{t:'lowpass',to:90,v:v*.2,w:.03});HS=0;if(!ORT){this.noise(.02,3400*r,{v:.11,q:5,w:.075});this.tone(1900*r,.03,{v:.025,t:'square',w:.08})}},
+  shot(r){const[v,f,d,s,h]=KNALL[!ORT&&P?weapon().id:KNW||'karab']||KNALL.karab;HS=h;this.noise(.014,5600,{t:'highpass',v:v*.75});this.noise(d,f*r,{t:'lowpass',to:170,v});this.tone(s*r,.17,{to:36,v:v*.62,t:'sine'});HS=h*.5;this.noise(d*2.6,700*r,{t:'lowpass',to:90,v:v*.2,w:.03});HS=0;if(!ORT){this.noise(.02,3400*r,{v:.11,q:5,w:.075});this.tone(1900*r,.03,{v:.025,t:'square',w:.08})}},
   leise(r){HS=.15;this.noise(.07,1500*r,{t:'lowpass',to:300,v:.24});this.tone(170*r,.06,{to:70,v:.16,t:'sine'});this.noise(.02,3600,{v:.12,q:5,w:.05})},
   bow(r){this.tone(196*r,.2,{v:.16,to:148,t:'triangle'});this.tone(392*r,.09,{v:.06,to:290});this.noise(.18,1500*r,{v:.13,to:4200,q:1.4});this.noise(.03,900,{v:.18,t:'lowpass'})},
   tur(r){HS=.3;this.noise(.01,5200,{t:'highpass',v:.26});this.noise(.11,2200*r,{t:'lowpass',to:300,v:.34});this.tone(150*r,.08,{to:52,v:.2,t:'sine'})},

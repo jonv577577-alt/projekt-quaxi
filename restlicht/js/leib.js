@@ -19,7 +19,7 @@ const LEIB={
  mensch(e,d,von,kx,ky){const s=e.s||e.n;s.hp=(s.hp??100)-d;s.hpT=S.t;blutSpritz({k:'pluend',m:LEIBM,x:e.x,y:e.y},kx,ky,d);SND.bei(e,'hit');num(e.x,e.y-22,Math.round(d),'#fff4e0');e.angst=6;if(s.hp>0){if(von==='ich'&&!(this.rT>S.play)){this.rT=S.play+6;say(s.n+': Hör auf! Ich gehöre zu dir!')}return}
   DEAD.push({z:e.z||0,k:e.k,d:e.dir||0,x:e.x,y:e.y,l:9,fo:5,vx:kx,vy:ky});if(DEAD.length>24)DEAD.shift();SND.bei(e,'die');if(e.s){S.le=S.le.filter(q=>q!==s);LEUT=LEUT.filter(q=>q!==e)}else{S.not=null;GAST=null}UI.big(s.n+' ist tot',von==='ich'?'Du hast einen Verbündeten getötet':'');UI.dirty=1;SAVE.now(S)},
  // Alle Ziele in dieser Ebene: {e Ort und Art, r Halbmesser, f Treffer}
- liste(){const l=[];if(!S||S.in||S.wo||S.gast||S.tp)return l;if(!S.fz){if(PW&&PWO===S.over)for(const e of PW)l.push({e:e.zk||(e.zk={k:'pfe'+e.v,get x(){return e.x},get y(){return e.y},z:0}),r:9,f:(d,v,a,b)=>this.wild(e,d,v,a,b)});const f=S.pf;if(f&&!f.r)l.push({e:{k:'pfe'+f.v,x:f.x,y:f.y,z:0},r:9,f:(d,v,a,b)=>this.eigen(d,v,a,b)})}
+ liste(){const l=[];if(!S||S.in||S.wo||S.tp)return l;if(!S.fz){if(PW&&PWO===S.over)for(const e of PW)l.push({e:e.zk||(e.zk={k:'pfe'+e.v,get x(){return e.x},get y(){return e.y},z:0}),r:9,f:(d,v,a,b)=>this.wild(e,d,v,a,b)});const f=S.pf;if(f&&!f.r)l.push({e:{k:'pfe'+f.v,x:f.x,y:f.y,z:0},r:9,f:(d,v,a,b)=>this.eigen(d,v,a,b)})}
   for(const e of LEUT)if((e.z||0)===S.fz)l.push({e,r:5,m:1,f:(d,v,a,b)=>this.mensch(e,d,v,a,b)});if(GAST&&(GAST.z||0)===S.fz&&typeof notDa==='function'&&!notDa())l.push({e:GAST,r:5,m:1,f:(d,v,a,b)=>this.mensch(GAST,d,v,a,b)});return l},
  // Die Liste gilt für ein Bild lang, damit viele Kugeln nichts kosten
  da(){if(this.lp!==S.play||this.lS!==S){this.lp=S.play;this.lS=S;this.l=this.liste()}return this.l},
@@ -31,8 +31,8 @@ const LEIB={
   const l=this.liste();if(DOG&&S.hund&&DOG.z===S.fz)l.push({e:DOG,r:4,hund:1});for(const t of l){const d=hyp(t.e.x-P.x,t.e.y-P.y),q=wi(t.e.x,t.e.y);if(d>(m.rg||16)+t.r+4||q>(d<14?.9:.5)||d>bd)continue;bd=d;b={t,d,q,m}}if(!b)return null;
   const i=harvestTarget();if(i>=0){const x=i%Z.w*T+8,y=(i/Z.w|0)*T+8,d=hyp(x-P.x,y-P.y),q=wi(x,y);if(q+.12<b.q||q<.25&&d<b.d-10)return null}return b},
  // Raubtiere und Infizierte gehen auch auf das Pferd los, wenn es ihnen näher ist. Heilung nur langsam, die Herde wächst nach
- takt(dt){if((this.t=(this.t||0)-dt)>0)return;this.t=.8;if(!S||S.in||S.wo||S.gast)return;const f=S.pf;if(f&&!f.r&&!S.fz)for(const e of E){if(e.hp<=0||e.ms!=null||e.m.prey||e.m.mensch||e.m.sea||(e.z||0)||e.k==='spzr'||hyp(e.x-f.x,e.y-f.y)>20||hyp(e.x-P.x,e.y-P.y)<22)continue;this.eigen(Math.max(2,e.dmg*.6),'biss',f.x-e.x,f.y-e.y);if(!S.pf)break}
-  for(const s of S.le||[])if(s.hp<100&&S.t-(s.hpT||0)>.02)s.hp=Math.min(100,s.hp+.6);if(PW)for(const e of PW)if(e.w.hp<PFA[e.w.v].hp)e.w.hp+=.3;
+ takt(dt){if((this.t=(this.t||0)-dt)>0)return;this.t=.8;if(!S||S.in||S.wo)return;const f=S.pf;if(f&&!f.r&&!S.fz)for(const e of E){if(e.hp<=0||e.ms!=null||e.m.prey||e.m.mensch||e.m.sea||(e.z||0)||e.k==='spzr'||hyp(e.x-f.x,e.y-f.y)>20||hyp(e.x-P.x,e.y-P.y)<22)continue;this.eigen(Math.max(2,e.dmg*.6),'biss',f.x-e.x,f.y-e.y);if(!S.pf)break}
+  for(const s of S.le||[])if(s.hp<100&&S.t-(s.hpT||0)>.02)s.hp=Math.min(100,s.hp+.6);if(PW)for(const e of PW)if(e.w.hp<PFA[e.w.v].hp&&!(e.w.blu>0))e.w.hp+=.06;
   if(S.pfN&&S.pfN.length&&S.t>=S.pfN[0]&&!PW){S.pfN.shift();const da=new Set((S.pfw||[]).map(w=>w.v));if(S.pf)da.add(S.pf.v);const v=[0,1,2,3].find(v=>!da.has(v));if(v!=null)(S.pfw=S.pfw||[]).push({v,t:0})}}
 };
 // Geritten wird jeder Treffer geteilt. Reicht es für das Pferd nicht mehr, bricht es unter dem Reiter zusammen

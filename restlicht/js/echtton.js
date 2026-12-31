@@ -34,7 +34,7 @@ Object.assign(SND,{letzte:{},
 {const nimm=(n,k,v,hs)=>{const a=TON[n];TON[n]=function(r){if(hs)HS=hs;return this.probe(k,v,r)||a.call(this,r)}};
  nimm('wood','holz',.42,.14);nimm('stone','stein',.3,.2);nimm('metal','metall',.25,.26);
  {const a=TON.hit;TON.hit=function(r){if(KRIT)return TON.wucht.call(this,r);if(!this.probe('fleisch',.44,r))return a.call(this,r);if(klinge()&&!ORT)this.noise(.045,4600*r,{v:.13,q:2.2,to:2400})}}
- {const a=TON.shot;TON.shot=function(r){const w=!ORT&&P?weapon().id:'karab',k=KNALL[w]?w:'karab',[v,,,,h]=KNALL[k];HS=h;if(!this.probe('knall:'+k,v*.62,r))return a.call(this,r);HS=0;if(!ORT)this.noise(.02,3400*r,{v:.09,q:5,w:.075})}}
+ {const a=TON.shot;TON.shot=function(r){const w=!ORT&&P?weapon().id:KNW||'karab',k=KNALL[w]?w:'karab',[v,,,,h]=KNALL[k];HS=h;if(!this.probe('knall:'+k,v*.62,r))return a.call(this,r);HS=0;if(!ORT)this.noise(.02,3400*r,{v:.09,q:5,w:.075})}}
  {const a=TON.die;TON.die=function(r){if(!this.probe('kehle:tschlurf',.17,r))return a.call(this,r);this.noise(.14,240,{v:.42,t:'lowpass',w:.45});this.tone(62,.14,{v:.22,to:34,t:'sine',w:.45})}}
  const s0=SND.stimme;SND.stimme=function(e,wut){const c=this.ctx;if(!STIMME[e.k]||!c||c.state!=='running')return;const a=ORT;ORT=e;let ok;try{ok=this.probe('kehle:'+(wut?'w':'n')+e.k,wut?.4:.27,PZ(.92,1.09))}finally{ORT=a}if(!ok)s0.call(this,e,wut)}}
 // ---------- Woher kam der Treffer? Roter Bogen um das Fadenkreuz, bleibt beim Umsehen an seinem Ort ----------

@@ -1,0 +1,35 @@
+// Restlicht: Autos und Pferde der anderen sieht man, und bei ihnen kann man mitfahren und mitfliegen.
+// Position p bekommt dazu: au [x,y,Richtung,Tempo,gefahren], pf [x,y,Richtung,Sattel,Fell,läuft], mf Nummer des Fahrers, bei dem ich sitze
+'use strict';
+const MIT={an:0,art:'',t:0,
+  // Fahrzeug von Spieler id, in dem gerade ein Fahrer sitzt
+  von(id){const s=NET.n&&NET.sp.get(id);if(!s||s.oo)return null;if(s.heli&&s.heli.f)return{s,w:s.heli,art:'heli'};if(s.auto&&s.auto.f)return{s,w:s.auto,art:'auto'};return null},
+  besetzt(id){for(const s of NET.sp.values())if(s.mf===id)return true;return false},
+  nah(){if(!NET.n||S.in||S.wo||S.fz||dead||P.bod||!EGO.on||faehrt()||reitet()||sail())return null;let b=null,bd=48;for(const s of NET.sp.values()){const v=this.von(s.id);if(!v||this.besetzt(s.id))continue;if(v.art==='heli'&&Math.abs(v.w.h-hoeheP())>1.3)continue;if(v.art==='auto'&&Math.abs(v.w.v||0)>30)continue;const d=hyp(v.w.x-P.x,v.w.y-P.y);if(d<bd){bd=d;b=v}}return b},
+  rein(v){this.an=v.s.id;this.art=v.art;this.t=1.2;SND.fx('door');SPR.h=SPR.v=SPR.luft=0;P.kx=P.ky=0;EGO.yaw=v.w.a;UI.toast('Du sitzt bei '+v.s.name+' mit drin');UI.dirty=1},
+  // Aussteigen: am Boden daneben, in der Luft fällt man (mit Fallschirm geht es gut)
+  raus(){const v=this.von(this.an),h=this.art==='heli'?SPR.h:0,s=NET.sp.get(this.an);this.an=0;SND.fx('door');SPR.v=0;const w=v?v.w:s&&(s.heli||s.auto)||P,A=(w.a||0)-Math.PI/2;if(h>2.5){P.x=clamp(w.x+Math.cos(A)*30,40,(S.over.w-3)*T);P.y=clamp(w.y+Math.sin(A)*30,40,(S.over.h-3)*T);SPR.luft=.13;SPR.v=.5}
+    else for(const r of[24,34,46,58]){let ok=0;for(const q of[-1.57,1.57,-2.4,2.4,3.14,0]){const x=w.x+Math.cos((w.a||0)+q)*r,y=w.y+Math.sin((w.a||0)+q)*r;if(!boxHit(x,y,4)){P.x=x;P.y=y;ok=1;break}}if(ok)break}UI.dirty=1;SAVE.now(S)},
+  takt(){if(!this.an)return;const v=this.von(this.an);if(!v||dead||P.bod||S.in||S.wo){/* Fahrer ist ausgestiegen, weg oder ich liege am Boden */if(dead||P.bod||S.in||S.wo){this.an=0;return}return this.raus()}
+    const w=v.w;P.x=w.x;P.y=w.y;P.kx=P.ky=0;P.mov=false;if(v.art==='heli'){SPR.h=w.h;SPR.v=0;SPR.luft=0}},
+  // Sitzplatz im Gestell: [vor, hoch, rechts]
+  sitz:{heli:[-.55,1.62,.38],auto:[-.16,1.66,.36],fahrer:[-.12,.36]},
+  auge(k,v){const w=v.w,o=this.sitz[v.art],c=Math.cos(w.a),s=Math.sin(w.a);k.position.set(w.x/T+o[0]*c-o[2]*s,(v.art==='heli'?w.h:0)+o[1],w.y/T+o[0]*s+o[2]*c);k.updateMatrixWorld()},
+  // Sitzende Figur in Fahrzeug w: vor, seitlich, hoch gegenüber dem Pilotensitz
+  figur(e,w,h,vor,seit,hoch,d){if(!LEUTE3.da)return;const M=this.M||(this.M=new THREE.Matrix4()),c=Math.cos(w.a),s=Math.sin(w.a);M.makeRotationY(-w.a);M.setPosition(w.x/T+vor*c-seit*s,h+hoch,w.y/T+vor*s+seit*c);const q=EGO.mensch3(CH[e.k]?e.k:'p0',3);q.m.geometry=q.p.g[d>8?1:0];q.m.castShadow=d<14;SCHRB.sitz(q,M,{});q.ti.set(1,1,1)}};
+{const zahl=(l,n)=>Array.isArray(l)&&l.length>=n&&l.every(Number.isFinite)?l:null,glatt=(s,k,l)=>{if(!l){s[k]=null;return null}const q=s[k]=s[k]||{x:l[0],y:l[1],a:l[2]};q.zx=l[0];q.zy=l[1];q.za=l[2];return q};
+ const a0=NET.an;NET.an=function(m,...r){if(m&&m.a==='p'&&m.w===this.id&&S&&!S.in&&!S.wo){const w=S.auto,f=S.pf;if(w)m.au=[w.x|0,w.y|0,+(w.a||0).toFixed(2),Math.round(w.v||0),w.f?1:0];if(f&&f.hp!==0)m.pf=[f.x|0,f.y|0,f.d|0,f.sat?1:0,f.v|0,f.r?1:0];if(MIT.an)m.mf=MIT.an}return a0.call(this,m,...r)};
+ const r0=NET.rein;NET.rein=function(m,v){const r=r0.call(this,m,v);if(!m||m.a!=='p')return r;const s=this.sp.get(this.rolle==='host'?v.id:m.w|0);if(!s)return r;const e=s.e;s.oo=m.o?1:0;s.mf=m.o?0:m.mf|0;let q=glatt(s,'auto',m.o?null:zahl(m.au,5));if(q){q.v=m.au[3];q.f=m.au[4]}q=m.o?null:zahl(m.pf,6);if(q){const p=s.pf=s.pf||{x:q[0],y:q[1],mv:0,an:0,hp:1};p.zx=q[0];p.zy=q[1];p.d=q[2]&3;p.sat=q[3];p.v=q[4];p.r=q[5]}else s.pf=null;if(s.auto&&s.auto.f||s.mf||s.pf&&s.pf.r)e.weg=1;return r};
+ const u0=update;update=function(dt){MIT.takt();u0(dt);if(!NET.n){MIT.an=0;return}const l=1-Math.pow(.002,dt);for(const s of NET.sp.values()){const w=s.auto,p=s.pf;if(w){w.x+=(w.zx-w.x)*l;w.y+=(w.zy-w.y)*l;w.a+=(((w.za-w.a+Math.PI*3)%TAU)-Math.PI)*l}if(p){const d=hyp(p.zx-p.x,p.zy-p.y);p.mv=d>1.5;p.gal=d>9?1:0;p.x+=(p.zx-p.x)*l;p.y+=(p.zy-p.y)*l;if(p.mv)p.an+=dt*9}
+    /* Wer fährt oder mitfährt, steht nicht als Figur herum, bleibt für die Karte aber am richtigen Ort */const v=s.mf&&(s.mf===NET.id?{w:fliegt()?S.heli:S.auto}:MIT.von(s.mf)),f=v&&v.w||(s.heli&&s.heli.f?s.heli:w&&w.f?w:p&&p.r?p:null);if(f){s.e.x=f.x;s.e.y=f.y}}MIT.takt()};
+ const s0=sprungTakt;sprungTakt=function(dt){if(MIT.an)return;return s0(dt)};
+ const c0=context;context=function(){if(MIT.an)return{t:MIT.art==='heli'&&SPR.h>2.5?'Abspringen':'Aussteigen',mit:-1};const c=c0();if(NET.n&&(!c||c.te||c.le)){const v=MIT.nah();if(v)return{t:'Mitfahren',mit:v.s.id,v}}return c};
+ const i0=interact;interact=function(...a){if(MIT.an)return MIT.raus();const c=NET.n?context():null;if(c&&c.mit>0)return MIT.rein(c.v);return i0.apply(this,a)};
+ const m0=malAuto;malAuto=function(L){m0(L);if(NET.n&&!S.in&&!S.wo)for(const s of NET.sp.values())if(s.auto&&hyp(s.auto.x-P.x,s.auto.y-P.y)<900)L.push([s.auto.y+5,11,s.auto])};
+ const p0=malPferde;malPferde=function(L){p0(L);if(NET.n&&!S.in&&!S.wo)for(const s of NET.sp.values())if(s.pf&&hyp(s.pf.x-P.x,s.pf.y-P.y)<600)L.push([s.pf.y+3,21,s.pf])};
+ const l0=EGO.lebend;EGO.lebend=function(dt){l0.call(this,dt);if(!NET.n||S.in||S.wo||Z.lvl)return;for(const s of NET.sp.values()){if(s.oo||s.e.hp<=0)continue;const da=w=>hyp(w.x-P.x,w.y-P.y)/T;if(s.auto&&s.auto.f&&da(s.auto)<50&&MIT.an!==s.id)MIT.figur(s.e,s.auto,0,-.72,-.36,-.28,da(s.auto));if(s.auto&&s.auto.f&&MIT.an===s.id)MIT.figur(s.e,s.auto,0,-.72,-.36,-.28,1);if(s.pf&&s.pf.r&&da(s.pf)<50)MIT.figur(s.e,{x:s.pf.x,y:s.pf.y,a:[Math.PI/2,-Math.PI/2,0,Math.PI][s.pf.d]||0},0,-.6,0,.62,da(s.pf));if(s.mf){const v=s.mf===NET.id?{w:fliegt()?S.heli:S.auto,art:fliegt()?'heli':'auto'}:MIT.von(s.mf);if(v&&v.w&&da(v.w)<60)v.art==='heli'?MIT.figur(s.e,v.w,v.w.h,-1.2,.38,.02,da(v.w)):MIT.figur(s.e,v.w,0,-.72,.36,-.28,da(v.w))}}};
+ const h0=EGO.hand;EGO.hand=function(dt){const v=MIT.an&&MIT.von(MIT.an);if(v)MIT.auge(this.k,v);return h0.call(this,dt)}}
+
+// Auch das Pferd eines anderen ist verwundbar: Der Schaden geht an seinen Besitzer (pd), dort stirbt es und bleibt liegen
+{const l0=LEIB.liste;LEIB.liste=function(){const l=l0.call(this);if(NET.n&&S&&!S.in&&!S.wo&&!S.tp&&!S.fz)for(const s of NET.sp.values()){const f=s.pf;if(!f||s.oo)continue;l.push({e:f.zk||(f.zk={k:'pfe'+f.v,get x(){return f.x},get y(){return f.y},z:0}),r:9,f:(d,v,a,b)=>{if(v!=='ich'&&v!=='knall')return;LEIB.wund(f,d,a,b);SND.wiehern(.8);NET.an({a:'pd',an:s.id,w:NET.id,d:Math.round(d),x:Math.round(a),y:Math.round(b)})}})}return l};
+ const r0=NET.rein;NET.rein=function(m,v){if(!m||m.a!=='pd')return r0.call(this,m,v);if(this.rolle==='host'&&!v.da)return;if(this.rolle==='host'&&(m.an|0)!==this.id){const z=[...this.V.values()].find(q=>q.id===(m.an|0));if(z)this.zu(z.id,m);return}const f=S.pf,d=clamp(+m.d||0,0,250);if(!f||!d)return;if(f.r)pferdTreffer(d/.7);else LEIB.eigen(d,'fremd',clamp(+m.x||0,-200,200),clamp(+m.y||0,-200,200))}}

@@ -18,8 +18,8 @@ function leuteTakt(dt){
   const n=S.not;if(n&&!S.fz&&hyp(n.x-P.x,n.y-P.y)<420){if(!GAST||GAST.n!==n)GAST={n,k:'le'+n.c,m:{r:4,fo:5},x:n.x,y:n.y,z:0,hp:1,max:1,fl:0,wu:0,dir:0,an:0,mv:0};GAST.wu=notDa()?.1:0;GAST.dir=P.x>n.x?2:3}else GAST=null}
 // Ware entsteht in halben Tagen, solange jemand satt ist. Mehr als drei Tage sammelt sich nicht an.
 function arbeit(s){const d=clamp(S.t-(s.t??S.t),0,3);s.t=S.t;if(!s.b||!d)return;const w=Math.min(d,Math.max(0,s.satt));s.satt=Math.max(0,s.satt-d);if(s.r==='wache')return;s.a=(s.a||0)+w;while(s.a>=.5){if((s.h||0)>=6){s.a=0;break}s.a-=.5;s.h=(s.h||0)+1;for(const[i,n]of ROLLEN[s.r][2]){const q=Math.floor(n/2)+(n%2&&Math.random()<.5?1:0);if(!q)continue;const e=s.v.find(e=>e.i===i);if(e)e.q+=q;else s.v.push({i,q})}}}
-const notDa=()=>E.some(e=>e.not&&e.hp>0&&!e.gone);
-function notruf(frei){if(S.in||dead)return;const d=dayNo(),f=frac(),n=S.not;if(!n){if(S.fz||(S.le||[]).length>=LEMAX||d<(S.notN||2)||f<.32||f>.58)return;
+const notDa=()=>E.some(e=>e.not&&e.hp>0&&!e.gone&&!(e.bod>0)&&!(e.erg>0));
+function notruf(frei){if(S.in||dead)return;const d=dayNo(),f=frac(),n=S.not;if(!n){if(S.fz||(S.le||[]).length>=LEMAX||!EVG.helf&&(d<(S.notN||2)||f<.32||f>.58)||f<.27||f>.66)return;
     onZ(S.over,()=>{for(let t=0;t<900;t++){const a=Math.random()*TAU,r=24+Math.random()*24,x=Math.round(tx(P.x)+Math.cos(a)*r),y=Math.round(tx(P.y)+Math.sin(a)*r);if(!inZ(x,y)||abseits(x,y,60)||Z.poi.some(p=>hyp(p.x-x,p.y-y)<p.r+(p.k==='post'?14:2)))continue;let ok=1;for(let b=-2;b<3&&ok;b++)for(let c=-2;c<3;c++){const i=idx(x+c,y+b),o=O[Z.o[i]];if((o&&o.so)||![G.GRASS,G.DIRT,G.FOREST].includes(Z.g[i])||(S.fl&&S.fl[i]!=null)){ok=0;break}}if(!ok||!zuFussIn(Z,idx(x,y),idx(tx(P.x),tx(P.y))))continue;
       const weg=(S.le||[]).map(s=>s.n),nam=NAMEN.filter(q=>!weg.includes(q)),k=Math.floor(Math.random()*nam.length);S.not={x:x*T+8,y:y*T+8,t:S.t,n:nam[k],c:NAMEN.indexOf(nam[k])%5,q:2+(d>5?1:0)};S.notN=d+3;UI.big('Hilferuf',nam[k]+' wird von Plünderern festgehalten');SND.fx('quest');SAVE.now(S);return}S.notN=d+1});return}
   if(S.t>n.t+(n.ok?2.4:1.3)&&hyp(n.x-P.x,n.y-P.y)>300){S.not=null;UI.toast(n.n+' ist weitergezogen');return}

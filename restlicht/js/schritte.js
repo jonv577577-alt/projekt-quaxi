@@ -29,5 +29,5 @@ const EVG={ruf:0,t:-999,g:null,pause:150,
  war(){this.g=S.gid;this.t=S.play}};
 {const a0=absturz;absturz=function(d){if(!EVG.frei()){S.abD=0;return}a0(d);if(S.ab)EVG.war()};
  const w0=abwurf;abwurf=function(...a){if(!EVG.ruf&&S.airD===dayNo()&&!EVG.frei()){S.airD=0;return}const v=S.air;w0.apply(this,a);if(S.air!==v)EVG.war()};
- const n0=notruf;notruf=function(...a){const v=S.not;if(!v&&(dayNo()<3||!EVG.frei()))return;n0.apply(this,a);if(!v&&S.not)EVG.war()};
+ const n0=notruf;notruf=function(...a){const v=S.not;if(!v&&!EVG.helf&&(dayNo()<3||!EVG.frei()))return;n0.apply(this,a);if(!v&&S.not)EVG.war()};
  const h0=horde;horde=function(d){if(!EVG.frei()){WE().hD=0;return}h0(d);if(WE().ho)EVG.war()}}

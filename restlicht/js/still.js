@@ -17,7 +17,7 @@ patrTakt=function(){PHB=null};panzerTakt=function(){for(const e of E)if(e.k==='s
 {const e0=enter;enter=function(...a){const r=e0.apply(this,a);try{STL.raum();STL.tor()}catch(e){reportError(e)}return r}}
 // ---------- Ereignisse: selten und einzeln ----------
 EVG.pause=420;horde=function(){WE().hD=dayNo()};
-{const n0=notruf;notruf=function(...a){const v=S.not;if(!v&&dayNo()<5)return;n0.apply(this,a);if(!v&&S.not){S.not.q=1;S.notN=dayNo()+7}}}
+{const n0=notruf;notruf=function(...a){const v=S.not;if(!v&&dayNo()<5&&!EVG.helf)return;n0.apply(this,a);if(!v&&S.not){S.not.q=1;S.notN=dayNo()+7}}}
 {const s0=BEG.streit;BEG.streit=function(...a){if(S.t<4)return null;const r=s0.apply(this,a);this.k=1100+Math.random()*700;return r};
  const t0=FERNK.ueberfall;FERNK.ueberfall=function(...a){const r=t0.apply(this,a);this.t=1300+Math.random()*900;return r}}
 // ---------- Wachen: jeder kämpft für sich ----------

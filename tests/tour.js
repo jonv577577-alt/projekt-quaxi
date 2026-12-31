@@ -6,6 +6,6 @@ await p.goto('http://localhost:9851/');await p.waitForFunction(()=>!$('go').disa
  const tour=n=>{P.x=hx+30*T;tk();S.play+=200;add('schrott',n,1);tk()};tour(12);letzt();S=unpackState({v:1,d:packState(S)});P=S.p||P;o.gesp=!!S.tour;P.x=hx+3*T;tk();o.zurueck=letzt();
  UI.open('box',ki);const legen=k=>{P.inv.forEach((e,i)=>{if(e&&e.i===k&&UI.store(e))P.inv[i]=null})};legen('schrott');letzt();UI.close();o.sicher=letzt();o.fertig=!S.tour&&S.st.touren===1;
  tour(30);P.x=hx;tk();letzt();UI.open('box',ki);legen('schrott');letzt();UI.close();o.best=letzt();
- tour(400);o.viel=letzt();tk();o.einmal=letzt();P.inv0=0;die('Test');o.tod=!S.tour;return o});console.log(JSON.stringify(r));
+ tour(400);o.viel=letzt();tk();o.einmal=letzt();P.inv0=0;P.bodZ=1e9,die('Test');o.tod=!S.tour;return o});console.log(JSON.stringify(r));
 ok('zu Hause keine Tour',r.daheim);ok('weit weg beginnt sie',r.los);ok('kurzer Ausflug bleibt still',r.kurz);ok('übersteht Speichern',r.gesp);ok('Heimkommen nennt die Beute',r.zurueck.includes('12 Schrott')&&!r.zurueck.includes('Holz'));ok('Wegschließen zählt',r.sicher.startsWith('In Sicherheit: 12 Schrott')&&!r.sicher.includes('beste'));ok('Tour abgeschlossen',r.fertig);ok('Bestwert',r.best.includes('beste Tour'));ok('Warnung bei viel Beute, nur einmal',r.viel.includes('trägst viel')&&!r.einmal);ok('Tod beendet die Tour',r.tod);
 console.log(bad?bad+' Probleme':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()

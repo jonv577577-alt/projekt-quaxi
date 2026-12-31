@@ -10,7 +10,7 @@ const ZKI={DAU:90,t:0,p:0,an:0,
  stell(){for(let t=0;t<260;t++){const a=Math.random()*TAU,q=38+Math.random()*34,x=Math.round(tx(P.x)+Math.cos(a)*q),y=Math.round(tx(P.y)+Math.sin(a)*q);if(!inZ(x,y)||Z.o[idx(x,y)]||abseits(x,y,80)||!MS.boden(x,y)||wsGeb(x,y))continue;let fr=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)if((u||v)&&!solidAt((x+u)*T+8,(y+v)*T+8)&&!nass(idx(x+u,y+v)))fr++;if(fr<7)continue;
    const i=idx(x,y);setObj(i,'zkiste');S.zk={i,d:dayNo(),s:0,r:this.DAU,w:0,t:+S.t.toFixed(3)};SND.fx('plane');UI.big('Gesicherte Kiste','Das Schloss braucht 90 Sekunden und ist laut. Auf der Karte gelb markiert');SAVE.now(S);return true}return false},
  weg(){const z=S.zk;if(!z)return;onZ(S.over,()=>{const id=O[Z.o[z.i]]?.id;if(id==='zkiste'||id==='heliki'&&z.s===2){delete Z.box[z.i];delete Z.bt[z.i];setObj(z.i,0)}});S.zk=null},
- start(){const z=S.zk;if(!z||z.s)return;z.s=1;z.r=this.DAU;z.w=0;this.p=0;SND.fx('piep');SND.fx('metal');say('Das Schloss läuft. Such dir Deckung und halte sie dir vom Leib');SAVE.now(S)},
+ start(){const z=S.zk;if(!z||z.s)return;if(NET.n&&NET.rolle==='gast')NET.zu(1,{a:'zs',i:z.i});z.s=1;z.r=this.DAU;z.w=0;this.p=0;SND.fx('piep');SND.fx('metal');say('Das Schloss läuft. Such dir Deckung und halte sie dir vom Leib');SAVE.now(S)},
  auf(){const z=S.zk;z.s=2;z.o=S.t;onZ(S.over,()=>{delete Z.hp[z.i];setObj(z.i,'heliki');Z.box[z.i]=rollLoot('zkiste',RNG(Math.random()*2**31|0));Z.bt[z.i]=S.t});S.st.zk=(S.st.zk||0)+1;SND.fx('quest');SND.fx('open');xp(25);UI.big('Die Kiste ist offen','Nimm alles und verschwinde');SAVE.now(S)},
  // Wie viele kommen, und wann: früh im Spiel einer, später bis zu drei nacheinander
  wellen(){const d=dayNo();return d<5?[38]:d<9?[24,56]:[18,42,64]},
