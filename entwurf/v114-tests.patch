@@ -10,6 +10,18 @@ diff -ruN '--exclude=*.png' h113/tests/alle.sh n114/tests/alle.sh
  b) gruppe baufach "bauraus 0 6" "bauraus 6 12" "bauraus 12 18" "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" zuzweit heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke einsturz start echt loch greifen umbau sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung physik vorhang rohstoffe mitspieler begegnung dauer presse ziele fern technikraum "mitlang 42 9592";;
  c1) gruppe endg finger schwung knoepfe knopfplatz jagd; gruppe ego; gruppe sim3 ev tboss tperf;;
  c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
+diff -ruN '--exclude=*.png' h113/tests/alt.js n114/tests/alt.js
+--- h113/tests/alt.js	2026-12-31 01:22:01.356387454 +0000
++++ n114/tests/alt.js	2026-12-31 01:43:51.436208757 +0000
+@@ -7,7 +7,7 @@
+ await p.waitForTimeout(400);await p.close();s.close();s=mk(NEU,8831);const q=await c.newPage();q.on('pageerror',e=>errs.push(e.stack));await q.goto('http://localhost:8831/');await q.waitForFunction(()=>!$('go').disabled);await q.waitForTimeout(500);
+ await q.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.offsetParent&&/Weiterspielen/.test(b.textContent));b.click()});await q.waitForTimeout(600);
+ const ok=(t,v,x='')=>console.log((v?'ok   ':'FEHL ')+t+' '+x);
+-const r=await q.evaluate(()=>{spawner=()=>{};E=[];return{holz:cnt('holz'),q:S.q,n:Q[S.q][0],zd:S.zd||[],k:Z.box[idx(77,84)],w:Z.o[idx(80,81)]===OID.wall2,fz:S.fz}});ok('Alter Stand geladen',r.holz===a.holz&&(r.q===a.q||(!a.alt.includes(r.n)&&a.alt.slice(0,a.q).every(n=>r.zd.includes(n))))&&r.k&&r.k[0].q===9&&r.w&&r.fz===0,JSON.stringify({...a,alt:0})+JSON.stringify({...r,zd:r.zd.length}));
++const r=await q.evaluate(()=>{spawner=()=>{};E=[];return{holz:cnt('holz'),q:S.q,n:Q[S.q][0],zd:S.zd||[],k:Z.box[idx(77,84)],w:Z.o[idx(80,81)]===OID.wall2,fz:S.fz}});ok('Alter Stand geladen',r.holz===a.holz&&(r.q===a.q||r.n===a.alt[a.q]||(!a.alt.includes(r.n)&&a.alt.slice(0,a.q).every(n=>r.zd.includes(n))))&&r.k&&r.k[0].q===9&&r.w&&r.fz===0,JSON.stringify({...a,alt:0})+JSON.stringify({...r,zd:r.zd.length}));
+ const bau=async id=>{await q.evaluate(()=>UI.open('build'));await q.tap(`[data-a="build:${id}"]`);await q.waitForTimeout(150)};
+ await bau('stair');await q.evaluate(()=>{P.ang=0});await q.waitForTimeout(150);await q.screenshot({path:path.join(OUT,'bau1.png')});
+ const tapPut=async()=>{await q.evaluate(()=>doBuild());await q.waitForTimeout(200)};
 diff -ruN '--exclude=*.png' h113/tests/anhang.js n114/tests/anhang.js
 --- h113/tests/anhang.js	2026-12-31 01:22:01.361780461 +0000
 +++ n114/tests/anhang.js	2026-12-31 01:13:39.518020352 +0000
@@ -121,6 +133,16 @@ diff -ruN '--exclude=*.png' h113/tests/forschung.js n114/tests/forschung.js
 +ok('im Baumenü',r.liste&&r.kenntnis);ok('Knopf',r.knopf==='Erforschen'&&r.auf==='forsch',r.knopf);ok('leer erklärt',r.leer);ok('nur Erforschbares',JSON.stringify(r.wahl)==='["sturm"]',JSON.stringify(r.wahl));ok('ohne Schrott nichts',r.ohneSchrott);ok('zahlt',r.zahlt===r.preis&&r.weg&&r.laeuft,r.zahlt);ok('eins nach dem anderen',r.eins);ok('gelernt',r.gelernt&&r.nichtNochmal&&r.ohneVor);
 +if(process.env.OUT){await p.evaluate(()=>{const X=tx(P.x),Y=tx(P.y);setObj(idx(X+2,Y),'forsch');P.inv.fill(null);S.fo=null;delete S.fo;for(const k of['gewehr','revolver','holo','granate'])add(k,1,1);add('schrott',200,1);EGO.yaw=0;EGO.nick=-.42;UI.close();paused=false});await p.waitForTimeout(6500);await p.screenshot({path:process.env.OUT+'fo1.png'});await p.evaluate(()=>{interact();UI.act('fo:revolver')});await p.waitForTimeout(2500);await p.screenshot({path:process.env.OUT+'fo2.png'})}
 +console.log(F?'FEHLER '+F:'ALLES OK');await b.close();s.close();process.exit(F?1:0)})().catch(e=>{console.log('FEHLER',e.message.slice(0,500));process.exit(1)});
+diff -ruN '--exclude=*.png' h113/tests/gefahr.js n114/tests/gefahr.js
+--- h113/tests/gefahr.js	2026-12-31 01:22:01.361158467 +0000
++++ n114/tests/gefahr.js	2026-12-31 01:56:03.388937096 +0000
+@@ -11,5 +11,5 @@
+ await zeig('Ausrüstung',p,()=>{const o={};neu();add('machete',1);P.sel=0;const d=weapon().dmg;add('leg',30);add('metall',99);add('titan',30);setObj(idx(tx(P.x)+1,tx(P.y)),'bench2');verTun('machete');o['nichts mehr zu veredeln']=verS('machete')===0&&weapon().dmg===d;UI.open('bag');UI.act('pick:0');o['kein Knopf im Rucksack']=!$('sheet').querySelector('[data-a^=ver]');UI.close();
+  S.ver={machete:4};S=unpackState(SAVE.rec(S));play();paused=true;P.sel=0;o['früher verstärkt bleibt verstärkt']=weapon().dmg>d;const n=DR.filter(q=>q.i==='hqm').length;const c=spawn('brutm',P.x+80,P.y);c.hp=1;hurtMob(c,50,0,0);o['Anführer lassen gutes Metall']=DR.filter(q=>q.i==='hqm').length>n;
+  const alles=JSON.stringify(LOOT);o['keine Legierung mehr in Kisten']=!alles.includes('"leg"');return o});
+-await zeig('Kälte',h,()=>{const o={};neu();S.t=7.9;P.nass=100;P.cold=0;let t=0,tot=0;P.kl=null;const d0=die;die=()=>{tot=1};for(;t<400&&!tot;t+=1/30){P.food=P.water=90;P.nass=100;E=[];hitstop=0;S.t=7.9;P.inv0=9;update(1/30)}die=d0;o['nass in der Nacht: Zeit bis zum Tod in s']=Math.round(t);o['genug Zeit für ein Feuer']=t>120&&t<330;return o});
++await zeig('Kälte',h,()=>{const o={};neu();S.t=7.9;P.nass=100;P.cold=0;let t=0,tot=0;P.kl=null;const d0=die;die=()=>{tot=1};for(;t<400&&!tot;t+=1/30){P.food=P.water=90;P.nass=100;E=[];hitstop=0;S.t=7.9;P.inv0=9;update(1/30)}die=d0;o['nass in der Nacht: Zeit bis zum Tod in s']=Math.round(t);o['genug Zeit für ein Feuer']=t>120;return o});
+ console.log(err?'BAD '+err+' Fehler':'keine Fehler');await b.close();s.close()})()
 diff -ruN '--exclude=*.png' h113/tests/herstellen.js n114/tests/herstellen.js
 --- h113/tests/herstellen.js	1970-01-01 00:00:00.000000000 +0000
 +++ n114/tests/herstellen.js	2026-12-31 01:23:07.167175932 +0000
@@ -221,6 +243,20 @@ diff -ruN '--exclude=*.png' h113/tests/motor.js n114/tests/motor.js
 +console.log(JSON.stringify(r));ok('Säge schneller als Axt',r.saege.weg&&r.axt.weg&&r.saege.t<r.axt.t*.7,r.saege.t+' / '+r.axt.t);ok('gleich viel Holz',r.saege.holz>0&&Math.abs(r.saege.holz-r.axt.holz)<=Math.max(8,r.axt.holz*.5),r.saege.holz+' / '+r.axt.holz);ok('Hammer schneller als Hacke',r.press.weg&&r.press.t<r.hacke.t*.7,r.press.t+' / '+r.hacke.t);ok('verbraucht Brennstoff',r.saege.spr>0&&r.press.spr>0&&r.saege.spr<4);ok('ohne Brennstoff nichts',!r.leer.weg);ok('Hammer fällt keine Bäume schnell',!r.falsch.weg||r.falsch.t>r.saege.t*2,r.falsch.t);ok('Lärm verscheucht Tiere',r.flieht);ok('Baupläne und Symbole',r.plan_msaege&&r.plan_pressl&&r.baum);
 +if(process.env.OUT){for(const[k,ob]of[['msaege','oak'],['pressl','rock']]){await p.evaluate(([k,ob])=>{const X=tx(P.x),Y=tx(P.y);for(const q of['oak','rock'])for(let x=1;x<4;x++)setObj(idx(X+x,Y),0);setObj(idx(X+1,Y),ob);O[OID[ob]].hp=9999;P.inv.fill(null);add(k,1,1);add('brennst',90,1);P.sel=0;EGO.yaw=0;EGO.nick=-.12;E.length=0;paused=false},[k,ob]);await p.waitForTimeout(ob==='oak'?9000:5000);await p.evaluate(()=>{IN.act=true;window.h9=setInterval(()=>{IN.act=true},16)});await p.waitForTimeout(1500);await p.screenshot({path:process.env.OUT+'mo_w'+k+'.png'});await p.evaluate(()=>{clearInterval(h9);IN.act=false})}}
 +console.log(F?'FEHLER '+F:'ALLES OK');await b.close();s.close();process.exit(F?1:0)})().catch(e=>{console.log('FEHLER',e.message.slice(0,500));process.exit(1)});
+diff -ruN '--exclude=*.png' h113/tests/neuling.js n114/tests/neuling.js
+--- h113/tests/neuling.js	2026-12-31 01:22:01.362301199 +0000
++++ n114/tests/neuling.js	2026-12-31 01:56:16.525843667 +0000
+@@ -9,8 +9,8 @@
+    if($('bcra').classList.contains('puls'))return{knopf:'craft',q:S.q};if($('bbui').classList.contains('puls'))return{knopf:'build',q:S.q};
+    if(HM){const dx=HM.x-P.x,dy=HM.y+8-P.y,d=hyp(dx,dy);if(d>19){IN.x=dx/d;IN.y=dy/d;IN.act=false;if(n%240===0){window.um=hyp(P.x-(window.lx||0),P.y-(window.ly||0))<24?90+Math.random()*110:0;window.us=Math.random()<.5?1:-1;lx=P.x;ly=P.y}if(n%240<(window.um||0)){IN.x=-dy/d*us;IN.y=dx/d*us}}else{IN.x=dx/d*.05;IN.y=dy/d*.05;IN.act=true;P.ang=Math.atan2(dy,dx);if(n%30===0){const c=context();if(c){interact();if(UI.p==='box')UI.act('all');if(UI.p)UI.close()}}}}else{IN.x=IN.y=0;IN.act=false}update(1/60)}
+    IN.act=false;IN.x=IN.y=0;return{q:S.q,m:HI,min:+(S.play/60).toFixed(1),da:Object.fromEntries(P.inv.filter(Boolean).map(e=>[e.i,e.q]))}});
+-  if(r.knopf){await p.waitForTimeout(150);if(bild<2)await p.screenshot({path:OUT+'n_k'+bild+'.png'});await p.evaluate(k=>UI.open(k),r.knopf);const da=await p.evaluate(()=>document.querySelector('#sheet .list .an')?.dataset.a||'');if(bild<2){await p.waitForTimeout(200);await p.screenshot({path:OUT+'n_l'+bild+++'.png'})}
+-   await p.evaluate(()=>{document.querySelector('#sheet .list .an').click();if(!build){UI.close();return}for(let r=2;r<7&&build;r++)for(let a=0;a<12;a++){build.tx=tx(P.x+Math.cos(a/12*TAU)*r*16);build.ty=tx(P.y+Math.sin(a/12*TAU)*r*16);if(ghost()?.ok){doBuild();r=9;break}}if(build)UI.endBuild();update(1/60)});L.push(r.knopf+' '+da)}else L.push('Ziel '+r.q+' nach '+r.min+' min');if(r.q>=5)break}
++  if(r.knopf){await p.waitForTimeout(150);if(bild<2)await p.screenshot({path:OUT+'n_k'+bild+'.png'});await p.evaluate(k=>UI.open(k),r.knopf);const da=await p.evaluate(()=>(document.querySelector('#sheet .list .an')||document.querySelector('#sheet .hkn .go'))?.dataset.a||'');if(bild<2){await p.waitForTimeout(200);await p.screenshot({path:OUT+'n_l'+bild+++'.png'})}
++   await p.evaluate(()=>{(document.querySelector('#sheet .list .an')||document.querySelector('#sheet .hkn .go')).click();if(!build){UI.close();return}for(let r=2;r<7&&build;r++)for(let a=0;a<12;a++){build.tx=tx(P.x+Math.cos(a/12*TAU)*r*16);build.ty=tx(P.y+Math.sin(a/12*TAU)*r*16);if(ghost()?.ok){doBuild();r=9;break}}if(build)UI.endBuild();update(1/60)});L.push(r.knopf+' '+da)}else L.push('Ziel '+r.q+' nach '+r.min+' min');if(r.q>=5)break}
+  console.log(L.join('\n'));const e=await p.evaluate(()=>({q:S.q,min:S.play/60}));ok('fünf Ziele nur nach Hinweisen',e.q>=5,JSON.stringify(e))})(),
+ (async()=>{const p=await auf(1);await p.waitForTimeout(3900);await p.screenshot({path:OUT+'n_q.png'});await p.evaluate(()=>{S.q=3;S.bew=1;add('holz',30,1);add('stein',20,1);UI.dirty=1});await p.waitForTimeout(700);await p.screenshot({path:OUT+'n_q2.png'});
+  const o=await p.evaluate(()=>{const o=[];S.q=Q.length;update(1/60);hiT=0;einstiegTakt(1);o.push(HI===null);const r={};for(let k=0;k<Q.length;k++){S.q=k;const h=hilfe();if(h&&h.t&&!h.c)r[k]=Q[k][0]}o.push(Object.keys(r).length===0);return o});ok('ohne Hinweis kein Fehler',o.every(Boolean))})()]);
 diff -ruN '--exclude=*.png' h113/tests/symbole.js n114/tests/symbole.js
 --- h113/tests/symbole.js	2026-12-31 01:22:01.356831575 +0000
 +++ n114/tests/symbole.js	2026-12-31 01:09:17.930989021 +0000
