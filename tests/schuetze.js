@@ -14,7 +14,7 @@ const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x]);$('vor').h
  feld(L,{pistole:6});k0=kg();druck();t('freies Feld: schießt',kg()===k0-1);
  feld([['pistole'],['machete'],null,null,null,['kugel',1]],{pistole:1});druck();t('letzte Kugel: Pistole bleibt in der Hand',kg()===0&&P.sel===0&&weapon().id==='pistole');e=spawn('schlurf',P.x+20,P.y);e.hp=e.max=9999;druck();t('  ohne Munition klickt sie nur',e.hp===9999&&SH.length<=1&&weapon().id==='pistole',SH.length);
  feld(L,{pistole:6});P.sel=1;e=spawn('schlurf',P.x+20,P.y);e.hp=e.max=9999;druck();t('Machete schlägt weiterhin zu',e.hp<9999&&P.held==='machete');
- for(const id of Object.keys(I).filter(i=>I[i].k==='gun')){feld([[id],['axt'],null,null,null,[I[id].am,30]]);if(id==='bogen')continue;const v=cnt(I[id].am);druck();t('schießt: '+I[id].n,cnt(I[id].am)===v-1,v-cnt(I[id].am))}
+ for(const id of Object.keys(I).filter(i=>I[i].k==='gun')){feld([[id],['axt'],null,null,null,[I[id].am,30]]);if(id==='bogen')continue;const v=cnt(I[id].am);druck();if(id==='lunte')lauf(30);t('schießt: '+I[id].n,cnt(I[id].am)===v-1,v-cnt(I[id].am))}
  // Bogen
  feld([['bogen'],['axt'],null,null,null,['pfeil',9]]);Z.o[idx(81,84)]=OID.oak;IN.act=true;lauf(60);const sp=BOG.an;IN.act=false;lauf(3);t('Bogen spannt auch vor einem Baum und schießt',sp&&cnt('pfeil')===8,cnt('pfeil'));
  // Granaten
