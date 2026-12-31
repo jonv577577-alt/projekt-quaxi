@@ -1,7 +1,7 @@
 // Restlicht 3D: Modelle. Aus den gezeichneten Bildern werden Körper, Bäume und Felsen entstehen aus eigenen Formen.
 // 1 Einheit = 1 Feld. x nach Osten, z nach Süden, y nach oben.
 'use strict';
-const EH=2.3,M3={};                      // Höhe einer Etage
+const EH=2.8,M3={};                      // Höhe einer Etage
 const dreiDa=()=>typeof THREE!=='undefined';
 // ---------- Geometrie sammeln ----------
 class Netz{constructor(){this.p=[];this.n=[];this.u=[];this.c=[];this.i=[]}

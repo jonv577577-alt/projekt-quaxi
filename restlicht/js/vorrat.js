@@ -1,6 +1,6 @@
 // Restlicht: Vorrat. Baut Modelle und Figuren aus der Umgebung, bevor sie ins Bild kommen, und übersetzt Grafikprogramme schon beim Laden.
 'use strict';
-const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker stollen minzp sandbag crate chest mil rock.0 rock.1 ore.0 ore.2 ore.4 pebble bush.0 bush.1 barrel tonne bench stamm.0 stamm.1 treibh brunnen'.split(' '),
+const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker stollen minzp sandbag crate chest mil rock.0 rock.1 ore.0 ore.2 ore.4 pebble bush.0 bush.1 barrel tonne bench stamm.0 stamm.1 treibh brunnen oak.0 oak.1 oak.2 pine.0 pine.1 pine.2 eistanne.0 eistanne.1 dead.0 dead.1 palme.0'.split(' '),
   leute:['schlurf','renner','zarbeiter','pluend','schuetze'],bek:new WeakSet(),bild:new WeakSet(),stoffe:[],bilder:[],n:0,
   // Neue Stoffe merken: ihr Programm und ihr Bild kommen einzeln dran, nicht beim ersten Anblick
   merk(m){for(const s of[].concat(m.material)){if(!s||this.bek.has(s))continue;this.bek.add(s);this.stoffe.push(m);const t=s.map;if(t&&!this.bild.has(t)){this.bild.add(t);if(t.image)this.bilder.push(t)}}},
@@ -24,7 +24,7 @@ const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker
     if(w==='wand')for(const id of['wall1','fwand']){const q=wandTeil(id,'o');this.merk(EGO.topf('w:'+id+'o',q.g,q.s,{st:1,max:64}).m)}
     // Baumodus: Vorschau in Blau und Rot, Bauplan und Hammer in der Hand. Sonst ruckt es beim ersten Öffnen
     else if(w==='bau'){if(!S||!P||dead||build){this.probe.push(w);if(this.probe.length>1)return;this.probe.length=0;setTimeout(()=>this.probe.push('bau'),1500);return}
-      const g=REN.g;try{build={id:'wall1'};EGO.geist()}finally{build=null;REN.g=g;EGO.zv=null}for(const k in EGO.gm){EGO.gm[k].visible=false;this.merk(EGO.gm[k])}
+      const g=REN.g;try{build={id:'wall1'};EGO.geist();if(EGO.modGeist&&EGO.mg)for(const[a,k]of[['b',''],['w','w']]){EGO.modGeist(null,a,k,0,0,0,0);const G=EGO.mg[a+k];G.visible=false;for(const m of G.children)this.merk(m)}}finally{build=null;REN.g=g;EGO.zv=null}for(const k in EGO.gm){EGO.gm[k].visible=false;this.merk(EGO.gm[k])}
       for(const d of['plan','hammer']){const h=new THREE.Group();haendeBau(h,d,'wep',LOOKP[/^p\d+/.exec(figur())[0]]||PAL.p0);h.traverse(m=>{if(m.isMesh)this.merk(m)})}
       if(typeof GREIF==='object'&&EGO.k&&!GREIF.g){GREIF.id='stein';GREIF.bau();GREIF.g.visible=false;this.stoffe.push(GREIF.m)}}
     // Festungswand: das Programm entstand sonst erst beim Betreten

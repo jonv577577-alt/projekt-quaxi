@@ -7,7 +7,7 @@ const TOUR={t:0,WEG:26*T,DA:7*T,
  // Was ist dazugekommen? Wertvollstes zuerst
  plus(a,b){return Object.keys(b).filter(k=>I[k]&&b[k]>(a[k]||0)).map(k=>[k,b[k]-(a[k]||0)]).sort((p,q)=>wertVon(q[0])*q[1]-wertVon(p[0])*p[1])},
  wert(l){return l.reduce((s,[k,q])=>s+wertVon(k)*q,0)},
- text(l){return l.slice(0,3).map(([k,q])=>q+' '+I[k].n).join(', ')+(l.length>3?' und mehr':'')},
+ text(l){return l.slice(0,3).map(([k,q])=>mzahl(q,I[k].n)).join(', ')+(l.length>3?' und mehr':'')},
  takt(dt){if((this.t-=dt)>0)return;this.t=.7;if(dead||S.tp||S.wo||S.in||NET.n)return;const h=this.heim(),u=S.tour;if(!h){if(u&&!u.z)delete S.tour;return}
   const d=hyp(P.x-h.x,P.y-h.y);
   if(!u||u.z){if(d>this.WEG)S.tour={a:this.zahl(),t:Math.round(S.play)};return}

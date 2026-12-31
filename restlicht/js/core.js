@@ -394,3 +394,5 @@ MOB.spzr={n:'Spähpanzer',hp:900,dmg:26,sp:44,r:14,see:235,hv:1,big:1,fo:4,dr:[[
 MOB.sprenger={n:'Sprenger',hp:52,dmg:9,sp:40,r:5,atk:1.2,see:130,mensch:1,dr:[['pulver',1,3,5],['spreng',.3,1,1],['stoff',.5,1,3]]};
 MOB.chef={n:'Anführer',hp:260,dmg:11,sp:34,r:6,atk:2.2,see:165,rng:115,mensch:1,hv:1,dr:[['kugel',1,14,22],['medkit',1,1,1]]};
 ob('versteck',{n:'Versteck der Plünderer',so:1,inn:1,box:'own',lt:[40,'#ff9a42']});
+// Anzahl mit richtiger Mehrzahl: „1 Verband“, „3 Verbände“; Stoffe wie Holz bleiben gleich
+function mzahl(q,n){return q+' '+(q===1?n:({Verband:'Verbände',Granate:'Granaten',Pfeil:'Pfeile',Rakete:'Raketen',Hacke:'Hacken',Axt:'Äxte',Pistole:'Pistolen',Schlafsack:'Schlafsäcke'}[n]||n))}

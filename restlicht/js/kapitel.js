@@ -29,7 +29,7 @@ const zielFertig=q=>(S.zd||[]).includes(q[0])||Q.indexOf(q)<S.q;
 const kapFertig=k=>k.q.every(zielFertig);
 const kapJetzt=()=>KAP.find(k=>!kapFertig(k));
 function kapPruefen(){if(S.kap==null){S.kap=0;KAP.forEach((k,i)=>{if(kapFertig(k))S.kap=i+1});return}
-  while(S.kap<KAP.length&&kapFertig(KAP[S.kap])){const k=KAP[S.kap++];for(const[i,n]of k.l)add(i,n);SND.fx('quest');UI.big('Kapitel '+S.kap+' geschafft','Belohnung: '+k.l.map(([i,n])=>n+' '+I[i].n).join(', '));const w=KAP[S.kap];if(w)UI.big('Kapitel '+(S.kap+1)+': '+w.n,w.t);xp(30+S.kap*10);UI.dirty=1}}
+  while(S.kap<KAP.length&&kapFertig(KAP[S.kap])){const k=KAP[S.kap++];for(const[i,n]of k.l)add(i,n);SND.fx('quest');UI.big('Kapitel '+S.kap+' geschafft','Belohnung: '+k.l.map(([i,n])=>mzahl(n,I[i].n)).join(', '));const w=KAP[S.kap];if(w)UI.big('Kapitel '+(S.kap+1)+': '+w.n,w.t);xp(30+S.kap*10);UI.dirty=1}}
 function zielHTML(){const c=curQ(),k=kapJetzt(),nr=k?KAP.indexOf(k):KAP.length,kn=q=>{const[a,b]=q[1]();return`<button class="rec" data-a="ziel:${Q.indexOf(q)}"${q===c?' style="--r:#ff9a42"':''}><span><b>${q[0]}${b>1?' '+Math.min(a,b)+'/'+b:''}</b><small>${q===c?'Dein jetziges Ziel. ':''}${q[2]}</small></span></button>`};
   if(!k)return UI.head('Ziele')+'<p class="dim">Alle Kapitel geschafft! Jetzt gehört die Insel dir, solange du sie halten kannst.</p>'+(c?`<div class="kapi"><p>${c[0]}</p><p class="dim">${c[2]}</p></div>`:'');
   const da=k.q.filter(zielFertig).length,off=k.q.filter(q=>!zielFertig(q)),w=KAP.slice(nr+1).flatMap(k=>k.q).filter(q=>!zielFertig(q));if(c&&!off.includes(c)&&Q.includes(c)&&!w.slice(0,4).includes(c))w.unshift(c);

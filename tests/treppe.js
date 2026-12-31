@@ -19,7 +19,7 @@ const p=await auf('iPhone 13');const R=await p.evaluate(()=>{const o=[],t=(n,k,x
  // Zwei Stockwerke
  haus(0);{const s2=idx(CX,CY-2);S.ups[0].o[s2]=0;Z=S.ups[0];setObj(s2,'stair');landung(1,s2);for(let b=-3;b<4;b++)for(let a=-3;a<4;a++)S.ups[1].g[idx(CX+a,CY+b)]=G.WOOD;S.fz=2;Z=S.ups[1];P.x=(CX+2)*T+8;P.y=CY*T+8;P.hp=100;steh();lauf(110,0);t('zwei Stockwerke tun weh',S.fz===0&&P.hp<95&&P.hp>50,[S.fz,P.hp])}
  // Unten hält die Wand, oben auf der Krone nicht
- haus(0);P.x=(CX+1)*T+8;P.y=CY*T+8;steh();lauf(60,0);t('Wand hält',P.x<(CX+3)*T&&S.fz===0);paused=false;hopp();let k=0;lauf(40,null,0,()=>k=Math.max(k,hoeheP()));t('Decke bremst den Sprung',k<.62,+k.toFixed(2));
+ haus(0);P.x=(CX+1)*T+8;P.y=CY*T+8;steh();lauf(60,0);t('Wand hält',P.x<(CX+3)*T&&S.fz===0);paused=false;hopp();let k=0;lauf(40,null,0,()=>k=Math.max(k,hoeheP()));t('Decke bremst den Sprung',k<=EH-1.73,+k.toFixed(2));
  // Stapel: Ab Kiste
  // Rennen
  feld();const weit=(v,y)=>{P.x=CX*T+8-80;P.y=CY*T+8;SPR.re=0;SPR.vx=SPR.vy=0;lauf(30,0,v);const x=P.x;lauf(60,0,v);return Math.abs(P.x-x)/T};const g=weit(.8),r=weit(1);P.x=CX*T;const zu=weit(-1);t('Rennen schneller als Gehen, rückwärts am langsamsten',r>g*1.3&&zu<r*.8,[g,r,zu].map(v=>+v.toFixed(2)));

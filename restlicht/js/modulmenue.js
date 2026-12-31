@@ -60,6 +60,9 @@ const MAUFS={an:0,g:0,
  const i0=UI.startBuild;UI.startBuild=function(id){if(MODK[id])UI.lastB=id;return i0.apply(this,arguments)};
  const n0=UI.endBuild;UI.endBuild=function(...q){RING.zu();MAUFS.zu();document.body.classList.remove('mbau');return n0.apply(this,q)};
  const o0=UI.open;UI.open=function(...q){RING.zu();MAUFS.zu();return o0.apply(this,q)};
+ // Es gibt nur noch einen Weg zu bauen: Der Reiter „Bauen“ gibt den Bauplan in die Hand, und die alten schmalen Einzelteile werden zu großen
+ const GROSS={wall1:'m_wand',wall2:'m_wand',wall3:'m_wand',wall4:'m_wand',fenster:'m_fens',rahmen:'m_tuer',halbw:'m_halb',halbs:'m_halb',stair:'m_trep',floor:'m_fund',decke:'m_deck',dachs:'m_dach'};
+ const t0=UI.act;UI.act=function(a,...q){if(EGO.on&&!S.in&&!S.wo&&!dead&&!faehrt()&&!reitet()&&typeof a==='string'){if(a==='tab:build'){this.close();planAuf();return}if(a.startsWith('build:')&&GROSS[a.slice(6)]){this.startBuild(GROSS[a.slice(6)]);return}}return t0.call(this,a,...q)};
  const w0=BFA.warum;BFA.warum=function(){if(MOD.an()){const g=REN.g,t=g&&!g.ok?g.why:'';if(t!==this.grund){this.grund=t;$('bwa').textContent=t}return}return w0.apply(this,arguments)};
  // Was der Hammer sieht, steht neben dem Fadenkreuz
  let ht=0,hv='';const e0=EGO.oben;EGO.oben=function(dt){e0.call(this,dt);if(!build||build.id!=='x'||UI.p||S.in||dead||RING.an)return;const X=this.x2;if((ht-=dt)<=0){ht=.12;const t=MOD.hamBlick();hv=t?[MODK[MOD.art(t)].n+' aus '+(MODS[MOD.teil(t).s]==='Zweige'?'Zweigen':MODS[MOD.teil(t).s]),Math.round(MOD.zustand(t)*100)+' % heil, Halt '+hamHalt(t)+' %']:''}if(!hv)return;const x=innerWidth/2,y=innerHeight/2+44;X.textAlign='center';X.lineWidth=4;X.strokeStyle='#15141acc';hv.forEach((t,i)=>{X.font=i?'500 15px "Barlow Semi Condensed",sans-serif':'19px "Kopf",sans-serif';X.strokeText(t,x,y+i*19);X.fillStyle=i?'#d9d2c2':'#fff6e4';X.fillText(t,x,y+i*19)})};
@@ -67,12 +70,12 @@ const MAUFS={an:0,g:0,
  const s0=EGO.setz;EGO.setz=()=>{if(!build||RING.an||MAUFS.an)return;if(MOD.an()){const n=MOD.setz();EGO.neu=1;EGO.zv=null;if(n){EGO.hz=0;EGO.hd3=.3;EGO.hs3=0;shake=Math.max(shake,1.2);UI.buildBar()}return}if(build.id==='x'&&!S.in){IN.act=false;return hamRing()}return s0()}}
 const hamHalt=t=>{const h=MOD.halt()[t.f],m=t.a==='x'?h.b:h[t.a];return Math.round(clamp(m.get(t.i)||0,0,1)*100)};
 // Was der Bauplan zuerst in die Hand gibt
-planTeil=function(){const a=typeof HI!=='undefined'&&HI&&HI.ok&&HI.t==='build'&&(HI.b||HI.id||HI.k),z=S.over;let nah=0,rah=0;for(const k in z.mb||{}){const[x,y]=MOD.xy(z,+k);if(hyp(x*T-P.x,y*T-P.y)<200)nah++}for(const k in z.mw||{})if(z.mw[k].k==='t'&&O[z.o[k]]?.id==='rahmen'&&hyp((k%z.w)*T-P.x,(k/z.w|0)*T-P.y)<160)rah=1;
+planTeil=function(){const a=typeof HI!=='undefined'&&HI&&HI.ok&&HI.t==='build'&&(HI.b||HI.id||HI.k),z=S.over;let nah=0,rah=0;for(const k in z.mb||{}){if(z.mb[k].n)continue;const[x,y]=MOD.xy(z,+k);if(hyp(x*T-P.x,y*T-P.y)<200)nah++}for(const k in z.mw||{})if(z.mw[k].k==='t'&&!z.mw[k].n&&O[z.o[k]]?.id==='rahmen'&&hyp((k%z.w)*T-P.x,(k/z.w|0)*T-P.y)<160)rah=1;
   if(a==='door'&&rah)return'door';if(a&&a!=='x'&&OID[a]!=null&&!MAUFW.has(a)&&a!=='door')return a;if(!nah)return'm_fund';return MODK[PLANT]?PLANT:'m_wand'};
 
 // ---------- Der erste Unterschlupf, Schritt für Schritt ----------
 const HAUS={
- stand(){const z=S.over,r={f:0,w:0,g:0,t:0,d:0,ra:0},n=i=>hyp((i%z.w+.5)*T-P.x,((i/z.w|0)+.5)*T-P.y)<420;for(const k in z.mb||{})if(n(+k))r.f++;for(const k in z.mw||{})if(n(+k)){const w=z.mw[k];if(w.k==='h')continue;r.w++;if(!w.s)r.g++;if(w.k==='t'){r.ra++;if(O[z.o[k]]?.id!=='rahmen')r.t++}}for(const k in z.mr||{})if(n(+k))r.d++;for(const k in S.ups&&S.ups[0]&&S.ups[0].mb||{})if(n(+k))r.d++;return r},
+ stand(){const z=S.over,r={f:0,w:0,g:0,t:0,d:0,ra:0},n=i=>hyp((i%z.w+.5)*T-P.x,((i/z.w|0)+.5)*T-P.y)<420;for(const k in z.mb||{})if(!z.mb[k].n&&n(+k))r.f++;for(const k in z.mw||{})if(!z.mw[k].n&&n(+k)){const w=z.mw[k];if(w.k==='h')continue;r.w++;if(!w.s)r.g++;if(w.k==='t'){r.ra++;if(O[z.o[k]]?.id!=='rahmen')r.t++}}for(const k in z.mr||{})if(!z.mr[k].n&&n(+k))r.d++;for(const k in S.ups&&S.ups[0]&&S.ups[0].mb||{})if(n(+k))r.d++;return r},
  teil(){const r=this.stand();return!r.f?'m_fund':r.w<3?'m_wand':!r.ra?'m_tuer':!r.t?'door':!r.d?'m_dach':'m_wand'},
  text(){const r=this.stand(),h=cnt('holz'),b=n=>h<n?' Holz '+h+'/'+n+'.':'';
   if(!r.f)return h<30?'Schritt 1 von 5: Sammle Holz '+h+'/30. Gefällte Bäume geben am meisten':'Schritt 1 von 5: Tippe auf „Bauen“ und setz ein Fundament';
@@ -80,4 +83,4 @@ const HAUS={
   if(!r.t)return'Schritt 3 von 5: Hol dir unter „Aufstellen“ die Holztür und schau auf den Rahmen.'+b(8);
   if(!r.d)return'Schritt 4 von 5: Wähle „Dach“ und schau im Raum nach oben.'+b(5);
   if(r.g)return'Schritt 5 von 5: Nimm den Hammer und bau alles aus Zweigen zu Holz aus, es hält sonst nichts ab.'+b(16);return''}};
-{const h0=SRT.huette;SRT.huette=function(){const B0=k=>S.st.built[k]||0;if(!Object.keys(S.over.mb||{}).length&&['wall1','wall2','wall3','wall4'].reduce((a,k)=>a+B0(k),0)>0)return h0.call(this);return HAUS.text()}}
+{const h0=SRT.huette;SRT.huette=function(){const B0=k=>S.st.built[k]||0;if(!NBH.mein('mb').length&&['wall1','wall2','wall3','wall4'].reduce((a,k)=>a+B0(k),0)>0)return h0.call(this);return HAUS.text()}}

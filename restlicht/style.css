@@ -311,3 +311,21 @@ body.ringan #act,body.ringan #bb,body.ringan #stk,body.ringan #jmp{visibility:hi
 #auf .kk{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));grid-auto-rows:min-content;gap:7px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}#auf .kk button{display:grid;justify-items:center;align-content:start;gap:3px;padding:8px 6px;min-height:104px;border-radius:5px;background:#1d2225}#auf .kk b{font-size:15px;font-weight:500;line-height:1.05}#auf .kk .cost{font-size:13px;justify-content:center}#auf .kk .off{opacity:.62}#auf .kk .zu{opacity:.4}
 #ring text.k{fill:#c9bfa8;font-weight:500;font-size:13px}#ring .aus text.k{fill:#ff9a82}#ring .aus text{fill:#a89f8d}
 #ring,#auf{pointer-events:auto}
+
+/* Ruhiges Bild: dauerhaft nur das Nötigste, ohne Kästen; der Rest kommt, wenn er zählt (js/blickfrei.js) */
+.uhr{font-size:.68em;opacity:.8;margin-left:8px;font-weight:400}
+@media(orientation:landscape) and (max-height:560px){
+.ruhig #tl{width:min(40vw,230px)}.ruhig #tl .bar{width:104px;height:9px;margin-bottom:4px;background:#15141a80;border-radius:2px;padding:1px}.ruhig #tl .bar.h{height:11px}.ruhig #tl .bar.s{height:4px}
+.ruhig:not(.r-f) #tl .bar.f,.ruhig:not(.r-w) #tl .bar.w,.ruhig:not(.r-s) #tl .bar.s{display:none}
+.ruhig #ql{background:none;padding:2px 0;margin-top:3px;text-shadow:0 1px 3px #000e,0 0 2px #000c}.ruhig #ql b{font-size:16px}.ruhig #ql b i{font-size:15px}.ruhig #ql span{font-size:13.5px;color:#f0e8d8}.ruhig:not(.r-q) #ql span{display:none}
+.ruhig #clk{background:none;font-size:16px;text-shadow:0 1px 3px #000e,0 0 2px #000c;transition:opacity .4s}.ruhig:not(.r-u) #clk{opacity:0;pointer-events:none}
+.ruhig #tr{gap:0}.ruhig #tr button{background:none;box-shadow:none;border:0;opacity:.85;filter:drop-shadow(0 1px 2px #000c)}
+.ruhig #mb button{background:none;box-shadow:none;border:0;filter:drop-shadow(0 1px 2px #000c);width:46px}.ruhig #mb button small{display:none}.ruhig #mb button svg{width:25px;height:25px}.ruhig #bcra:not(.puls):not(.neu){display:none}
+.ruhig #hot .slot:not(:has(.px)):not(:has(canvas)):not(:has(img)):not(.on){background:#15181a30;box-shadow:none;border-color:#0000}
+.ruhig :is(#duk,#jmp,#rol,#nal,#ziel,#werf){background:#15181a4d;box-shadow:inset 0 0 0 1.5px #ffffff30}.ruhig #act{background:#15181a5c;box-shadow:inset 0 0 0 2px #ffffff55}.ruhig #act:active,.ruhig :is(#duk,#jmp,#rol,#nal,#ziel):active{background:#b4532ab0}
+.ruhig #rol{transition:opacity .25s}.ruhig:not(.r-l):not(.knedit):not(.flug) #rol{opacity:0}
+}
+@media(orientation:landscape) and (max-height:560px){.ruhig :is(#use,#fix){background:#15181a8c;box-shadow:inset 0 0 0 1.5px #ffffff3a;border:0;border-radius:8px;font-size:18px;min-height:44px;height:auto;padding:6px 14px;min-width:78px}.ruhig #use:active,.ruhig #fix:active{background:#3f6a7ed0}}
+
+@media(orientation:landscape) and (max-height:560px){body.ego.bld:not(.ham) #bbt b,body.ego.bld:not(.ham) #bbt span{flex:none}body.ego.bld.mbau:not(.ham) #bbt small{flex:0 1 auto;min-width:0}
+.ruhig.ego.bld:not(.ham):not(.btl) #bbt{background:none;text-shadow:0 1px 3px #000e,0 0 2px #000c}.ruhig.ego.bld.mbau:not(.ringan) #bb>button,.ruhig.ego.bld.mbau.ham #bb>button{background:#15181a8c;box-shadow:inset 0 0 0 1px #ffffff2a;border:0}.ruhig.ego.bld.mbau #bb>#blist{background:#7a4526b8}}

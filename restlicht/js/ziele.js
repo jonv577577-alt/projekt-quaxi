@@ -21,7 +21,7 @@ const Q24=Q.slice();
  const K1=t=>N.q.findIndex(q=>q[0].startsWith(t));const sch=hol('Sichere eine Tür');
  N.q.unshift(...H,sch,...S1,...F);N.q.splice(K1('Stelle Metallwerkzeug'),0,...V,...T1);N.q.push(...A,TR1);
  const J=KAP.find(k=>k.n==='Die große Jagd');J.q.push(TR3,...R);
- const Z3=KAP.find(k=>k.n==='Ein richtiges Zuhause');Z3.t='Aus vier Wänden wird ein Ort, der einem Angriff standhält.';const st=['Verstärke 6 Wände zu Stein',()=>[(()=>{let n=0;const z=S.over,C=z.mw&&MOD.karte(z);for(const k in z.mw||{})if(z.mw[k].s>1)n++;for(const i of besL(z)){const o=O[z.o[i]];if(o&&o.wall&&!(C&&(C.m.has(i)||C.e.has(i)))&&!/^(wall1|gerw|rahmen)$/.test(o.id)&&!fbEig(i,z))n++}return Math.min(6,n)})(),6],'Holz brennt und bricht schnell. Halte den Hammer auf eine Wand'];Z3.q.unshift(st);
+ const Z3=KAP.find(k=>k.n==='Ein richtiges Zuhause');Z3.t='Aus vier Wänden wird ein Ort, der einem Angriff standhält.';const st=['Verstärke 6 Wände zu Stein',()=>[(()=>{let n=0;const z=S.over,C=z.mw&&MOD.karte(z);for(const k in z.mw||{})if(z.mw[k].s>1&&!z.mw[k].n)n++;for(const i of besL(z)){const o=O[z.o[i]];if(o&&o.wall&&!(C&&(C.m.has(i)||C.e.has(i)))&&!/^(wall1|gerw|rahmen)$/.test(o.id)&&!fbEig(i,z))n++}return Math.min(6,n)})(),6],'Holz brennt und bricht schnell. Halte den Hammer auf eine Wand'];Z3.q.unshift(st);
  QALLE.push(...H,...S1,...F,...V,...T1,...A,...R,st,TR1,TR3);
  KAP.push({n:'Nebenbei',t:'Muss niemand, macht aber Freude.',l:[['saat',6],['leder',8],['gold',4]],z:[],q:neben});
  for(const k of KAP)k.z=k.q.map(q=>q[0]);Q.splice(0,Q.length,...KAP.flatMap(k=>k.q))}
