@@ -60,7 +60,7 @@ const I={
   glut:{n:'Glutklinge',r:3,k:'wep',dmg:44,cd:.36,rg:27,kb:90,burn:1,light:1,d:'Leuchtet und setzt Gegner in Brand.'},
   blutaxt:{n:'Blutaxt',r:3,k:'wep',dmg:59,cd:.5,rg:27,kb:170,leech:3,d:'Vom Koloss. Jeder Treffer heilt dich ein wenig.'},
   gewehr:{n:'Jagdgewehr',r:2,k:'gun',dmg:78,cd:1.05,rg:340,am:'kugel',sp:620,pierce:1,d:'Sehr weit, sehr stark. Durchschlägt mehrere Gegner.'},
-  mp:{n:'Ratterbüchse',r:2,k:'gun',dmg:16,cd:.13,rg:175,am:'kugel',sp:440,spr:.16,d:'Schießt rasend schnell. Frisst Kugeln.'},
+  mp:{n:'Blechmaschinenpistole',r:2,k:'gun',dmg:16,cd:.13,rg:175,am:'kugel',sp:440,spr:.16,d:'Schießt rasend schnell. Frisst Kugeln.'},
   bogen:{n:'Bogen',k:'gun',dmg:19,cd:.62,rg:190,am:'pfeil',sp:260,d:'Halten spannt, Loslassen schießt. Leise, braucht Pfeile.'},
   pistole:{n:'Rohrpistole',r:1,k:'gun',dmg:30,cd:.48,rg:205,am:'kugel',sp:420,d:'Selbst gebaut. Braucht Kugeln.'},
   werfer:{n:'Granatwerfer',r:3,k:'gun',gr:1,dmg:120,cd:1.15,rg:190,am:'granate',sp:500,d:'Verschießt Granaten weit und genau. Halte Abstand zum Einschlag!'},
@@ -251,6 +251,7 @@ function rollLoot(kind,rnd,lvl=1){
   if(kind==='boss'){add('kern',1);add('schrott',rnd.i(12,20)+lvl*3);add('medkit',1);add('kugel',rnd.i(10,18));
     const x=rnd();add(x<.34?'glut':x<.6?'donner':x<.84?'waechter':'panzer',1);return out}
   if(kind==='tschatz')schatzBeute(rnd,add);
+  if(!LOOT[kind])return out;
   const [a,b,t]=LOOT[kind],n=rnd.i(a,b),sum=t.reduce((s,e)=>s+e[3],0),seen={};
   for(let k=0;k<n;k++){let r=rnd()*sum,e=t[0];for(const c of t){r-=c[3];if(r<=0){e=c;break}}if(seen[e[0]])continue;seen[e[0]]=1;add(e[0],rnd.i(e[1],e[2]))}
   return out}

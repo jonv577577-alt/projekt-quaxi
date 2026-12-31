@@ -1,7 +1,7 @@
 // Restlicht: Durchs Wasser waten, schwimmen und darüber springen. Die Tiefe folgt dem Abstand zum Ufer und wird nie gespeichert.
 'use strict';
 const WAS={d:0,t:0,st:0,not:0};
-const wasGeht=()=>EGO.on&&!S.in&&!S.fz&&!dead&&!faehrt()&&!reitet()&&!sail()&&(!anDeck()||SPR.h>.05);
+const wasGeht=()=>EGO.on&&!S.in&&!S.fz&&!dead&&!faehrt()&&!reitet()&&!sail()&&!(typeof MIT==='object'&&MIT.an)&&(!anDeck()||SPR.h>.05);
 // 0 an Land, dann knietief, hüfttief, schwimmtief
 function wasserTiefe(px,py){const x=px>>4,y=py>>4,W=(a,b)=>!inZ(a,b)||Z.g[idx(a,b)]===G.WATER&&!deck(idx(a,b));if(!inZ(x,y)||!W(x,y))return 0;for(let r=1;r<3;r++)for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(!W(x+a,y+b))return r===1?.36:.78;return 1.3}
 const schwimmt=()=>WAS.d>1&&SPR.h<=.05;

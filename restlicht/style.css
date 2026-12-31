@@ -259,7 +259,7 @@ body.bld #wqs,body.bod #wqs,body.flug #wqs{display:none}
 body.ego #weis2{right:calc(176px + var(--r0));top:38%;width:200px}body.ego #weis2 i{left:84px}
 .fom{display:flex;align-items:center;gap:12px}.fom>div{flex:1}.fom p{margin:0 0 6px!important}.fob{display:block;height:8px;background:#0006;overflow:hidden}.fob u{display:block;height:100%;background:#ffb545;transform-origin:left}
 /* Chat auf dem Server */
-#chb{display:none}body.netz #chb{display:grid;place-items:center;position:absolute;right:calc(10px + var(--r0,0px));top:calc(62px + env(safe-area-inset-top));width:44px;height:44px;padding:0;background:rgba(18,16,14,.62);color:#efe9dd;border:0;border-radius:4px;pointer-events:auto;z-index:4}
+#chb{display:none}body.netz #chb{display:grid;place-items:center;position:absolute;right:calc(148px + var(--r0,0px));top:calc(62px + env(safe-area-inset-top));width:44px;height:44px;padding:0;background:rgba(18,16,14,.62);color:#efe9dd;border:0;border-radius:4px;pointer-events:auto;z-index:4}
 #chl{position:absolute;left:calc(14px + env(safe-area-inset-left));bottom:calc(150px + env(safe-area-inset-bottom));max-width:min(330px,40vw);display:grid;gap:3px;pointer-events:none;z-index:4;font-size:14px;line-height:1.25}
 #chl div{justify-self:start;padding:3px 8px;background:rgba(18,16,14,.62);color:#efe9dd;border-radius:3px;overflow-wrap:anywhere}#chl b{color:#e8b04a;font-weight:600}#chl b.te{color:#8fcf74}
 #chf{position:absolute;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);width:min(600px,86vw);z-index:9;pointer-events:auto;padding:8px;background:rgba(18,16,14,.93);border-radius:5px;display:block;height:auto;max-height:none}#chf .chs{margin-top:7px}#chf[hidden]{display:none}
@@ -291,5 +291,6 @@ body.ego #weis2{right:calc(176px + var(--r0));top:38%;width:200px}body.ego #weis
 #bb #ble:has(.stf) .hk[data-h=al]{display:none}
 
 /* Fernglas: zwei Kreise, kein Fadenkreuz */#glas.fglas{background:none}#glas.fglas i{width:100vw;height:100vh;border-radius:0;background:#050606;-webkit-mask:radial-gradient(circle at calc(50% - 27vh + var(--gx,0px)) calc(50% + var(--gy,0px)),#0000 43vh,#000a 46vh,#000 48vh),radial-gradient(circle at calc(50% + 27vh + var(--gx,0px)) calc(50% + var(--gy,0px)),#0000 43vh,#000a 46vh,#000 48vh);-webkit-mask-composite:source-in;mask-composite:intersect}#glas.fglas i::after{display:none}
+#blend{position:fixed;inset:0;background:#fff;pointer-events:none;z-index:40}#blend[hidden]{display:none}
 body.ego.bld.ham #ble{justify-content:safe center}
 @media(orientation:landscape) and (max-height:560px) and (max-width:760px){body.ego.bld.ham #bb #ble .hk{min-width:104px;padding:6px 8px}body.ego.bld.ham #bb #ble .hk.stf{min-width:70px;padding:6px 5px}body.ego.bld.ham #bb #ble .hk.ab{min-width:0;padding:6px 9px}}

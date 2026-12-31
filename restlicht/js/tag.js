@@ -5,7 +5,7 @@
 const TKIT=[{n:'Machete und Pistole',l:[['machete',1],['pistole',1],['verband',5],['medkit',1],['kugel',40]],a:'weste'},
  {n:'Speer und Bogen',l:[['speer',1],['bogen',1],['verband',6],['granate',2],['pfeil',40]],a:'tarn'},
  {n:'Metallaxt und Brandflaschen',l:[['eaxt',1],['molo',4],['verband',5],['adren',1],['granate',2]],a:'panzer'},
- {n:'Harpune und Ratterbüchse',l:[['harpune',1],['mp',1],['verband',5],['medkit',1],['kugel',90]],a:'weste'},
+ {n:'Harpune und Maschinenpistole',l:[['harpune',1],['mp',1],['verband',5],['medkit',1],['kugel',90]],a:'weste'},
  {n:'Nagelkeule und Schrotflinte',l:[['keule',1],['donner',1],['verband',5],['medkit',1],['kugel',45]],a:'lederh'},
  {n:'Obsidianklinge, sonst nichts',l:[['obsk',1],['verband',4],['adren',2]],a:null}];
 const TREG=[{n:'Doppeltes Risiko',t:'Du teilst 60 % mehr Schaden aus und steckst 60 % mehr ein.',c:'#ff8a5a',aus:1.6,ein:1.6},

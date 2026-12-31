@@ -1,5 +1,5 @@
 // Signalrauch und Fernglas: allein und mit einem Gast im Server
-const {chromium,devices}=require('playwright'),srv=require('./srv');const PO=9792;(async()=>{let bad=0;const ok=(n,v,z='')=>{if(!v)bad++;console.log(v?'ok':'BAD',n,z)};
+process.env.EGO='1';process.env.QUER='1';const {chromium,devices}=require('playwright'),srv=require('./srv');const PO=9792;(async()=>{let bad=0;const ok=(n,v,z='')=>{if(!v)bad++;console.log(v?'ok':'BAD',n,z)};
 const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),alle=[],er=[];
 const neu=async n=>{const c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1,serviceWorkers:'block'});await c.exposeFunction('_post',(k,m)=>{for(const q of alle)q.evaluate(([k,m])=>window._bc&&_bc(k,m),[k,m]).catch(()=>{})});
  await c.addInitScript(()=>{window.NETZTEST=1;const L=new Set();window._bc=(k,m)=>{for(const q of L)if(q.k===k&&q.onmessage)q.onmessage({data:JSON.parse(m)})};window.BroadcastChannel=class{constructor(k){this.k=k;L.add(this)}postMessage(m){_post(this.k,JSON.stringify(m))}close(){L.delete(this)}}});
