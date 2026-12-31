@@ -1,6 +1,6 @@
 diff -ruN '--exclude=*.webp' h127/restlicht/index.html n128/restlicht/index.html
 --- h127/restlicht/index.html	2026-12-31 22:52:21.218567319 +0000
-+++ n128/restlicht/index.html	2026-12-31 22:41:01.310003479 +0000
++++ n128/restlicht/index.html	2026-12-31 23:15:23.427523444 +0000
 @@ -1,10 +1,10 @@
  <!DOCTYPE html>
 -<html lang="de" data-v="127"><head><meta charset="utf-8">
@@ -47,12 +47,12 @@ diff -ruN '--exclude=*.webp' h127/restlicht/index.html n128/restlicht/index.html
 +<script src="js/treppen.js?v=128"></script><script src="js/decke.js?v=128"></script><script src="js/einsturz.js?v=128"></script><script src="js/ziehen.js?v=128"></script><script src="js/waffen4.js?v=128"></script><script src="js/waffen5.js?v=128"></script><script src="js/material.js?v=128"></script><script src="js/bodenstaendig.js?v=128"></script><script src="js/greifen.js?v=128"></script><script src="js/essen.js?v=128"></script><script src="js/kleider3.js?v=128"></script><script src="js/physik.js?v=128"></script><script src="js/vorhang.js?v=128"></script><script src="js/rohstoffe.js?v=128"></script><script src="js/mitspieler.js?v=128"></script><script src="js/begegnung.js?v=128"></script><script src="js/presse.js?v=128"></script><script src="js/ziele.js?v=128"></script><script src="js/fern.js?v=128"></script><script src="js/technikraum.js?v=128"></script><script src="js/jagd.js?v=128"></script><script src="js/leiste.js?v=128"></script><script src="js/knopfplatz.js?v=128"></script><script src="js/ruhe.js?v=128"></script><script src="js/schritte.js?v=128"></script><script src="js/vorlad.js?v=128"></script><script src="js/tour.js?v=128"></script><script src="js/suess.js?v=128"></script><script src="js/mahnung.js?v=128"></script><script src="js/taktik.js?v=128"></script>
 +<script src="js/frieden.js?v=128"></script><script src="js/wege.js?v=128"></script><script src="js/zeitkiste.js?v=128"></script><script src="js/bogen2.js?v=128"></script><script src="js/still.js?v=128"></script><script src="js/stand.js?v=128"></script><script src="js/spur.js?v=128"></script><script src="js/boden.js?v=128"></script><script src="js/team.js?v=128"></script><script src="js/duell.js?v=128"></script><script src="js/gast.js?v=128"></script><script src="js/baufach.js?v=128"></script>
 +<script src="js/leib.js?v=128"></script><script src="js/mitfahren.js?v=128"></script><script src="js/vieh3.js?v=128"></script><script src="js/wunden.js?v=128"></script><script src="js/helfen.js?v=128"></script><script src="js/waffen6.js?v=128"></script><script src="js/forschung.js?v=128"></script><script src="js/motor.js?v=128"></script><script src="js/werk.js?v=128"></script><script src="js/chat.js?v=128"></script><script src="js/herstellen.js?v=128"></script><script src="js/leiser.js?v=128"></script><script src="js/kartenbild.js?v=128"></script><script src="js/dranbleiben.js?v=128"></script><script src="js/signal.js?v=128"></script><script src="js/fallen.js?v=128"></script><script src="js/boot.js?v=128"></script><script src="js/bohrer.js?v=128"></script>
-+<script src="js/kahn.js?v=128"></script><script src="js/stimme.js?v=128"></script><script src="js/teambett.js?v=128"></script><script src="js/teamkarte.js?v=128"></script><script src="js/lunte.js?v=128"></script><script src="js/modul.js?v=128"></script><script src="js/modulbild.js?v=128"></script><script src="js/modulmenue.js?v=128"></script><script src="js/kerben.js?v=128"></script><script src="js/weitsicht.js?v=128"></script><script src="js/nachbar.js?v=128"></script><script src="js/blickfrei.js?v=128"></script><script src="js/strahlen.js?v=128"></script><script src="js/zielwart.js?v=128"></script><script src="js/hoefe.js?v=128"></script><script src="js/aufstellen.js?v=128"></script><script>reliefAn()</script><script src="js/ankunft.js?v=128"></script><script src="js/wachen.js?v=128"></script><script src="js/baeume.js?v=128"></script><script src="js/wald.js?v=128"></script><script src="js/web.js?v=128"></script>
++<script src="js/kahn.js?v=128"></script><script src="js/stimme.js?v=128"></script><script src="js/teambett.js?v=128"></script><script src="js/teamkarte.js?v=128"></script><script src="js/lunte.js?v=128"></script><script src="js/modul.js?v=128"></script><script src="js/modulbild.js?v=128"></script><script src="js/modulmenue.js?v=128"></script><script src="js/kerben.js?v=128"></script><script src="js/weitsicht.js?v=128"></script><script src="js/nachbar.js?v=128"></script><script src="js/blickfrei.js?v=128"></script><script src="js/strahlen.js?v=128"></script><script src="js/zielwart.js?v=128"></script><script src="js/hoefe.js?v=128"></script><script src="js/aufstellen.js?v=128"></script><script>reliefAn()</script><script src="js/ankunft.js?v=128"></script><script src="js/wachen.js?v=128"></script><script src="js/baeume.js?v=128"></script><script src="js/stadthaus.js?v=128"></script><script src="js/wald.js?v=128"></script><script src="js/web.js?v=128"></script>
  </body></html>
 diff -ruN '--exclude=*.webp' h127/restlicht/js/baeume.js n128/restlicht/js/baeume.js
 --- h127/restlicht/js/baeume.js	1970-01-01 00:00:00.000000000 +0000
-+++ n128/restlicht/js/baeume.js	2026-12-31 22:41:01.285000695 +0000
-@@ -0,0 +1,35 @@
++++ n128/restlicht/js/baeume.js	2026-12-31 23:27:52.750136557 +0000
+@@ -0,0 +1,36 @@
 +// Restlicht: hohe Bäume nach eigenem Entwurf. Lange, oft kahle Stämme und Kronen weit über dem Kopf, damit man im Wald wirklich unter Bäumen steht.
 +// Fichte: Astquirle hängen durch und werden nach oben kürzer, unten stehen tote Aststümpfe. Laubbaum: geschwungener Stamm, Äste, Laub an den Astenden.
 +'use strict';
@@ -73,7 +73,7 @@ diff -ruN '--exclude=*.webp' h127/restlicht/js/baeume.js n128/restlicht/js/baeum
 +    N.quad(X(0,-1),X(.5,-1),X(.5,1),X(0,1),nn,[A,B,um,B,um,F,A,F],[i,m,m,i]);N.quad(X(.5,-1),X(1,-1),X(1,1),X(.5,1),nn,[um,B,E,B,E,F,um,F],[m,o,o,m])}}
 +  const t=P[4];for(let k=0;k<3;k++){const a=k*1.05,c=Math.cos(a)*.13,s=Math.sin(a)*.13,y=H-1.05;N.quad([t[0]-c,y,-s],[t[0]+c,y,s],[t[0]+c*.2,y+1.45,s*.2],[t[0]-c*.2,y+1.45,-s*.2],[0,1,0],[A,B,A,F,E,F,E,B],[GRAU3(.9),GRAU3(.9),GRAU3(1.15),GRAU3(1.15)])}
 +  return[St.fertig(),N.fertig()]},
-+ laub(v){const bi=v===1,r=RNG(v*53+29),St=new Netz(),N=new Netz(),H=[10.4,12.6,9.2][v],R0=[.31,.2,.34][v],C=bi?[2.5,2.45,2.3]:[1,1,1],sx=(r()-.5)*(bi?.5:.9),sz=(r()-.5)*(bi?.5:.9);
++ laub(v){const bi=v===1,r=RNG(v*53+29),St=new Netz(),N=new Netz(),H=[10.4,12.6,9.2][v],R0=[.31,.2,.34][v],C=bi?[1.5,1.56,1.75]:[1,1,1],sx=(r()-.5)*(bi?.5:.9),sz=(r()-.5)*(bi?.5:.9);
 +  const P=[[0,-.15,0,R0*1.4],[0,.5,0,R0],[sx*.35,H*.24,sz*.2,R0*.86],[sx*.7,H*.46,sz*.8,R0*.66],[sx,H*.68,sz,R0*.4],[sx*1.1,H*.9,sz*.9,R0*.12]];this.stamm(St,P,bi?8:9,C);
 +  for(let k=0;k<5;k++){const a=k*1.257+r()*.5;St.rohr([Math.cos(a)*R0*.5,.45,Math.sin(a)*R0*.5],[Math.cos(a)*R0*2.1,-.1,Math.sin(a)*R0*2.1],R0*.4,R0*.18,4,C)}
 +  const En=[],n=[9,11,9][v],B0=[2.9,1.9,3][v],y0=[.34,.36,.28][v];
@@ -81,12 +81,13 @@ diff -ruN '--exclude=*.webp' h127/restlicht/js/baeume.js n128/restlicht/js/baeum
 +   St.rohr([p[0],y,p[2]],m,w,w*.6,5,C);St.rohr(m,e,w*.6,w*.2,4,C);const f=[m[0]+Math.cos(a-.9)*l*.42,m[1]+l*.32,m[2]+Math.sin(a-.9)*l*.42];St.rohr(m,f,w*.45,w*.15,4,C);En.push([e,1],[f,.86]);if(!bi||q<.6)En.push([[m[0],m[1]+.35,m[2]],.7])}
 +  En.push([[P[5][0],H*.93,P[5][2]],1.05],[[P[5][0]+.4,H*.84,P[5][2]-.3],.95]);
 +  const my=H*.66,T=bi?['laubc','laubc']:['lauba','laubb'];
-+  for(const[e,g]of En){const K=2;let a=r()*TAU;for(let k=0;k<K;k++){const w=(bi?1.02:1.34)*g*(.85+r()*.35),c=Math.cos(a),s=Math.sin(a),ne=(k?1:-1)*(.25+r()*.5),d=[e[0]*.9,(e[1]-my)*.8+.9,e[2]*.9],l=Math.hypot(...d)||1,h=clamp(.62+(e[1]/H-.35)*.75+Math.hypot(e[0],e[2])*.07,.55,1.25)*(.9+r()*.2);
++  for(const[e,g]of En){const K=2;let a=r()*TAU;for(let k=0;k<K;k++){const w=(bi?1.3:1.34)*g*(.85+r()*.35),c=Math.cos(a),s=Math.sin(a),ne=(k?1:-1)*(.25+r()*.5),d=[e[0]*.9,Math.max((e[1]-my)*.8+1.3,.45),e[2]*.9],l=Math.hypot(...d)||1,h=clamp(.62+(e[1]/H-.35)*.75+Math.hypot(e[0],e[2])*.07,.55,1.25)*(.9+r()*.2);
 +    FOTO.karte(N,T[k],[e[0],e[1]+.1,e[2]],[c*w,0,s*w],[-s*w*.74*Math.sin(ne),w*.74*Math.cos(ne),c*w*.74*Math.sin(ne)],d.map(x=>x/l),GRAU3(h*.68),GRAU3(h*1.16));a+=1.35+r()*.5}}
 +  return[St.fertig(),N.fertig()]}};
++/* Unter der Krone scheint es grün durch, nie schwarz */BAUM.unten=function(g){const c=g.attributes.color;for(let k=0;k<c.count;k++)c.setXYZ(k,c.getX(k)*.62+.25,c.getY(k)*.62+.29,c.getZ(k)*.62+.16);return g};
 +const smooth01=q=>{q=clamp(q,0,1);return q*q*(3-2*q)};
 +{const t0=EGO.teil0;EGO.teil0=function(id,v,fern){if(!FOTO.da||fern||!/^(oak|pine|eistanne)$/.test(id))return t0.call(this,id,v,fern);const laub={wind:.02,ab:1.2};
-+  if(id==='oak'){const[a,b]=BAUM.laub(v);return[{g:a,s:M3.rinde},{g:kronenTiefe(b),s:FOTO.gruen({...laub,ton:v===1?[.8,.9,.6]:[.7,.8,.58]})}]}
++  if(id==='oak'){const[a,b]=BAUM.laub(v);return[{g:a,s:M3.rinde},{g:BAUM.unten(kronenTiefe(b)),s:FOTO.gruen({...laub,ton:v===1?[.8,.9,.6]:[.7,.8,.58]})}]}
 +  const e=id==='eistanne',[a,b]=BAUM.fichte(v);return[{g:a,s:M3.rindek||(M3.rindek=FOTO.rinde('kiefernrinde',1.1))},{g:kronenTiefe(b,1),s:FOTO.gruen(e?{...laub,schnee:1}:{...laub,ton:[.66,.6,.6]})}]}}
 diff -ruN '--exclude=*.webp' h127/restlicht/js/bogen2.js n128/restlicht/js/bogen2.js
 --- h127/restlicht/js/bogen2.js	2026-12-31 22:52:21.214560648 +0000
@@ -170,6 +171,54 @@ diff -ruN '--exclude=*.webp' h127/restlicht/js/gefecht.js n128/restlicht/js/gefe
  // ---------- Bilder ----------
  function malGefecht(X,ox,oy,t){
    if(KRZ>0&&!dead){X.strokeStyle='#ffcf5a';X.globalAlpha=Math.min(1,KRZ)*(.55+.35*Math.sin(t*14));X.lineWidth=1.5;X.beginPath();X.ellipse(P.x-ox,P.y-oy+3,11,5,0,0,TAU);X.stroke();X.globalAlpha=1}
+diff -ruN '--exclude=*.webp' h127/restlicht/js/stadthaus.js n128/restlicht/js/stadthaus.js
+--- h127/restlicht/js/stadthaus.js	1970-01-01 00:00:00.000000000 +0000
++++ n128/restlicht/js/stadthaus.js	2026-12-31 23:25:19.911925466 +0000
+@@ -0,0 +1,44 @@
++// Restlicht: zerstörte Stadthäuser. Über dem Erdgeschoss steht der Rest des oberen Stockwerks: zackige Mauerkronen,
++// Fensterhöhlen mit Sturz und Bank, geborstene Decke, Balken, Schornstein und Efeu. Nur Aussehen, nichts davon wird gespeichert.
++'use strict';
++const STADTH={
++ ist:r=>!!r.ruin&&r.art<2&&!r.f&&!!S.over&&((r.x1-r.x0+1)*(r.y1-r.y0+1)>30||S.over.g[(r.y0+1)*S.over.w+r.x0+1]!==G.WOOD)&&hash(r.x0,r.y0,41)<.8,
++ // Höhe der Mauerreste über der Decke, an den Ecken am höchsten
++ kante(r,s,t,L){const c=Math.min(t,L-t),n=vnoise(t*.42+s*31+r.s%97,r.s%53,5);return clamp(.35+(n-.27)*4.8+(c<1.6?1.5*(1-c/1.6):0)+(hash(t*2|0,s,r.s&255)-.5)*.34,.1,2.72)},
++ bau(r){const Q=RNG(r.s+5),X0=r.x0,Z0=r.y0,X1=r.x1+1,Z1=r.y1+1,W=S.over.w,Y=EH,D=.36,M=new Netz(),B=new Netz(),H=new Netz(),E=new Netz(),hell=.86+hash(r.x0,r.y0,3)*.2,zg=[hell,hell*.97,hell*.93],
++   bx=(N,x0,y0,z0,x1,y1,z1,c=[1,1,1])=>N.box(x0,y0,z0,x1,y1,z1,{v:[x0,y0/EH,x1,y1/EH],h:[x0,y0/EH,x1,y1/EH],r:[z0,y0/EH,z1,y1/EH],l:[z0,y0/EH,z1,y1/EH],o:[x0,z0/EH,x1,z1/EH],u:[x0,z0/EH,x1,z1/EH]},c),
++   // Seite s, von t0 bis t1 entlang der Mauer, a nach außen, b nach innen
++   an=(N,s,t0,t1,y0,y1,a,b,c)=>s===0?bx(N,X0+t0,y0,Z0-a,X0+t1,y1,Z0+b,c):s===1?bx(N,X0+t0,y0,Z1-b,X0+t1,y1,Z1+a,c):s===2?bx(N,X0-a,y0,Z0+t0,X0+b,y1,Z0+t1,c):bx(N,X1-b,y0,Z0+t0,X1+a,y1,Z0+t1,c);
++  const spitzen=[];
++  for(let s=0;s<4;s++){const L=s<2?X1-X0:Z1-Z0,a=s<2?0:D,e=s<2?L:L-D;
++   an(B,s,-.07,L+.07,Y-.16,Y+.1,.07,.2,[.86,.84,.8]);
++   for(let k=0;k<L;k++){const h0=this.kante(r,s,k+.25,L),h1=this.kante(r,s,k+.75,L),fe=k>0&&k<L-1&&(k+r.s)%2===0&&Math.min(h0,h1)>1.15;
++    for(let j=0;j<2;j++){const t0=Math.max(a,k+j*.5),t1=Math.min(e,k+j*.5+.5),h=j?h1:h0;if(t1<=t0)continue;const c=zg.map(v=>v*(.92+hash(k*2+j,s,r.s&127)*.14));
++     if(fe){an(M,s,t0,t1,Y+.05,Y+.82,0,D,c);if(h>2.12)an(M,s,t0,t1,Y+2.05,Y+h,0,D,c)}else an(M,s,t0,t1,Y+.05,Y+h,0,D,c);
++     // lose Ziegel auf der Krone
++     if(!fe&&Q()<.5){const u=t0+Q()*.2;an(M,s,u,u+.24,Y+h,Y+h+.09,-.05-Q()*.1,D-.08,c.map(v=>v*.9))}
++     if(!fe&&h>1.5)spitzen.push([s,(t0+t1)/2,h])}
++    if(fe){an(B,s,k-.06,k+1.06,Y+.8,Y+.9,.07,D);if(Math.min(h0,h1)>2.12)an(B,s,k-.08,k+1.08,Y+1.96,Y+2.12,.04,D)}}}
++  // Decke mit Löchern, an den Rändern ragt der Stahl heraus
++  const lo=(x,y)=>x>X0&&y>Z0&&x<X1-1&&y<Z1-1&&vnoise(x*.55+r.s%31,y*.55,9)>.63;
++  for(let y=Z0;y<Z1;y++)for(let x=X0;x<X1;x++){if(lo(x,y))continue;bx(B,x,Y-.1,y,x+1,Y+.08,y+1,[.8,.78,.74]);
++   for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(lo(x+a,y+b))for(let k=0;k<2;k++){const u=.25+k*.4+Q()*.15,px=a?x+(a>0?1:0):x+u,pz=b?y+(b>0?1:0):y+u,l=.2+Q()*.4;B.rohr([px,Y,pz],[px+a*l,Y-.05-Q()*.25,pz+b*l],.013,.011,4,[.36,.2,.12])}}
++  // Balken lehnen an den höchsten Mauerstücken
++  for(let k=0;k<4&&spitzen.length;k++){const[s,t,h]=spitzen.splice(Q()*spitzen.length|0,1)[0],l=1.5+Q()*1.6,v=(Q()-.5)*1.6,p=s===0?[X0+t,Z0+.2]:s===1?[X0+t,Z1-.2]:s===2?[X0+.2,Z0+t]:[X1-.2,Z0+t],q=s===0?[p[0]+v,p[1]+l]:s===1?[p[0]+v,p[1]-l]:s===2?[p[0]+l,p[1]+v]:[p[0]-l,p[1]+v];
++   q[0]=clamp(q[0],X0+.5,X1-.5);q[1]=clamp(q[1],Z0+.5,Z1-.5);H.rohr([q[0],Y+.12,q[1]],[p[0]+(p[0]-q[0])*.12,Y+h+(h*.12),p[1]+(p[1]-q[1])*.12],.1,.09,4,[.62,.54,.46],[0,0,1,2])}
++  // Schornstein, oben ausgebrochen
++  if(hash(r.x0,r.y0,43)<.6){const s=Q()*4|0,L=s<2?X1-X0:Z1-Z0,t=1.2+Q()*(L-2.8),o=2.9+Q()*1.3;an(M,s,t,t+.8,Y+.05,Y+o,.1,.55,zg.map(v=>v*.86));an(B,s,t-.07,t+.87,Y+o,Y+o+.12,.17,.62,[.8,.78,.74]);an(M,s,t+.12,t+.4,Y+o+.12,Y+o+.4,.02,.4,zg.map(v=>v*.7))}
++  // Efeu klettert an ein bis drei Stellen hoch
++  if(FOTO.da)for(let g=0,n=1+(Q()*3|0);g<n;g++){const s=Q()*4|0,L=s<2?X1-X0:Z1-Z0,ho=2.2+Q()*2.8,sg=s===0||s===3?-1:1;let t0=.8+Q()*(L-1.6);
++   for(let y=.15;y<ho;y+=.27){t0=clamp(t0+(Q()-.5)*.5,.4,L-.4);const br=(1-y/ho*.55)*(.5+Q()*.7);for(let k=0;k<3;k++){if(Q()<.3)continue;const w=.2+Q()*.2,t=clamp(t0+(Q()*2-1)*br,.15,L-.15),o=.02+Q()*.09,ne=(Q()-.5)*2.4,c=Math.cos(ne)*w,q=Math.sin(ne)*w,ab=(.25+Q()*.5)*w,f=.55+Q()*.5,Y2=y+(Q()-.5)*.2,
++     p=s===0?[X0+t,Y2,Z0-o]:s===1?[X0+t,Y2,Z1+o]:s===2?[X0-o,Y2,Z0+t]:[X1+o,Y2,Z0+t],nn=s===0?[0,.45,-.89]:s===1?[0,.45,.89]:s===2?[-.89,.45,0]:[.89,.45,0],a=s<2?0:1,u=a?[0,q,sg*c]:[sg*c,q,0],v=a?[-nn[0]*ab,c,-sg*q]:[-sg*q,c,-nn[2]*ab];
++     FOTO.karte(E,k%2?'laubc':'laubb',p,u,v,nn,[.16*f,.2*f,.13*f],[.4*f,.5*f,.29*f])}}}
++  const N=new Netz(),T=[],st=[];for(const[q,s]of[[M,wandStoff('rwall')],[B,STADTH.beton()],[H,STADTH.holz()],[E,FOTO.da?FOTO.gruen({wind:.05,at:.35}):null]]){if(!q.i.length||!s)continue;const k=N.p.length/3,i0=N.i.length;for(const key of['p','n','u','c'])for(const v of q[key])N[key].push(v);for(const v of q.i)N.i.push(v+k);T.push([i0,q.i.length]);st.push(s)}
++  const g=N.fertig();T.forEach((t,k)=>g.addGroup(t[0],t[1],k));const m=new THREE.Mesh(g,st);m.castShadow=m.receiveShadow=true;m.matrixAutoUpdate=false;return m},
++ beton:()=>wandStoff('dwall'),holz:()=>wandStoff('wall1'),
++ // Ziegeldächer der übrigen Ruinen: verwittert statt leuchtend
++ matt(m){const c=m.geometry.attributes.color;for(let k=0;k<c.count;k++)c.setXYZ(k,c.getX(k)*.6,c.getY(k)*.62,c.getZ(k)*.66);return m}};
++{const d0=EGO.dachM;EGO.dachM=function(r){if(STADTH.ist(r))return STADTH.bau(r);const m=d0.call(this,r);return r.ruin&&r.art===0?STADTH.matt(m):m};
++ const h0=dachH;dachH=function(r,px,py){return STADTH.ist(r)?EH+.1:h0(r,px,py)}}
++// Die Oberflächen schon im Ladebild übersetzen, damit das erste Haus nicht stockt
++{const p0=VORRAT.pr;VORRAT.pr=function(w){if(w!=='stadthaus')return p0.call(this,w);for(const s of[wandStoff('rwall'),STADTH.beton(),STADTH.holz(),FOTO.da?FOTO.gruen({wind:.05,at:.35}):null])if(s){const m=new THREE.Mesh(new Netz().box(-.01,-90,-.01,.01,-89.9,.01).fertig(),s);m.castShadow=m.receiveShadow=true;this.merk(m)}};VORRAT.probe.push('stadthaus')}
 diff -ruN '--exclude=*.webp' h127/restlicht/js/wachen.js n128/restlicht/js/wachen.js
 --- h127/restlicht/js/wachen.js	1970-01-01 00:00:00.000000000 +0000
 +++ n128/restlicht/js/wachen.js	2026-12-31 22:13:47.887343236 +0000
