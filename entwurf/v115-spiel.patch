@@ -293,6 +293,28 @@ diff -ruN '--exclude=*.webp' n114/restlicht/js/vieh3.js n115/restlicht/js/vieh3.
  const V3G=[[0,.25,.5,.75],[0,.5,.5,1],[0,.55,.12,.7]],V3H=[[0,.45,.04,.52],[0,.45,.04,.52],[0,.5,.04,.57]],V3ST=[.62,.45,.3];
  const V3=dreiDa()?{e:new THREE.Euler(0,0,0,'YXZ'),q:new THREE.Quaternion(),v:new THREE.Vector3(),m:new THREE.Matrix4(),n:new THREE.Matrix4(),eins:new THREE.Vector3(1,1,1)}:null;
  const VIEH3={S:{},fehl:{},P:new Map(),Z:new WeakMap(),
+diff -ruN '--exclude=*.webp' n114/restlicht/js/vorrat.js n115/restlicht/js/vorrat.js
+--- n114/restlicht/js/vorrat.js	2026-12-31 00:15:53.555797385 +0000
++++ n115/restlicht/js/vorrat.js	2026-12-31 02:44:02.030881199 +0000
+@@ -32,8 +32,16 @@
+     else if(w==='schatten'){const r=EGO.r,z=new THREE.WebGLRenderTarget(4,4),v=r.getRenderTarget(),q=new THREE.Scene(),k=new THREE.PerspectiveCamera(40,1,.1,5),l=new THREE.DirectionalLight('#fff',1),c=l.shadow.camera,weg=[z];
+       q.fog=EGO.sz.fog;EGO.sz.traverse(x=>{if(x.isPointLight||x.isHemisphereLight)q.add(x.clone())});l.castShadow=true;l.shadow.mapSize.set(8,8);c.left=c.bottom=-3;c.right=c.top=3;c.near=.1;c.far=20;l.position.set(0,5,10);l.target.position.set(0,0,10);q.add(l,l.target);k.position.set(0,0,0);k.lookAt(0,0,-1);
+       // Die Kamera schaut weg: Es entstehen nur die Schatten, keine sichtbaren Bilder
+-      const g=new Netz().box(-.1,-.1,-.1,.1,.1,.1).fertig();for(const schar of[0,1,2])for(const o of[{},{at:.4},{at:.4,ds:1},{ds:1}]){const s=stoff(bild(),o),m=schar?new THREE.InstancedMesh(g,s,1):new THREE.Mesh(g,s);if(schar)m.setMatrixAt(0,new THREE.Matrix4());if(schar>1)m.setColorAt(0,WEISS3());m.position.z=10;m.castShadow=m.receiveShadow=true;q.add(m)}
+-      try{r.setRenderTarget(z);r.render(q,k)}finally{r.setRenderTarget(v)}l.shadow.map&&l.shadow.map.dispose();z.dispose();this.halt=q}
++      // Arten: einzeln, Schar, Schar mit Farbe, Figur mit Knochen (Menschen und Tiere)
++      const g=new Netz().box(-.1,-.1,-.1,.1,.1,.1).fertig(),n8=g.attributes.position.count,gk=g.clone();gk.setAttribute('skinIndex',new THREE.BufferAttribute(new Uint8Array(n8*4),4));gk.setAttribute('skinWeight',new THREE.BufferAttribute(new Float32Array(n8*4).map((_,i)=>i%4?0:1),4));
++      const stueck=(art,o)=>{const s=stoff(o.leer?null:bild(),o);let m;if(art===3){const b=new THREE.Bone();m=new THREE.SkinnedMesh(gk,s);m.add(b);m.bind(new THREE.Skeleton([b]));m.frustumCulled=false}else if(art){m=new THREE.InstancedMesh(g,s,1);m.setMatrixAt(0,new THREE.Matrix4());if(art>1)m.setColorAt(0,WEISS3())}else m=new THREE.Mesh(g,s);m.position.z=10;m.castShadow=m.receiveShadow=true;q.add(m)};
++      for(const art of[0,1,2,3]){for(const o of[{at:.4},{at:.4,ds:1}])stueck(art,o);
++        // Alles ohne ausgeschnittene Blätter teilt sich ein Schattenprogramm; es wechselt nur, wenn die Art wechselt. Darum jedes Mal eine andere Art davor
++        for(const o of[{},{ds:1},{leer:1},{leer:1,ds:1}]){stueck(art?0:1,{});stueck(art,o)}}
++      /* Schatten werden im Spiel nur auf Zuruf neu gerechnet. Ohne diesen Zuruf entstand hier manchmal nichts */const nu=r.shadowMap.needsUpdate;try{r.setRenderTarget(z);
++        // Erst ein leeres Bild: Die Schatten rechnen mit den Lichtern des vorigen Bildes, sonst entstünden Programme für „kein Licht", die das Spiel nie braucht
++        const l0=q.children.filter(m=>m.isMesh);for(const m of l0)m.visible=false;r.shadowMap.needsUpdate=true;r.render(q,k);
++        for(const m of l0)m.visible=true;r.shadowMap.needsUpdate=true;r.render(q,k)}finally{r.setRenderTarget(v);r.shadowMap.needsUpdate=nu||r.shadowMap.needsUpdate}l.shadow.map&&l.shadow.map.dispose();z.dispose();this.halt=q}
+     else if(w==='beton'){this.ding('dwall',0,0);this.ding('oak',2,2)}
+     else if(w==='diele')I3(K(),FOTO.stoff('diele',{rx:.5,ry:.5,vs:1}));
+     else if(w==='dach'){for(const f of[M3.dach0||stoff(bild()),stoff(bild())]){const m=new THREE.Mesh(K(),f);m.receiveShadow=true;this.merk(m)}}
 diff -ruN '--exclude=*.webp' n114/restlicht/js/wege.js n115/restlicht/js/wege.js
 --- n114/restlicht/js/wege.js	2026-12-31 00:15:53.557013976 +0000
 +++ n115/restlicht/js/wege.js	2026-12-31 02:11:05.975929738 +0000
@@ -335,7 +357,9 @@ diff -ruN '--exclude=*.webp' n114/restlicht/style.css n115/restlicht/style.css
 +#bb #ble .hk.alt{display:none}
 +#bb #ble:has(.stf) .hk[data-h=al]{display:none}
 diff -ruN '--exclude=*.webp' n114/restlicht/version.txt n115/restlicht/version.txt
---- n114/restlicht/version.txt	2026-12-31 00:18:45.593676873 +0000
+--- n114/restlicht/version.txt	2026-12-31 02:42:00.092224505 +0000
 +++ n115/restlicht/version.txt	2026-12-31 01:36:24.440202357 +0000
-@@ -0,0 +1 @@
+@@ -1 +1 @@
+-114
+\ No newline at end of file
 +115
