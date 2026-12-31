@@ -1,0 +1,61 @@
+diff -ruN '--exclude=*.png' h121/tests/alle.sh n123/tests/alle.sh
+--- h121/tests/alle.sh	2026-12-31 13:37:36.064454861 +0000
++++ n123/tests/alle.sh	2026-12-31 13:43:56.082504257 +0000
+@@ -7,7 +7,7 @@
+ vorrat(){ export -f lauf; export L; printf '%s\n' "$@" | xargs -d '\n' -P3 -I{} bash -c 'lauf {}'; for t in "$@"; do melde "$(echo "$t"|tr ' ' _)"; done; }
+ if [ "${2:-a}" = ab ]; then gruppe(){ V+=("$@"); }; V=(); eval "$(sed -n 's/^[ab]) \(.*\);;$/\1/p' alle.sh)"; vorrat "${V[@]}"; exit; fi
+ case ${2:-a} in
+-a) gruppe modul modulnetz hausweg kerben weitsicht nachbarbau blickfrei vorschau lunte teambett bogen2 waffen6 werk forschung motor chat herstellen leiser kartenbild ansehen dranbleiben signal fallen boot bohrer kahn kahn2 stimme hammer still boden mitfahren wunden helfen stand strom technik leben alt schritte feuer2 tour mahnung suess taktik frieden zeitkiste leib verlust; gruppe tsave etagen reparatur; gruppe faellen handschlag techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
++a) gruppe modul modulnetz hausweg kerben weitsicht nachbarbau blickfrei vorschau mitnehmen lunte teambett bogen2 waffen6 werk forschung motor chat herstellen leiser kartenbild ansehen dranbleiben signal fallen boot bohrer kahn kahn2 stimme hammer still boden mitfahren wunden helfen stand strom technik leben alt schritte feuer2 tour mahnung suess taktik frieden zeitkiste leib verlust; gruppe tsave etagen reparatur; gruppe faellen handschlag techbaum feindbasis raid stufen schuetze server leitung wegpunkt raub handel kleid hoehle leute erfolge neuling neuling2; gruppe grab kampf klinik musik auto orte; gruppe arten wohnen panzer bunker kapitel; gruppe festung gefahr; gruppe welt dach welten; gruppe ruine kueche tiefe pferd; gruppe tag bequem natur anhang; gruppe fische hund garten hai hilfe wechsel ideen lebendig bauen effekte nacht gefecht bewegung schiff infiziert bande klang erstertag;;
+ b) gruppe baufach "bauraus 0 6" "bauraus 6 12" "bauraus 12 18" "affe 8901 1014" "affe 8902 1015" "affe 8905 897 mine" "affe 8906 672 tief" "tplay 8903 1693" tuer; gruppe "meer 8904 673" inseln tweb; gruppe "freunde mit" "freunde gegen" zuzweit heli aufsatz abbau schrank treppe verdeckt patrouille leiter vorrat steg bauteile treppen decke einsturz start echt loch greifen umbau sparsich seil palis luke koerper treffer zielen vorrat2 echtton fackel zonen bosse bogen doppeltuer brand handsicht gestein ferne fell hundtod wacht progr schlafsack navi umzug dreh landung physik vorhang rohstoffe mitspieler begegnung dauer presse ziele fern technikraum "mitlang 42 9592";;
+ c1) gruppe endg finger schwung knoepfe knopfplatz jagd; gruppe ego; gruppe sim3 ev tboss tperf;;
+ c) gruppe passt figuren "laufen 4" tgen; gruppe spar gleich;;
+diff -ruN '--exclude=*.png' h121/tests/boden.js n123/tests/boden.js
+--- h121/tests/boden.js	2026-12-31 13:37:36.058332350 +0000
++++ n123/tests/boden.js	2026-12-31 15:09:57.452694698 +0000
+@@ -3,10 +3,10 @@
+ (async()=>{const s=srv(PO),b=await chromium.launch(),c=await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1,serviceWorkers:'block'}),p=await c.newPage();let bad=0;const er=[];p.on('pageerror',e=>er.push(e.message));
+  const ok=(n,v,x='')=>{if(!v)bad++;console.log(v?'ok  ':'BAD ',n,x===undefined?'':typeof x==='string'?x:JSON.stringify(x))},w=t=>p.waitForTimeout(t);
+  await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>typeof S!=='undefined'&&!$('go').disabled,null,{timeout:60000});await p.evaluate(()=>startNew());await w(600);
+- await p.evaluate(()=>{$('vor').hidden=true;S.bew=1;spawner=()=>{};E=[];S.t=1.4;S.an={s:9};P.inv[0]={i:'axt',q:1};for(let y=-12;y<13;y++)for(let x=-16;x<17;x++){const j=idx(tx(P.x)+x,tx(P.y)+y);Z.o[j]=0;Z.g[j]=G.GRASS}});
++ await p.evaluate(()=>{$('vor').hidden=true;S.bew=1;spawner=()=>{};MS.takt=()=>{};E=[];MS.e.clear();S.t=1.4;S.an={s:9};P.inv[0]={i:'axt',q:1};for(let y=-12;y<13;y++)for(let x=-16;x<17;x++){const j=idx(tx(P.x)+x,tx(P.y)+y);Z.o[j]=0;Z.g[j]=G.GRASS}});
+  // Selbst
+  let r=await p.evaluate(()=>{P.hp=10;P.inv0=0;hurt(25,P.x+20,P.y,'Test');return{bod:!!P.bod,dead,hp:P.hp,ctx:context(),r:P.bod&&P.bod.r}});ok('fällt um statt zu sterben',r.bod&&!r.dead&&r.hp===20&&!r.ctx,r);
+- await w(500);r=await p.evaluate(()=>{const x=P.x;IN.act=true;UI.open('bag');const zu=!UI.p;for(let i=0;i<30;i++){IN.x=1;IN.y=0;IN.act=true;BOD.selbst(1/60)}return{zu,act:IN.act,da:!$('bod').hidden,kl:document.body.classList.contains('bod'),t:$('bodt').textContent,k:getComputedStyle($('act')).display}});ok('Rucksack bleibt zu, kein Schlagen, Anzeige da',r.zu&&!r.act&&r.da&&r.kl&&r.k==='none',r);
++ await p.waitForFunction(()=>!$('bod').hidden,null,{timeout:20000}).catch(()=>{});r=await p.evaluate(()=>{const x=P.x;IN.act=true;UI.open('bag');const zu=!UI.p;for(let i=0;i<30;i++){IN.x=1;IN.y=0;IN.act=true;BOD.selbst(1/60)}return{zu,act:IN.act,da:!$('bod').hidden,kl:document.body.classList.contains('bod'),t:$('bodt').textContent,k:getComputedStyle($('act')).display}});ok('Rucksack bleibt zu, kein Schlagen, Anzeige da',r.zu&&!r.act&&r.da&&r.kl&&r.k==='none',r);
+  r=await p.evaluate(()=>{const g=k=>{const x=P.x,y=P.y;EGO.sx=0;EGO.sy=-1;for(let i=0;i<60;i++){P.kx=P.ky=0;update(1/60)}EGO.sx=EGO.sy=0;return hyp(P.x-x,P.y-y)};const l=g();const h=P.bod;delete P.bod;for(let i=0;i<30;i++)update(1/60);const n=g();P.bod=h;return{l,n}});ok('kriecht langsam',r.l>1.5&&r.l<r.n*.45,r);
+  await w(400);await p.screenshot({path:OUT+'bo_selbst.png'});
+  r=await p.evaluate(()=>{const m=Math.random;Math.random=()=>0;P.bod.r=.01;update(1/60);Math.random=m;return{bod:!!P.bod,hp:P.hp,z:P.bodZ>S.play,dead}});ok('steht mit Glück auf',!r.bod&&r.hp>=14&&r.z&&!r.dead,r);
+diff -ruN '--exclude=*.png' h121/tests/hausweg.js n123/tests/hausweg.js
+--- h121/tests/hausweg.js	2026-12-31 13:37:36.059045061 +0000
++++ n123/tests/hausweg.js	2026-12-31 15:19:40.277035063 +0000
+@@ -4,6 +4,8 @@
+ const r=await p.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));startNew();S=newState(1111);play();$('vor').hidden=true;S.bew=1;S.an={s:9};S.t=1.4;spawner=()=>{};E.length=0;const X=tx(P.x),Y=tx(P.y);for(let y=-8;y<9;y++)for(let x=-8;x<9;x++){const i=idx(X+x,Y+y);if(Z.o[i])setObj(i,0);Z.g[i]=G.GRASS}await w(800);const o=[],Q0=Q.find(q=>q[0].startsWith('Baue eine Hütte')),sag=()=>{const t=SRT.huette();o.push([t,HAUS.teil(),...Q0[1]()]);return t};
+  P.inv.fill(null);sag();P.inv[0]={i:'holz',q:400};sag();const setz=(id,a,n)=>{EGO.yaw=a;EGO.nick=n;SPR.h=0;UI.startBuild(id);MOD.zt=0;const g=MODK[id]?MOD.ziel():null;if(g)return MOD.setz()?1:g.why;const n0=B(id);EGO.setz();return B(id)>n0?1:id+' fehlt'};
+  const f=[setz('m_fund',0,-.5)],W=S.over.w,F=+Object.keys(S.over.mb)[0];P.x=(F%W+.5)*16;P.y=((F/W|0)+.5)*16;sag();f.push(setz('m_wand',Math.PI/2,-.1));sag();f.push(setz('m_wand',-Math.PI/2,-.1),setz('m_wand',Math.PI,-.1));sag();f.push(setz('m_tuer',0,-.1));sag();f.push(setz('door',0,-.1));sag();f.push(setz('m_dach',0,.6));sag();
+- for(const k of Object.keys(S.over.mw))MOD.ausbau({f:0,a:'w',i:+k},1);UI.endBuild();sag();return{o,f,zu:zu()}});
++ for(const k of Object.keys(S.over.mw))MOD.ausbau({f:0,a:'w',i:+k},1);UI.endBuild();sag();
++ const V=Q.find(q=>q[0].startsWith('Verstärke 6')),st=[];P.inv.fill(null);S.q=Q.indexOf(V);st.push([anZiel(V)[0],anZiel(V)[2],...V[1]()]);for(const k of Object.keys(S.over.mw)){P.inv[0]={i:'stein',q:200};MOD.ausbau({f:0,a:'w',i:+k},2)}st.push([...V[1]()]);const zu1=zu(),Me=Q.find(q=>q[0].startsWith('Stelle Metallwerkzeug')),wb=[],ii=idx(tx(P.x)+3,tx(P.y)+7),wn=()=>{hiT=0;einstiegTakt(.5);wb.push([anZiel(Me)[2],$('bcra').classList.contains('puls')])};S.q=Q.indexOf(Me);P.inv.fill(null);P.inv[0]={i:'holz',q:40};P.inv[1]={i:'schrott',q:9};const o9=Z.o.slice();for(let i=0;i<Z.o.length;i++)if(/^bench|^wschr/.test((O[Z.o[i]]||{}).id||''))Z.o[i]=0;wn();P.x=((ii%W)+.5)*16;P.y=((ii/W|0)+1.5)*16;setObj(ii,'bench');wn();return{o,f,zu:zu1,st,wb}});
+ r.o.forEach(q=>console.log('    ',JSON.stringify(q)));T('alle Teile lassen sich setzen',r.f.every(v=>v===1),r.f);const M=['Holz 0/30','setz ein Fundament','Wände und einen Türrahmen','Wände und einen Türrahmen','Türrahmen','Holztür','Dach','zu Holz aus',''];M.forEach((m,k)=>T('Satz '+(k+1)+': '+(m||'fertig'),m?r.o[k][0].includes(m):r.o[k][0]===''));const E=r.o[r.o.length-1];T('Ziel erfüllt',E[2]>=E[3],E);T('Haus gilt als geschlossen',!!r.zu);
++T('Metallwerkzeug: erst zur Werkbank, dann herstellen',/Werkbank/.test(r.wb[0][0])&&!r.wb[0][1]&&/Herstellen/.test(r.wb[1][0])&&r.wb[1][1],r.wb);T('Steinhaus: vier Wände genügen',r.st[0][0]==='Verstärke 4 Wände zu Stein'&&/Stein 0\/36/.test(r.st[0][1])&&r.st[0][3]===4&&r.st[1][0]===4,r.st);
+ console.log(bad?bad+' BAD':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})()
+diff -ruN '--exclude=*.png' h121/tests/mitnehmen.js n123/tests/mitnehmen.js
+--- h121/tests/mitnehmen.js	1970-01-01 00:00:00.000000000 +0000
++++ n123/tests/mitnehmen.js	2026-12-31 13:44:38.429174918 +0000
+@@ -0,0 +1,16 @@
++// Möbel, Geräte und Türen mit dem Hammer mitnehmen: alles kommt zurück und folgt gleich als Vorschau
++process.env.EGO='1';process.env.QUER='1';
++const {chromium,devices}=require('playwright'),srv=require('./srv');let bad=0;const ok=(n,v,x)=>{console.log((v?'ok   ':'BAD  ')+n+(x!==undefined?' '+JSON.stringify(x):''));if(!v)bad++};
++(async()=>{const s=srv(9977),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await(await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1,serviceWorkers:'block'})).newPage();p.on('pageerror',e=>{bad++;console.log('FEHLER',e.stack.slice(0,400))});
++await p.goto('http://localhost:9977/');await p.waitForFunction(()=>!$('go').disabled);
++const r=await p.evaluate(()=>{const o=[],t=(n,v,x)=>o.push([n,!!v,x]);startNew();S=newState(1111);play();$('vor').hidden=true;S.t=1.4;S.q=20;spawner=()=>{};E.length=0;DR.length=0;const X=tx(P.x),Y=tx(P.y);for(let y=-8;y<9;y++)for(let x=-8;x<9;x++){const i=idx(X+x,Y+y);if(Z.o[i])setObj(i,0);Z.g[i]=G.GRASS}P.x=X*16+8;P.y=Y*16+8;EGO.yaw=0;EGO.nick=-.6;
++ const i=idx(X+2,Y),blick=()=>{EGO.yaw=0;EGO.nick=-.6;UI.startBuild('x');EGO.neu=1;REN.draw(.016);const f=EGO.zielFeld();build.tx=f[0];build.ty=f[1];const g=hamZiel();window.BF=[f[0]-X,f[1]-Y,g&&g.o.id,Z.o[i]];return g&&g.i===i};
++ for(const id of['chest','ofen','bench','tisch','door']){const bd=O[OID[id]].bd;P.inv.fill(null);setObj(i,id);O[OID[id]].box&&(Z.box[i]=[]);delete Z.hp[i];if(!blick()){t(id+': Hammer sieht es',0,BF);setObj(i,0);continue}
++  const h=hamListe(),q=h.L.find(q=>q.k==='mit');t(id+': Mitnehmen steht im Ring',q&&q.geht);mitnehmen();t(id+': weg und alles zurück',!Z.o[i]&&Object.keys(bd).every(k=>cnt(k)===bd[k]),Object.keys(bd).map(k=>[k,cnt(k),bd[k]]));t(id+': Vorschau folgt',build&&build.id===id,build&&build.id);
++  REN.draw(.016);const g=ghost();if(g&&g.ok){EGO.setz();t(id+': wieder aufgestellt',Object.keys(bd).every(k=>cnt(k)===0),Object.keys(bd).map(k=>cnt(k)));setObj(g.i,0);delete Z.box[g.i]}else if(id!=='door')t(id+': Platz frei',0,g&&g.why);UI.endBuild()}
++ setObj(i,'chest');Z.box[i]=[{i:'holz',q:3}];blick();let q=hamListe().L.find(q=>q.k==='mit');t('volle Kiste geht nicht',q&&!q.geht,q&&q.why);
++ Z.box[i]=[];Z.hp[i]=O[OID.chest].hp*.5;blick();q=hamListe().L.find(q=>q.k==='mit');t('beschädigt geht nicht',q&&!q.geht,q&&q.why);
++ delete Z.hp[i];delete Z.box[i];setObj(i,'wall1');blick();t('Wände nicht',!hamListe().L.some(q=>q.k==='mit'));
++ // große Teile bleiben beim Abreißen
++ setObj(i,'chest');Z.box[i]=[];blick();hamRing();t('Ring offen',RING.an);return o});
++for(const q of r)ok(...q);await p.waitForTimeout(300);await p.screenshot({path:(process.env.OUT||'')+'mitnehmen.png'});console.log(bad?bad+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(bad?1:0)})();
