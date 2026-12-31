@@ -1,3 +1,4 @@
+Binary files n114/restlicht/bilder/tier/hund.bin and n115/restlicht/bilder/tier/hund.bin differ
 diff -ruN '--exclude=*.webp' n114/restlicht/index.html n115/restlicht/index.html
 --- n114/restlicht/index.html	2026-12-31 01:29:16.417655550 +0000
 +++ n115/restlicht/index.html	2026-12-31 01:58:14.005385503 +0000
@@ -77,8 +78,23 @@ diff -ruN '--exclude=*.webp' n114/restlicht/js/dranbleiben.js n115/restlicht/js/
 + const h0=NET.hallo;NET.hallo=function(m,v){const k=nSauber(m.k,12);if(k)for(const[i,q]of[...this.V])if(q!==v&&q.da&&q.k===k){this.V.delete(i);const t0=UI.toast;UI.toast=()=>{};try{this.fort(q.id)}finally{UI.toast=t0}this.an({a:'weg',id:q.id});try{q.c.weg=null;q.c.close()}catch{}}return h0.call(this,m,v)}}
 diff -ruN '--exclude=*.webp' n114/restlicht/js/ego.js n115/restlicht/js/ego.js
 --- n114/restlicht/js/ego.js	2026-12-31 00:15:53.555181462 +0000
-+++ n115/restlicht/js/ego.js	2026-12-31 01:46:51.446061697 +0000
-@@ -274,8 +274,10 @@
++++ n115/restlicht/js/ego.js	2026-12-31 02:14:08.513929741 +0000
+@@ -204,10 +204,12 @@
+ // ---------- Bauen: durchsichtige Vorschau dort, wohin man sieht ----------
+ zielRoh(){const n=Math.min(this.nick,-.12),d=clamp((this.augen)/Math.tan(-n),1.1,4.6);return[P.x/T+Math.cos(this.yaw)*d,P.y/T+Math.sin(this.yaw)*d]},
+ // Einrasten: Ist das angepeilte Feld belegt, springt das Teil auf den nächsten freien Platz, am liebsten neben eine Wand
+-zielFeld(){const r=this.zielRoh(),a=Math.floor(r[0]),b=Math.floor(r[1]),id=build&&build.id,o=O[OID[id]];if(!o||id==='x'||id==='floor'||!o.bd||!can(o.bd)||!inZ(a,b))return[a,b];const v=a+','+b+','+id+','+S.fz+','+(r[0]*4|0)+','+(r[1]*4|0);if(this.zv===v&&this.zz>REN.t)return this.zf;let f=[a,b];const g=pruef(a,b);
++// Hammer: das erste Bauteil im Blick, nichts durch eine Wand hindurch. Niedriges nur, wenn der Blick es wirklich trifft
++hamBlick(){const c=Math.cos(this.yaw),q=Math.sin(this.yaw),X=P.x/T,Y=P.y/T,n=Math.tan(this.nick);let v=-1;for(let d=.3;d<4.7;d+=.08){const h=this.augen+n*d;if(h<0)return null;const x=Math.floor(X+c*d),y=Math.floor(Y+q*d);if(!inZ(x,y))return null;const i=idx(x,y);if(i===v||x===Math.floor(X)&&y===Math.floor(Y))continue;const o=O[Z.o[i]];if(!o||!o.bd&&!o.st){v=i;continue}const hoch=o.wall||o.win||o.hoch||o.use==='door'||o.offen;if(h<=(hoch?EH:o.flat?.2:o.brst?1.2:1.15))return[x,y]}return null},
++zielFeld(){const r=this.zielRoh(),a=Math.floor(r[0]),b=Math.floor(r[1]),id=build&&build.id,o=O[OID[id]];if(id==='x'){const h=this.hamBlick();if(h)return h}if(!o||id==='x'||id==='floor'||!o.bd||!can(o.bd)||!inZ(a,b))return[a,b];const v=a+','+b+','+id+','+S.fz+','+(r[0]*4|0)+','+(r[1]*4|0);if(this.zv===v&&this.zz>REN.t)return this.zf;let f=[a,b];const g=pruef(a,b);
+   if(!(g&&g.ok)&&O[Z.o[idx(a,b)]]){const w=o.wall||o.use==='door'||o.win;let m=1e9;for(let y=-1;y<2;y++)for(let x=-1;x<2;x++){if(!x&&!y)continue;const X=a+x,Y=b+y;if(!inZ(X,Y))continue;let d=hyp(X+.5-r[0],Y+.5-r[1]);if(d>1.7)continue;if(w&&x&&y)d+=.6;if(w&&x*Math.cos(this.yaw)+y*Math.sin(this.yaw)<-.5)d+=1.5;if(w&&!(istWd(O[Z.o[idx(X-1,Y)]])||istWd(O[Z.o[idx(X+1,Y)]])||istWd(O[Z.o[idx(X,Y-1)]])||istWd(O[Z.o[idx(X,Y+1)]])))d+=.8;if(d<m){const q=pruef(X,Y);if(q&&q.ok){m=d;f=[X,Y]}}}}
+   this.zv=v;this.zz=REN.t+.2;return this.zf=f},
+-geist(){for(const k in this.gm||{})this.gm[k].visible=false;if(!build||dead)return;const[x,y]=this.zielFeld();build.tx=x;build.ty=y;const g=ghost();REN.g=g;if(!g)return;const id=build.id,ok=g.ok,o=O[OID[id]],h=id==='floor'?.12:id==='x'?EH:o&&(o.wall||o.use==='door')?EH:o&&o.flat?.15:1,K=ok?'gut':'nein';this.gm=this.gm||{};
++geist(){for(const k in this.gm||{})this.gm[k].visible=false;if(!build||dead)return;const[x,y]=this.zielFeld();build.tx=x;build.ty=y;const g=ghost();REN.g=g;if(!g||build.id==='x'&&!g.ok&&!g.dk)return;const id=build.id,ok=g.ok,o=O[OID[id]],h=id==='floor'?.12:id==='x'?EH:o&&(o.wall||o.use==='door')?EH:o&&o.flat?.15:1,K=ok?'gut':'nein';this.gm=this.gm||{};
+   // Kreideskizze: helle Kanten mit zarter Füllung. Rostrot heißt, hier geht es nicht
+   const X=g.x??x,Y=g.y??y,HS=this.hs||(this.hs=[['#f3e6c4',.2],['#d9502b',.3]].map(([c,op])=>[new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:op,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.9,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3})])),pz=.88+Math.sin(REN.t*5)*.12;HS.forEach((q,n)=>{q[0].opacity=(n?.3:.2)*pz;q[1].opacity=.95*pz});const zeig=(kk,geo,a,yy=0)=>{for(let j=0;j<2;j++){let e=this.gm[kk+j];if(!e){e=this.gm[kk+j]=new THREE.Mesh(j?kreideKanten(geo()):geo(),HS[0][j]);e.renderOrder=6+j;this.sz.add(e)}e.material=HS[ok?0:1][j];e.visible=true;e.rotation.y=a;e.position.set(X+.5,S.fz*EH+yy+.01,Y+.5)}};
+   const wid=id==='fenster'?'wall1':WANDT[id]?id:null,i=idx(X,Y);if(id==='floor')zeig('floor',()=>new THREE.BoxGeometry(1,.14,1),0,.07);else if(id==='x')zeig('x',()=>new THREE.BoxGeometry(.98,EH,.98),0,EH/2);
+@@ -274,8 +276,10 @@
    nearestMob=function(r,see){if(!EGO.on)return n0(r,see);let b=null,bd=1e9;const gun=see;for(const e of E){if(e.hp<=0||e.z>S.fz||(!see&&e.z!==S.fz))continue;const q=hyp(e.x-P.x,e.y-P.y)-e.m.r;if(q>=r)continue;const a=EGO.winkel(e.x,e.y),br=gun?Math.max(Math.min(.075,14/Math.max(1,q)),Math.atan2(e.m.r+7,q+8)):q<10?1.7:.95;if(a>br||gun&&!ZON.trifft(e))continue;const w=q*(gun?.35:1)+a*(gun?260:18);if(w<bd&&(!see||(e.z<S.fz?frei(P.x,P.y-4,e.x,e.y-4):los(P.x,P.y-4,e.x,e.y-4)))){bd=w;b=e}}return b};
    // Griffweite nach vorn verschoben: Man nimmt, worauf man schaut
    const vorn=(d,f)=>{const x=P.x,y=P.y;P.x+=Math.cos(EGO.yaw)*d;P.y+=Math.sin(EGO.yaw)*d;try{return f()}finally{P.x=x;P.y=y}};
@@ -180,6 +196,18 @@ diff -ruN '--exclude=*.webp' n114/restlicht/js/navi.js n115/restlicht/js/navi.js
      t=`<p class="dim">Weiß bist du, orange ist dein Ziel, rot ein Abwurf. Gelbe Rauten sind kleine Fundorte.${gr?' Verschieben mit dem Finger.':' Alle großen Orte stehen mit Namen da.'}</p>`;
    return gr?`<div class="kf"><div class="map gk"><div class="gki" data-z="${kzS}" style="width:${KZ[kzS]}%">${i}</div></div><div class="gkz"><button data-a="kz:-1" aria-label="Karte kleiner">−</button><button data-a="kz:0">Zu mir</button><button data-a="kz:1" aria-label="Karte größer">+</button></div></div>`+t:`<div class="map" style="aspect-ratio:${Z.w}/${Z.h}">${i}</div>`+t}
  function karteMal(){const x=$('mapc').getContext('2d'),n=$('mapn');if(!n)return x.drawImage(Z.lvl?REN.mapCanvas():NAVI.karte(1),0,0);x.drawImage(NAVI.gross(),0,0);const c=NAVI.karte(1),W=S.over.w,B=c.width/NAVI.P;n.width=c.width;n.height=c.height;n.getContext('2d').drawImage(c,0,0);Object.assign(n.style,{left:NAVI.x0/W*100+'%',top:NAVI.y0/W*100+'%',width:B/W*100+'%',height:B/W*100+'%'});karteHin()}
+diff -ruN '--exclude=*.webp' n114/restlicht/js/schrank.js n115/restlicht/js/schrank.js
+--- n114/restlicht/js/schrank.js	2026-12-31 00:15:53.556014678 +0000
++++ n115/restlicht/js/schrank.js	2026-12-31 02:11:31.339734321 +0000
+@@ -46,7 +46,7 @@
+   else if(n){const l=k==='al'?hamGleich(z.i):[z.i];for(const j of l){if(!hamHeb(j,m))break;m++}if(!m){SND.fx('no');return say('Dafür fehlt '+fehltT(O[OID[n]].bd))}if(m<l.length)say(m+' von '+l.length+' Wänden verstärkt. Für den Rest fehlt Material.');xp(Math.min(20,2*m))}
+   if(!m)return;SND.fx('build');shake=Math.max(shake,1.5);EGO.neu=1;UI.dirty=1;quest();SAVE.now(S);hamV='';UI.buildBar()}
+ let hamV='';
+-function hamLeiste(){const z=hamZiel(),e=$('ble');let h,v='';if(!z){{const g=ghost();v='leer'+(g&&g.ok?1:0)}h='<p class="ham">Schau auf ein Bauteil von dir.</p>'}else{const n=HOEHER[z.o.id],q=Z.hp[z.i]==null?1:clamp(Z.hp[z.i]/z.o.hp,0,1),l=n?hamGleich(z.i).length:0,k=(id,t,c,g=c)=>`<button data-h="${id}" class="hk${can(g)?'':' off'}"><b>${t}</b><span class="cost">${UI.cost(c)}</span></button>`;
++function hamLeiste(){const z=hamZiel(),e=$('ble');let h,v='';if(!z){{const g=ghost();v='leer'+(g&&g.ok?1:0)}h=v==='leer1'?'<p class="ham">Boden: gibt etwas Holz zurück.</p>':'<p class="ham leer">Schau auf ein Bauteil von dir.</p>'}else{const n=HOEHER[z.o.id],q=Z.hp[z.i]==null?1:clamp(Z.hp[z.i]/z.o.hp,0,1),l=n?hamGleich(z.i).length:0,k=(id,t,c,g=c)=>`<button data-h="${id}" class="hk${can(g)?'':' off'}"><b>${t}</b><span class="cost">${UI.cost(c)}</span></button>`;
+     v=z.i+z.o.id+q.toFixed(2)+l+Object.keys({holz:1,stein:1,metall:1,schrott:1}).map(k=>cnt(k)).join();if(v!==hamV){h='';if(n)h+=k('st','Verstärken: '+O[OID[n]].n,O[OID[n]].bd);if(l>1){const b=O[OID[n]].bd;h+=k('al','Alle '+l+' Wände',Object.fromEntries(Object.entries(b).map(([m,x])=>[m,x*l])),b)}if(q<.97)h+=k('re','Reparieren',heilK(z.o,1-q));h=h||`<p class="ham">${z.o.n}: ${n===undefined&&z.o.wall?'beste Stufe':'in Ordnung'}.</p>`}}
+   if(v===hamV)return;hamV=v;const sx=e.v==='ham'?e.scrollLeft:0;e.v='ham';const gg=build&&ghost();e.innerHTML=`<button data-h="ab" class="hk ab${gg&&gg.ok?'':' off'}"><b>Abreißen</b></button>`+h+[...new Set([...BSTR,...BUILDS])].filter(k=>(k==='floor'||OID[k])&&kenntB(k)).map(k=>`<button data-b="${k}" class="${can(bKost(k))?'':'off'}" aria-label="${k==='floor'?FLOOR.n:O[OID[k]].n}">${pic('b_'+k)}</button>`).join('');e.scrollLeft=sx}
+ {const l0=bauLeiste;bauLeiste=function(){document.body.classList.toggle('ham',!!build&&build.id==='x');if(build&&build.id==='x'&&!S.in){hamV='';hamLeiste();$('bform').disabled=true;$('bdel').classList.add('on');$('bund').disabled=!rGeht(RUECK[RUECK.length-1]);return}return l0()};
 diff -ruN '--exclude=*.webp' n114/restlicht/js/server.js n115/restlicht/js/server.js
 --- n114/restlicht/js/server.js	2026-12-31 00:15:53.557859743 +0000
 +++ n115/restlicht/js/server.js	2026-12-31 01:58:14.003335041 +0000
@@ -192,9 +220,51 @@ diff -ruN '--exclude=*.webp' n114/restlicht/js/server.js n115/restlicht/js/serve
  // Wer neu dazukommt, landet beim ersten Mal in der Nähe des Gastgebers, damit man sich auf der großen Insel findet; nie genau in einer anderen Figur und nie in einem Haus
  function srvPlatz(x,y){const X=x>>4,Y=y>>4,gut=(a,b)=>inZ(a,b)&&![G.WOOD,G.CONC,G.LAVA].includes(Z.g[idx(a,b)])&&!Z.o[idx(a,b)]&&[[2,2],[14,2],[2,14],[14,14]].every(([u,v])=>!solidAt(a*T+u,b*T+v));
    for(let r=2;r<22;r++)for(let k=0;k<r*6;k++){const w=k/(r*6)*TAU,a=X+Math.round(Math.cos(w)*r),b=Y+Math.round(Math.sin(w)*r);if(gut(a,b))return[a*T+8,b*T+8]}return null}
+diff -ruN '--exclude=*.webp' n114/restlicht/js/ui.js n115/restlicht/js/ui.js
+--- n114/restlicht/js/ui.js	2026-12-31 00:18:45.592236480 +0000
++++ n115/restlicht/js/ui.js	2026-12-31 02:08:42.561702200 +0000
+@@ -62,7 +62,7 @@
+   hud(){if(this.bars||this.dirty){this.bars=0;$('hp').style.width=P.hp+'%';$('fo').style.width=P.food+'%';$('wa').style.width=P.water+'%';$('fo').parentNode.classList.toggle('low',P.food<20);$('wa').parentNode.classList.toggle('low',P.water<20)}
+     $('st').style.width=P.stam+'%';
+     if(this.dirty){this.dirty=0;document.body.classList.toggle('tief',S.in===3);$('hot').innerHTML=P.inv.slice(0,5).map((e,i)=>this.slot(e,'hot:'+i,i===P.sel)).join('');const q=anZiel(curQ()),[a,b]=q[1]();$('ql').innerHTML=`<b>${q[0]}${b>1?` <i>${Math.min(a,b)}/${b}</i>`:''}</b><span>${q[2]}</span>`;if(build)this.buildBar();const w=weapon();const am=w.k==='gun'?cnt(w.am):-1;$('am').textContent=am>=0?magText(w):'';$('bbag').classList.toggle('neu',S.pkt>0||talOffen()>0)}
+-    const fx=build?null:schaden(),vw=build||fx?null:vorWand(),tl=vw&&vw.tuer?(lockVon(vw.i)||{}).k||'offen':'',fk=tl?{}:vw?vw.z.bd:fx?heilK(fx.o,Math.min(1-fx.q,.34)):null,ft=tl?tl+vw.i:vw?vw.i+vw.z.id+Object.keys(fk).map(m=>cnt(m)).join():fx?fx.o.n+Math.round(fx.q*20)+Object.keys(fk).map(m=>cnt(m)+'/'+fk[m]):'';if(ft!==this.fk){this.fk=ft;$('fix').hidden=!fx&&!vw;if(tl)$('fix').innerHTML=`<b>Schloss</b><span>${tl==='offen'?'fehlt noch':tl==='key'?'Schlüssel':'Code'}</span>`;else if(fx||vw)$('fix').innerHTML=`<b>${vw?'Verstärken':'Reparieren'}</b><span>${this.cost(fk)}</span>`;else{IN.fix=false;$('fix').classList.remove('on')}}
++    const fx=build?null:schaden(),vw=build||fx?null:mitWaffe(vorWand()),tl=vw&&vw.tuer?(lockVon(vw.i)||{}).k||'offen':'',fk=tl?{}:vw?vw.z.bd:fx?heilK(fx.o,Math.min(1-fx.q,.34)):null,ft=tl?tl+vw.i:vw?vw.i+vw.z.id+Object.keys(fk).map(m=>cnt(m)).join():fx?fx.o.n+Math.round(fx.q*20)+Object.keys(fk).map(m=>cnt(m)+'/'+fk[m]):'';if(ft!==this.fk){this.fk=ft;$('fix').hidden=!fx&&!vw;if(tl)$('fix').innerHTML=`<b>Schloss</b><span>${tl==='offen'?'fehlt noch':tl==='key'?'Schlüssel':'Code'}</span>`;else if(fx||vw)$('fix').innerHTML=`<b>${vw?'Verstärken':'Reparieren'}</b><span>${this.cost(fk)}</span>`;else{IN.fix=false;$('fix').classList.remove('on')}}
+     hilfeKnopf();waffeKnopf();const c=build?null:context(),k=c?c.t:'';if(k!==this.ck){this.ck=k;$('use').hidden=!c;$('use').textContent=k}
+     const f=frac(),h=Math.floor(f*24),m=Math.floor((f*24%1)*6)*10,ct=S.tp?'Prüfung '+tagText(S.tp.d):`Tag ${dayNo()} · ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;if(ct!==this.ct){this.ct=ct;$('clk').textContent=ct;$('clk').classList.toggle('n',isNight());$('clk').classList.toggle('b',blood())}
+     const b=E.find(e=>e.hp>0&&(e.m.big&&e.on||e.k==='brutm'&&e.st==='chase'));$('boss').hidden=!b;if(b&&b.k!==this.bk){this.bk=b.k;$('boss').firstElementChild.textContent=b.m.n}if(b)egBalken(b);if(b)$('bh').style.width=b.hp/b.max*100+'%';
+@@ -96,3 +96,5 @@
+   let nmB=innerWidth;/* nur beim Drehen loslassen: eingeklappte Adressleiste darf Laufen und Umsehen nicht abbrechen */const neuM=()=>{REN.resize();if(innerWidth!==nmB){nmB=innerWidth;resetIn()}};addEventListener('resize',neuM);
+   // Das iPhone meldet beim Drehen kurz noch die alten Maße: nachmessen, bis alles passt
+   for(const n of['resize','orientationchange','pageshow'])addEventListener(n,()=>{for(const t of[60,250,600,1200])setTimeout(()=>{if(EGO.da){const[w,h]=EGO.masse();if(w!==EGO.gw||h!==EGO.gh)neuM()}},t)});setInterval(()=>{if(!EGO.da)return;const[w,h]=EGO.masse();if(w!==EGO.gw||h!==EGO.gh)neuM()},1000)}
++// Verstärken ist Bauarbeit: Mit einer Schusswaffe in der Hand kommt der Knopf nicht, das Türschloss schon
++function mitWaffe(v){return v&&!v.tuer&&P.inv[P.sel]&&I[P.inv[P.sel].i].k==='gun'?null:v}
+diff -ruN '--exclude=*.webp' n114/restlicht/js/vieh3.js n115/restlicht/js/vieh3.js
+--- n114/restlicht/js/vieh3.js	2026-12-31 00:57:36.807607630 +0000
++++ n115/restlicht/js/vieh3.js	2026-12-31 02:03:50.831229012 +0000
+@@ -3,7 +3,7 @@
+ 'use strict';
+ const V3ART=['pferd','hirsch','wolf','hund','keiler','baer','hase'];
+ // st Schrittlänge je Gangart in Beinlängen, he Hub, gr Grasen [Hals, Hals oben, Kopf, Rumpf], rb halbe Breite im Liegen, fell [Korn, Kontrast, Glanz]
+-const V3M={pferd:{st:[1.5,2.4,3.9],he:.13,gr:[1.05,.75,-1.25,.10],rb:.27,fell:[2.6,.55,.55]},hirsch:{st:[1.5,2.5,4.4],he:.13,gr:[1.15,.85,-1.35,.10],rb:.15,fell:[3.2,.8,.2]},wolf:{st:[1.6,2.5,4.4],he:.14,gr:[.7,.5,-.6,.05],rb:.12,fell:[3.4,1.1,.14]},hund:{st:[1.6,2.5,4.4],he:.14,gr:[.7,.5,-.6,.05],rb:.10,fell:[4.6,.7,.3]},keiler:{st:[1.5,2.4,3.8],he:.16,gr:[.45,.25,-.1,.06],rb:.16,fell:[2.6,1.25,.12]},baer:{st:[1.6,2.4,3.8],he:.15,gr:[.6,.4,-.5,.05],rb:.30,fell:[1.9,1.1,.14]},hase:{st:[4.2,6,9],he:.5,gr:[.35,.3,-.3,.04],rb:.055,hop:1,fell:[9,.9,.1]}};
++const V3M={pferd:{st:[1.5,2.4,3.9],he:.13,gr:[1.16,.82,-1.3,.035],rb:.27,fell:[2.6,.55,.55]},hirsch:{st:[1.5,2.5,4.4],he:.13,gr:[1.24,.9,-1.4,.04],rb:.15,fell:[3.2,.8,.2]},wolf:{st:[1.6,2.5,4.4],he:.14,gr:[.7,.5,-.6,.05],rb:.12,fell:[3.4,1.1,.14]},hund:{st:[1.6,2.5,4.4],he:.14,gr:[.7,.5,-.6,.05],rb:.10,fell:[4.6,.7,.3]},keiler:{st:[1.5,2.4,3.8],he:.16,gr:[.45,.25,-.1,.06],rb:.16,fell:[2.6,1.25,.12]},baer:{st:[1.6,2.4,3.8],he:.15,gr:[.6,.4,-.5,.05],rb:.30,fell:[1.9,1.1,.14]},hase:{st:[4.2,6,9],he:.5,gr:[.35,.3,-.3,.04],rb:.055,hop:1,fell:[9,.9,.1]}};
+ const V3G=[[0,.25,.5,.75],[0,.5,.5,1],[0,.55,.12,.7]],V3H=[[0,.45,.04,.52],[0,.45,.04,.52],[0,.5,.04,.57]],V3ST=[.62,.45,.3];
+ const V3=dreiDa()?{e:new THREE.Euler(0,0,0,'YXZ'),q:new THREE.Quaternion(),v:new THREE.Vector3(),m:new THREE.Matrix4(),n:new THREE.Matrix4(),eins:new THREE.Vector3(1,1,1)}:null;
+ const VIEH3={S:{},fehl:{},P:new Map(),Z:new WeakMap(),
+diff -ruN '--exclude=*.webp' n114/restlicht/js/wege.js n115/restlicht/js/wege.js
+--- n114/restlicht/js/wege.js	2026-12-31 00:15:53.557013976 +0000
++++ n115/restlicht/js/wege.js	2026-12-31 02:11:05.975929738 +0000
+@@ -2,7 +2,7 @@
+ 'use strict';
+ const WEGE={t:-9,z:null,g:null,
+  // „180 m im Nordosten“, auf 20 m gerundet, damit die Zeile ruhig bleibt
+- wo(x,y){const d=hyp(x-P.x,y-P.y)/T,a=Math.atan2(y-P.y,x-P.x);return Math.max(20,Math.round(d/20)*20)+' m im '+FBH[(Math.round(a/(Math.PI/4))+8)%8]},
++ wo(x,y){const d=hyp(x-P.x,y-P.y)/T,a=Math.atan2(y-P.y,x-P.x);return Math.max(20,Math.round(d/20)*20)+'\u00a0m im '+FBH[(Math.round(a/(Math.PI/4))+8)%8]},
+  meide:new Set(['camp','kraft','klinik','start']),
+  teile(){return P.inv.reduce((a,e)=>a+(e&&I[e.i].teil?e.q:0),0)},
+  // Nächste Maschine, möglichst nicht dort, wo Wachen oder der Spähpanzer stehen
 diff -ruN '--exclude=*.webp' n114/restlicht/style.css n115/restlicht/style.css
 --- n114/restlicht/style.css	2026-12-31 01:19:00.821767662 +0000
-+++ n115/restlicht/style.css	2026-12-31 01:58:14.007434416 +0000
++++ n115/restlicht/style.css	2026-12-31 02:14:46.268127386 +0000
 @@ -252,7 +252,7 @@
  #tliste{display:grid;gap:6px;max-height:44vh;overflow:auto}.tz{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}.tz span{color:#9be38a}#dlg .srv .tz button{width:auto;padding:0 12px}
  
@@ -204,7 +274,7 @@ diff -ruN '--exclude=*.webp' n114/restlicht/style.css n115/restlicht/style.css
  #wqi{width:34px;height:34px;display:grid;place-items:center;background:#2a2f33}#wqt{display:block;font-size:14px;font-weight:500;line-height:1.1;margin-bottom:4px}#wqs div>i,.wq .slot u{display:block;height:4px;background:#0a0c0e;overflow:hidden}#wqu{display:block;height:100%;background:#d9824a;transform-origin:0 0}
  .wq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0;padding:8px 10px;background:#1b2023}.wq b{font-weight:500;margin-right:4px}.wq small{flex-basis:100%;color:#a9b0b3}.wq .slot{position:relative;width:58px;height:58px}.wq .slot .px{width:44px;height:44px;margin:0 0 10px}.wq .slot em{position:absolute;left:3px;bottom:5px;font-style:normal;font-size:12px;color:#fff;text-shadow:0 1px 2px #000}.wq .slot u{position:absolute;left:0;right:0;bottom:0;background:#d9824a;transform:scaleX(0);transform-origin:0 0}
  body.bld #wqs,body.bod #wqs,body.flug #wqs{display:none}
-@@ -276,3 +276,12 @@
+@@ -276,3 +276,16 @@
  .hd ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px}.hd li{display:grid;grid-template-columns:24px 1fr auto;gap:7px;align-items:center;font-size:14px;line-height:1.1;min-height:25px}.hd li .px{width:24px;height:24px;margin:0}.hd li em{font-style:normal;font-variant-numeric:tabular-nums;color:#9fd18a}.hd li.la em{color:#8cc4e6}.hd li.no em{color:#ff8b72}
  .hkn{margin-top:auto;position:sticky;bottom:-8px;background:#1b2023;padding:6px 0 2px;display:grid;gap:6px}.hq{display:grid;grid-template-columns:44px 1fr 44px 56px;gap:5px;align-items:center}.hq b{text-align:center;font-size:18px;font-weight:500}.hq button{height:38px;padding:0;font-size:18px;background:#30383c;border:0;border-radius:2px;box-shadow:none}.hq button:last-child{font-size:14px}.hq button:disabled{opacity:.35}.hkn .go{height:44px;width:100%;font-size:18px;padding:0;margin:0}.hkn .go.off{background:#3a4145;color:#a4abac}.hkn .go small{display:inline;margin-left:8px;font-size:14px;opacity:.85}
  .wq.hw{flex:none;flex-wrap:nowrap;min-height:58px;margin:8px 0 0;padding:4px 8px;overflow-x:auto}.wq.hw small{flex:none;flex-basis:auto;font-size:13px;line-height:1.2}.wq.hw .slot{flex:none;width:50px;height:50px}.wq.hw .slot .px{position:absolute;left:7px;top:1px;width:36px;height:36px;margin:0}.wq.hw .slot em{position:absolute;left:4px;bottom:4px}
@@ -217,6 +287,10 @@ diff -ruN '--exclude=*.webp' n114/restlicht/style.css n115/restlicht/style.css
 +#sheet[data-p=map]:has(.gk)>.rec{position:absolute;z-index:5;left:calc(12px + var(--l));top:46px;width:auto;max-width:250px;margin:0;padding:4px 10px}}
 +@keyframes kfz{to{opacity:0}}
 +.dbr{width:34px;height:34px;margin:10px auto 2px;border:3px solid #ffffff2e;border-top-color:#e8a04c;border-radius:50%;animation:dbr 1s linear infinite}@keyframes dbr{to{transform:rotate(360deg)}}
++/* Hammer: ein ruhiger Kasten in der Mitte, die Knöpfe darunter */
++@media(orientation:landscape) and (max-height:560px){body.ego.bld.ham #bbt{display:none}body.ego.bld.ham #ble{flex:0 1 auto;max-width:100%;border-radius:4px;background:#15181ad0}body.ego.bld.ham #bb:after{content:'';flex:0 0 100%;order:1}body.ego.bld.ham #bb>button{background:#15181ad0}body.ego.bld.ham #bb>#bx{background:#7a4526d9}body.ego.bld.ham #bb #ble:has(.leer) .ab{display:none}body.ego.bld.ham #bb>#bdel.on{background:#15181ad0}}
++#bb #ble .hk.alt{display:none}
++#bb #ble:has(.stf) .hk[data-h=al]{display:none}
 diff -ruN '--exclude=*.webp' n114/restlicht/version.txt n115/restlicht/version.txt
 --- n114/restlicht/version.txt	2026-12-31 00:18:45.593676873 +0000
 +++ n115/restlicht/version.txt	2026-12-31 01:36:24.440202357 +0000
