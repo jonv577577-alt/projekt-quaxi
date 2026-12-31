@@ -138,8 +138,19 @@ diff -ruN '--exclude=*.webp' h121/restlicht/js/lunte.js n123/restlicht/js/lunte.
     if(v===19&&q0>0){S.zd=[...new Set([...(S.zd||[]),...ABEND.alt.slice(0,q0),...(q0>n?vor.map(q=>q[0]):[])])];S.q=0;while(S.q<Q.length){if(!S.zd.includes(Q[S.q][0])){const[a,b]=Q[S.q][1]();if(a<b)break}S.q++}}S.qv=20}}}
 diff -ruN '--exclude=*.webp' h121/restlicht/js/modulbild.js n123/restlicht/js/modulbild.js
 --- h121/restlicht/js/modulbild.js	2026-12-31 13:37:36.044235471 +0000
-+++ n123/restlicht/js/modulbild.js	2026-12-31 13:43:35.416265961 +0000
-@@ -83,6 +83,7 @@
++++ n123/restlicht/js/modulbild.js	2026-12-31 15:28:40.299429098 +0000
+@@ -10,7 +10,9 @@
+   ast:(N,a,b,r,k,n=5)=>N.rohr(a,b,r,r*.88,n,farb(['#8a6a48','#735539','#9a7b54','#65492f','#83684c','#7d5f3c','#a08763'][k%7])),
+   wand(s,k){const N=new Netz(),R=this.R[k],D=this.D[s],r=RNG(s*31+k.charCodeAt(0)*7),oben=k==='h'?.96:EH,kl=(x0,x1,y0,y1,t,c,uv)=>{if(x1-x0>.004&&y1-y0>.004)N.box(x0,y0,-t,x1,y1,t,uv||this.uv(x0,x1,y0,y1),c)},hell=(a,b)=>{const q=a+r()*b;return[q,q,q]},grau=q=>[q,q,q];
+     // Flechtwand: krumme Ruten, dicht um stehende Pfähle gewunden, mit Bast gebunden, hier und da noch Laub
+-    if(!s){let n=0;const PF=[-1.86,-1.24,-.56,0,.56,1.24,1.86],tief=x=>{for(let q=0;q<6;q++)if(x<=PF[q+1]+.001)return Math.cos((q+(x-PF[q])/(PF[q+1]-PF[q]))*Math.PI);return 1};
++    if(!s){let n=0;/* Dahinter eine dichte Lage aus Reisig: Die Wand ist blickdicht, die Ruten liegen vorne auf */
++      {const rr=RNG(77+k.charCodeAt(0));for(const[x0,x1,y0,y1]of R){const X0=x0<-1.8?-2:x0,X1=x1>1.8?2:x1;for(let y=y0+.004;y<y1-.006;){const e=Math.min(y1-.004,y+.05+rr()*.03),m=X0+(X1-X0)*(.25+rr()*.5);for(const[a,b]of[[X0,m],[m,X1]]){const q=.1+rr()*.1,c=[q*1.05,q*.8,q*.52],C=[c,c,c,c],U=[0,0,1,0,1,1,0,1];N.quad([a,y,.003],[b,y,.003],[b,e+.003,.003],[a,e+.003,.003],[0,0,1],U,C);N.quad([b,y,-.003],[a,y,-.003],[a,e+.003,-.003],[b,e+.003,-.003],[0,0,-1],U,C)}y=e}}}
++      const PF=[-1.86,-1.24,-.56,0,.56,1.24,1.86],tief=x=>{for(let q=0;q<6;q++)if(x<=PF[q+1]+.001)return Math.cos((q+(x-PF[q])/(PF[q+1]-PF[q]))*Math.PI);return 1};
+       for(const[x0,x1,y0,y1]of R){for(const x of PF)if(x>x0-.07&&x<x1+.07)this.ast(N,[x,y0,0],[x+(r()-.5)*.05,Math.min(EH+.02,y1+.02+r()*.05),(r()-.5)*.02],.034+r()*.008,n++,6);
+        for(let y=y0+.045,sg=1;y<y1-.02;y+=.06+r()*.017,sg=-sg){const X=[x0-.03-r()*.05];for(const x of PF)if(x>x0+.08&&x<x1-.08)X.push(x);X.push(x1+.03+r()*.05);const R0=.037+r()*.012,c=n++;let a=null;for(let q=0;q<X.length;q++){const x=X[q],b=[x,clamp(y+(r()-.5)*.075,y0+.02,y1-.02),sg*.046*tief(clamp(x,-1.86,1.86))];if(a)this.ast(N,a,b,R0*(1-q*.05),c,5);a=b}
+         if(r()<.3){const x=x0+.15+r()*(x1-x0-.3),z=(r()<.5?1:-1)*.07;for(let q=0;q<3;q++){const u=x+(r()-.5)*.12,v=clamp(y+(r()-.5)*.1,y0+.06,y1-.06),w=.035+r()*.02,g=farb(['#6d7f3c','#80904a','#8a7a3e'][q]);for(const e of[1,-1]){const P=[[u-w,v-w*.4,z],[u+w*.2,v-w,z*1.25],[u+w,v+w*.5,z],[u-w*.2,v+w,z*1.25]];N.quad(...(e>0?P:P.reverse()),[0,0,e],[0,0,1,0,1,1,0,1],[g,g,g,g])}}}}}
+@@ -83,6 +85,7 @@
    vertexShader:'varying vec3 vn;varying float vy;void main(){vn=mat3(modelMatrix)*normal;vy=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
    fragmentShader:'uniform vec3 c;uniform float o;varying vec3 vn;varying float vy;void main(){vec3 n=normalize(vn);float l=.42+.34*(n.y*.5+.5)+.34*abs(n.x*.6+n.z*.8);gl_FragColor=vec4(mix(c*l*1.25,vec3(1.),.1),o);\n#include <colorspace_fragment>\n}'});
   // Die Vorschau ist das Teil selbst: dieselbe Form und Größe, die danach dasteht
