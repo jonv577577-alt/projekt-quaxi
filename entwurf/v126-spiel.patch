@@ -147,7 +147,16 @@ diff -ruN '--exclude=*.webp' n124/restlicht/js/drei.js n126/restlicht/js/drei.js
  three/build/three.core.js:
 diff -ruN '--exclude=*.webp' n124/restlicht/js/ego.js n126/restlicht/js/ego.js
 --- n124/restlicht/js/ego.js	2026-12-31 16:31:26.865532911 +0000
-+++ n126/restlicht/js/ego.js	2026-12-31 17:11:59.207522462 +0000
++++ n126/restlicht/js/ego.js	2026-12-31 17:58:16.319553285 +0000
+@@ -91,7 +91,7 @@
+ teil0(id,v,fern){{const q=moebelM(id,v);if(q)return q}const o=O[OID[id]]||{},nass=new Netz();const LAUB=['#2f5a28','#4c7f33','#6fa343','#97c25a'],NAD=['#16342c','#234f3c','#33704e','#4f9163'];
+   const rinde=M3.rinde||(M3.rinde=stoff(glattT(rindeF(),{wdh:1}))),blatt=(n,F,a)=>M3['s'+n]||(M3['s'+n]=stoff(glattT(a===2?nadelF(F):laubF(F)),{at:.38,ds:1,wind:.018,ab:1.2}));
+   if(id==='oak'){const[a,b]=eiche(v,fern);return[{g:a,s:rinde},{g:b,s:blatt('laub',LAUB,1)}]}if(id==='pine'||id==='eistanne'){const[a,b]=kiefer(v,fern);return[{g:a,s:rinde},{g:b,s:id==='pine'?blatt('nadel',NAD,2):blatt('schnee',['#3d6470','#8fb8c4','#dcecf0','#ffffff'],2)}]}
+-  if(id==='dead')return[{g:kahl(v),s:rinde}];if(id==='palme'){const[a,b]=palmeM(v);return[{g:a,s:rinde},{g:b,s:blatt('palm',['#2c6a34','#46923f','#74b84c','#a4d766'],2)}]}
++  if(id==='dead')return[{g:kahl(v),s:rinde}];if(id==='palme'){const[a,b]=palmeM(v);return[{g:a,s:M3.palmst||(M3.palmst=FOTO.da?FOTO.rinde('stamm',2.6):stoff(null,{}))},{g:b,s:M3.palmw||(M3.palmw=stoff(null,{ds:1,wind:.03}))}]}
+   if(id==='bush'){const N=new Netz();krone(N,[[0,.35,0,.5],[.3,.28,.12,.36],[-.28,.3,-.1,.38]],fern?14:40,fern?.4:.27,RNG(v+3));const B=new Netz(),r=RNG(v+8);if(!fern)for(let k=0;k<13;k++){const a=r()*TAU,y=.2+r()*.6,q=.5*Math.sqrt(1-(y-.4)**2);for(let n=0;n<3;n++){const h=.017+r()*.006,x=Math.cos(a+n*.07)*q+(r()-.5)*.03,z=Math.sin(a+n*.07)*q+(r()-.5)*.03,w=y-n*.032;rund(B,x-h,w-h,z-h,x+h,w+h,z+h,h*.96,null,farb(['#8e1a2a','#a3283a','#6e1424'][(k+n)%3]),2)}}return[{g:N.fertig(),s:blatt('laub',LAUB,1)},...(fern?[]:[{g:B.fertig(),s:M3.glatt||(M3.glatt=stoff(null))}])]}
+   const FELS={rock:[['#9aa0a8']],ore:[['#7d7d84','#d08a48','#e0a565']],titanerz:[['#6f7c90','#8fe0ff','#c8f2ff'],.5,.8],obsid:[['#2a2036','#6a3fb0','#3b2c52'],.5,.8],eisblock:[['#a9dcec','#e6f8ff','#c8ecf7']],meteor:[['#3a4152','#7fc4ff','#4d5870'],.8,.6],hstal:[['#5d5868'],.24,.9],pebble:[['#9298a0'],.2,.16]}[id];
+   if(FELS)return[{g:felsM(v,FELS[0].map(farb),FELS[1]||.62,FELS[2]||.62),s:M3.fels||(M3.fels=stoff(glattT(felsF(),{wdh:1})))}];
 @@ -184,7 +184,7 @@
    // Fallende Bäume
    for(const f of FALL){const id=['oak','pine','dead'].find(k=>SP[k].includes(f.s))||'pine',v=Math.max(0,SP[id].indexOf(f.s)),q=Math.min(1,f.t/.75),t=this.teile(id,id==='dead'?v%2:v,0);if(!t)continue;const M=this.M;M.makeRotationZ(-q*q*1.5*f.d);M.setPosition(f.x/T,-Math.max(0,f.t-.8)*3,f.y/T-.5);t.forEach((p,k)=>this.rein(this.topf('fb'+id+v+k,p.g,p.s,{max:4}),M))}
@@ -189,7 +198,7 @@ diff -ruN '--exclude=*.webp' n124/restlicht/js/feuer.js n126/restlicht/js/feuer.
   const u0=update;update=function(dt){u0(dt);if(S&&P)KUG.takt(dt)};const e0=enter;enter=function(...a){KUG.B=[];KUG.bl=0;KUG.folge=0;return e0.apply(this,a)}}
 diff -ruN '--exclude=*.webp' n124/restlicht/js/foto.js n126/restlicht/js/foto.js
 --- n124/restlicht/js/foto.js	2026-12-31 16:25:50.146143626 +0000
-+++ n126/restlicht/js/foto.js	2026-12-31 17:25:39.148899129 +0000
++++ n126/restlicht/js/foto.js	2026-12-31 17:47:31.165371343 +0000
 @@ -37,7 +37,7 @@
  /* Sonne scheint durch die Blätter: gegen das Licht leuchten sie gelbgrün statt schwarz */
  #if NUM_DIR_LIGHTS > 0
@@ -199,6 +208,24 @@ diff -ruN '--exclude=*.webp' n124/restlicht/js/foto.js n126/restlicht/js/foto.js
        // Licht scheint durch die Blätter
        .replace('#include <opaque_fragment>','outgoingLight+=diffuseColor.rgb*reflectedLight.directDiffuse*.45+diffuseColor.rgb*reflectedLight.indirectDiffuse*.55;'+(o.ab===1.2?`
  #if NUM_DIR_LIGHTS>0
+@@ -45,6 +45,8 @@
+ {float gl=max(dot(-normalize(vViewPosition),directionalLights[0].direction),0.);outgoingLight+=diffuseColor.rgb*vec3(.8,1.1,.36)*directionalLights[0].color*(gl*gl*gl*.24+.02)*smoothstep(.5,1.1,vColor.g);}
+ #endif`:'')+'\n#include <opaque_fragment>')};m.customProgramCacheKey=()=>K;return M3[K]=m},
+   karte(N,tile,m,u,v,n,c0,c1){const[a,b,c,d]=this.B[tile],q=(x,y)=>[m[0]+u[0]*x+v[0]*y,m[1]+u[1]*x+v[1]*y,m[2]+u[2]*x+v[2]*y],U=UMRISS[tile];if(U){const[[x0,x1],lo,hi]=U,K=lo.length-1,far=t=>c0.map((k,i)=>k+(c1[i]-k)*t),uv=(s,t)=>[a+(c-a)*s,b+(d-b)*t];for(let k=0;k<K;k++){const s0=x0+(x1-x0)*k/K,s1=x0+(x1-x0)*(k+1)/K,p=(s,t)=>q(s*2-1,t*2-1);N.quad(p(s0,lo[k]),p(s1,lo[k+1]),p(s1,hi[k+1]),p(s0,hi[k]),n,[...uv(s0,lo[k]),...uv(s1,lo[k+1]),...uv(s1,hi[k+1]),...uv(s0,hi[k])],[far(lo[k]),far(lo[k+1]),far(hi[k+1]),far(hi[k])])}return}N.quad(q(-1,-1),q(1,-1),q(1,1),q(-1,1),n,[a,b,c,b,c,d,a,d],[c0,c0,c1,c1])},
++  // Ohne Laub sieht man Zweige, die am Stamm keinen Halt haben (Dreieck, Anzahl): beim kahlen Baum fallen sie weg
++  kahl(){if(this.kh)return this.kh;const g=this.K.eiche.clone(),L=[827,72,903,8,913,16,931,10,943,2,947,2,951,22,975,18,995,12,1009,4,1015,22,1039,20,1061,2,1065,84,1151,6,1159,16,1177,2,1195,2,1211,2,1227,2,1237,2,1247,2,1259,2,1273,2,1321,2,1339,2,1357,20,1387,2,1403,8,1419,10,1445,2,1457,20,1493,2,1535,10,1553,10],i=g.index?[...g.index.array]:Array.from({length:g.attributes.position.count},(_,k)=>k);if(i.length!==4689)return this.K.eiche;for(let k=L.length-2;k>=0;k-=2)i.splice(L[k]*3,L[k+1]*3);g.setIndex(i);return this.kh=g},
+   skal(g,s,dy=0,dx=0,dz=0){const q=g.clone();q.scale(s,s,s);if(dy||dx||dz)q.translate(dx,dy,dz);return q}};
+ const GRAU3=(v)=>[v,v,v];
+ // Tiefe in der Krone: innen und unten dunkler, außen und oben heller. Steckt fest in den Eckfarben und kostet beim Spielen nichts
+@@ -72,7 +74,7 @@
+     for(let q=0;q<4;q++){const x=(q/3-.5)*l*.72+r()*.1,a=1+q*1.7,y=r0*.86;N.rohr([x,y+Math.cos(a)*r0*.7,Math.sin(a)*r0*.7],[x+.12,y+Math.cos(a)*r0*(1.5+r()*.8),Math.sin(a)*r0*(1.6+r()*.6)],.045,.024,7,[.95,.9,.85]);}
+     for(let q=0;q<5;q++){const x=(r()-.5)*l*.7,b=.035+r()*.03;C.rohr([x,r0*(.7+r()*.4),r0*.86],[x,r0*(.72+r()*.4),r0*1.13],b*.6,b,8,farb('#a5713c').map(e=>e*(.8+r()*.4)))}
+     return[{g:N.fertig(),s:M3.rindes||(M3.rindes=FOTO.rinde('eichenrinde',1.55))},{g:C.fertig(),s:M3.glatt||(M3.glatt=stoff(null))}]}
+-  if(id==='dead')return[{g:FOTO.skal(FOTO.K.eiche,.95+v*.1,-.05),s:M3.rindet||(M3.rindet=FOTO.rinde('stamm',.9))}];
++  if(id==='dead')return[{g:FOTO.skal(FOTO.kahl(),.95+v*.1,-.05),s:M3.rindet||(M3.rindet=FOTO.rinde('stamm',.9))}];
+   if(id==='bush'){const a=t0.call(this,id,v,fern);a[0]={g:fotoBusch(v,fern),s:G({wind:.03,ab:.3})};return a}
+   if(id==='farn'){const N=new Netz();for(let k=0;k<3;k++){const a=k*1.05+.2;FOTO.karte(N,'farn',[0,.24,0],[Math.cos(a)*.56,0,Math.sin(a)*.56],[0,.28,0],[0,1,0],GRAU3(.6),GRAU3(1.1))}return[{g:N.fertig(),s:G({wind:.08,at:.35}),sch:0}]}
+   const FE={rock:[.62,['#9aa0a8']],ore:[.62,ERZA.k[v>>1]||ERZA.k[0]],titanerz:[.56,['#6f7c90','#8fe0ff','#c8f2ff']],obsid:[.56,['#2a2036','#6a3fb0','#3b2c52']],meteor:[.8,['#3a4152','#7fc4ff','#4d5870']],pebble:[.2,['#9298a0']]}[id];if(FE){const T=fotoFels(v,FE[0],id==='rock'||id==='pebble'?null:FE[1]);if(id==='ore')for(const t of T)t.g.scale(1.06,1.75,1.06);return T}
 diff -ruN '--exclude=*.webp' n124/restlicht/js/game.js n126/restlicht/js/game.js
 --- n124/restlicht/js/game.js	2026-12-31 16:31:17.999932335 +0000
 +++ n126/restlicht/js/game.js	2026-12-31 17:01:33.917710585 +0000
@@ -331,7 +358,7 @@ diff -ruN '--exclude=*.webp' n124/restlicht/js/kartenbild.js n126/restlicht/js/k
   // Übersicht: Mittel über F × F Felder, Straßen und Mauern bleiben sichtbar
 diff -ruN '--exclude=*.webp' n124/restlicht/js/kerben.js n126/restlicht/js/kerben.js
 --- n124/restlicht/js/kerben.js	2026-12-31 16:25:50.143464670 +0000
-+++ n126/restlicht/js/kerben.js	2026-12-31 17:33:09.709711090 +0000
++++ n126/restlicht/js/kerben.js	2026-12-31 18:23:31.202028756 +0000
 @@ -15,7 +15,7 @@
    nah(E,A,B,lauf){const a=E.g.attributes.position.array,ix=E.g.index.array,V=new THREE.Vector3(),D=EGO.k.getWorldDirection(new THREE.Vector3()),L=[];const st=Math.max(1,ix.length/3/900|0)*3;for(let q=0;q<ix.length;q+=st){const i=ix[q]*3,j=ix[q+1]*3,k=ix[q+2]*3;V.set((a[i]+a[j]+a[k])/3,(a[i+1]+a[j+1]+a[k+1])/3,(a[i+2]+a[j+2]+a[k+2])/3).applyMatrix4(E.M);if(V.y<E.y0||V.y>E.y0+2)continue;const d=V.distanceTo(A);if(d>3.6)continue;L.push([V.clone().sub(A).normalize().dot(D),V.clone()])}
      L.sort((x,y)=>y[0]-x[0]);for(let q=0;q<Math.min(8,L.length);q++){B.copy(L[q][1]).sub(A).normalize();const p=lauf();if(p)return p}return null},
@@ -341,6 +368,38 @@ diff -ruN '--exclude=*.webp' n124/restlicht/js/kerben.js n126/restlicht/js/kerbe
      const q=gut&&treffOrt(i,o);if(q)B.set(q[0]/T,q[2],q[1]/T).sub(A);else EGO.k.getWorldDirection(B);B.normalize();
      const lauf=()=>{const a=A.clone().applyMatrix4(inv),b=B.clone().transformDirection(inv),t=this.strahl(E.g,[a.x,a.y,a.z],[b.x,b.y,b.z]);return t==null?null:a.addScaledVector(b,t)};
      let p=lauf();if(!p){/* knapp vorbeigezielt: dann in Blickhöhe auf die Mitte */const e=hyp(E.px-A.x,E.pz-A.z)||1,h=clamp(A.y+B.y/Math.max(.3,hyp(B.x,B.z))*e,E.y0+(o.big?.45:.15),E.y0+(o.big?1.75:.5));B.set(E.px-A.x,h-A.y,E.pz-A.z).normalize();p=lauf();if(!p)p=this.nah(E,A,B,lauf);if(!p)return}
+@@ -24,7 +24,9 @@
+     let b=null,bd=(art===2?.13:.1);for(const l of e.L){const d=Math.hypot(l.p.x-p.x,l.p.y-p.y,l.p.z-p.z);if(d<bd){bd=d;b=l}}
+     const G=[[.085,.034,.07],[.046,.05,.09],[.1,.085,.045],[.11,.014,.09]][art];
+     if(b&&b.art===art){b.w=Math.min(G[0]*1.9,b.w*1.13);b.h=Math.min(G[1]*2.5,b.h*1.2);b.d=Math.min(G[2]*2.4,b.d*1.22);this.fleck(E.g,b)}
+-    else{const r=RNG(i*31+e.n*7+3),l={art,p,w:G[0]*(.85+r()*.35)*(gut?1.18:1),h:G[1]*(.85+r()*.35)*(gut?1.25:1),d:G[2]*(.85+r()*.3)*(gut?1.3:1),k:art===3?0:art===2?r()*TAU:(e.n&1?1:-1)*(.22+r()*.3),s:r()};let da=this.fleck(E.g,l);/* dünner Ast: kleinere Kerbe */for(let q=0;q<3&&!da;q++){l.w*=.6;l.h*=.75;l.d*=.65;da=this.fleck(E.g,l)}if(!da)return;e.L.push(l);if(e.L.length>this.MAX)e.L.shift()}
++    else{const r=RNG(i*31+e.n*7+3),l={art,p,w:G[0]*(.85+r()*.35)*(gut?1.18:1),h:G[1]*(.85+r()*.35)*(gut?1.25:1),d:G[2]*(.85+r()*.3)*(gut?1.3:1),k:art===3?0:art===2?r()*TAU:(e.n&1?1:-1)*(.22+r()*.3),s:r()};let da=this.fleck(E.g,l);/* dünner Ast: kleinere Kerbe */for(let q=0;q<3&&!da;q++){l.w*=.6;l.h*=.75;l.d*=.65;da=this.fleck(E.g,l)}
++      /* Kante oder Unterseite getroffen: die nächste Stelle weiter zur Mitte nehmen */for(const h of o.big?[]:[.35,.5,.2]){if(da)break;B.set(E.px-A.x,E.y0+h-A.y,E.pz-A.z).normalize();const q=lauf();if(!q)continue;l.p=q;l.n=l.b=null;for(let k=0;k<2&&!da;k++){da=this.fleck(E.g,l);if(!da){l.w*=.75;l.h*=.8;l.d*=.8}}}
++      if(!da)return;e.L.push(l);if(e.L.length>this.MAX)e.L.shift()}
+     this.netz(e);this.span(wp,o,art,gut);if(this.L.size>24){let a=null;for(const x of this.L.values())if(!a||x.t<a.t)a=x;this.weg(a);this.L.delete(a.i)}},
+   // Stück Oberfläche rund um den Einschlag, der Rinde oder dem Fels angeschmiegt
+   fleck(g,l){const p=l.p,R=Math.max(l.w,l.h)*1.15+.03,vom=(ax,n)=>{const o=[p.x+ax[0]+n.x*.3,p.y+ax[1]+n.y*.3,p.z+ax[2]+n.z*.3],t=KERB.ray(l.b,...o,-n.x,-n.y,-n.z);return t>.62?null:new THREE.Vector3(o[0]-n.x*t,o[1]-n.y*t,o[2]-n.z*t)};
+diff -ruN '--exclude=*.webp' n124/restlicht/js/modelle.js n126/restlicht/js/modelle.js
+--- n124/restlicht/js/modelle.js	2026-12-31 16:25:50.353973579 +0000
++++ n126/restlicht/js/modelle.js	2026-12-31 17:58:10.570078294 +0000
+@@ -68,7 +68,16 @@
+ function kiefer(v,fern){const r=RNG(v*23+9),St=new Netz(),Kr=new Netz(),H=6.5+v*.7;St.rohr([0,-.1,0],[0,H*.86,0],.2,.04,fern?4:6,[.66,.5,.4],[0,0,2,3]);const L=fern?5:9;for(let l=0;l<L;l++){const q=l/(L-1),y=2.15+q*(H-2.55),w=(1.7-v*.08)*(1-q*.86),n=fern?5:Math.round(9-q*3);for(let k=0;k<n;k++){const a=k/n*TAU+l*.7+r()*.3,c=Math.cos(a),s=Math.sin(a),b=w*(fern?.8:.56),y1=y+.42,y0=y-.28-w*.16,B=.62+q*.4+r()*.1,t=[c*.08,y1,s*.08],o=[c*w,y0,s*w],e=[-s*b,0,c*b],nn=[c*.62,.78,s*.62];
+       Kr.quad([o[0]-e[0],y0,o[2]-e[2]],[o[0]+e[0],y0,o[2]+e[2]],[t[0]+e[0]*.5,y1,t[2]+e[2]*.5],[t[0]-e[0]*.5,y1,t[2]-e[2]*.5],nn,undefined,[B,B,B])}}Kr.rohr([0,H-.6,0],[0,H+.2,0],.16,.01,4,[1,1,1],[.4,.1,.6,.4]);return[St.fertig(),Kr.fertig()]}
+ function kahl(v){const r=RNG(v*7+5),N=new Netz(),C=[.72,.62,.54];N.rohr([0,-.1,0],[.1,2.2,0],.2,.12,6,C);const ast=(p,a,l,w,t)=>{const q=[p[0]+Math.cos(a)*l*.7,p[1]+l*.75,p[2]+Math.sin(a)*l*.7];N.rohr(p,q,w,w*.55,5,C);if(t)for(const d of[-.7,.6])ast(q,a+d+r()*.4,l*.62,w*.55,t-1)};ast([.08,1.3,0],.3,.9,.09,1);ast([.1,2.1,0],2.6,1,.1,1);ast([.1,2.2,0],4.6,1,.1,2);return N.fertig()}
+-function palmeM(v){const N=new Netz(),B=new Netz();let p=[0,-.1,0];for(let k=1;k<7;k++){const q=[k*k*.026,k*.68,k*.03*v];N.rohr(p,q,.19-k*.014,.18-k*.014,6,k%2?[.8,.62,.44]:[.7,.53,.37]);p=q}for(let k=0;k<9;k++){const a=k/9*TAU,c=Math.cos(a),s=Math.sin(a);let u=p;for(let j=1;j<4;j++){const d=j*.72,y=p[1]+.35*Math.sin(j*.9)-(j*j)*.13,q=[p[0]+c*d,y,p[2]+s*d],w0=j===1?.12:.32,w1=j===3?.04:.34,l=1.05-j*.1;B.quad([u[0]-s*w0,u[1],u[2]+c*w0],[u[0]+s*w0,u[1],u[2]-c*w0],[q[0]+s*w1,q[1],q[2]-c*w1],[q[0]-s*w1,q[1],q[2]+c*w1],[c*.3,.95,s*.3],[0,(j-1)/3,1,(j-1)/3,1,j/3,0,j/3],[l,l,l]);u=q}}return[N.fertig(),B.fertig()]}
++// Palme: schlanker, leicht gebogener Stamm mit Blattnarben, gefiederte Wedel, die nach außen überhängen, darunter ein paar trockene
++function palmeM(v){const N=new Netz(),B=new Netz(),r=RNG(v*77+5),bg=.5+v*.22,H=5.1+v*.35,pt=t=>[bg*t*t,-.1+H*t,(v-1)*.28*t*t],n=38;let p=pt(0),R=.24;
++  for(let k=1;k<=n;k++){const t=k/n,q=pt(t),b=.115+.12*Math.pow(1-t,3),f=.9+r()*.16,c=[.4*f,.335*f,.255*f],p0=[p[0],p[1]-.05,p[2]];N.rohr(p0,q,R*.985,b*1.035,10,c,[0,k*.19,1,k*.19+.21]);p=q;R=b}
++  const C=pt(1);N.rohr([C[0],C[1]-.35,C[2]],[C[0],C[1]+.12,C[2]],.13,.17,8,[.3,.27,.15]);for(let k=0;k<4;k++){const a=k*1.57+.5;N.rohr([C[0]+Math.cos(a)*.17,C[1]-.3,C[2]+Math.sin(a)*.17],[C[0]+Math.cos(a)*.19,C[1]-.06,C[2]+Math.sin(a)*.19],.075,.085,6,[.24,.17,.08])}
++  const wedel=(a,st,l,tr)=>{const c=Math.cos(a),s=Math.sin(a),m=13,P=[];let x=0,y=0,w=st;for(let k=0;k<=m;k++){P.push([C[0]+c*(x+.08),C[1]+.08+y,C[2]+s*(x+.08)]);w-=(tr?.05:.115)*(1+k*.045);x+=Math.cos(w)*l/m;y+=Math.sin(w)*l/m}
++    for(let k=0;k<m;k++)B.rohr(P[k],P[k+1],.028*(1-k/m)+.007,.028*(1-(k+1)/m)+.007,3,tr?[.42,.33,.18]:[.34,.4,.13]);
++    for(let k=1;k<=m;k++)for(const sd of[-1,1])for(const h of k<m?[0,.5]:[0]){const t=(k+h)/(m+1),A=P[k],E=P[Math.min(m,k+1)],o=[A[0]+(E[0]-A[0])*h,A[1]+(E[1]-A[1])*h,A[2]+(E[2]-A[2])*h],L=.66*Math.pow(Math.sin(Math.min(1,t*.92+.16)*Math.PI),.6)*(.88+r()*.24)+.08,vo=.42+t*.75,fa=(tr?.95:.34)+r()*.16,b=.034,dx=c*vo*L-s*sd*L*.86,dz=s*vo*L+c*sd*L*.86,q=[o[0]+dx*.55,o[1]-fa*L*.3,o[2]+dz*.55],e=[o[0]+dx,o[1]-fa*L*1.05,o[2]+dz],g=.82+r()*.3,f0=tr?[.34*g,.25*g,.12*g]:[.075*g,.17*g,.04*g],f1=tr?[.46*g,.36*g,.19*g]:[.17*g,.31*g,.07*g];
++      B.quad([o[0]-c*b,o[1],o[2]-s*b],[o[0]+c*b,o[1],o[2]+s*b],[q[0]+c*b,q[1],q[2]+s*b],[q[0]-c*b,q[1],q[2]-s*b],[0,.96,.28],undefined,[f0,f0,f1,f1]);B.quad([q[0]-c*b,q[1],q[2]-s*b],[q[0]+c*b,q[1],q[2]+s*b],[e[0]+c*.004,e[1],e[2]+s*.004],[e[0]-c*.004,e[1],e[2]-s*.004],[0,.96,.28],undefined,[f1,f1,f1,f1])}};
++  for(let k=0;k<7;k++)wedel(k/7*TAU+r()*.3,.95+r()*.2,2.5+r()*.3,0);for(let k=0;k<7;k++)wedel(k/7*TAU+.45+r()*.3,.42+r()*.2,2.7+r()*.3,0);for(let k=0;k<3;k++)wedel(k/3*TAU+v+r(),-.75-r()*.3,1.7,1);
++  return[N.fertig(),B.fertig()]}
+ // Fels: Kugel aus Dreiecken, vom Rauschen verbeult, mit flachen Kanten
+ function felsM(v,F,sx=.62,sy=.62,fl=.5){const g=new THREE.IcosahedronGeometry(1,3),p=g.attributes.position,N=new Netz(),q=i=>{const x=p.getX(i),y=p.getY(i),z=p.getZ(i),d=.72+vnoise(x*1.5+9+v*7,y*1.5+z*1.7+9,v+3)*.5;return[x*d*sx,Math.max(-.12,y*d*sy+sy*.52),z*d*sx*.9]};const r=RNG(v+41);
+   for(let i=0;i<p.count;i+=3){const a=q(i),b=q(i+1),c=q(i+2),u=[0,1,2].map(j=>b[j]-a[j]),w=[0,1,2].map(j=>c[j]-a[j]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(...n)||1;let C=F[0];const t=r();if(F.length>1&&t<fl*.4)C=F[1+(r()*(F.length-1)|0)];const m=.86+r()*.22,k=N.p.length/3;N.p.push(...a,...b,...c);for(let j=0;j<3;j++){N.n.push(...n.map(e=>e/l));N.c.push(...C.map(e=>e*m))}{const an=n.map(Math.abs),ax=an[1]>an[0]&&an[1]>an[2]?1:an[0]>an[2]?0:2;for(const p of[a,b,c]){N.u.push(...(ax===1?[p[0],p[2]]:ax===0?[p[2],p[1]]:[p[0],p[1]]).map(t=>t*.9));const j=N.n.length/3-(3-[a,b,c].indexOf(p)),R2=[p[0],p[1]-sy*.4,p[2]],m2=Math.hypot(...R2)||1;for(let g=0;g<3;g++)N.n[j*3+g]=N.n[j*3+g]*.55+R2[g]/m2*.45}}N.i.push(k,k+1,k+2)}return N.fertig()}
 diff -ruN '--exclude=*.webp' n124/restlicht/js/modul.js n126/restlicht/js/modul.js
 --- n124/restlicht/js/modul.js	2026-12-31 16:25:50.420259300 +0000
 +++ n126/restlicht/js/modul.js	2026-12-31 17:11:59.210154794 +0000
@@ -427,7 +486,7 @@ diff -ruN '--exclude=*.webp' n124/restlicht/js/nachbar.js n126/restlicht/js/nach
   const g0=ghost;ghost=function(){const r=g0.apply(this,arguments);if(r&&r.ok&&build&&build.id==='x'&&r.dk&&!S.in&&!S.wo&&(S.fz||0)<2&&NBH.fremd(r.i)){r.ok=false;r.why='Das gehört dir nicht'}return r}}
 diff -ruN '--exclude=*.webp' n124/restlicht/js/relief.js n126/restlicht/js/relief.js
 --- n124/restlicht/js/relief.js	1970-01-01 00:00:00.000000000 +0000
-+++ n126/restlicht/js/relief.js	2026-12-31 17:41:34.565351277 +0000
++++ n126/restlicht/js/relief.js	2026-12-31 18:23:31.203169862 +0000
 @@ -0,0 +1,111 @@
 +// Restlicht: Hügel, Täler und Berge. Die Regeln der Welt rechnen weiter auf der Karte, die Höhe kommt im Bild dazu:
 +// Alles, was gezeichnet wird, hebt sich um die Geländehöhe an seiner Stelle, abzüglich der Höhe unter den eigenen Füßen.
@@ -531,7 +590,7 @@ diff -ruN '--exclude=*.webp' n124/restlicht/js/relief.js n126/restlicht/js/relie
 + // Regentropfen schlagen auf dem Hang auf, nicht auf einer gedachten Ebene
 + {const b0=EGO.regenBau;EGO.regenBau=function(){const e=b0.call(this),m=e.material;m.vertexShader=RL.kopf+m.vertexShader.replace('p=vec3(x.x,y0+','p=vec3(x.x,(rlP.y>.5?rlH(x)-rlP.z:0.)+y0+');return e}}
 + {const h0=EGO.himmel;EGO.himmel=function(){h0.call(this);this.him.vertexShader='varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w*.999999;}';const f=this.him.fragmentShader;this.him.uniforms.fe={value:0};this.him.fragmentShader='uniform float fe;'+f.replace('if(d.y<.17){','if(d.y<.17&&fe<.5){').replace('gl_FragColor=vec4(c,1.);','if(fe>.5){/* Dunst über dem Meer */c=mix(c,mix(h,vec3(.25,.33,.36)*(.25+length(h)*.5),.38),1.-smoothstep(0.,.085,d.y));}gl_FragColor=vec4(c,1.);')}}
-+ const so=setObj;setObj=function(i,o,...q){const r=so(i,o,...q);if(o&&RL.eb&&Z===RL.S&&RL.eb[typeof o==='string'?OID[o]:o])RL.neu.push([i%Z.w,i/Z.w|0]);return r};const u0=update;let zt=0;update=function(dt){u0(dt);if((zt+=dt)>.7){zt=0;RL.schau()}};
++ const so=setObj;setObj=function(i,o,...q){const r=so(i,o,...q);if(o&&RL.eb&&Z===RL.S&&RL.eb[typeof o==='string'?OID[o]:o])RL.neu.push([i%Z.w,i/Z.w|0]);return r};if(typeof MOD==='object'){const s0=MOD.setz;MOD.setz=function(...a){const r=s0.apply(this,a);RL.schau();return r}}const u0=update;let zt=0;update=function(dt){u0(dt);if((zt+=dt)>.7){zt=0;RL.schau()}};
 + const d0=EGO.draw;EGO.draw=function(dt){RL.takt();return d0.call(this,dt)};
 + const l0=EGO.licht;EGO.licht=function(){l0.call(this);if(!RL.da())return;for(const p of this.pl)if(p.intensity>0)p.position.y+=RL.d(p.position.x,p.position.z);
 +  // Klare Luft: Bei gutem Wetter sieht man weit, Regen, Nebel und Nacht holen den Dunst zurück
