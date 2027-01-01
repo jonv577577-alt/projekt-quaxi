@@ -101,7 +101,7 @@ const MOD={v:0,im:0,c:new WeakMap(),hp:new Map(),dreh:0,akt:[],zt:0,z:null,
       else if(g.a==='w'){D('mw')[i]={k:g.v,q:g.q,s:0,t};this.v++;this.wandAn(z,i);this.raus()}
       else if(g.a==='r'){D('mr')[i]={s:0,t};this.v++;this.dachAn(z,i)}
       else{D('mx')[i]={s:0,d:g.d,t};this.v++;this.treppeAn(z,f,i);this.raus()}
-    }finally{this.im--}this.neu();z.live=onZ(z,buildLights);Z=zone(S.fz)||Z;
+    }finally{this.im--}this.neu();{const F=[],W=z.w;for(let y=-5;y<6;y++)for(let x=-5;x<6;x++)F.push(i+x+y*W);for(const q of g.a==='x'&&this.zs()[f+1]?[z,this.zs()[f+1]]:[z])listUm(q,F)}Z=zone(S.fz)||Z;
     const B=S.st.built;B[build.id]=(B[build.id]||0)+1;if(g.a==='x')B.stair=(B.stair||0)+1;if(g.a==='w'&&g.v!=='h')B.wall1=(B.wall1||0)+1;S.bh=Math.min(9,(S.bh||0)+1);this.akt.push({f,a:g.a,i,t:S.play,k:m.k[0],g:S.gid});if(this.akt.length>40)this.akt.shift();
     POP.push({x:i%z.w*T+8,y:(i/z.w|0)*T+8,z:f,t:REN.t,i});SND.fx('wood');SND.tone(150,.08,{v:.14});burst(i%z.w*T+8,(i/z.w|0)*T+6,['#b98a5a','#7d5a38'],8,45);UI.dirty=1;quest();SAVE.now(S);return 1},
   // Wer in der neuen Wand steht, rückt sanft zur Seite
