@@ -86,6 +86,33 @@ diff -ruN '--exclude=*.webp' h131/restlicht/js/blutspur.js n132/restlicht/js/blu
 +{const h0=hurtMob;hurtMob=function(e,d,kx,ky,...r){const v=e.hp,z=h0.call(this,e,d,kx,ky,...r);if(EGO.on&&v>0&&(e.hp<v||e.gh))try{BLUT.treffer(e,e.gh?d:Math.min(v,v-e.hp),kx||0,ky||0)}catch(x){console.warn('Blut',x)}return z};
 + const t0=schussTreffer;schussTreffer=function(e,s,v){const h=e.hp,X=e.x/T,Y=e.y/T;t0(e,s,v);if(!EGO.on||e.hp>=h&&!e.gh)return;try{const f=BLUT.farbe(e);if(!f)return;const w=hyp(s.vx,s.vy)||1,dx=s.vx/w,dy=s.vy/w,hh=s.tn!=null?clamp(s.ey+s.tn*hyp(X-s.px/T,Y-s.py/T)-RL.d(X,Y),.3,1.9):1.2;BLUT.nebel(X-dx*.12,hh,Y-dy*.12,f,s.kr?1:0);BLUT.wand(X,hh,Y,dx,dy,f)}catch(x){console.warn('Blut',x)}};
 + const u0=update;update=function(dt){u0(dt);if(S&&P&&EGO.on)BLUT.takt(dt)};const d0=REN.draw;REN.draw=function(dt){BLUT.an();return d0.call(this,dt)}}
+diff -ruN '--exclude=*.webp' h131/restlicht/js/game.js n132/restlicht/js/game.js
+--- h131/restlicht/js/game.js	2027-01-01 05:09:05.974300017 +0000
++++ n132/restlicht/js/game.js	2027-01-01 06:46:56.755974736 +0000
+@@ -20,7 +20,7 @@
+ // Etagen: Z ist immer die Ebene, auf der gerade gerechnet wird. S.fz = Etage des Spielers (0 = Erdgeschoss)
+ const zone=f=>f?S.ups[f-1]:S.over;
+ const onZ=(z,f)=>{const o=Z;Z=z;try{return f()}finally{Z=o}};
+-const oben=f=>{S.ups=S.ups||[];while(S.ups.length<f)S.ups.push(kEbene(S.over.w,S.over.saat));return S.ups[f-1]};
++const oben=f=>{S.ups=S.ups||[];while(S.ups.length<f)S.ups.push(kLeer(kEbene(S.over.w,S.over.saat)));return S.ups[f-1]};
+ function enter(fahrt){if(S.in||S.wo||fahrt)pfRaus();if(S.in)S.fz=0;if(!fahrt&&S.raft){if(S.raft.sail){Z=S.over;P=S.p;ankern(1)}TG=[];FI=null}decks();S.fz=S.fz||0;dunTausch();Z=S.in?S.dun:zone(S.fz);P=S.p;zielUmzug();nachbau();postenBau();hoehleBau();schlundBau();klinikBau();autoBau();orteBau();naturBau();schiffBau();schiffSetzen();lavaWege();FLS.length=0;FLOW=flo(0);if(!S.in)for(const z of[S.over,...(S.ups||[])])z.live=onZ(z,buildLights);E=[];SH=[];DR=[];FX=[];TX=[];TEL=[];FALL=[];DEAD=[];LTS=[];PLANE=null;FLOW.t=0;REN.reset();effektWeg();if(S.in){for(const m of Z.mobs)spawn(echtArt(m.k),m.x,m.y,m)}Z.live=buildLights()}
+ // Was mehr ist als Natur und Ruine (Gebautes, Lichter, Strom, Geschütze, Treppen, Türen): z.bes. So muss auf der großen Karte niemand alle Felder durchsuchen
+ let BESA=null;const nat=o=>!o.st&&!o.bd&&/^(mondp|hpilz|hkrist)$/.test(o.id),besArt=()=>BESA||(BESA=Uint8Array.from({length:256},(_,k)=>{const o=O[k];return o&&k?(o.lt&&!nat(o)?1:0)|(o.lt&&nat(o)?64:0)|(o.tur?2:0)|(o.el?4:0)|(o.id==='stair'?8:0)|(o.id==='stairo'?16:0)|(o.st||o.bd||o.use==='door'?32:0):0}));
+diff -ruN '--exclude=*.webp' h131/restlicht/js/karte.js n132/restlicht/js/karte.js
+--- h131/restlicht/js/karte.js	2027-01-01 05:09:05.977604614 +0000
++++ n132/restlicht/js/karte.js	2027-01-01 06:46:56.755169217 +0000
+@@ -101,7 +101,10 @@
+  unpackZone=function(r){if(!r.kf)return u0(r);const{dg,do:dO,eg,eo,...z}=r,b=kBasis(r.saat,r.w,r.kf),gv=k=>G[k]??G.GRASS,ov=k=>k?OID[k]||0:0;z.g=kDiffAuf(b.g,dg,gv);z.o=kDiffAuf(b.o,dO,ov);
+   if(eg){const a=unpackArr(eg,KA*KA,gv),c=unpackArr(eo,KA*KA,ov);for(let y=0;y<KA;y++){z.g.set(a.subarray(y*KA,y*KA+KA),y*z.w);z.o.set(c.subarray(y*KA,y*KA+KA),y*z.w)}}
+   for(const k in z.box)z.box[k]=okItems(z.box[k]).filter(Boolean);z.gone=(z.gone||[]).filter(e=>OID[e[1]]);z.mobs=(z.mobs||[]).filter(m=>MOB[m.k]);return z}}
+-const kEbene=(W,saat)=>{const z=newZone(W,W,G.VOID);if(W>KA){z.kf=-1;z.saat=saat}return z};
++const kEbene=(W,saat)=>{const z=newZone(W,W,G.VOID);if(W>KA){z.kf=-1;z.saat=saat;}return z};
++// Eine frisch angelegte, leere Etage muss niemand durchsuchen: Ihre Listen sind leer, und sie gleicht der leeren Urkarte.
++// Nur für neue Etagen! Der Umzug alter Inseln füllt seine Etagen selbst und wird weiter ganz verglichen
++function kLeer(z){const W=z.w;if(z.kf===-1&&!(W%32)){const b=kBasis(z.saat,W,-1),n=Math.ceil(W/16);for(const a of['g','o'])KST.set(z[a],{f:new Uint8Array(n),b:b[a],r:0})}for(const k of['live','lf','tur','el','sta','std'])z[k]=[];z.lk=null;z.bes=new Set;return z}
+ 
+ // ---------- Umzug: Eine Insel aus der Zeit vor der großen Karte wird deren Nordwestecke. x und y bleiben, nur Feldnummern ändern sich ----------
+ const kUm=i=>i==null||!(i>=0)?i:(i/KA|0)*KW+i%KA;
 diff -ruN '--exclude=*.webp' h131/restlicht/js/modul.js n132/restlicht/js/modul.js
 --- h131/restlicht/js/modul.js	2027-01-01 05:09:05.975774423 +0000
 +++ n132/restlicht/js/modul.js	2027-01-01 05:39:54.413225846 +0000
