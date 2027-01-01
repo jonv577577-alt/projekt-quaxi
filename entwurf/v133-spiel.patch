@@ -1,6 +1,6 @@
 diff -ruN '--exclude=*.webp' h132/restlicht/index.html n133/restlicht/index.html
 --- h132/restlicht/index.html	2027-01-01 07:56:53.040091833 +0000
-+++ n133/restlicht/index.html	2027-01-01 08:47:37.639458293 +0000
++++ n133/restlicht/index.html	2027-01-01 08:58:14.717447741 +0000
 @@ -1,10 +1,10 @@
  <!DOCTYPE html>
 -<html lang="de" data-v="132"><head><meta charset="utf-8">
@@ -14,6 +14,15 @@ diff -ruN '--exclude=*.webp' h132/restlicht/index.html n133/restlicht/index.html
  <meta name="apple-mobile-web-app-title" content="Restlicht"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="referrer" content="no-referrer"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
  </head><body>
  <canvas id="game" aria-label="Spielfeld"></canvas><canvas id="g3" hidden></canvas><canvas id="eo" hidden></canvas><div id="pad"></div>
+@@ -13,7 +13,7 @@
+   <div id="tr"><span id="clk"></span><button id="bmap" aria-label="Karte"><svg viewBox="0 0 24 24"><path d="M9 3 3 5.4v15.4l6-2.4 6 2.6 6-2.4V3.2l-6 2.4zm.8 2.3 4.4 1.9v11.5l-4.4-1.9z"/></svg></button><button id="bmen" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 6.2h16v2.2H4zm0 4.9h16v2.2H4zM4 16h16v2.2H4z"/></svg><i id="sav"></i></button></div>
+   <div id="boss" hidden><b>Der Wärter</b><div class="bar h"><u id="bh"></u></div></div>
+   <div id="stk"><i></i></div><div id="weis2" hidden><i></i><span>Hier wischen, um dich umzusehen</span></div><div id="weis" hidden><i></i><span>Hier ziehen, um zu laufen</span></div>
+-  <div id="blend" hidden></div><div id="glas" hidden><i></i></div><button id="fix" hidden></button><button id="heil" hidden></button><button id="wwx" hidden></button><button id="ziel" aria-label="Zielen" hidden><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10"/><path d="M20 4v10M20 26v10M4 20h10M26 20h10"/><circle class="p" cx="20" cy="20" r="1.800"/></svg></button><button id="werf" aria-label="Speer werfen" hidden><svg viewBox="0 0 40 40"><path d="M8 32 27 13M33 7l-3.500 9.500-6-6zM8 24v8h8"/></svg></button><button id="nal" aria-label="Nachladen" hidden><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><path d="M12 27V13.500l2-3.500 2 3.500V27zm6 0V13.500l2-3.500 2 3.500V27zm6 0V13.500l2-3.500 2 3.500V27z"/></svg><b></b></button><button id="use" hidden></button><button id="rol" aria-label="Ausweichrolle"><svg viewBox="0 0 24 24"><circle cx="17.600" cy="8.200" r="2.500"/><path d="M15 12.600 9.200 9.600 4 12.200l1 2 4.100-2 2.300 1.300-2.700 3.700-5.200.6.2 2.200 6.200-.7 3.300-4 2.300 2.500 4.300-.3-.1-2.200-3.200.2z"/></svg></button><button id="duk" aria-label="Ducken"><svg viewBox="0 0 24 24"><path transform="rotate(180 12 12)" d="m12 3.4 8 7.8-1.9 1.9L12 7.2l-6.100 5.900L4 11.200zm0 7.200 8 7.800-1.900 1.900L12 14.400l-6.100 5.900L4 18.400z"/></svg></button><button id="jmp" aria-label="Springen"><svg viewBox="0 0 24 24"><path d="m12 3.4 8 7.8-1.9 1.9L12 7.2l-6.100 5.900L4 11.200zm0 7.200 8 7.800-1.900 1.900L12 14.400l-6.100 5.900L4 18.400z"/></svg></button><button id="act" aria-label="Angreifen und abbauen"><i id="aw" class="px" hidden></i><svg viewBox="0 0 24 24"><path d="M20.600 3.400 15.200 4 7.900 11.300l-2-1.100-1.500 1.500 2.700 2.700-3.900 3.900 2.500 2.500 3.900-3.900 2.700 2.700 1.500-1.500-1.100-2L20 8.800z"/></svg><span id="am"></span></button>
++  <div id="blend" hidden></div><div id="glas" hidden><i></i></div><button id="fix" hidden></button><button id="heil" hidden></button><button id="wwx" hidden></button><button id="ziel" aria-label="Zielen" hidden><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10"/><path d="M20 4v10M20 26v10M4 20h10M26 20h10"/><circle class="p" cx="20" cy="20" r="1.800"/></svg></button><button id="werf" aria-label="Speer werfen" hidden><svg viewBox="0 0 40 40"><path d="M8 32 27 13M33 7l-3.500 9.500-6-6zM8 24v8h8"/></svg></button><button id="nal" aria-label="Nachladen" hidden><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><path d="M12 27V13.500l2-3.500 2 3.500V27zm6 0V13.500l2-3.500 2 3.500V27zm6 0V13.500l2-3.500 2 3.500V27z"/></svg><b></b></button><button id="use" hidden></button><div id="heb" hidden aria-label="Liegt am Boden"></div><button id="rol" aria-label="Ausweichrolle"><svg viewBox="0 0 24 24"><circle cx="17.600" cy="8.200" r="2.500"/><path d="M15 12.600 9.200 9.600 4 12.200l1 2 4.100-2 2.300 1.300-2.700 3.700-5.200.6.2 2.200 6.200-.7 3.300-4 2.300 2.500 4.300-.3-.1-2.200-3.200.2z"/></svg></button><button id="duk" aria-label="Ducken"><svg viewBox="0 0 24 24"><path transform="rotate(180 12 12)" d="m12 3.4 8 7.8-1.9 1.9L12 7.2l-6.100 5.900L4 11.200zm0 7.200 8 7.800-1.900 1.900L12 14.400l-6.100 5.900L4 18.400z"/></svg></button><button id="jmp" aria-label="Springen"><svg viewBox="0 0 24 24"><path d="m12 3.4 8 7.8-1.9 1.9L12 7.2l-6.100 5.900L4 11.200zm0 7.200 8 7.800-1.900 1.900L12 14.400l-6.100 5.900L4 18.400z"/></svg></button><button id="act" aria-label="Angreifen und abbauen"><i id="aw" class="px" hidden></i><svg viewBox="0 0 24 24"><path d="M20.600 3.400 15.200 4 7.900 11.300l-2-1.100-1.500 1.500 2.700 2.700-3.900 3.900 2.500 2.500 3.900-3.900 2.700 2.700 1.500-1.500-1.100-2L20 8.800z"/></svg><span id="am"></span></button>
+   <div id="bot"><div id="hot"></div><div id="mb"><button id="bbag">Rucksack</button><button id="bcra">Herstellen</button><button id="bbui">Bauen</button></div></div>
+   <div id="bb" hidden><div id="bbt"></div><div id="ble"></div><button id="blist">Liste</button><button id="bform">Reihe</button><button id="bhut">Hütte</button><button id="bdel">Hammer</button><button id="bund">Zurück</button><button id="bx">Fertig</button></div>
+ </div>
 @@ -22,20 +22,20 @@
  <main id="title"><canvas id="art"></canvas><h1>Restlicht</h1><div><p id="inf">Wird geladen …</p><button id="go" class="go" disabled>Spiel starten</button><button id="nw" hidden>Welten</button></div></main>
  <dialog id="dlg"></dialog>
@@ -49,11 +58,11 @@ diff -ruN '--exclude=*.webp' h132/restlicht/index.html n133/restlicht/index.html
 +<script src="js/frieden.js?v=133"></script><script src="js/wege.js?v=133"></script><script src="js/zeitkiste.js?v=133"></script><script src="js/bogen2.js?v=133"></script><script src="js/still.js?v=133"></script><script src="js/stand.js?v=133"></script><script src="js/spur.js?v=133"></script><script src="js/boden.js?v=133"></script><script src="js/team.js?v=133"></script><script src="js/duell.js?v=133"></script><script src="js/gast.js?v=133"></script><script src="js/baufach.js?v=133"></script>
 +<script src="js/leib.js?v=133"></script><script src="js/mitfahren.js?v=133"></script><script src="js/vieh3.js?v=133"></script><script src="js/wunden.js?v=133"></script><script src="js/helfen.js?v=133"></script><script src="js/waffen6.js?v=133"></script><script src="js/forschung.js?v=133"></script><script src="js/motor.js?v=133"></script><script src="js/werk.js?v=133"></script><script src="js/chat.js?v=133"></script><script src="js/herstellen.js?v=133"></script><script src="js/leiser.js?v=133"></script><script src="js/kartenbild.js?v=133"></script><script src="js/dranbleiben.js?v=133"></script><script src="js/signal.js?v=133"></script><script src="js/fallen.js?v=133"></script><script src="js/boot.js?v=133"></script><script src="js/bohrer.js?v=133"></script>
 +<script src="js/kahn.js?v=133"></script><script src="js/stimme.js?v=133"></script><script src="js/teambett.js?v=133"></script><script src="js/teamkarte.js?v=133"></script><script src="js/lunte.js?v=133"></script><script src="js/modul.js?v=133"></script><script src="js/modulbild.js?v=133"></script><script src="js/modulmenue.js?v=133"></script><script src="js/kerben.js?v=133"></script><script src="js/weitsicht.js?v=133"></script><script src="js/nachbar.js?v=133"></script><script src="js/blickfrei.js?v=133"></script><script src="js/strahlen.js?v=133"></script><script src="js/zielwart.js?v=133"></script><script src="js/hoefe.js?v=133"></script><script src="js/aufstellen.js?v=133"></script><script>reliefAn()</script><script src="js/ankunft.js?v=133"></script><script src="js/wachen.js?v=133"></script><script src="js/baeume.js?v=133"></script><script src="js/stadthaus.js?v=133"></script><script src="js/oben.js?v=133"></script><script src="js/funkgeraet.js?v=133"></script><script src="js/wald.js?v=133"></script><script src="js/farmen.js?v=133"></script>
-+<script src="js/loecher.js?v=133"></script><script src="js/blutspur.js?v=133"></script><script src="js/strassen.js?v=133"></script><script src="js/zusammen.js?v=133"></script><script src="js/web.js?v=133"></script>
++<script src="js/loecher.js?v=133"></script><script src="js/blutspur.js?v=133"></script><script src="js/strassen.js?v=133"></script><script src="js/zusammen.js?v=133"></script><script src="js/heben.js?v=133"></script><script src="js/web.js?v=133"></script>
  </body></html>
 diff -ruN '--exclude=*.webp' h132/restlicht/js/game.js n133/restlicht/js/game.js
 --- h132/restlicht/js/game.js	2027-01-01 07:56:53.036983763 +0000
-+++ n133/restlicht/js/game.js	2027-01-01 08:40:19.401689433 +0000
++++ n133/restlicht/js/game.js	2027-01-01 08:58:14.716842945 +0000
 @@ -134,7 +134,7 @@
      for(const e of E){if(e.hp<=0||e.z!==S.fz)continue;const dx=e.x-P.x,dy=e.y-P.y,d=hyp(dx,dy)-e.m.r;if(d>mw.rg+8)continue;let q=Math.abs(((Math.atan2(dy,dx)-a+Math.PI*3)%TAU)-Math.PI);if(q>(mw.stab?.5:1.15)*C.br&&d>8)continue;if(mw.leech&&!e.m.prey)P.hp=Math.min(100,P.hp+mw.leech),UI.bars=1;nahTreffer(e,mw.dmg*ueberK(e)*adrK()*mahlS()*(1+.08*fae('kraft'))*talNah(),Math.cos(a)*(mw.kb||80),Math.sin(a)*(mw.kb||80),mw.burn,C)}return}
    if(w.k==='gun'&&NLAD&&nearestMob(w.rg,1))return;
@@ -63,6 +72,58 @@ diff -ruN '--exclude=*.webp' h132/restlicht/js/game.js n133/restlicht/js/game.js
    P.cd=mw.cd;P.sw=P.sw0=.2;P.shot=0;P.held=mw.id||handDa();SND.fx('swing')}
  const WOB={};
  let hiebAb=(...a)=>hitObj(...a);
+@@ -142,7 +142,7 @@
+   if(!o.pk){SND.fx(wood?'wood':met?'metal':'stone');burst(X,Y-6,wood?['#ad7f52','#7d5535','#50773a']:['#848a92','#535862','#c98443'],5,45)}
+   if(o.min&&pw<o.min){if(!(P.mt>S.play)){P.mt=S.play+3;say('Zu hart. Dafür brauchst du eine '+o.mt)}return}
+   const h0=Z.hp[i]??o.hp;if(h>0){Z.hp[i]=h;ernteTeil(i,o,h0,h);return}
+-  delete Z.hp[i];const id=o.id;fell(i,o,P.x);setObj(i,0);if(o.erde)graben(i);if(id==='muschp')perleSuchen(id);if(id==='hei'&&Math.random()<.6&&S.in){const s=spawn('spinne',X,Y);s.st='chase';s.add=1}if(o.re)Z.gone.push([i,id,+(S.t+o.re*NWK).toFixed(2)]);o.dr.forEach(([k,a,b],nr)=>{let q=o.tl&&o.hp?ernteMenge(i,nr,a,b):a+Math.floor(Math.random()*(b-a+1)),schon=o.tl&&o.hp?ernteBisher(i,nr,a,b,1-h0/o.hp):0;{const m=.15*fae('samm')+.2*anh('samm')+.2*mahl('xp')+.1*anh('xp');if(q)q=Math.floor(q*(1+m)+Math.random()*(m?1:0))}q=Math.max(0,q-schon);if(q)add(k,q);ernteZahl(k,q)});if(!o.pk)xp(1);
++  delete Z.hp[i];const id=o.id;fell(i,o,P.x);setObj(i,0);if(o.erde)graben(i);if(id==='muschp')perleSuchen(id);if(id==='hei'&&Math.random()<.6&&S.in){const s=spawn('spinne',X,Y);s.st='chase';s.add=1}if(o.re)Z.gone.push([i,id,+(S.t+o.re*NWK).toFixed(2)]);o.dr.forEach(([k,a,b],nr)=>{let q=o.tl&&o.hp?ernteMenge(i,nr,a,b):a+Math.floor(Math.random()*(b-a+1)),schon=o.tl&&o.hp?ernteBisher(i,nr,a,b,1-h0/o.hp):0;{const m=.15*fae('samm')+.2*anh('samm')+.2*mahl('xp')+.1*anh('xp');if(q)q=Math.floor(q*(1+m)+Math.random()*(m?1:0))}q=Math.max(0,q-schon);if(q)HEB.faellt(id)?drop(k,q,X,Y):add(k,q);ernteZahl(k,q)});if(!o.pk)xp(1);
+   SND.fx(o.pk?'pick':'fall');if(!o.pk){shake=Math.max(shake,2);burst(X,Y-10,wood?['#50773a','#3d6031','#ad7f52']:['#848a92','#535862'],16,75)}quest()}
+ 
+ function fell(i,o,fx){if(!['oak','pine','dead'].includes(o.id))return;const x=i%Z.w,y=i/Z.w|0,v=SP[o.id];FALL.push({s:v[Math.floor(hash(x,y,5)*v.length)],x:x*T+8+(hash(x,y,7)*5|0)-2,y:y*T+T,t:0,d:x*T+8>=fx?1:-1})}
+@@ -322,7 +322,7 @@
+   for(const s of SH){s.l-=dt;const n=Math.max(2,Math.ceil(hyp(s.vx,s.vy)*dt/5));for(let k=0;k<n&&s.l>0;k++){s.x+=s.vx*dt/n;s.y+=s.vy*dt/n;if(DOG&&hundSchuss(s)||LEIB.schuss(s)){s.l=0;break}const o=objAt(s.x>>4,(s.y+6)>>4);if(!s.hi&&o&&o.so&&(o.wall||!o.inn)&&o.id!=='rwin'&&(!o.win||o.fest||o.schl&&!s.me&&Math.random()<.35)||o&&!s.hi&&o.inn&&kugelfang(o,s)){s.l=0;burst(s.x,s.y,s.me||s.b?['#c9b796']:['#c5dd55'],4,30);if(s.me||s.b)einschlag(s,o);break}
+       if(s.me){if(!s.luft)for(const e of E)if(e.hp>0&&(e.z===s.z||s.hi)&&hyp(e.x-s.x,e.y-8-s.y)<e.m.r+5&&(s.tn==null||ZON.von(e,s))){const v=hyp(s.vx,s.vy);if(s.pi){if(s.hit?.includes(e))continue;(s.hit=s.hit||[]).push(e)}schussTreffer(e,s,v);if(!s.pi){s.l=0;break}}}else if(!s.nur&&(s.z||0)===S.fz&&hyp(P.x-s.x,P.y-8-s.y)<7){if(!(P.roll>0)){hurt(s.d,s.x-s.vx,s.y-s.vy,s.wer?s.wer:s.b?'ein Plünderer':'ein Speier');if(s.b){P.kx*=.15;P.ky*=.15}s.l=0}}}if(!s.me&&!s.b&&Math.random()<.4)part(s.x,s.y,'#c5dd55',6,.3)}SH=SH.filter(s=>s.l>0);for(const l of LTS)l.l-=dt;LTS=LTS.filter(l=>l.l>0);for(const f of FALL){f.t+=dt;if(f.t>.75&&!f.b){f.b=1;baumAuf(f);shake=Math.max(shake,3);for(let i=0;i<14;i++)part(f.x+f.d*(10+Math.random()*36),f.y-2,i%3?'#50773a':'#ad7f52',30,.7)}}FALL=FALL.filter(f=>f.t<1);for(const d of DEAD)d.l-=dt;DEAD=DEAD.filter(d=>d.l>0);if(PLANE){PLANE.x+=PLANE.vx*dt;PLANE.y+=PLANE.vy*dt;PLANE.l-=dt;if(PLANE.l<0)PLANE=null}
+   // Beute einsammeln
+-  for(const d of DR){d.l+=dt;d.wait-=dt;if((d.z||0)!==S.fz||heliHoch())continue;const q=hyp(P.x-d.x,P.y-d.y);if(d.wait<=0&&q<(anDeck()?70:34)){const v=90*dt;d.x+=(P.x-d.x)/(q||1)*Math.min(q,v);d.y+=(P.y-d.y)/(q||1)*Math.min(q,v);if(q<8){const n=addOnly(d.i,d.q);if(n){TX.push({x:P.x,y:Math.min(P.y-22,...TX.filter(t=>t.it&&t.l>.6).map(t=>t.y-9)),t:'+'+mzahl(n,I[d.i].n),c:RAR[I[d.i].r||0],l:1.3,it:1});SND.fx('pick');if(typeof GREIF==='object')GREIF.los(d.i)}d.q-=n;if(d.q>0){d.wait=2;if(!(S.play-(P.rvT??-99)<40&&S.play>=P.rvT)){P.rvT=S.play;say('Rucksack voll. Leg etwas in eine Kiste oder wirf es weg')}}}}}DR=DR.filter(d=>d.q>0&&d.l<240);
++for(const d of DR){d.l+=dt;d.wait-=dt}HEB.takt(dt);DR=DR.filter(d=>d.q>0&&d.l<300);
+   for(const t of TEL){t.l-=dt;if(t.l<=0&&!t.done){t.done=1;t.f()}}TEL=TEL.filter(t=>t.l>-.15);
+   for(const p of FX){p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(!p.sm)p.vy+=90*dt;p.vx*=.97}FX=FX.filter(p=>p.l>0);effektTakt(dt);schiffTakt(dt);bandeTakt(dt);klangTakt(dt);anfangTakt(dt);gefechtTakt(dt);bewegTakt(dt);for(const t of TX){t.l-=dt;t.y-=dt*13}TX=TX.filter(t=>t.l>0);for(const k in WOB){WOB[k]-=dt;if(WOB[k]<=0)delete WOB[k]}
+   shake=Math.max(0,shake-dt*22);flash=Math.max(0,flash-dt*1.4);
+diff -ruN '--exclude=*.webp' h132/restlicht/js/heben.js n133/restlicht/js/heben.js
+--- h132/restlicht/js/heben.js	1970-01-01 00:00:00.000000000 +0000
++++ n133/restlicht/js/heben.js	2027-01-01 09:04:38.681843480 +0000
+@@ -0,0 +1,18 @@
++// Restlicht: Nichts wandert mehr von selbst in den Rucksack. Wer bei etwas steht, das am Boden liegt, sieht eine kurze Liste und tippt an, was er haben will.
++'use strict';
++const HEB={R:42,t:0,sig:'',g:[],
++ // Was beim Aufschlagen auf den Boden fällt, statt gleich im Rucksack zu landen
++ faellt:id=>id==='barrel',
++ // Gleiches zusammengefasst, das Nächste zuerst
++ liste(){if(!P||dead||P.bod||heliHoch())return[];const R=anDeck()?74:this.R,m=new Map();for(const d of DR){if((d.z||0)!==S.fz||!(d.q>0))continue;const q=hyp(P.x-d.x,P.y-d.y);if(q>R)continue;const g=m.get(d.i);if(g){g.q+=d.q;g.l.push(d);g.d=Math.min(g.d,q)}else m.set(d.i,{i:d.i,q:d.q,d:q,l:[d]})}return[...m.values()].sort((a,b)=>a.d-b.d)},
++ nimm(g){let k=0;for(const d of g.l){if(!(d.q>0)||!DR.includes(d))continue;const n=addOnly(d.i,d.q);d.q-=n;k+=n;if(d.q>0)break}
++  if(k){TX.push({x:P.x,y:Math.min(P.y-22,...TX.filter(t=>t.it&&t.l>.6).map(t=>t.y-9)),t:'+'+mzahl(k,I[g.i].n),c:RAR[I[g.i].r||0],l:1.3,it:1});SND.fx('pick');if(typeof GREIF==='object')GREIF.los(g.i);DR=DR.filter(d=>d.q>0);UI.dirty=1}else say('Rucksack voll. Leg etwas in eine Kiste oder wirf es weg');
++  this.zeig();return k},
++ alles(){let k=0,voll=0;for(const g of this.liste()){const r=g.q,n=this.nimm(g);k+=n;if(n<r)voll=1}if(voll&&k)say('Der Rest passt nicht mehr in den Rucksack');return k},
++ takt(dt){if((this.t-=dt)>0)return;this.t=.12;this.zeig()},
++ zeig(){const e=$('heb');if(!e)return;const aus=build||faehrt()||sail()||UI.p||(typeof ZIELN==='object'&&ZIELN.q>.5),L=aus?[]:this.liste(),sig=L.map(g=>g.i+g.q).join();this.g=L;if(sig===this.sig)return;this.sig=sig;e.hidden=!L.length;
++  e.innerHTML=(L.length>1?`<button class="al" data-h="*"><span>Alles nehmen</span><b>${L.length}</b></button>`:'')+L.slice(0,4).map(g=>`<button data-h="${g.i}" style="--r:${RAR[I[g.i].r||0]}" aria-label="${I[g.i].n} aufheben">${pic(g.i)}<span>${I[g.i].n}</span>${g.q>1?`<b>${g.q}</b>`:''}</button>`).join('');
++  if(L.length&&!S.hebT){S.hebT=1;say('Tippe an, was du aufheben willst')}}};
++$('heb').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();if(paused||dead)return;if(b.dataset.h==='*')return void HEB.alles();const g=HEB.liste().find(g=>g.i===b.dataset.h);if(g)HEB.nimm(g)});
++// Tastatur und Knopf: Ist sonst nichts zu tun, hebt dieselbe Taste das Nächste auf
++{const i0=interact;interact=function(...a){if(!context()){const g=HEB.liste()[0];if(g)return HEB.nimm(g)}return i0.apply(this,a)}}
+diff -ruN '--exclude=*.webp' h132/restlicht/js/helfen.js n133/restlicht/js/helfen.js
+--- h132/restlicht/js/helfen.js	2027-01-01 07:56:53.038667227 +0000
++++ n133/restlicht/js/helfen.js	2027-01-01 09:04:38.688605307 +0000
+@@ -41,7 +41,7 @@
+ // ---------- Alle Ziele so erklärt, dass man weiß, was man tun muss ----------
+ {const K={'Sammle 8 Holz':'Stell dich vor einen Baum oder Stein und halte den großen Knopf',
+  'Überlebe die erste':'Bleib bis zum Morgen in deiner Hütte oder am Feuer. Im Schlafsack vergeht die Zeit schneller',
+- 'Schlag 5 Fässer':'Sie stehen an den Straßen. Draufschlagen, bis sie platzen, dann alles einsammeln',
++ 'Schlag 5 Fässer':'Sie stehen an den Straßen. Schlag drauf, bis sie platzen, und tippe an, was du mitnehmen willst',
+  'Verstärke 6 Wände':'Nimm den Hammer, halte ihn auf eine Holzwand und wähle Stein. Vorher Stein sammeln',
+  'Finde den Handelsposten':'Dort tut dir niemand etwas, und du kannst handeln',
+  'Kauf oder verkauf':'Stell dich zum Händler und tippe auf „Ansprechen“. Bezahlt wird mit Schrott',
 diff -ruN '--exclude=*.webp' h132/restlicht/js/strassen.js n133/restlicht/js/strassen.js
 --- h132/restlicht/js/strassen.js	1970-01-01 00:00:00.000000000 +0000
 +++ n133/restlicht/js/strassen.js	2027-01-01 08:43:15.501222663 +0000
@@ -134,6 +195,16 @@ diff -ruN '--exclude=*.webp' h132/restlicht/js/zusammen.js n133/restlicht/js/zus
 + const t0=EGO.tot3;EGO.tot3=function(d,q,y){if(!LEUTE3.da||RIESEN[d.k]||BOSS3.da(d.k)||d.k==='kriech')return t0.call(this,d,q,y);
 +  // Nicht an d.l hängen: Manche Gefallene liegen länger als neun Sekunden
 +  if(d.t0==null||d.t0>REN.t)d.t0=d.l>8.7&&d.l<=9?REN.t-(9-d.l):REN.t-9;this.mensch(d.k,d.x/T,y+.01,d.y/T,this.fallR(d),{nr:this.l3Nr(d),sack:d,sackT:REN.t-d.t0,c:d.c});return true}}
+diff -ruN '--exclude=*.webp' h132/restlicht/style.css n133/restlicht/style.css
+--- h132/restlicht/style.css	2027-01-01 07:56:53.040350825 +0000
++++ n133/restlicht/style.css	2027-01-01 09:04:38.684644032 +0000
+@@ -334,3 +334,6 @@
+ .inv .ik h3{min-width:0;font-size:18px;line-height:1.1;overflow-wrap:anywhere;hyphens:auto}
+ body.gleit #act,body.gleit #bot,body.gleit #weis2,body.gleit #weis,body.gleit #wwx,body.gleit #ql,body.gleit #duk,body.gleit #nal,body.gleit #use,body.gleit #jmp,body.gleit #rol,body.gleit #ziel,body.gleit #werf,body.gleit #aw,body.gleit #am,body.gleit #tl{display:none!important}
+ #vor.luft{animation-duration:3.6s}#vor.luft p:nth-child(2){animation-delay:.8s}#vor.luft p:nth-child(3){animation-delay:1.6s}
++#heb{position:absolute;left:calc(50% + 38px);top:calc(50% - 138px);width:148px;display:grid;gap:3px;animation:hebein .14s ease-out}#heb[hidden]{display:none}@keyframes hebein{from{opacity:0;transform:translateX(8px)}}
++#hud #heb button{display:flex;align-items:center;gap:6px;height:33px;min-height:0;min-width:0;padding:0 9px 0 5px;border:0;border-left:3px solid var(--r,#8b8b84);border-radius:2px;background:#1d2023d9;color:#ece7dc;font-size:13px;text-align:left;box-shadow:none}#hud #heb button:active{background:#55606b}#heb button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hud #heb button b{position:static;font-weight:500;font-size:13px;color:#cfc9ba}#heb button>:first-child:not(span){width:28px;height:28px;flex:none}#hud #heb .al{height:29px;padding-left:9px;border-left-color:#c9a25c;background:#4a4030e0;justify-content:space-between}
++@media(orientation:portrait){#heb{left:50%;transform:translateX(-50%);top:46%}}
 diff -ruN '--exclude=*.webp' h132/restlicht/version.txt n133/restlicht/version.txt
 --- h132/restlicht/version.txt	2027-01-01 07:56:53.040083858 +0000
 +++ n133/restlicht/version.txt	2027-01-01 08:38:06.656004600 +0000
