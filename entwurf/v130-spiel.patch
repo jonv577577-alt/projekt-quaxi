@@ -181,6 +181,18 @@ diff -ruN '--exclude=*.webp' h129/restlicht/js/frieden.js n130/restlicht/js/frie
    // true: die Wache handelt hier, das normale Angreifen bleibt aus
    takt(e,dt){e.hx??=e.x;e.hy??=e.y;const dx=P.x-e.x,dy=P.y-e.y,d=hyp(dx,dy),h=hyp(e.hx-e.x,e.hy-e.y);
      if(e.zo){if(h>this.leine||dead){e.zo=0;e.heim=1;e.wz=0;e.whp=e.hp;e.st='idle'}else{if(e.st==='idle'&&e.zw){e.zo=0;e.heim=1;e.wz=0;e.whp=e.hp}e.zw=e.st==='chase';return false}}
+diff -ruN '--exclude=*.webp' h129/restlicht/js/game.js n130/restlicht/js/game.js
+--- h129/restlicht/js/game.js	2027-01-01 00:47:14.826058072 +0000
++++ n130/restlicht/js/game.js	2027-01-01 01:37:09.049548887 +0000
+@@ -373,6 +373,8 @@
+         if(see&&d<60&&!(f&&f.st>=0)){vx=dx/d;vy=dy/d}}
+     }else{sp*=.45;wander(e,dt);vx=e.wx;vy=e.wy}}
+   for(const o of E)if(o!==e&&!o.m.prey){const a=e.x-o.x,b=e.y-o.y,q=a*a+b*b;if(q<110&&q>0){const l=Math.sqrt(q);vx+=a/l*.7;vy+=b/l*.7}}
++  // Niemand wechselt die Richtung von einem Bild aufs andere: Tempo und Richtung ziehen in gut einer Zehntelsekunde nach
++  {const q=1-Math.exp(-dt*11);e.gx=(e.gx||0)+(vx-(e.gx||0))*q;e.gy=(e.gy||0)+(vy-(e.gy||0))*q;if(!vx&&!vy&&hyp(e.gx,e.gy)<.06)e.gx=e.gy=0;vx=e.gx;vy=e.gy}
+   if(vx||vy){const l=Math.max(1,hyp(vx,vy));move(e,vx/l*sp*dt,vy/l*sp*dt,m.r>5?5:m.r>4?4:3,m.mensch?2:1);e.an+=dt*sp*.12;e.dir=m.beast||e.k==='hirsch'?(Math.abs(vx)<.15?(e.dir===3?3:2):vx>0?2:3):Math.abs(vx)>Math.abs(vy)*.8?(vx>0?2:3):vy>0?0:1;e.mv=1}else e.mv=0;falle(e)}
+ function falle(e){const o=objAt(tx(e.x),tx(e.y));if(o&&o.id==='mine'&&!e.m.prey)mine(e);if(o&&o.id==='spike'&&!(e.spk>S.play)){e.spk=S.play+.7;const i=idx(tx(e.x),tx(e.y));hurtMob(e,14,0,0);const h=(Z.hp[i]??o.hp)-6;if(h<=0){delete Z.hp[i];setObj(i,0)}else Z.hp[i]=h}}
+ function wander(e,dt){if(e.hz){const w=Math.sin(S.play*.7+e.an*2)*.5;e.wx=e.hz[0]-e.hz[1]*w;e.wy=e.hz[1]+e.hz[0]*w;return}e.wt-=dt;if(e.wt<=0){e.wt=1+Math.random()*2.5;if(Math.random()<.5){e.wx=e.wy=0}else{const a=e.lo&&isNight()&&!S.in&&Math.random()<.5?Math.atan2(P.y-e.y,P.x-e.x)+Math.random()*1.6-.8:Math.random()*TAU;e.wx=Math.cos(a);e.wy=Math.sin(a)}}e.wx=e.wx||0;e.wy=e.wy||0}
 diff -ruN '--exclude=*.webp' h129/restlicht/js/haende3.js n130/restlicht/js/haende3.js
 --- h129/restlicht/js/haende3.js	2027-01-01 00:47:14.827950703 +0000
 +++ n130/restlicht/js/haende3.js	2027-01-01 00:46:06.902594337 +0000
@@ -239,7 +251,16 @@ diff -ruN '--exclude=*.webp' h129/restlicht/js/mitspieler.js n130/restlicht/js/m
      // Wer in der Gegend unterwegs ist, kommt auch mal vorbei
 diff -ruN '--exclude=*.webp' h129/restlicht/js/modul.js n130/restlicht/js/modul.js
 --- h129/restlicht/js/modul.js	2027-01-01 00:47:14.830275432 +0000
-+++ n130/restlicht/js/modul.js	2027-01-01 01:22:04.788666899 +0000
++++ n130/restlicht/js/modul.js	2027-01-01 01:39:21.360703825 +0000
+@@ -10,7 +10,7 @@
+  m_wand:{n:'Wand',a:'w',v:'w',k:[{holz:6},{holz:16},{stein:18},{metall:12},{hqm:4}]},
+  m_tuer:{n:'Türrahmen',a:'w',v:'t',k:[{holz:5},{holz:12},{stein:14},{metall:9},{hqm:3}]},
+  m_fens:{n:'Fensterwand',a:'w',v:'f',k:[{holz:5},{holz:12},{stein:14},{metall:9},{hqm:3}]},
+- m_halb:{n:'Halbe Wand',a:'w',v:'h',k:[{holz:4},{holz:8},{stein:9},{metall:6},{hqm:2}]},
++ m_halb:{n:'Niedrige Wand',a:'w',v:'h',k:[{holz:4},{holz:8},{stein:9},{metall:6},{hqm:2}]},
+  m_deck:{n:'Decke',a:'d',k:[{holz:5},{holz:12},{stein:14},{metall:9},{hqm:3}]},
+  m_dach:{n:'Dach',a:'r',k:[{holz:5},{holz:12},{stein:14},{metall:9},{hqm:3}]},
+  m_trep:{n:'Treppe',a:'x',k:[{holz:8},{holz:18},{stein:20},{metall:12},{hqm:4}]}};
 @@ -72,22 +72,24 @@
    such(){const m=MODK[build.id],b=this.blick(),f=S.fz||0,z=zone(f);if(S.in||S.wo||!z)return{ok:false,why:'Hier kannst du das nicht bauen'};let r;
      if(m.a==='b')r=this.suchB(b,f,z);else if(m.a==='w')r=this.suchW(b,f,z,m);else if(m.a==='x')r=this.suchX(b,f,z);else r=this.suchD(b,f,z,m.a==='r');
@@ -320,7 +341,7 @@ diff -ruN '--exclude=*.webp' h129/restlicht/js/modul.js n130/restlicht/js/modul.
   let pt=0;const u0=update;update=function(dt){u0(dt);if((pt-=dt)<=0){pt=.7;if(!dead)MOD.pflege()}};
 diff -ruN '--exclude=*.webp' h129/restlicht/js/modulbild.js n130/restlicht/js/modulbild.js
 --- h129/restlicht/js/modulbild.js	2027-01-01 00:47:14.826366360 +0000
-+++ n130/restlicht/js/modulbild.js	2027-01-01 01:35:05.751578069 +0000
++++ n130/restlicht/js/modulbild.js	2027-01-01 01:39:21.360152711 +0000
 @@ -1,12 +1,12 @@
  // Restlicht: Aussehen der großen Bauteile. Jedes Teil ist ein einziges Modell je Stufe, eigener Entwurf:
 -// Gerüst = Flechtwerk aus Ästen, Holz = lange Bohlen mit Streben, Stein = Quader, Metall = Wellblech im Rahmen, HQ = genietete Platten.
@@ -359,10 +380,10 @@ diff -ruN '--exclude=*.webp' h129/restlicht/js/modulbild.js n130/restlicht/js/mo
 +      for(let j=0;j<n;j++)for(let q=0;q<B[j].length-1;q++){const t=D-.006+r()*.012,g=.86+r()*.26,c=[g*1.02,g,g*.965],v=(j*5+q)*1.37;for(const[x0,x1,y0,y1]of R){let a=Math.max(x0,B[j][q]),b=Math.min(x1,B[j][q+1]);const l=Math.max(y0,j*h),m=Math.min(y1,(j+1)*h);if(b-a<.02||m-l<.02)continue;pl(a+(a<=-1.9?0:.007),b-(b>=1.9?0:.007),l+.007,m-.007,t,c,v)}}
 +      const c=[1.12,1.1,1.06];if(k==='t'){for(const e of[-1,1])for(let j=0;j<3;j++){const u=j&1?.34:.24,a=e>0?.5:-.5-u;pl(a,a+u,j*.687+.006,(j+1)*.687-.006,D+.022,c,j+e*3)}pl(-.84,.84,2.06,2.4,D+.03,c,9)}if(k==='f'){pl(-.66,.66,.66,.82,D+.05,c,4);pl(-.72,.72,1.78,2.06,D+.03,c,7)}if(k==='h')pl(-1.9,1.9,.86,.96,D+.035,c,3);return N}
 +    // Metall: drei breite Blechbahnen, liegend gesickt, je Bahn eine Überlappung mit Schrauben
-+    if(s===3){const am=.013,L=.176,Y=[0,.93,1.86,EH],z=(y,j)=>D-.03-j*.006+am*Math.cos(y/L*TAU);for(const[x0,x1,y0,y1]of R)for(let j=0;j<3;j++){const u=Math.max(y0,Y[j]),o=Math.min(y1,Y[j+1]);if(o-u<.02)continue;const M=Math.max(1,Math.round((o-u)/(L/6))),t=.94+[.06,0,.1][j];
-+        for(let q=0;q<M;q++){const a=u+(o-u)*q/M,b=u+(o-u)*(q+1)/M,g=z(a,j),e=z(b,j),ny=(g-e)/(b-a),l=Math.hypot(ny,1),c0=t*(.9+.2*(g-D+.06)/.05),c1=t*(.9+.2*(e-D+.06)/.05),C0=[c0*.96,c0,c0*1.05],C1=[c1*.96,c1,c1*1.05];
++    if(s===3){const am=.009,L=.233,Y=[0,.93,1.86,EH],z=(y,j)=>D-.03-j*.006+am*Math.cos(y/L*TAU);for(const[x0,x1,y0,y1]of R)for(let j=0;j<3;j++){const u=Math.max(y0,Y[j]),o=Math.min(y1,Y[j+1]);if(o-u<.02)continue;const M=Math.max(1,Math.round((o-u)/(L/6))),t=1.12+[.05,0,.08][j];
++        for(let q=0;q<M;q++){const a=u+(o-u)*q/M,b=u+(o-u)*(q+1)/M,g=z(a,j),e=z(b,j),ny=(g-e)/(b-a),l=Math.hypot(ny,1),c0=t*(.9+.16*(g-D+.06)/.05),c1=t*(.9+.16*(e-D+.06)/.05),C0=[c0*.93,c0,c0*1.08],C1=[c1*.93,c1,c1*1.08];
 +          N.quad([x0,a,g],[x1,a,g],[x1,b,e],[x0,b,e],[0,ny/l,1/l],[x0+j,a,x1+j,a,x1+j,b,x0+j,b],[C0,C0,C1,C1]);N.quad([x1,a,-g],[x0,a,-g],[x0,b,-e],[x1,b,-e],[0,ny/l,-1/l],[x1+j,a,x0+j,a,x0+j,b,x1+j,b],[C0,C0,C1,C1])}}
-+      const c=[.5,.53,.57],q=D+.012,nah=(y,a,b)=>{for(const e of[1,-1])for(let x=a;x<=b+.01;x+=.62){const z0=e*(D-.012);N.box(x-.016,y-.016,Math.min(z0,z0+e*.02),x+.016,y+.016,Math.max(z0,z0+e*.02),{a:[.12,.4,.16,.42]},[.62,.64,.68])}};
++      const c=[.66,.7,.76],q=D+.012,nah=(y,a,b)=>{for(const e of[1,-1])for(let x=a;x<=b+.01;x+=.62){const z0=e*(D-.012);N.box(x-.016,y-.016,Math.min(z0,z0+e*.02),x+.016,y+.016,Math.max(z0,z0+e*.02),{a:[.12,.4,.16,.42]},[.62,.64,.68])}};
 +      if(W){pl(-1.9,1.9,0,.09,q,c);pl(-1.9,1.9,oben-.09,oben,q,c);if(k==='w')for(const y of[.93,1.86])nah(y+.03,-1.55,1.56);return N}
 +      pl(-1.9,-.5,0,.09,q,c);pl(.5,1.9,0,.09,q,c);pl(-1.9,1.9,EH-.09,EH,q,c);for(const x of[-.55,.55])pl(x-.05,x+.05,.09,EH-.09,D+.026,c);if(k==='t')pl(-.5,.5,2.06,2.16,D+.026,c);else{pl(-.5,.5,.73,.82,D+.04,c);pl(-.5,.5,1.78,1.87,D+.026,c)}for(const y of[.93,1.86]){nah(y+.03,-1.7,-1.07);nah(y+.03,1.07,1.7)}return N}
 +    // HQ: vier große Panzerplatten in einem schweren Rahmen, Bolzen nur an den Ecken
@@ -378,7 +399,7 @@ diff -ruN '--exclude=*.webp' h129/restlicht/js/modulbild.js n130/restlicht/js/mo
 -    else{N.box(-q,0,-q,q,h+.012,q,{a:[.1,0,.34,h/EH],o:[.1,.4,.3,.5],u:0},s===1?[.72,.67,.62]:s===3?[1.05,.96,.88]:[1.15,1.18,1.25]);if(s>2)for(const y of[.06,h-.15])N.box(-q-.014,y,-q-.014,q+.014,y+.09,q+.014,{a:[.1,.1,.4,.14]},[.95,.97,1])}return N},
 +  pfosten(s,h){const N=new Netz(),q=this.D[s]+(s<2?.045:s===2?.002:.024);if(!s){this.ast(N,[0,0,0],[0,h+.05,0],.05,1);for(const y of[.08,h*.5,h-.06])N.rohr([0,y-.04,0],[0,y+.04,0],.062,.062,7,farb('#c9b78f'));return N}
 +    const r=RNG(s*5);if(s===2)for(let k=0,n=Math.max(1,Math.round(h/EH*5));k<n;k++){const c=.9+r()*.22;N.box(-q,k*h/n+.007,-q,q,(k+1)*h/n-.007,q,{a:[k,0,k+.3,h/n],o:[.1,.4,.4,.7],u:0},[c*1.02,c,c*.965])}
-+    else{N.box(-q,0,-q,q,h+.012,q,{a:[.1,0,.34,h/EH],o:[.1,.4,.3,.5],u:0},s===1?[.72,.67,.62]:s===3?[.5,.53,.57]:[.36,.4,.46])}return N},
++    else{N.box(-q,0,-q,q,h+.012,q,{a:[.1,0,.34,h/EH],o:[.1,.4,.3,.5],u:0},s===1?[.72,.67,.62]:s===3?[.66,.7,.76]:[.36,.4,.46])}return N},
    // Boden: m = Nachbarn (1 Ost, 2 West, 4 Süd, 8 Nord), dort läuft er bis zur gemeinsamen Kante, sonst steht er etwas über
    boden(s,m,oben){const N=new Netz(),U=.14,x1=m&1?2:2+U,x0=m&2?-2:-2-U,z1=m&4?2:2+U,z0=m&8?-2:-2-U,r=RNG(s*17+3),Y=oben?0:.07,T0=oben?-.12:-.32,hell=(a,b)=>{const q=a+r()*b;return[q,q,q]};
      // Boden der ersten Stufe: Knüppel an Knüppel auf drei Trägern
@@ -459,6 +480,19 @@ diff -ruN '--exclude=*.webp' h129/restlicht/js/modulmenue.js n130/restlicht/js/m
  {const h0=SRT.huette;SRT.huette=function(){const B0=k=>S.st.built[k]||0;if(!NBH.mein('mb').length&&['wall1','wall2','wall3','wall4'].reduce((a,k)=>a+B0(k),0)>0)return h0.call(this);return HAUS.text()}}
  // Das erste Haus aus großen Teilen hat vier Wände: So steht es auch in der Zielzeile
  {const v0=anZiel;anZiel=function(q){const r=v0(q);if(!r||!r[0].startsWith('Verstärke 6 W')||r[1]()[1]!==4)return r;const n=r.slice();n[0]='Verstärke 4 Wände zu Stein';return n}}
+diff -ruN '--exclude=*.webp' h129/restlicht/js/pferd.js n130/restlicht/js/pferd.js
+--- h129/restlicht/js/pferd.js	2027-01-01 00:47:14.827137370 +0000
++++ n130/restlicht/js/pferd.js	2027-01-01 01:37:09.052509879 +0000
+@@ -59,7 +59,8 @@
+   if(e.dash>0){e.dash-=dt;const h=move(e,e.dx*235*dt,e.dy*235*dt,4,1);e.mv=1;e.an+=dt*16;e.dir=e.dx>0?2:3;part(e.x,e.y+3,'#8b7a5c',22,.4);if(d<15&&!e.trf){e.trf=1;hurt(e.dmg,e.x,e.y,'ein Wildschwein');P.kx=e.dx*150;P.ky=e.dy*150}if(h){e.dash=0;e.stun=1.7;shake=Math.max(shake,4);SND.fx('slam')}return true}
+   if(e.wu>0){e.wu-=dt;e.mv=0;e.an+=dt*5;if(Math.random()<dt*34)part(e.x-e.dx*8,e.y+3,'#8b7a5c',30,.45);if(Math.random()<dt*7)wolke(e.x-e.dx*9,e.y+2,'#a08c68',{vx:-e.dx*22,vy:-e.dy*22-3,g:.45,l:.6});return true}
+   if(e.hp<e.max||d<46&&!P.leis)e.zorn=8;e.zorn=Math.max(0,(e.zorn||0)-dt);
+-  if(e.zorn>0&&d<170){e.next=(e.next||0)-dt;if(e.next<=0&&d<130&&los(e.x,e.y-4,P.x,P.y-4)){const a=Math.atan2(dy,dx);e.dx=Math.cos(a);e.dy=Math.sin(a);e.dir=dx>0?2:3;e.wu=.65;e.trf=0;e.next=2.3;SND.fx('growl');TEL.push({e,k:'line',x:e.x,y:e.y,a,len:135,w:13,l:.65,max:.65,f(){if(e.hp>0)e.dash=.58}});return true}const s=d>70?1:-.5,l=d||1;move(e,dx/l*58*s*dt,dy/l*58*s*dt,4,1);e.mv=1;e.an+=dt*7;e.dir=dx*s>0?2:3;return true}
++  if(e.zorn>0&&d<170){e.next=(e.next||0)-dt;if(e.next<=0&&d<130&&los(e.x,e.y-4,P.x,P.y-4)){const a=Math.atan2(dy,dx);e.dx=Math.cos(a);e.dy=Math.sin(a);e.dir=dx>0?2:3;e.wu=.65;e.trf=0;e.next=2.3;SND.fx('growl');TEL.push({e,k:'line',x:e.x,y:e.y,a,len:135,w:13,l:.65,max:.65,f(){if(e.hp>0)e.dash=.58}});return true}// Zu weit weg kommt es näher, zu nah nimmt es Anlauf, dazwischen umkreist es dich
++const l=d||1,nah=clamp((d-72)/22,-.6,1),um=(1-Math.abs(nah))*(e.seite||(e.seite=Math.random()<.5?-1:1)),zx=dx/l*nah-dy/l*um*.7,zy=dy/l*nah+dx/l*um*.7,q=1-Math.exp(-dt*8);e.gx=(e.gx||0)+(zx-(e.gx||0))*q;e.gy=(e.gy||0)+(zy-(e.gy||0))*q;if(move(e,e.gx*58*dt,e.gy*58*dt,4,1)&&(e.klemm=(e.klemm||0)+dt)>.3){e.klemm=0;e.seite*=-1}e.mv=1;e.an+=dt*7;if(Math.abs(e.gx)>.15)e.dir=e.gx>0?2:3;return true}
+   wander(e,dt);const l=hyp(e.wx,e.wy);e.mv=l>.1;if(l>.1){move(e,e.wx/l*20*dt,e.wy/l*20*dt,4,1);e.an+=dt*3;if(Math.abs(e.wx)>.15)e.dir=e.wx>0?2:3}return true}
+ let wiT=8;
+ function wildSpawn(pos,X,Y){if((wiT-=1)>0||blood())return;wiT=5;const g=Z.g[idx(X,Y)],h=hyp(X-80,Y-84);if(h<20||E.some(e=>e.raz))return;const r=Math.random();
 diff -ruN '--exclude=*.webp' h129/restlicht/js/relief.js n130/restlicht/js/relief.js
 --- h129/restlicht/js/relief.js	2027-01-01 00:47:14.826019142 +0000
 +++ n130/restlicht/js/relief.js	2027-01-01 00:43:07.108907182 +0000
