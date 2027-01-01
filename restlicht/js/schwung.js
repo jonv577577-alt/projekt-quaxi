@@ -37,10 +37,17 @@ let hopp=()=>{if(!EGO.on||dead||paused||UI.p||faehrt()||reitet()||sail()||P.roll
 // Etage wechseln, ohne dass man etwas davon merkt
 function etageStill(n){const d=n-(S.fz||0);if(!d)return;S.fz=n;Z=zone(n);SPR.h-=d*EH;if(EGO.hy!=null)EGO.hy+=d*EH;flo(n).t=0;REN.lit.clear();UI.dirty=1}
 const klemmt=()=>{const w=SPR.wer,n=WAS.an;SPR.wer=P;/* Wasser ist kein Hindernis, dort landet man und schwimmt */WAS.an=wasGeht()?1:0;try{return boxHit(P.x,P.y,4)}finally{SPR.wer=w;WAS.an=n}};
-function freiRuecken(){if(!klemmt())return;const x=P.x,y=P.y;for(let r=1;r<26;r+=1)for(let a=0;a<12;a++){P.x=x+Math.cos(a/12*TAU)*r;P.y=y+Math.sin(a/12*TAU)*r;if(!klemmt()){/* das Auge gleitet nach, statt zu springen */SPR.ox=(SPR.ox||0)+(x-P.x)/T;SPR.oy=(SPR.oy||0)+(y-P.y)/T;return}}P.x=x;P.y=y;unstick(P,4)}
+// Steckt man in einer Wand, geht es auf der Seite hinaus, von der man schaut, nie quer durch. Das Auge gleitet nur über freie Strecken nach, nie durch eine Wand
+const wandWeg=(x,y,u,v)=>{const n=Math.ceil(hyp(u-x,v-y)/2);for(let k=0;k<=n;k++){const o=objAt((x+(u-x)*k/n)>>4,(y+(v-y)*k/n)>>4);if(o&&o.so&&(o.wall||o.use==='door'))return true}return false};
+const inWandBei=(x,y)=>[[-4,-4],[4,-4],[-4,4],[4,4]].some(([a,b])=>{const o=objAt((x+a)>>4,(y+b)>>4);return o&&o.so&&o.wall}),inWand=()=>inWandBei(P.x,P.y);
+function freiRuecken(){if(!klemmt())return;const x=P.x,y=P.y,hin=EGO.yaw+Math.PI,l=(SPR.frei||[]).length&&hyp(SPR.frei[0]-x,SPR.frei[1]-y)<30&&SPR.frei[2]===S.fz?SPR.frei:null;let b=null,bw=1e9;for(let r=1;r<26;r+=1){for(let a=0;a<16;a++){const w=hin+a/16*TAU;P.x=x+Math.cos(w)*r;P.y=y+Math.sin(w)*r;if(klemmt())continue;/* kürzester Weg, im Zweifel dorthin, wo man eben noch frei stand, sonst nach hinten */const q=r+(l&&hyp(l[0]-x,l[1]-y)>1.5?(wandWeg(l[0],l[1],P.x,P.y)?14:0):0)+(1-Math.cos(w-hin))*.6;if(q<bw){bw=q;b=[P.x,P.y]}}if(b&&r>bw)break}
+  if(b){P.x=b[0];P.y=b[1];if(wandWeg(x,y,P.x,P.y)||inWandBei(x,y))SPR.ox=SPR.oy=0;else{SPR.ox=(SPR.ox||0)+(x-P.x)/T;SPR.oy=(SPR.oy||0)+(y-P.y)/T}return}P.x=x;P.y=y;unstick(P,4)}
 // Aufprall: Ein Stockwerk tut nicht weh, ab zwei wird es ernst
 function aufprall(w){if(w<=11.4)return;const d=Math.round((w-10.8)*9);P.inv0=0;P.hp-=d;P.fl=.3;shake=Math.max(shake,6);SND.fx('fall');burst(P.x,P.y+3,['#c9b796','#8b7a5c'],10,40);UI.bars=1;if(w>12.4)beinBruch(.35);if(P.hp<=0)die('Sturz')}
-function sprungTakt(dt){if(dead||faehrt()||reitet()||sail()||!EGO.on){SPR.h=SPR.v=SPR.luft=SPR.s=0;return}
+// Ist über dieser Stelle auf Kopfhöhe eine Decke? Dann kommt man dort springend oder fallend nicht hinein
+const KOPFH=1.74,deckeBei=(x,y,A)=>{if(S.in)return false;const i=idx(tx(x),tx(y));for(let f=S.fz||0;f<=etagen();f++){const u=f<etagen()&&zone(f+1),c=(f+1)*EH;if(A+KOPFH>c+.02&&A<c-.35&&(u&&u.g[i]!==G.VOID&&!/^(stairo|lukeo)$/.test(O[u.o[i]]?.id)||DR_.some(r=>r.f===f&&r.reg.has(i)&&r.art!==0)))return true}return false};
+function sprungTakt(dt){if(dead||faehrt()||reitet()||sail()||!EGO.on){SPR.h=SPR.v=SPR.luft=SPR.s=0;SPR.vp=null;return}
+  /* Mitten im Sprung stößt man an der Kante einer Decke an, statt mit dem Kopf hindurchzugleiten */{const v=SPR.vp,A=hoeheP();if(v&&v[2]===S.in&&hyp(P.x-v[0],P.y-v[1])<12&&deckeBei(P.x,P.y,A)&&!deckeBei(v[0],v[1],A)){const X=P.x,Y=P.y;if(!deckeBei(X,v[1],A))P.y=v[1];else if(!deckeBei(v[0],Y,A))P.x=v[0];else{P.x=v[0];P.y=v[1]}if(klemmt()){P.x=v[0];P.y=v[1]}}SPR.vp=[P.x,P.y,S.in]}
   let A=hoeheP();const b=trittH(),E0=A;SPR.s=(SPR.s||0)*Math.exp(-dt*13);
   if(SPR.v>0||A>b+.5||SPR.luft>0&&A>b+.001){SPR.luft+=dt;SPR.v-=17*dt;A+=SPR.v*dt;
     if(SPR.v>0&&!S.in){const i=idx(tx(P.x),tx(P.y));for(let f=S.fz||0;f<=etagen();f++){const u=f<etagen()&&zone(f+1),zu=u&&u.g[i]!==G.VOID&&!/^(stairo|lukeo)$/.test(O[u.o[i]]?.id)||DR_.some(r=>r.f===f&&r.reg.has(i)&&r.art!==0);if(!zu)continue;const c=(f+1)*EH-1.74;if(E0<c+1.2&&A>c){A=Math.max(b,c);SPR.v=Math.min(0,SPR.v)}break}}
@@ -48,7 +55,7 @@ function sprungTakt(dt){if(dead||faehrt()||reitet()||sail()||!EGO.on){SPR.h=SPR.
   else{SPR.s=clamp(SPR.s+A-b,-.6,.6);A=b;SPR.v=0;SPR.luft=0}
   SPR.h=A-(S.fz||0)*EH;if(!S.in){etageStill(clamp(Math.floor((A+.3)/EH),0,etagen()))}if(Math.abs(SPR.h)<1e-6)SPR.h=0;if(SPR.auf){SPR.auf=0;freiRuecken()}
   // Sicherung: Wer trotzdem irgendwo klemmt, gleitet gleich wieder frei
-  if(!LEI.an&&!SEIL.an&&!(P.roll>0)&&klemmt()){if((SPR.kt=(SPR.kt||0)+dt)>.1){SPR.kt=0;freiRuecken()}}else SPR.kt=0}
+  if(!LEI.an&&!SEIL.an&&!(P.roll>0)&&klemmt()){if((SPR.kt=(SPR.kt||0)+dt)>.02||inWand()){SPR.kt=0;freiRuecken()}}else{SPR.kt=0;SPR.frei=[P.x,P.y,S.fz]}}
 {const f0=fallen;fallen=function(){if(!EGO.on)f0()}}
 // Laufen: rasch, aber nicht sofort auf Tempo, in der Luft kaum lenkbar
 EGO.schwung=function(dt,x,y){if(faehrt()||reitet()||sail()){SPR.vx=x;SPR.vy=y;IN.x=x;IN.y=y;return}const l=hyp(x,y),q=1-Math.exp(-dt*(SPR.luft>.05?3.4:l>.05?12:14));SPR.vx+=(x-SPR.vx)*q;SPR.vy+=(y-SPR.vy)*q;if(l<.05&&hyp(SPR.vx,SPR.vy)<.13)SPR.vx=SPR.vy=0;const vor=x*Math.cos(EGO.yaw)+y*Math.sin(EGO.yaw),re=l>.97&&vor>.72*l&&!P.bein&&!P.du&&!(IN.act&&!build)&&!(ZIEL.q>.2)&&ZIELN.q<=0;SPR.re=clamp((SPR.re||0)+(re?dt*3.5:-dt*6),0,1);P.renn=SPR.re>.5;SPR.tk=l>.05?lerp(vor<-.2*l?.8:.94,1.2,SPR.re)*(P.du?.55:1):1;IN.x=SPR.vx;IN.y=SPR.vy};

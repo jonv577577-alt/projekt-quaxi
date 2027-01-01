@@ -5,7 +5,7 @@ const HEB={R:42,t:0,sig:'',g:[],
  faellt:id=>id==='barrel',
  // Gleiches zusammengefasst, das Nächste zuerst
  liste(){if(!P||dead||P.bod||heliHoch())return[];const R=anDeck()?74:this.R,m=new Map();for(const d of DR){if((d.z||0)!==S.fz||!(d.q>0))continue;const q=hyp(P.x-d.x,P.y-d.y);if(q>R)continue;const g=m.get(d.i);if(g){g.q+=d.q;g.l.push(d);g.d=Math.min(g.d,q)}else m.set(d.i,{i:d.i,q:d.q,d:q,l:[d]})}return[...m.values()].sort((a,b)=>a.d-b.d)},
- nimm(g){let k=0;for(const d of g.l){if(!(d.q>0)||!DR.includes(d))continue;const n=addOnly(d.i,d.q);d.q-=n;k+=n;if(d.q>0)break}
+ nimm(g){let k=0;for(const d of g.l){if(!(d.q>0)||!DR.includes(d))continue;const n=ABN.add(d);d.q-=n;k+=n;if(d.q>0)break}
   if(k){TX.push({x:P.x,y:Math.min(P.y-22,...TX.filter(t=>t.it&&t.l>.6).map(t=>t.y-9)),t:'+'+mzahl(k,I[g.i].n),c:RAR[I[g.i].r||0],l:1.3,it:1});SND.fx('pick');if(typeof GREIF==='object')GREIF.los(g.i);DR=DR.filter(d=>d.q>0);UI.dirty=1}else say('Rucksack voll. Leg etwas in eine Kiste oder wirf es weg');
   this.zeig();return k},
  alles(){let k=0,voll=0;for(const g of this.liste()){const r=g.q,n=this.nimm(g);k+=n;if(n<r)voll=1}if(voll&&k)say('Der Rest passt nicht mehr in den Rucksack');return k},
