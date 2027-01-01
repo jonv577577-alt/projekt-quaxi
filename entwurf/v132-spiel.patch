@@ -1,6 +1,6 @@
 diff -ruN '--exclude=*.webp' h131/restlicht/index.html n132/restlicht/index.html
 --- h131/restlicht/index.html	2027-01-01 05:09:05.983956922 +0000
-+++ n132/restlicht/index.html	2027-01-01 05:37:56.576777211 +0000
++++ n132/restlicht/index.html	2027-01-01 06:38:55.596067231 +0000
 @@ -1,10 +1,10 @@
  <!DOCTYPE html>
 -<html lang="de" data-v="131"><head><meta charset="utf-8">
@@ -49,8 +49,43 @@ diff -ruN '--exclude=*.webp' h131/restlicht/index.html n132/restlicht/index.html
 +<script src="js/frieden.js?v=132"></script><script src="js/wege.js?v=132"></script><script src="js/zeitkiste.js?v=132"></script><script src="js/bogen2.js?v=132"></script><script src="js/still.js?v=132"></script><script src="js/stand.js?v=132"></script><script src="js/spur.js?v=132"></script><script src="js/boden.js?v=132"></script><script src="js/team.js?v=132"></script><script src="js/duell.js?v=132"></script><script src="js/gast.js?v=132"></script><script src="js/baufach.js?v=132"></script>
 +<script src="js/leib.js?v=132"></script><script src="js/mitfahren.js?v=132"></script><script src="js/vieh3.js?v=132"></script><script src="js/wunden.js?v=132"></script><script src="js/helfen.js?v=132"></script><script src="js/waffen6.js?v=132"></script><script src="js/forschung.js?v=132"></script><script src="js/motor.js?v=132"></script><script src="js/werk.js?v=132"></script><script src="js/chat.js?v=132"></script><script src="js/herstellen.js?v=132"></script><script src="js/leiser.js?v=132"></script><script src="js/kartenbild.js?v=132"></script><script src="js/dranbleiben.js?v=132"></script><script src="js/signal.js?v=132"></script><script src="js/fallen.js?v=132"></script><script src="js/boot.js?v=132"></script><script src="js/bohrer.js?v=132"></script>
 +<script src="js/kahn.js?v=132"></script><script src="js/stimme.js?v=132"></script><script src="js/teambett.js?v=132"></script><script src="js/teamkarte.js?v=132"></script><script src="js/lunte.js?v=132"></script><script src="js/modul.js?v=132"></script><script src="js/modulbild.js?v=132"></script><script src="js/modulmenue.js?v=132"></script><script src="js/kerben.js?v=132"></script><script src="js/weitsicht.js?v=132"></script><script src="js/nachbar.js?v=132"></script><script src="js/blickfrei.js?v=132"></script><script src="js/strahlen.js?v=132"></script><script src="js/zielwart.js?v=132"></script><script src="js/hoefe.js?v=132"></script><script src="js/aufstellen.js?v=132"></script><script>reliefAn()</script><script src="js/ankunft.js?v=132"></script><script src="js/wachen.js?v=132"></script><script src="js/baeume.js?v=132"></script><script src="js/stadthaus.js?v=132"></script><script src="js/oben.js?v=132"></script><script src="js/funkgeraet.js?v=132"></script><script src="js/wald.js?v=132"></script><script src="js/farmen.js?v=132"></script>
-+<script src="js/loecher.js?v=132"></script><script src="js/web.js?v=132"></script>
++<script src="js/loecher.js?v=132"></script><script src="js/blutspur.js?v=132"></script><script src="js/web.js?v=132"></script>
  </body></html>
+diff -ruN '--exclude=*.webp' h131/restlicht/js/blutspur.js n132/restlicht/js/blutspur.js
+--- h131/restlicht/js/blutspur.js	1970-01-01 00:00:00.000000000 +0000
++++ n132/restlicht/js/blutspur.js	2027-01-01 06:41:45.138641847 +0000
+@@ -0,0 +1,31 @@
++// Restlicht: Treffer hinterlassen Spuren. Blutnebel genau am Einschuss, Spritzer auf dem Boden und an der Wand dahinter,
++// eine Lache unter Gefallenen. Wer schwer verletzt flieht, tropft: So lässt sich ein angeschossenes Tier oder ein Gegner verfolgen.
++'use strict';
++const BLUT={MAX:160,DAU:150,L:[],m:null,neu:0,t:0,z:new WeakMap(),
++  farbe(e){const k=e&&e.k,m=e&&e.m;if(!m||m.sea||k==='spzr')return null;const f=BLUTF[k];if(f===0)return null;return f?farb(f[1]):m.mensch||m.beast||m.prey||k==='pferd'?[.13,.006,.006]:[.12,.03,.02]},
++  // Vier Flecken nebeneinander: Tropfen, Spritzer, Lache, Wandspritzer
++  bild(){const n=128,c=cv(n*2,n*2),x=c.getContext('2d'),r=RNG(4711);x.fillStyle='#fff';const tr=(X,Y,R,z=.16,st=1)=>{x.beginPath();for(let k=0;k<20;k++){const a=k/20*TAU,q=R*(1-z+r()*z*2);x[k?'lineTo':'moveTo'](X+Math.cos(a)*q,Y+Math.sin(a)*q*st)}x.fill()};
++    for(let k=0;k<7;k++)tr(64+(r()-.5)*62,64+(r()-.5)*62,k?3+r()*7:15);
++    tr(192,64,24,.25);for(let k=0;k<26;k++){const a=r()*TAU,d=20+r()*34;tr(192+Math.cos(a)*d,64+Math.sin(a)*d,1.5+r()*5*(1-d/60))}
++    tr(64,192,46,.1);for(let k=0;k<9;k++){const a=r()*TAU;tr(64+Math.cos(a)*40,192+Math.sin(a)*40,7+r()*9)}
++    tr(192,182,17,.3);for(let k=0;k<30;k++){const a=r()*TAU,d=14+r()*40;tr(192+Math.cos(a)*d,182+Math.sin(a)*d*.8,1+r()*4.5)}for(let k=0;k<5;k++){const X=176+k*8,l=16+r()*36;x.fillRect(X,184,2+r()*1.5,l);tr(X+1,184+l,2.4)}return c},
++  an(){if(this.m||!EGO.sz)return;const s=new THREE.MeshLambertMaterial({map:texAus(this.bild()),transparent:true,alphaTest:.06,depthWrite:false,opacity:.9,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-30});this.m=[0,1,2,3].map(a=>{const g=new THREE.PlaneGeometry(1,1,a<3?3:1,a<3?3:1),u=g.attributes.uv.array;for(let k=0;k<u.length;k+=2){u[k]=(u[k]*.98+.01)*.5+(a&1)*.5;u[k+1]=(u[k+1]*.98+.01)*.5+(a<2?.5:0)}const m=new THREE.InstancedMesh(g,s,this.MAX);m.setColorAt(0,new THREE.Color(1,1,1));m.count=0;m.frustumCulled=false;m.receiveShadow=true;m.renderOrder=1.8;m.matrixAutoUpdate=false;EGO.sz.add(m);return m})},
++  dazu(l){l.t=S.play;l.Z=Z;l.S=S;this.L.push(l);if(this.L.length>this.MAX)this.L.shift();this.neu=1;return l},
++  nass(x,y){const g=Z.g[idx(tx(x),tx(y))];return g===G.WATER||g===G.DEEP||g===G.LAVA||g===G.VOID},
++  // Fleck auf dem Boden, x und y in Spielmaß
++  boden(x,y,f,art,gr,o={}){if(!f||!inZ(tx(x),tx(y))||this.nass(x,y)||hyp(x-P.x,y-P.y)>1100)return null;const q=Z.o[idx(tx(x),tx(y))];if(q&&O[q]&&O[q].so)return null;return this.dazu({art,x:x/T,y:y/T,f,gr,a:Math.random()*TAU,h:(S.fz||0)*EH,bo:1,...o})},
++  // Spritzer an der Wand hinter dem Getroffenen
++  wand(X,h,Y,dx,dy,f){const A=new THREE.Vector3(X,h+RL.d(X,Y),Y),D=new THREE.Vector3(dx,-.06,dy).normalize(),b=LOCH.strahl(A,D,X+dx*1.2,Y+dy*1.2);if(!b||b.t>2.6||Math.abs(b.n.y)>.5)return;const p=b.p.addScaledVector(b.n,.008),n=b.n,r=new THREE.Vector3(0,1,0).cross(n).normalize(),u=n.clone().cross(r),g=.55+Math.random()*.3,M=new THREE.Matrix4();M.set(r.x*g,u.x*g,n.x*g,p.x,r.y*g,u.y*g,n.y*g,p.y-RL.d(p.x,p.z),r.z*g,u.z*g,n.z*g,p.z,0,0,0,1);this.dazu({art:3,M,f,x:p.x,y:p.z,i:idx(Math.floor(p.x-n.x*.1),Math.floor(p.z-n.z*.1)),id:Z.o[idx(Math.floor(p.x-n.x*.1),Math.floor(p.z-n.z*.1))]})},
++  nebel(X,h,Y,f,st){const c='#'+f.map(v=>Math.round(Math.min(1,Math.sqrt(v)*1.05)*255).toString(16).padStart(2,'0')).join('');for(let k=0;k<(REN.spar?2:4);k++){const g0=Y*T;wolke(X*T+(Math.random()-.5)*3,g0-(h-.35)*T,c,{vx:(Math.random()-.5)*16,vy:(Math.random()-.5)*12-3,g:.1+k*.05+st*.1,l:.26+k*.07,a:.75});WO[WO.length-1]&&(WO[WO.length-1].g0=g0)}},
++  treffer(e,d,kx,ky){const f=this.farbe(e);if(!f||(e.z||0)!==(S.fz||0))return;const l=hyp(kx,ky)||1,n=d>30?3:d>12?2:1;for(let k=0;k<n;k++)this.boden(e.x+kx/l*(4+Math.random()*16)+(Math.random()-.5)*9,e.y+ky/l*(4+Math.random()*16)+(Math.random()-.5)*9,f,k?0:1,(k?.3:.42)+Math.min(.4,d*.006));
++    if(e.hp<=0)this.boden(e.x+kx/l*5,e.y+ky/l*5,f,2,.9+Math.min(.5,(e.m.r||5)*.04),{wa:5})},
++  // Wer unter 45 Prozent ist und sich bewegt, tropft etwa alle zwei Schritte
++  spur(w,x,y,f,ab){let q=this.z.get(w);if(!q){this.z.set(w,q={x,y});return}const d=hyp(x-q.x,y-q.y);if(d>400){q.x=x;q.y=y;return}if(d<ab)return;q.x=x;q.y=y;this.boden(x+(Math.random()-.5)*6,y+(Math.random()-.5)*6,f,Math.random()<.3?1:0,.62+Math.random()*.34)},
++  takt(dt){if((this.t-=dt)<0){this.t=.22;const n=this.L.length;if(n){this.L=this.L.filter(l=>l.S===S&&S.play-l.t<this.DAU&&S.play>=l.t&&(l.Z===Z||!S.in&&!S.wo&&(l.Z===S.over||(S.ups||[]).includes(l.Z)))&&(l.i==null||l.Z.o[l.i]===l.id));if(n!==this.L.length)this.neu=1}
++      for(const e of E){if(e.hp<=0||e.gone||(e.z||0)!==(S.fz||0))continue;const q=e.hp/(e.max||e.m.hp||1);if(q>.45)continue;const f=this.farbe(e);if(f)this.spur(e,e.x,e.y,f,q<.2?18:28)}if(P.blut>0&&!dead&&!S.in&&!faehrt())this.spur(P,P.x,P.y,[.13,.006,.006],44)}
++    if(this.L.some(l=>l.wa&&S.play-l.t<l.wa+.5))this.neu=1;if(!this.neu||!this.m)return;this.neu=0;const c=[0,0,0,0],M=this.M9||(this.M9=new THREE.Matrix4());
++    for(const l of this.L){const m=this.m[l.art],j=c[l.art]++,al=S.play-l.t,tr=clamp(1-al/this.DAU*.55,.45,1);if(l.bo){const g=l.gr*(l.wa?.25+.75*Math.sqrt(clamp(al/l.wa,0,1)):1)*clamp((this.DAU-al)/12,.1,1),C=Math.cos(l.a)*g,s=Math.sin(l.a)*g,y=l.h+(l.h?0:EGO.bh(l.x,l.y))+.014;M.set(C,s,0,l.x,0,0,g,y,s,-C,0,l.y,0,0,0,1);M.toArray(m.instanceMatrix.array,j*16)}else l.M.toArray(m.instanceMatrix.array,j*16);const k=j*3,q=m.instanceColor.array;q[k]=l.f[0]*tr;q[k+1]=l.f[1]*tr;q[k+2]=l.f[2]*tr}
++    this.m.forEach((m,a)=>{m.count=c[a];m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=true})}};
++{const h0=hurtMob;hurtMob=function(e,d,kx,ky,...r){const v=e.hp,z=h0.call(this,e,d,kx,ky,...r);if(EGO.on&&v>0&&(e.hp<v||e.gh))try{BLUT.treffer(e,e.gh?d:Math.min(v,v-e.hp),kx||0,ky||0)}catch(x){console.warn('Blut',x)}return z};
++ const t0=schussTreffer;schussTreffer=function(e,s,v){const h=e.hp,X=e.x/T,Y=e.y/T;t0(e,s,v);if(!EGO.on||e.hp>=h&&!e.gh)return;try{const f=BLUT.farbe(e);if(!f)return;const w=hyp(s.vx,s.vy)||1,dx=s.vx/w,dy=s.vy/w,hh=s.tn!=null?clamp(s.ey+s.tn*hyp(X-s.px/T,Y-s.py/T)-RL.d(X,Y),.3,1.9):1.2;BLUT.nebel(X-dx*.12,hh,Y-dy*.12,f,s.kr?1:0);BLUT.wand(X,hh,Y,dx,dy,f)}catch(x){console.warn('Blut',x)}};
++ const u0=update;update=function(dt){u0(dt);if(S&&P&&EGO.on)BLUT.takt(dt)};const d0=REN.draw;REN.draw=function(dt){BLUT.an();return d0.call(this,dt)}}
 diff -ruN '--exclude=*.webp' h131/restlicht/js/modul.js n132/restlicht/js/modul.js
 --- h131/restlicht/js/modul.js	2027-01-01 05:09:05.975774423 +0000
 +++ n132/restlicht/js/modul.js	2027-01-01 05:39:54.413225846 +0000
