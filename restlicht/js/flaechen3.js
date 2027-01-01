@@ -12,7 +12,7 @@ function obForm(id,v){const k=id+v+(id==='kutter'?'|'+(S.sch&&S.sch.f?7:schN()):
   const f={x0,z0,n,m,H:K,R:Math.max(hyp(x0,z0),hyp(x1,z1),hyp(x0,z1),hyp(x1,z0)),max:K.reduce((a,b)=>Math.max(a,b),0)};if(OBF.form.size>90)OBF.form.clear();OBF.form.set(k,f);return f}
 const obBaum=o=>!!o&&(o.tl==='axe'&&!!o.big||o.id==='palme'||o.id==='dead');
 // Treppen, Leitern und Luken haben ihre eigene Höhe, sie sind kein Hindernis
-const obGilt=o=>!!o&&o.so&&!/^(stairo?|wleiter|lukeo?)$/.test(o.id)&&!o.wall&&!o.win&&o.use!=='door'&&!obBaum(o)&&o.tl!=='axe'&&!o.flat&&!niedrig(o);
+const obGilt=o=>!!o&&o.so&&!/^(stairo?|[wr]leiter|okiste|lukeo?)$/.test(o.id)&&!o.wall&&!o.win&&o.use!=='door'&&!obBaum(o)&&o.tl!=='axe'&&!o.flat&&!niedrig(o);
 // Höchste Oberseite an einem Punkt, die nicht über lim liegt
 function obTop(px,py,lim=1e3){if(S.in||S.wo||!EGO.on)return 0;let h=0;const X=px/T,Y=py/T;for(const[k,r]of OBF.da){const dx=X-r.x,dz=Y-r.z;if(dx>14||dx<-14||dz>14||dz<-14)continue;const z=r.f?S.ups&&S.ups[r.f-1]:S.over;if(!z||O[z.o[r.i]]?.id!==r.id){OBF.da.delete(k);continue}const f=obForm(r.id,r.v);if(!f||hyp(dx,dz)>f.R*r.s+.2)continue;const x=((r.c*dx-r.q*dz)/r.s-f.x0)/OBF.W|0,y=((r.q*dx+r.c*dz)/r.s-f.z0)/OBF.W|0;if(x<0||y<0||x>=f.n||y>=f.m)continue;const t=f.H[y*f.n+x]*r.s;if(t>.12&&r.y+t<=lim&&r.y+t>h)h=r.y+t}return h}
 // Beim Zeichnen merken, wo ein großes Ding wirklich steht

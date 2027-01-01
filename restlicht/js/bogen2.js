@@ -9,15 +9,16 @@ const BOGZ={alt:Q.map(q=>q[0]),
  kiste(){if(S.zk){const o=ZKI.ort();return S.zk.s===1?'Das Schloss läuft. Bleib in Deckung, der Lärm lockt andere an':'Sie liegt '+WEGE.wo(o.x,o.y)}
   return''}};
 {const Z1=['Besorg dir eine Schusswaffe',()=>[BOGZ.waffe(),1],'Bau eine an der Werkbank oder nimm sie jemandem ab'],
-  Z2=['Besiege 3 Bewaffnete an einem bewachten Ort',()=>[Math.min(3,S.st.wach||0),3],'Geh in Deckung und schieß erst, wenn du nah genug bist','gas'];
+  Z2=['Besiege einen Bewaffneten an einem bewachten Ort',()=>[Math.min(1,S.st.wach||0),1],'Geh in Deckung und schieß erst, wenn du nah genug bist','gas'];
  const S2=KAP.find(k=>k.n==='Die Straße'),S3=KAP.find(k=>k.n==='Ein richtiges Zuhause'),hol=t=>{for(const k of KAP){const i=k.q.findIndex(q=>q[0].startsWith(t));if(i>=0)return k.q.splice(i,1)[0]}return null};
  const spaeter=['Finde den Handelsposten','Kauf oder verkauf','Tausch mit einem','Öffne einen Technikraum'].map(hol).filter(Boolean),kiste=hol('Knack eine gesicherte');
+ ZNEU['Besiege 3 Bewaffnete an einem bewachten Ort']=Z2[0];
  S2.q.splice(S2.q.findIndex(q=>q[0].startsWith('Trage eine Rüstung')),0,Z1);S2.q.push(Z2);if(kiste)S2.q.push(kiste);
  S2.t='An den Straßen liegt, was andere zurückgelassen haben. Hol es dir, schließ ab und bewaffne dich.';
  S3.q.splice(1,0,...spaeter);QALLE.push(Z1,Z2);
  for(const k of KAP)k.z=k.q.map(q=>q[0]);Q.splice(0,Q.length,...KAP.flatMap(k=>k.q));
  HILF.push(['Besorg dir eine',()=>({t:'craft',k:'pistole'})]);
- const w0=SRT.weiter;SRT.weiter=function(t){if(t.startsWith('Besorg dir eine')){const p=this.plan('pistole');if(p)return p}if(t.startsWith('Besiege 3 Bew')||t.startsWith('Räume einen bew')){const q=BOGZ.wachen();if(q)return'Nächster bewachter Ort: '+q.n+', '+WEGE.wo(q.x*T+8,q.y*T+8)+'. Schieß aus der Deckung, einen nach dem anderen'}if(t.startsWith('Knack eine')){const k=BOGZ.kiste();if(k)return k}return w0.call(this,t)};
+ const w0=SRT.weiter;SRT.weiter=function(t){if(t.startsWith('Besorg dir eine')){const p=this.plan('pistole');if(p)return p}if(t.startsWith('Besiege einen Bew')||t.startsWith('Räume einen bew')){const q=BOGZ.wachen();if(q)return'Nächster bewachter Ort: '+q.n+', '+WEGE.wo(q.x*T+8,q.y*T+8)+'. Schieß aus der Deckung, einen nach dem anderen'}if(t.startsWith('Knack eine')){const k=BOGZ.kiste();if(k)return k}return w0.call(this,t)};
  const u0=zielUmzug;zielUmzug=function(){const v=S.qv||0,q0=S.q;u0();if(v>=18)return;const q=S.q;
   // Bis hierher zählt S.q in der alten Reihenfolge. Ganz frühe Stände (höchstens 6 Ziele) hat noch kein Umzug nach Namen gemerkt
   if((v>=16||q0<=6)&&q>0)S.zd=[...new Set([...(S.zd||[]),...BOGZ.alt.slice(0,q)])];

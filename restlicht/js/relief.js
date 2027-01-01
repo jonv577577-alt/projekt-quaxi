@@ -10,7 +10,7 @@ const RL={C:4,/* Meter je Stützpunkt */S:null,H:null,n:0,an:1,hk:0,U:{T:{value:
  // Wie weit reicht ein Blick oder Schuss, bis er den Boden trifft (Meter)? w Richtung, n Neigung, h Höhe über den eigenen Füßen
  strecke(x,y,w,n,h,von,bis){const t=Math.tan(n);if(!this.da()||S.fz)return t<0?clamp(h/-t,von,bis):bis;const c=Math.cos(w),s=Math.sin(w);let d=0,a=h;while(d<bis){const q=d<8?.4:d<40?1:2.5,e=d+q,b=h+t*e-this.d(x+c*e,y+s*e);if(b<=0)return clamp(d+q*a/Math.max(1e-4,a-b),von,bis);d=e;a=b;if(b>90)break}return bis},
  // Höhe unter der Kamera. Hoch in der Luft gleitet man über die Buckel hinweg, statt jedem zu folgen
- unten(){const x=P.x/T,y=P.y/T,h=this.h(x,y),f=typeof fliegt==='function'&&fliegt()?S.heli.h:0/* beim Springen und am Fallschirm trägt SPR.h die wahre Höhe, siehe ankunft.js */,k=clamp((f-2)/9,0,1);if(!k){this.hg=null;return h}let m=h;for(let i=0;i<8;i++){const a=i*TAU/8;m+=this.h(x+Math.cos(a)*45,y+Math.sin(a)*45)+this.h(x+Math.cos(a)*22,y+Math.sin(a)*22)}m/=17;return Math.max(lerp(h,m,k),h+1.8-f)},
+ unten(){const x=P.x/T,y=P.y/T,h=this.h(x,y),f=typeof fliegt==='function'&&fliegt()?S.heli.h:typeof MIT==='object'&&MIT.an&&MIT.art==='heli'?SPR.h:0/* beim Springen und am Fallschirm trägt SPR.h die wahre Höhe, siehe ankunft.js */,k=clamp((f-2)/9,0,1);if(!k){this.hg=null;return h}let m=h;for(let i=0;i<8;i++){const a=i*TAU/8;m+=this.h(x+Math.cos(a)*45,y+Math.sin(a)*45)+this.h(x+Math.cos(a)*22,y+Math.sin(a)*22)}m/=17;return Math.max(lerp(h,m,k),h+1.8-f)},
  // Verdeckt ein Hügel die Sicht zwischen zwei Köpfen?
  frei(ax,ay,bx,by){const l=hyp(bx-ax,by-ay);if(l<9||!this.da())return true;const a=this.h(ax,ay)+1.6,b=this.h(bx,by)+1.5,n=Math.min(12,Math.ceil(l/6));for(let i=1;i<n;i++){const t=i/n;if(this.h(ax+(bx-ax)*t,ay+(by-ay)*t)>a+(b-a)*t)return false}return true},
  // Unterschied zu den eigenen Füßen
@@ -73,9 +73,9 @@ gl_FragColor=vec4(c,1.);
  schau(){const z=S.over;if(!this.H||this.S!==z)return;const L=this.neu;this.neu=[];const n=z.mb?Object.keys(z.mb).length:0;if(n!==this.mbn){this.mbn=n;for(const i in z.mb||{})L.push([i%z.w,i/z.w|0])}if(L.length)this.ebne(L)},
  // Zahl als 16-Bit-Kommazahl
  halb(v){const f=this.f32||(this.f32=new Float32Array(1)),u=this.u32||(this.u32=new Uint32Array(f.buffer));f[0]=v;const x=u[0],e=((x>>>23)&255)-112;if(e<=0)return 0;return((x>>>16)&0x8000)|(e<<10)|((x>>>13)&1023)},
- takt(){const U=this.U;if(S.over&&this.an&&(this.S!==S.over||!this.H))this.bau(S.over);if(!U.P.value){U.P.value=new THREE.Vector3();U.K={value:new THREE.Vector3()}}const an=this.da();this.hk=an?this.unten():0;U.P.value.set(an?1/(this.n*this.C):0,an?1:0,this.hk);U.K.value.set(P.x/T,P.y/T,0)}};
+ takt(){const U=this.U;if(S.over&&this.an&&(this.S!==S.over||!this.H))this.bau(S.over);if(!U.P.value){U.P.value=new THREE.Vector3();U.K={value:new THREE.Vector3()}}const an=this.da();this.hk=an?this.unten():0;U.P.value.set(an?1/(this.n*this.C):0,an?1:0,this.hk);/* Im Fahrzeug bleibt alles im Umkreis starr: Sitz, Körper, Anzeigen folgen nicht einzeln dem Hang */const fa=typeof faehrt==='function'&&faehrt()||typeof MIT==='object'&&MIT.an,hi=fa&&(fliegt()?S.heli.h:MIT.an&&MIT.art==='heli'?SPR.h:0);U.K.value.set(P.x/T,P.y/T,fa?hi>2?6:3.2:0)}};
 window.RLF={uni(s,m){const U=RL.U;if(!U.P.value){U.P.value=new THREE.Vector3();U.K={value:new THREE.Vector3()}}if(!U.T.value){const t=new THREE.DataTexture(new Uint16Array(1),1,1,1028,THREE.HalfFloatType);t.needsUpdate=true;U.T.value=t}Object.assign(s.uniforms,{rlT:U.T,rlP:U.P,rlK:U.K,rlM:U.M[m.userData&&m.userData.rl||0]})},
- kugel(k){if(!RL.da())return;k.center.y+=RL.d(k.center.x,k.center.z);k.radius+=Math.min(12,k.radius*.4)}};
+ kugel(k){if(!RL.da())return;const K=RL.U.K.value;if(K.z>.5&&hyp(k.center.x-K.x,k.center.z-K.y)<K.z){k.radius+=3;return}k.center.y+=RL.d(k.center.x,k.center.z);k.radius+=Math.min(12,k.radius*.4)}};
 RL.kopf=`uniform sampler2D rlT;uniform vec3 rlP,rlK;uniform float rlM;float rlH(vec2 p){return texture2D(rlT,p*rlP.x).r;}\n`;
 {const K=THREE.ShaderChunk,orig=`
 #ifdef USE_INSTANCING
@@ -93,9 +93,16 @@ if(rlP.y>.5&&rlM<1.5){${orig} if(rlM>.5||dot(rlO.xz,rlO.xz)<.01){vec4 rq=vec4(tr
 #endif
  vec2 rp=(modelMatrix*rq).xz;vec2 rg=vec2(rlH(rp+vec2(2.,0.))-rlH(rp-vec2(2.,0.)),rlH(rp+vec2(0.,2.))-rlH(rp-vec2(0.,2.)))*.25;transformedNormal-=(viewMatrix*vec4(rg.x,0.,rg.y,0.)).xyz*dot(transformedNormal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz);}}`;
  K.defaultnormal_vertex=K.defaultnormal_vertex.replace('transformed_rl()','position');
- K.project_vertex=K.project_vertex.replace('mvPosition = modelViewMatrix * mvPosition;',`if(rlP.y>.5&&rlM<1.5){${orig} bool ei=rlM>.5||dot(rlO.xz,rlO.xz)<.01;vec2 rp=(modelMatrix*mvPosition).xz;rlDy=rlH(rp)-rlP.z;
+ K.project_vertex=K.project_vertex.replace('mvPosition = modelViewMatrix * mvPosition;',`if(rlP.y>.5&&rlM<1.5){${orig} bool ei=rlM>.5||dot(rlO.xz,rlO.xz)<.01;vec2 rp=(modelMatrix*mvPosition).xz;
 #ifndef USE_INSTANCING
- if(!ei)rlDy*=smoothstep(.9,2.2,distance(rlO.xz,rlK.xy));
+ if(!ei&&rlO.y>1.5)rp=rlO.xz;
+#endif
+ rlDy=rlH(rp)-rlP.z;
+#ifndef USE_INSTANCING
+ if(!ei)rlDy*=smoothstep(max(.9,rlK.z),max(2.2,rlK.z+1.2),distance(rlO.xz,rlK.xy));
+#endif
+#ifdef USE_SKINNING
+ if(ei&&rlK.z>.5)rlDy*=smoothstep(rlK.z*.66,rlK.z*.66+.4,distance(rp,rlK.xy));
 #endif
 }
 mvPosition = modelViewMatrix * mvPosition;mvPosition.xyz+=(viewMatrix*vec4(0.,rlDy,0.,0.)).xyz;`);

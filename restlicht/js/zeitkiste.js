@@ -9,6 +9,8 @@ const ZKI={DAU:90,t:0,p:0,an:0,
  ort(){const z=S.zk;return z?{x:(z.i%S.over.w)*T+8,y:(z.i/S.over.w|0)*T+8}:null},
  stell(){for(let t=0;t<260;t++){const a=Math.random()*TAU,q=38+Math.random()*34,x=Math.round(tx(P.x)+Math.cos(a)*q),y=Math.round(tx(P.y)+Math.sin(a)*q);if(!inZ(x,y)||Z.o[idx(x,y)]||abseits(x,y,80)||!MS.boden(x,y)||wsGeb(x,y))continue;let fr=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)if((u||v)&&!solidAt((x+u)*T+8,(y+v)*T+8)&&!nass(idx(x+u,y+v)))fr++;if(fr<7)continue;
    const i=idx(x,y);setObj(i,'zkiste');S.zk={i,d:dayNo(),s:0,r:this.DAU,w:0,t:+S.t.toFixed(3)};SND.fx('plane');UI.big('Gesicherte Kiste','Das Schloss braucht 90 Sekunden und ist laut. Auf der Karte gelb markiert');SAVE.now(S);return true}return false},
+ // Das offene Ziel verlangt eine Kiste, und es besteht schon einen Moment
+ will(){const w=!S.zk&&dayNo()>1&&!!Q[S.q]&&Q[S.q][0].startsWith('Knack eine');if(!w){this.wt=0;return false}return(this.wt=(this.wt||0)+1.5)>20},
  weg(){const z=S.zk;if(!z)return;onZ(S.over,()=>{const id=O[Z.o[z.i]]?.id;if(id==='zkiste'||id==='heliki'&&z.s===2){delete Z.box[z.i];delete Z.bt[z.i];setObj(z.i,0)}});S.zk=null},
  start(){const z=S.zk;if(!z||z.s)return;if(NET.n&&NET.rolle==='gast')NET.zu(1,{a:'zs',i:z.i});z.s=1;z.r=this.DAU;z.w=0;this.p=0;SND.fx('piep');SND.fx('metal');say('Das Schloss läuft. Such dir Deckung und halte sie dir vom Leib');SAVE.now(S)},
  auf(){const z=S.zk;z.s=2;z.o=S.t;onZ(S.over,()=>{delete Z.hp[z.i];setObj(z.i,'heliki');Z.box[z.i]=rollLoot('zkiste',RNG(Math.random()*2**31|0));Z.bt[z.i]=S.t});S.st.zk=(S.st.zk||0)+1;SND.fx('quest');SND.fx('open');xp(25);UI.big('Die Kiste ist offen','Nimm alles und verschwinde');SAVE.now(S)},
@@ -28,7 +30,7 @@ const ZKI={DAU:90,t:0,p:0,an:0,
      if(z.r<=0)this.auf();else if((v|0)%15===0&&(v|0)!==(z.r|0))SAVE.push()}
    if((this.t-=dt)>0||S.in||S.fz)return;this.t=1.5;
    if(z){const o=this.ort(),d=hyp(o.x-P.x,o.y-P.y),id=O[S.over.o[z.i]]?.id;if(id!=='zkiste'&&id!=='heliki'){S.zk=null;return}if(d>420&&!(UI.p==='box'&&UI.arg===z.i)&&(z.s===2&&(!(S.over.box[z.i]||[]).length||S.t-z.o>1)||z.s===0&&S.t-z.t>1.2))this.weg();return}
-   const f=frac();if(dayNo()>=3&&dayNo()%2===1&&S.zkD!==dayNo()&&f>.25&&f<.62&&!blood()&&EVG.frei()&&!dead){if(onZ(S.over,()=>this.stell())){S.zkD=dayNo();EVG.war()}}}};
+   const f=frac();/* Wer sie gerade als Ziel hat, wartet nicht auf den nächsten ungeraden Tag */const will=this.will();if((will?f>.24&&f<.7:dayNo()>=3&&dayNo()%2===1&&f>.25&&f<.62)&&S.zkD!==dayNo()&&!blood()&&(will||EVG.frei())&&!dead){if(onZ(S.over,()=>this.stell())){S.zkD=dayNo();EVG.war()}}}};
 {const c0=context;context=function(...a){const c=c0.apply(this,a);if(c&&c.o&&c.o.use==='zkiste')c.t=S.zk&&S.zk.s===1?'Noch '+Math.ceil(S.zk.r)+' s':'Schloss starten';return c};
  const i0=interact;interact=function(...a){const c=context();if(c&&c.o&&c.o.use==='zkiste'&&c.i!=null){if(S.zk&&S.zk.s===1)return say('Noch '+Math.ceil(S.zk.r)+' Sekunden');if(!S.zk||S.zk.i!==c.i){S.zk={i:c.i,d:dayNo(),s:0,r:ZKI.DAU,w:0,t:S.t}}return ZKI.start()}return i0.apply(this,a)};
  const t0=MS.tick;MS.tick=function(e,dt){if(e.zki!=null&&e.hp>0){e.sw=Math.max(0,(e.sw||0)-dt);e.mv=0;if(e.blase){e.blase.t-=dt;if(e.blase.t<=0)e.blase=null}if(ZKI.tick(e,dt))return}return t0.call(this,e,dt)};

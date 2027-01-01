@@ -47,7 +47,7 @@ function gefechtTakt(dt){nalKnopf();if(gfG!==S.gid){gfG=S.gid;KOM={n:0,t:-9};KRZ
   else{ZIEL.e=null;ZIEL.q=0}
   for(const d of DEAD)if(d.vx&&Math.abs(d.vx)+Math.abs(d.vy)>8&&(d.z||0)===S.fz){const x=d.x+d.vx*dt,y=d.y+d.vy*dt;if(boxHit(x,y,4)){d.vx=d.vy=0;continue}d.x=x;d.y=y;const k=Math.pow(.012,dt);d.vx*=k;d.vy*=k}}
 // Wer oft getroffen wird, bekommt einmal den Tipp zum Ausweichen
-function gefechtWeh(){if(S.gfT&1)return;if(++gfHieb<3)return;S.gfT=(S.gfT||0)|1;UI.toast('Tipp: Roll kurz vor dem Schlag weg, wenn das rote Zeichen erscheint')}
+function gefechtWeh(){if(S.gfT&1)return;if(++gfHieb<3)return;S.gfT=(S.gfT||0)|1;UI.toast('Tipp: Mit der Rolle weichst du Schlägen aus. Hinter Bäumen und Felsen treffen dich keine Kugeln')}
 // ---------- Bilder ----------
 function malGefecht(X,ox,oy,t){
   if(KRZ>0&&!dead){X.strokeStyle='#ffcf5a';X.globalAlpha=Math.min(1,KRZ)*(.55+.35*Math.sin(t*14));X.lineWidth=1.5;X.beginPath();X.ellipse(P.x-ox,P.y-oy+3,11,5,0,0,TAU);X.stroke();X.globalAlpha=1}

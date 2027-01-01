@@ -1,0 +1,25 @@
+// Wachen: Waffe auch im Ruhigen, zielen sichtbar statt Arme hoch, laden in Deckung nach, bleiben fair und an ihrem Platz
+process.env.EGO='1';process.env.QUER='1';const{chromium,devices}=require('playwright'),srv=require('./srv'),PO=+process.env.PO||9993;(async()=>{const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let F=0;const ok=(n,k,x)=>{if(!k)F++;console.log((k?'ok ':'BAD ')+n+' '+(x===undefined?'':typeof x==='string'?x:JSON.stringify(x)))};
+const p=await(await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1,serviceWorkers:'block'})).newPage();p.on('pageerror',e=>ok('Seitenfehler',0,e.stack.slice(0,400)));await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.tap('#go');await p.waitForTimeout(800);
+const R=await p.evaluate(()=>{const o=[],t=(n,k,x)=>o.push([n,!!k,x===undefined?'':JSON.stringify(x)]);$('vor').hidden=true;S=newState(77);S.an={s:9};play();S.bew=1;S.t=2.45;S.q=20;spawner=()=>{};paused=false;window.requestAnimationFrame=()=>0;
+ for(let y=-22;y<23;y++)for(let x=-22;x<28;x++){const i=idx(80+x,84+y);if(Z.o[i])setObj(i,0);Z.g[i]=G.GRASS}const baum=[[9,4],[10,-4],[12,1]];const wald=v=>baum.forEach(([x,y])=>setObj(idx(80+x,84+y),v));
+ const neu=(k,d,zo=1)=>{E.length=0;SH=[];S.fz=0;P.x=80*T+8;P.y=84*T+8;P.hp=100;const e=spawn(k,P.x+d,P.y);e.lo=1;e.wache=1;e.cd=0;if(zo){e.hx=e.x;e.hy=e.y;e.zo=1;e.st='chase'}return e},still=()=>{P.x=80*T+8;P.y=84*T+8;P.kx=P.ky=0;P.inv0=0};
+ // Kampf mit Deckung
+ wald('oak');let e=neu('schuetze',128),sch=0,laden=0,duck=0,off=0,wu=0,weh=0,ziel=0;for(let i=0;i<30*180;i++){const n=SH.length,h=P.hp;update(1/30);still();if(P.hp<h)weh+=h-P.hp;P.hp=100;if(SH.length>n)sch++;if(e.tkW==='laden')laden=1;if(e.tkD){duck++;if(TAKT.frei(e))off++}if(e.wu>0)wu++;if(e.zielT>0)ziel++}
+ t('schießt',sch>24&&sch<96,sch);t('zielt vor jedem Schuss sichtbar',ziel>=sch*8,[ziel,sch]);t('nie der alte Armschwung',wu===0,wu);t('lädt nach',laden);t('dabei in Deckung',duck>30&&off/duck<.3,[duck,off]);t('fair: wer still steht, hält gut eine halbe Minute durch',weh/3<195,Math.round(weh/3));t('bleibt in der Nähe',hyp(e.x-e.hx,e.y-e.hy)<WARN.leine);
+ // Getroffen: er geht in Deckung statt weiter zu schießen
+ e=neu('schuetze',120);for(let i=0;i<20;i++){update(1/30);still()}hurtMob(e,32,0,0);let dk=0;for(let i=0;i<60;i++){update(1/30);still();if(e.tkW)dk++}t('nach einem Treffer sucht er Schutz',dk>15,[dk,e.hp]);
+ // Ruhig: warnt nur, schießt nicht
+ wald(0);e=neu('schuetze',150,0);sch=0;for(let i=0;i<30*4;i++){const n=SH.length;update(1/30);still();if(SH.length>n)sch++}t('ungereizt fällt kein Schuss',sch===0&&e.st==='idle',[sch,e.st]);
+ // Weggelaufen: er verliert die Spur
+ e=neu('schuetze',120);for(let i=0;i<30;i++){update(1/30);still()}for(let i=0;i<30*14;i++){P.x=80*T+8-330;P.y=84*T+8;P.hp=100;update(1/30)}t('verfolgt niemanden ewig',e.st==='idle',[e.st,e.zo]);
+ // Tod zählt, keine Reste
+ e=neu('schuetze',100);for(let i=0;i<40;i++){update(1/30);still()}hurtMob(e,999,0,0);for(let i=0;i<10;i++)update(1/30);t('stirbt sauber',e.hp<=0&&!E.includes(e));
+ // Haltung
+ const pose=(k,q)=>{const e=neu(k,80,0);Object.assign(e,q);const o={e};if(e.wu>0)o.la=o.ra=-2.5;EGO.koerper(e,o,.03);EGO.trage(o);return o},a=pose('schuetze',{st:'idle'}),c=pose('schuetze',{st:'chase',wu:.3}),n=pose('pluend',{st:'chase',wu:.3}),m=pose('pluend',{st:'chase',wu:.02}),r=pose('pluend',{st:'idle'});
+ t('Gewehr auch im Ruhigen, gesenkt',a.wf==='karab'&&a.ziel===4,a.ziel);t('Gewehr vor dem Schuss an der Schulter',c.wf==='karab'&&c.ziel===1&&c.la>-1.6,[c.ra,c.la]);t('Schlag holt mit rechts aus',n.wf==='eaxt'&&n.ra<-2&&n.la>-1&&m.ra>-1,[n.ra,m.ra,n.la]);t('Beil im Ruhigen in der Hand',r.wf==='eaxt'&&r.ra==null);
+ // Rechenzeit: fünf Wachen im Gefecht
+ wald('oak');neu('schuetze',120);for(let k=0;k<4;k++){const q=spawn('schuetze',P.x+110,P.y+(k-2)*24);q.hx=q.x;q.hy=q.y;q.wache=q.zo=q.lo=1;q.st='chase'}const t0=performance.now();for(let i=0;i<300;i++){for(const e of E)mobAI(e,1/30);SH=[]}const ms=(performance.now()-t0)/300;t('Rechenzeit klein',ms<2.5,+ms.toFixed(2));
+ E.length=0;SH=[];return o}).catch(e=>[['Ablauf',false,String(e.stack||e).slice(0,700)]]);for(const r of R)ok(...r);
+if(process.env.OUT)for(const[n,q]of[['wache_ruhig',{st:'idle'}],['wache_ziel',{st:'chase',zielT:.3}],['wache_duck',{st:'chase',tkD:1}],['wache_schlag',{st:'chase',wu:.28}]]){await p.evaluate(([n,q])=>{E.length=0;paused=true;S.t=1.42;for(const k of['schuetze','pluend']){if(q.wu&&k==='schuetze'||q.tkD&&k==='pluend')continue;const e=spawn(k,P.x+46,P.y+(k==='pluend'?9:-9));Object.assign(e,q);e.ri=Math.PI;e.wkT=S.play+9;e.dir=3;e.ph=1}EGO.yaw=0;EGO.nick=-.03;EGO.gel=1;EGO.q=.8;EGO.groesse()},[n,q]);const u=await p.evaluate(()=>{for(let i=0;i<14;i++){EGO.bauZ=0;REN.draw(.05)}return EGO.r.domElement.toDataURL('image/png')});require('fs').writeFileSync(process.env.OUT+n+'.png',Buffer.from(u.split(',')[1],'base64'))}
+console.log(F?'FEHLER '+F:'ALLES OK');await b.close();s.close();process.exit(F?1:0)})()
