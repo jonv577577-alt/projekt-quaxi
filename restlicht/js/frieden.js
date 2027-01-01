@@ -14,7 +14,7 @@ function friedTakt(dt){if(!S||S.in||isNight()||blood()||(friT-=dt)>0)return;friT
 // und verfolgen niemanden weit weg von ihrem Platz.
 const WARN={nah:78,sicht:175,frist:7,leine:250,ruf:['Stehen bleiben!','Hau ab hier!','Das gehört uns!','Keinen Schritt weiter!'],los:['Selbst schuld!','Schnapp ihn dir!','Feuer!'],
   ist:e=>!!(e.wache||e.sold||e.not)&&e.ms==null&&!!e.m.mensch,
-  zorn(e){for(const o of E)if(o.hp>0&&!o.zo&&this.ist(o)&&hyp(o.x-e.x,o.y-e.y)<200){o.zo=1;o.heim=0;o.st='chase';o.sv=0;o.cd=Math.max(o.cd,.9+Math.random()*.6)}MS.sag(e,this.los[Math.random()*this.los.length|0])},
+  /* Nur wer selbst gemeint ist, wehrt sich. Die anderen bleiben auf ihrem Posten */zorn(e){if(!e.zo){e.zo=1;e.heim=0;e.st='chase';e.sv=0;e.cd=Math.max(e.cd,.9+Math.random()*.6)}MS.sag(e,this.los[Math.random()*this.los.length|0])},
   // true: die Wache handelt hier, das normale Angreifen bleibt aus
   takt(e,dt){e.hx??=e.x;e.hy??=e.y;const dx=P.x-e.x,dy=P.y-e.y,d=hyp(dx,dy),h=hyp(e.hx-e.x,e.hy-e.y);
     if(e.zo){if(h>this.leine||dead){e.zo=0;e.heim=1;e.wz=0;e.whp=e.hp;e.st='idle'}else{if(e.st==='idle'&&e.zw){e.zo=0;e.heim=1;e.wz=0;e.whp=e.hp}e.zw=e.st==='chase';return false}}

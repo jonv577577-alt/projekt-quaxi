@@ -77,6 +77,15 @@ gl_FragColor=vec4(c,1.);
 window.RLF={uni(s,m){const U=RL.U;if(!U.P.value){U.P.value=new THREE.Vector3();U.K={value:new THREE.Vector3()}}if(!U.T.value){const t=new THREE.DataTexture(new Uint16Array(1),1,1,1028,THREE.HalfFloatType);t.needsUpdate=true;U.T.value=t}Object.assign(s.uniforms,{rlT:U.T,rlP:U.P,rlK:U.K,rlM:U.M[m.userData&&m.userData.rl||0]})},
  kugel(k){if(!RL.da())return;const K=RL.U.K.value;if(K.z>.5&&hyp(k.center.x-K.x,k.center.z-K.y)<K.z){k.radius+=3;return}k.center.y+=RL.d(k.center.x,k.center.z);k.radius+=Math.min(12,k.radius*.4)}};
 RL.kopf=`uniform sampler2D rlT;uniform vec3 rlP,rlK;uniform float rlM;float rlH(vec2 p){return texture2D(rlT,p*rlP.x).r;}\n`;
+{const K=THREE.ShaderChunk;
+ // Farbstimmung für das ganze Bild: gedecktes Grün, kräftigere Tiefen, kühle Schatten und warmes Licht statt bunter Spielzeugfarben
+ K.tonemapping_fragment+=`
+#ifdef TONE_MAPPING
+{vec3 c=gl_FragColor.rgb;float l=dot(c,vec3(.2126,.7152,.0722)),gr=clamp((c.g-max(c.r*.96,c.b))/(c.g+.004),0.,1.);c=mix(c,vec3(l)*vec3(1.05,1.,.90),clamp(.13+gr*.62,0.,.62));c*=mix(1.,.90,gr);
+vec3 s=sqrt(max(c,0.));s=mix(s,s*s*(3.-2.*s),.26*smoothstep(.015,.16,l));s+=.012*(1.-smoothstep(0.,.05,l))*smoothstep(0.,.004,l);c=s*s;float t=smoothstep(.0,.42,l);c*=mix(vec3(.90,.98,1.10),vec3(1.045,1.,.935),t);gl_FragColor.rgb=c;}
+#endif
+`;
+}
 {const K=THREE.ShaderChunk,orig=`
 #ifdef USE_INSTANCING
  vec3 rlO=(modelMatrix*vec4(instanceMatrix[3].xyz,1.)).xyz;

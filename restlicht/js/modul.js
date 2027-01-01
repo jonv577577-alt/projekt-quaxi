@@ -10,7 +10,7 @@ const MODK={
  m_wand:{n:'Wand',a:'w',v:'w',k:[{holz:6},{holz:16},{stein:18},{metall:12},{hqm:4}]},
  m_tuer:{n:'Türrahmen',a:'w',v:'t',k:[{holz:5},{holz:12},{stein:14},{metall:9},{hqm:3}]},
  m_fens:{n:'Fensterwand',a:'w',v:'f',k:[{holz:5},{holz:12},{stein:14},{metall:9},{hqm:3}]},
- m_halb:{n:'Halbe Wand',a:'w',v:'h',k:[{holz:4},{holz:8},{stein:9},{metall:6},{hqm:2}]},
+ m_halb:{n:'Niedrige Wand',a:'w',v:'h',k:[{holz:4},{holz:8},{stein:9},{metall:6},{hqm:2}]},
  m_deck:{n:'Decke',a:'d',k:[{holz:5},{holz:12},{stein:14},{metall:9},{hqm:3}]},
  m_dach:{n:'Dach',a:'r',k:[{holz:5},{holz:12},{stein:14},{metall:9},{hqm:3}]},
  m_trep:{n:'Treppe',a:'x',k:[{holz:8},{holz:18},{stein:20},{metall:12},{hqm:4}]}};
@@ -72,22 +72,24 @@ const MOD={v:0,im:0,c:new WeakMap(),hp:new Map(),dreh:0,akt:[],zt:0,z:null,
   such(){const m=MODK[build.id],b=this.blick(),f=S.fz||0,z=zone(f);if(S.in||S.wo||!z)return{ok:false,why:'Hier kannst du das nicht bauen'};let r;
     if(m.a==='b')r=this.suchB(b,f,z);else if(m.a==='w')r=this.suchW(b,f,z,m);else if(m.a==='x')r=this.suchX(b,f,z);else r=this.suchD(b,f,z,m.a==='r');
     r.a=m.a;r.id=build.id;if(!r.why&&r.i!=null){const w=this.fremd(r.i);if(w)r.why=w;else if(!can(m.k[0]))r.why='Dir fehlt '+fehltT(m.k[0])}r.ok=!r.why&&r.i!=null;return r},
-  suchB(b,f,z){const W=z.w;if(f)return{f:0,why:'Fundamente gehören auf den Boden. Hier oben brauchst du eine Decke.'};let g=null,m=1e9;
-    for(const k in z.mb||{})for(const d of[4,-4,4*W,-4*W]){const i=+k+d;if(z.mb[i])continue;const[x,y]=this.xy(z,i),l=hyp(x-b.X,y-b.Y);if(l<m&&l<3.4&&hyp(x-b.x,y-b.y)<MODR){m=l;g=i}}
-    let frei=0;if(g==null){const l=Math.max(b.d,2.6),x=Math.floor(b.x+b.c*l),y=Math.floor(b.y+b.s*l);if(x<4||y<4||x>z.w-5||y>z.h-5)return{f:0,why:'Hier ist die Welt zu Ende'};g=y*W+x;frei=1}
+  // Liegt ein Platz im Blickfeld? Ist der angesehene belegt, rückt die Vorschau auf den nächsten freien
+  vorn(b,x,y){const d=hyp(x-b.x,y-b.y);return((x-b.x)*b.c+(y-b.y)*b.s)>d*.45},
+  suchB(b,f,z){const W=z.w;if(f)return{f:0,why:'Fundamente gehören auf den Boden. Hier oben brauchst du eine Decke.'};let g=null,m=1e9,g2=null,m2=1e9;
+    for(const k in z.mb||{})for(const d of[4,-4,4*W,-4*W]){const i=+k+d;if(z.mb[i])continue;const[x,y]=this.xy(z,i),l=hyp(x-b.X,y-b.Y);if(hyp(x-b.x,y-b.y)>=MODR)continue;if(l<m&&l<3.4){m=l;g=i}if(l<m2&&this.vorn(b,x,y)){m2=l;g2=i}}
+    let frei=0;if(g==null){const l=Math.max(b.d,2.6),x=Math.floor(b.x+b.c*l),y=Math.floor(b.y+b.s*l);if(x<4||y<4||x>z.w-5||y>z.h-5)return{f:0,why:'Hier ist die Welt zu Ende'};g=y*W+x;frei=1;if(g2!=null&&this.fl(z,g).some(j=>this.karte(z).b.has(j))){g=g2;frei=0}}
     const r={f:0,i:g},L=this.fl(z,g);
     if(frei&&L.some(j=>this.karte(z).b.has(j)))r.why='Zu nah am nächsten Fundament. Schau auf dessen Kante, dann rastet es ein.';
     else if(L.some(j=>z.g[j]===G.LAVA))r.why='Der Boden ist zu heiß';else if(S.raft&&L.some(j=>deck(j)))r.why='Hier liegt dein Floß';else{const eig=L.some(j=>{const o=O[z.o[j]];return z.g[j]===G.WOOD&&!this.karte(z).b.has(j)||o&&o.st&&!this.karte(z).b.has(j)});r.why=eig?'Hier steht schon etwas':this.sperre(z,L.filter(j=>!this.karte(z).b.has(j)),{boden:1})}return r},
-  suchW(b,f,z,m){const W=z.w;let g=null,mi=1e9,voll=0;for(const k in z.mb||{}){const[cx,cy]=this.xy(z,+k);if(hyp(cx-b.x,cy-b.y)>MODR+1)continue;for(const[dx,dy,q]of this.kante){const i=+k+dx+dy*W,x=cx+dx,y=cy+dy;
+  suchW(b,f,z,m){const W=z.w;let g=null,mi=1e9,g2=null,m2=1e9,voll=0;for(const k in z.mb||{}){const[cx,cy]=this.xy(z,+k);if(hyp(cx-b.x,cy-b.y)>MODR+1)continue;for(const[dx,dy,q]of this.kante){const i=+k+dx+dy*W,x=cx+dx,y=cy+dy;
       // Strecke von (x,y) aus 2 m nach beiden Seiten
       const px=q?0:clamp(b.X-x,-2,2),py=q?clamp(b.Y-y,-2,2):0;let s=hyp(b.X-x-px,b.Y-y-py)+hyp(px,py)*.12;const t=q?(x-b.x)/(b.c||1e-6):(y-b.y)/(b.s||1e-6);if(t>.25&&t<6.5){const u=q?b.y+b.s*t-y:b.x+b.c*t-x;if(Math.abs(u)<=2.05)s=Math.min(s,.12*Math.abs(Math.min(t,b.d+1.5))+.25*Math.max(0,t-b.d-1.2)+Math.abs(u)*.04)}
-      if(s>1.7)continue;if(z.mw&&z.mw[i]){voll=1;s+=1.1;if(s<mi&&g==null)continue;continue}if(s<mi){mi=s;g=[i,q]}}}
-    if(!g)return{f,why:voll?'Hier steht schon eine Wand':Object.keys(z.mb||{}).length?'Schau auf die Kante eines Fundaments oder einer Decke':'Setze zuerst ein Fundament'};
+      const be=z.mw&&z.mw[i];if(!be&&s<m2&&hyp(x-b.x,y-b.y)<MODR&&this.vorn(b,x,y)){m2=s;g2=[i,q]}if(s>1.7)continue;if(be){voll=1;continue}if(s<mi){mi=s;g=[i,q]}}}
+    if(!g&&voll)g=g2;if(!g)return{f,why:voll?'Hier steht schon eine Wand':Object.keys(z.mb||{}).length?'Schau auf die Kante eines Fundaments oder einer Decke':'Setze zuerst ein Fundament'};
     const[i,q]=g,r={f,i,q,v:m.v},M=this.mid(z,i,q),E=this.eck(z,i,q).filter(j=>!this.karte(z).e.has(j));r.why=this.sperre(z,[...M,...E],{f});return r},
   suchD(b,f,z,dach){const W=z.w,n=b.n,auf=n<-.32&&f>0&&!dach,F=auf?f:f+1,l=auf?b.d:n>.05?clamp((EH-EGO.augen)/Math.tan(n),.2,5):4,X=b.x+b.c*l,Y=b.y+b.s*l;if(F>2&&!dach)return{f:F,why:'Höher geht es nicht. Setze hier ein Dach.'};
     const u=dach?z:(S.ups||[])[F-1],un=dach?z:zone(F-1),da=i=>dach?z.mr&&z.mr[i]:u&&u.mb&&u.mb[i],H=this.halt(),L=new Set(),K=(x,k)=>{for(const q in x||{})for(const d of k)L.add(+q+d)};K(un&&un.mb,[0]);K(dach?z.mr:u&&u.mb,[4,-4,4*W,-4*W]);
-    let g=null,mi=1e9,zu=0;for(const i of L){const[x,y]=this.xy(z,i);let s=hyp(x-X,y-Y);if(s>2.9||hyp(x-b.x,y-b.y)>MODR)continue;if(da(i)){if(s<1.4)zu=1;continue}/* Lieber der Platz, der auch hält */if(!this.kante.some(([p,q])=>H[dach?f:F-1]?.w.get(i+p+q*W)))s+=1.3;if(s<mi){mi=s;g=i}}
-    if(g==null)return{f:dach?f:F,why:zu?dach?'Hier liegt schon ein Dach':'Hier liegt schon eine Decke':'Schau nach oben auf einen Raum mit Wänden'};
+    let g=null,mi=1e9,g2=null,m2=1e9,zu=0;for(const i of L){const[x,y]=this.xy(z,i);let s=hyp(x-X,y-Y);if(hyp(x-b.x,y-b.y)>MODR)continue;if(da(i)){if(s<1.4)zu=1;continue}if(s>2.9){if(s<m2&&this.vorn(b,x,y)&&this.kante.some(([p,q])=>H[dach?f:F-1]?.w.get(i+p+q*W))){m2=s;g2=i}continue}/* Lieber der Platz, der auch hält */if(!this.kante.some(([p,q])=>H[dach?f:F-1]?.w.get(i+p+q*W)))s+=1.3;if(s<mi){mi=s;g=i}}
+    if(g==null&&zu)g=g2;if(g==null)return{f:dach?f:F,why:zu?dach?'Hier liegt schon ein Dach':'Hier liegt schon eine Decke':'Schau nach oben auf einen Raum mit Wänden'};
     const r={f:dach?f:F,i:g};let h=0;for(const[x,y]of this.kante)h=Math.max(h,(H[dach?f:F-1]?.w.get(g+x+y*W)||0)*.88);for(const d of[4,-4,4*W,-4*W])h=Math.max(h,((dach?H[f].r:H[F]?.b)?.get(g+d)||0)*.6);r.h=h;
     if(!dach&&z.mx&&un.mx&&un.mx[g])r.why='Hier führt die Treppe hinauf';else if(dach&&un.mx&&un.mx[g])r.why='Hier führt die Treppe hinauf';else if(dach&&this.fl(z,g,1).some(j=>dkBoden(f,j)))r.why='Darüber liegt schon eine Decke';else if(!dach&&un.mr&&un.mr[g])r.why='Reiß hier erst das Dach ab';else if(h<this.MIN)r.why=h?'Zu weit von der nächsten Wand, das hält nicht':'Darunter fehlt eine Wand';return r},
   suchX(b,f,z){let g=null,mi=1e9;for(const k in z.mb||{}){const[x,y]=this.xy(z,+k),s=hyp(x-b.X,y-b.Y);if(s<mi&&s<3.2&&hyp(x-b.x,y-b.y)<MODR){mi=s;g=+k}}if(g==null)return{f,why:Object.keys(z.mb||{}).length?'Schau auf ein Fundament oder eine Decke':'Setze zuerst ein Fundament'};
@@ -108,8 +110,16 @@ const MOD={v:0,im:0,c:new WeakMap(),hp:new Map(),dreh:0,akt:[],zt:0,z:null,
   teil(t){const z=this.zs()[t.f],e=z&&z[{b:'mb',w:'mw',r:'mr',x:'mx'}[t.a]];return e&&e[t.i]},
   art(t){const e=this.teil(t);return t.a==='w'?Object.keys(MODK).find(k=>MODK[k].v===e.k):t.a==='x'?'m_trep':t.a==='r'?'m_dach':t.f?'m_deck':'m_fund'},
   zustand(t){const z=this.zs()[t.f];return t.a==='w'?this.zust(z,t.f,t.i):1},
-  ausbau(t,s){const e=this.teil(t),z=this.zs()[t.f];if(!e||s<=e.s)return 0;const c=MODK[this.art(t)].k[s],vor=e.s;if(!can(c)){SND.fx('no');say('Dafür fehlt '+fehltT(c));return 0}pay(c);e.s=s;this.v++;this.im++;try{if(t.a==='w'){this.hp.delete(t.f+':'+t.i);for(const j of this.mid(z,t.i,e.q))if(j!==t.i||e.k==='w'||e.k==='h'||/^(rahmen|fenster)$/.test(O[z.o[j]].id))delete z.hp[j];this.wandAn(z,t.i)}else if(t.a==='b'){for(const j of this.fl(z,t.i))this.sf(z,j,this.karte(z).b.get(j));if(t.f){const u=zone(t.f-1);if(u.dh)for(const j of this.fl(z,t.i))delete u.dh[j]}}else if(t.a==='r')this.dachAn(z,t.i)}finally{this.im--}
-    this.neu();const B=S.st.built;if(t.a==='w'&&e.k!=='h')B['wall'+s]=(B['wall'+s]||0)+(vor?1:2);S.st.ausb=(S.st.ausb||0)+1;const X=t.i%z.w*T+8,Y=(t.i/z.w|0)*T+6;burst(X,Y,[['','#c9a06e','#9a9890','#9aa7b0','#5b6b78'][s],'#e8e2d2'],16,60);POP.push({x:X,y:Y,z:t.f,t:REN.t,i:t.i});SND.fx(s>2?'metal':s===2?'stone':'build');P.sw=P.sw0=.24;shake=Math.max(shake,1.5);UI.dirty=1;quest();SAVE.now(S);return 1},
+  ausbau(t,s,st){const e=this.teil(t),z=this.zs()[t.f];if(!e||s<=e.s)return 0;const c=MODK[this.art(t)].k[s],vor=e.s;if(!can(c)){if(!st){SND.fx('no');say('Dafür fehlt '+fehltT(c))}return 0}pay(c);e.s=s;this.v++;this.im++;try{if(t.a==='w'){this.hp.delete(t.f+':'+t.i);for(const j of this.mid(z,t.i,e.q))if(j!==t.i||e.k==='w'||e.k==='h'||/^(rahmen|fenster)$/.test(O[z.o[j]].id))delete z.hp[j];this.wandAn(z,t.i)}else if(t.a==='b'){for(const j of this.fl(z,t.i))this.sf(z,j,this.karte(z).b.get(j));if(t.f){const u=zone(t.f-1);if(u.dh)for(const j of this.fl(z,t.i))delete u.dh[j]}}else if(t.a==='r')this.dachAn(z,t.i)}finally{this.im--}
+    this.neu();EGO.neu=1;const B=S.st.built;if(t.a==='w'&&e.k!=='h')B['wall'+s]=(B['wall'+s]||0)+(vor?1:2);S.st.ausb=(S.st.ausb||0)+1;if(st)return 1;const X=t.i%z.w*T+8,Y=(t.i/z.w|0)*T+6;burst(X,Y,[['','#c9a06e','#9a9890','#9aa7b0','#5b6b78'][s],'#e8e2d2'],16,60);POP.push({x:X,y:Y,z:t.f,t:REN.t,i:t.i});SND.fx(s>2?'metal':s===2?'stone':'build');P.sw=P.sw0=.24;shake=Math.max(shake,1.5);UI.dirty=1;quest();SAVE.now(S);return 1},
+  // Alle Teile, die mit diesem ein Haus bilden, über alle Etagen
+  haus(t){const Zs=this.zs(),W=S.over.w,da=new Set(),auf=[],kn=[4,-4,4*W,-4*W],hat=i=>Zs.some(z=>z.mb&&z.mb[i]&&!z.mb[i].n||z.mr&&z.mr[i]&&!z.mr[i].n),zu=i=>{if(!da.has(i)&&hat(i)){da.add(i);auf.push(i)}};
+    if(t.a==='w')for(const[x,y]of this.kante)zu(t.i+x+y*W);else zu(t.i);while(auf.length&&da.size<400){const i=auf.pop();for(const d of kn)zu(i+d)}
+    const L=[];Zs.forEach((z,f)=>{for(const i of da){for(const[k,a]of[['mb','b'],['mr','r'],['mx','x']]){const e=z[k]&&z[k][i];if(e&&!e.n)L.push({f,a,i})}}const g=new Set;for(const i of da)for(const[x,y]of this.kante){const j=i+x+y*W,e=z.mw&&z.mw[j];if(e&&!e.n&&!g.has(j)){g.add(j);L.push({f,a:'w',i:j})}}});return L},
+  // Worauf „Ganzes Haus“ zielt: die Stufe des angesehenen Teils oder eine höher
+  hausZiel(t){const L=this.haus(t),lo=Math.min(...L.map(q=>this.teil(q).s)),e=this.teil(t),s=e.s>lo?e.s:e.s+1;return{s,L:s>4?[]:L.filter(q=>this.teil(q).s<s)}},
+  hausAus(t){const{s,L}=this.hausZiel(t);if(!L.length)return 0;const d=q=>hyp(q.i%S.over.w*T-P.x,(q.i/S.over.w|0)*T-P.y)+q.f*40;L.sort((a,b)=>d(a)-d(b));let n=0;for(const q of L)n+=this.ausbau(q,s,1);
+    if(!n){SND.fx('no');say('Dafür fehlt '+fehltT(MODK[this.art(L[0])].k[s]));return 0}EGO.neu=1;P.sw=P.sw0=.24;shake=Math.max(shake,1.5);SND.fx(s>2?'metal':s===2?'stone':'build');UI.toast(n<L.length?n+' von '+L.length+' Teilen sind jetzt aus '+MODS[s]+'. Für den Rest fehlt Material.':'Das ganze Haus ist jetzt aus '+MODS[s]);UI.dirty=1;quest();SAVE.now(S);return n},
   repK(t){const e=this.teil(t),c=MODK[this.art(t)].k[e.s],q=(1-this.zustand(t))*.6;return Object.fromEntries(Object.entries(c).map(([k,n])=>[k,Math.max(1,Math.ceil(n*q))]))},
   repar(t){const e=this.teil(t),z=this.zs()[t.f],c=this.repK(t);if(!can(c)){SND.fx('no');return say('Zum Reparieren fehlt '+fehltT(c))}pay(c);this.hp.delete(t.f+':'+t.i);for(const j of this.mid(z,t.i,e.q))delete z.hp[j];S.st.fix=(S.st.fix||0)+1;P.sw=P.sw0=.24;SND.fx('build');EGO.neu=1;UI.dirty=1;SAVE.now(S)},
   frisch(t){const e=this.teil(t);return e&&S.play-e.t<600},
@@ -120,12 +130,16 @@ const MOD={v:0,im:0,c:new WeakMap(),hp:new Map(),dreh:0,akt:[],zt:0,z:null,
   rueckGeht(){const l=this.akt[this.akt.length-1];return!!l&&l.g===S.gid&&S.play-l.t<90&&this.teil(l)?.s===0},
   zurueck(){const l=this.akt.pop();if(l.a==='b'&&!l.f&&this.fl(S.over,l.i,1).some(j=>S.over.o[j])){this.akt.push(l);SND.fx('no');return say('Räum zuerst alles vom Fundament')}this.weg(l.f,l.a,l.i,0);for(const k in l.k)addOnly(k,l.k[k]);SND.fx('pick');this.pruefe();UI.dirty=1;SAVE.now(S)},
   // Was sieht der Hammer? Erstes Teil im Blick
-  hamBlick(){if(S.in||S.wo)return null;const b=this.blick(),f=S.fz||0,z=zone(f),t=Math.tan(b.n),C=this.karte(z);if(!z)return null;for(let d=.15;d<5;d+=.06){const h=EGO.augen+t*d,X=Math.floor(b.x+b.c*d),Y=Math.floor(b.y+b.s*d);if(!inZ(X,Y))return null;const i=idx(X,Y);
+  // Wer durch einen Türrahmen oder ein Fenster schaut, meint den Rahmen. this.tuer: eine Tür im Rahmen steht im Blick
+  // Liegt über diesem Feld eine große Decke?
+  deckUeber(i){const u=(S.ups||[])[S.fz||0];return!!(u&&u.mb&&this.karte(u).b.has(i))},
+  hamBlick(){this.tuer=null;let loch=null;const r=this.hamStrahl(q=>loch=loch||q);return loch||r},
+  hamStrahl(merk){if(S.in||S.wo)return null;const b=this.blick(),f=S.fz||0,z=zone(f),t=Math.tan(b.n),C=this.karte(z);if(!z)return null;for(let d=.15;d<6.4;d+=.06){const h=EGO.augen+t*d,X=Math.floor(b.x+b.c*d),Y=Math.floor(b.y+b.s*d);if(!inZ(X,Y))return null;const i=idx(X,Y);
       if(h<=.03){const l=C.b.get(i);return l?{f,a:'b',i:this.nah(z,l,b.x+b.c*d,b.y+b.s*d)}:null}
       if(h>=EH-.06){const u=(S.ups||[])[f],l=u&&this.karte(u).b.get(i),r=C.r.get(i),x=b.x+b.c*d,y=b.y+b.s*d;return l?{f:f+1,a:'b',i:this.nah(u,l,x,y)}:r?{f,a:'r',i:this.nah(z,r,x,y)}:null}
       const o=O[z.o[i]];if(!o)continue;if(C.x.has(i)){const m=C.x.get(i);if(h<=mTrH(z,m,(b.x+b.c*d)*T,(b.y+b.s*d)*T)*EH+.1)return{f,a:'x',i:m};continue}
       const m=C.m.get(i)??this.nah(z,C.e.get(i),b.x+b.c*d,b.y+b.s*d);if(m==null){if(o.st&&h<(o.wall||o.use==='door'?EH:1.15))return null;continue}
-      const w=z.mw[m],quer=w.q?Math.abs(b.x+b.c*d-(m%z.w+.5)):Math.abs(b.y+b.s*d-((m/z.w|0)+.5));if(quer>.2)continue;if(w.k==='h'&&h>1)continue;if(i===m&&w.k==='t'){if(o.id==='rahmen'&&h<2.05)continue;if(o.id!=='rahmen')return null}if(i===m&&w.k==='f'&&o.id==='fenster'&&h>.82&&h<1.78)continue;return{f,a:'w',i:m}}return null},
+      const w=z.mw[m],quer=w.q?Math.abs(b.x+b.c*d-(m%z.w+.5)):Math.abs(b.y+b.s*d-((m/z.w|0)+.5));if(quer>.2)continue;if(w.k==='h'&&h>1)continue;if(i===m&&w.k==='t'){if(o.id==='rahmen'&&h<2.05){if(d>.5)merk({f,a:'w',i:m});continue}if(o.id!=='rahmen'){this.tuer={f,a:'w',i:m};return null}}if(i===m&&w.k==='f'&&o.id==='fenster'&&h>.82&&h<1.78){merk({f,a:'w',i:m});continue}return{f,a:'w',i:m}}return null},
   nah(z,l,x,y){if(!l)return null;let b=null,m=1e9;for(const i of l){const[a,c]=this.xy(z,i),d=hyp(a-x,c-y);if(d<m){m=d;b=i}}return b}};
 const E_=()=>E;
 // ---------- Treppenhaus: links hinauf, oben auf dem Absatz wenden, rechts hinauf ----------
@@ -143,7 +157,7 @@ const mTrM=(z,i)=>{const t=z.ts&&z.ts[i];return t>4?i-((t-5)%3-1)-(((t-5)/3|0)-1
  const d0=dkWeg;dkWeg=function(f,i,art){if(MOD.im)return d0(f,i,art);const z=zone(f),u=dkOben(f),l=art==='dachs'?z.mr&&MOD.karte(z).r.get(i):u&&u.mb&&MOD.karte(u).b.get(i);if(!l||!l.length)return d0(f,i,art);for(const k of l.slice())MOD.weg(art==='dachs'?f:f+1,art==='dachs'?'r':'b',k,1);MOD.pruefe();return true};
  // Rahmen und Fenster halten so viel aus wie ihre Stufe
  const z0=SPG.zahl;SPG.zahl=function(k,o,z,i){const w=z&&z.mw&&z.mw[MOD.karte(z).m.get(i)];return w&&/^(rahmen|fenster|halb[ws])$/.test(o.id)?(w.s?RAID['wand'+w.s]:RAID.gerw)[RAIDN[k]]:z0.call(this,k,o,z,i)};
- const g0=ghost;ghost=function(){if(MOD.an()){const g=MOD.ziel(),W=S.over.w;return{x:g.i!=null?g.i%W:tx(P.x),y:g.i!=null?g.i/W|0:tx(P.y),i:g.i??0,ok:g.ok,why:g.why||'',t:'Bauen',mod:g}}if(build&&build.id==='x'){const t=MOD.hz=MOD.hamBlick();if(t)return{x:t.i%S.over.w,y:t.i/S.over.w|0,i:t.i,ok:true,t:'Abreißen',teil:t}}return g0.apply(this,arguments)};
+ const g0=ghost;ghost=function(){if(MOD.an()){const g=MOD.ziel(),W=S.over.w;return{x:g.i!=null?g.i%W:tx(P.x),y:g.i!=null?g.i/W|0:tx(P.y),i:g.i??0,ok:g.ok,why:g.why||'',t:'Bauen',mod:g}}if(build&&build.id==='x'){const t=MOD.hz=MOD.hamBlick();if(t)return{x:t.i%S.over.w,y:t.i/S.over.w|0,i:t.i,ok:true,t:'Abreißen',teil:t};/* Zu weit weg: nie einen schmalen Streifen aus einer großen Wand greifen */const r=g0.apply(this,arguments);if(r&&r.ok&&!S.in&&!S.wo&&!MOD.tuer){const C=MOD.karte(zone(S.fz||0));if(C&&(C.m.has(r.i)&&/^(gerw|wall\d|halb[ws]|rahmen|fenster)$/.test(O[Z.o[r.i]]?.id)||C.e.has(r.i)&&O[Z.o[r.i]]?.wall||r.dk&&!Z.o[r.i]&&(C.r.has(r.i)||MOD.deckUeber(r.i)))){r.ok=false;r.why='Geh näher heran'}}return r}return g0.apply(this,arguments)};
  const b0=doBuild;doBuild=function(){if(MOD.an())return MOD.setz();if(build&&build.id==='x'){const t=MOD.hamBlick();if(t)return MOD.abriss(t)}return b0.apply(this,arguments)};
  const h0=hamFeld;hamFeld=function(){return MOD.hamBlick()?null:h0.apply(this,arguments)};const j0=hamZiel;hamZiel=function(){return MOD.hamBlick()?null:j0.apply(this,arguments)};
  let pt=0;const u0=update;update=function(dt){u0(dt);if((pt-=dt)<=0){pt=.7;if(!dead)MOD.pflege()}};

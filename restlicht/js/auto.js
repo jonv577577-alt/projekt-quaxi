@@ -31,9 +31,9 @@ function fahren(dt,mx,my){const w=S.auto,ml=Math.min(1,hyp(mx,my)),stra=[G.ROAD,
   if(w.hp<=0&&!w.tot){w.tot=1;w.v=0;UI.big('Der Wagen streikt','Repariere ihn mit Schrott');aussteigen()}if(w.hp>0)w.tot=0;
   P.x=w.x;P.y=w.y;P.ang=w.a;P.mov=false;P.roll=0;S.st.km=(S.st.km||0)+weg/T;const c=Math.cos(w.a),s=Math.sin(w.a);P.dir=Math.abs(c)>.7?(c>0?2:3):s>0?0:1;
   if(w.v>40&&!stra&&Math.random()<dt*w.v*.22)part(w.x-c*13+Math.random()*8-4,w.y-s*13,'#a89a7c',16,.7);if(ml>.12&&!leer&&Math.random()<dt*14)FX.push({x:w.x-c*15,y:w.y-s*15,vx:-c*14,vy:-s*14-8,c:'#6a6a70',l:.6,z:2,sm:1});
-  if((autL-=dt)<=0){autL=1;if(ml>.12)for(const e of E)if(e.st==='idle'&&!e.m.prey&&hyp(e.x-w.x,e.y-w.y)<150)e.st='chase'}}
+  if((autL-=dt)<=0){autL=1;if(ml>.12)for(const e of E)if(e.st==='idle'&&!e.m.prey&&!e.m.mensch&&hyp(e.x-w.x,e.y-w.y)<150)e.st='chase'}}
 let autL=0,motT=0;
-function hupen(){SND.tone(330,.35,{v:.16,t:'square'});SND.tone(415,.35,{v:.12,t:'square'});for(const e of E)if(!e.m.prey&&hyp(e.x-P.x,e.y-P.y)<260)e.st='chase'}
+function hupen(){SND.tone(330,.35,{v:.16,t:'square'});SND.tone(415,.35,{v:.12,t:'square'});for(const e of E)if(!e.m.prey&&!e.m.mensch&&hyp(e.x-P.x,e.y-P.y)<260)e.st='chase'}
 function autoTakt(dt){const w=S.auto;if(!w||S.wo||S.in)return;if(!w.f){if(autoBlock(P.x,P.y,3)&&!S.fz&&!sail()){const dx=P.x-w.x,dy=P.y-w.y,l=hyp(dx,dy)||1;move(P,dx/l*60*dt,dy/l*60*dt,4)}}
   else if((motT-=dt)<=0){motT=.09;SND.motor(w.t>0&&w.hp>0?46+w.v*.42:0,.03+w.v*.00022)}
   if(w.hp<30&&Math.random()<dt*(w.hp<=0?9:4))FX.push({x:w.x+Math.cos(w.a)*10,y:w.y+Math.sin(w.a)*8-8,vx:Math.random()*10-3,vy:-24,c:['#3a383e','#77737a'][Math.random()*2|0],l:1.1,z:3,sm:1})}

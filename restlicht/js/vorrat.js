@@ -4,6 +4,7 @@ const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker
   leute:['schlurf','renner','zarbeiter','pluend','schuetze'],bek:new WeakSet(),bild:new WeakSet(),stoffe:[],bilder:[],n:0,
   // Neue Stoffe merken: ihr Programm und ihr Bild kommen einzeln dran, nicht beim ersten Anblick
   merk(m){for(const s of[].concat(m.material)){if(!s||this.bek.has(s))continue;this.bek.add(s);this.stoffe.push(m);const t=s.map;if(t&&!this.bild.has(t)){this.bild.add(t);if(t.image)this.bilder.push(t)}}},
+  tex(t){if(t&&t.isTexture&&t.image&&!this.bild.has(t)){this.bild.add(t);this.bilder.push(t)}},
   ding(id,v,fern){const z=EGO.bauZ;EGO.bauZ=0;let t=null;try{t=EGO.teile(id,v,fern)}finally{EGO.bauZ=z}
     if(t)t.forEach((q,k)=>{if(q&&q.g&&q.s)this.merk(EGO.topf('o:'+id+v+(fern?fern>1?'g':'f':'')+k,q.g,q.s,{st:1,sch:q.sch,max:24}).m)})},
   mensch(k,n){if(!LEUTE3.da||RIESEN[k])return false;const kk=k+aussehen(k,n).K;if(EGO.l3.has(kk))return false;const q=EGO.mensch3(k,n);q.p.n--;q.p.t=REN.t;q.m.visible=false;this.merk(q.m);return true},
@@ -19,7 +20,7 @@ const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker
   // Häufige Beute: liegt sonst erst als Modell bereit, wenn ein Gegner sie fallen lässt
   beute:'verband kugel schrott teile stoff metall leder pulver medkit fleisch holz stein dose wasser granate pistole gold fell'.split(' '),
   // Grafikprogramme, die sonst erst mitten im Kampf oder beim ersten Bau entstehen: Wände, Dielen, Dächer, Waffen in fremder Hand, Bosse, Funken, Blut, Splitter, Risse
-  probe:['schatten','beton','bau','wand','diele','dach','waffe','glanz','boss','hell','funk','blut','splitter','riss','glas','feuer','heli'],
+  probe:['schatten','beton','bau','wand','diele','dach','waffe','glanz','boss','hell','funk','blut','splitter','riss','glas','feuer','heli','kleid','inhand','feuerhand'],
   pr(w){const K=()=>new Netz().box(-.01,-90,-.01,.01,-89.9,.01).fertig(),bild=()=>texAus(cv(4,4)),I3=(g,s,o={})=>this.merk(EGO.topf('vp:'+w+(o.n||''),g,s,{sch:0,max:1,...o}).m),flach=(add)=>new THREE.MeshBasicMaterial({map:bild(),transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:1,vertexColors:false,opacity:1,fog:!add});
     if(w==='wand')for(const id of['wall1','fwand']){const q=wandTeil(id,'o');this.merk(EGO.topf('w:'+id+'o',q.g,q.s,{st:1,max:64}).m)}
     // Baumodus: Vorschau in Blau und Rot, Bauplan und Hammer in der Hand. Sonst ruckt es beim ersten Öffnen
@@ -54,6 +55,11 @@ const VORRAT={frueh:'jeep car.1 car.0 krankenw wache haendler lagerf fire bunker
     // Hubschrauber: nah und fern, mit Bildschirm. Der erste, den man sieht, nimmt dieses fertige Stück
     else if(w==='heli'){if(typeof SCHRB!=='object'||SCHRB.vor||(EGO.heliS||[]).length)return;const f=SCHRB.neu(null);if(!f){if(!SCHRB.fehlt()&&(this.hn=(this.hn||0)+1)<40)setTimeout(()=>this.probe.push('heli'),1500);return}SCHRB.vor=f;const l=[];f.g.traverse(m=>{if(m.isMesh)l.push(m)});
       for(const m of l){this.merk(m);if(m.material.isMeshPhongMaterial){const q=new THREE.Mesh(m.geometry,SCHRB.fern(m.material));q.receiveShadow=m.receiveShadow;q.castShadow=m.castShadow;this.merk(q)}}}
+    // Kleidung der Menschen und die ersten Werkzeuge: Ihre großen Bilder luden sonst beim ersten Anblick und hielten das Spiel eine Zehntelsekunde an
+    else if(w==='kleid'){for(const k in LEUTE3.sets)this.tex(LEUTE3.sets[k].t);for(const k of['pluend','schuetze'])this.mensch(k,0)}
+    else if(w==='inhand'){/* einzeln in der eigenen Hand, als Schar mit Farbe in fremden Händen; erst wenn die Bilder da sind */let fehlt=false;const Q=['axt','hacke','brocken','karab','pistole','bogen','beil','speer','fackel'].filter(k=>I[k]).map(k=>[k,geraet(k)]).filter(q=>q[1]);for(const[,q]of Q)for(const s of[].concat(q.s))if(s.map&&!s.map.image)fehlt=true;if(fehlt&&(this.ihn=(this.ihn||0)+1)<30){setTimeout(()=>this.probe.push('inhand'),900);return}
+      const art=new Set();for(const[k,q]of Q){const st=[].concat(q.s);for(const s of st)this.tex(s.map);const K1=st.map(s=>s.customProgramCacheKey()+s.type+!!s.map).join();if(art.has(K1))continue;art.add(K1);for(const rs of[true,false]){const m=new THREE.Mesh(q.g,q.s);m.receiveShadow=rs;this.stoffe.push(m)}const n=new THREE.InstancedMesh(q.g,q.s,1);n.setColorAt(0,WEISS3());n.castShadow=n.receiveShadow=true;this.stoffe.push(n)}}
+    else if(w==='feuerhand')for(const o of[{},{transparent:true}])for(const rs of[true,false]){const s=new THREE.MeshBasicMaterial({vertexColors:true,...o}),n=new THREE.InstancedMesh(K(),s,1);n.setColorAt(0,WEISS3());n.receiveShadow=rs;this.stoffe.push(n)}
     else if(w==='hell')I3(K(),new THREE.MeshBasicMaterial({vertexColors:true}));
     else if(w==='funk')I3(new THREE.PlaneGeometry(.01,.01),flach(1));
     else if(w==='blut')I3(new THREE.PlaneGeometry(.01,.01),flach(0));

@@ -32,8 +32,9 @@ s1*=smoothstep(-.35,.1,u+at*.2);
 float ph=fract(u*.42+t*.105+a.b*.55),s2=smoothstep(.12,.0,abs(ph-.5)-.015)*smoothstep(2.9,.5,u)*smoothstep(.0,.35,u)*smoothstep(.47,.66,mu)*mix(.35,1.,smoothstep(.4,.6,fs));
 float s3=smoothstep(.72,.9,a.b*.55+b.b*.5)*smoothstep(.5,.75,c2.b)*(.12+r*.4);
 float sc=clamp(s1*.85*mix(.1,1.,of)+s2*.6*of+s3*of,0.,1.)*(1.-smoothstep(16.,34.,d));c=mix(c,vec3(.78,.84,.84)*(l*.9+.08),sc);al=max(al,sc*.92);al*=smoothstep(-.62,-.18,u);
-float fo=smoothstep(f0,f1,d);gl_FragColor=vec4(mix(c,h,fo),mix(al,1.,fo));
+float fo=smoothstep(f0,f1,d);gl_FragColor=vec4(c,mix(al,1.,fo));
 #include <tonemapping_fragment>
+gl_FragColor.rgb=mix(gl_FragColor.rgb,h,fo);
 #include <colorspace_fragment>
 }`;m.needsUpdate=true};
  const l0=EGO.licht;EGO.licht=function(){l0.call(this);if(Z.lvl||!this.was.uniforms.uf)return;const u=this.was.uniforms,w=Math.min(UFN,Z.w),h=Math.min(UFN,Z.h),px=P.x/T,py=P.y/T,o=u.go.value,fern=(w<Z.w||h<Z.h)&&Math.max(Math.abs(px-clamp(o.x+w/2,w/2,Z.w-w/2)),Math.abs(py-clamp(o.y+h/2,h/2,Z.h-h/2)))>90&&(clamp(px-w/2|0,0,Z.w-w)!==o.x||clamp(py-h/2|0,0,Z.h-h)!==o.y);if(this.ufZ===Z&&!this.ufN&&!fern)return;this.ufZ=Z;this.ufN=0;const X0=clamp(px-w/2|0,0,Z.w-w),Y0=clamp(py-h/2|0,0,Z.h-h);u.uf.value?.dispose();const t=new THREE.DataTexture(uferKarte(Z,X0,Y0,w,h),w,h);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;u.uf.value=t;u.gr.value.set(w,h);o.set(X0,Y0)};

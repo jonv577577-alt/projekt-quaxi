@@ -11,7 +11,9 @@ const MSP=[,['WWWWW','WKCbW','W...W','WWdWW','WO..W','WWDWW'],['WWWWW','WKCbW','
 const msPlan=m=>m.st<4?MSP[m.st]:FBP[m.id%3],MSI={W:[,'wall1','wall2','wall2','wall3','wall4'],D:[,'door','btuer','btuer','stuer','stuer'],d:[,'door','door','btuer','btuer','stuer']};
 const KISTL={crate:1,home:1,mil:1};
 const MS={T:0,R:0,bot:0,e:new Map,set:null,sn:-1,zeit:0,
-  da(){return !!(S&&S.ms&&!S.in&&!S.wo&&!S.tp&&!S.gast)},
+  // Wer lieber allein oder nur mit Freunden spielt, schickt die anderen Überlebenden weg. Ihre Häuser bleiben verlassen stehen
+  schalten(aus){if(!S||!S.ms)return;S.msA=aus?1:0;if(aus){for(const e of E)if(e.ms!=null&&!e.gh)e.gone=1;this.e.clear();S.raz=null;this.T=0}UI.toast(aus?'Die anderen Überlebenden sind weg. Ihre Häuser stehen noch.':'Andere Überlebende leben wieder auf der Insel');UI.dirty=1;SAVE.now(S)},
+  da(){return !!(S&&S.ms&&!S.msA&&!S.in&&!S.wo&&!S.tp&&!S.gast)},
   kopf(m){return S.ms.l.find(q=>q.id===m.k)||m},
   bande(m){return S.ms.l.filter(q=>q.k===m.k)},
   neu(){const z=S.over;if(!z||!z.kf||S.ms)return;const r=RNG((S.seed^0x51f7)>>>0),b=basis(),X0=b?b.x:tx(S.wo?S.over.sx:P.x),Y0=b?b.y:tx(S.wo?S.over.sy:P.y),l=[];let id=0;
@@ -55,7 +57,7 @@ const MS={T:0,R:0,bot:0,e:new Map,set:null,sn:-1,zeit:0,
   // ---------- Körper ----------
   ort(m){const k=this.kopf(m),f=frac(),nacht=f<.24||f>.8;if(nacht||m.st&&k.b&&k.b.q.length)return[k.x+(m.id-k.id)*1.5-1,k.y+7+(m.id%2)];const n=Math.floor(S.t*8+m.id*.37),a=hash(n,m.id,3)*TAU,q=9+hash(m.id,n,5)*24;return[k.x+Math.cos(a)*q,k.y+Math.sin(a)*q]},
   koerper(m,x,y){const e=spawn('ms'+m.a,x,y);e.ms=m.id;e.sp=1;e.np=1;e.name=m.n;e.hp=e.max=90+m.st*22;e.dmg=10+m.st*2;e.hw=MSW[m.st]||'brocken';e.ri=Math.random()*TAU;e.sw=0;e.lad=[];unstick(e,5);this.e.set(m.id,e);return e},
-  hand(e){return e.st==='chase'||e.raz||e.jagd?e.hw:e.tut==='bau'?'hammer':e.wz||(e.lad.length?null:e.hw)},
+  hand(e){return e.st==='chase'||e.raz||e.jagd?e.hw:e.tut==='bau'?'axt':e.wz||(e.lad.length?null:e.hw)},
   spuk(){for(const[id,e]of this.e){if(e.hp<=0||e.gone||!E.includes(e)){this.e.delete(id);continue}if(!e.raz&&(hyp(e.x-P.x,e.y-P.y)>1050||S.fz>1)){for(const q of e.lad)this.geb(S.ms.l[id],q.i,q.q);e.gone=1;this.e.delete(id)}}
     if(S.fz||this.e.size>=MSG)return;for(const m of S.ms.l){if(this.e.has(m.id)||m.to>S.t)continue;const[x,y]=this.ort(m),d=hyp(x*T-P.x,y*T-P.y);if(d<400||d>980)continue;/* Ist genau dort eine Tür oder Wand, dann ein freier Platz ringsum */for(let t=0;t<14;t++){const w=t*2.4,r=t?4+t*.8:0,u=Math.round(x+Math.cos(w)*r),v=Math.round(y+Math.sin(w)*r),X=u*T+8,Y=v*T+8;if(!this.boden(u,v)||boxHit(X,Y,5)||hyp(X-P.x,Y-P.y)<340)continue;this.koerper(m,X,Y);return}}
     // Wer in der Gegend unterwegs ist, kommt auch mal vorbei

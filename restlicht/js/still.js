@@ -21,14 +21,13 @@ EVG.pause=420;horde=function(){WE().hD=dayNo()};
 {const s0=BEG.streit;BEG.streit=function(...a){if(S.t<4)return null;const r=s0.apply(this,a);this.k=1100+Math.random()*700;return r};
  const t0=FERNK.ueberfall;FERNK.ueberfall=function(...a){const r=t0.apply(this,a);this.t=1300+Math.random()*900;return r}}
 // ---------- Wachen: jeder kämpft für sich ----------
-{const ruf=WARN.los;WARN.zorn=function(e){const los1=o=>{o.zo=1;o.heim=0;o.st='chase';o.sv=0;o.cd=Math.max(o.cd,.9+Math.random()*.6)};const allein=!STL.kampf(e);los1(e);
-   if(allein){const h=STL.helfer(e,o=>this.ist(o)&&!o.zo);if(h)los1(h)}MS.sag(e,ruf[Math.random()*ruf.length|0])};
+{const ruf=WARN.los;WARN.zorn=function(e){const los1=o=>{o.zo=1;o.heim=0;o.st='chase';o.sv=0;o.cd=Math.max(o.cd,.9+Math.random()*.6)};los1(e);/* niemand eilt zu Hilfe */MS.sag(e,ruf[Math.random()*ruf.length|0])};
  // Sind schon zwei im Gefecht, bleibt der Rest auf seinem Posten, solange ihn niemand trifft
  const z0=WARN.zorn;WARN.zorn=function(e){if(!e.zo&&!e.tr&&e.hp>=e.max&&STL.kampf(e)>=2){e.wz=0;return}e.tr=0;z0.call(this,e)};
  const t0=WARN.takt;WARN.takt=function(e,dt){if(e.hp<(e.whp??e.max))e.tr=1;const r=t0.call(this,e,dt);if(!r&&!e.zo&&!(Math.abs(e.kx)+Math.abs(e.ky)>3)){e.st='idle';return true}return r}}
 // ---------- Überlebende: nur der Angegriffene, bei einem Raid die Leute aus dieser Basis ----------
 MS.wut=function(m,n=1,ruf){const e0=this.e.get(m.id),raid=!!ruf||n>=2;for(const q of this.bande(m)){const e=this.e.get(q.id),da=e&&e.hp>0,ich=q===m;
-    const mit=ich||raid&&da&&hyp(e.x-P.x,e.y-P.y)<330||da&&e0&&e0!==e&&hyp(e.x-e0.x,e.y-e0.y)<90&&los(e.x,e.y-4,e0.x,e0.y-4);
+    const mit=ich||raid&&da&&hyp(e.x-P.x,e.y-P.y)<330;
     if(mit||raid){q.gr=Math.min(9,q.gr+n);q.ve=Math.max(0,q.ve-3)}if(mit&&da)this.boese(e)}
   if(ruf&&!(this.rT>S.play)){this.rT=S.play+8;UI.toast(ruf)}};
 // ---------- Lärm lockt Tiere und Infizierte, aber keine Menschentraube ----------

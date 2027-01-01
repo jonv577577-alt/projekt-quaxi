@@ -131,7 +131,7 @@ function act(){if(P.cd>0||P.roll>0)return;BEW=null;if(faehrt()&&weapon().k!=='gu
     for(const e of E){if(e.hp<=0||e.z!==S.fz)continue;const dx=e.x-P.x,dy=e.y-P.y,d=hyp(dx,dy)-e.m.r;if(d>mw.rg+8)continue;let q=Math.abs(((Math.atan2(dy,dx)-a+Math.PI*3)%TAU)-Math.PI);if(q>(mw.stab?.5:1.15)*C.br&&d>8)continue;if(mw.leech&&!e.m.prey)P.hp=Math.min(100,P.hp+mw.leech),UI.bars=1;nahTreffer(e,mw.dmg*ueberK(e)*adrK()*mahlS()*(1+.08*fae('kraft'))*talNah(),Math.cos(a)*(mw.kb||80),Math.sin(a)*(mw.kb||80),mw.burn,C)}return}
   if(w.k==='gun'&&NLAD&&nearestMob(w.rg,1))return;
   KOM.n=0;const i=harvestTarget();
-  if(i>=0){const o=O[Z.o[i]],X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+8,t=o.tl&&!o.pk&&handTool(o.tl);face(X-P.x,Y-P.y);P.cd=o.pk?.22:t?t.cd:.46;P.sw=P.sw0=.2;P.shot=0;P.held=t?t.id:handDa();bewHack(o,t,X,Y);hiebAb(i,o,t?t.pw*(1+.5*mahl('abbau')):1,X,Y);return}
+  if(i>=0){const o=O[Z.o[i]],X=(i%Z.w)*T+8,Y=(i/Z.w|0)*T+8,t=o.tl&&!o.pk&&handTool(o.tl);face(X-P.x,Y-P.y);P.cd=o.pk?.22:t?FARM.takt(t):.46;P.sw=P.sw0=.2;P.shot=0;P.held=t?t.id:handDa();bewHack(o,t,X,Y);hiebAb(i,o,t?t.pw*(1+.5*mahl('abbau')):1,X,Y);return}
   P.cd=mw.cd;P.sw=P.sw0=.2;P.shot=0;P.held=mw.id||handDa();SND.fx('swing')}
 const WOB={};
 let hiebAb=(...a)=>hitObj(...a);
@@ -373,6 +373,8 @@ function mobKI(e,dt){if(e.hp<=0)return;if(e.k==='hai')return haiAI(e,dt);if(e.k=
         if(see&&d<60&&!(f&&f.st>=0)){vx=dx/d;vy=dy/d}}
     }else{sp*=.45;wander(e,dt);vx=e.wx;vy=e.wy}}
   for(const o of E)if(o!==e&&!o.m.prey){const a=e.x-o.x,b=e.y-o.y,q=a*a+b*b;if(q<110&&q>0){const l=Math.sqrt(q);vx+=a/l*.7;vy+=b/l*.7}}
+  // Niemand wechselt die Richtung von einem Bild aufs andere: Tempo und Richtung ziehen in gut einer Zehntelsekunde nach
+  {const q=1-Math.exp(-dt*11);e.gx=(e.gx||0)+(vx-(e.gx||0))*q;e.gy=(e.gy||0)+(vy-(e.gy||0))*q;if(!vx&&!vy&&hyp(e.gx,e.gy)<.06)e.gx=e.gy=0;vx=e.gx;vy=e.gy}
   if(vx||vy){const l=Math.max(1,hyp(vx,vy));move(e,vx/l*sp*dt,vy/l*sp*dt,m.r>5?5:m.r>4?4:3,m.mensch?2:1);e.an+=dt*sp*.12;e.dir=m.beast||e.k==='hirsch'?(Math.abs(vx)<.15?(e.dir===3?3:2):vx>0?2:3):Math.abs(vx)>Math.abs(vy)*.8?(vx>0?2:3):vy>0?0:1;e.mv=1}else e.mv=0;falle(e)}
 function falle(e){const o=objAt(tx(e.x),tx(e.y));if(o&&o.id==='mine'&&!e.m.prey)mine(e);if(o&&o.id==='spike'&&!(e.spk>S.play)){e.spk=S.play+.7;const i=idx(tx(e.x),tx(e.y));hurtMob(e,14,0,0);const h=(Z.hp[i]??o.hp)-6;if(h<=0){delete Z.hp[i];setObj(i,0)}else Z.hp[i]=h}}
 function wander(e,dt){if(e.hz){const w=Math.sin(S.play*.7+e.an*2)*.5;e.wx=e.hz[0]-e.hz[1]*w;e.wy=e.hz[1]+e.hz[0]*w;return}e.wt-=dt;if(e.wt<=0){e.wt=1+Math.random()*2.5;if(Math.random()<.5){e.wx=e.wy=0}else{const a=e.lo&&isNight()&&!S.in&&Math.random()<.5?Math.atan2(P.y-e.y,P.x-e.x)+Math.random()*1.6-.8:Math.random()*TAU;e.wx=Math.cos(a);e.wy=Math.sin(a)}}e.wx=e.wx||0;e.wy=e.wy||0}

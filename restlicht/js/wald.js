@@ -10,7 +10,7 @@ float gr=a.z*smoothstep(126.,160.,d)*(1.-smoothstep(E*.82,E,d))*(1.-smoothstep(f
 vec2 r=normalize(cameraPosition.xz-c.xz+vec2(.0001));vec3 p=vec3(c.x,rlH(c.xz)-rlP.z-.15,c.z)+vec3(r.y*a.x*sign(a.w),a.y,-r.x*a.x*sign(a.w))*gr;
 vu=b.xy+vec2(.5+a.x,a.y)*.25*.985+.0018;vt=b.z;vh=a.y;vec4 w=viewMatrix*vec4(p,1.);vf=-w.z;gl_Position=projectionMatrix*w;if(gr<.05)gl_Position=vec4(2.,2.,2.,1.);}`,
   fragmentShader:`uniform sampler2D m;uniform vec3 lh,lb,ls,hc;uniform float f0,f1;varying vec2 vu;varying float vt,vf,vh;
-void main(){vec4 t=texture2D(m,vu);if(t.a<mix(.3,.2,smoothstep(150.,500.,vf)))discard;vec3 c=t.rgb/max(t.a,.3)*vt;{float rb=smoothstep(1.12,1.4,c.r/max(c.g,.004));c*=mix(vec3(1.),vec3(.42,.46,.6),rb);}c*=mix(lb,lh,.3+.6*vh)+ls*(.2+.28*vh);gl_FragColor=vec4(c,1.);
+void main(){vec4 t=texture2D(m,vu);if(t.a<mix(.3,.2,smoothstep(150.,500.,vf)))discard;vec3 c=t.rgb/max(t.a,.3)*vt;{float rb=smoothstep(1.12,1.4,c.r/max(c.g,.004));c*=mix(vec3(1.),vec3(.42,.46,.6),rb);}c*=mix(lb,lh,.3+.6*vh)+ls*(.2+.28*vh);c*=vec3(.72,.80,.86);gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
 gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(hc,vec3(.25,.33,.36)*(.25+length(hc)*.5),.38),smoothstep(f0,f1,vf));
 #include <colorspace_fragment>
@@ -43,8 +43,8 @@ const BMB={ton:{oak:[.44,.47,.4],pine:[.62,.64,.62],eistanne:[.7,.7,.7]},K:[],
 #include <alphatest_fragment>`).replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(viewMatrix[1].xyz);').replace('#include <lights_fragment_begin>',THREE.ShaderChunk.lights_fragment_begin.replace(/#if defined\( USE_SHADOWMAP \)/g,'#if 0'))};m.customProgramCacheKey=()=>'mb1';return M3[k]=m},
  form(M){const N=new Netz(),s=M.s,a=M.u+.0018,b=M.v+.0018,w=.25*.985;for(let k=0;k<2;k++){const c=k?0:s/2,q=k?s/2:0;N.quad([-c,-.02*s,-q],[c,-.02*s,q],[c,.98*s,q],[-c,.98*s,-q],[0,1,0],[a,b,a+w,b,a+w,b+w,a,b+w],[GRAU3(.82),GRAU3(.82),GRAU3(1.12),GRAU3(1.12)])}return N.fertig()},
  raus(){for(const[k,b]of EGO.bat)if(/^o:(oak|pine|eistanne)\df/.test(k)){EGO.sz.remove(b.m);b.m.dispose();EGO.bat.delete(k)}for(const k of this.K)delete M3[k];for(const k of Object.keys(M3))if(k.startsWith('mbst')){M3[k].dispose();delete M3[k]}this.K=[]},
- an(){this.raus();for(const id of['oak','pine','eistanne'])for(const v of[0,1,2]){const f=WSI.feld(id,v),M=WSI.M&&WSI.M[f];if(!M)continue;const k=id+v+'f';M3[k]=[{g:this.form(M),s:this.stoff(id)}];this.K.push(k)}EGO.frisch()}};
+ an(){this.raus();for(const id of['oak','pine','eistanne'])for(const v of[0,1,2]){const f=WSI.feld(id,v),M=WSI.M&&WSI.M[f];if(!M)continue;const k=id+v+'f';M3[k]=[{g:this.form(M),s:this.stoff(id)}];this.K.push(k)}EGO.neu=1}};
 {const r0=WSI.reif;WSI.reif=function(){const vor=this.A;r0.call(this);if(this.A&&this.A!==vor)BMB.an()};
-const v0=WSI.verloren;WSI.verloren=function(){const da=BMB.K.length;v0.call(this);if(da){BMB.raus();EGO.frisch()}}}
+const v0=WSI.verloren;WSI.verloren=function(){const da=BMB.K.length;v0.call(this);if(da){BMB.raus();EGO.neu=1}}}
 // Die Landschaft bis zum Horizont wird schon im Ladebild übersetzt, nicht erst beim ersten Umsehen
 {const p0=VORRAT.pr;VORRAT.pr=function(w){if(w!=='relief')return p0.call(this,w);if(!RL.fm){RL.fernBau();if(!RL.fm)return;RL.fm.visible=false}this.merk(RL.fm)};VORRAT.probe.push('relief')}

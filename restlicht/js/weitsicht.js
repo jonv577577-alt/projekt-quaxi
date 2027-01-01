@@ -21,8 +21,9 @@ const WSI={an:true,auf:0,W:150,soll(){/* wie viele Kacheln im Umkreis fehlen noc
   vertexShader:RL.kopf+`attribute vec4 a;attribute vec3 b;uniform vec3 fP;varying vec2 vu;varying vec3 vt;varying float vf,vh;
 void main(){vec3 c=position;float d=distance(c.xz,fP.xy);vec2 r=normalize(cameraPosition.xz-c.xz+vec2(.0001));float gr=a.z*(1.-smoothstep(128.,168.,d));vec3 p=c+vec3(r.y,0.,-r.x)*a.x*gr*a.w+vec3(0.,a.y*gr,0.);if(rlP.y>.5)p.y+=rlH(c.xz)-rlP.z;if(d<fP.z)p.y=-600.;vu=b.xy+vec2(.5+a.x,a.y)*.25*.985+.0018;vt=vec3(b.z);vh=a.y;vec4 w=viewMatrix*vec4(p,1.);vf=-w.z;gl_Position=projectionMatrix*w;}`,
   fragmentShader:`uniform sampler2D m;uniform vec3 lh,lb,ls,lr,fc;uniform float f0,f1;varying vec2 vu;varying vec3 vt;varying float vf,vh;
-void main(){vec4 t=texture2D(m,vu);float fo=smoothstep(f0,f1,vf);/* ganz im Nebel löst sich das Laub auf, statt grau vor dem Himmel zu stehen */if(t.a<mix(.3,1.01,smoothstep(.9,1.,fo)))discard;vec3 c=t.rgb/max(t.a,.3)*vt;/* Stämme so dunkel wie nah */{float rb=smoothstep(1.12,1.4,c.r/max(c.g,.004));c*=mix(vec3(1.),vec3(.42,.46,.6),rb);}c*=mix(lb,lh,.3+.6*vh)+ls*(.2+.28*vh);c=mix(c,fc,fo);gl_FragColor=vec4(c,1.);
+void main(){vec4 t=texture2D(m,vu);float fo=smoothstep(f0,f1,vf);/* ganz im Nebel löst sich das Laub auf, statt grau vor dem Himmel zu stehen */if(t.a<mix(.3,1.01,smoothstep(.9,1.,fo)))discard;vec3 c=t.rgb/max(t.a,.3)*vt;/* Stämme so dunkel wie nah */{float rb=smoothstep(1.12,1.4,c.r/max(c.g,.004));c*=mix(vec3(1.),vec3(.42,.46,.6),rb);}c*=mix(lb,lh,.3+.6*vh)+ls*(.2+.28*vh);c*=vec3(.70,.78,.84);gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
+gl_FragColor.rgb=mix(gl_FragColor.rgb,fc,fo);
 #include <colorspace_fragment>
 }`})},
  // Alle Bilder einer Kachel in einem Zeichenaufruf

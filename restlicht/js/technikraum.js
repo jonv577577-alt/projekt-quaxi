@@ -31,13 +31,13 @@ const TRR={t:0,w:0,
     take('sich',1);m.t=S.play+TRZ;SND.fx('strom');shake=Math.max(shake,2);say('Der Strom läuft. Du hast '+TRZ+' Sekunden.');UI.dirty=1;SAVE.now(S)},
   tuer(i){const m=this.von(i);if(!m)return;const k='karte'+m.s;if(!cnt(k)){SND.fx('no');return say('Diese Tür braucht eine '+I[k].n+'. '+['','Such an Tankstellen und auf Höfen.','Sie liegt in Technikräumen in den Städten.','Sie liegt in den Räumen der Depots und Vorposten.'][m.s])}
     if(!this.strom(m)){SND.fx('no');return say('Kein Strom. Setz rechts im Kasten eine Sicherung ein.')}
-    take(k,1);m.t=0;m.z=S.t;SND.fx('piep');setObj(i,'ktoff');SND.fx('slam');shake=Math.max(shake,4);S.st.trm=(S.st.trm||0)+1;if(m.s>2)S.st.trs=(S.st.trs||0)+1;xp(10*m.s);if(m.s>1){SND.fx('horn');say('Alarm! Beeil dich.');for(const e of E)if(e.hp>0&&!e.m.prey&&!e.m.big&&!e.m.sea&&(e.z||0)===0&&hyp(e.x-P.x,e.y-P.y)<420)e.st='chase'}quest();SAVE.now(S)},
+    take(k,1);m.t=0;m.z=S.t;SND.fx('piep');setObj(i,'ktoff');SND.fx('slam');shake=Math.max(shake,4);S.st.trm=(S.st.trm||0)+1;if(m.s>2)S.st.trs=(S.st.trs||0)+1;xp(10*m.s);if(m.s>1){SND.fx('horn');say('Alarm! Beeil dich.');for(const e of E)if(e.hp>0&&e.ms==null&&!e.gh&&!e.m.prey&&!e.m.big&&!e.m.sea&&(e.z||0)===0&&hyp(e.x-P.x,e.y-P.y)<420)e.st='chase'}quest();SAVE.now(S)},
   // Nach gut einem Tag schließt der Raum und ist wieder voll, aber nie, solange jemand in der Nähe ist
   zu(){for(const k in S.tr){const m=S.tr[k];if(!m||!m.z||S.t-m.z<1.3)continue;const x=m.i%S.over.w*T+8,y=(m.i/S.over.w|0)*T+8;if(hyp(x-P.x,y-P.y)<560||E.some(e=>e.hp>0&&hyp(e.x-x,e.y-y)<90))continue;onZ(S.over,()=>setObj(m.i,'ktue'+m.s));m.z=0;this.fuell(m.i,m.s)}},
   drin(x,y){if(!S.tr)return false;const X=tx(x),Y=tx(y),W=S.over.w;for(const k in S.tr){const m=S.tr[k];if(m&&Math.abs(X-m.i%W)<3&&Y<=(m.i/W|0)&&Y>(m.i/W|0)-5)return true}return false},
   takt(dt){if(!this.da())return;if((this.t-=dt)<=0){this.t=1.3;this.stell();if(S.tr)this.zu()}
     if(!S.tr||(this.w-=dt)>0)return;this.w=.9;for(const k in S.tr){const m=S.tr[k];if(!m||!m.t)continue;const x=m.i%Z.w*T+24,y=(m.i/Z.w|0)*T+24;if(m.t<=S.play){m.t=0;if(hyp(x-P.x,y-P.y)<300){SND.fx('no');say('Der Strom ist weg')}continue}
-      if(hyp(x-P.x,y-P.y)<330){const a=ORT;ORT={x,y,z:0};try{SND.tone(100,.95,{v:.13,t:'sawtooth'})}finally{ORT=a}if(m.t-S.play<10)SND.fx('piep')}for(const e of E)if(e.hp>0&&e.st==='idle'&&!e.m.prey&&!e.m.big&&!e.m.sea&&(e.z||0)===0&&hyp(e.x-x,e.y-y)<190)e.st='chase'}}
+      if(hyp(x-P.x,y-P.y)<330){const a=ORT;ORT={x,y,z:0};try{SND.tone(100,.95,{v:.13,t:'sawtooth'})}finally{ORT=a}if(m.t-S.play<10)SND.fx('piep')}for(const e of E)if(e.hp>0&&e.st==='idle'&&!e.m.mensch&&!e.m.prey&&!e.m.big&&!e.m.sea&&(e.z||0)===0&&hyp(e.x-x,e.y-y)<190)e.st='chase'}}
 };
 {const c0=context;context=function(){const c=c0();if(c&&c.o){if(c.o.use==='ktue')c.t='Karte durchziehen';else if(c.o.use==='ksich'){const m=TRR.von(c.i-Z.w-1);c.t=TRR.strom(m)?'Strom läuft':'Sicherung einsetzen'}}return c};
  const i0=interact;interact=function(){const c=context();if(c&&c.o&&c.i!=null&&!S.in){if(c.o.use==='ktue')return TRR.tuer(c.i);if(c.o.use==='ksich')return TRR.kasten(c.i)}return i0()};

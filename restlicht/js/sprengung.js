@@ -51,7 +51,7 @@ const SPG={R:[],D:[],W:[],B:new Map(),N3:0,
     for(let k=0;k<6;k++)this.rauch(P.x-Math.cos(a)*(14+k*5),P.y-Math.sin(a)*(14+k*5),h,'#cfcac0',{vx:-Math.cos(a)*(50-k*5),vy:-Math.sin(a)*(50-k*5),g:.5+k*.13,l:.8});
     // Der Rückstrahl verbrennt, wer dicht dahinter steht
     for(const e of E)if(e.hp>0&&e.z===S.fz){const dx=e.x-P.x,dy=e.y-P.y,q=hyp(dx,dy);if(q<36&&(dx*Math.cos(a)+dy*Math.sin(a))/(q||1)<-.8)hurtMob(e,30,dx*4,dy*4,1)}
-    LTS.push({x:P.x+Math.cos(a)*14,y:P.y+Math.sin(a)*14,r:110,l:.12,c:'#ffd98a'});for(const m of E)if(m.st==='idle'&&hyp(m.x-P.x,m.y-P.y)<260)m.st='chase';waffeLeer(w.am);magNach(w);UI.dirty=1;S.st.raketen=(S.st.raketen||0)+1},
+    LTS.push({x:P.x+Math.cos(a)*14,y:P.y+Math.sin(a)*14,r:110,l:.12,c:'#ffd98a'});for(const m of E)if(m.st==='idle'&&!m.m.mensch&&hyp(m.x-P.x,m.y-P.y)<260)m.st='chase';waffeLeer(w.am);magNach(w);UI.dirty=1;S.st.raketen=(S.st.raketen||0)+1},
   flug(g,dt){for(let r=dt;r>1e-6&&!g.weg;r-=1/160){const d=Math.min(r,1/160),v=Math.hypot(g.vx,g.vy,g.vh),b=1+Math.max(0,(24-v)/24)*d*2.2;g.t+=d;g.vx*=b;g.vy*=b;g.vh=g.vh*b-1.1*d;const x0=g.x,y0=g.y;g.x+=g.vx*d*T;g.y+=g.vy*d*T;g.h+=g.vh*d-RL.st(x0,y0,g.x,g.y);const q=this.feld(g.x,g.y,g.h),f=S.in?S.fz:clamp(Math.floor((g.h+.05)/EH),0,etagen());
       if(q){g.weg=1;if(!q.o){break}this.bum('rakete',x0,y0,g.h,q.f,!S.in&&this.ziel_(q.o)?q.i:-1);break}
       const bo=S.in?0:flaecheAn(g.x,g.y,g.h+.3);if(g.h<=bo+.03){g.weg=1;this.bum('rakete',x0,y0,bo+.1,f,-1);break}
@@ -71,7 +71,7 @@ const SPG={R:[],D:[],W:[],B:new Map(),N3:0,
   mun:w=>!!(w&&w.am==='kugel'&&XPLW.includes(w.id)&&P.mun&&P.mun[w.id]&&cnt('sprmun')>0),
   wechsel(){const w=weapon();if(!w||!XPLW.includes(w.id))return false;const an=w.xpl;if(!an&&!cnt('sprmun')){if(gelernt(REC.find(r=>r.o==='sprmun'))){SND.fx('no');say('Du hast keine Sprengmunition')}return true}(P.mun=P.mun||{})[w.id]=an?0:1;NLAD=null;(P.mg=P.mg||{})[w.id]=0;const n=weapon();if(cnt(n.am)>0)nachladen(n);say(an?'Normale Kugeln':'Sprengmunition');SND.fx('ui');UI.dirty=1;return true}};
 // Lautes Geschehen lockt Leute an, aber nie eine Horde
-function laerm(x,y){for(const e of E)if(e.st==='idle'&&hyp(e.x-x,e.y-y)<330)e.st='chase'}
+function laerm(x,y){for(const e of E)if(e.st==='idle'&&!e.m.mensch&&hyp(e.x-x,e.y-y)<330)e.st='chase'}
 {const w0=weapon;weapon=function(){const w=w0();return SPG.mun(w)?{...w,am:'sprmun',xpl:1,leise:0}:w};
  const s0=smash;smash=function(...a){if(!SPG.ruhe)return s0(...a)};
  const f0=festTreffer;festTreffer=function(...a){if(!SPG.ruhe)return f0(...a)};

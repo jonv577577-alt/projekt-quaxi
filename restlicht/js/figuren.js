@@ -22,12 +22,12 @@ function aussehen(k,n){const p=FPAL[k]||PAL[k]||PAL.p0,L=F3ART[k]||(p.lang?['fra
 function f3Teile(p,set){const T=['kleid','haut'],hut=p.visor?(p.helm?'helm':null):p.helm?(p.bauh?'bau':'helm'):p.cap?'kappe':p.beanie||p.fur?'muetze':null;if(p.visor)T.push('maske');if(hut)T.push(hut);if(hut!=='helm')T.push(p.lang||set==='frau'&&p.lang?'haar1':'haar0');if(p.scarf&&!p.z)T.push('schal');if(p.plate)T.push('weste');if(p.pack)T.push('pack');return T}
 const F3HAUT=farb('#d9ad8c');
 const RAUSCH=()=>M3.hautB||(M3.hautB=hautBild());
-function leutStoff(A){const K='l3'+A.kk;if(M3[K])return M3[K];const{p,set,fv}=A,z=!!p.z,s=LEUTE3.sets[set],vg=z?.42:.4,f=(h,v=vg)=>vergrau(farb(h),v).map(q=>q*(z?.8:.62)),m=M3[K]=new THREE.MeshPhongMaterial({map:s.t,specular:new THREE.Color('#ffffff'),shininess:20,alphaTest:.42,side:THREE.DoubleSide});
-  const h=farb(p.skin||'#e9b48c').map((v,i)=>v/F3HAUT[i]),l=h[0]*.3+h[1]*.55+h[2]*.15,C=Array.from({length:21},()=>[.5,.5,.5]);C[0]=z?[lerp(h[0]/l,1,.6)*.5,lerp(h[1]/l,1,.6)*.54,lerp(h[2]/l,1,.6)*.56]:h.map(v=>lerp(lerp(v,l,.3),1,.35));
-  C[1]=f(z&&F3COAT[fv]||p.coat);C[2]=f(z&&F3HOSE[(fv*3)%5]||p.pants);C[3]=f(p.boot||'#2a2622').map(v=>v*1.5+.01);C[4]=f(p.hair||'#3a2a20');C[5]=f(p.belt||'#3a3028');C[6]=f(p.scarf||p.coat2);C[7]=f(p.helm||p.cap||p.beanie||p.hair);C[8]=f(p.plate||p.pad||p.coat3||'#666666',.4).map(v=>Math.min(v,.3)*.6);C[9]=f(p.pack||'#6b5030');C[12]=f(p.coat2);C[14]=farb(p.visor||'#2a3a40').map(v=>v*.5);C[16]=farb('#17181b');C[20]=[1,1,1];
-  const U={hB:{value:RAUSCH()},zf:{value:C.map(c=>new THREE.Vector3(...c))},kr:{value:z?1:0},ti:{value:new THREE.Vector3(1,1,1)},mu:{value:0},vs:{value:new THREE.Vector2(fv*.217,fv*.381)},km:{value:new THREE.Vector3(...s.k.km)},hu:{value:p.helm?3:p.cap?1:p.beanie||p.fur?2:0}};m.userData.U=U;
+function leutStoff(A){const K='l3'+A.kk;if(M3[K])return M3[K];const{p,set,fv}=A,z=!!p.z,s=LEUTE3.sets[set],vg=z?.42:.56,f=(h,v=vg)=>{const a=vergrau(farb(h),v).map((q,i)=>q*(z?.8:.5*[1.04,1,.92][i])),l=a[0]*.3+a[1]*.55+a[2]*.15,k=z?1:Math.max(1,Math.min(3,.062/Math.max(l,.004)));/* Dunkler Stoff bleibt lesbar, statt schwarz zuzulaufen */return a.map(q=>q*(1+(k-1)*.8)+(z?0:.002))},m=M3[K]=new THREE.MeshPhongMaterial({map:s.t,specular:new THREE.Color('#ffffff'),shininess:20,alphaTest:.42,side:THREE.DoubleSide});
+  const h=farb(p.skin||'#e9b48c').map((v,i)=>v/F3HAUT[i]),l=h[0]*.3+h[1]*.55+h[2]*.15,C=Array.from({length:21},()=>[.5,.5,.5]);C[0]=z?[lerp(h[0]/l,1,.6)*.5,lerp(h[1]/l,1,.6)*.54,lerp(h[2]/l,1,.6)*.56]:h.map((v,i)=>lerp(lerp(v,l,.58),1,.22)*[.90,.88,.86][i]);
+  C[1]=f(z&&F3COAT[fv]||p.coat);C[2]=f(z&&F3HOSE[(fv*3)%5]||p.pants).map(v=>z?v:v*1.5+.012);C[3]=f(p.boot||'#2a2622').map(v=>v*1.5+.01);C[4]=f(p.hair||'#3a2a20');C[5]=f(z?p.belt||'#3a3028':p.pack?'#7d7258':'#6a5a44',z?vg:.3);C[6]=f(p.scarf||p.coat2);C[7]=f(p.helm||p.cap||p.beanie||p.hair);C[8]=f(p.plate||p.pad||p.coat3||'#666666',.4).map(v=>Math.min(v,.3)*.6);C[9]=f(z?p.pack||'#6b5030':['#77704e','#6b6a52','#7a6a50'][(parseInt(String(p.coat||'#0').slice(1),16)||0)%3],.3);C[12]=f(p.coat2);C[14]=farb(p.visor||'#2a3a40').map(v=>v*.5);C[16]=farb('#3a372b').map(v=>v*.8);C[20]=[1,1,1];
+  const U={hB:{value:RAUSCH()},zf:{value:C.map(c=>new THREE.Vector3(...c))},kr:{value:z?1:0},ti:{value:new THREE.Vector3(1,1,1)},mu:{value:0},vs:{value:new THREE.Vector2(fv*.217,fv*.381)},km:{value:new THREE.Vector3(...s.k.km)},hf:{value:new THREE.Vector3(...f(p.hair||'#3a2a20'))},ma:{value:z||set==='frau'||p.lang?0:1},hu:{value:p.helm?3:p.cap?1:p.beanie||p.fur?2:0}};m.userData.U=U;
   m.onBeforeCompile=q=>{Object.assign(q.uniforms,U);q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nattribute float zo;uniform vec3 zf[21];uniform vec3 km;uniform float mu;varying vec3 vF;varying float vZ;varying vec3 vO;varying vec3 vP;').replace('#include <begin_vertex>','#include <begin_vertex>\nint zi=int(zo+.5);vF=zf[zi];vZ=zo;vO=position;vP=normal;if(zi==4)transformed+=normal*.004;{/* Unterkiefer */float ky=position.y-km.y,kf=(1.-smoothstep(-.104,-.094,ky))*smoothstep(-.19,-.14,ky)*smoothstep(km.z,km.z+.05,position.z);transformed+=vec3(0.,-.011,-.004)*mu*kf;}');
-    q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D hB;uniform float kr;uniform vec3 ti;uniform vec2 vs;uniform vec3 km;uniform float hu;varying vec3 vF;varying float vZ;varying vec3 vO;varying vec3 vP;float hGl,hHo;')
+    q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D hB;uniform float kr;uniform vec3 ti;uniform vec2 vs;uniform vec3 km,hf;uniform float hu,ma;varying vec3 vF;varying float vZ;varying vec3 vO;varying vec3 vP;float hGl,hHo;')
     .replace('#include <map_fragment>',`vec4 tx=texture2D(map,vMapUv);
 {float haut=1.-step(.5,vZ),aug=step(19.5,vZ),mund=step(9.5,vZ)*(1.-step(10.5,vZ)),haar=step(3.5,vZ)*(1.-step(4.5,vZ)),zeug=step(4.5,vZ)*(1.-step(19.,vZ))*(1.-mund),sto=1.-clamp(haut+aug+mund+haar+zeug,0.,1.);
 float glas=step(13.5,vZ)*(1.-step(14.5,vZ)),helm=step(6.5,vZ)*(1.-step(7.5,vZ));if(vZ>5.5&&vZ<6.5)sto=1.;
@@ -41,6 +41,28 @@ if(hu<1.5){/* Schirmmütze: sechs Stoffbahnen, Nähte, Ösen, abgesteppter Schir
 K*=1.-.5*na-.22*ring;K=mix(K,K*1.45+.012,st*.7);K=mix(K,K*.3,oe*(1.-vorn));K*=mix(.72,1.,smoothstep(.0,.016,y));hHo+=-.0011*na-.0005*ring+.0004*st;}
 else{/* Gestrickt: Rippen und Maschen */float ri=abs(sin(w*40.)),ma=.5+.5*sin(y*820.+step(.5,fract(w*12.7324))*3.14);K*=.62+.42*ri*(.8+.2*ma);hHo+=ri*.0013+ma*.0003;}
 K=mix(K,K*vec3(.52,.47,.40),smoothstep(.46,.72,g.r*.8+f.g*.2)*.6);K*=.84+.3*g.b;hGl=.09;}
+if(kr<.01){
+if(haut>.5&&vO.y>km.y-.26){/* Gesicht: tiefe Augenhöhlen, Brauen, Bartschatten, Falten, Wetter */
+float y=vO.y-km.y,x=abs(vO.x),vo=smoothstep(.01,.05,vO.z-km.z),n1=f.g,n2=texture2D(hB,a*46.).g;
+vec2 au=vec2(x-.032,(y+.016)*1.25);K*=1.-.40*vo*exp(-dot(au,au)*3600.);
+vec2 tr=vec2(x-.030,(y+.044)*2.1);K*=1.-.20*vo*exp(-dot(tr,tr)*3600.);
+float wa=length(vec2((x-.052)*1.1,(y+.088)*.75));K*=1.-.20*vo*exp(-wa*wa*2600.);
+float nf=abs(x-(.019+(-y-.062)*.52));K*=1.-.24*vo*smoothstep(.0045,.0005,nf)*step(-.108,y)*step(y,-.064);hHo-=.0006*vo*smoothstep(.0045,.0005,nf)*step(-.108,y)*step(y,-.064);
+float bt=(x-.031)/.0225,bm=-.002+.0035*(1.-bt*bt)-.0025*bt,br=smoothstep(1.05,.55,abs(bt))*smoothstep(.0068,.0012,abs(y-bm-.0016*(n2-.5)))*(.35+.95*texture2D(hB,vec2(x*16.+y*9.,y*5.)).g);K=mix(K,hf*.55,clamp(br,0.,1.)*vo*.88);
+float st=ma*smoothstep(-.064,-.088,y)*(1.-smoothstep(-.175,-.215,y))*smoothstep(-.035,.03,vO.z-km.z+x*.25),li=exp(-dot(vec2(x*.62,(y+.098)*2.4),vec2(x*.62,(y+.098)*2.4))*1500.);st=max(st*(1.-li*.95),ma*smoothstep(.030,.016,x)*smoothstep(-.090,-.083,y)*smoothstep(-.064,-.072,y)*vo);
+K=mix(K,hf*.8+K*.16,clamp(st*(.30+.85*n2*n2+.25*n1),0.,.78));hHo+=st*n2*.0005;
+K=mix(K,vec3(dot(K,vec3(.34,.5,.16)))*vec3(1.08,.97,.86),.28+.3*li*vo);
+K*=mix(vec3(1.),vec3(1.10,.90,.84),vo*exp(-pow((y+.055)*26.,2.))*.5*(.5+g.r));
+if(hu>.5)K*=mix(1.,.60,vo*smoothstep(-.018,.022,y));
+K*=mix(1.,.60,(1.-smoothstep(-.182,-.150,y))*smoothstep(.10,.0,vO.z-km.z-.01));hHo+=(n2-.5)*.00022;}
+if(haut>.5){K=mix(K,K*vec3(.52,.44,.36),smoothstep(.50,.74,g.r*.6+f.g*.28+g.b*.16)*.55);K*=.86+.28*g.g;}
+/* Kleidung: Staub am Saum, Flecken, abgescheuerte Kanten, sichtbares Gewebe */
+if(sto>.5||zeug>.5){float wn=fwidth(vO.y)*900.,nah=1.-smoothstep(.5,1.6,wn),tw=sin((vO.x+vO.y*1.05+vO.z)*2300.),tq=sin((vO.x-vO.y*1.05+vO.z)*2300.);float gw=(tw*.6+tq*.4)*nah*(1.-glas);K*=1.+.10*gw*(sto+.5*zeug);hHo+=.00010*gw*sto;
+float fl=smoothstep(.50,.72,g.r*.55+f.g*.25+g.a*.25),sa=sto*(1.-smoothstep(.05,.62,vO.y+g.g*.25));K=mix(K,K*vec3(.56,.50,.42),fl*.62);K=mix(K,vec3(.105,.085,.060)*(.6+g.b*.8),sa*.62);
+float ab=smoothstep(.70,.92,L)*sto;K=mix(K,K*1.28+.012,ab*.55);K*=mix(.70,1.,smoothstep(.0,.16,abs(vO.x)+.16-smoothstep(1.28,1.40,vO.y)*.0+step(vO.y,1.30)*.16-.0*L));
+if(vZ>5.5&&vZ<6.5&&vO.y>km.y-.315){/* Halstuch: grobes Tuch in Falten */float w=atan(vO.x,vO.z-km.z+.03),fa=sin(vO.y*165.+sin(w*3.)*2.4+g.g*5.)*.5+.5,ka=max(step(.82,fract(vO.y*62.+w*1.4)),step(.82,fract(w*5.5-vO.y*9.)));K*=(.50+.62*fa)*(1.-.34*ka);hHo+=fa*.0032;}
+K*=mix(.62,1.,smoothstep(.0,.05,abs(vO.y-km.y+.255)));}
+}
 if(kr>.01){vec2 au=vec2(abs(vO.x)-.032,vO.y-km.y+.026);K*=1.-.78*haut*step(km.z,vO.z)*exp(-dot(au,au)*3200.);K*=mix(1.,.45+1.1*g.r,haut*.8);K=mix(K,K*vec3(1.25,.8,.75),haut*smoothstep(.5,.7,f.g*.4+g.b*.2+g.g*.4)*.6);float ad=1.-smoothstep(.0,.03,abs(g.g-.5));K=mix(K,K*vec3(.55,.5,.68),haut*ad*.7);K=mix(K,K*vec3(.6,.55,.45),haut*smoothstep(.48,.7,g.r)*.8);K=mix(K,vec3(.62,.6,.5)*(.5+L),aug*.75);
 float t=g.r*.72+g.g*.2+f.g*.08,ri=smoothstep(.665,.675,t)*sto,ra=smoothstep(.61,.665,t)*sto;K*=1.-ra*.5;K=mix(K,vec3(.15,.095,.07)*(.4+g.g),ri*.9);
 K=mix(K,vec3(.10,.085,.06)*(.5+g.g),(sto+haut*.4+haar*.4)*smoothstep(.42,.72,g.a*.5+g.r*.5)*.55);K=mix(K,vec3(.10,.085,.06),sto*(1.-smoothstep(.0,.5,vO.y))*.5);
