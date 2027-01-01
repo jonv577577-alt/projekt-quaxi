@@ -41,7 +41,7 @@ for(const l of[Q,QALLE,...KAP.map(k=>k.q)])for(const q of l){if(q[0].startsWith(
 // ---------- Alle Ziele so erklärt, dass man weiß, was man tun muss ----------
 {const K={'Sammle 8 Holz':'Stell dich vor einen Baum oder Stein und halte den großen Knopf',
  'Überlebe die erste':'Bleib bis zum Morgen in deiner Hütte oder am Feuer. Im Schlafsack vergeht die Zeit schneller',
- 'Schlag 5 Fässer':'Sie stehen an den Straßen. Draufschlagen, bis sie platzen, dann alles einsammeln',
+ 'Schlag 5 Fässer':'Sie stehen an den Straßen. Schlag drauf, bis sie platzen, und tippe an, was du mitnehmen willst',
  'Verstärke 6 Wände':'Nimm den Hammer, halte ihn auf eine Holzwand und wähle Stein. Vorher Stein sammeln',
  'Finde den Handelsposten':'Dort tut dir niemand etwas, und du kannst handeln',
  'Kauf oder verkauf':'Stell dich zum Händler und tippe auf „Ansprechen“. Bezahlt wird mit Schrott',

@@ -78,11 +78,14 @@ const MOD={v:0,im:0,c:new WeakMap(),hp:new Map(),dreh:0,akt:[],zt:0,z:null,
     r.a=m.a;r.id=build.id;if(!r.why&&r.i!=null){const w=this.fremd(r.i);if(w)r.why=w;else if(!can(m.k[0]))r.why='Dir fehlt '+fehltT(m.k[0])}r.ok=!r.why&&r.i!=null;return r},
   // Liegt ein Platz im Blickfeld? Ist der angesehene belegt, rückt die Vorschau auf den nächsten freien
   vorn(b,x,y){const d=hyp(x-b.x,y-b.y);return((x-b.x)*b.c+(y-b.y)*b.s)>d*.45},
+  // Nachbarn teilen sich die Kante: Liegt j nur am Rand des Platzes i?
+  rand(z,i,j){return Math.abs(j%z.w-i%z.w)===2||Math.abs((j/z.w|0)-(i/z.w|0))===2},
   suchB(b,f,z){const W=z.w;if(f)return{f:0,why:'Fundamente gehören auf den Boden. Hier oben brauchst du eine Decke.'};let g=null,m=1e9,g2=null,m2=1e9;
-    for(const k in z.mb||{})for(const d of[4,-4,4*W,-4*W]){const i=+k+d;if(z.mb[i])continue;const[x,y]=this.xy(z,i),l=hyp(x-b.X,y-b.Y);if(hyp(x-b.x,y-b.y)>=MODR)continue;if(l<m&&l<3.4){m=l;g=i}if(l<m2&&this.vorn(b,x,y)){m2=l;g2=i}}
-    let frei=0;if(g==null){const l=Math.max(b.d,2.6),x=Math.floor(b.x+b.c*l),y=Math.floor(b.y+b.s*l);if(x<4||y<4||x>z.w-5||y>z.h-5)return{f:0,why:'Hier ist die Welt zu Ende'};g=y*W+x;frei=1;if(g2!=null&&this.fl(z,g).some(j=>this.karte(z).b.has(j))){g=g2;frei=0}}
+    /* Der nächste freie Platz neben dem Gebauten: erst genau dort, wohin man schaut, sonst in Blickrichtung, zuletzt der nächste überhaupt. So geht es immer weiter, auch mitten auf einer großen Plattform */
+    for(const k in z.mb||{}){const[kx,ky]=this.xy(z,+k);if(Math.abs(kx-b.x)>16||Math.abs(ky-b.y)>16)continue;for(const d of[4,-4,4*W,-4*W]){const i=+k+d;if(z.mb[i])continue;const[x,y]=this.xy(z,i),e=hyp(x-b.x,y-b.y);if(e>=11)continue;const l=hyp(x-b.X,y-b.Y);if(e<MODR&&l<m&&l<3.4){m=l;g=i}const c=e>.1?((x-b.x)*b.c+(y-b.y)*b.s)/e:0,w=c>.8?l:c>.45?l+6:e<MODR?l+20+(1-c)*6:1e9;if(w<m2&&!this.fl(z,i).some(j=>this.karte(z).b.has(j)&&!this.rand(z,i,j))){m2=w;g2=i}}}
+    let frei=0;if(g==null){const l=Math.max(b.d,2.6),x=Math.floor(b.x+b.c*l),y=Math.floor(b.y+b.s*l);if(x<4||y<4||x>z.w-5||y>z.h-5)return{f:0,why:'Hier ist die Welt zu Ende'};g=y*W+x;frei=1;if(g2!=null&&(m2<9&&grundG(z,g)===G.WATER||this.fl(z,g).some(j=>this.karte(z).b.has(j)))){g=g2;frei=0}}
     const r={f:0,i:g},L=this.fl(z,g);
-    if(frei&&L.some(j=>this.karte(z).b.has(j)))r.why='Zu nah am nächsten Fundament. Schau auf dessen Kante, dann rastet es ein.';
+    if(frei&&L.some(j=>this.karte(z).b.has(j)))r.why='Hier ist alles belegt. Geh näher an den Rand, dort geht es weiter.';
     else if(L.some(j=>z.g[j]===G.LAVA))r.why='Der Boden ist zu heiß';else if(S.raft&&L.some(j=>deck(j)))r.why='Hier liegt dein Floß';else{const eig=L.some(j=>{const o=O[z.o[j]];return z.g[j]===G.WOOD&&!this.karte(z).b.has(j)||o&&o.st&&!this.karte(z).b.has(j)});r.why=eig?'Hier steht schon etwas':this.sperre(z,L.filter(j=>!this.karte(z).b.has(j)),{boden:1})}return r},
   suchW(b,f,z,m){const W=z.w;let g=null,mi=1e9,g2=null,m2=1e9,voll=0;for(const k in z.mb||{}){const[cx,cy]=this.xy(z,+k);if(hyp(cx-b.x,cy-b.y)>MODR+1)continue;for(const[dx,dy,q]of this.kante){const i=+k+dx+dy*W,x=cx+dx,y=cy+dy;
       // Strecke von (x,y) aus 2 m nach beiden Seiten
