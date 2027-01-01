@@ -101,7 +101,10 @@ const kEck=(a,W)=>{const e=new Uint8Array(KA*KA);for(let y=0;y<KA;y++)e.set(a.su
  unpackZone=function(r){if(!r.kf)return u0(r);const{dg,do:dO,eg,eo,...z}=r,b=kBasis(r.saat,r.w,r.kf),gv=k=>G[k]??G.GRASS,ov=k=>k?OID[k]||0:0;z.g=kDiffAuf(b.g,dg,gv);z.o=kDiffAuf(b.o,dO,ov);
   if(eg){const a=unpackArr(eg,KA*KA,gv),c=unpackArr(eo,KA*KA,ov);for(let y=0;y<KA;y++){z.g.set(a.subarray(y*KA,y*KA+KA),y*z.w);z.o.set(c.subarray(y*KA,y*KA+KA),y*z.w)}}
   for(const k in z.box)z.box[k]=okItems(z.box[k]).filter(Boolean);z.gone=(z.gone||[]).filter(e=>OID[e[1]]);z.mobs=(z.mobs||[]).filter(m=>MOB[m.k]);return z}}
-const kEbene=(W,saat)=>{const z=newZone(W,W,G.VOID);if(W>KA){z.kf=-1;z.saat=saat}return z};
+const kEbene=(W,saat)=>{const z=newZone(W,W,G.VOID);if(W>KA){z.kf=-1;z.saat=saat;}return z};
+// Eine frisch angelegte, leere Etage muss niemand durchsuchen: Ihre Listen sind leer, und sie gleicht der leeren Urkarte.
+// Nur für neue Etagen! Der Umzug alter Inseln füllt seine Etagen selbst und wird weiter ganz verglichen
+function kLeer(z){const W=z.w;if(z.kf===-1&&!(W%32)){const b=kBasis(z.saat,W,-1),n=Math.ceil(W/16);for(const a of['g','o'])KST.set(z[a],{f:new Uint8Array(n),b:b[a],r:0})}for(const k of['live','lf','tur','el','sta','std'])z[k]=[];z.lk=null;z.bes=new Set;return z}
 
 // ---------- Umzug: Eine Insel aus der Zeit vor der großen Karte wird deren Nordwestecke. x und y bleiben, nur Feldnummern ändern sich ----------
 const kUm=i=>i==null||!(i>=0)?i:(i/KA|0)*KW+i%KA;

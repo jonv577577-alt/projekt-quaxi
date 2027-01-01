@@ -1,0 +1,17 @@
+// Neue Etage: ohne Ruck angelegt, Listen und schnelles Speichern genauso vollständig wie beim gründlichen Absuchen
+process.env.EGO='1';process.env.QUER='1';const{chromium,devices}=require('playwright'),srv=require('./srv'),PO=+process.argv[2]||9792;
+(async()=>{const s=srv(PO),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await(await b.newContext({...devices['iPhone 13 landscape'],deviceScaleFactor:1,serviceWorkers:'block'})).newPage();let F=0;const err=[];p.on('pageerror',e=>err.push(e.message));
+await p.goto('http://localhost:'+PO+'/');await p.waitForFunction(()=>!$('go').disabled);await p.evaluate(()=>$('go').click());await p.waitForTimeout(600);await p.waitForFunction(()=>!VORH.an,null,{timeout:60000});
+const R=await p.evaluate(()=>{const A=[],t=(n,o,x)=>A.push([!!o,n,x]),H=Math.PI/2;$('vor').hidden=true;S=newState(1111);S.an={s:9};S.ank=null;play();VORH.ende();paused=true;spawner=()=>{};E.length=0;EGO.gel=1;EGO.q=.3;EGO.groesse();
+ const X=80,Y=84;for(let v=-9;v<10;v++)for(let u=-9;u<10;u++){setObj(idx(X+u,Y+v),0);Z.g[idx(X+u,Y+v)]=G.GRASS}let dx=0,dy=0;
+ const voll=()=>{P.inv.fill(null);P.inv[0]={i:'axt',q:1};P.inv[8]={i:'holz',q:900};P.inv[9]={i:'stein',q:900}},los=(id,u,v,a,n)=>{P.x=(X+u)*T+8;P.y=(Y+v)*T+8;EGO.yaw=a;EGO.nick=n;voll();UI.startBuild(id);MOD.zt=0;const g=MOD.ziel(),a0=performance.now(),r=MOD.setz();return[r,performance.now()-a0,g.why]};
+ los('m_fund',-3,0,0,-.35);const k=+Object.keys(S.over.mb)[0];dx=k%S.over.w-X;dy=(k/S.over.w|0)-Y;los('m_wand',dx,dy,-H,-.05);los('m_wand',dx,dy,2*H,-.05);los('m_wand',dx,dy,0,-.05);SAVE.now(S);t('noch keine Etage',!(S.ups||[]).length);
+ const q=los('m_deck',dx,dy,-H,.9),u=S.ups&&S.ups[0];t('Decke liegt auf der neuen Etage',q[0]&&u&&Object.keys(u.mb||{}).length===1,q[2]);t('ohne Ruck (unter 60 ms auf dem langsamen Prüfrechner)',q[1]<60,q[1].toFixed(1));
+ // Ofen und Truhe oben, dann Listen gegen eine gründliche Suche
+ S.fz=1;Z=zone(1);const i=k;for(const[a,id]of[[0,'fire'],[1,'chest'],[S.over.w,'torch']])setObj(i+a,id);if(!Z.box[i+1])Z.box[i+1]=[{i:'holz',q:7}];
+ const L=['tur','el','sta','std','lf'],srt=l=>[...(l||[])].sort((a,b)=>a-b).join(),vor=L.map(n=>srt(u[n])),bv=srt(u.bes),li=srt(u.live);onZ(u,()=>{u.live=buildLights()});t('Listen wie bei der gründlichen Suche',L.every((n,j)=>srt(u[n])===vor[j]),vor.join(' | ').slice(0,120));t('Gebautes vollständig',bv===srt(u.bes));t('Lichter vollständig',li===srt(u.live));
+ // Schnell gespeichert und neu geladen: Feld für Feld gleich
+ KSP.rasch=1;const d=JSON.parse(JSON.stringify(packState(S)));KSP.rasch=0;const n=unpackState({v:SAVE_V,d}),w=n.ups[0];let df=0;for(let j=0;j<u.g.length;j++)if(u.g[j]!==w.g[j]||u.o[j]!==w.o[j])df++;t('Schnell gespeichert fehlt kein Feld',df===0,df);t('Truheninhalt ist da',JSON.stringify(w.box[i+1]||0)===JSON.stringify(u.box[i+1]),w.box[i+1]);
+ // zweite neue Etage
+ const z2=oben(2);onZ(z2,()=>{z2.g[i]=G.WOOD;kMerk(z2.g,i,z2.w);setObj(i,'torch')});KSP.rasch=1;const d2=JSON.parse(JSON.stringify(packState(S)));KSP.rasch=0;const w2=unpackState({v:SAVE_V,d:d2}).ups[1];t('Auch die zweite Etage bleibt erhalten',w2.g[i]===G.WOOD&&w2.o[i]===OID.torch&&z2.lf.includes(i));UI.endBuild();return A});
+for(const[o,n,x]of R){if(!o)F++;console.log(o?'ok  ':'BAD ',n,x==null?'':JSON.stringify(x))}if(err.length){F++;console.log('BAD  Fehler',err[0].slice(0,300))}console.log(F?F+' FEHLER':'ALLES OK');await b.close();s.close();process.exit(F?1:0)})()

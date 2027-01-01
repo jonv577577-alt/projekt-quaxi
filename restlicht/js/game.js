@@ -20,7 +20,7 @@ function newState(seed,klein){const over=klein?genWorld(seed):grosseWelt(seed);c
 // Etagen: Z ist immer die Ebene, auf der gerade gerechnet wird. S.fz = Etage des Spielers (0 = Erdgeschoss)
 const zone=f=>f?S.ups[f-1]:S.over;
 const onZ=(z,f)=>{const o=Z;Z=z;try{return f()}finally{Z=o}};
-const oben=f=>{S.ups=S.ups||[];while(S.ups.length<f)S.ups.push(kEbene(S.over.w,S.over.saat));return S.ups[f-1]};
+const oben=f=>{S.ups=S.ups||[];while(S.ups.length<f)S.ups.push(kLeer(kEbene(S.over.w,S.over.saat)));return S.ups[f-1]};
 function enter(fahrt){if(S.in||S.wo||fahrt)pfRaus();if(S.in)S.fz=0;if(!fahrt&&S.raft){if(S.raft.sail){Z=S.over;P=S.p;ankern(1)}TG=[];FI=null}decks();S.fz=S.fz||0;dunTausch();Z=S.in?S.dun:zone(S.fz);P=S.p;zielUmzug();nachbau();postenBau();hoehleBau();schlundBau();klinikBau();autoBau();orteBau();naturBau();schiffBau();schiffSetzen();lavaWege();FLS.length=0;FLOW=flo(0);if(!S.in)for(const z of[S.over,...(S.ups||[])])z.live=onZ(z,buildLights);E=[];SH=[];DR=[];FX=[];TX=[];TEL=[];FALL=[];DEAD=[];LTS=[];PLANE=null;FLOW.t=0;REN.reset();effektWeg();if(S.in){for(const m of Z.mobs)spawn(echtArt(m.k),m.x,m.y,m)}Z.live=buildLights()}
 // Was mehr ist als Natur und Ruine (Gebautes, Lichter, Strom, Geschütze, Treppen, Türen): z.bes. So muss auf der großen Karte niemand alle Felder durchsuchen
 let BESA=null;const nat=o=>!o.st&&!o.bd&&/^(mondp|hpilz|hkrist)$/.test(o.id),besArt=()=>BESA||(BESA=Uint8Array.from({length:256},(_,k)=>{const o=O[k];return o&&k?(o.lt&&!nat(o)?1:0)|(o.lt&&nat(o)?64:0)|(o.tur?2:0)|(o.el?4:0)|(o.id==='stair'?8:0)|(o.id==='stairo'?16:0)|(o.st||o.bd||o.use==='door'?32:0):0}));

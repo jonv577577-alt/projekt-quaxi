@@ -33,6 +33,9 @@
   schl_code:o=>{for(const s of[-1,1]){const q=(x,y,X,Y,a,b,f)=>s>0?o.m(x,y,a,X,Y,b,f,.004):o.m(x,y,-b,X,Y,-a,f,.004);q(.24,1.18,.4,1.42,.05,.088,'#2c3238');q(.256,1.365,.384,1.405,.086,.091,'#58e08c');for(let k=0;k<9;k++)q(.258+k%3*.044,1.2+(k/3|0)*.05,.294+k%3*.044,1.238+(k/3|0)*.05,.086,.094,'#c9d0d4')}}});
  // Doppeltür: kein Pfosten in der Mitte, beide Flügel reichen bis zur Naht
  for(const k of['door','dooro','btuer','btuero','stuer','stuero','gtor','gtoro']){const f=MOEBB[k];MOEBB[k+'2']=o=>{o.zwei=1;return f(o)}}
+ // Drei Meter breites Rolltor für die Garagenwand, ein einziges Modell
+ const breit=(o,auf)=>{for(const s of[-1,1]){o.m(s*1.47-.035,0,-.085,s*1.47+.035,2.2,.085,'#4a525a',.006);o.m(s*1.5-.05,2.16,-.26,s*1.5+.05,2.56,.02,'#3e464d',.012)}o.m(-1.46,2.2,-.25,1.46,2.54,0,'#525c64',.03,2);o.m(-1.46,2.34,-.262,1.46,2.36,-.248,'#3e464d',.003);const n=15,h=2.19/n;for(let k=auf?n-2:0;k<n;k++){const y=.01+k*h,f=k===(auf?n-2:0)?'#4b535a':k%2?'#8b969d':'#808b92';o.m(-1.44,y+.004,-.024,1.44,y+h-.004,.024,f,.01);for(const s of[-1,1])o.r([-1.44,y+h*.5,s*.02],[1.44,y+h*.5,s*.02],h*.28,h*.28,f,6);if(k===(auf?n-2:0)){for(let q=0;q<12;q++)o.m(-1.44+q*.24,y+.015,-.062,-1.32+q*.24,y+h-.02,.062,'#d6a734',.003);if(!auf)for(const s of[-1,1])o.m(-.14,y+h+.02,s*.055-.02,.14,y+h+.055,s*.055+.02,'#2c3238',.008)}}};
+ MOEBB.gtor3=o=>breit(o,0);MOEBB.gtor3o=o=>breit(o,1);
  const TU=new Set(['door','btuer','stuer','gtor']);
  // Schloss sitzt sichtbar auf der geschlossenen Tür. Beim zweiten Flügel spiegelt die Doppeltür es mit.
  const d0=EGO.ding;EGO.ding=function(o,z,i,x,y,y0,...r){d0.call(this,o,z,i,x,y,y0,...r);const l=TU.has(o.id)&&z.lock&&z.lock[i];if(!l||!l.k||S.in)return;const wd=j=>istWd(O[z.o[j]]),a=!(wd(i-1)||wd(i+1))&&(wd(i-z.w)||wd(i+z.w))?-Math.PI/2:0;(this.teile('schl_'+l.k,0)||[]).forEach((q,k)=>this.rein(this.topf('schl'+l.k+k,q.g,q.s,{st:1,sch:0,max:24}),this.dreh(a,x+.5,y0,y+.5)))}}
